@@ -1,0 +1,15 @@
+A. CS-1 v2.0 corrected calculation
+   rows=8760; consumption observed/imputed=12820.9/12966.6 kWh; generation observed/imputed=13536.6/13689.5 kWh
+   decision interval [+288.1, +1150.4] kWh -> SATISFIED
+   component deviations from published plausibility witnesses: lighting=1.40%, plug_loads=1.30%, appliances=0.27%, heat_pump=0.15%, hrv=1.58%, dhw=0.87%
+   acceptance controls: {'hashes': True, 'rows': True, 'pv_semantics': True, 'topology_unique': True, 'components_within_5pct': True, 'total_within_5pct': True, 'pv_within_5pct': True} -> PASS
+B. published-vs-served hash records preserved; mismatch -> integrity/version discrepancy: PASS
+B2. summed panel legs 13536.6 vs documented 13523.0 kWh; within documented 1% PV bound=True.
+    E4 run 3's 2,455 kWh generation discrepancy is RETRACTED: PASS
+C. model/measurement: without applicability=UNDETERMINED; with AD-1 discrepancy=423 kWh; sides intact: PASS
+D. incompatible 2023/2025 scopes -> UNDETERMINED: PASS
+E. compatible 3.14 interval [1,8] vs <10 -> SATISFIED: PASS
+F. unauthorized resolution blocked and scoped owner resolution allowed: PASS
+
+== E4 CORRECTIVE RUN 4: ALL CORRECTED SCENARIOS PASS (A=P, B=P, B2=P, C=P, D=P, E=P, F=P) ==
+Run 4 retracts the PV-duplicate inference and the 2,455 kWh discrepancy. It is a corrective validation against known component witnesses, not an independent discovery.

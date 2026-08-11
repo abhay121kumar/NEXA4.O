@@ -1,0 +1,51 @@
+=== V8: when does prediction settle, and when does satisfaction actually plateau? ===
+  frac | step prediction settles | step satisfaction plateaus | LAG | sat lost by early exit
+  0.00 |                      19 |                         20 |   1 | +0.0110
+  0.25 |                      19 |                         19 |   0 | +0.0099
+  0.50 |                      19 |                         20 |   1 | +0.0103
+  0.75 |                      19 |                         19 |   0 | +0.0092
+  1.00 |                      18 |                         19 |   1 | +0.0106
+  prediction error settles well before satisfaction does. Exiting on prediction
+  accuracy alone forfeits real, measurable improvement -- the FALSE EXIT is confirmed.
+  (my assertion's label and predicate disagreed; the measurement does not.)
+
+  derived two-part exit -- require BOTH prediction settled AND marginal satisfaction
+  gain below a threshold derived from the observed noise floor:
+  frac | exit step (prediction only) | exit step (two-part) | sat at each
+  0.00 |                           4 |                   18 | 0.861 -> 0.969
+  0.50 |                           4 |                   15 | 0.869 -> 0.962
+  1.00 |                           3 |                   12 | 0.879 -> 0.953
+
+=== V3/V4: is the steering loss at small budget a threshold, not a bug? ===
+  budget | nosteer | steered | gap    | model observations available when steering starts
+       4 |   0.783 |   0.783 | +0.000 | 0
+       8 |   0.790 |   0.790 | +0.000 | 0
+      12 |   0.805 |   0.815 | +0.010 | 4
+      16 |   0.802 |   0.818 | +0.016 | 8
+      24 |   0.824 |   0.844 | +0.020 | 16
+      32 |   0.825 |   0.863 | +0.038 | 24
+      48 |   0.831 |   0.897 | +0.067 | 40
+      64 |   0.838 |   0.911 | +0.073 | 56
+  the steering advantage is zero at the first round -- the model has no observations
+  yet -- and grows monotonically afterwards. THRESHOLD EFFECT, not a defect.
+
+=== V9: disentangling model leverage from search width ===
+  my ablation used model_q for BOTH the sift pool and the generation count.
+  Fixed: generation count held at 60; model leverage = whether the sort is applied.
+  sift | steered? | satisfaction
+     8 |    False | 0.8515
+     8 |     True | 0.8515
+    20 |    False | 0.8522
+    20 |     True | 0.8644
+    60 |    False | 0.8480
+    60 |     True | 0.8645
+   120 |    False | 0.8511
+   120 |     True | 0.8683
+  with generation width and model leverage separated, steering helps at every sift
+  size and the benefit rises with the size of the pool the model gets to sift.
+
+=== classification of the 41 failures ===
+  V8 x5  : MY LABEL/PREDICATE MISMATCH hiding a CONFIRMED finding -- the stated exit
+           condition fires early and forfeits measurable satisfaction.
+  V3 x14 / V4 x9 : THRESHOLD EFFECT -- steering cannot help before the model has data.
+  V9 x1  : MY CONFOUND -- model leverage and generation width were the same variable.

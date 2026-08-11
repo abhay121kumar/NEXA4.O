@@ -1,0 +1,200 @@
+{
+  "authoritative_regression": {
+    "date": "2026-08-08",
+    "interpretation": "All seven bounded verdicts reproduced only if every row passes; no global claim follows.",
+    "overall_pass": true,
+    "results": [
+      {
+        "elapsed_ms": 574.919,
+        "exit_code": 0,
+        "experiment": "E1",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "4f9726e1981f1a7eaa3b71a6754869d4b849aad0b3ef9d568110f3cf851604fd",
+        "output_sha256_after": "4f9726e1981f1a7eaa3b71a6754869d4b849aad0b3ef9d568110f3cf851604fd",
+        "output_sha256_before": "4f9726e1981f1a7eaa3b71a6754869d4b849aad0b3ef9d568110f3cf851604fd",
+        "pass": true,
+        "script_expected_sha256": "c905780d719b86fa8133098b56128c4577128111dc86d4056083997375b9f02d",
+        "script_sha256_after": "c905780d719b86fa8133098b56128c4577128111dc86d4056083997375b9f02d",
+        "script_sha256_before": "c905780d719b86fa8133098b56128c4577128111dc86d4056083997375b9f02d",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 11,
+        "stdout_sha256": "3990b14f8fcda31d39f79d2b67684b0d9f80f29974bb4821dbf54b40014f1f3d"
+      },
+      {
+        "elapsed_ms": 114.683,
+        "exit_code": 0,
+        "experiment": "E2",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "277d4eb2bb065696194327d8bb1b5cf79302fad7c0e492220e7200a20d248e31",
+        "output_sha256_after": "277d4eb2bb065696194327d8bb1b5cf79302fad7c0e492220e7200a20d248e31",
+        "output_sha256_before": "277d4eb2bb065696194327d8bb1b5cf79302fad7c0e492220e7200a20d248e31",
+        "pass": true,
+        "script_expected_sha256": "b52d1ef12b5889c862cffac38ebe3e11a944905fdfc784c50864da8e3d3413bb",
+        "script_sha256_after": "b52d1ef12b5889c862cffac38ebe3e11a944905fdfc784c50864da8e3d3413bb",
+        "script_sha256_before": "b52d1ef12b5889c862cffac38ebe3e11a944905fdfc784c50864da8e3d3413bb",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 10,
+        "stdout_sha256": "b4d376cc25e3849086a1660b7a1d0ca9ca9766a0e182e60d2a7b7f751d514967"
+      },
+      {
+        "elapsed_ms": 93.931,
+        "exit_code": 0,
+        "experiment": "E3",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "571fde8b3022056610cb109d7077acdd4dffee7970e0526ff3ea264ca4c39537",
+        "output_sha256_after": "571fde8b3022056610cb109d7077acdd4dffee7970e0526ff3ea264ca4c39537",
+        "output_sha256_before": "571fde8b3022056610cb109d7077acdd4dffee7970e0526ff3ea264ca4c39537",
+        "pass": true,
+        "script_expected_sha256": "185ca0c1d9329f3ffa4a4fb43ed2b8efa6caf17a0cd06c14133d55428c29cf0e",
+        "script_sha256_after": "185ca0c1d9329f3ffa4a4fb43ed2b8efa6caf17a0cd06c14133d55428c29cf0e",
+        "script_sha256_before": "185ca0c1d9329f3ffa4a4fb43ed2b8efa6caf17a0cd06c14133d55428c29cf0e",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 7,
+        "stdout_sha256": "4f98fa7663fc99cea5c273b66d4afbdb9ed13b339cb8995ba0feb646dc194013"
+      },
+      {
+        "elapsed_ms": 1776.057,
+        "exit_code": 0,
+        "experiment": "E4",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "a16c66096c0ac0f6b4294fc0ebef7056487ea0cc0ee69b4aec2cf86fa5a4bfb1",
+        "output_sha256_after": "a16c66096c0ac0f6b4294fc0ebef7056487ea0cc0ee69b4aec2cf86fa5a4bfb1",
+        "output_sha256_before": "a16c66096c0ac0f6b4294fc0ebef7056487ea0cc0ee69b4aec2cf86fa5a4bfb1",
+        "pass": true,
+        "script_expected_sha256": "33952aaaa9708d9b5b35098824dcc1eabb0c6038384061fcf335bc37eb31a388",
+        "script_sha256_after": "33952aaaa9708d9b5b35098824dcc1eabb0c6038384061fcf335bc37eb31a388",
+        "script_sha256_before": "33952aaaa9708d9b5b35098824dcc1eabb0c6038384061fcf335bc37eb31a388",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 15,
+        "stdout_sha256": "66d5bb722b25a7bbddc2679d3958a198fe3c7d2de80d35e4af21198d86237d90"
+      },
+      {
+        "elapsed_ms": 223.452,
+        "exit_code": 0,
+        "experiment": "E5",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "edd7c53cfa895912ad91895463fa8ff4334d29c2b507632d3bf2eaa1930c990e",
+        "output_sha256_after": "edd7c53cfa895912ad91895463fa8ff4334d29c2b507632d3bf2eaa1930c990e",
+        "output_sha256_before": "edd7c53cfa895912ad91895463fa8ff4334d29c2b507632d3bf2eaa1930c990e",
+        "pass": true,
+        "script_expected_sha256": "010ca1c1140cbe13f1297a1c9e29d176e7c3ecfd6c9178ab0d19ab6c65d89739",
+        "script_sha256_after": "010ca1c1140cbe13f1297a1c9e29d176e7c3ecfd6c9178ab0d19ab6c65d89739",
+        "script_sha256_before": "010ca1c1140cbe13f1297a1c9e29d176e7c3ecfd6c9178ab0d19ab6c65d89739",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 8,
+        "stdout_sha256": "0cad37dd55e091dd103ce636b05c96a308a347236e64a17409eefba52e087bbb"
+      },
+      {
+        "elapsed_ms": 104.255,
+        "exit_code": 0,
+        "experiment": "E6",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "d75a113a9113c445781e77129ae12e76d5b6ce84ff28768bca984cbebb628e10",
+        "output_sha256_after": "d75a113a9113c445781e77129ae12e76d5b6ce84ff28768bca984cbebb628e10",
+        "output_sha256_before": "d75a113a9113c445781e77129ae12e76d5b6ce84ff28768bca984cbebb628e10",
+        "pass": true,
+        "script_expected_sha256": "e1e09f3170ae87184a9804736fc7c115fbec804b8f0b0a6a26ed08df80fc5f23",
+        "script_sha256_after": "e1e09f3170ae87184a9804736fc7c115fbec804b8f0b0a6a26ed08df80fc5f23",
+        "script_sha256_before": "e1e09f3170ae87184a9804736fc7c115fbec804b8f0b0a6a26ed08df80fc5f23",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 9,
+        "stdout_sha256": "f0dbdd96163e290a5727d8041b6ceafc6f7738b79b8726c374acb8e5dbdf2eba"
+      },
+      {
+        "elapsed_ms": 1887.713,
+        "exit_code": 0,
+        "experiment": "E7",
+        "historical_output_byte_identical": true,
+        "output_expected_sha256": "0c51b4225112dad65d8468285ce81776571cff2edcedee93e0c93eb8777c0ce9",
+        "output_sha256_after": "0c51b4225112dad65d8468285ce81776571cff2edcedee93e0c93eb8777c0ce9",
+        "output_sha256_before": "0c51b4225112dad65d8468285ce81776571cff2edcedee93e0c93eb8777c0ce9",
+        "pass": true,
+        "script_expected_sha256": "cfbfe57f0d8e44fb2b9ecabe3c6a278174b6b5fc1346d92049e146410f73404f",
+        "script_sha256_after": "cfbfe57f0d8e44fb2b9ecabe3c6a278174b6b5fc1346d92049e146410f73404f",
+        "script_sha256_before": "cfbfe57f0d8e44fb2b9ecabe3c6a278174b6b5fc1346d92049e146410f73404f",
+        "stderr_line_count": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_line_count": 7,
+        "stdout_sha256": "fe085b247f4d60fd880c0a48c354da7414ead6e311c9535374574a41b62cf7cb"
+      }
+    ],
+    "suite": "stage4-authoritative-regression-rerun"
+  },
+  "bounded_interpretation": "This package records that the frozen synthetic and source-bounded checks executed as specified and that the seven authoritative experiments still reproduce their approved outputs byte for byte. It establishes no human, product, certification or world claim. Stage 4 remains open.",
+  "hash_checks": [
+    {
+      "actual_sha256": "8AB214E08D16F2800D478C937C4BF1B3D1DEF35EB2176C83E5C57C49794E13C5",
+      "expected_sha256": "8AB214E08D16F2800D478C937C4BF1B3D1DEF35EB2176C83E5C57C49794E13C5",
+      "group": "frozen-specification",
+      "match": true,
+      "path": "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-SPEC-v1.0.md"
+    },
+    {
+      "actual_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+      "expected_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+      "group": "retained-source",
+      "match": true,
+      "path": "evidence/stage-4/aircraft-engine-stress/nasa-thrust-equation-2026-08-08.html"
+    },
+    {
+      "actual_sha256": "969FEBC652CA08960E8979F0BF3C14C6326D71D510348C2054DDDBA18AE0062A",
+      "expected_sha256": "969FEBC652CA08960E8979F0BF3C14C6326D71D510348C2054DDDBA18AE0062A",
+      "group": "retained-source",
+      "match": true,
+      "path": "evidence/stage-4/engine-probe/ad-2018-09-10_fr-2018-09338_pub2018-05-02.txt"
+    },
+    {
+      "actual_sha256": "89D35A22F471A5780CA33B6A975D67731F377CDB547E1C0C1C959F99E2734757",
+      "expected_sha256": "89D35A22F471A5780CA33B6A975D67731F377CDB547E1C0C1C959F99E2734757",
+      "group": "retained-source",
+      "match": true,
+      "path": "evidence/stage-4/engine-probe/ad-2018-10-11_fr-2018-10657_pub2018-05-17.txt"
+    },
+    {
+      "actual_sha256": "8DCF552C8529C751026665A18208B4A7A8B4916BDE28154D89665D176147BAE9",
+      "expected_sha256": "8DCF552C8529C751026665A18208B4A7A8B4916BDE28154D89665D176147BAE9",
+      "group": "custody-reference",
+      "match": true,
+      "path": "docs/design/STAGE-3-SUPPLEMENTAL-LEARNING-CANDIDATES.md"
+    },
+    {
+      "actual_sha256": "BF8A78D78AE442FA6C1CF23B81780F352A6C382882C38298A9CFE483CA7CD9F3",
+      "expected_sha256": "BF8A78D78AE442FA6C1CF23B81780F352A6C382882C38298A9CFE483CA7CD9F3",
+      "group": "custody-reference",
+      "match": true,
+      "path": "docs/experiments/runs/CROSS-STAGE-LEARNING-GAP-AUDIT-v1.md"
+    }
+  ],
+  "implementation_sha256": {
+    "experiments/supp_impl_v1.py": "6E2F088283150BAA4C9A808339E6E8E3EF52447FF2358495544157A486361480",
+    "experiments/supp_oracle_v1.py": "0C8155C1E8829D9E9C5057F4F33BBA67503C9E69515CFB9E9F0B68DABD577C78",
+    "experiments/supp_run_v1.py": "CDE47CE87E931A41E7877BCF2076821DC9031C0930CD69DDE4B3C846526C865F",
+    "experiments/supp_suite_v1.py": "C4F6ACBEEF6B56168D3A98FCBC4EE33180BC544E9A5ABEB1F1E4EDDFC722AA6D"
+  },
+  "raw_output_path": "docs/experiments/runs/SUPP-RUN-1-output.txt",
+  "raw_output_sha256": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292",
+  "reason": "every frozen scenario and mandatory mutation behaved as specified",
+  "run_verdict": "pass",
+  "specification": "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-SPEC-v1.0.md",
+  "suite": "stage4-corrective-supplemental-v1.0",
+  "suite_exit_code": 0,
+  "suite_failed_ids": [],
+  "suite_totals": {
+    "failed": 0,
+    "passed": 99,
+    "rows": 99
+  },
+  "two_run_determinism": {
+    "byte_identical": true,
+    "declared_runtime_metadata_excluded": [],
+    "first_sha256": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292",
+    "runs": 2,
+    "second_sha256": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292"
+  }
+}

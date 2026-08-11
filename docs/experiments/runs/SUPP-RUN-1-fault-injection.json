@@ -1,0 +1,147 @@
+﻿{
+  "audit": "supplemental-suite-fault-injection",
+  "faults_detected": 12,
+  "faults_injected": 12,
+  "findings": [
+    {
+      "detected": true,
+      "fault": "projection ignores known-at (record time)",
+      "patched": "project_state",
+      "raised": null,
+      "rows_turned_red": [
+        "E5.1.P1-mid-september-known-oct-2",
+        "E5.1.P2-oct-1-0030-known-oct-2",
+        "E5.1.P5-unqualified",
+        "E5.2"
+      ],
+      "watched_rows": 9
+    },
+    {
+      "detected": true,
+      "fault": "missing sample reported as absent",
+      "patched": "resolve_presence",
+      "raised": null,
+      "rows_turned_red": [
+        "E3.2.explicit-removal",
+        "E3.2.measured-zero",
+        "E3.2.missing-sample",
+        "E3.2.unloaded-partition",
+        "E3.2.unobserved-interval"
+      ],
+      "watched_rows": 7
+    },
+    {
+      "detected": true,
+      "fault": "interval classifier returns a single relation",
+      "patched": "interval_relation",
+      "raised": null,
+      "rows_turned_red": [
+        "E5.5",
+        "E5.7"
+      ],
+      "watched_rows": 3
+    },
+    {
+      "detected": true,
+      "fault": "capability drops the pressure-area term",
+      "patched": "execute_capability",
+      "raised": null,
+      "rows_turned_red": [
+        "E7.2.pressure-area",
+        "E7.3",
+        "E7.4"
+      ],
+      "watched_rows": 5
+    },
+    {
+      "detected": true,
+      "fault": "uncertainty propagation discards covariance",
+      "patched": "propagate_uncertainty",
+      "raised": null,
+      "rows_turned_red": [
+        "E7.8"
+      ],
+      "watched_rows": 1
+    },
+    {
+      "detected": true,
+      "fault": "applicability returns a constant verdict",
+      "patched": "evaluate_applicability",
+      "raised": null,
+      "rows_turned_red": [
+        "E4.1.AD-S1",
+        "E4.1.AD-S2",
+        "E4.1.AD-S4",
+        "E4.1.AD-S5"
+      ],
+      "watched_rows": 5
+    },
+    {
+      "detected": true,
+      "fault": "evidence custody permits any promotion",
+      "patched": "attempt_reclassify",
+      "raised": null,
+      "rows_turned_red": [
+        "E1.4"
+      ],
+      "watched_rows": 1
+    },
+    {
+      "detected": true,
+      "fault": "bounded display declares itself complete",
+      "patched": "project_obligations",
+      "raised": null,
+      "rows_turned_red": [
+        "E1.8"
+      ],
+      "watched_rows": 1
+    },
+    {
+      "detected": true,
+      "fault": "credit copies the earlier verdict",
+      "patched": "evaluate_credit",
+      "raised": null,
+      "rows_turned_red": [
+        "E5.9"
+      ],
+      "watched_rows": 2
+    },
+    {
+      "detected": true,
+      "fault": "release evaluation is a constant",
+      "patched": "evaluate_assembly_release",
+      "raised": null,
+      "rows_turned_red": [
+        "E2.1",
+        "E2.2",
+        "E2.3"
+      ],
+      "watched_rows": 3
+    },
+    {
+      "detected": true,
+      "fault": "W resolves an undeclared operation and writes state",
+      "patched": "resolve_w",
+      "raised": null,
+      "rows_turned_red": [
+        "E1.7"
+      ],
+      "watched_rows": 1
+    },
+    {
+      "detected": true,
+      "fault": "normative evaluation collapses to one verdict",
+      "patched": "evaluate_normative",
+      "raised": null,
+      "rows_turned_red": [
+        "E4.3",
+        "E4.4",
+        "E4.5"
+      ],
+      "watched_rows": 3
+    }
+  ],
+  "interpretation": "Each row shows which assertions turned red once a specific production function was broken. An undetected fault marks an assertion gap in the suite, not a property of the design.",
+  "question": "would the suite turn red if the production module were wrong?",
+  "undetected_faults": []
+}

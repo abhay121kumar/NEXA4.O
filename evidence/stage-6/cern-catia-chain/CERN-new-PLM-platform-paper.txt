@@ -1,0 +1,208 @@
+                         14th International Particle Accelerator Conference,Venice, Italy  JACoW Publishing
+
+ISBN: 978-3-95450-231-8                                ISSN: 2673-5490                     doi: 10.18429/JACoW-IPAC2023-THPA187
+
+   A NEW PRODUCT LIFECYCLE MANAGEMENT PLATFORM                                                                                   Content from this work may be used under the terms of the CC BY 4.0 licence (� 2022). Any distribution of this work must maintain attribution to the author(s), title of the work, publisher, and DOI.
+      FOR CERN'S ACCELERATOR COMPLEX AND BEYOND
+
+P.-O. Friman, J. De Jonghe, K. Krol, A. Ortiz, D. Widegren, CERN, Geneva, Switzerland
+
+Abstract                                                       system (SmarTeam), and all the official 2D drawings, in-
+                                                               dependent of CAD tool, were stored in CERN's Drawing
+  Particle accelerator projects are complex, and CERN's        Directory (CDD). After the vendor announcement of
+current engineering tools already manage millions of doc-      SmarTeam being discontinued, it was decided to launch a
+uments that follow various Lifecycles and Workflows. Fu-       PLM project. The scope of the initial implementation is to
+ture projects will push size and complexity to yet higher      replace both SmarTeam and CDD, improve support for
+levels, in addition to increased collaboration with external   multiple CAD tools, and allow for extending PLM plat-
+partners. As reliable data is critical for success of complex  form use at CERN and with collaborating institutes.
+system design, CERN is now implementing a new PLM
+(Product Lifecycle Management) platform that outper-             A commercial product, ARAS Innovator, was selected to
+forms previous disparate design data management systems        build the new PLM platform. It provides an extensible ar-
+in several aspects: Consolidation of legacy data in a con-     chitecture, and it allows for all CERN partners to access
+sistent data model; Federation of data from different sys-     and actively collaborate on projects. It is accessible
+tems and external partners in a common structure; Pro-         through a web interface protected by the CERN's Single
+cesses with flexible Workflows and Lifecycles; Integration     Sign On (SSO). Any user with a CERN account can access
+with Simulation, Manufacturing, Maintenance, and other         the PLM from anywhere using a web browser. There are
+services dealing with design and product data. The over-       advanced visualisation capabilities to explore 3D model di-
+arching goal for the new PLM platform is to act as a cata-     rectly in the browser, as well as navigating through its links
+lyser for improved quality and traceability of data (often     and associated data in a unified platform, are important ad-
+known as the "Digital Thread") and to serve as the founda-     vantages.
+tion for Digital Twins of current and future accelerators
+with the aim to drastically reduce development times as                           DATA MODEL
+well as operation and maintenance cost.
+                                                                 When designing the data model in the new PLM, busi-
+                  BACKGROUND                                   ness processes of different units and services at CERN
+                                                               were studied and the new data model was elaborated with
+  CERN is currently in the process of replacing two data       a few key principles in mind:
+management systems with a new PLM platform. The sys-
+tems host around 2.5 million CAD objects representing the        � Future proof and extensible to allow additional use
+designs and drawings of its accelerators, services, infra-          cases.
+structure, and most of the experiments.
+                                                                 � Generic to favour unified processes over specific
+  Some of the core goals of a PLM is to provide means of            ones.
+storing information, managing, and safeguarding product
+data in a collaborative environment and to assure that any       � Following industry and international standards to
+applied changes are traced and follow the defined change            ease terminology and foster understanding inside
+management rules for the stored information. Typical                CERN as well as external collaborators.
+needs are to store, find, and explore design, production, and
+installation information.                                        The core object types are typical to most PLM systems,
+                                                               being Parts, CAD Documents, and Documents. Folder
+  CERN has a long history of management of accelerator         objects were added to allow for organising information in
+designs and there are still drawings of equipment dating       independent structures. The folders have proven an appre-
+back from the mid-20th century in the current systems.         ciated concept to organise data in the past.
+Over time, several disparate engineering data management
+systems emerged with disconnected data stores and heter-         The data model is thus organized with a Part centric
+ogenous engineering processes as a result. Connecting the      perspective. The Part represents a system, an equipment, or
+data of the different legacy systems has proven to be diffi-   a component of the equipment. A Part that is composed of
+cult and error prone, often requiring manual correction.       other elements has a Part structure, also called Bill of Ma-
+                                                               terials (BOM) (see Fig. 1). Information to define and de-
+  To support the increasing size and complexity of future      scribe a Part are attached to the Part in form of Documents
+accelerator projects, it became clear that the PLM land-       and CAD models are attached to the Part as CAD Docu-
+scape had to be both simplified and improved. All the me-      ments. These objects are versioned in order to track a Part's
+chanical CAD designs from the main mechanical CAD              definition over time. This allows for managing change of
+tools were stored in a dedicated CAD data management           components and systems. The design data is then used for
+                                                               manufacturing and the produced assets are represented in a
+___________________________________________                    maintenance management system where the asset links
+                                                               back to the specific version of the Part corresponding to the
+ Per-Olof.Friman@cern.ch                                       design data used for its production.
+
+THPA: Thursday Poster Session: THPA                                                        THPA187
+MC7.T31: Subsystems, Technology and Components, Other                                            4403
+                                                                                                                                                                                                                                    14th International Particle Accelerator Conference,Venice, Italy  JACoW Publishing
+
+                                                                                                                                                                                                        ISBN: 978-3-95450-231-8     ISSN: 2673-5490                                                   doi: 10.18429/JACoW-IPAC2023-THPA187
+
+                                                                                                                                                                                                                                 _                                    The Lifecycle states are defined as a fixed set of generic
+
+                                                                                                                                                                                                                                                                      states based on industry and ISO standards. The workflow
+
+                                                                                                                                                                                                                                                                      results are visible on the affected objects, removing the
+
+                                                                                                                                                                                                                                                                      need to use dedicated Lifecycle states for each process.
+
+Content from this work may be used under the terms of the CC BY 4.0 licence (� 2022). Any distribution of this work must maintain attribution to the author(s), title of the work, publisher, and DOI.                                                                Changes and quality procedures can be managed using the
+
+                                                                                                                                                                                                                                                                      workflows that keep the history of the change (see Fig. 4).
+
+                                                                                                                                                                                                        Figure 1: Part and Bill of Materials information as dis-      Figure 4: Change Item with affected objects and history re-
+                                                                                                                                                                                                        played on a drawing.                                          port.
+
+                                                                                                                                                                                                          Flexible role-based access rights are allowing for collab-                AUTHORING TOOLS
+                                                                                                                                                                                                        oration and allow projects to adapt them to their needs. Ac-
+                                                                                                                                                                                                        cess for collaborating partners can be defined for the re-      While SmarTeam was tightly integrated with CERN's
+                                                                                                                                                                                                        spective projects. The default access rights are configured   main mechanical CAD tool CATIA, the only support for
+                                                                                                                                                                                                        to encourage transparency of information and minimizing       other CAD tools was for uploading 2D drawings for ap-
+                                                                                                                                                                                                        overhead.                                                     proval in CDD.
+
+                                                                                                                                                                                                             WORKFLOWS AND LIFECYCLES                                   In contrast, the PLM allows for collaborating on projects
+                                                                                                                                                                                                                                                                      independent of the CAD tool used. Viewable files such as
+                                                                                                                                                                                                          The validation and consolidation processes of diverse       PDF and 3D viewable are generated for most file formats
+                                                                                                                                                                                                        services were analysed. With flexibility and simplicity as    in order to display them in the common viewer available in
+                                                                                                                                                                                                        cornerstone, this resulted in a simple Lifecycle with a lim-  the PLM platform.
+                                                                                                                                                                                                        ited set of statuses (see Fig. 2) in combination with dedi-
+                                                                                                                                                                                                        cated workflows for the different processes (see Fig. 3).       By extending the data management support to more
+                                                                                                                                                                                                                                                                      CAD and other authoring tools, the users of these tools can
+                                                                                                                                                                                                                        Figure 2: The Lifecycle states.               profit from collaborating across disciplines on a central
+                                                                                                                                                                                                                                                                      product structure (BOM). This can include authoring tools
+                                                                                                                                                                                                        Figure 3: Example with Design Verification Workflow           for mechanical and electronic design, manufacturing, sim-
+                                                                                                                                                                                                        map and lifecycle state changes.                              ulation, as well as tools for system modelling.
+
+                                                                                                                                                                                                                                                                        Simple connectors were developed for the main CAD
+                                                                                                                                                                                                                                                                      tools at CERN to ease and unify the CAD data management
+                                                                                                                                                                                                                                                                      and enforce equal quality constraints across the tools. This
+                                                                                                                                                                                                                                                                      also includes tools to draw the CERN drawing title blocks,
+                                                                                                                                                                                                                                                                      and parts list on the drawings with data taken directly from
+                                                                                                                                                                                                                                                                      the PLM to assure its correctness. Hence multiple inter-
+                                                                                                                                                                                                                                                                      faces are offered to the engineers to interact with the PLM
+                                                                                                                                                                                                                                                                      in addition to the web interface [1]:
+
+                                                                                                                                                                                                                                                                        � A dedicated CATIA connector deeply integrated with
+                                                                                                                                                                                                                                                                           CATIA.
+
+                                                                                                                                                                                                                                                                        � MultiCAD connectors for simple but uniform access
+                                                                                                                                                                                                                                                                           to PLM from several CAD tools (AutoCAD, Revit,
+                                                                                                                                                                                                                                                                           Inventor, BricsCAD and more).
+
+                                                                                                                                                                                                                                                                        � Batch import tools to import large sets of data (e.g.,
+                                                                                                                                                                                                                                                                           coming from external supplier) with verification of
+                                                                                                                                                                                                                                                                           business rules are also available.
+
+                                                                                                                                                                                                                                                                                  FEDERATION OF DATA
+
+                                                                                                                                                                                                                                                                        Currently, not all data is managed in the PLM but in
+                                                                                                                                                                                                                                                                      other informatics systems. To build one common entry
+                                                                                                                                                                                                                                                                      point for all engineering use cases, the PLM allows to con-
+                                                                                                                                                                                                                                                                      nect to other systems in an efficient manner, allowing for
+
+                                                                                                                                                                                                        THPA187                                                                                  THPA: Thursday Poster Session: THPA
+                                                                                                                                                                                                        4404                                                          MC7.T31: Subsystems, Technology and Components, Other
+                         14th International Particle Accelerator Conference,Venice, Italy  JACoW Publishing
+
+ISBN: 978-3-95450-231-8                                ISSN: 2673-5490                     doi: 10.18429/JACoW-IPAC2023-THPA187
+
+searching and showing external information as well as           interactive and dynamic 3D navigation is being imple-            Content from this work may be used under the terms of the CC BY 4.0 licence (� 2022). Any distribution of this work must maintain attribution to the author(s), title of the work, publisher, and DOI.
+linking to related information from objects in the PLM. For     mented [2].
+example, until the legacy CAD data management and
+Drawing archive are completely phased out, the PLM is                    CONCLUSION & OUTLOOK
+connected to these legacy systems and allows searching
+and viewing the CAD models and drawings through the               CERN's new PLM platform allows for better collabora-
+PLM. CERN's Engineering Document Management Sys-                tion and improved data management by replacing two dis-
+tem (EDMS) is also connected, allowing to link to EDMS          parate legacy design data management tools with a unified
+Documents from the PLM. Drawing stored in the PLM are           system and data model. The conditions for data consistency
+made available in EDMS to support existing use cases.           and quality are improved. A major challenge for the data
+                                                                migration is the varying data quality in the legacy systems
+          MIGRATION & ROLL-OUT                                  (some accelerators are more than 60 years old). However,
+                                                                this data quality work is a valuable investment for the fu-
+  The designs of the current accelerator complex at CERN        ture.
+are stored in SmarTeam and CDD. Hence, a migration
+pipeline was built that merges the data from these legacy         In the fields of CAD data management, the increased
+systems into one coherent Part centric data model in the        support for several CAD tools is already appreciated by
+PLM. The versions and audit data of the drawing approvals       AutoCAD and Revit users and the MultiCAD connector is
+of CDD are used to reconstruct the history of the Part. As      planned to be extended to support more tools (e.g.,
+such, the migrated Parts are versioned based on the histor-     BricsCAD as well as ECAD and possible simulation tools
+ical data despite no Part versions existing in the legacy sys-  in the future).
+tems. As a result, migrated data looks like and behaves the
+same as new data created directly in the new system. It also      The integration with EDMS will be enhanced and engi-
+allows to reconstruct data links that were not persisted in     neering data processes, such as accelerator hardware base-
+the legacy systems.                                             lines (that are closely related to Parts and BOMs) currently
+                                                                in EDMS, will be unified in the PLM. Support for addi-
+  The migration is incremental where pre-migrated data          tional engineering processes such as Accelerator Configu-
+becomes available read-only in the new PLM. It's possible       ration Management will also be added.
+to continue to work on new versions in the legacy systems
+during the pre-migration and then migrate those as new            Integration with CERN's Asset and Maintenance Man-
+versions in the new PLM. When the ownership of a dataset        agement will be done once the move of the CAD data man-
+is switched to the new PLM, modifications get blocked in        agement phase is completed. An integration with CERN's
+the legacy systems. This approach allows for a successive       Fabrication Job Management System is also planned to al-
+transition, minimising the risk of disrupting the ongoing       low closing the loop from Design to Maintenance via the
+work of the users of the system.                                production of the Assets.
+
+  The roll-out of the PLM is done in steps, first step was        By extending the use of the PLM, the data also becomes
+to allow search, navigation, and viewing of SmarTeam and        available across services. This, in turn, enables accelerator
+CDD data, then users of AutoCAD were moved on to the            design and upgrade projects to increase efficiency by col-
+platform (followed by Revit and Inventor). The following        laborating on up-to-date data across disciplines, and in do-
+steps are then to move all CDD use cases which includes         ing so manage change and lower the risk for errors (and
+running Design Verification Workflows on any design data        thus cost and time). Further, with a unified up-to-date data
+in the PLM before finally moving the CAD designers from         set describing an accelerator complex, new possibilities
+SmarTeam.                                                       such as building dynamic digital twins become possible.
+
+                 DIGITAL TWINS                                                     REFERENCES
+
+  A Digital Twin is the concept of a digital representation     [1] K. Krol, P. O. Friman, and D. Widegren, "CERN's New PLM
+of an equipment or a system that allows for exploring and           Platform & Consolidation of Legacy Tools: What's New and
+simulating events and changes without changing or access-           What's Next?", Rep. CERN-ACC-NOTE-2022-0031, Oct.
+ing the real objects. At CERN this also includes important          2022, https://cds.cern.ch/record/2841946
+advantages such as preparing interventions in restricted ar-
+eas and planning future upgrades.                               [2] J. De Jonghe, "Visualizing and Exploring CAD Data in 3D,
+                                                                    Virtual Reality and Digital Twins", Rep. CERN-ACC-
+  The introduction of a new PLM will additionally provide           NOTE-2022-0075, Oct. 2022,
+an information platform of managed and structured engi-
+neering data that can serve as foundation for future Digital         https://cds.cern.ch/record/2843317
+Twins. Building a Digital Twin on connected, structured,
+and controlled engineering data will not only be more effi-
+cient, but it will also allow keeping it up to date with the
+continuous evolution. A framework to visualize CERN's
+accelerators with connected data from other systems in an
+
+THPA: Thursday Poster Session: THPA                                                        THPA187
+MC7.T31: Subsystems, Technology and Components, Other                                            4405
+

@@ -1,0 +1,83 @@
+LOOP SUITE -- single submission
+measurements complete in 85.7 s
+assertions defined: 218 (grid-generated)
+
+==============================================================================
+VERDICT
+==============================================================================
+RETRO oracle access inflates results                              15/   15 PASS
+V1 loop beats pipeline with an unwritten judge                    39/   48 *** FAIL ***
+      FAILED V1-0009 : d=4 frac=0.75 b=8
+      FAILED V1-0013 : d=4 frac=1.00 b=8
+      FAILED V1-0025 : d=8 frac=0.75 b=8
+      FAILED V1-0029 : d=8 frac=1.00 b=8
+      FAILED V1-0030 : d=8 frac=1.00 b=16
+      FAILED V1-0037 : d=12 frac=0.50 b=8
+      ... and 3 more
+V2 control: fully written judge -> pipeline competitive           11/   12 *** FAIL ***
+      FAILED V2-0008 : d=8 b=64
+V3 steering beats separated-but-unsteered                         44/   60 *** FAIL ***
+      FAILED V3-0001 : d=4 frac=0.00 b=8
+      FAILED V3-0005 : d=4 frac=0.25 b=8
+      FAILED V3-0009 : d=4 frac=0.50 b=8
+      FAILED V3-0013 : d=4 frac=0.75 b=8
+      FAILED V3-0017 : d=4 frac=1.00 b=8
+      FAILED V3-0021 : d=8 frac=0.00 b=8
+      ... and 10 more
+V4 separated+steered beats the conflated single machine           51/   60 *** FAIL ***
+      FAILED V4-0013 : d=4 frac=0.75 b=8
+      FAILED V4-0017 : d=4 frac=1.00 b=8
+      FAILED V4-0018 : d=4 frac=1.00 b=16
+      FAILED V4-0033 : d=8 frac=0.75 b=8
+      FAILED V4-0037 : d=8 frac=1.00 b=8
+      FAILED V4-0038 : d=8 frac=1.00 b=16
+      ... and 3 more
+V5 control: architectures differ                                   1/    1 PASS
+V6 reusing verdicts beats discarding them                          5/    5 PASS
+V7 prediction error falls over the loop                            5/    5 PASS
+V8 prediction accuracy alone is NOT a sufficient exit              0/    5 *** FAIL ***
+      FAILED V8-0001 : frac=0.00 settled=True improving=True
+      FAILED V8-0002 : frac=0.25 settled=True improving=True
+      FAILED V8-0003 : frac=0.50 settled=True improving=True
+      FAILED V8-0004 : frac=0.75 settled=True improving=True
+      FAILED V8-0005 : frac=1.00 settled=True improving=True
+V9 model leverage improves the outcome                             2/    3 *** FAIL ***
+      FAILED V9-0001 : search=2 span=-0.0211
+V9b outcome is more sensitive to the model than to search width     4/    4 PASS
+
+TOTAL: 177/218 cases passed
+SUBMISSION RESULT: REJECTED (41 failing)
+
+--- measurements (no interpretation) ---
+architectures at d=8, budget=32 (satisfaction):
+  unwritten | pipeline | conflated | sep_nosteer | sep_steered | oracle
+       0.00 |    0.775 |     0.830 |       0.826 |       0.859 | 0.999
+       0.25 |    0.799 |     0.843 |       0.817 |       0.861 | 0.999
+       0.50 |    0.818 |     0.855 |       0.829 |       0.874 | 0.999
+       0.75 |    0.833 |     0.860 |       0.823 |       0.868 | 0.999
+       1.00 |    0.869 |     0.874 |       0.845 |       0.879 | 0.999
+steering gap (steered - nosteer) by budget, d=8 frac=0.5:
+  b=8 +0.000, b=16 +0.026, b=32 +0.044, b=64 +0.081
+W2 reuse across 3 sessions (d=8):
+  frac=0.00 : reuse=0.867 discard=0.829 gap=+0.039
+  frac=0.25 : reuse=0.874 discard=0.834 gap=+0.040
+  frac=0.50 : reuse=0.881 discard=0.831 gap=+0.050
+  frac=0.75 : reuse=0.886 discard=0.848 gap=+0.038
+  frac=1.00 : reuse=0.895 discard=0.857 gap=+0.038
+W3 exit trajectory (d=8): step -> (prediction error, satisfaction)
+  frac=0.00 : s1(0.080,0.779) s4(0.052,0.858) s6(0.046,0.890) s8(0.043,0.910) s12(0.041,0.939)
+  frac=0.50 : s1(0.097,0.797) s4(0.049,0.870) s6(0.045,0.895) s8(0.043,0.916) s12(0.040,0.949)
+  frac=1.00 : s1(0.126,0.845) s4(0.044,0.893) s6(0.041,0.916) s8(0.041,0.932) s12(0.036,0.954)
+W5 sensitivity (satisfaction): rows=model leverage, cols=search width
+  model | sw=2  | sw=8  | sw=32
+      0 | 0.889 | 0.852 | 0.852
+     20 | 0.864 | 0.864 | 0.865
+     60 | 0.864 | 0.864 | 0.864
+    120 | 0.868 | 0.868 | 0.868
+RETRO oracle vs realistic at d=8, budget=32:
+  frac=0.00 : oracle=0.999 realistic=0.859 inflation=+0.139
+  frac=0.25 : oracle=0.999 realistic=0.861 inflation=+0.137
+  frac=0.50 : oracle=0.999 realistic=0.874 inflation=+0.125
+  frac=0.75 : oracle=0.999 realistic=0.868 inflation=+0.131
+  frac=1.00 : oracle=0.999 realistic=0.879 inflation=+0.120
+total wall time 85.7 s

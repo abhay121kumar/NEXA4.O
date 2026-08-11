@@ -1,0 +1,54 @@
+=== PHY-0: engine self-test (must pass before any physics claim) ===
+  [+] velocity - velocity accepted
+  [+] mdot * dV has dimension [M L T^-2] = force
+  [+] pressure * area has dimension force
+  [+] rejected as required: cannot subtract [CYCLE] and [T]
+  [+] rejected as required: max over mixed dimensions
+  [+] rejected as required: mdot*pressure is not a force
+
+=== PHY-1: dimensional homogeneity of the equation ===
+  momentum term  [M L T^-2]
+  pressure term  [M L T^-2]
+  both equal force [M L T^-2]: True
+  terms are addable: True -> PASS
+
+  negative control -- malformed variant mdot*(Ve-V0) + (pe-p0) [pressure, not force]:
+    rejected: cannot add [M L T^-2] and [M L^-1 T^-2] -> PASS
+
+=== PHY-2: uncertainty by three INDEPENDENT methods (must agree) ===
+  analytic  F = 33200.0000 N   u_c = 1315.8742 N
+  numeric   F = 33200.0000 N   u_c = 1315.8742 N
+  MonteCarlo F= 33197.0912 N   u_c = 1314.4029 N  (n=400,000)
+  |analytic-numeric|/analytic = 2.226e-11   |analytic-MC|/analytic = 1.118e-03
+  agreement (numeric<1e-6, MC<1%): PASS
+  expanded U(k=2) = 2631.748 N  ->  F = 33200.0 +/- 2631.7 N (95% coverage, normal assumption)
+
+  variance budget (which input dominates):
+    pe    1081600.0 N^2  ( 62.5% of variance)  u_i=800
+    p0    422500.0 N^2  ( 24.4% of variance)  u_i=500
+    Ve    129600.0 N^2  (  7.5% of variance)  u_i=2
+    mdot   65025.0 N^2  (  3.8% of variance)  u_i=1.5
+    V0     32400.0 N^2  (  1.9% of variance)  u_i=1
+    Ae       400.0 N^2  (  0.0% of variance)  u_i=0.01
+
+=== PHY-3: dropping the pressure term -- when is it an ERROR? ===
+  unmatched nozzle (pe=72000, p0=70000): full=33200.0 dropped=30600.0  error=2600.0 N (7.83%)
+  matched nozzle   (pe=p0=70000):        full=30600.0 dropped=30600.0  error=0.0 N
+  rule proven: omission is an ERROR only when pe != p0 (error 2600.0 N exceeds U=2631.7 N),
+  and is EXACTLY valid when pe == p0 -> FAIL
+  (a checker that always rejects the short form would be WRONG for a matched nozzle)
+
+=== PHY-4: the uncertainty is a function of ASSUMED input uncertainties ===
+  scale    u_c(N)     U95(N)   interval containing F
+   0.25x    328.969    657.937   [32542.1, 33857.9]
+   0.50x    657.937   1315.874   [31884.1, 34515.9]
+   1.00x   1315.874   2631.748   [30568.3, 35831.7]
+   2.00x   2631.748   5263.497   [27936.5, 38463.5]
+   4.00x   5263.497  10526.994   [22673.0, 43727.0]
+  -> the SAME equation and SAME measured values yield different intervals purely from
+     assumed input uncertainty. Therefore an uncertainty figure without its input
+     assumption record is not reproducible. PASS
+
+== PHY RESULT: FAILURES (PHY-0=P, PHY-1=P, PHY-1n=P, PHY-2=P, PHY-3=F, PHY-4=P) ==
+Bounded: one synthetic fixture, steady 1-D uniform-exit assumption, Gaussian independent
+inputs, no correlation terms. Not a real engine datasheet and not a certification result.

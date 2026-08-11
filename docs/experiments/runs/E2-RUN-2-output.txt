@@ -1,0 +1,8 @@
+C1 real porch record remains hard-satisfiable; preference tension -> TRADE-OFF: PASS
+C2 synthetic geometric counterfactual {porch leaves ~50% unshaded, require 100% unshaded}: unsat=True, drop-one=True -> PASS
+C3 40% unshaded control is satisfiable: PASS
+C4 CPython bounded governed-exception classification: PASS
+C5 S1 breadth input admissible=False -> FAIL
+
+== E2 CORRECTIVE RUN 2: CORE SCENARIOS PASS; FULL EXPERIMENT FAILS UNTIL P1 IS REBUILT ==
+No claim now equates 50% unshaded glazing with exactly 50% solar heat gain.

@@ -1,0 +1,8 @@
+A identity/history + six partitions=True; completeness=complete; omitted-coupling control detected=True: PASS
+B source sample states: Y1 missing/zero/populated=(8761, 0, 0); Y2=(89, 0, 8671): PASS
+C cycle-safe full traversal and honest one-hop boundary: PASS
+D concurrent revisions coexist and original remains: PASS
+E one of two stale causes cleared; record remains stale: PASS
+
+== E5 CORRECTIVE RUN 2: ALL CORRECTED SCENARIOS PASS (A=P, B=P, C=P, D=P, E=P) ==
+Scenario-bounded toy graph; the negative control proves the sensible-heat edge is actually required by the test.

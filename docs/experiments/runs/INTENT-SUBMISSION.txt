@@ -1,0 +1,61 @@
+INTENT SUITE -- single submission
+measurements complete in 0.7 s
+assertions defined: 1008
+
+==============================================================================
+VERDICT
+==============================================================================
+L1 addressable structure loses nothing                             5/    5 PASS
+L10 hardness is NOT changeable in place by the six verbs         342/  342 PASS
+L11 intent-space conflict resolution beats geometry-space          5/    5 PASS
+L11b the advantage grows with dimensionality                       1/    1 PASS
+L12 stated intent grows over the session                           4/    4 PASS
+L13 control: no growth when reactions are not recorded             5/    5 PASS
+L14 control: invisible tacit intent never surfaces                 1/    1 PASS
+L15 convergence plateaus below full latent intent                  1/    3 *** FAIL ***
+      FAILED L15-0002 : visibility=0.3
+      FAILED L15-0003 : visibility=0.6
+L16 built-in provenance covers every decision                      5/    5 PASS
+L16b post-hoc provenance leaves decisions unexplained              3/    3 PASS
+L2 write-only prompt loses commitments                            15/   15 PASS
+L3 control: perfect recall loses nothing                           5/    5 PASS
+L4 prompt loss compounds with edits                                3/    3 PASS
+L5 feature tree misfires without mapping knowledge                 2/    5 *** FAIL ***
+      FAILED L5-0001 : edits=1
+      FAILED L5-0003 : edits=5
+      FAILED L5-0005 : edits=20
+L6 control: full mapping knowledge -> tree behaves                 5/    5 PASS
+L7 six verbs reach the target state                              300/  300 PASS
+L8 six verbs never cost more than add/remove alone               300/  300 PASS
+L9 control: the reduced verb set is genuinely worse                1/    1 PASS
+
+TOTAL: 1003/1008 cases passed
+SUBMISSION RESULT: REJECTED (5 failing)
+
+--- measurements (no interpretation) ---
+K1 commitment survival after N edits:
+  edits | intent | prompt r=.95 | prompt r=.90 | prompt r=.80 | tree mk=1.0 | tree mk=0.0
+      1 |  1.000 |        0.961 |        0.902 |        0.796 |       1.000 | 1.000
+      3 |  1.000 |        0.846 |        0.727 |        0.526 |       1.000 | 1.000
+      5 |  1.000 |        0.776 |        0.592 |        0.337 |       1.000 | 1.000
+     10 |  1.000 |        0.633 |        0.371 |        0.117 |       1.000 | 1.000
+     20 |  1.000 |        0.360 |        0.119 |        0.017 |       1.000 | 1.000
+K1 unintended-edit rate (tree): mk=1.0 -> 0.341 ; mk=0.0 -> 0.347
+K2 reachability over 300 random state pairs: six verbs=300, add/remove only=300, no-hardness=131
+K2 mean path length: six=3.70, add/remove=4.43
+K2 hardness changeable in place by the six verbs: 0 of 342 states
+K3 conflict resolution success -- intent space vs geometry space:
+  d=1 : intent=1.000  geometry=0.375  advantage=+0.625
+  d=2 : intent=0.998  geometry=0.138  advantage=+0.860
+  d=3 : intent=0.998  geometry=0.055  advantage=+0.943
+  d=5 : intent=1.000  geometry=0.003  advantage=+0.998
+  d=8 : intent=0.998  geometry=0.000  advantage=+0.998
+K4 stated/latent intent fraction over 40 rounds (recording ON):
+  visibility=0.0 : start=0.30 r5=0.30 r10=0.30 r20=0.30 r40=0.30
+  visibility=0.1 : start=0.35 r5=0.54 r10=0.70 r20=0.89 r40=0.98
+  visibility=0.3 : start=0.39 r5=0.72 r10=0.93 r20=1.00 r40=1.00
+  visibility=0.6 : start=0.40 r5=0.78 r10=0.99 r20=1.00 r40=1.00
+  visibility=0.9 : start=0.40 r5=0.80 r10=1.00 r20=1.00 r40=1.00
+K4 recording OFF (control): vis=0.3 start=0.30 end=0.30, vis=0.9 start=0.30 end=0.30
+K5 provenance coverage: nc=1 builtin=1.000 posthoc=1.000, nc=5 builtin=1.000 posthoc=0.194, nc=20 builtin=1.000 posthoc=0.064
+total wall time 0.7 s

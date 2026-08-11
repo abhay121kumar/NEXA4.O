@@ -1,0 +1,60 @@
+REPR SUITE -- single submission
+measurements complete in 4.0 s
+assertions defined: 292
+
+==============================================================================
+VERDICT
+==============================================================================
+Q1 every representation answers every operation                  225/  225 PASS
+Q2 no single representation wins all five operations               9/    9 PASS
+Q3 the purpose-built representation wins its own operation         0/    9 *** FAIL ***
+      FAILED Q3-0001 : d=4 nu=0 best=linear_surrogate
+      FAILED Q3-0002 : d=4 nu=2 best=linear_surrogate
+      FAILED Q3-0003 : d=4 nu=4 best=linear_surrogate
+      FAILED Q3-0004 : d=6 nu=0 best=linear_surrogate
+      FAILED Q3-0005 : d=6 nu=2 best=linear_surrogate
+      FAILED Q3-0006 : d=6 nu=4 best=linear_surrogate
+      ... and 3 more
+Q4 the faithful raw log is not the cheapest                       18/   27 *** FAIL ***
+      FAILED Q4-0003 : d=4 nu=0 cost_predict
+      FAILED Q4-0006 : d=4 nu=2 cost_predict
+      FAILED Q4-0009 : d=4 nu=4 cost_predict
+      FAILED Q4-0012 : d=6 nu=0 cost_predict
+      FAILED Q4-0015 : d=6 nu=2 cost_predict
+      FAILED Q4-0018 : d=6 nu=4 cost_predict
+      ... and 3 more
+Q5 verdict prediction improves with more probes                    8/    8 PASS
+Q6 a preference that does not exist yet cannot be recovered        5/    5 PASS
+Q7 control: more probing does not help on unwritten dimensions     4/    4 PASS
+Q8 control: fully written judge is easier to predict               5/    5 PASS
+
+TOTAL: 274/292 cases passed
+SUBMISSION RESULT: REJECTED (18 failing)
+
+--- measurements (no interpretation) ---
+five operations at d=6, unwritten=2 (accuracy; pred_err lower is better):
+  representation           | conflict | priority | pred_err | unexplored | feat_stab
+  raw_log                  |    0.511 |    0.694 |    0.051 |      0.300 | 0.000
+  linear_surrogate         |    0.686 |    0.694 |    0.049 |      0.325 | 1.000
+  attractor_landscape      |    0.686 |    0.480 |    0.055 |      0.342 | 0.003
+  tension_graph            |    0.431 |    0.627 |    0.166 |      0.342 | 1.000
+  exemplar_constellation   |    0.650 |    0.656 |    0.062 |      0.292 | 1.000
+operation cost at d=6, unwritten=2 (steps, lower is better):
+  representation           | conflict | priority | predict | unexplored
+  raw_log                  |   1500.0 |   3000.0 |    30.0 |      600.0
+  linear_surrogate         |     90.0 |     30.0 |   180.0 |        6.0
+  attractor_landscape      |   1495.8 |   1495.8 |  2973.4 |      598.3
+  tension_graph            |     15.0 |    180.0 |  1080.0 |       36.0
+  exemplar_constellation   |     90.0 |    180.0 |   180.0 |       36.0
+winner per operation (d=6, unwritten=2):
+  conflict           -> linear_surrogate (0.686)
+  priority           -> raw_log (0.694)
+  pred_err           -> linear_surrogate (0.049)
+  unexplored         -> tension_graph (0.342)
+  feature_stability  -> tension_graph (1.000)
+R2 verdict-prediction error vs probes:
+  unwritten=0 : n=10 err=0.0682, n=25 err=0.0545, n=50 err=0.0489, n=100 err=0.0440, n=200 err=0.0410
+  unwritten=4 : n=10 err=0.0656, n=25 err=0.0581, n=50 err=0.0507, n=100 err=0.0466, n=200 err=0.0418
+R2b preference-recovery error on dimensions never probed:
+  probes=10 err=0.2667, probes=25 err=0.2755, probes=50 err=0.2542, probes=100 err=0.2869, probes=200 err=0.2524
+total wall time 4.0 s

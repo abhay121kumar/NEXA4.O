@@ -1,0 +1,206 @@
+r
+
+EADS. _—
+
+aestereitum
+
+Minutes of Meetin
+g SPIRE-AST-MOM-003060
+
+Date: 12.10.07 Herschel
+Doc.-No.: HP-2-ASED-MN-1416
+Meeting place: agen ry Chairman: D.Hendry
+Date/Time: Secretary D.Hendry
+Agenda dated: Close of Meeting:
+Subject: SPIRE NCR Review 12.10.07
+Participants: Se nse Khe : LL. nacional ne P
+
+Idler pt tho, J ration: ~
+
+D.Hendry ASED 4/24 7
+R.Stritter ASED pt .
+U.Gageur ESA pt
+
+Page: 1 of 4 Page(s)
+
+(J Brief-Minutes (except following sheets) [-] Summary of Results of Sheets 2 till
+
+See status list attached.
+
+Earth Observation & Science Division - Friedrichshafen
+
+|
+—T
+EADS =
+gaskreitum
+Doc.-No.: HP-2-ASED-MN-1416
+
+Date: 12.10.07
+Page: 2
+Reference Results Remarks
+AGENDA
+
+Open Spire related NCR from PRISMA
+
+Earth Observation & Science Division ~ Friedrichshafen
+
+\
+~h
+Doc.-No.: HP-2-ASED-MN-1416 L
+Date: 12.10.07 EA D S = ee
+Page: 3 — mrium
+
+Reference Results Remarks
+
+1. Introduction:
+1.1 This NCR review will address the SPIRE related open NCRs as identified in the attached table.
+
+The status table and the NCR data base will be updated according to the currently agreed status.
+
+Earth Observation & Science Division - Friedrichshafen
+
+Meeting: HP-2-ASED-MN-1416 Action Item List Herschel
+Title:
+Date: 12.10.07
+
+No.: Description: Due Date Originator Actionee ‘Source Completion
+Comp./Pers. _|Comp./Pers.
+01
+02
+03 |
+
+Earth Observation & Science Division ~ Friedrichshafen
+
+SPIRE NCR Review # 2 12.10.07
+
+A | B a ae E I F [6G H
+1 NCR Title Model Detected Action/Comment Actionee (Priority OW
+2
+3 |HP-112000-ASED-NC-1804 SPIRE EMC E-Field RS test results non conformances 'EQM __Test ‘Subject to SC EMC test ‘idier How -
+H-P-130000-ALS-174-2640 ‘Database problem for SPIRE Memory Dump and Load TC (6,x) AVM Test 'TASF to confirm capability and Vandenhove medium
+: [maintenance of OBSM tool
+4 |
+5 |HP-100000-ASED-NC-3180 Failed Execution of SVM commands (AVM Test NCR Closed
+| 6 |HP-100000-ASED-NC-3211 Wrong SPIRE DRCU switch-on sequence FM Test TASF to define time out Vandenhove High
+HP-112000-ASED-NC-3271 Gaps in TM Packets SSC in SPIRE instrument Simulation Modes = AVM Test CCS updated and fixed Vascotto
+Zz _. . | | "problem, NCR can be closed __ 1
+H-P-112000-ASED-NC-3273 Unknown Packet Types Reported from SPIRE on HPCCS RMS (AVM Test HPSDB updated v 15 NCR Bernat
+8 | ican be closed
+HP-100000-ASED-NC-3327 SPIRE: Type (1,7) and (1,8) packets generated for same cmd 'PFM Test iOBSW and possible MIB Hendry medium ow
+update , review at RMS WUM |
+9 | | i
+HP- 100000-ASED-NC-3298 Nominal HKTM fails start after transition to SPIRE Spectro-Standby PFM Test ‘ESOC update MTL/Review at Vandenhove — High/NRB |
+10 _RMS WUM
+11 |H-P-141000-ASED-NC-3269 |HPCCS Configuration Problem During SVM Switch On NA(GSE) ‘Test NCR Closed
+HP-100000-ASED-NC-3299 Update of RMS MTL SPIRE time-tagged TCs in verification history PFM Test Review ar RMS WUM, CCS __Vascotto High ow
+H-P-112000-ASED-NC-3277 SPIRE WU MCU Voltages Out-Of-Limits FM Test Corrected in v 2.3 confirm if Hamer low
+| validated during WFT and
+13 | i close NCR |
+| 14 |HP-142210-ASED-NC-1672 CCS uses UTC instead of TAI time (32 seconds problem) EQM Test NCR to be Closed “Knight H
+HP-460000-ASED-NC-3301 Parameters for Loading OBCP Event Action Tables Missing FM Test HPSDB updated v 15, review Bernat medium (ow
+15 \ | at RMS WUM | |
+16 |JHP-460000-ASED-NC-3419 Unknown pkts after OBCP triggering FM ‘Test Review at RMS WUM TBC 'Medium
+17 | H-P-130000-ALS-196-2910 SPIRE Time Synchronization not executed AVM. Test RAL/IFSI Investigation Sawyer (Medium
+HP-130000-ASED-NC-3513 During RMS 48 hrs, SPIRE “TC sequence errors" reported by M Test OBSW update prior to [ST Hendry Medium ow
+18 (SPIRE DPU OBSW / | L i | |
+HP-130000-ASED-NC-3512 Ouring RMS 48, SPIRE OPU reports missing Time Sync Pulseon FM Test _OBSW update from IFS! sawyer Medium ow
+19 MiL Bus 1553 i
+H-P-462000-ASP-NC-3544 = HPSDB - TMD table does not contain the SPIRE type 1 TMpacket NA(GSE) Test HPSDB updated to be Bernat 7
+| 20 | iconfirmedec closed by TASF i L
+HP-100000-ASED-NC-3204 SPIRE FM DPU could not be started as required during electrical FM Integration OBSW for EEPROM defect — Hendry Medium ow
+2t integration i i memory fl .
+HP-100000-ASED-NC-3324 {SPIRE command failures (1,8) in POF3 observations during RMS =PFM Test _OBSW update prior to IST, Hendry medium ‘ow
+22 ‘debug review at RMS WUM _
+HP-111000-ASED-NC-3585 PACS PFM UFT 2 I/F manager (IFMGR) crash on CCS PFM Test HPSDB not CCS TASF to Bernat
+23 i H i _feview and coordinate fix L _ __
+HP-112000-ASED-NG-3609 SPIRE WFT - Unknown SPIRE Command Acceptance & FM Test NCR Closed ref HP-2-ASED-
+24 Completion Status MN-1410
+| |HP-112000-ASED-NC-3607 SPIRE WFT - Connection lost when trying to send commands to = FM Test NCR Closed ref HP-2-ASED-
+25 SPIRE 1EGSE MN-1410
+
+sheet 1 of 2
+
+SPIRE NCR Review # 2 12.10.07
+
+A i B cf] bob f E [ F cr a:
+HP-112000-ASED-NC-3616 SPIRE DPU Set Table TC acceptance not reported as FM ‘Test Ref Spire WFT PTR HP-2-
+acknowledged by CCS ASED-MN-1410, observed
+
+also in a number of other Spire
+commands during WFT.NCR
+
+‘to be updated Spire
+investigations on going no
+26 i . problem for WFT H | i
+HP-130000-ASED-NC-3276 =HPCCS Appears to Receive TM Packets in Bursts 'NA(GSE) Test ITASF to assess and arrange Vandenhove — High/NRB
+27 i NRB
+HP-112000-ASED-NC-3633 SPIRE WFT - CCS reports unknown 21,4 packets from APID 128 'FM Test ‘SPIRE MIB and HPSDB Bernat Medium
+28 lupdate required i i
+HP-111000-ASED-NC-3653 HIFI| LCU_IV scripts, 2 commands Ieft with uncertain completion stat FM ‘Test SPIRE MIB and HPSDB Bernat Medium
+| 29) i lupdate required
+HP-112000-ASED-NC-3608 SPIRE WFT-Test Scripts reference wrong IEGSE name FM ‘Test Scripts updated and validated
+30 i _WFT NCR Closed 4
+HP-112000-ASED-NC-3631 (SPIRE WFT - Cmd execution failures reported during DRCU switch FM Test HPSDB TBC ‘Bernat
+31 on
+32 ~T
+
+sheet 2 of 2
+
+Distribution List Herschel
+
+Name Dep./Comp. Name Dep./Comp.
+Alberti von Mathias Dr. ASG22 Schweickert Gunn ASG22
+Baldock Richard FAE12 %_Sonn Nico ASG51
+~ Barlage Bernhard AED13 Steininger Eric AED32
+Bayer Thomas ASA42  Stritter Rene AED11
+Brune Holger ASA45 Suess Rudi OTN/ASA44
+Edelhoff Dirk AED2 _Theunissen Martijn DSSA
+Fehringer Alexander ASG13 Wagner Klaus ASG22
+Fricke Wolfgang Dr. AED 65 ‘% _Wietbrock Walter AET12
+Geiger Hermann ASA42 Wohler Hans ASG22
+Gras! Andreas OTN/ASA44 Wossner Ulrich ASE252
+Grasshoff Brigitte AET12
+% Hamer Simon Terma
+‘Hendry David Terma
+Hengstler Reinhold ASA42
+Hinger Jurgen ASG22
+X_ Hohn Ridiger AED65
+Hélzle Edgar Dr. AED32
+Huber Johann ASA42
+Hund Walter ASE252
+X%__ Idler Siegmund AED312
+Ivady von Andras FAE12
+Jahn Gerd Dr. ASG22
+Kalde Clemens ASM2
+Kameter Rudolf OTN/ASA42
+Kettner Bernhard AET42
+Knoblauch August AET32 Alcatel Alenia Space Cannes AAS-F
+K Koelle Markus ASA43 Alcatel Alenia Space Torino AAS-I
+f__ Koppe Axel AED312 X ESA/ESTEC ESA
+X_Kroeker Jurgen AED65
+X__La Gioia Valentina Terma Instruments:
+__Lang Jurgen ASE252 MPE (PACS) MPE
+y%_Langenstein Rolf AED15 XX RAL (SPIRE) RAL
+yx _Langfermann Michael ASA41 SRON (HIF I) SRON
+yé_Maukisch Jan ASA43
+
+3 Much Christoph ASA43
+Miller J6rg ASA42 Subcontractors:
+
+X_Miller Martin ASA43 Alcatel Alenia Space Antwerp ABSP
+Peltz Heinz-Willi ASG13 Austrian Aerospace AAE
+Pietroboni Karin AED65 Austrian Aerospace AAEM
+Platzer Wilhelm AED2 BOC Edwards BOCE
+Reichle Konrad ASA42 Dutch Space Solar Arrays DSSA
+Runge Axel OTN/ASA44 EADS Astrium Sub-Subsyst. & Equipment ASSE
+
+yy Schink Dietmar AED32 EADS CASA Espacio CASA
+Schlosser Christian OTN/ASA44 EADS CASA Espacio ECAS
+Schmidt Rudolf European Test Services ETS
+
+< Schmidt Thomas Patria New Technologies Oy PANT
+Schuler Gunter SENER Ingenieria SA SEN
+Doc.No: *f#7?. 2 BRED - At re / Qe G. Page
+
+Issue:
+Dales 42, /0.0 4%

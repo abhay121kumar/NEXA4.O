@@ -1,0 +1,89 @@
+                          Project Document  Ref    SPIRE-RAL-PRJ-001079
+                                            Issue  1.
+SPIRE Non-Conformance                       Date   28 Jan 2002
+                                                   Page 1 of 2
+                      Report Status Report
+
+                 SPIRE
+
+SUBJECT:         Non-Conformance Report Status Reports
+PREPARED BY:
+DOCUMENT No:     E A Clark
+ISSUE:
+                 SPIRE-RAL-PRJ-0001079
+
+                 Issue 1      Date:                28 January 2002
+
+APPROVED BY:     Name         Date:                Signature
+Project Manager  K.J. King
+
+Instrument       E. Sawyer                                                          Digitally signed
+Development                                                                         by Eric Sawyer
+Manager                       Signature                                             Date:
+                              Not Verified                                          2004.06.11
+                                                                                    12:07:02 +
+Product Assurance Eric Clark                                                        01'00'
+Manager
+                                                   Digitally signed by Eric
+                                                   Clark
+                                                   Date: 2004.06.07
+                                                   14:17:11 +01'00'
+
+                          Distribution
+
+                             Live Link
+                                                            List of RAL Non-Conformances                                                       PRODUCT ASSURANCE
+                                                                                                                                               SPACE SCIENCE DEPARTMENT
+                                                                                                                                               Rutherford Appleton Laboratory
+
+Spacecraft/Project: Herschal                                                                                          Originator: RAL/SSTD/PA
+          Instrument: CDMS-Sim
+                                                                    Model:                                            Document No PIRE-RAL-PRJ-0001079                  Issue :    1
+        Subsystems:
+                                                                                                                              Date: 29-Jan-02
+
+NCR Serial No.  Level  Subsystem                            Model           NCR Title                        Issue            Disposition/Corrective Actions                       References   Close
+                                                                                                             Date                                                                                Out
+                       Assembly/                                                                                                                                                                 Date
+                            Part
+                                                                                                                                                                                               17-Dec-
+HR-SP-RAL-NCR- 2                                                    Double Click Error                       27-Sep- Complete the removal.                                                        01
+                                                                                                                01 Whole packets are now displayed via the log file display.
+           1                                                                                                              Awaitng Acceptance test before closing
+HR-SP-RAL-NCR- 2
+                                                                    Astrium Buslist Error                    27-Sep- Corrected during Acceptance Test.
+                                                                                                                01 Circulate correction sheet for users to amend their
+           2                                                                                                              software release 0.6 installation.
+HR-SP-RAL-NCR- 2
+                                                                    Master Time error                        27-Sep- Corrected during Acceptance Test.
+                                                                                                                01 AAdd brackets to software text. Corrected during
+           3                                                        DDC Bus Message log                                   acceptance test Correct in version 0.7.See DDC.CPP
+HR-SP-RAL-NCR- 2                                                                                                          Change Record Attached. (October 1st ) Awaiting next
+
+           4                                                        TMReq message timing                     27-Sep-
+HR-SP-RAL-NCR- 2                                                                                                01 Use Programme MTZDISK.EXE instead of ACE windows
+                                                                                                                          Menue.Check test plan instruction changed to reflect
+           5                                                                                                              above instruction.
+HR-SP-RAL-NCR- 2
+                                                                                                             27-Sep-
+                                                                                                                01 See DDC.CPP Change Record attached (October 10th
+                                                                                                                          Fix)Awaiting acceptance test results before closing NCR
+
+                                                                    RT implementation of Flow Control flags  27-Sep-
+
+                                                                                                             01 The Instrument Simulator has been modified to set the
+
+6                                                                                                                     FLOW CONTROL bits to indicate whether or not there is a
+
+                                                                                                                      telemetry packet awaiting transfer.Awaiting acceptance
+
+HR-SP-RAL-NCR- 2 OGSE for                                   SPIRE Focal length out-of-spec                   30-Nov- see NCR
+
+                       TSePlIeRsEcotpeestS&i AIV ­                                                           01 Assess impact on M2 imaging performances / Marc
+                       MfcaaicrliirbloitrryaMtio2n, TAeIVl  SPIRE
+7                                                           ground                                                    Ferlet  30/11/2001
+
+END OF LIST
+
+                                                                                            Page 1
+

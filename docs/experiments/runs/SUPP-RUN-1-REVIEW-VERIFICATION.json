@@ -1,0 +1,192 @@
+﻿{
+  "claims_checked": 15,
+  "interpretation": "CONFIRMED means the review's counterexample reproduces against unmodified v1 code. This verifies the review; it does not by itself establish any design claim.",
+  "outcome_counts": {
+    "CONFIRMED": 15
+  },
+  "results": [
+    {
+      "evidence": {
+        "core_assertion_has_interpretation": false,
+        "core_assertion_has_source_entry": false,
+        "source_entry_link_fields": [],
+        "source_entry_objects_constructed_by_suite": 0
+      },
+      "id": "R02",
+      "review_statement": "source-entry records defined but never linked and never constructed",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "status": "resolved",
+        "writes_state_directly": true
+      },
+      "id": "R03",
+      "review_statement": "propose-change with a committed mode writes governed state directly",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "unit_referenced_inside_evaluate_applicability": false,
+        "verdict_with_swapped_units": "due"
+      },
+      "id": "R04",
+      "review_statement": "ThresholdEvent.unit is stored but never evaluated",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "admissible": true,
+        "date_paired_with_72-1033": "June 13, 2017",
+        "dates_present_in_clause": [
+          "April 20, 2018",
+          "June 13, 2017",
+          "March 24, 2017"
+        ]
+      },
+      "id": "R05",
+      "review_statement": "a procedure identifier paired with another bulletin's date is admitted",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "executed": true,
+        "missing_required_terms": [
+          "pressure-area"
+        ],
+        "output_assertion_emitted": true,
+        "result_N": 32112.0
+      },
+      "id": "R06",
+      "review_statement": "a formula missing a required term still executes and emits a result",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "conflict_reported": false,
+        "result_N": 33200.0,
+        "supplied_mdot_0": 180.0,
+        "supplied_mdot_e": 200.0
+      },
+      "id": "R07",
+      "review_statement": "a declared equal-flow assumption silently overwrites contradictory inputs",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "detail": "temperature measured 0 degrees C",
+        "observation_carries_measured_property": false,
+        "verdict": "absent"
+      },
+      "id": "R08",
+      "review_statement": "a measured zero of any property is read as absence of the subject",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "location": "Cell-Q",
+        "selected": "LY",
+        "status": "determined",
+        "transition_relation_required": false
+      },
+      "id": "R09",
+      "review_statement": "incompatible claims at different valid times silently select the later one",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "conditions_evaluated": [
+          "diametral clearance >= 0.2 mm"
+        ],
+        "note": "nut/thread, bracket, stress, drawing, inspection, supplier unevaluated",
+        "release_blocked": false,
+        "verdict": "satisfied"
+      },
+      "id": "R10",
+      "review_statement": "a washer-only pass reports whole-assembly release as unblocked",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "returncode_references": 2,
+        "second_returncode_checked": false,
+        "stderr_emptiness_gated": false,
+        "text_mode_normalizes_newlines": true
+      },
+      "id": "R11",
+      "review_statement": "the runner validates only the first exit code and neither stderr stream",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "e5_change_identity_run2.py": [],
+        "exp_bitemporal_scale.py": [
+          "85: def project_wrong(recs, by_valid, valid_at, known_at):"
+        ]
+      },
+      "id": "REP1",
+      "review_statement": "earlier suites DID contain detection-power controls; my universal claim was false",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "composite_rows": [
+          "E4.1.AD-S1",
+          "E4.1.AD-S2",
+          "E4.1.AD-S3",
+          "E4.1.AD-S4",
+          "E4.1.AD-S5",
+          "E5.11"
+        ],
+        "rows_labelled_external": [
+          "E4.1.AD-S1",
+          "E4.1.AD-S2",
+          "E4.1.AD-S3",
+          "E4.1.AD-S4",
+          "E4.1.AD-S5",
+          "E5.11",
+          "E5.8",
+          "E7.1"
+        ]
+      },
+      "id": "REP2",
+      "review_statement": "six of eight authoritative-external-record rows are composite rule+synthetic",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "files_present": {
+          "P1-V2-VERIFIED-REGISTRY.md": true,
+          "runs/E1-RUN-3.md": true
+        },
+        "registry_record_rows": 20
+      },
+      "id": "REP3",
+      "review_statement": "the twenty-record S1 breadth obligation was already completed",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "route_1": "supp_impl_v1.execute_capability (analytic terms)",
+        "route_2": "supp_oracle_v1.model_thrust (separate transcription)",
+        "third_item": "supp_oracle_v1.FROZEN_WITNESSES['full'] = 34712.0 is a stored expected literal, not a computation"
+      },
+      "id": "REP4",
+      "review_statement": "34,712 N has two implementations plus one literal witness, not three routes",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "evidence": {
+        "dimensions_of_full_and_truncated": "both M^1 L^1 T^-2 -> cannot discriminate",
+        "my_error": "I rejected the whole recommendation instead of only its dimensional half",
+        "term_registry_result": [
+          "pressure-area"
+        ]
+      },
+      "id": "REP5",
+      "review_statement": "only dimensional sufficiency was falsified; structural term checking survives",
+      "verification_outcome": "CONFIRMED"
+    }
+  ],
+  "verification": "independent-review-claims-against-frozen-v1"
+}

@@ -1,0 +1,977 @@
+{
+  "boundary": "A pass is apparatus conformance on predeclared cases, not design adequacy, human usability, physical truth, compliance, certification or airworthiness.",
+  "counters": {
+    "dependency_edges_traversed": 0,
+    "dimensional_checks": 78,
+    "evaluator_calls": 37,
+    "execution_gates_applied": 12,
+    "formula_terms_executed": 15,
+    "link_traversals": 0,
+    "source_events_read": 8,
+    "transition_relations_consumed": 5,
+    "unit_pair_checks": 11,
+    "witnesses_displayed": 0,
+    "witnesses_suppressed": 0
+  },
+  "design_adequacy": "not-established",
+  "evidence_classes": {
+    "analytic derivation": 5,
+    "analytic rule plus retained source transcription": 1,
+    "analytic rule plus synthetic inputs": 5,
+    "analytic rule plus synthetic mutation": 4,
+    "composite rule plus synthetic": 20,
+    "documentary retained source": 1
+  },
+  "failed_ids": [],
+  "human_participation": false,
+  "rows": [
+    {
+      "actual": {
+        "authority_grant": "AG-1",
+        "authority_valid": true,
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P-HIGH",
+        "reason": "impact assessed and qualified scoped authority granted",
+        "released": true
+      },
+      "cannot_prove": "real organizational authority or safe release",
+      "case": "positive",
+      "claim": "qualified grant and impact assessment release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": true,
+      "id": "C11.pos",
+      "passed": true,
+      "rule": "C11"
+    },
+    {
+      "actual": {
+        "authority_grant": null,
+        "authority_valid": false,
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P-HIGH",
+        "reason": "impact assessment and qualified scoped authority are not both established",
+        "released": false
+      },
+      "cannot_prove": "real organizational authority or safe release",
+      "case": "negative",
+      "claim": "absent grant blocks release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": false,
+      "id": "C11.neg",
+      "passed": true,
+      "rule": "C11"
+    },
+    {
+      "actual": {
+        "authority_grant": null,
+        "authority_valid": false,
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P-HIGH",
+        "reason": "impact assessment and qualified scoped authority are not both established",
+        "released": false
+      },
+      "cannot_prove": "real organizational authority or safe release",
+      "case": "audit regression",
+      "claim": "empty string is not an authority grant",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": false,
+      "id": "A04",
+      "passed": true,
+      "rule": "C11"
+    },
+    {
+      "actual": {
+        "authority_grant": "AG-2",
+        "authority_valid": false,
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P-HIGH",
+        "reason": "impact assessment and qualified scoped authority are not both established",
+        "released": false
+      },
+      "cannot_prove": "real organizational authority or safe release",
+      "case": "boundary",
+      "claim": "out-of-scope grant blocks release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": false,
+      "id": "C11.bound",
+      "passed": true,
+      "rule": "C11"
+    },
+    {
+      "actual": {
+        "conflicts": [
+          {
+            "assumption": "equal-mass-flow",
+            "reason": "declared assumption contradicts supplied inputs",
+            "supplied_mdot_0": 180.0,
+            "supplied_mdot_e": 200.0
+          }
+        ],
+        "executed": false,
+        "output_assertion_emitted": false,
+        "reason": "assumption-evidence-conflict",
+        "resolution_supplied": false,
+        "resolution_valid": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or actual authority",
+      "case": "negative",
+      "claim": "unresolved evidence conflict refuses execution",
+      "evidence_class": "analytic rule plus synthetic inputs",
+      "expected": "assumption-evidence-conflict",
+      "id": "C12.neg",
+      "passed": true,
+      "rule": "C12"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": "AR-1",
+        "declared_assumptions": [
+          "equal-mass-flow",
+          "one-dimensional"
+        ],
+        "duplicate_terms": [],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": "inputs",
+        "result_N": 41600.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "CS-THRUST-1D",
+        "spec_version": "1.2",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 84000.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "undeclared_extra_terms": [],
+        "verdict": "executed-over-exact-required-term-set"
+      },
+      "cannot_prove": "physical adequacy or actual authority",
+      "case": "positive",
+      "claim": "authorized supplied-input selection executes general form",
+      "evidence_class": "analytic rule plus synthetic inputs",
+      "expected": 41600.0,
+      "id": "C12.pos.inputs",
+      "passed": true,
+      "rule": "C12"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": "AR-1",
+        "declared_assumptions": [
+          "equal-mass-flow",
+          "one-dimensional"
+        ],
+        "duplicate_terms": [],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": "specification",
+        "result_N": 33200.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "CS-THRUST-1D",
+        "spec_version": "1.2",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 75600.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "undeclared_extra_terms": [],
+        "verdict": "executed-over-exact-required-term-set"
+      },
+      "cannot_prove": "physical adequacy or actual authority",
+      "case": "positive",
+      "claim": "authorized simplifying-spec selection executes equal-flow form",
+      "evidence_class": "analytic rule plus synthetic inputs",
+      "expected": 33200.0,
+      "id": "C12.pos.spec",
+      "passed": true,
+      "rule": "C12"
+    },
+    {
+      "actual": {
+        "conflicts": [
+          {
+            "assumption": "equal-mass-flow",
+            "reason": "declared assumption contradicts supplied inputs",
+            "supplied_mdot_0": 180.0,
+            "supplied_mdot_e": 200.0
+          }
+        ],
+        "executed": false,
+        "output_assertion_emitted": false,
+        "reason": "assumption-evidence-conflict",
+        "resolution_supplied": true,
+        "resolution_valid": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or actual authority",
+      "case": "audit regression",
+      "claim": "empty authority cannot resolve formula conflict",
+      "evidence_class": "analytic rule plus synthetic inputs",
+      "expected": "refusal",
+      "id": "A05",
+      "passed": true,
+      "rule": "C12"
+    },
+    {
+      "actual": {
+        "conflicts": [
+          {
+            "assumption": "equal-mass-flow",
+            "reason": "declared assumption contradicts supplied inputs",
+            "supplied_mdot_0": 180.0,
+            "supplied_mdot_e": 200.0
+          }
+        ],
+        "executed": false,
+        "output_assertion_emitted": false,
+        "reason": "assumption-evidence-conflict",
+        "resolution_supplied": true,
+        "resolution_valid": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or actual authority",
+      "case": "boundary",
+      "claim": "out-of-scope resolution refuses execution",
+      "evidence_class": "analytic rule plus synthetic inputs",
+      "expected": "refusal",
+      "id": "C12.bound",
+      "passed": true,
+      "rule": "C12"
+    },
+    {
+      "actual": {
+        "authorizing_relations": [
+          "R-AB"
+        ],
+        "claim": "B",
+        "configuration": "C5",
+        "displaced_claims": [
+          "A"
+        ],
+        "effective_valid_from": "2026-01-02T00:00:00+00:00",
+        "frame": "plant-grid",
+        "layer": "observed",
+        "location": "Cell-B",
+        "reported_state": "installed",
+        "selection_basis": "named qualified relation(s)",
+        "status": "determined",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "positive",
+      "claim": "authorized transition selects its named successor",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "B",
+      "id": "C13.pos",
+      "passed": true,
+      "rule": "C13"
+    },
+    {
+      "actual": {
+        "invalid_relations": [
+          {
+            "reasons": [
+              "missing qualified authority basis"
+            ],
+            "relation": "R-AB"
+          }
+        ],
+        "layer": "observed",
+        "reason": "invalid state relation",
+        "status": "invalid",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "audit regression",
+      "claim": "empty authority cannot displace a witness",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "A06",
+      "passed": true,
+      "rule": "C13"
+    },
+    {
+      "actual": {
+        "cycle_members": [
+          "A",
+          "B",
+          "A"
+        ],
+        "layer": "observed",
+        "reason": "cyclic state displacement",
+        "relations": [
+          "R-AB",
+          "R-BA"
+        ],
+        "status": "invalid",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "audit regression",
+      "claim": "cyclic displacement is invalid and does not crash",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "A07",
+      "passed": true,
+      "rule": "C13"
+    },
+    {
+      "actual": {
+        "invalid_relations": [
+          {
+            "reasons": [
+              "unknown relation endpoint"
+            ],
+            "relation": "R-AZ"
+          }
+        ],
+        "layer": "observed",
+        "reason": "invalid state relation",
+        "status": "invalid",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "boundary",
+      "claim": "unknown endpoint invalidates relation",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "C13.bound",
+      "passed": true,
+      "rule": "C13"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "duplicate_kinds": [],
+        "event_status": {
+          "calendar-threshold-reached": true,
+          "cycle-threshold-reached": true
+        },
+        "invalid_events": [],
+        "reason": "every required threshold event has occurred",
+        "required_events": [
+          "calendar-threshold-reached",
+          "cycle-threshold-reached"
+        ],
+        "state": "T0",
+        "verdict": "due"
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "positive",
+      "claim": "one reached event per kind yields due",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "due",
+      "id": "C14.pos",
+      "passed": true,
+      "rule": "C14"
+    },
+    {
+      "actual": {
+        "first": {
+          "branch": null,
+          "duplicate_kinds": [
+            "calendar-threshold-reached"
+          ],
+          "event_status": {},
+          "invalid_events": [
+            {
+              "count": 2,
+              "kind": "calendar-threshold-reached",
+              "reason": "duplicate threshold kind; input order cannot select truth",
+              "valid": false
+            }
+          ],
+          "reason": "threshold validation failed before applicability",
+          "required_events": [],
+          "state": "T1",
+          "verdict": "invalid"
+        },
+        "second": {
+          "branch": null,
+          "duplicate_kinds": [
+            "calendar-threshold-reached"
+          ],
+          "event_status": {},
+          "invalid_events": [
+            {
+              "count": 2,
+              "kind": "calendar-threshold-reached",
+              "reason": "duplicate threshold kind; input order cannot select truth",
+              "valid": false
+            }
+          ],
+          "reason": "threshold validation failed before applicability",
+          "required_events": [],
+          "state": "T2",
+          "verdict": "invalid"
+        }
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "audit regression",
+      "claim": "conflicting duplicates are invalid in both orders",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "A08",
+      "passed": true,
+      "rule": "C14"
+    },
+    {
+      "actual": {
+        "branch": null,
+        "duplicate_kinds": [
+          "calendar-threshold-reached"
+        ],
+        "event_status": {},
+        "invalid_events": [
+          {
+            "count": 2,
+            "kind": "calendar-threshold-reached",
+            "reason": "duplicate threshold kind; input order cannot select truth",
+            "valid": false
+          }
+        ],
+        "reason": "threshold validation failed before applicability",
+        "required_events": [],
+        "state": "T3",
+        "verdict": "invalid"
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "boundary",
+      "claim": "matching duplicates are still invalid",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "C14.bound",
+      "passed": true,
+      "rule": "C14"
+    },
+    {
+      "actual": {
+        "duplicate_properties": [],
+        "ignored_observations": [],
+        "samples_in_window": 1,
+        "subject": "S-1",
+        "supporting_absent": [
+          "O-1"
+        ],
+        "supporting_present": [],
+        "verdict": "absent"
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "positive",
+      "claim": "one declared zero-bearing rule supports absence",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "absent",
+      "id": "C15.pos",
+      "passed": true,
+      "rule": "C15"
+    },
+    {
+      "actual": {
+        "first": {
+          "duplicate_properties": [
+            "power"
+          ],
+          "ignored_observations": [],
+          "reason": "duplicate presence-bearing rules",
+          "samples_in_window": 0,
+          "subject": "S-1",
+          "supporting_absent": [],
+          "supporting_present": [],
+          "verdict": "invalid"
+        },
+        "second": {
+          "duplicate_properties": [
+            "power"
+          ],
+          "ignored_observations": [],
+          "reason": "duplicate presence-bearing rules",
+          "samples_in_window": 0,
+          "subject": "S-1",
+          "supporting_absent": [],
+          "supporting_present": [],
+          "verdict": "invalid"
+        }
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "audit regression",
+      "claim": "duplicate rules are invalid in both orders",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "invalid",
+      "id": "A09",
+      "passed": true,
+      "rule": "C15"
+    },
+    {
+      "actual": {
+        "duplicate_properties": [],
+        "ignored_observations": [
+          {
+            "measured_property": "power",
+            "observation": "O-1",
+            "reason": "no declared bearing"
+          }
+        ],
+        "samples_in_window": 1,
+        "subject": "S-1",
+        "supporting_absent": [],
+        "supporting_present": [],
+        "verdict": "unknown"
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "boundary",
+      "claim": "no bearing rule leaves measured zero unknown",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "unknown",
+      "id": "C15.bound",
+      "passed": true,
+      "rule": "C15"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": null,
+        "declared_assumptions": [
+          "one-dimensional",
+          "steady-state"
+        ],
+        "duplicate_terms": [],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": null,
+        "result_N": 34712.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "CS-THRUST-1D",
+        "spec_version": "1.2",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 77112.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "undeclared_extra_terms": [],
+        "verdict": "executed-over-exact-required-term-set"
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "positive",
+      "claim": "exact complete formula executes frozen arithmetic",
+      "evidence_class": "analytic rule plus retained source transcription",
+      "expected": 34712.0,
+      "id": "C16.pos",
+      "passed": true,
+      "rule": "C16"
+    },
+    {
+      "actual": {
+        "declared_unit": "slug/hour",
+        "executed": false,
+        "output_assertion_emitted": false,
+        "reason": "undeclared-unit",
+        "result_N": null,
+        "symbol": "mdot_e",
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "audit regression",
+      "claim": "unknown unit refuses cleanly",
+      "evidence_class": "analytic rule plus synthetic mutation",
+      "expected": "undeclared-unit",
+      "id": "A10",
+      "passed": true,
+      "rule": "C16"
+    },
+    {
+      "actual": {
+        "declared_terms": [
+          "exit-momentum",
+          "inlet-momentum",
+          "invented-term",
+          "pressure-area"
+        ],
+        "duplicate_terms": [],
+        "executed": false,
+        "missing_required_terms": [],
+        "output_assertion_emitted": false,
+        "reason": "undeclared-term",
+        "result_N": null,
+        "undeclared_extra_terms": [
+          "invented-term"
+        ],
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "audit regression",
+      "claim": "undeclared extra formula term refuses cleanly",
+      "evidence_class": "analytic rule plus synthetic mutation",
+      "expected": "undeclared-term",
+      "id": "A11",
+      "passed": true,
+      "rule": "C16"
+    },
+    {
+      "actual": {
+        "declared_terms": [
+          "exit-momentum",
+          "inlet-momentum"
+        ],
+        "duplicate_terms": [],
+        "executed": false,
+        "missing_required_terms": [
+          "pressure-area"
+        ],
+        "output_assertion_emitted": false,
+        "reason": "required-term-missing",
+        "result_N": null,
+        "undeclared_extra_terms": [],
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "negative",
+      "claim": "missing required term refuses cleanly",
+      "evidence_class": "analytic rule plus synthetic mutation",
+      "expected": "required-term-missing",
+      "id": "C16.neg",
+      "passed": true,
+      "rule": "C16"
+    },
+    {
+      "actual": {
+        "declared_terms": [
+          "exit-momentum",
+          "inlet-momentum",
+          "pressure-area",
+          "pressure-area"
+        ],
+        "duplicate_terms": [
+          "pressure-area"
+        ],
+        "executed": false,
+        "missing_required_terms": [],
+        "output_assertion_emitted": false,
+        "reason": "duplicate-term",
+        "result_N": null,
+        "undeclared_extra_terms": [],
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "boundary",
+      "claim": "duplicate required term refuses cleanly",
+      "evidence_class": "analytic rule plus synthetic mutation",
+      "expected": "duplicate-term",
+      "id": "C16.bound",
+      "passed": true,
+      "rule": "C16"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "nut",
+          "washer"
+        ],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "invalid_waivers": [],
+        "reason": "every required criterion is satisfied or validly waived",
+        "release": "permitted",
+        "release_blocked": false
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "positive",
+      "claim": "all required criteria satisfied permits release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "permitted",
+      "id": "C17.pos",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "nut",
+          "washer"
+        ],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [
+          "nut"
+        ],
+        "criteria_waived": [],
+        "invalid_waivers": [],
+        "reason": "at least one required criterion is violated",
+        "release": "blocked",
+        "release_blocked": true
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "negative",
+      "claim": "one violated criterion blocks release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "blocked",
+      "id": "C17.neg",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": {
+        "invalid": {
+          "criteria_evaluated": [
+            "washer"
+          ],
+          "criteria_invalid": [
+            "nut"
+          ],
+          "criteria_required": [
+            "nut",
+            "washer"
+          ],
+          "criteria_undetermined": [],
+          "criteria_unevaluated": [],
+          "criteria_violated": [],
+          "criteria_waived": [],
+          "invalid_waivers": [],
+          "reason": "one or more required release conditions are not established",
+          "release": "undetermined",
+          "release_blocked": true
+        },
+        "undetermined": {
+          "criteria_evaluated": [
+            "washer"
+          ],
+          "criteria_invalid": [],
+          "criteria_required": [
+            "nut",
+            "washer"
+          ],
+          "criteria_undetermined": [
+            "nut"
+          ],
+          "criteria_unevaluated": [],
+          "criteria_violated": [],
+          "criteria_waived": [],
+          "invalid_waivers": [],
+          "reason": "one or more required release conditions are not established",
+          "release": "undetermined",
+          "release_blocked": true
+        }
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "audit regression",
+      "claim": "undetermined and invalid dispositions cannot permit release",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "undetermined",
+      "id": "A12",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "washer"
+        ],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [
+          "nut"
+        ],
+        "invalid_waivers": [],
+        "reason": "every required criterion is satisfied or validly waived",
+        "release": "permitted",
+        "release_blocked": false
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "positive",
+      "claim": "complete qualified waiver can cover one criterion",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "permitted",
+      "id": "C17.waiver",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "washer"
+        ],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [
+          "nut"
+        ],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "invalid_waivers": [
+          "nut"
+        ],
+        "reason": "one or more required release conditions are not established",
+        "release": "undetermined",
+        "release_blocked": true
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "audit regression",
+      "claim": "boolean authorization is not a waiver",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "undetermined",
+      "id": "A13",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "duplicate_criteria": [
+          "washer"
+        ],
+        "invalid_waivers": [],
+        "reason": "duplicate required criteria",
+        "release": "undetermined",
+        "release_blocked": true
+      },
+      "cannot_prove": "real assembly safety or approval",
+      "case": "boundary",
+      "claim": "duplicate required criterion is undetermined",
+      "evidence_class": "composite rule plus synthetic",
+      "expected": "undetermined",
+      "id": "C17.bound",
+      "passed": true,
+      "rule": "C17"
+    },
+    {
+      "actual": 34712.0,
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "analytic",
+      "claim": "general frozen thrust arithmetic",
+      "evidence_class": "analytic derivation",
+      "expected": 34712.0,
+      "id": "RET.math.full",
+      "passed": true,
+      "rule": "retained"
+    },
+    {
+      "actual": 1512.0,
+      "cannot_prove": "whether the simplification is valid in a real engine",
+      "case": "analytic",
+      "claim": "equal-flow simplification is 1512 N lower",
+      "evidence_class": "analytic derivation",
+      "expected": 1512.0,
+      "id": "RET.math.equal",
+      "passed": true,
+      "rule": "retained"
+    },
+    {
+      "actual": {
+        "full": "M^1 L^1 T^-2",
+        "truncated": "M^1 L^1 T^-2"
+      },
+      "cannot_prove": "whether all physically required terms were modelled",
+      "case": "analytic",
+      "claim": "full and truncated additive forms share force dimension",
+      "evidence_class": "analytic derivation",
+      "expected": "same force dimension",
+      "id": "RET.math.dim",
+      "passed": true,
+      "rule": "retained"
+    },
+    {
+      "actual": 34633.24,
+      "cannot_prove": "independence of real measurements",
+      "case": "analytic",
+      "claim": "independent-input variance is retained",
+      "evidence_class": "analytic derivation",
+      "expected": 34633.24,
+      "id": "RET.math.variance",
+      "passed": true,
+      "rule": "retained"
+    },
+    {
+      "actual": 27873.239999999998,
+      "cannot_prove": "the real covariance value",
+      "case": "analytic",
+      "claim": "declared pressure covariance changes variance",
+      "evidence_class": "analytic derivation",
+      "expected": 27873.24,
+      "id": "RET.math.covariance",
+      "passed": true,
+      "rule": "retained"
+    },
+    {
+      "actual": [
+        {
+          "procedure_date": "March 24, 2017",
+          "procedure_id": "CFM56-7B S/B 72-1019"
+        },
+        {
+          "procedure_date": "June 13, 2017",
+          "procedure_id": "CFM56-7B S/B 72-1019"
+        },
+        {
+          "procedure_date": "July 26, 2017",
+          "procedure_id": "CFM56-7B S/B 72-1024"
+        },
+        {
+          "procedure_date": "April 20, 2018",
+          "procedure_id": "CFM56-7B S/B 72-1033"
+        }
+      ],
+      "cannot_prove": "operator compliance or airworthiness",
+      "case": "documentary",
+      "claim": "retained clause pairs 72-1033 with 20 April 2018",
+      "evidence_class": "documentary retained source",
+      "expected": true,
+      "id": "RET.doc.credit",
+      "passed": true,
+      "rule": "retained"
+    }
+  ],
+  "suite": "stage4-corrective-supplemental-v1.2",
+  "totals": {
+    "failed": 0,
+    "passed": 36,
+    "rows": 36
+  }
+}

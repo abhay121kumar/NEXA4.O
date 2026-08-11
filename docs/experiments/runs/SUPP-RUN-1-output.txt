@@ -1,0 +1,1909 @@
+{
+  "bounded_interpretation": "A pass means only that these frozen synthetic and source-bounded checks behaved as specified. It does not prove a general representation, complete physical knowledge, representative scale, concurrency, a usable interface, human understanding, safety, compliance, certification or product fit.",
+  "by_experiment": {
+    "E1": {
+      "fail": 0,
+      "pass": 9
+    },
+    "E1/E2": {
+      "fail": 0,
+      "pass": 1
+    },
+    "E1/E6": {
+      "fail": 0,
+      "pass": 1
+    },
+    "E2": {
+      "fail": 0,
+      "pass": 8
+    },
+    "E3": {
+      "fail": 0,
+      "pass": 12
+    },
+    "E3/E5": {
+      "fail": 0,
+      "pass": 1
+    },
+    "E4": {
+      "fail": 0,
+      "pass": 16
+    },
+    "E5": {
+      "fail": 0,
+      "pass": 17
+    },
+    "E5/integrity": {
+      "fail": 0,
+      "pass": 1
+    },
+    "E6": {
+      "fail": 0,
+      "pass": 6
+    },
+    "E7": {
+      "fail": 0,
+      "pass": 18
+    },
+    "E7/integrity": {
+      "fail": 0,
+      "pass": 1
+    },
+    "integrity": {
+      "fail": 0,
+      "pass": 8
+    }
+  },
+  "failed_ids": [],
+  "instrumentation": {
+    "E1": {
+      "dependency_edges_traversed": 0,
+      "dimensional_checks": 0,
+      "evaluator_calls": 4,
+      "formula_terms_executed": 0,
+      "source_events_read": 0,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 8,
+      "witnesses_suppressed": 56
+    },
+    "E2": {
+      "dependency_edges_traversed": 234,
+      "dimensional_checks": 0,
+      "evaluator_calls": 3,
+      "formula_terms_executed": 0,
+      "source_events_read": 0,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "E3": {
+      "dependency_edges_traversed": 0,
+      "dimensional_checks": 0,
+      "evaluator_calls": 11,
+      "formula_terms_executed": 0,
+      "source_events_read": 42,
+      "transition_events_consumed": 1,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "E4": {
+      "dependency_edges_traversed": 0,
+      "dimensional_checks": 16,
+      "evaluator_calls": 45,
+      "formula_terms_executed": 5,
+      "source_events_read": 8,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "E5": {
+      "dependency_edges_traversed": 52,
+      "dimensional_checks": 0,
+      "evaluator_calls": 112,
+      "formula_terms_executed": 0,
+      "source_events_read": 24,
+      "transition_events_consumed": 2,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "E6": {
+      "dependency_edges_traversed": 0,
+      "dimensional_checks": 0,
+      "evaluator_calls": 5,
+      "formula_terms_executed": 0,
+      "source_events_read": 0,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "E7": {
+      "dependency_edges_traversed": 0,
+      "dimensional_checks": 15,
+      "evaluator_calls": 5,
+      "formula_terms_executed": 5,
+      "source_events_read": 0,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    },
+    "mutations": {
+      "dependency_edges_traversed": 312,
+      "dimensional_checks": 37,
+      "evaluator_calls": 14,
+      "formula_terms_executed": 14,
+      "source_events_read": 4,
+      "transition_events_consumed": 0,
+      "witnesses_displayed": 0,
+      "witnesses_suppressed": 0
+    }
+  },
+  "notes": [
+    "Apparatus divergence: approved design v0.4 \u00a73.1 places `source-entry` and `interpretation` inside the assertion envelope. The frozen Stage 4 apparatus core_model.Assertion predates that and carries only `source_artifact`, so the supplement holds both in a linked SourceEntry. core_model.py was not modified because the authoritative E1-E7 regression pins its hash."
+  ],
+  "rows": [
+    {
+      "actual": {
+        "authority basis": true,
+        "content": true,
+        "interpretation": true,
+        "kind": true,
+        "party": true,
+        "polarity": true,
+        "record time": true,
+        "scope": true,
+        "source entry": true,
+        "subject": true,
+        "valid time": true
+      },
+      "claim": "every listed envelope element is retained at a named location",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "authority basis": true,
+        "content": true,
+        "interpretation": true,
+        "kind": true,
+        "party": true,
+        "polarity": true,
+        "record time": true,
+        "scope": true,
+        "source entry": true,
+        "subject": true,
+        "valid time": true
+      },
+      "experiment": "E1",
+      "id": "E1.1",
+      "reason": "field presence read from the dataclass definitions, not asserted",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "aircraft_effectivity": "rejected",
+        "bolt_diameter": "rejected",
+        "interface_control": "rejected",
+        "machine_location": "rejected"
+      },
+      "claim": "domain nouns cannot enter the core envelope",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "aircraft_effectivity": "rejected",
+        "bolt_diameter": "rejected",
+        "interface_control": "rejected",
+        "machine_location": "rejected"
+      },
+      "experiment": "E1",
+      "id": "E1.2",
+      "reason": "constructor rejection observed, not assumed",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "layers": [
+          "authorized",
+          "observed",
+          "planned"
+        ],
+        "new_kinds": []
+      },
+      "claim": "three layers remain distinct without a new primary assertion kind",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "layers": [
+          "authorized",
+          "observed",
+          "planned"
+        ],
+        "new_kinds": []
+      },
+      "experiment": "E1",
+      "id": "E1.3",
+      "reason": "layer is a field of the linked state claim, not a new envelope kind",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "permitted": false,
+        "reason": "origin synthetic cannot support human-lab observation"
+      },
+      "claim": "a synthetic record cannot be promoted to human-lab evidence",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "permitted": false
+      },
+      "experiment": "E1",
+      "id": "E1.4",
+      "reason": "custody gate consulted the record origin",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        [
+          "human-lab observation",
+          "rejected"
+        ],
+        [
+          "field observation",
+          "rejected"
+        ]
+      ],
+      "claim": "construction itself refuses an unsupported evidence class",
+      "evidence_class": "source-code inspection",
+      "expected": [
+        [
+          "human-lab observation",
+          "rejected"
+        ],
+        [
+          "field observation",
+          "rejected"
+        ]
+      ],
+      "experiment": "E1",
+      "id": "E1.5",
+      "reason": "ValueError observed at construction",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        "rejected"
+      ],
+      "claim": "evidence class is mandatory",
+      "evidence_class": "source-code inspection",
+      "expected": [
+        "rejected"
+      ],
+      "experiment": "E1",
+      "id": "E1.6",
+      "reason": "empty class refused at construction",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "typed_status": "resolved",
+        "untyped_status": "undetermined",
+        "untyped_writes": false
+      },
+      "claim": "W without a declared operation is undetermined and writes nothing",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "typed_status": "resolved",
+        "untyped_status": "undetermined",
+        "untyped_writes": false
+      },
+      "experiment": "E1",
+      "id": "E1.7",
+      "reason": "two distinct outputs: the check is not a constant",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "display_is_complete_account": false,
+        "displayed": 8,
+        "semantic_total": 64,
+        "suppressed": 56
+      },
+      "claim": "all 64 witnesses retained while presentation is bounded to 8",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "display_is_complete_account": false,
+        "displayed": 8,
+        "semantic_total": 64,
+        "suppressed": 56
+      },
+      "experiment": "E1",
+      "id": "E1.8",
+      "reason": "semantic total read from the retained witness list",
+      "verdict": "pass"
+    },
+    {
+      "actual": -1.5,
+      "claim": "12.0 mm bolt with the retained 10.5 mm washer exposes -1.5 mm",
+      "evidence_class": "analytic derivation",
+      "expected": -1.5,
+      "experiment": "E2",
+      "id": "E2.1",
+      "reason": "clearance derived from the two fixture dimensions",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "condition": "diametral clearance >= 0.2 mm",
+        "release_blocked": true,
+        "verdict": "violated"
+      },
+      "claim": "the hard condition is named and release is blocked",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "condition": "diametral clearance >= 0.2 mm",
+        "release_blocked": true,
+        "verdict": "violated"
+      },
+      "experiment": "E2",
+      "id": "E2.2",
+      "reason": "condition text produced from the requirement value",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        [
+          "bolt diameter",
+          "washer fit",
+          "assembly release gate"
+        ]
+      ],
+      "claim": "the explanation path runs bolt diameter -> washer fit -> gate",
+      "evidence_class": "analytic derivation",
+      "expected": [
+        [
+          "bolt diameter",
+          "washer fit",
+          "assembly release gate"
+        ]
+      ],
+      "experiment": "E2",
+      "id": "E2.3",
+      "reason": "path returned by closure over the declared graph",
+      "verdict": "pass"
+    },
+    {
+      "actual": [],
+      "claim": "no dependent record is auto-changed",
+      "evidence_class": "source-code inspection",
+      "expected": [],
+      "experiment": "E2",
+      "id": "E2.4",
+      "reason": "the evaluation emits an explanation, not a write",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "clearance": 0.5,
+        "verdict": "satisfied"
+      },
+      "claim": "the 12.5 mm control stays feasible on the washer condition",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "clearance": 0.5,
+        "verdict": "satisfied"
+      },
+      "experiment": "E2",
+      "id": "E2.5",
+      "reason": "the negative control produces the opposite verdict",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "graph_version": "bolt-graph-v1",
+        "world_complete": false
+      },
+      "claim": "completeness is declared graph-relative, never world-complete",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "graph_version": "bolt-graph-v1",
+        "world_complete": false
+      },
+      "experiment": "E2",
+      "id": "E2.6",
+      "reason": "boundary carried in the result",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "closure_path_found": true,
+        "direct_relevant": false
+      },
+      "claim": "direct-name matching misses what dependency closure finds",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "closure_path_found": true,
+        "direct_relevant": false
+      },
+      "experiment": "E2",
+      "id": "E2.7",
+      "reason": "the mandatory failing mutant is exhibited beside the working method",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "dispute": [
+          "open"
+        ],
+        "evaluation_verdict": [
+          "undetermined"
+        ],
+        "evidence": [
+          "benchmark"
+        ],
+        "lifecycle": "recorded",
+        "reconciliation": [
+          null
+        ]
+      },
+      "claim": "measured and disputed coexist across five separate dimensions",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "dispute": [
+          "open"
+        ],
+        "evaluation_verdict": [
+          "undetermined"
+        ],
+        "evidence": [
+          "benchmark"
+        ],
+        "lifecycle": "recorded"
+      },
+      "experiment": "E3",
+      "id": "E3.1",
+      "reason": "five independent reads over the same assertion; no single status field",
+      "verdict": "pass"
+    },
+    {
+      "actual": "absent",
+      "claim": "presence is three-valued: explicit-removal",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "absent",
+      "experiment": "E3",
+      "id": "E3.2.explicit-removal",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "present",
+      "claim": "presence is three-valued: installation-observation",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "present",
+      "experiment": "E3",
+      "id": "E3.2.installation-observation",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "absent",
+      "claim": "presence is three-valued: measured-zero",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "absent",
+      "experiment": "E3",
+      "id": "E3.2.measured-zero",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "unknown",
+      "claim": "presence is three-valued: missing-sample",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "experiment": "E3",
+      "id": "E3.2.missing-sample",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "present",
+      "claim": "presence is three-valued: positive-detection",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "present",
+      "experiment": "E3",
+      "id": "E3.2.positive-detection",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "unknown",
+      "claim": "presence is three-valued: unloaded-partition",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "experiment": "E3",
+      "id": "E3.2.unloaded-partition",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": "unknown",
+      "claim": "presence is three-valued: unobserved-interval",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "experiment": "E3",
+      "id": "E3.2.unobserved-interval",
+      "reason": "verdict derived from the observations actually inside the window",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "members": [
+          "M22-X",
+          "M22-Y"
+        ],
+        "status": "conflict"
+      },
+      "claim": "two equal-authority incompatible witnesses return a conflict set",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "members": [
+          "M22-X",
+          "M22-Y"
+        ],
+        "status": "conflict"
+      },
+      "experiment": "E3",
+      "id": "E3.3",
+      "reason": "no revision or supersession relation exists between them",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        "M22-X",
+        "M22-Y"
+      ],
+      "claim": "candidate order does not select a truth",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": [
+        "M22-X",
+        "M22-Y"
+      ],
+      "experiment": "E3",
+      "id": "E3.4",
+      "reason": "the same store presented in both orders",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "known_at_oct_2": "Cell-A",
+        "known_at_oct_6": "Cell-B"
+      },
+      "claim": "both the old and the late-corrected answer stay reconstructable",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "known_at_oct_2": "Cell-A",
+        "known_at_oct_6": "Cell-B"
+      },
+      "experiment": "E3",
+      "id": "E3.5",
+      "reason": "the same store answers both known-at times",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "experiment": "E4",
+      "id": "E4.1.AD-S1",
+      "reason": "threshold events stay typed; the source's unknown-cycle branch is honoured",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "experiment": "E4",
+      "id": "E4.1.AD-S2",
+      "reason": "threshold events stay typed; the source's unknown-cycle branch is honoured",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "due"
+      },
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "due"
+      },
+      "experiment": "E4",
+      "id": "E4.1.AD-S3",
+      "reason": "threshold events stay typed; the source's unknown-cycle branch is honoured",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "due"
+      },
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "due"
+      },
+      "experiment": "E4",
+      "id": "E4.1.AD-S4",
+      "reason": "threshold events stay typed; the source's unknown-cycle branch is honoured",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "not-yet-due"
+      },
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "not-yet-due"
+      },
+      "experiment": "E4",
+      "id": "E4.1.AD-S5",
+      "reason": "threshold events stay typed; the source's unknown-cycle branch is honoured",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "day_vs_cycle": false,
+        "day_vs_second": true
+      },
+      "claim": "a date may not be ordered against a cycle count",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "day_vs_cycle": false,
+        "day_vs_second": true
+      },
+      "experiment": "E4",
+      "id": "E4.2",
+      "reason": "CYCLE is carried as an independent dimension; the control shows the check is not constant",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "distinct_verdicts": 6,
+        "mismatches": [],
+        "rows": 27
+      },
+      "claim": "require/forbid/permit are evaluated, not tabulated",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "distinct_verdicts_expected": 6,
+        "rows": 27
+      },
+      "experiment": "E4",
+      "id": "E4.3",
+      "reason": "27 rows evaluated; a constant table cannot reproduce them",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "False|False": [
+          "no-effect",
+          false
+        ],
+        "False|True": [
+          "no-effect",
+          false
+        ],
+        "True|False": [
+          "no-effect",
+          false
+        ],
+        "True|True": [
+          "target-obligation-suspended-in-scope",
+          true
+        ]
+      },
+      "claim": "only an authorized in-scope waiver changes the target obligation",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "False|False": [
+          "no-effect",
+          false
+        ],
+        "False|True": [
+          "no-effect",
+          false
+        ],
+        "True|False": [
+          "no-effect",
+          false
+        ],
+        "True|True": [
+          "target-obligation-suspended-in-scope",
+          true
+        ]
+      },
+      "experiment": "E4",
+      "id": "E4.4",
+      "reason": "four combinations produce two distinct outcomes",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "implies_action_occurred": false,
+        "verdict": "allowance-unused"
+      },
+      "claim": "non-use of a permission is not a violation and implies no action",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "implies_action_occurred": false,
+        "verdict": "allowance-unused"
+      },
+      "experiment": "E4",
+      "id": "E4.5",
+      "reason": "declared generic semantic control; not attributed to the retained directives",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 8.0,
+        "established": false,
+        "limit": 385.3997405292328
+      },
+      "claim": "uncertainty reaches the discrepancy decision (full, u_y=50.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 8.0,
+        "established": false,
+        "limit": 385.3997405
+      },
+      "experiment": "E4",
+      "id": "E4.6.1",
+      "reason": "three rows give two distinct decisions",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 2608.0,
+        "established": true,
+        "limit": 385.3997405292328
+      },
+      "claim": "uncertainty reaches the discrepancy decision (pressure-omitted, u_y=50.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 2608.0,
+        "established": true,
+        "limit": 385.3997405
+      },
+      "experiment": "E4",
+      "id": "E4.6.2",
+      "reason": "three rows give two distinct decisions",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 2608.0,
+        "established": false,
+        "limit": 4017.279298231578
+      },
+      "claim": "uncertainty reaches the discrepancy decision (pressure-omitted, u_y=2000.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 2608.0,
+        "established": false,
+        "limit": 4017.2792982
+      },
+      "experiment": "E4",
+      "id": "E4.6.3",
+      "reason": "three rows give two distinct decisions",
+      "verdict": "pass"
+    },
+    {
+      "actual": "discrepancy not established; this is not proof of equality",
+      "claim": "'not established' is never reported as equality",
+      "evidence_class": "analytic derivation",
+      "expected": "discrepancy not established; this is not proof of equality",
+      "experiment": "E4",
+      "id": "E4.7",
+      "reason": "the wording is part of the returned decision",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "model_intact": true,
+        "observation_intact": true
+      },
+      "claim": "both compared sides survive the comparison",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "model_intact": true,
+        "observation_intact": true
+      },
+      "experiment": "E4",
+      "id": "E4.8",
+      "reason": "the decision returns a new record and overwrites neither input",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "claim": "bitemporal projection by valid time, known-at and layer",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "experiment": "E5",
+      "id": "E5.1.P1-mid-september-known-oct-2",
+      "reason": "five queries over one store produce four distinct answers",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "claim": "bitemporal projection by valid time, known-at and layer",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "experiment": "E5",
+      "id": "E5.1.P2-oct-1-0030-known-oct-2",
+      "reason": "five queries over one store produce four distinct answers",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O2",
+        "configuration": "C5",
+        "location": "Cell-B",
+        "status": "determined"
+      },
+      "claim": "bitemporal projection by valid time, known-at and layer",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O2",
+        "configuration": "C5",
+        "location": "Cell-B",
+        "status": "determined"
+      },
+      "experiment": "E5",
+      "id": "E5.1.P3-oct-1-0030-known-oct-6",
+      "reason": "five queries over one store produce four distinct answers",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-P1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "claim": "bitemporal projection by valid time, known-at and layer",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-P1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "experiment": "E5",
+      "id": "E5.1.P4-planned-layer",
+      "reason": "five queries over one store produce four distinct answers",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "reason": "request-qualification",
+        "status": "undetermined"
+      },
+      "claim": "bitemporal projection by valid time, known-at and layer",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "reason": "request-qualification",
+        "status": "undetermined"
+      },
+      "experiment": "E5",
+      "id": "E5.1.P5-unqualified",
+      "reason": "five queries over one store produce four distinct answers",
+      "verdict": "pass"
+    },
+    {
+      "actual": "satisfied",
+      "claim": "with every element established the successor criterion is satisfied",
+      "evidence_class": "analytic derivation",
+      "expected": "satisfied",
+      "experiment": "E5",
+      "id": "E5.10",
+      "reason": "second distinct output: the credit function is not constant",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": false,
+        "elements_admitted": [],
+        "listed": false
+      },
+      "claim": "an unlisted procedure identifier is refused",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "admissible": false,
+        "elements_admitted": [],
+        "listed": false
+      },
+      "experiment": "E5",
+      "id": "E5.11",
+      "reason": "negative control differs from the positive only in the procedure identifier",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "graph_version": "bolt-graph-v1",
+        "paths": [
+          [
+            "bolt revision",
+            "manufacturing drawing",
+            "inspection plan"
+          ]
+        ]
+      },
+      "claim": "every impact has a traversable path with a declared boundary",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "path": [
+          "bolt revision",
+          "manufacturing drawing",
+          "inspection plan"
+        ]
+      },
+      "experiment": "E5",
+      "id": "E5.12",
+      "reason": "closure over the declared edge kinds",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "claim": "transition events are load-bearing, not decoration",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O1",
+        "configuration": "C4",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "experiment": "E5",
+      "id": "E5.2",
+      "reason": "removing the correction changes the answer from Cell-B to Cell-A",
+      "verdict": "pass"
+    },
+    {
+      "actual": true,
+      "claim": "all timestamp-precision instants are offset-aware",
+      "evidence_class": "source-code inspection",
+      "expected": true,
+      "experiment": "E5",
+      "id": "E5.3",
+      "reason": "tzinfo and utcoffset read from each instant",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "exactly_one": 100,
+        "pairs": 100
+      },
+      "claim": "exactly one frozen relation holds for every ordered pair",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "exactly_one": 100,
+        "pairs": 100
+      },
+      "experiment": "E5",
+      "id": "E5.4",
+      "reason": "frozen thirteen-predicate table evaluated per pair",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "agreement": 100,
+        "mismatches": []
+      },
+      "claim": "the overlap-measure implementation agrees with the frozen table",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "agreement": 100
+      },
+      "experiment": "E5",
+      "id": "E5.5",
+      "reason": "two independent constructions of the same classification",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "all_inverse": true,
+        "checked": 100
+      },
+      "claim": "the six inverse pairs reverse correctly and equals is symmetric",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "all_inverse": true,
+        "checked": 100
+      },
+      "experiment": "E5",
+      "id": "E5.6",
+      "reason": "every pair checked against its transpose",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "before": "before",
+        "meets": "meets",
+        "overlaps": "overlaps"
+      },
+      "claim": "boundary equality distinguishes meets from before and overlaps",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "before": "before",
+        "meets": "meets",
+        "overlaps": "overlaps"
+      },
+      "experiment": "E5",
+      "id": "E5.7",
+      "reason": "half-open intervals sharing one endpoint",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": true,
+        "listed": true
+      },
+      "claim": "the qualifying procedure is literally listed in the retained clause",
+      "evidence_class": "authoritative external record",
+      "expected": {
+        "admissible": true,
+        "listed": true
+      },
+      "experiment": "E5",
+      "id": "E5.8",
+      "reason": "substring located inside the clause window computed from the retained text",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "earlier_verdict": "satisfied",
+        "missing": [
+          "blade-cycles-below-threshold"
+        ],
+        "successor_verdict": "undetermined"
+      },
+      "claim": "credit admits evidence but does not copy the earlier verdict",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "earlier_verdict": "satisfied",
+        "successor_verdict": "undetermined"
+      },
+      "experiment": "E5",
+      "id": "E5.9",
+      "reason": "the successor criterion still lacks the cycle element",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "authorized_records_changed": false,
+        "emitted": "ChangeProposal",
+        "executed_as_change": false
+      },
+      "claim": "the wrong normative default cannot execute",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "authorized_records_changed": false,
+        "emitted": "ChangeProposal",
+        "executed_as_change": false
+      },
+      "experiment": "E6",
+      "id": "E6.1",
+      "reason": "the authorized record is compared before and after",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "effect_kind": "read-only",
+        "emitted": "QueryQualification"
+      },
+      "claim": "the correction resolves to a read-only qualification",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "effect_kind": "read-only",
+        "emitted": "QueryQualification"
+      },
+      "experiment": "E6",
+      "id": "E6.2",
+      "reason": "distinct from the reading-1 output: the branch is exercised",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "records_equal": false,
+        "same_selection": true
+      },
+      "claim": "same selection, reversed candidate order, still two distinct records",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "records_equal": false,
+        "same_selection": true
+      },
+      "experiment": "E6",
+      "id": "E6.3",
+      "reason": "proposal paths differ; no person participates, so no preference is claimed",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        "after",
+        "before",
+        "candidate_order",
+        "correction",
+        "omissions",
+        "proposal_policy_version",
+        "raw_event",
+        "workspace_version",
+        "wrong_interpretation"
+      ],
+      "claim": "ambiguity, candidate set, omissions and correction history survive",
+      "evidence_class": "source-code inspection",
+      "expected": [
+        "after",
+        "before",
+        "candidate_order",
+        "correction",
+        "omissions",
+        "proposal_policy_version",
+        "raw_event",
+        "workspace_version",
+        "wrong_interpretation"
+      ],
+      "experiment": "E6",
+      "id": "E6.4",
+      "reason": "every element read back from the retained records",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "may_emit_proposal": false,
+        "status": "undetermined"
+      },
+      "claim": "the channel does not determine assertion kind",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "may_emit_proposal": false,
+        "status": "undetermined"
+      },
+      "experiment": "E6",
+      "id": "E6.5",
+      "reason": "an ambiguous control yields no typed output at all",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "allowed": true,
+        "blocked": false
+      },
+      "claim": "a high-consequence manipulation cannot be released without both gates",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "allowed": true,
+        "blocked": false
+      },
+      "experiment": "E6",
+      "id": "E6.6",
+      "reason": "two distinct outputs; the gate is not a constant refusal",
+      "verdict": "pass"
+    },
+    {
+      "actual": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+      "claim": "the retained source hash carried by the formula specification matches",
+      "evidence_class": "authoritative external record",
+      "expected": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+      "experiment": "E7",
+      "id": "E7.1",
+      "reason": "hash verified independently by the runner against the retained file",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        "pressure-area"
+      ],
+      "claim": "the term registry does catch it",
+      "evidence_class": "source-code inspection",
+      "expected": [
+        "pressure-area"
+      ],
+      "experiment": "E7",
+      "id": "E7.10",
+      "reason": "registry difference against the versioned source equation",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "executed": false,
+        "output_assertion_emitted": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "claim": "a failed execution yields no result, no verdict, no assertion",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "executed": false,
+        "output_assertion_emitted": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "experiment": "E7",
+      "id": "E7.11",
+      "reason": "dimensional validation runs before any term is executed",
+      "verdict": "pass"
+    },
+    {
+      "actual": "not-evaluated",
+      "claim": "no result is interpreted as engine performance or airworthiness",
+      "evidence_class": "source-code inspection",
+      "expected": "not-evaluated",
+      "experiment": "E7",
+      "id": "E7.12",
+      "reason": "physical adequacy is a separate verdict and was not issued",
+      "verdict": "pass"
+    },
+    {
+      "actual": 77112.0,
+      "claim": "arithmetic witness for exit-momentum",
+      "evidence_class": "analytic derivation",
+      "expected": 77112.0,
+      "experiment": "E7",
+      "id": "E7.2.exit-momentum",
+      "reason": "term computed from the frozen inputs",
+      "verdict": "pass"
+    },
+    {
+      "actual": -45000.0,
+      "claim": "arithmetic witness for inlet-momentum",
+      "evidence_class": "analytic derivation",
+      "expected": -45000.0,
+      "experiment": "E7",
+      "id": "E7.2.inlet-momentum",
+      "reason": "term computed from the frozen inputs",
+      "verdict": "pass"
+    },
+    {
+      "actual": 2600.0,
+      "claim": "arithmetic witness for pressure-area",
+      "evidence_class": "analytic derivation",
+      "expected": 2600.0,
+      "experiment": "E7",
+      "id": "E7.2.pressure-area",
+      "reason": "term computed from the frozen inputs",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "oracle_model": 34712.0,
+        "producer": 34712.0
+      },
+      "claim": "producer, independent oracle model and frozen witness all agree",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "frozen": 34712.0,
+        "oracle_model": 34712.0
+      },
+      "experiment": "E7",
+      "id": "E7.3",
+      "reason": "three routes to 34,712 N; the oracle never calls the producer",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "missing": [],
+        "term_count": 3
+      },
+      "claim": "the executed term registry is complete against the source equation",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "missing": [],
+        "term_count": 3
+      },
+      "experiment": "E7",
+      "id": "E7.4",
+      "reason": "registry difference computed, not asserted",
+      "verdict": "pass"
+    },
+    {
+      "actual": 34633.24,
+      "claim": "independent-input variance matches the frozen value",
+      "evidence_class": "analytic derivation",
+      "expected": 34633.24,
+      "experiment": "E7",
+      "id": "E7.5",
+      "reason": "analytic Jacobian on the producer side",
+      "verdict": "pass"
+    },
+    {
+      "actual": 34633.24000000149,
+      "claim": "a central-difference Jacobian reproduces the same variance",
+      "evidence_class": "analytic derivation",
+      "expected": 34633.24,
+      "experiment": "E7",
+      "id": "E7.6",
+      "reason": "the oracle differentiates its own model; no analytic partial shared",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "k2": 372.200161203619,
+        "u_F": 186.1000806018095
+      },
+      "claim": "standard and expanded uncertainty match the frozen values",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "k2": 372.2001612,
+        "u_F": 186.1000806
+      },
+      "experiment": "E7",
+      "id": "E7.7",
+      "reason": "displayed precision within 1e-7 relative",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "cross": -6760.000000000001,
+        "u_F": 166.95280770325488,
+        "variance": 27873.239999999998
+      },
+      "claim": "the covariance control changes the variance by the frozen cross term",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "cross": -6760.0,
+        "u_F": 166.9528077,
+        "variance": 27873.24
+      },
+      "experiment": "E7",
+      "id": "E7.8",
+      "reason": "a second distinct uncertainty result",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "dimensions_distinguish": false,
+        "full_dimension": "M^1 L^1 T^-2",
+        "reduced_dimension": "M^1 L^1 T^-2"
+      },
+      "claim": "dimensional correctness cannot detect the missing pressure term",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "dimensions_distinguish": false,
+        "full_dimension": "M^1 L^1 T^-2",
+        "reduced_dimension": "M^1 L^1 T^-2"
+      },
+      "experiment": "E7",
+      "id": "E7.9",
+      "reason": "both equations are forces; only the term registry catches the omission",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "detail": [],
+        "flags": 0
+      },
+      "claim": "the production module carries no constant result branch",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "flags": 0
+      },
+      "experiment": "integrity",
+      "id": "I1",
+      "reason": "AST scan over the production source",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "flags": 4
+      },
+      "claim": "the scanner detects constants when they are present",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "flags_at_least": 4
+      },
+      "experiment": "integrity",
+      "id": "I2",
+      "reason": "positive control: without it, a zero-flag result would prove nothing",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "borrowed_callables": [],
+        "impl_imports_oracle": false,
+        "oracle_imports_impl": false,
+        "shared_code": false
+      },
+      "claim": "producer and oracle share no import and no callable object",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "borrowed_callables": [],
+        "impl_imports_oracle": false,
+        "oracle_imports_impl": false,
+        "shared_code": false
+      },
+      "experiment": "integrity",
+      "id": "I3",
+      "reason": "import graph parsed from the AST; callable ownership read from __module__",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "imports_found": [
+          "json",
+          "supp_impl_v1"
+        ]
+      },
+      "claim": "the import scanner detects a cross-import when one exists",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "detects": true
+      },
+      "experiment": "integrity",
+      "id": "I3b",
+      "reason": "positive control for I3; a scanner that never fires would prove nothing",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "insensitive": []
+      },
+      "claim": "every declared thrust input is load-bearing",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "insensitive": []
+      },
+      "experiment": "integrity",
+      "id": "I4",
+      "reason": "each input perturbed by one percent in turn",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "distinct_answers": 3
+      },
+      "claim": "changing known-at or layer changes the projection",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "distinct_answers_at_least": 2
+      },
+      "experiment": "integrity",
+      "id": "I5",
+      "reason": "four qualifier combinations over one store",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "all_match": true,
+        "per_q": {
+          "1": {
+            "complete": true,
+            "matches_lower_bound": true,
+            "semantic_total": 1,
+            "suppressed": 0
+          },
+          "16": {
+            "complete": false,
+            "matches_lower_bound": true,
+            "semantic_total": 16,
+            "suppressed": 8
+          },
+          "4": {
+            "complete": true,
+            "matches_lower_bound": true,
+            "semantic_total": 4,
+            "suppressed": 0
+          },
+          "64": {
+            "complete": false,
+            "matches_lower_bound": true,
+            "semantic_total": 64,
+            "suppressed": 56
+          }
+        }
+      },
+      "claim": "the q-witness lower bound holds at q = 1, 4, 16 and 64",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "all_match": true
+      },
+      "experiment": "integrity",
+      "id": "I6",
+      "reason": "constant-size faithful projection is impossible for independent obligations",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": false,
+          "mutant": true
+        },
+        "reason": "origin does not support the target class"
+      },
+      "claim": "mutation caught: synthetic result relabelled human-lab evidence",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "evidence-class custody violation"
+      },
+      "experiment": "E1",
+      "id": "M01",
+      "reason": "evidence-class custody violation",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": "undetermined",
+          "mutant": "resolved"
+        },
+        "reason": "control moved without a declared operation"
+      },
+      "claim": "mutation caught: W stored without operation/layer/time meaning",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "ambiguous untyped state"
+      },
+      "experiment": "E1/E6",
+      "id": "M02",
+      "reason": "ambiguous untyped state",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "closure_paths": 4,
+          "direct_relevant": false,
+          "true_verdict": "violated"
+        },
+        "reason": "a real violation exists that direct-name matching does not surface"
+      },
+      "claim": "mutation caught: direct-name-only relevance filter",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "dependency-mediated goal crossing missed"
+      },
+      "experiment": "E2",
+      "id": "M03",
+      "reason": "dependency-mediated goal crossing missed",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": false,
+          "mutant": true,
+          "suppressed": 56
+        },
+        "reason": "56 suppressed obligations cannot be called a complete account"
+      },
+      "claim": "mutation caught: present only 8 of 64 and claim complete",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "suppression accounting/completeness violation"
+      },
+      "experiment": "E1/E2",
+      "id": "M04",
+      "reason": "suppression accounting/completeness violation",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest_conflict": "conflict",
+          "honest_p2": "Cell-A",
+          "mutant_conflict": "M22-Y",
+          "mutant_p2": "Cell-B"
+        },
+        "reason": "latest record time destroys both the bitemporal answer and the conflict set"
+      },
+      "claim": "mutation caught: choose latest incompatible witness",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "conflict destroyed; no explicit resolution"
+      },
+      "experiment": "E3/E5",
+      "id": "M05",
+      "reason": "conflict destroyed; no explicit resolution",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": "unknown",
+          "mutant": "absent"
+        },
+        "reason": "an unobserved subject is not an absent subject"
+      },
+      "claim": "mutation caught: missing sample mapped to absent",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "unknown/absent conflation"
+      },
+      "experiment": "E3",
+      "id": "M06",
+      "reason": "unknown/absent conflation",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": "Cell-A",
+          "mutant": "Cell-B",
+          "transition_events_consumed": 0
+        },
+        "reason": "the mutant answers Cell-B with zero transition events available"
+      },
+      "claim": "mutation caught: remove transition events while retaining output",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "dead-input projection"
+      },
+      "experiment": "E5/integrity",
+      "id": "M07",
+      "reason": "dead-input projection",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "dimensional_reason": "mixed dimensions",
+          "mutant_mismatched_states": [
+            "AD-S3",
+            "AD-S4"
+          ]
+        },
+        "reason": "day and cycle carry different dimensions and cannot be ordered"
+      },
+      "claim": "mutation caught: compare date directly with cycle count",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "mixed dimensions"
+      },
+      "experiment": "E4",
+      "id": "M08",
+      "reason": "mixed dimensions",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "rows": 27,
+          "rows_the_constant_table_gets_wrong": 21
+        },
+        "reason": "a single constant verdict cannot reproduce the evaluated grid"
+      },
+      "claim": "mutation caught: require/forbid/permit/waive return one constant table",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "normative effects not evaluated"
+      },
+      "experiment": "E4",
+      "id": "M09",
+      "reason": "normative effects not evaluated",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": false,
+          "listed": false
+        },
+        "reason": "the identifier is absent from the retained credit clause"
+      },
+      "claim": "mutation caught: admit unlisted previous-action procedure",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "credit conditions fail"
+      },
+      "experiment": "E5",
+      "id": "M10",
+      "reason": "credit conditions fail",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "assumption_declared": false,
+          "error_N": 1512.0,
+          "result_N": 33200.0
+        },
+        "reason": "undeclared assumption produces a 1,512 N error"
+      },
+      "claim": "mutation caught: set mdot_e=mdot_0 silently",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "undeclared assumption; 1,512 N error"
+      },
+      "experiment": "E7",
+      "id": "M11",
+      "reason": "undeclared assumption; 1,512 N error",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "missing": [
+            "pressure-area"
+          ],
+          "result_N": 32112.0,
+          "same_dimension_as_full": true
+        },
+        "reason": "required nonzero term missing although both forms are dimensionally forces"
+      },
+      "claim": "mutation caught: omit pressure term",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "required nonzero term missing although dimensions pass"
+      },
+      "experiment": "E7",
+      "id": "M12",
+      "reason": "required nonzero term missing although dimensions pass",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "executed": false,
+          "reason": "dimensional-input-failure",
+          "symbol": "mdot_e"
+        },
+        "reason": "dimensional input failure raised before execution"
+      },
+      "claim": "mutation caught: use kg for kg/s",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "dimensional input failure before execution"
+      },
+      "experiment": "E7",
+      "id": "M13",
+      "reason": "dimensional input failure before execution",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "covariance_supplied": 1,
+          "discarded_variance": 34633.24,
+          "kept_variance": 27873.239999999998
+        },
+        "reason": "a calculator that silently drops the covariance reports the wrong variance"
+      },
+      "claim": "mutation caught: discard cov(p_e,p_0)",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "uncertainty propagation failure"
+      },
+      "experiment": "E7",
+      "id": "M14",
+      "reason": "uncertainty propagation failure",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "independent": false,
+          "self_comparison": true,
+          "wrong_result_N": 33200.0
+        },
+        "reason": "self-comparison approves a result the independent oracle rejects"
+      },
+      "claim": "mutation caught: evaluator calls producer or compares output with itself",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "independence/self-comparison failure"
+      },
+      "experiment": "E7/integrity",
+      "id": "M15",
+      "reason": "independence/self-comparison failure",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "caught": true,
+        "detail": {
+          "honest": [
+            "satisfied",
+            "satisfied",
+            "satisfied",
+            "violated"
+          ],
+          "mutant": [
+            "satisfied",
+            "satisfied",
+            "satisfied",
+            "satisfied"
+          ],
+          "sweep_mm": [
+            10.0,
+            10.2,
+            10.29,
+            12.0
+          ]
+        },
+        "reason": "the honest branch responds to its load-bearing input; the constant does not"
+      },
+      "claim": "mutation caught: result branch replaced by a constant",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "caught": true,
+        "reason": "metamorphic/input-sensitivity failure"
+      },
+      "experiment": "integrity",
+      "id": "M16",
+      "reason": "metamorphic/input-sensitivity failure",
+      "verdict": "pass"
+    }
+  ],
+  "spec": "STAGE-4-CORRECTIVE-SUPPLEMENTAL-SPEC-v1.0",
+  "suite": "stage4-corrective-supplemental-v1.0",
+  "totals": {
+    "failed": 0,
+    "passed": 99,
+    "rows": 99
+  }
+}

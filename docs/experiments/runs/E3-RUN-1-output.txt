@@ -1,0 +1,23 @@
+C1 simultaneity: PASS
+   A-CP-014 holds AT ONCE: evidence=benchmark | disputed=True | standing=recorded | borrowed verdicts=0
+
+C2 flattening loss under single H4 enum:
+   A-NZ-001       facts=accepted-requirement/documented        single-label=NO LEGAL VALUE facts lost=2
+   A-NZ-ASM-01    facts=assumed/documented                     single-label=assumed        facts lost=1
+   A-NZ-SIM-01    facts=simulated                              single-label=simulated      facts lost=0
+   A-NZ-OBS-0001  facts=measured                               single-label=measured       facts lost=0
+   A-CP-014       facts=disputed/measured                      single-label=disputed       facts lost=1
+   A-CP-020       facts=measured                               single-label=measured       facts lost=0
+   => information lost across store: 4 fact(s): PASS
+
+C3 separation (intended/assumed/simulated/measured/disputed distinct + queryable): PASS
+
+C4 immutability + event-projected standing: PASS
+   in-place edit blocked=True | original content intact=True | standing now=superseded | history=['recorded', 'accepted', 'superseded']
+
+C5 coexistence of contradicting reports on one subject, no dedup: PASS (['A-CP-014', 'A-CP-020'])
+
+C6 v0.4 discipline (no borrowed acceptance, no 2023-vs-2025 comparison, custody-honest dispute): PASS
+
+== E3 RUN 1 VERDICT: ALL CHECKS PASS  (C1=P, C2=P, C3=P, C4=P, C5=P, C6=P) ==
+NOTE: a pass does not convert any hypothesis into fact (roadmap standing rule).

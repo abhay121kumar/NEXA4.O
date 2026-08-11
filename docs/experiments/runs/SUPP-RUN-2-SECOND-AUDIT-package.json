@@ -1,0 +1,97 @@
+{
+  "audit_code_sha256": "CC02BD54674E12B137D6112F1949D938EB26059C8D9BFFE4B8C30912E4A22E0C",
+  "audit_result": {
+    "audit_run_verdict": "pass",
+    "totals": {
+      "failed": 0,
+      "implementation_defects_reproduced": 10,
+      "passed": 13,
+      "rows": 13,
+      "verification_or_evidence_defects_reproduced": 3
+    },
+    "v1_1_current_assessment": "NOT CLEAN"
+  },
+  "input_hashes": {
+    "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-v1.1-REQUIRED-CORRECTIONS.md": {
+      "actual": "C4B1321E7A612C79920AB3AA73C6B28F95CA2AC7B3CCD18BE229C9903673FA90",
+      "expected": "C4B1321E7A612C79920AB3AA73C6B28F95CA2AC7B3CCD18BE229C9903673FA90",
+      "match": true
+    },
+    "docs/experiments/STAGE-4-SUPPLEMENT-v1.1-SECOND-AUDIT-SPEC-v1.0.md": {
+      "actual": "6C7C3C6D172B2646B9F68BDD4257DE99579ACFCB1B1F6C4730697388BB1F93A4",
+      "expected": "6C7C3C6D172B2646B9F68BDD4257DE99579ACFCB1B1F6C4730697388BB1F93A4",
+      "match": true
+    },
+    "docs/experiments/runs/SUPP-RUN-2-detection-power.json": {
+      "actual": "D2F23B645BCC0D3458FCC71A211F51F62F6E1DE30180EF0AECE3AEB13BD8BB50",
+      "expected": "D2F23B645BCC0D3458FCC71A211F51F62F6E1DE30180EF0AECE3AEB13BD8BB50",
+      "match": true
+    },
+    "docs/experiments/runs/SUPP-RUN-2-output.json": {
+      "actual": "95E60377250976BFEFD1CFF75CA2014DAB299E17B71ECAC5BB9DF0DAB060FC0F",
+      "expected": "95E60377250976BFEFD1CFF75CA2014DAB299E17B71ECAC5BB9DF0DAB060FC0F",
+      "match": true
+    },
+    "docs/experiments/runs/SUPP-RUN-2.md": {
+      "actual": "734DF91072C7D8655BA7072BB3D2B4A40AF7BDD24162F60D8E68ED4CC3E1CA71",
+      "expected": "734DF91072C7D8655BA7072BB3D2B4A40AF7BDD24162F60D8E68ED4CC3E1CA71",
+      "match": true
+    },
+    "experiments/supp_diagnose_v1_1.py": {
+      "actual": "7243EAEC4610F8B1C34798BE2C13DBE51CDB4299A26218F43E9F53EFAD27D42A",
+      "expected": "7243EAEC4610F8B1C34798BE2C13DBE51CDB4299A26218F43E9F53EFAD27D42A",
+      "match": true
+    },
+    "experiments/supp_impl_v1_1.py": {
+      "actual": "EFE779C36E363B7C9D36CB75196C09B9848B36351FDB87000DFFEF8CEBC9BE58",
+      "expected": "EFE779C36E363B7C9D36CB75196C09B9848B36351FDB87000DFFEF8CEBC9BE58",
+      "match": true
+    },
+    "experiments/supp_oracle_v1_1.py": {
+      "actual": "4999B9070460E1494BE6BCD11C52487DCE93037DD195311AB300065A6615DD6A",
+      "expected": "4999B9070460E1494BE6BCD11C52487DCE93037DD195311AB300065A6615DD6A",
+      "match": true
+    },
+    "experiments/supp_run_v1_1.py": {
+      "actual": "6C78E2572E2405C95699D0C6EB7A6C8B31466BA0A3037C0A9F73915897392169",
+      "expected": "6C78E2572E2405C95699D0C6EB7A6C8B31466BA0A3037C0A9F73915897392169",
+      "match": true
+    },
+    "experiments/supp_suite_v1_1.py": {
+      "actual": "40AE5BBF7F892CD544F10CF23160268D392A75C47486ACBDFC54088B5D463E16",
+      "expected": "40AE5BBF7F892CD544F10CF23160268D392A75C47486ACBDFC54088B5D463E16",
+      "match": true
+    },
+    "experiments/supp_v1_1_second_audit_v1.py": {
+      "actual": "CC02BD54674E12B137D6112F1949D938EB26059C8D9BFFE4B8C30912E4A22E0C",
+      "expected": "CC02BD54674E12B137D6112F1949D938EB26059C8D9BFFE4B8C30912E4A22E0C",
+      "match": true
+    },
+    "experiments/verify_review_claims_v1.py": {
+      "actual": "BFFC7375A5094382288379D505C3D05AD4A6928D528FA9AA8C852936865B0126",
+      "expected": "BFFC7375A5094382288379D505C3D05AD4A6928D528FA9AA8C852936865B0126",
+      "match": true
+    }
+  },
+  "meaning": "the second audit ran as frozen and reproduced v1.1 defects",
+  "process_gate": {
+    "both_exit_zero": true,
+    "both_stderr_empty": true,
+    "byte_identical": true,
+    "determinism_basis": "original stdout bytes; text mode disabled",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "first_sha256": "59039A3AA20F6AE15DF19079765CADE1951C8F345AF29892C5F9BEE0F3EAB834",
+    "second_sha256": "59039A3AA20F6AE15DF19079765CADE1951C8F345AF29892C5F9BEE0F3EAB834",
+    "stderr_byte_counts": [
+      0,
+      0
+    ]
+  },
+  "raw_output": "docs/experiments/runs/SUPP-RUN-2-SECOND-AUDIT-output.json",
+  "raw_output_sha256": "59039A3AA20F6AE15DF19079765CADE1951C8F345AF29892C5F9BEE0F3EAB834",
+  "runner_code_sha256": "8A76F112ECE494F31E723B0C2046767564F8E286A3342ACE32B88EF4D35AE726",
+  "runner_verdict": "pass"
+}

@@ -1,0 +1,30 @@
+C1 real porch exhibit: hard-set satisfiable=True -> verdict TRADE-OFF (not infeasible): PASS
+   explanation: 'Maximizing winter solar gain (BSC/NIST preference) and the porch benefits
+   (appearance, outdoor space, PV roof area) cannot both be fully had; BSC records the decision
+   in favour of the porch; winter gain through the four windows is limited to about half.'
+
+C2 synthetic counterfactual: infeasible=True minimal core=['CF-1', 'FC-SHADE'] drop-one-restores-sat=True synthetic-labeled=True: PASS
+
+C3 control CF-0 (40%): satisfiable=True: PASS
+
+C4 CPython memory tension: measured 15-20% vs target <15% hard 20%
+   hard limit satisfied=True, discussion band engaged=True -> verdict GOVERNED-EXCEPTION (not infeasible): PASS
+   note: hardness can be conditional -- the Council encoded a soft band (15-20%) inside a hard limit.
+
+C5 breadth: soft tensions tagged in 5/20 briefs; hard-infeasible conflicts found: 0; remaining 15 briefs UNCLASSIFIED at this depth
+   B-P01: 10,000 m2 programme + 69.9 MEUR estimate vs 120 kWh/m2/yr energy target
+   B-P07: heritage preservation vs transport-function upgrade
+   B-P08: zero-carbon aspiration vs tangible community benefit within site economics
+   B-P09: artistic nobility vs business effectiveness
+   B-S11: handshake latency reduction (0-RTT) vs security assurance
+   PASS (honesty: classification depth is principal-assertion level only)
+
+C6 sufficiency vs minimality vs usefulness kept separate:
+   sufficiency: core implies unsat = True
+   minimality: proven by drop-one test = True
+   human-usefulness: judged separately (expert judgment, recorded): explanation above names both sides
+   in the parties' own recorded terms -> judged USEFUL for this fixture; not a general claim. PASS
+
+== E2 RUN 1 VERDICT: ALL SCENARIOS PASS (C1=P, C2=P, C3=P, C4=P, C5=P, C6=P) ==
+Scenario-bounded: one real trade-off, one synthetic counterfactual + control, one governed exception,
+5 tagged brief tensions. NOT tested: multi-variable constraint nets, solver-scale problems, minimality on large cores.

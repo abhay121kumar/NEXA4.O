@@ -1,0 +1,59 @@
+{
+  "boundary": "These rows repair verification evidence. They establish no design, human, safety, certification or physical-truth conclusion.",
+  "results": [
+    {
+      "computed": true,
+      "evidence": {
+        "bitemporal_markers": {
+          "# ignores known_at entirely": true,
+          "R[\"SCALE-negctl\"] = ndiff > 0": true,
+          "def project_wrong(recs, by_valid, valid_at, known_at):": true,
+          "ndiff = sum(1 for a, b in zip(good, bad) if a != b)": true
+        },
+        "e5_markers": {
+          "and expected <= affected and completeness == \"complete\" and negative_detected": true,
+          "negative_affected, _, _ = traverse(R1.subject, without_coupling)": true,
+          "negative_detected = not expected <= negative_affected": true,
+          "without_coupling = [e for e in edges if e.kind != \"sensible-heat\"]": true
+        }
+      },
+      "id": "REP1",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "computed": true,
+      "evidence": {
+        "code_objects_differ": true,
+        "oracle_N": 34712.0,
+        "oracle_imports_producer": false,
+        "producer_N": 34712.0,
+        "producer_imports_oracle": false,
+        "third_item": {
+          "is_literal": true,
+          "node_type": "Constant",
+          "value": 34712.0
+        }
+      },
+      "id": "REP4",
+      "verification_outcome": "CONFIRMED"
+    },
+    {
+      "computed": true,
+      "evidence": {
+        "full_dimension": "M^1 L^1 T^-2",
+        "missing_required_terms": [
+          "pressure-area"
+        ],
+        "pressure_omitted_dimension": "M^1 L^1 T^-2"
+      },
+      "id": "REP5",
+      "verification_outcome": "CONFIRMED"
+    }
+  ],
+  "totals": {
+    "failed": 0,
+    "passed": 3,
+    "rows": 3
+  },
+  "verification": "computed-review-repairs-against-immutable-v1"
+}

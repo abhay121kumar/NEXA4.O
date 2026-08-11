@@ -1,0 +1,27 @@
+inactive channels (0 samples in window, contribute 0): ['HVAC_DehumidifierPower']
+physically-implausible PV leg-days (>244800 Wh): 4
+
+A. Year-1 household balance per CS-1 v1.2 (kWh; generation = mean of duplicate legs):
+   EXCLUDE  consumption=  13905 generation=  11057 balance= -2848
+   IMPUTE   consumption=  13943 generation=  11068 balance= -2876
+   complete days: 364, excluded: 1 (2013-09-28)
+   witnesses: generation panel=11068 / NIST-implied=13523 (inverter-side unreliable, see B2);
+   consumption ours=13905-13943 / NIST=13039 (documented statements, not ground truth)
+   decision interval across witnesses +-1% u: [-3081, +678] kWh -> QDR-1 verdict: UNDETERMINED
+   witness-disagreement DISCREPANCY recorded: panel vs documented generation, gap 2455 kWh;
+   diagnosis (channel coverage vs counter fault vs processing difference) is a separate evaluation.
+   acceptance v1.2: days>=300=True, gen plausible-band=True, cons within 15%=True -> PASS
+
+B. published 9543259/d1b44937.. vs served 12743335/3ada5ec4.. -> integrity/version DISCREPANCY (unresolved): PASS
+B2. one physical quantity, three custodial records: panel=11057 kWh, inverter(net of 12 resets each)=10013 kWh,
+    NIST-implied=13523 kWh; panel-vs-inverter diff 9.4%. All preserved as records + discrepancy; none deleted: PASS
+
+C. defrost 0 kWh model vs 423 kWh measured: with AD-1 -> DISCREPANCY (side not auto-blamed);
+   without declaration -> UNDETERMINED: PASS
+D. 2023 obs vs 2025 criterion, no applicability bridge -> UNDETERMINED enforced: PASS
+E. 3.14 overhead [1%%,8%%] vs <10%% target (scope-compatible) -> SATISFIED: PASS
+F. unauthorized resolution blocked; authorized waiver accepted: PASS
+
+== E4 RUN 3 VERDICT: ALL SCENARIOS PASS (A=P, B=P, B2=P, C=P, D=P, E=P, F=P) ==
+Scenario-bounded: CS-1 v1.2, ASSUMED 1%% instrument uncertainty, witness-band verdict;
+runs 1-2 (false pass; over-count) are documented and retained. UNDETERMINED here is honest, not failure.

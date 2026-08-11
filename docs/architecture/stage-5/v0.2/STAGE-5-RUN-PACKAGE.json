@@ -1,0 +1,240 @@
+{
+  "artifacts": {
+    "completion_audit": "docs/architecture/stage-5/v0.2/STAGE-5-COMPLETION-AUDIT.json",
+    "detection_power": "docs/architecture/stage-5/v0.2/STAGE-5-DETECTION-POWER.json",
+    "link_verification": "docs/architecture/stage-5/v0.2/STAGE-5-LINK-VERIFY.json",
+    "machine_result": "docs/architecture/stage-5/v0.2/STAGE-5-MACHINE-RESULT.json"
+  },
+  "baseline": "v0.2-corrective",
+  "bounded_interpretation": "A pass records that the Stage 5 specification is internally consistent, fully traced, and checkable. It selects no technology or domain, implements nothing, and establishes no human, scale, concurrency, certification or exchange property.",
+  "completion_audit": {
+    "document": {
+      "all_passed": true,
+      "audit": "stage-5-completion-readiness",
+      "checks": {
+        "C01_current_baseline_has_all_step7_elements_and_situations": true,
+        "C02_all_eight_v0_1_documents_have_in_file_supersession_notice": true,
+        "C03_v0_1_nonreproducibility_is_candidly_recorded": true,
+        "C04_current_v0_2_source_matches_immutable_snapshot": true
+      },
+      "historical_limitation": "v0.1 source execution remains unreproducible; it is recorded rather than repaired by relabelling v0.2 as v0.1",
+      "historical_notice_missing": [],
+      "owner_approval_required": true,
+      "snapshot": {
+        "changed": [],
+        "manifest_present": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "step7": {
+        "bytes": 9062,
+        "elements": {
+          "component boundaries": true,
+          "failure containment": true,
+          "information each component may read": true,
+          "operations it must never perform": true,
+          "records each component may propose or append": true,
+          "replay and recovery boundaries": true,
+          "responsibilities owned by each component": true,
+          "synchronous versus asynchronous": true,
+          "trust and authority boundaries": true,
+          "which capabilities are replaceable": true,
+          "which concepts remain domain-private": true
+        },
+        "elements_covered": 11,
+        "elements_missing": [],
+        "file": "v0.2\\ARCHITECTURE-BASELINE-v0.2.md",
+        "present": true,
+        "situations": {
+          "continuing outcomes rather than deliverables": true,
+          "several parties with different authority": true,
+          "subjects with no physical representation": true,
+          "the CPython governance case": true,
+          "the aircraft supplemental case": true,
+          "the building case": true,
+          "work performed partly outside the software": true
+        },
+        "situations_covered": 7,
+        "situations_missing": []
+      }
+    },
+    "exit_code": 0,
+    "passed": true,
+    "stderr_bytes": 0
+  },
+  "detection_power": {
+    "crashed": [],
+    "families_covered": [
+      "adversarial",
+      "audit",
+      "benchmarks",
+      "bypass-detector",
+      "derivation",
+      "traceability",
+      "walkthrough"
+    ],
+    "faults_detected": 23,
+    "faults_injected": 23,
+    "gate_passed": true,
+    "undetected": []
+  },
+  "determinism": {
+    "basis": "original stdout byte stream, text mode disabled",
+    "byte_identical": true,
+    "first_sha256": "8C3C90BCF63E89E6F1E23BFC9EA54EA9064606F90FF8F094CDD0E4282D454187",
+    "second_sha256": "8C3C90BCF63E89E6F1E23BFC9EA54EA9064606F90FF8F094CDD0E4282D454187"
+  },
+  "document_emission": {
+    "exit_code": 0,
+    "passed": true,
+    "stderr_bytes": 0
+  },
+  "gates": {
+    "adversarial_all_held": true,
+    "audit_passed": true,
+    "benchmarks_valid": true,
+    "derivation_valid": true,
+    "ledger_valid": true,
+    "risk_register_complete": true,
+    "traceability_valid": true,
+    "walkthroughs_passed": true,
+    "zero_boundary_bypasses": true
+  },
+  "link_verification": {
+    "document": {
+      "artifacts_outside_project_root": [],
+      "broken_links": [],
+      "links_checked": 65,
+      "locked_files": {
+        "docs/charter/EXECUTION-ROADMAP.md": {
+          "actual": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+          "expected": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+          "unmodified": true
+        },
+        "docs/charter/FOUNDING-CHARTER.md": {
+          "actual": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+          "expected": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+          "unmodified": true
+        }
+      },
+      "locked_files_all_unmodified": true,
+      "stage5_documents": [
+        "ARCHITECTURE-BASELINE-v0.1.md",
+        "BENCHMARK-QUESTION-LIST.md",
+        "CHANGE-LOG.md",
+        "CONTRACT-CATALOG-v0.1.md",
+        "CURRENT-BASELINE.md",
+        "FINDINGS-AND-FAILED-ASSUMPTIONS.md",
+        "OPEN-RISK-REGISTER.md",
+        "STAGE-5-CORRECTIVE-SPEC-v0.2.md",
+        "STAGE-5-DETECTION-POWER.json",
+        "STAGE-5-MACHINE-RESULT.json",
+        "STAGE-5-PLAN.md",
+        "STAGE-5-REVIEW.md",
+        "STAGE-5-RUN-PACKAGE.json",
+        "STAGE-5-V0.1-CUSTODY-STATUS.md",
+        "TRACEABILITY-MATRIX.md",
+        "v0.2\\ARCHITECTURE-BASELINE-v0.2.md",
+        "v0.2\\BENCHMARK-QUESTION-LIST-v0.2.md",
+        "v0.2\\CHANGE-LOG-v0.2.md",
+        "v0.2\\CONTRACT-CATALOG-v0.2.md",
+        "v0.2\\FINDINGS-AND-FAILED-ASSUMPTIONS-v0.2.md",
+        "v0.2\\OPEN-RISK-REGISTER-v0.2.md",
+        "v0.2\\STAGE-5-COMPLETION-AUDIT.json",
+        "v0.2\\STAGE-5-DETECTION-POWER.json",
+        "v0.2\\STAGE-5-LINK-VERIFY.json",
+        "v0.2\\STAGE-5-MACHINE-RESULT.json",
+        "v0.2\\STAGE-5-PLAN-v0.2.md",
+        "v0.2\\STAGE-5-REVIEW-v0.2.md",
+        "v0.2\\STAGE-5-RUN-PACKAGE.json",
+        "v0.2\\TRACEABILITY-MATRIX-v0.2.md"
+      ],
+      "verification_passed": true
+    },
+    "exit_code": 0,
+    "passed": true,
+    "stderr_bytes": 0
+  },
+  "locked_files_after": {
+    "docs/charter/EXECUTION-ROADMAP.md": {
+      "actual": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "expected": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "matches": true
+    },
+    "docs/charter/FOUNDING-CHARTER.md": {
+      "actual": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "expected": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "matches": true
+    }
+  },
+  "locked_files_before": {
+    "docs/charter/EXECUTION-ROADMAP.md": {
+      "actual": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "expected": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "matches": true
+    },
+    "docs/charter/FOUNDING-CHARTER.md": {
+      "actual": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "expected": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "matches": true
+    }
+  },
+  "locked_files_unchanged_during_run": true,
+  "process_gate": {
+    "both_exit_zero": true,
+    "both_stderr_empty": true,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "runs": 2,
+    "stderr_byte_counts": [
+      0,
+      0
+    ]
+  },
+  "reason": "every Stage 5 gate passed and the checks were shown able to fail",
+  "run_verdict": "pass",
+  "source_sha256_after": {
+    "s5_adversarial.py": "ED0606416B753983334B1E9C1A983A90398B4453EEC3F11777E86441C6C9206E",
+    "s5_all.py": "A321D2B31FCDA5A16112B8667B23C2F7FC8DE0ABAF9BE097021592B5060EF662",
+    "s5_audit.py": "5145EB5F51CC235D35FA29C2B471A744BE2669C9EF1959676556317BA1DB5B3F",
+    "s5_benchmarks.py": "14CF59E3D61341B9DB0EB53DAF594C70CD1CF15486BA683D56039D50D3571038",
+    "s5_completion_audit.py": "6A1BE5FB358346380833205C00386989F58DF328F658B63C0A1A5827D3D37584",
+    "s5_contracts.py": "DBDC60191871C701F538E05CE262ED7296CF6AFBEE4A0D81F75B9C5436C296DC",
+    "s5_derive.py": "3C0E91A5DC1CEB37DF836E0B6690F3C6611E6960CBC8E4EB5615035353E453BE",
+    "s5_emit.py": "816D11C474689D58D31DE112D058EEB8F5FF2ED82DE3D3AD580A1BBB20F09A28",
+    "s5_engine.py": "7E58689A5B1ADCECF93EBB3396B94CB9D379634FE2F21A8E6CF005B652429FB6",
+    "s5_evidence.py": "CA2F1FAF82A5ECF561C4FEAA69F885F44A9DA91963C65088B3DA67700FCDC701",
+    "s5_faults.py": "A5C6E16F3C51CA145EED68AA2C8120674E06E18EA78E8934266E1248F6F12D11",
+    "s5_gapprobe_v02.py": "1B7372F155C85ABE51EA13CDB0F9539820B928EDB757900B3FA68502A416CC22",
+    "s5_review_v02.py": "444D6BD7F933C67C29BD513D040B37C1B3EBEC56FAE6C7C86B0C0E73933FC1C2",
+    "s5_run.py": "23495E051A668CC9EB10BA095436708EA51D9B99C4B742596592B3636D5CB483",
+    "s5_step7_coverage.py": "3367A5CEFAFEA163DE71BE51D7FE8FBDFA3026A5878BE8B4FAB295BA8F868B0F",
+    "s5_trace.py": "68695B8F94840138A2FD2EF1B4A90C6AB522AF55832230BD6094BAD2F03AFF09",
+    "s5_verify_links.py": "1B349C8BD378E13F9BFF8C29C0EE8914BFBBD3444528A7338BBF7F4A655DFADB",
+    "s5_walkthrough.py": "25D8614489EC23B3E304DF8BF23DCA245C4C7ADE314F0EF6F5E75F5B5D3FBDFE"
+  },
+  "source_sha256_before": {
+    "s5_adversarial.py": "ED0606416B753983334B1E9C1A983A90398B4453EEC3F11777E86441C6C9206E",
+    "s5_all.py": "A321D2B31FCDA5A16112B8667B23C2F7FC8DE0ABAF9BE097021592B5060EF662",
+    "s5_audit.py": "5145EB5F51CC235D35FA29C2B471A744BE2669C9EF1959676556317BA1DB5B3F",
+    "s5_benchmarks.py": "14CF59E3D61341B9DB0EB53DAF594C70CD1CF15486BA683D56039D50D3571038",
+    "s5_completion_audit.py": "6A1BE5FB358346380833205C00386989F58DF328F658B63C0A1A5827D3D37584",
+    "s5_contracts.py": "DBDC60191871C701F538E05CE262ED7296CF6AFBEE4A0D81F75B9C5436C296DC",
+    "s5_derive.py": "3C0E91A5DC1CEB37DF836E0B6690F3C6611E6960CBC8E4EB5615035353E453BE",
+    "s5_emit.py": "816D11C474689D58D31DE112D058EEB8F5FF2ED82DE3D3AD580A1BBB20F09A28",
+    "s5_engine.py": "7E58689A5B1ADCECF93EBB3396B94CB9D379634FE2F21A8E6CF005B652429FB6",
+    "s5_evidence.py": "CA2F1FAF82A5ECF561C4FEAA69F885F44A9DA91963C65088B3DA67700FCDC701",
+    "s5_faults.py": "A5C6E16F3C51CA145EED68AA2C8120674E06E18EA78E8934266E1248F6F12D11",
+    "s5_gapprobe_v02.py": "1B7372F155C85ABE51EA13CDB0F9539820B928EDB757900B3FA68502A416CC22",
+    "s5_review_v02.py": "444D6BD7F933C67C29BD513D040B37C1B3EBEC56FAE6C7C86B0C0E73933FC1C2",
+    "s5_run.py": "23495E051A668CC9EB10BA095436708EA51D9B99C4B742596592B3636D5CB483",
+    "s5_step7_coverage.py": "3367A5CEFAFEA163DE71BE51D7FE8FBDFA3026A5878BE8B4FAB295BA8F868B0F",
+    "s5_trace.py": "68695B8F94840138A2FD2EF1B4A90C6AB522AF55832230BD6094BAD2F03AFF09",
+    "s5_verify_links.py": "1B349C8BD378E13F9BFF8C29C0EE8914BFBBD3444528A7338BBF7F4A655DFADB",
+    "s5_walkthrough.py": "25D8614489EC23B3E304DF8BF23DCA245C4C7ADE314F0EF6F5E75F5B5D3FBDFE"
+  },
+  "source_unchanged_during_run": true,
+  "stage": "stage-5"
+}

@@ -1,0 +1,106 @@
+=== CLM-B: compound applicability across USAGE and CALENDAR ===
+  Real clause (AD 2018-09-10): initial inspection before the blade accumulates
+  20,000 cycles since new, OR within 113 days of the effective date, WHICHEVER LATER.
+
+  positive control -- fleet sweep (real engines differ in usage rate):
+    engine | cycles | cyc/day | compliance due | basis
+    ESN-A  |  19400 |     6.0 | 2018-09-04 | later of usage(2018-08-22, projected via rate) and calendar(2018-09-04)
+    ESN-B  |  12000 |     8.5 | 2020-12-10 | later of usage(2020-12-10, projected via rate) and calendar(2018-09-04)
+    ESN-C  |  19990 |     2.0 | 2018-09-04 | later of usage(2018-05-19, projected via rate) and calendar(2018-09-04)
+    ESN-D  |  20500 |     6.0 | 2018-09-04 | later of usage(2018-05-14, already reached) and calendar(2018-09-04)
+    ESN-E  |   5000 |    10.0 | 2022-06-22 | later of usage(2022-06-22, projected via rate) and calendar(2018-09-04)
+    ESN-F  |  18000 |     0.5 | 2029-04-26 | later of usage(2029-04-26, projected via rate) and calendar(2018-09-04)
+    discriminator: 4 distinct outputs over 6 inputs -> OK
+
+  negative control 1 -- naive max(20,000 cycles, 113 days) must be REJECTED:
+    rejected (dimensions [CYCLE] vs [T] not comparable) -> OK
+  negative control 2 -- unknown usage rate must yield UNDETERMINED, not a guess:
+    UNDETERMINED (undetermined: usage rate or current counter unknown); calendar leg alone = 2018-09-04 -> OK
+  CLM-B: PASS
+
+=== CLM-D: per-party applicability (the claim I HARD-CODED on 7 Aug) ===
+  Real clause: 'effective June 7, 2018 to all persons EXCEPT those persons to whom it
+  was made immediately effective by Emergency AD 2018-09-51, issued on April 20, 2018.'
+    engine family | cycles@2018-04-20 | party class | on date | result
+    CFM56-7B      |             32000 | emergency-recipient | 2018-05-01 | binding from 2018-04-20
+    CFM56-7B      |             32000 | other-us-operator   | 2018-05-01 | not-yet-binding (starts 2018-06-07)
+    CFM56-7B      |             32000 | other-us-operator   | 2018-06-30 | binding from 2018-06-07
+    CFM56-7B      |             11000 | emergency-recipient | 2018-05-01 | not-applicable: below 30000 cycles as of 2018-04-20
+    CF6-80        |             40000 | emergency-recipient | 2018-05-01 | not-applicable: model family
+    CFM56-7B      |             32000 | foreign-operator    | 2018-05-01 | not-determined: party class outside recorded applicability
+    discriminator: 6 distinct outputs over 6 inputs -> OK
+  CLM-D: PASS
+
+=== CLM-E: deontic modality require / forbid / permit / waive ===
+  Real clause: 'Do NOT install any replacement fan blade unless <20,000 cycles since new
+  or inspected within the last 300 cycles.'
+    modality | condition | performed | modality-aware | modality-blind | agree
+    require  |      True |      True | satisfied      | satisfied      | True
+    require  |      True |     False | violated       | violated       | True
+    require  |     False |      True | satisfied      | satisfied      | True
+    require  |     False |     False | violated       | violated       | True
+    forbid   |      True |      True | satisfied      | satisfied      | True
+    forbid   |      True |     False | satisfied      | violated       | False
+    forbid   |     False |      True | violated       | satisfied      | False
+    forbid   |     False |     False | satisfied      | violated       | False
+    permit   |      True |      True | permitted      | satisfied      | False
+    permit   |      True |     False | permitted      | violated       | False
+    permit   |     False |      True | not-permitted  | satisfied      | False
+    permit   |     False |     False | not-permitted  | violated       | False
+    waive    |      True |      True | waived         | satisfied      | False
+    waive    |      True |     False | waived         | violated       | False
+    waive    |     False |      True | waived         | satisfied      | False
+    waive    |     False |     False | waived         | violated       | False
+    discriminator: 5 distinct outputs over 16 inputs -> OK
+    critical safety case (installed a blade that fails the condition):
+      modality-aware = violated ; modality-blind = satisfied ; blind checker is WRONG: True
+  CLM-E: PASS (modality-aware and blind checkers disagree on 11 of 16 rows)
+
+=== CLM-F: coercive force separated from authority ===
+  NTSB establishes findings and issues recommendations but CANNOT compel; FAA can.
+    clause | issuer | force | adopted | force-aware | force-blind | agree
+    AD-2018-10-11   | FAA   | binding  | False | VIOLATION                   | VIOLATION  | True
+    AD-2018-10-11b  | FAA   | binding  |  True | compliant                   | compliant  | True
+    NTSB-R-19-021   | NTSB  | advisory | False | open recommendation (no violation) | VIOLATION  | False
+    NTSB-R-19-022   | NTSB  | advisory |  True | adopted (voluntary)         | compliant  | False
+    discriminator: 4 distinct outputs over 4 inputs -> OK
+  CLM-F: PASS (force-blind checker wrong on 2 of 4 rows)
+
+=== CLM-C: previous-action compliance credit ===
+  Real clause (AD 2018-10-11): 'Credit for Previous Actions -- you may take credit for
+  the USI required by paragraph (g) if performed before the effective date using CFM SB...'
+    action | for subject | credited? | reason
+    USI-1  | ESN-A       |      True | credited under the successor AD
+    ECI-9  | ESN-A       |     False | wrong inspection kind (eddy-current-inspection)
+    USI-7  | ESN-A       |     False | credit is subject-specific (ESN-Z != ESN-A)
+    discriminator: 2 distinct outputs over 3 inputs -> OK
+  CLM-C: PASS
+
+=== VERDICT ON EACH 7-AUGUST ASSUMPTION ===
+
+  CLM-B [harness valid]
+    My 7-Aug claim 'compound deadline is unrepresentable' was WRONG in form and RIGHT in substance: max() across dimensions is genuinely ill-formed (neg-1), but the clause IS computable as two dimension-typed conditions projected to dates via a usage rate.
+    What the design actually lacked is a usage-rate projection with an explicit undetermined path -- not 'no representation'.
+
+  CLM-C [harness valid]
+    My 7-Aug claim was CORRECT and survives review: lineage links (revises/derives_from/depends_on) do not carry SATISFACTION.
+    An explicit credit relation is required, and it must be narrow -- the controls show it correctly REFUSES a different inspection kind, a different procedure, and another engine's inspection.
+    Without it the operator must redo completed lawful work.
+
+  CLM-D [harness valid]
+    My 7-Aug claim was FALSE and the failure was MANUFACTURED: I wrote a function that returned None unconditionally.
+    Implemented honestly, per-party applicability resolves correctly (same rule, two lawful start dates), rejects out-of-population engines, and returns not-determined for unrecorded party classes.
+    The design needed a COMPUTABLE APPLICABILITY PREDICATE, not a new field.
+
+  CLM-E [harness valid]
+    My 7-Aug claim 'prohibition is unrepresentable' OVERSTATED the fix: no new assertion KIND is needed.
+    A structured normative clause with an explicit modality field is sufficient and testable.
+    But the underlying concern is CONFIRMED and safety-critical: a modality-blind checker returns 'satisfied' for installing a non-compliant blade, where the correct verdict is 'violated'.
+
+  CLM-F [harness valid]
+    My 7-Aug claim was WRONG on its own evidence: my code computed that a proposal/recommendation representation works, printed it, then scored FAIL anyway.
+    Confirmed here: separating COERCIVE FORCE (binding/advisory) from AUTHORITY (who issued it) is sufficient and necessary -- a force-blind checker manufactures a violation against NTSB, which legally binds no one.
+
+== CLM RESULT: ALL HARNESSES VALID (CLM-B=P, CLM-C=P, CLM-D=P, CLM-E=P, CLM-F=P) ==
+Every claim carries a positive control, a negative control, and a discriminator;
+a constant or hard-coded function cannot pass a discriminator. Bounded to these fixtures.

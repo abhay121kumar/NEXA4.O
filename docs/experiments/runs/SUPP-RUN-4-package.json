@@ -1,0 +1,154 @@
+{
+  "authoritative_regression": {
+    "experiments": [
+      {
+        "experiment": "E1",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E2",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E3",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E4",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E5",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E6",
+        "historical_output_byte_identical": true,
+        "pass": true
+      },
+      {
+        "experiment": "E7",
+        "historical_output_byte_identical": true,
+        "pass": true
+      }
+    ],
+    "overall_pass": true
+  },
+  "boundary": "Bounded apparatus hardening only; no design adequacy, human, scale, physical, compliance, certification or airworthiness claim.",
+  "detection_totals": {
+    "crashes": 0,
+    "detected": 6,
+    "faults": 6,
+    "undetected": 0
+  },
+  "gates": {
+    "authoritative_e1_e7_unchanged_7_of_7": true,
+    "detection_power_6_of_6_zero_crashes": true,
+    "source_hashes": true,
+    "v1_1_exact_stdout_reproduced": true,
+    "v1_2_exact_stdout_reproduced": true,
+    "v1_3_original_stdout_byte_identical": true,
+    "v1_3_process_and_19_assertions": true
+  },
+  "overall_pass": true,
+  "parse_errors": {},
+  "processes": {
+    "authoritative_regression": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 7283,
+      "stdout_sha256": "8894F93D2E223BBD5B7D02B331FF26225870C4FCE02E70F405182A3960E8CA7C"
+    },
+    "detection": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 1958,
+      "stdout_sha256": "8BB5C6F78BF0E1B069CA57B1F9CB160B1277302A89929A1679975EF0B5BE9ACC"
+    },
+    "suite_first": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 15059,
+      "stdout_sha256": "056DFFF08987A50DBBAD8019FCFDEB28FADF6AAC7207ED393A71E1CB217C90A4"
+    },
+    "suite_second": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 15059,
+      "stdout_sha256": "056DFFF08987A50DBBAD8019FCFDEB28FADF6AAC7207ED393A71E1CB217C90A4"
+    },
+    "v1_1_carry_forward": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 38383,
+      "stdout_sha256": "95E60377250976BFEFD1CFF75CA2014DAB299E17B71ECAC5BB9DF0DAB060FC0F"
+    },
+    "v1_2_carry_forward": {
+      "gate_passed": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 30383,
+      "stdout_sha256": "B16A1501AF68EC7B052053833A4800A3B70D8CA9C13B7B2F786B71D9386815F7"
+    }
+  },
+  "run": "SUPP-RUN-4",
+  "runner_sha256": "6DBE5D8024B7CAA37B935A0AB12CB9484DD63A9E38D2844DF5FAD28DD1A55C9E",
+  "source_hashes": {
+    "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-v1.3-SPEC.md": {
+      "actual": "A8DFE1380C3702C6975FD3977E1975CB8D17233EB83F759D00C56F4A28E1136B",
+      "expected": "A8DFE1380C3702C6975FD3977E1975CB8D17233EB83F759D00C56F4A28E1136B",
+      "match": true
+    },
+    "experiments/rerun_stage4_final_suite.py": {
+      "actual": "BA13546DC9E369B219DA144F9070C52DAB41ED06DD00EE87EA9C99AD05624706",
+      "expected": "BA13546DC9E369B219DA144F9070C52DAB41ED06DD00EE87EA9C99AD05624706",
+      "match": true
+    },
+    "experiments/supp_diagnose_v1_3.py": {
+      "actual": "2920A62909804776C421D8401780301F630CD2420447DE1FB2F1FB11CDF0E198",
+      "expected": "2920A62909804776C421D8401780301F630CD2420447DE1FB2F1FB11CDF0E198",
+      "match": true
+    },
+    "experiments/supp_impl_v1_2.py": {
+      "actual": "65BEE8C8F09CD7A579FE0E5C161D8E7FD355A32113770E0A217F254982712778",
+      "expected": "65BEE8C8F09CD7A579FE0E5C161D8E7FD355A32113770E0A217F254982712778",
+      "match": true
+    },
+    "experiments/supp_impl_v1_3.py": {
+      "actual": "4FEA3C0312153BCCB2661FDD7EFBEC80AA368D54061CF83D97444E6D7F20BE00",
+      "expected": "4FEA3C0312153BCCB2661FDD7EFBEC80AA368D54061CF83D97444E6D7F20BE00",
+      "match": true
+    },
+    "experiments/supp_suite_v1_1.py": {
+      "actual": "40AE5BBF7F892CD544F10CF23160268D392A75C47486ACBDFC54088B5D463E16",
+      "expected": "40AE5BBF7F892CD544F10CF23160268D392A75C47486ACBDFC54088B5D463E16",
+      "match": true
+    },
+    "experiments/supp_suite_v1_2.py": {
+      "actual": "49E854DA4B66261DAD500DF6241B8538B8971D15FA8B09C4B721B008F6C5EE00",
+      "expected": "49E854DA4B66261DAD500DF6241B8538B8971D15FA8B09C4B721B008F6C5EE00",
+      "match": true
+    },
+    "experiments/supp_suite_v1_3.py": {
+      "actual": "E94A0EA160DEB6C833F85335E87816917D1676C522366C95F971CBF1AD9A20FA",
+      "expected": "E94A0EA160DEB6C833F85335E87816917D1676C522366C95F971CBF1AD9A20FA",
+      "match": true
+    }
+  },
+  "specification": "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-v1.3-SPEC.md",
+  "v1_3_totals": {
+    "failed": 0,
+    "passed": 19,
+    "rows": 19
+  }
+}

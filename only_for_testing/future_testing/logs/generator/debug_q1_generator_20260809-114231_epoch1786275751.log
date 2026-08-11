@@ -1,0 +1,39 @@
+[2026-08-09T11:42:31.726Z] [INFO] ================ RUN START: q1_generator 0.1.0-stageA ================
+[2026-08-09T11:42:31.726Z] [INFO] output dir = D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev
+[2026-08-09T11:42:31.726Z] [INFO] ---- building variant 'dev-stable' ----
+[2026-08-09T11:42:31.728Z] [INFO] PASS: dev-stable: Manifold status NoError
+[2026-08-09T11:42:31.728Z] [INFO] dev-stable: mesh 31 verts, 58 tris
+[2026-08-09T11:42:31.728Z] [INFO] PASS: dev-stable: mesh has a plausible triangle count
+[2026-08-09T11:42:31.728Z] [INFO] dev-stable: volume 135.529971 cm^3, CoM y=54.762736 z=27.586526
+[2026-08-09T11:42:31.728Z] [INFO] PASS: dev-stable: volume in sane range (5..500 cm^3)
+[2026-08-09T11:42:31.728Z] [INFO] PASS: dev-stable: CoM height is inside the object envelope
+[2026-08-09T11:42:31.728Z] [INFO] dev-stable: stand 100.834299 g, margins F/R 42.853760/57.146240 mm, tap_ratio 0.070453, rock tap/dist 2.568507/1.894974 deg, crit 36.456861 deg, decay 4.400000/s, slides=no -> stable
+[2026-08-09T11:42:31.729Z] [INFO] PASS: dev-stable: STL written
+[2026-08-09T11:42:31.729Z] [INFO] PASS: dev-stable: STL size matches triangle count exactly
+[2026-08-09T11:42:31.729Z] [INFO] ---- building variant 'dev-wobbly' ----
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: Manifold status NoError
+[2026-08-09T11:42:31.730Z] [INFO] dev-wobbly: mesh 38 verts, 72 tris
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: mesh has a plausible triangle count
+[2026-08-09T11:42:31.730Z] [INFO] dev-wobbly: volume 57.758620 cm^3, CoM y=49.281996 z=34.935087
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: volume in sane range (5..500 cm^3)
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: CoM height is inside the object envelope
+[2026-08-09T11:42:31.730Z] [INFO] dev-wobbly: stand 42.972413 g, margins F/R 46.563834/15.436166 mm, tap_ratio 0.750362, rock tap/dist 10.733250/5.490775 deg, crit 14.304104 deg, decay 2.402000/s, slides=no -> rocks_large
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: STL written
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-wobbly: STL size matches triangle count exactly
+[2026-08-09T11:42:31.730Z] [INFO] ---- building variant 'dev-tippy' ----
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-tippy: Manifold status NoError
+[2026-08-09T11:42:31.730Z] [INFO] dev-tippy: mesh 28 verts, 52 tris
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-tippy: mesh has a plausible triangle count
+[2026-08-09T11:42:31.730Z] [INFO] dev-tippy: volume 35.928931 cm^3, CoM y=51.539550 z=39.198355
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-tippy: volume in sane range (5..500 cm^3)
+[2026-08-09T11:42:31.730Z] [INFO] PASS: dev-tippy: CoM height is inside the object envelope
+[2026-08-09T11:42:31.730Z] [INFO] dev-tippy: stand 26.731125 g, margins F/R 53.034557/-13.034557 mm, tap_ratio 99.000000, rock tap/dist 20.000000/15.000000 deg, crit 0.000000 deg, decay 1.670000/s, slides=yes -> tips
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-tippy: STL written
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-tippy: STL size matches triangle count exactly
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-stable classed STABLE (got stable)
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-wobbly classed ROCKS_LARGE (got rocks_large)
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-tippy classed TIPS (got tips)
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-stable does not slide
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-wobbly does not slide
+[2026-08-09T11:42:31.731Z] [INFO] PASS: dev-tippy slides (lip too small) — calibration-grade
+[2026-08-09T11:42:31.731Z] [INFO] self-test finished: 0 failure(s)

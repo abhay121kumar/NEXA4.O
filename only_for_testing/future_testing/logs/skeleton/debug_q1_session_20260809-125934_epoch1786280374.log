@@ -1,0 +1,1444 @@
+[2026-08-09T12:59:34.027Z] [INFO] ================ RUN START: q1_session 0.5.0, ui=inspect, stim=frames, selftest ================
+[2026-08-09T12:59:34.028Z] [INFO] events file = D:/personal project/NEXA-4/only_for_testing/future_testing/logs/skeleton/frames_inspect_selftest_events.jsonl
+[2026-08-09T12:59:34.028Z] [INFO] frames A = D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable | B = D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO] Initializing raylib 6.0
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO] Platform backend: DESKTOP (GLFW)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO] Supported raylib modules:
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rcore:..... loaded (mandatory)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rlgl:...... loaded (mandatory)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rshapes:... loaded (optional)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rtextures:. loaded (optional)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rtext:..... loaded (optional)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > rmodels:... loaded (optional)
+[2026-08-09T12:59:34.028Z] [RAYLIB-INFO]     > raudio:.... loaded (optional)
+[2026-08-09T12:59:34.181Z] [RAYLIB-INFO] DISPLAY: Device initialized successfully 
+[2026-08-09T12:59:34.181Z] [RAYLIB-INFO]     > Display size: 1920 x 1080
+[2026-08-09T12:59:34.181Z] [RAYLIB-INFO]     > Screen size:  1280 x 720
+[2026-08-09T12:59:34.181Z] [RAYLIB-INFO]     > Render size:  1280 x 720
+[2026-08-09T12:59:34.181Z] [RAYLIB-INFO]     > Viewport offsets: 0, 0
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GLAD: OpenGL extensions loaded successfully
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: Supported extensions count: 247
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: OpenGL device information:
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO]     > Vendor:   Intel
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO]     > Renderer: Intel(R) UHD Graphics
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO]     > Version:  3.3.0 - Build 32.0.101.7085
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO]     > GLSL:     3.30 - Build 32.0.101.7085
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: VAO extension detected, VAO functions loaded successfully
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: NPOT textures extension detected, full NPOT textures supported
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: DXT compressed textures supported
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] GL: ETC2/EAC compressed textures supported
+[2026-08-09T12:59:34.192Z] [RAYLIB-INFO] PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+[2026-08-09T12:59:34.193Z] [RAYLIB-INFO] TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.193Z] [RAYLIB-INFO] TEXTURE: [ID 1] Default texture loaded successfully
+[2026-08-09T12:59:34.194Z] [RAYLIB-INFO] SHADER: [ID 1] Vertex shader compiled successfully
+[2026-08-09T12:59:34.195Z] [RAYLIB-INFO] SHADER: [ID 2] Fragment shader compiled successfully
+[2026-08-09T12:59:34.197Z] [RAYLIB-INFO] SHADER: [ID 3] Program shader loaded successfully
+[2026-08-09T12:59:34.197Z] [RAYLIB-INFO] SHADER: [ID 3] Default shader loaded successfully
+[2026-08-09T12:59:34.198Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+[2026-08-09T12:59:34.198Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+[2026-08-09T12:59:34.198Z] [RAYLIB-INFO] RLGL: Default OpenGL state initialized successfully
+[2026-08-09T12:59:34.203Z] [RAYLIB-INFO] TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+[2026-08-09T12:59:34.204Z] [RAYLIB-INFO] FONT: Default font loaded successfully (224 glyphs)
+[2026-08-09T12:59:34.204Z] [RAYLIB-INFO] SYSTEM: Working Directory: D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton
+[2026-08-09T12:59:34.204Z] [RAYLIB-INFO] TIMER: Target time per frame: 16.667 milliseconds
+[2026-08-09T12:59:34.206Z] [INFO] frame player: 240 frames, orbit segment: yes
+[2026-08-09T12:59:34.207Z] [RAYLIB-INFO] VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+[2026-08-09T12:59:34.208Z] [RAYLIB-INFO] VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+[2026-08-09T12:59:34.208Z] [RAYLIB-INFO] SHADER: [ID 4] Vertex shader compiled successfully
+[2026-08-09T12:59:34.209Z] [RAYLIB-INFO] SHADER: [ID 5] Fragment shader compiled successfully
+[2026-08-09T12:59:34.210Z] [RAYLIB-INFO] SHADER: [ID 6] Program shader loaded successfully
+[2026-08-09T12:59:34.210Z] [RAYLIB-INFO] TEXTURE: [ID 3] Texture loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.211Z] [RAYLIB-INFO] TEXTURE: [ID 1] Depth renderbuffer loaded successfully (32 bits)
+[2026-08-09T12:59:34.211Z] [RAYLIB-INFO] FBO: [ID 1] Framebuffer object created successfully
+[2026-08-09T12:59:34.211Z] [RAYLIB-INFO] TEXTURE: [ID 4] Texture loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.211Z] [RAYLIB-INFO] TEXTURE: [ID 2] Depth renderbuffer loaded successfully (32 bits)
+[2026-08-09T12:59:34.211Z] [RAYLIB-INFO] FBO: [ID 2] Framebuffer object created successfully
+[2026-08-09T12:59:34.211Z] [INFO] free view ready (STL solids loaded, shared pose)
+[2026-08-09T12:59:34.211Z] [INFO] trial 1/1 started: dev-stable (left) vs dev-wobbly (right)
+[2026-08-09T12:59:34.212Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0000.png] File loaded successfully
+[2026-08-09T12:59:34.214Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.214Z] [RAYLIB-INFO] TEXTURE: [ID 5] Texture loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.215Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0000.png] File loaded successfully
+[2026-08-09T12:59:34.217Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.218Z] [RAYLIB-INFO] TEXTURE: [ID 6] Texture loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.239Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0001.png] File loaded successfully
+[2026-08-09T12:59:34.243Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.244Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0001.png] File loaded successfully
+[2026-08-09T12:59:34.246Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.270Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0002.png] File loaded successfully
+[2026-08-09T12:59:34.273Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.275Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0002.png] File loaded successfully
+[2026-08-09T12:59:34.277Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.304Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0003.png] File loaded successfully
+[2026-08-09T12:59:34.307Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.308Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0003.png] File loaded successfully
+[2026-08-09T12:59:34.309Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.337Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0004.png] File loaded successfully
+[2026-08-09T12:59:34.341Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.343Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0004.png] File loaded successfully
+[2026-08-09T12:59:34.345Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.371Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0005.png] File loaded successfully
+[2026-08-09T12:59:34.375Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.376Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0005.png] File loaded successfully
+[2026-08-09T12:59:34.377Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.405Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0006.png] File loaded successfully
+[2026-08-09T12:59:34.409Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.410Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0006.png] File loaded successfully
+[2026-08-09T12:59:34.412Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.438Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0007.png] File loaded successfully
+[2026-08-09T12:59:34.440Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.441Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0007.png] File loaded successfully
+[2026-08-09T12:59:34.443Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.471Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0008.png] File loaded successfully
+[2026-08-09T12:59:34.473Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.473Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0008.png] File loaded successfully
+[2026-08-09T12:59:34.475Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.505Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0009.png] File loaded successfully
+[2026-08-09T12:59:34.506Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.507Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0009.png] File loaded successfully
+[2026-08-09T12:59:34.508Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.538Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:34.540Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.540Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:34.542Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.572Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:34.573Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.574Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:34.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.605Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:34.607Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.607Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:34.609Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.638Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:34.640Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.641Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:34.642Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.673Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:34.675Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.676Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:34.677Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.705Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:34.707Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.708Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:34.709Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.738Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:34.740Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.741Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:34.743Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.772Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:34.773Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.774Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:34.775Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.805Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:34.807Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.807Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:34.809Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.839Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:34.841Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.842Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:34.844Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.872Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:34.877Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.878Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:34.882Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.906Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:34.910Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.911Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:34.914Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.939Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:34.943Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.944Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:34.947Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.973Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:34.977Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:34.978Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:34.982Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.005Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:35.009Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:35.013Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.022Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:35.026Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.027Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:35.030Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.039Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:35.042Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.044Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:35.046Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.072Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:35.075Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.076Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:35.078Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.106Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:35.108Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.109Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:35.111Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.139Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:35.143Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.144Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:35.148Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.173Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:35.176Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.177Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:35.180Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.206Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:35.208Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.209Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:35.211Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.240Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:35.244Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.245Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:35.248Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.273Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:35.277Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.277Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:35.280Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.307Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:35.311Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.311Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:35.314Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.340Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:35.343Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.344Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:35.346Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.374Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:35.377Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.377Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:35.379Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.407Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:35.411Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.411Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:35.413Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.441Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:35.443Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.444Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:35.446Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.474Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:35.477Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.478Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:35.480Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.508Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0025.png] File loaded successfully
+[2026-08-09T12:59:35.511Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.511Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0025.png] File loaded successfully
+[2026-08-09T12:59:35.514Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.541Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0026.png] File loaded successfully
+[2026-08-09T12:59:35.545Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.546Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0026.png] File loaded successfully
+[2026-08-09T12:59:35.549Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.575Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0027.png] File loaded successfully
+[2026-08-09T12:59:35.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.579Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0027.png] File loaded successfully
+[2026-08-09T12:59:35.582Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.608Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0028.png] File loaded successfully
+[2026-08-09T12:59:35.611Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.612Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0028.png] File loaded successfully
+[2026-08-09T12:59:35.614Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.624Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0000.png] File loaded successfully
+[2026-08-09T12:59:35.627Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:35.628Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0000.png] File loaded successfully
+[2026-08-09T12:59:35.629Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.041Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0001.png] File loaded successfully
+[2026-08-09T12:59:36.045Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.045Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0001.png] File loaded successfully
+[2026-08-09T12:59:36.048Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.075Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0002.png] File loaded successfully
+[2026-08-09T12:59:36.078Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.078Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0002.png] File loaded successfully
+[2026-08-09T12:59:36.080Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.108Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0003.png] File loaded successfully
+[2026-08-09T12:59:36.111Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.112Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0003.png] File loaded successfully
+[2026-08-09T12:59:36.114Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.142Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0004.png] File loaded successfully
+[2026-08-09T12:59:36.145Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.146Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0004.png] File loaded successfully
+[2026-08-09T12:59:36.148Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.175Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0005.png] File loaded successfully
+[2026-08-09T12:59:36.178Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.178Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0005.png] File loaded successfully
+[2026-08-09T12:59:36.180Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.208Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0006.png] File loaded successfully
+[2026-08-09T12:59:36.210Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.210Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0006.png] File loaded successfully
+[2026-08-09T12:59:36.212Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.242Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0007.png] File loaded successfully
+[2026-08-09T12:59:36.245Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.245Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0007.png] File loaded successfully
+[2026-08-09T12:59:36.247Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.275Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0008.png] File loaded successfully
+[2026-08-09T12:59:36.277Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.277Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0008.png] File loaded successfully
+[2026-08-09T12:59:36.279Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.309Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0009.png] File loaded successfully
+[2026-08-09T12:59:36.310Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0009.png] File loaded successfully
+[2026-08-09T12:59:36.312Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.342Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:36.344Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.344Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0010.png] File loaded successfully
+[2026-08-09T12:59:36.346Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.375Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:36.377Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.377Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0011.png] File loaded successfully
+[2026-08-09T12:59:36.379Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.409Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:36.411Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.411Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0012.png] File loaded successfully
+[2026-08-09T12:59:36.413Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.442Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:36.446Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.447Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0013.png] File loaded successfully
+[2026-08-09T12:59:36.450Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.475Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:36.479Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.480Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0014.png] File loaded successfully
+[2026-08-09T12:59:36.483Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.509Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:36.513Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.514Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0015.png] File loaded successfully
+[2026-08-09T12:59:36.517Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.542Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:36.547Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.548Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0016.png] File loaded successfully
+[2026-08-09T12:59:36.551Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.576Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:36.579Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.580Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0017.png] File loaded successfully
+[2026-08-09T12:59:36.582Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.609Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:36.612Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.612Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0018.png] File loaded successfully
+[2026-08-09T12:59:36.615Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.626Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:36.628Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:36.628Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0019.png] File loaded successfully
+[2026-08-09T12:59:36.630Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:37.686Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/freeview_selftest_screenshot.png] File saved successfully
+[2026-08-09T12:59:37.686Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/freeview_selftest_screenshot.png] Image exported successfully
+[2026-08-09T12:59:37.687Z] [RAYLIB-INFO] SYSTEM: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/freeview_selftest_screenshot.png] Screenshot taken successfully
+[2026-08-09T12:59:37.687Z] [INFO] selftest: free-view screenshot (az=79.000000, el=30.000000)
+[2026-08-09T12:59:38.439Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:38.443Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.443Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0020.png] File loaded successfully
+[2026-08-09T12:59:38.446Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.472Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:38.476Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.476Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0021.png] File loaded successfully
+[2026-08-09T12:59:38.478Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.506Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:38.510Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.510Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0022.png] File loaded successfully
+[2026-08-09T12:59:38.512Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.539Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:38.542Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.542Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0023.png] File loaded successfully
+[2026-08-09T12:59:38.544Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.573Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:38.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.576Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0024.png] File loaded successfully
+[2026-08-09T12:59:38.579Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.606Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0025.png] File loaded successfully
+[2026-08-09T12:59:38.609Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.609Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0025.png] File loaded successfully
+[2026-08-09T12:59:38.612Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.639Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0026.png] File loaded successfully
+[2026-08-09T12:59:38.642Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.643Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0026.png] File loaded successfully
+[2026-08-09T12:59:38.645Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.673Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0027.png] File loaded successfully
+[2026-08-09T12:59:38.675Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.676Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0027.png] File loaded successfully
+[2026-08-09T12:59:38.678Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.706Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0028.png] File loaded successfully
+[2026-08-09T12:59:38.709Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.709Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0028.png] File loaded successfully
+[2026-08-09T12:59:38.711Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.739Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0029.png] File loaded successfully
+[2026-08-09T12:59:38.742Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.743Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0029.png] File loaded successfully
+[2026-08-09T12:59:38.744Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.773Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0030.png] File loaded successfully
+[2026-08-09T12:59:38.776Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.776Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0030.png] File loaded successfully
+[2026-08-09T12:59:38.778Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.806Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0031.png] File loaded successfully
+[2026-08-09T12:59:38.809Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.809Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0031.png] File loaded successfully
+[2026-08-09T12:59:38.811Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.840Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0032.png] File loaded successfully
+[2026-08-09T12:59:38.841Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.842Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0032.png] File loaded successfully
+[2026-08-09T12:59:38.844Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.873Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0033.png] File loaded successfully
+[2026-08-09T12:59:38.875Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.875Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0033.png] File loaded successfully
+[2026-08-09T12:59:38.877Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.906Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0034.png] File loaded successfully
+[2026-08-09T12:59:38.908Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.908Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0034.png] File loaded successfully
+[2026-08-09T12:59:38.910Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.940Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0035.png] File loaded successfully
+[2026-08-09T12:59:38.942Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.943Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0035.png] File loaded successfully
+[2026-08-09T12:59:38.945Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.973Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0036.png] File loaded successfully
+[2026-08-09T12:59:38.977Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:38.977Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0036.png] File loaded successfully
+[2026-08-09T12:59:38.979Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.006Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0037.png] File loaded successfully
+[2026-08-09T12:59:39.010Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0037.png] File loaded successfully
+[2026-08-09T12:59:39.012Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.040Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0038.png] File loaded successfully
+[2026-08-09T12:59:39.043Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.043Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0038.png] File loaded successfully
+[2026-08-09T12:59:39.045Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.073Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0039.png] File loaded successfully
+[2026-08-09T12:59:39.075Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.075Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0039.png] File loaded successfully
+[2026-08-09T12:59:39.077Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.106Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0040.png] File loaded successfully
+[2026-08-09T12:59:39.109Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.110Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0040.png] File loaded successfully
+[2026-08-09T12:59:39.112Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.140Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0041.png] File loaded successfully
+[2026-08-09T12:59:39.142Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.142Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0041.png] File loaded successfully
+[2026-08-09T12:59:39.144Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.173Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0042.png] File loaded successfully
+[2026-08-09T12:59:39.176Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.177Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0042.png] File loaded successfully
+[2026-08-09T12:59:39.179Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.206Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0043.png] File loaded successfully
+[2026-08-09T12:59:39.210Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.211Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0043.png] File loaded successfully
+[2026-08-09T12:59:39.213Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.240Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0044.png] File loaded successfully
+[2026-08-09T12:59:39.243Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.244Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0044.png] File loaded successfully
+[2026-08-09T12:59:39.246Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.273Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0045.png] File loaded successfully
+[2026-08-09T12:59:39.276Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.277Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0045.png] File loaded successfully
+[2026-08-09T12:59:39.279Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.306Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0046.png] File loaded successfully
+[2026-08-09T12:59:39.309Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0046.png] File loaded successfully
+[2026-08-09T12:59:39.312Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.340Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0047.png] File loaded successfully
+[2026-08-09T12:59:39.342Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.342Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0047.png] File loaded successfully
+[2026-08-09T12:59:39.344Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.373Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0048.png] File loaded successfully
+[2026-08-09T12:59:39.377Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.377Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0048.png] File loaded successfully
+[2026-08-09T12:59:39.380Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.406Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0049.png] File loaded successfully
+[2026-08-09T12:59:39.409Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.409Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0049.png] File loaded successfully
+[2026-08-09T12:59:39.411Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.440Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0050.png] File loaded successfully
+[2026-08-09T12:59:39.441Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.442Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0050.png] File loaded successfully
+[2026-08-09T12:59:39.443Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.473Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0051.png] File loaded successfully
+[2026-08-09T12:59:39.476Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.476Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0051.png] File loaded successfully
+[2026-08-09T12:59:39.478Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.506Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0052.png] File loaded successfully
+[2026-08-09T12:59:39.509Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.509Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0052.png] File loaded successfully
+[2026-08-09T12:59:39.511Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.540Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0053.png] File loaded successfully
+[2026-08-09T12:59:39.543Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.544Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0053.png] File loaded successfully
+[2026-08-09T12:59:39.546Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.573Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0054.png] File loaded successfully
+[2026-08-09T12:59:39.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.576Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0054.png] File loaded successfully
+[2026-08-09T12:59:39.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.607Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0055.png] File loaded successfully
+[2026-08-09T12:59:39.611Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.612Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0055.png] File loaded successfully
+[2026-08-09T12:59:39.615Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.640Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0056.png] File loaded successfully
+[2026-08-09T12:59:39.643Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.643Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0056.png] File loaded successfully
+[2026-08-09T12:59:39.645Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.674Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0057.png] File loaded successfully
+[2026-08-09T12:59:39.676Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.677Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0057.png] File loaded successfully
+[2026-08-09T12:59:39.679Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.707Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0058.png] File loaded successfully
+[2026-08-09T12:59:39.710Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.711Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0058.png] File loaded successfully
+[2026-08-09T12:59:39.713Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.740Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0059.png] File loaded successfully
+[2026-08-09T12:59:39.743Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.743Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0059.png] File loaded successfully
+[2026-08-09T12:59:39.745Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.774Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0060.png] File loaded successfully
+[2026-08-09T12:59:39.778Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.779Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0060.png] File loaded successfully
+[2026-08-09T12:59:39.782Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.807Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0061.png] File loaded successfully
+[2026-08-09T12:59:39.810Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.810Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0061.png] File loaded successfully
+[2026-08-09T12:59:39.812Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.840Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0062.png] File loaded successfully
+[2026-08-09T12:59:39.843Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.844Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0062.png] File loaded successfully
+[2026-08-09T12:59:39.846Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.874Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0063.png] File loaded successfully
+[2026-08-09T12:59:39.876Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.877Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0063.png] File loaded successfully
+[2026-08-09T12:59:39.879Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.907Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0064.png] File loaded successfully
+[2026-08-09T12:59:39.910Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.911Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0064.png] File loaded successfully
+[2026-08-09T12:59:39.913Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.940Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0065.png] File loaded successfully
+[2026-08-09T12:59:39.944Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.944Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0065.png] File loaded successfully
+[2026-08-09T12:59:39.946Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.974Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0066.png] File loaded successfully
+[2026-08-09T12:59:39.977Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:39.977Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0066.png] File loaded successfully
+[2026-08-09T12:59:39.979Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.007Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0067.png] File loaded successfully
+[2026-08-09T12:59:40.010Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0067.png] File loaded successfully
+[2026-08-09T12:59:40.012Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.040Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0068.png] File loaded successfully
+[2026-08-09T12:59:40.044Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.044Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0068.png] File loaded successfully
+[2026-08-09T12:59:40.046Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.074Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0069.png] File loaded successfully
+[2026-08-09T12:59:40.077Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.077Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0069.png] File loaded successfully
+[2026-08-09T12:59:40.079Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.107Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0070.png] File loaded successfully
+[2026-08-09T12:59:40.111Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.111Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0070.png] File loaded successfully
+[2026-08-09T12:59:40.113Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.141Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0071.png] File loaded successfully
+[2026-08-09T12:59:40.144Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.144Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0071.png] File loaded successfully
+[2026-08-09T12:59:40.146Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.174Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0072.png] File loaded successfully
+[2026-08-09T12:59:40.176Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.177Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0072.png] File loaded successfully
+[2026-08-09T12:59:40.179Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.207Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0073.png] File loaded successfully
+[2026-08-09T12:59:40.209Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.209Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0073.png] File loaded successfully
+[2026-08-09T12:59:40.211Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.240Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0074.png] File loaded successfully
+[2026-08-09T12:59:40.242Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.242Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0074.png] File loaded successfully
+[2026-08-09T12:59:40.244Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.274Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0075.png] File loaded successfully
+[2026-08-09T12:59:40.276Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.276Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0075.png] File loaded successfully
+[2026-08-09T12:59:40.278Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.307Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0076.png] File loaded successfully
+[2026-08-09T12:59:40.309Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0076.png] File loaded successfully
+[2026-08-09T12:59:40.311Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.340Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0077.png] File loaded successfully
+[2026-08-09T12:59:40.342Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.343Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0077.png] File loaded successfully
+[2026-08-09T12:59:40.344Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.375Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0078.png] File loaded successfully
+[2026-08-09T12:59:40.378Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.378Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0078.png] File loaded successfully
+[2026-08-09T12:59:40.380Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.407Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0079.png] File loaded successfully
+[2026-08-09T12:59:40.410Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.410Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0079.png] File loaded successfully
+[2026-08-09T12:59:40.412Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.440Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0080.png] File loaded successfully
+[2026-08-09T12:59:40.443Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.443Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0080.png] File loaded successfully
+[2026-08-09T12:59:40.445Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.474Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0081.png] File loaded successfully
+[2026-08-09T12:59:40.475Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.476Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0081.png] File loaded successfully
+[2026-08-09T12:59:40.477Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.507Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0082.png] File loaded successfully
+[2026-08-09T12:59:40.509Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.510Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0082.png] File loaded successfully
+[2026-08-09T12:59:40.511Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.540Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0083.png] File loaded successfully
+[2026-08-09T12:59:40.542Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.543Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0083.png] File loaded successfully
+[2026-08-09T12:59:40.544Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.574Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0084.png] File loaded successfully
+[2026-08-09T12:59:40.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.576Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0084.png] File loaded successfully
+[2026-08-09T12:59:40.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.607Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0085.png] File loaded successfully
+[2026-08-09T12:59:40.610Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.610Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0085.png] File loaded successfully
+[2026-08-09T12:59:40.612Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.640Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0086.png] File loaded successfully
+[2026-08-09T12:59:40.642Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.643Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0086.png] File loaded successfully
+[2026-08-09T12:59:40.644Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.674Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0087.png] File loaded successfully
+[2026-08-09T12:59:40.675Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.676Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0087.png] File loaded successfully
+[2026-08-09T12:59:40.677Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.707Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0088.png] File loaded successfully
+[2026-08-09T12:59:40.709Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.710Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0088.png] File loaded successfully
+[2026-08-09T12:59:40.712Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.740Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0089.png] File loaded successfully
+[2026-08-09T12:59:40.742Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.743Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0089.png] File loaded successfully
+[2026-08-09T12:59:40.745Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.774Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0090.png] File loaded successfully
+[2026-08-09T12:59:40.776Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.777Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0090.png] File loaded successfully
+[2026-08-09T12:59:40.778Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.807Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0091.png] File loaded successfully
+[2026-08-09T12:59:40.809Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.810Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0091.png] File loaded successfully
+[2026-08-09T12:59:40.811Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.840Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0092.png] File loaded successfully
+[2026-08-09T12:59:40.843Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.843Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0092.png] File loaded successfully
+[2026-08-09T12:59:40.845Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.874Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0093.png] File loaded successfully
+[2026-08-09T12:59:40.876Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.876Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0093.png] File loaded successfully
+[2026-08-09T12:59:40.878Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.907Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0094.png] File loaded successfully
+[2026-08-09T12:59:40.910Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.910Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0094.png] File loaded successfully
+[2026-08-09T12:59:40.912Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.940Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0095.png] File loaded successfully
+[2026-08-09T12:59:40.942Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.942Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0095.png] File loaded successfully
+[2026-08-09T12:59:40.944Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.974Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0096.png] File loaded successfully
+[2026-08-09T12:59:40.977Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:40.977Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0096.png] File loaded successfully
+[2026-08-09T12:59:40.979Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.007Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0097.png] File loaded successfully
+[2026-08-09T12:59:41.010Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0097.png] File loaded successfully
+[2026-08-09T12:59:41.012Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.040Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0098.png] File loaded successfully
+[2026-08-09T12:59:41.043Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.043Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0098.png] File loaded successfully
+[2026-08-09T12:59:41.046Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.074Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0099.png] File loaded successfully
+[2026-08-09T12:59:41.075Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.076Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0099.png] File loaded successfully
+[2026-08-09T12:59:41.077Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.107Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0100.png] File loaded successfully
+[2026-08-09T12:59:41.109Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.109Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0100.png] File loaded successfully
+[2026-08-09T12:59:41.111Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.140Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0101.png] File loaded successfully
+[2026-08-09T12:59:41.143Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.143Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0101.png] File loaded successfully
+[2026-08-09T12:59:41.145Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.174Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0102.png] File loaded successfully
+[2026-08-09T12:59:41.175Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.176Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0102.png] File loaded successfully
+[2026-08-09T12:59:41.177Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.207Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0103.png] File loaded successfully
+[2026-08-09T12:59:41.209Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.209Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0103.png] File loaded successfully
+[2026-08-09T12:59:41.211Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.240Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0104.png] File loaded successfully
+[2026-08-09T12:59:41.242Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.243Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0104.png] File loaded successfully
+[2026-08-09T12:59:41.244Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.274Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0105.png] File loaded successfully
+[2026-08-09T12:59:41.276Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.276Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0105.png] File loaded successfully
+[2026-08-09T12:59:41.278Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.307Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0106.png] File loaded successfully
+[2026-08-09T12:59:41.309Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.309Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0106.png] File loaded successfully
+[2026-08-09T12:59:41.311Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.340Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0107.png] File loaded successfully
+[2026-08-09T12:59:41.342Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.342Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0107.png] File loaded successfully
+[2026-08-09T12:59:41.344Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.374Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0108.png] File loaded successfully
+[2026-08-09T12:59:41.376Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.376Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0108.png] File loaded successfully
+[2026-08-09T12:59:41.378Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.407Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0109.png] File loaded successfully
+[2026-08-09T12:59:41.409Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.409Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0109.png] File loaded successfully
+[2026-08-09T12:59:41.411Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.440Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0110.png] File loaded successfully
+[2026-08-09T12:59:41.442Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.442Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0110.png] File loaded successfully
+[2026-08-09T12:59:41.444Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.474Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0111.png] File loaded successfully
+[2026-08-09T12:59:41.476Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.477Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0111.png] File loaded successfully
+[2026-08-09T12:59:41.478Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.507Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0112.png] File loaded successfully
+[2026-08-09T12:59:41.509Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.509Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0112.png] File loaded successfully
+[2026-08-09T12:59:41.511Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.541Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0113.png] File loaded successfully
+[2026-08-09T12:59:41.542Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.543Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0113.png] File loaded successfully
+[2026-08-09T12:59:41.544Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.574Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0114.png] File loaded successfully
+[2026-08-09T12:59:41.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.577Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0114.png] File loaded successfully
+[2026-08-09T12:59:41.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.607Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0115.png] File loaded successfully
+[2026-08-09T12:59:41.610Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.611Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0115.png] File loaded successfully
+[2026-08-09T12:59:41.613Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.641Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0116.png] File loaded successfully
+[2026-08-09T12:59:41.644Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.644Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0116.png] File loaded successfully
+[2026-08-09T12:59:41.646Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.674Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0117.png] File loaded successfully
+[2026-08-09T12:59:41.676Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.677Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0117.png] File loaded successfully
+[2026-08-09T12:59:41.678Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.707Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0118.png] File loaded successfully
+[2026-08-09T12:59:41.709Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.709Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0118.png] File loaded successfully
+[2026-08-09T12:59:41.711Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.741Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0119.png] File loaded successfully
+[2026-08-09T12:59:41.743Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.743Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0119.png] File loaded successfully
+[2026-08-09T12:59:41.745Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.774Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0120.png] File loaded successfully
+[2026-08-09T12:59:41.776Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.777Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0120.png] File loaded successfully
+[2026-08-09T12:59:41.779Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.807Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0121.png] File loaded successfully
+[2026-08-09T12:59:41.810Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.810Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0121.png] File loaded successfully
+[2026-08-09T12:59:41.812Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.841Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0122.png] File loaded successfully
+[2026-08-09T12:59:41.843Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.843Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0122.png] File loaded successfully
+[2026-08-09T12:59:41.845Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.874Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0123.png] File loaded successfully
+[2026-08-09T12:59:41.877Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.877Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0123.png] File loaded successfully
+[2026-08-09T12:59:41.879Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.907Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0124.png] File loaded successfully
+[2026-08-09T12:59:41.909Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.910Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0124.png] File loaded successfully
+[2026-08-09T12:59:41.912Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.941Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0125.png] File loaded successfully
+[2026-08-09T12:59:41.943Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.943Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0125.png] File loaded successfully
+[2026-08-09T12:59:41.944Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.974Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0126.png] File loaded successfully
+[2026-08-09T12:59:41.976Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:41.977Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0126.png] File loaded successfully
+[2026-08-09T12:59:41.979Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.008Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0127.png] File loaded successfully
+[2026-08-09T12:59:42.009Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0127.png] File loaded successfully
+[2026-08-09T12:59:42.011Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.041Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0128.png] File loaded successfully
+[2026-08-09T12:59:42.043Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.043Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0128.png] File loaded successfully
+[2026-08-09T12:59:42.045Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.074Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0129.png] File loaded successfully
+[2026-08-09T12:59:42.076Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.077Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0129.png] File loaded successfully
+[2026-08-09T12:59:42.079Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.108Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0130.png] File loaded successfully
+[2026-08-09T12:59:42.109Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.110Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0130.png] File loaded successfully
+[2026-08-09T12:59:42.112Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.141Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0131.png] File loaded successfully
+[2026-08-09T12:59:42.143Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.144Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0131.png] File loaded successfully
+[2026-08-09T12:59:42.146Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.175Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0132.png] File loaded successfully
+[2026-08-09T12:59:42.177Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.177Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0132.png] File loaded successfully
+[2026-08-09T12:59:42.179Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.208Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0133.png] File loaded successfully
+[2026-08-09T12:59:42.210Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.210Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0133.png] File loaded successfully
+[2026-08-09T12:59:42.212Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.241Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0134.png] File loaded successfully
+[2026-08-09T12:59:42.243Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.244Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0134.png] File loaded successfully
+[2026-08-09T12:59:42.245Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.275Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0135.png] File loaded successfully
+[2026-08-09T12:59:42.277Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.278Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0135.png] File loaded successfully
+[2026-08-09T12:59:42.280Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.308Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0136.png] File loaded successfully
+[2026-08-09T12:59:42.310Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0136.png] File loaded successfully
+[2026-08-09T12:59:42.312Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.341Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0137.png] File loaded successfully
+[2026-08-09T12:59:42.344Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.344Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0137.png] File loaded successfully
+[2026-08-09T12:59:42.346Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.375Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0138.png] File loaded successfully
+[2026-08-09T12:59:42.376Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.377Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0138.png] File loaded successfully
+[2026-08-09T12:59:42.378Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.408Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0139.png] File loaded successfully
+[2026-08-09T12:59:42.412Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.413Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0139.png] File loaded successfully
+[2026-08-09T12:59:42.415Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.442Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0140.png] File loaded successfully
+[2026-08-09T12:59:42.445Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.446Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0140.png] File loaded successfully
+[2026-08-09T12:59:42.447Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.475Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0141.png] File loaded successfully
+[2026-08-09T12:59:42.477Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.477Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0141.png] File loaded successfully
+[2026-08-09T12:59:42.479Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.508Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0142.png] File loaded successfully
+[2026-08-09T12:59:42.510Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.511Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0142.png] File loaded successfully
+[2026-08-09T12:59:42.512Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.542Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0143.png] File loaded successfully
+[2026-08-09T12:59:42.544Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.545Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0143.png] File loaded successfully
+[2026-08-09T12:59:42.547Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.575Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0144.png] File loaded successfully
+[2026-08-09T12:59:42.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.579Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0144.png] File loaded successfully
+[2026-08-09T12:59:42.581Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.608Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0145.png] File loaded successfully
+[2026-08-09T12:59:42.610Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.611Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0145.png] File loaded successfully
+[2026-08-09T12:59:42.612Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.642Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0146.png] File loaded successfully
+[2026-08-09T12:59:42.644Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.644Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0146.png] File loaded successfully
+[2026-08-09T12:59:42.646Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.675Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0147.png] File loaded successfully
+[2026-08-09T12:59:42.677Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.678Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0147.png] File loaded successfully
+[2026-08-09T12:59:42.679Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.709Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0148.png] File loaded successfully
+[2026-08-09T12:59:42.711Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.712Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0148.png] File loaded successfully
+[2026-08-09T12:59:42.714Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.742Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0149.png] File loaded successfully
+[2026-08-09T12:59:42.743Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.744Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0149.png] File loaded successfully
+[2026-08-09T12:59:42.745Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.775Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0150.png] File loaded successfully
+[2026-08-09T12:59:42.777Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.777Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0150.png] File loaded successfully
+[2026-08-09T12:59:42.779Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.809Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0151.png] File loaded successfully
+[2026-08-09T12:59:42.811Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.811Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0151.png] File loaded successfully
+[2026-08-09T12:59:42.813Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.842Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0152.png] File loaded successfully
+[2026-08-09T12:59:42.845Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.845Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0152.png] File loaded successfully
+[2026-08-09T12:59:42.847Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.876Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0153.png] File loaded successfully
+[2026-08-09T12:59:42.879Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.879Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0153.png] File loaded successfully
+[2026-08-09T12:59:42.881Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.909Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0154.png] File loaded successfully
+[2026-08-09T12:59:42.913Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.913Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0154.png] File loaded successfully
+[2026-08-09T12:59:42.915Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.942Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0155.png] File loaded successfully
+[2026-08-09T12:59:42.945Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.946Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0155.png] File loaded successfully
+[2026-08-09T12:59:42.948Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.976Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0156.png] File loaded successfully
+[2026-08-09T12:59:42.978Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:42.979Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0156.png] File loaded successfully
+[2026-08-09T12:59:42.981Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.009Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0157.png] File loaded successfully
+[2026-08-09T12:59:43.012Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.012Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0157.png] File loaded successfully
+[2026-08-09T12:59:43.014Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.042Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0158.png] File loaded successfully
+[2026-08-09T12:59:43.044Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.045Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0158.png] File loaded successfully
+[2026-08-09T12:59:43.047Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.076Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0159.png] File loaded successfully
+[2026-08-09T12:59:43.082Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.083Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0159.png] File loaded successfully
+[2026-08-09T12:59:43.086Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.109Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0160.png] File loaded successfully
+[2026-08-09T12:59:43.114Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.115Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0160.png] File loaded successfully
+[2026-08-09T12:59:43.119Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.143Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0161.png] File loaded successfully
+[2026-08-09T12:59:43.147Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.148Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0161.png] File loaded successfully
+[2026-08-09T12:59:43.151Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.176Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0162.png] File loaded successfully
+[2026-08-09T12:59:43.178Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.179Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0162.png] File loaded successfully
+[2026-08-09T12:59:43.180Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.209Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0163.png] File loaded successfully
+[2026-08-09T12:59:43.212Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.212Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0163.png] File loaded successfully
+[2026-08-09T12:59:43.214Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.243Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0164.png] File loaded successfully
+[2026-08-09T12:59:43.245Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.246Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0164.png] File loaded successfully
+[2026-08-09T12:59:43.247Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.277Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0165.png] File loaded successfully
+[2026-08-09T12:59:43.280Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.280Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0165.png] File loaded successfully
+[2026-08-09T12:59:43.283Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0166.png] File loaded successfully
+[2026-08-09T12:59:43.313Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.314Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0166.png] File loaded successfully
+[2026-08-09T12:59:43.316Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.344Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0167.png] File loaded successfully
+[2026-08-09T12:59:43.347Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.347Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0167.png] File loaded successfully
+[2026-08-09T12:59:43.350Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.378Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0168.png] File loaded successfully
+[2026-08-09T12:59:43.381Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.382Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0168.png] File loaded successfully
+[2026-08-09T12:59:43.385Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.450Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/frames_selftest_screenshot.png] File saved successfully
+[2026-08-09T12:59:43.451Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/frames_selftest_screenshot.png] Image exported successfully
+[2026-08-09T12:59:43.451Z] [RAYLIB-INFO] SYSTEM: [D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton/frames_selftest_screenshot.png] Screenshot taken successfully
+[2026-08-09T12:59:43.451Z] [INFO] selftest: screenshot taken at frame 168
+[2026-08-09T12:59:43.452Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0170.png] File loaded successfully
+[2026-08-09T12:59:43.454Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.455Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0170.png] File loaded successfully
+[2026-08-09T12:59:43.457Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.486Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0171.png] File loaded successfully
+[2026-08-09T12:59:43.488Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.488Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0171.png] File loaded successfully
+[2026-08-09T12:59:43.490Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.519Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0172.png] File loaded successfully
+[2026-08-09T12:59:43.523Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.523Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0172.png] File loaded successfully
+[2026-08-09T12:59:43.525Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.553Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0173.png] File loaded successfully
+[2026-08-09T12:59:43.555Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.556Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0173.png] File loaded successfully
+[2026-08-09T12:59:43.558Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.586Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0174.png] File loaded successfully
+[2026-08-09T12:59:43.589Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.589Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0174.png] File loaded successfully
+[2026-08-09T12:59:43.593Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.620Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0175.png] File loaded successfully
+[2026-08-09T12:59:43.623Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.623Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0175.png] File loaded successfully
+[2026-08-09T12:59:43.625Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.653Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0176.png] File loaded successfully
+[2026-08-09T12:59:43.655Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.656Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0176.png] File loaded successfully
+[2026-08-09T12:59:43.658Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.686Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0177.png] File loaded successfully
+[2026-08-09T12:59:43.689Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.689Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0177.png] File loaded successfully
+[2026-08-09T12:59:43.691Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.720Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0178.png] File loaded successfully
+[2026-08-09T12:59:43.722Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.723Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0178.png] File loaded successfully
+[2026-08-09T12:59:43.725Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.753Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0179.png] File loaded successfully
+[2026-08-09T12:59:43.757Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.758Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0179.png] File loaded successfully
+[2026-08-09T12:59:43.761Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.788Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0180.png] File loaded successfully
+[2026-08-09T12:59:43.790Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.791Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0180.png] File loaded successfully
+[2026-08-09T12:59:43.793Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.820Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0181.png] File loaded successfully
+[2026-08-09T12:59:43.822Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.822Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0181.png] File loaded successfully
+[2026-08-09T12:59:43.824Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.853Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0182.png] File loaded successfully
+[2026-08-09T12:59:43.855Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.856Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0182.png] File loaded successfully
+[2026-08-09T12:59:43.858Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.887Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0183.png] File loaded successfully
+[2026-08-09T12:59:43.889Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.890Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0183.png] File loaded successfully
+[2026-08-09T12:59:43.891Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.920Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0184.png] File loaded successfully
+[2026-08-09T12:59:43.922Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.922Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0184.png] File loaded successfully
+[2026-08-09T12:59:43.924Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.953Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0185.png] File loaded successfully
+[2026-08-09T12:59:43.955Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.955Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0185.png] File loaded successfully
+[2026-08-09T12:59:43.957Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.987Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0186.png] File loaded successfully
+[2026-08-09T12:59:43.989Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:43.990Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0186.png] File loaded successfully
+[2026-08-09T12:59:43.991Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.020Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0187.png] File loaded successfully
+[2026-08-09T12:59:44.022Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.023Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0187.png] File loaded successfully
+[2026-08-09T12:59:44.025Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.054Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0188.png] File loaded successfully
+[2026-08-09T12:59:44.057Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.058Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0188.png] File loaded successfully
+[2026-08-09T12:59:44.060Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.087Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0189.png] File loaded successfully
+[2026-08-09T12:59:44.089Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.090Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0189.png] File loaded successfully
+[2026-08-09T12:59:44.092Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.120Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0190.png] File loaded successfully
+[2026-08-09T12:59:44.122Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.123Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0190.png] File loaded successfully
+[2026-08-09T12:59:44.124Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.154Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0191.png] File loaded successfully
+[2026-08-09T12:59:44.158Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.158Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0191.png] File loaded successfully
+[2026-08-09T12:59:44.160Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.187Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0192.png] File loaded successfully
+[2026-08-09T12:59:44.189Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.189Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0192.png] File loaded successfully
+[2026-08-09T12:59:44.191Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.221Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0193.png] File loaded successfully
+[2026-08-09T12:59:44.224Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.225Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0193.png] File loaded successfully
+[2026-08-09T12:59:44.227Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.254Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0194.png] File loaded successfully
+[2026-08-09T12:59:44.257Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.258Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0194.png] File loaded successfully
+[2026-08-09T12:59:44.260Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.288Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0195.png] File loaded successfully
+[2026-08-09T12:59:44.289Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.290Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0195.png] File loaded successfully
+[2026-08-09T12:59:44.291Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.321Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0196.png] File loaded successfully
+[2026-08-09T12:59:44.323Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.324Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0196.png] File loaded successfully
+[2026-08-09T12:59:44.326Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.354Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0197.png] File loaded successfully
+[2026-08-09T12:59:44.357Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.357Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0197.png] File loaded successfully
+[2026-08-09T12:59:44.359Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.388Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0198.png] File loaded successfully
+[2026-08-09T12:59:44.389Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.390Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0198.png] File loaded successfully
+[2026-08-09T12:59:44.391Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.421Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0199.png] File loaded successfully
+[2026-08-09T12:59:44.423Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.423Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0199.png] File loaded successfully
+[2026-08-09T12:59:44.425Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.454Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0200.png] File loaded successfully
+[2026-08-09T12:59:44.456Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.457Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0200.png] File loaded successfully
+[2026-08-09T12:59:44.458Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.488Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0201.png] File loaded successfully
+[2026-08-09T12:59:44.491Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.491Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0201.png] File loaded successfully
+[2026-08-09T12:59:44.493Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.521Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0202.png] File loaded successfully
+[2026-08-09T12:59:44.523Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.524Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0202.png] File loaded successfully
+[2026-08-09T12:59:44.526Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.554Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0203.png] File loaded successfully
+[2026-08-09T12:59:44.557Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.557Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0203.png] File loaded successfully
+[2026-08-09T12:59:44.559Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.588Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0204.png] File loaded successfully
+[2026-08-09T12:59:44.589Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.590Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0204.png] File loaded successfully
+[2026-08-09T12:59:44.592Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.622Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0205.png] File loaded successfully
+[2026-08-09T12:59:44.624Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.624Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0205.png] File loaded successfully
+[2026-08-09T12:59:44.626Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.655Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0206.png] File loaded successfully
+[2026-08-09T12:59:44.657Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.657Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0206.png] File loaded successfully
+[2026-08-09T12:59:44.659Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.688Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0207.png] File loaded successfully
+[2026-08-09T12:59:44.690Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.690Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0207.png] File loaded successfully
+[2026-08-09T12:59:44.692Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.722Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0208.png] File loaded successfully
+[2026-08-09T12:59:44.724Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.724Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0208.png] File loaded successfully
+[2026-08-09T12:59:44.726Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.755Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0209.png] File loaded successfully
+[2026-08-09T12:59:44.757Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.758Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0209.png] File loaded successfully
+[2026-08-09T12:59:44.759Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.788Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0210.png] File loaded successfully
+[2026-08-09T12:59:44.790Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.791Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0210.png] File loaded successfully
+[2026-08-09T12:59:44.793Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.821Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0211.png] File loaded successfully
+[2026-08-09T12:59:44.824Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.824Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0211.png] File loaded successfully
+[2026-08-09T12:59:44.826Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.855Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0212.png] File loaded successfully
+[2026-08-09T12:59:44.856Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.857Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0212.png] File loaded successfully
+[2026-08-09T12:59:44.858Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.888Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0213.png] File loaded successfully
+[2026-08-09T12:59:44.890Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.890Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0213.png] File loaded successfully
+[2026-08-09T12:59:44.892Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.922Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0214.png] File loaded successfully
+[2026-08-09T12:59:44.924Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.924Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0214.png] File loaded successfully
+[2026-08-09T12:59:44.926Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.955Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0215.png] File loaded successfully
+[2026-08-09T12:59:44.957Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.958Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0215.png] File loaded successfully
+[2026-08-09T12:59:44.959Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.988Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0216.png] File loaded successfully
+[2026-08-09T12:59:44.990Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:44.991Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0216.png] File loaded successfully
+[2026-08-09T12:59:44.992Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.021Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0217.png] File loaded successfully
+[2026-08-09T12:59:45.023Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.024Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0217.png] File loaded successfully
+[2026-08-09T12:59:45.025Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.055Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0218.png] File loaded successfully
+[2026-08-09T12:59:45.057Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.058Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0218.png] File loaded successfully
+[2026-08-09T12:59:45.060Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.088Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0219.png] File loaded successfully
+[2026-08-09T12:59:45.091Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.092Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0219.png] File loaded successfully
+[2026-08-09T12:59:45.094Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.122Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0220.png] File loaded successfully
+[2026-08-09T12:59:45.123Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.124Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0220.png] File loaded successfully
+[2026-08-09T12:59:45.125Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.155Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0221.png] File loaded successfully
+[2026-08-09T12:59:45.157Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.157Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0221.png] File loaded successfully
+[2026-08-09T12:59:45.159Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.188Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0222.png] File loaded successfully
+[2026-08-09T12:59:45.191Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.191Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0222.png] File loaded successfully
+[2026-08-09T12:59:45.193Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.222Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0223.png] File loaded successfully
+[2026-08-09T12:59:45.224Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.224Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0223.png] File loaded successfully
+[2026-08-09T12:59:45.226Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.255Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0224.png] File loaded successfully
+[2026-08-09T12:59:45.258Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.258Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0224.png] File loaded successfully
+[2026-08-09T12:59:45.260Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.288Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0225.png] File loaded successfully
+[2026-08-09T12:59:45.290Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.291Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0225.png] File loaded successfully
+[2026-08-09T12:59:45.292Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.322Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0226.png] File loaded successfully
+[2026-08-09T12:59:45.324Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.325Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0226.png] File loaded successfully
+[2026-08-09T12:59:45.326Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.355Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0227.png] File loaded successfully
+[2026-08-09T12:59:45.357Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.358Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0227.png] File loaded successfully
+[2026-08-09T12:59:45.360Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.388Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0228.png] File loaded successfully
+[2026-08-09T12:59:45.391Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.391Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0228.png] File loaded successfully
+[2026-08-09T12:59:45.393Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.422Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0229.png] File loaded successfully
+[2026-08-09T12:59:45.423Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.424Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0229.png] File loaded successfully
+[2026-08-09T12:59:45.425Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.455Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0230.png] File loaded successfully
+[2026-08-09T12:59:45.458Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.459Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0230.png] File loaded successfully
+[2026-08-09T12:59:45.461Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.488Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0231.png] File loaded successfully
+[2026-08-09T12:59:45.491Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.491Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0231.png] File loaded successfully
+[2026-08-09T12:59:45.493Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.522Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0232.png] File loaded successfully
+[2026-08-09T12:59:45.523Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.524Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0232.png] File loaded successfully
+[2026-08-09T12:59:45.526Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.555Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0233.png] File loaded successfully
+[2026-08-09T12:59:45.557Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.558Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0233.png] File loaded successfully
+[2026-08-09T12:59:45.559Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.588Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0234.png] File loaded successfully
+[2026-08-09T12:59:45.591Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.592Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0234.png] File loaded successfully
+[2026-08-09T12:59:45.593Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.622Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0235.png] File loaded successfully
+[2026-08-09T12:59:45.625Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.626Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0235.png] File loaded successfully
+[2026-08-09T12:59:45.628Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.655Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0236.png] File loaded successfully
+[2026-08-09T12:59:45.658Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.659Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0236.png] File loaded successfully
+[2026-08-09T12:59:45.661Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.688Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0237.png] File loaded successfully
+[2026-08-09T12:59:45.691Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.692Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0237.png] File loaded successfully
+[2026-08-09T12:59:45.693Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.722Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0238.png] File loaded successfully
+[2026-08-09T12:59:45.724Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.724Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0238.png] File loaded successfully
+[2026-08-09T12:59:45.726Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.755Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0239.png] File loaded successfully
+[2026-08-09T12:59:45.757Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.758Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0239.png] File loaded successfully
+[2026-08-09T12:59:45.759Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.788Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0075.png] File loaded successfully
+[2026-08-09T12:59:45.791Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.791Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0075.png] File loaded successfully
+[2026-08-09T12:59:45.793Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.822Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0076.png] File loaded successfully
+[2026-08-09T12:59:45.824Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.824Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0076.png] File loaded successfully
+[2026-08-09T12:59:45.826Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.855Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0077.png] File loaded successfully
+[2026-08-09T12:59:45.857Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.857Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0077.png] File loaded successfully
+[2026-08-09T12:59:45.859Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.888Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0078.png] File loaded successfully
+[2026-08-09T12:59:45.890Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.890Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0078.png] File loaded successfully
+[2026-08-09T12:59:45.892Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.922Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0079.png] File loaded successfully
+[2026-08-09T12:59:45.924Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.925Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0079.png] File loaded successfully
+[2026-08-09T12:59:45.926Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.955Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0080.png] File loaded successfully
+[2026-08-09T12:59:45.957Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.957Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0080.png] File loaded successfully
+[2026-08-09T12:59:45.959Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.988Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0081.png] File loaded successfully
+[2026-08-09T12:59:45.991Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:45.991Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0081.png] File loaded successfully
+[2026-08-09T12:59:45.993Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.022Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0082.png] File loaded successfully
+[2026-08-09T12:59:46.024Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.024Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0082.png] File loaded successfully
+[2026-08-09T12:59:46.026Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.055Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0083.png] File loaded successfully
+[2026-08-09T12:59:46.057Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.058Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0083.png] File loaded successfully
+[2026-08-09T12:59:46.060Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.088Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0084.png] File loaded successfully
+[2026-08-09T12:59:46.090Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.091Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0084.png] File loaded successfully
+[2026-08-09T12:59:46.093Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.122Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0085.png] File loaded successfully
+[2026-08-09T12:59:46.124Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.124Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0085.png] File loaded successfully
+[2026-08-09T12:59:46.126Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.155Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0086.png] File loaded successfully
+[2026-08-09T12:59:46.157Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.158Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0086.png] File loaded successfully
+[2026-08-09T12:59:46.160Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.188Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0087.png] File loaded successfully
+[2026-08-09T12:59:46.191Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.191Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0087.png] File loaded successfully
+[2026-08-09T12:59:46.193Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.222Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0088.png] File loaded successfully
+[2026-08-09T12:59:46.223Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.224Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0088.png] File loaded successfully
+[2026-08-09T12:59:46.226Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.255Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0089.png] File loaded successfully
+[2026-08-09T12:59:46.257Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.258Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0089.png] File loaded successfully
+[2026-08-09T12:59:46.260Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.288Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0090.png] File loaded successfully
+[2026-08-09T12:59:46.291Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.291Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0090.png] File loaded successfully
+[2026-08-09T12:59:46.293Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.322Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0091.png] File loaded successfully
+[2026-08-09T12:59:46.324Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.324Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0091.png] File loaded successfully
+[2026-08-09T12:59:46.326Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.355Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0092.png] File loaded successfully
+[2026-08-09T12:59:46.357Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.358Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0092.png] File loaded successfully
+[2026-08-09T12:59:46.359Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.389Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0093.png] File loaded successfully
+[2026-08-09T12:59:46.391Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.391Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0093.png] File loaded successfully
+[2026-08-09T12:59:46.393Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.422Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0094.png] File loaded successfully
+[2026-08-09T12:59:46.424Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.424Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0094.png] File loaded successfully
+[2026-08-09T12:59:46.426Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.456Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0095.png] File loaded successfully
+[2026-08-09T12:59:46.457Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.458Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0095.png] File loaded successfully
+[2026-08-09T12:59:46.459Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.489Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0096.png] File loaded successfully
+[2026-08-09T12:59:46.491Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.491Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0096.png] File loaded successfully
+[2026-08-09T12:59:46.493Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.522Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0097.png] File loaded successfully
+[2026-08-09T12:59:46.524Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.524Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0097.png] File loaded successfully
+[2026-08-09T12:59:46.526Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.556Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0098.png] File loaded successfully
+[2026-08-09T12:59:46.558Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.559Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0098.png] File loaded successfully
+[2026-08-09T12:59:46.560Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.589Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0099.png] File loaded successfully
+[2026-08-09T12:59:46.591Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.592Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0099.png] File loaded successfully
+[2026-08-09T12:59:46.593Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.622Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0100.png] File loaded successfully
+[2026-08-09T12:59:46.625Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.625Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0100.png] File loaded successfully
+[2026-08-09T12:59:46.627Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.656Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0101.png] File loaded successfully
+[2026-08-09T12:59:46.659Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.660Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0101.png] File loaded successfully
+[2026-08-09T12:59:46.662Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.673Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0102.png] File loaded successfully
+[2026-08-09T12:59:46.674Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.675Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0102.png] File loaded successfully
+[2026-08-09T12:59:46.676Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.706Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0103.png] File loaded successfully
+[2026-08-09T12:59:46.708Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.708Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0103.png] File loaded successfully
+[2026-08-09T12:59:46.710Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.739Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0104.png] File loaded successfully
+[2026-08-09T12:59:46.742Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.742Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0104.png] File loaded successfully
+[2026-08-09T12:59:46.744Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.773Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0105.png] File loaded successfully
+[2026-08-09T12:59:46.775Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.775Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0105.png] File loaded successfully
+[2026-08-09T12:59:46.777Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.806Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0106.png] File loaded successfully
+[2026-08-09T12:59:46.809Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.810Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0106.png] File loaded successfully
+[2026-08-09T12:59:46.811Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.840Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0107.png] File loaded successfully
+[2026-08-09T12:59:46.842Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.842Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0107.png] File loaded successfully
+[2026-08-09T12:59:46.844Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.873Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0108.png] File loaded successfully
+[2026-08-09T12:59:46.875Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.876Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0108.png] File loaded successfully
+[2026-08-09T12:59:46.877Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.906Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0109.png] File loaded successfully
+[2026-08-09T12:59:46.908Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.909Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0109.png] File loaded successfully
+[2026-08-09T12:59:46.910Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.940Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0110.png] File loaded successfully
+[2026-08-09T12:59:46.941Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.942Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0110.png] File loaded successfully
+[2026-08-09T12:59:46.943Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.973Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0111.png] File loaded successfully
+[2026-08-09T12:59:46.975Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:46.976Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0111.png] File loaded successfully
+[2026-08-09T12:59:46.977Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.007Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0112.png] File loaded successfully
+[2026-08-09T12:59:47.009Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.010Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0112.png] File loaded successfully
+[2026-08-09T12:59:47.011Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.040Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0113.png] File loaded successfully
+[2026-08-09T12:59:47.042Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.042Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0113.png] File loaded successfully
+[2026-08-09T12:59:47.044Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.073Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0114.png] File loaded successfully
+[2026-08-09T12:59:47.075Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.076Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0114.png] File loaded successfully
+[2026-08-09T12:59:47.077Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.107Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0115.png] File loaded successfully
+[2026-08-09T12:59:47.109Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.109Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0115.png] File loaded successfully
+[2026-08-09T12:59:47.111Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.140Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0116.png] File loaded successfully
+[2026-08-09T12:59:47.142Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.143Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0116.png] File loaded successfully
+[2026-08-09T12:59:47.144Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.174Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0117.png] File loaded successfully
+[2026-08-09T12:59:47.176Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.176Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0117.png] File loaded successfully
+[2026-08-09T12:59:47.178Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.207Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0118.png] File loaded successfully
+[2026-08-09T12:59:47.209Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.209Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0118.png] File loaded successfully
+[2026-08-09T12:59:47.211Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.241Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0119.png] File loaded successfully
+[2026-08-09T12:59:47.243Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.244Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0119.png] File loaded successfully
+[2026-08-09T12:59:47.246Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.274Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0120.png] File loaded successfully
+[2026-08-09T12:59:47.276Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.277Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0120.png] File loaded successfully
+[2026-08-09T12:59:47.278Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.307Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0121.png] File loaded successfully
+[2026-08-09T12:59:47.310Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.310Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0121.png] File loaded successfully
+[2026-08-09T12:59:47.312Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.341Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0122.png] File loaded successfully
+[2026-08-09T12:59:47.343Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.343Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0122.png] File loaded successfully
+[2026-08-09T12:59:47.345Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.374Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0123.png] File loaded successfully
+[2026-08-09T12:59:47.376Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.376Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0123.png] File loaded successfully
+[2026-08-09T12:59:47.378Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.407Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0124.png] File loaded successfully
+[2026-08-09T12:59:47.409Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.410Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0124.png] File loaded successfully
+[2026-08-09T12:59:47.411Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.441Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0125.png] File loaded successfully
+[2026-08-09T12:59:47.442Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.443Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0125.png] File loaded successfully
+[2026-08-09T12:59:47.444Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.474Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0126.png] File loaded successfully
+[2026-08-09T12:59:47.476Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.477Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0126.png] File loaded successfully
+[2026-08-09T12:59:47.479Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.507Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0127.png] File loaded successfully
+[2026-08-09T12:59:47.509Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.509Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0127.png] File loaded successfully
+[2026-08-09T12:59:47.511Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.541Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0128.png] File loaded successfully
+[2026-08-09T12:59:47.543Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.543Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0128.png] File loaded successfully
+[2026-08-09T12:59:47.545Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.574Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0129.png] File loaded successfully
+[2026-08-09T12:59:47.576Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.576Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0129.png] File loaded successfully
+[2026-08-09T12:59:47.578Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.607Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0130.png] File loaded successfully
+[2026-08-09T12:59:47.610Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.610Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0130.png] File loaded successfully
+[2026-08-09T12:59:47.612Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.641Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0131.png] File loaded successfully
+[2026-08-09T12:59:47.643Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.643Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0131.png] File loaded successfully
+[2026-08-09T12:59:47.645Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.674Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0132.png] File loaded successfully
+[2026-08-09T12:59:47.676Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.677Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0132.png] File loaded successfully
+[2026-08-09T12:59:47.678Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.707Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-stable\frame_0133.png] File loaded successfully
+[2026-08-09T12:59:47.710Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.710Z] [RAYLIB-INFO] FILEIO: [D:\personal project\NEXA-4\only_for_testing\future_testing\stimuli\dev\dev-wobbly\frame_0133.png] File loaded successfully
+[2026-08-09T12:59:47.712Z] [RAYLIB-INFO] IMAGE: Data loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:59:47.724Z] [INFO] verdict on trial 1: chose left
+[2026-08-09T12:59:47.724Z] [INFO] PASS: A/B panes stayed on the same frame index (violations = 0)
+[2026-08-09T12:59:47.724Z] [RAYLIB-INFO] TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+[2026-08-09T12:59:47.724Z] [RAYLIB-INFO] TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+[2026-08-09T12:59:47.724Z] [RAYLIB-INFO] TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+[2026-08-09T12:59:47.724Z] [RAYLIB-INFO] SHADER: [ID 3] Default shader unloaded successfully
+[2026-08-09T12:59:47.724Z] [RAYLIB-INFO] TEXTURE: [ID 1] Default texture unloaded successfully
+[2026-08-09T12:59:47.781Z] [RAYLIB-INFO] Window closed successfully
+[2026-08-09T12:59:47.781Z] [INFO] session end: completed, trials 1/1, exit code 0

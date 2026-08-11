@@ -1,0 +1,125 @@
+=== CONTROLS (the run is void unless these behave) ===
+  negative control: recognition err=0.0172 vs random err=0.3891 -> recognition
+    is meaningfully better: OK
+  sanity control: JND->0, budget 200 -> err=0.00000 (must approach 0): OK
+
+=== P3: does recognition error floor at the JND, regardless of budget? ===
+  JND    | budget=10 | budget=25 | budget=50 | budget=100 | budget=200 | floor/JND
+  0.000  |    0.0627 |    0.0098 |    0.0005 |     0.0000 |     0.0000 | nan
+  0.005  |    0.0651 |    0.0113 |    0.0048 |     0.0048 |     0.0048 | 0.96
+  0.020  |    0.0685 |    0.0211 |    0.0171 |     0.0172 |     0.0172 | 0.86
+  0.050  |    0.0794 |    0.0459 |    0.0443 |     0.0443 |     0.0443 | 0.89
+  0.100  |    0.1168 |    0.0813 |    0.0799 |     0.0799 |     0.0799 | 0.80
+  floor rises monotonically with JND: True ; quadrupling budget 50->200 changes error by
+  factors 0.99, 1.01, 1.00, 1.00 (near 1.0 = floored, not budget-limited)
+  P3 SUPPORTED
+
+=== P1/P2/P7: which channel wins, across dimensionality x training x tolerance ===
+  d  train  target_known | spec err | recog err | hybrid err | winner
+   1   0.5        False |   0.1297 |    0.0108 |     0.0000 | hybrid
+   1   0.5         True |   0.0000 |    0.0108 |     0.0000 | hybrid
+   1   1.0        False |   0.0689 |    0.0108 |     0.0000 | hybrid
+   1   1.0         True |   0.0000 |    0.0108 |     0.0000 | hybrid
+   1   2.0        False |   0.0363 |    0.0108 |     0.0000 | hybrid
+   1   2.0         True |   0.0000 |    0.0108 |     0.0000 | hybrid
+   2   0.5        False |   0.2018 |    0.0143 |     0.0071 | hybrid
+   2   0.5         True |   0.0000 |    0.0143 |     0.0071 | specification
+   2   1.0        False |   0.1068 |    0.0143 |     0.0071 | hybrid
+   2   1.0         True |   0.0000 |    0.0143 |     0.0071 | specification
+   2   2.0        False |   0.0547 |    0.0143 |     0.0071 | hybrid
+   2   2.0         True |   0.0000 |    0.0143 |     0.0071 | specification
+   3   0.5        False |   0.2246 |    0.0168 |     0.0040 | hybrid
+   3   0.5         True |   0.0000 |    0.0168 |     0.0040 | specification
+   3   1.0        False |   0.1227 |    0.0168 |     0.0040 | hybrid
+   3   1.0         True |   0.0000 |    0.0168 |     0.0040 | specification
+   3   2.0        False |   0.0641 |    0.0168 |     0.0040 | hybrid
+   3   2.0         True |   0.0000 |    0.0168 |     0.0040 | specification
+   5   0.5        False |   0.2894 |    0.0315 |     0.0149 | hybrid
+   5   0.5         True |   0.0000 |    0.0315 |     0.0149 | specification
+   5   1.0        False |   0.1664 |    0.0315 |     0.0149 | hybrid
+   5   1.0         True |   0.0000 |    0.0315 |     0.0149 | specification
+   5   2.0        False |   0.0878 |    0.0315 |     0.0149 | hybrid
+   5   2.0         True |   0.0000 |    0.0315 |     0.0149 | specification
+   8   0.5        False |   0.3596 |    0.0677 |     0.0302 | hybrid
+   8   0.5         True |   0.0000 |    0.0677 |     0.0302 | specification
+   8   1.0        False |   0.2241 |    0.0677 |     0.0302 | hybrid
+   8   1.0         True |   0.0000 |    0.0677 |     0.0302 | specification
+   8   2.0        False |   0.1224 |    0.0677 |     0.0302 | hybrid
+   8   2.0         True |   0.0000 |    0.0677 |     0.0302 | specification
+  12   0.5        False |   0.4165 |    0.1159 |     0.0434 | hybrid
+  12   0.5         True |   0.0000 |    0.1159 |     0.0434 | specification
+  12   1.0        False |   0.2845 |    0.1159 |     0.0434 | hybrid
+  12   1.0         True |   0.0000 |    0.1159 |     0.0434 | specification
+  12   2.0        False |   0.1623 |    0.1159 |     0.0434 | hybrid
+  12   2.0         True |   0.0000 |    0.1159 |     0.0434 | specification
+  winners: specification=15  recognition=0  hybrid=21  (of 36 cells)
+  DISCRIMINATOR - more than one channel wins somewhere: OK
+  P1 (high d, low training, target unknown -> recognition/hybrid beat spec): SUPPORTED
+  P7 (target_known -> specification wins outright): SUPPORTED
+
+=== P2: success rate against a required tolerance (d=3, target unknown) ===
+  tolerance | spec(train1) | recognition | hybrid | note
+      0.001 |         0.00 |        0.00 |   0.17 | tol < JND(0.020)
+      0.005 |         0.00 |        0.06 |   0.64 | tol < JND(0.020)
+      0.020 |         0.01 |        0.54 |   0.99 | 
+      0.050 |         0.05 |        0.98 |   1.00 | 
+      0.100 |         0.36 |        1.00 |   1.00 | 
+  P2 (recognition fails below the JND): SUPPORTED
+  P4 (hybrid >= both, within 0.02): SUPPORTED
+
+=== P6: interactions recognition needs to reach a fixed quality, vs d ===
+  d  | budget needed for err<=0.05 (of 10,20,40,80,160) | err at 160
+   1 | 10                                             | 0.0091
+   2 | 10                                             | 0.0146
+   3 | 20                                             | 0.0165
+   5 | 20                                             | 0.0316
+   8 | not reached                                    | 0.0648
+  12 | not reached                                    | 0.1075
+  P6 (budget requirement grows with d): SUPPORTED
+
+=== P5: multi-stakeholder recognition (each reacts to the same proposals) ===
+  people | disagreement=0.00 | 0.05 | 0.10 | 0.20
+       1 |            0.0153 | 0.0188 | 0.0160 | 0.0183
+       2 |            0.0148 | 0.0416 | 0.0737 | 0.1253
+       3 |            0.0140 | 0.0423 | 0.0775 | 0.1366
+       5 |            0.0125 | 0.0462 | 0.0842 | 0.1507
+  P5 (mean unmet-need rises with disagreement): SUPPORTED
+
+=== SENSITIVITY: the specification-error model is MY assumption, not literature ===
+  base  load | d=3 spec err | d=8 spec err | recognition d=8 | spec better at d=8?
+  0.02  0.00 |       0.0179 |       0.0189 |          0.0645 | True
+  0.02  0.25 |       0.0268 |       0.0510 |          0.0645 | True
+  0.02  0.50 |       0.0354 |       0.0817 |          0.0645 | False
+  0.05  0.00 |       0.0436 |       0.0465 |          0.0645 | True
+  0.05  0.25 |       0.0641 |       0.1216 |          0.0645 | False
+  0.05  0.50 |       0.0842 |       0.1880 |          0.0645 | False
+  0.10  0.00 |       0.0842 |       0.0903 |          0.0645 | False
+  0.10  0.25 |       0.1231 |       0.2219 |          0.0645 | False
+  0.10  0.50 |       0.1602 |       0.3191 |          0.0645 | False
+  0.20  0.00 |       0.1602 |       0.1701 |          0.0645 | False
+  0.20  0.25 |       0.2268 |       0.3577 |          0.0645 | False
+  0.20  0.50 |       0.2812 |       0.4382 |          0.0645 | False
+  conclusion FLIPS within the plausible parameter range: True
+  -> the specification-vs-recognition ranking is NOT robust to my assumed error model;
+     it depends on how badly people translate intent into numbers. That quantity is
+     an empirical question about humans that this experiment CANNOT answer.
+
+== PRE-REGISTERED PREDICTIONS ==
+  P1: SUPPORTED
+  P2: SUPPORTED
+  P3: SUPPORTED
+  P4: SUPPORTED
+  P5: SUPPORTED
+  P6: SUPPORTED
+  P7: SUPPORTED
+
+== CONTROLS ==
+  discriminator: True
+  negative: True
+  sanity: True
+  sensitivity: True
+
+RUN VALID: True
+Bounded: simulated respondents under a stated psychophysical model; NO human subjects;
+nothing here establishes how real people behave, only what follows structurally from
+the published parameters, and how sensitive that is to the assumed model.

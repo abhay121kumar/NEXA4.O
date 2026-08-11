@@ -1,0 +1,8 @@
+FIRST_EXIT=1
+SECOND_EXIT=1
+
+RuntimeError: missing freeze record
+
+Cause: the initial runner searched for the uppercase string `FROZEN`; the freeze
+record used the normal heading `Frozen:`. No S6 test row ran. This is a runner defect,
+not a screen verdict.

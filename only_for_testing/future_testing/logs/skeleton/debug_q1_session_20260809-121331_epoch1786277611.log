@@ -1,0 +1,48 @@
+[2026-08-09T12:13:31.865Z] [INFO] ================ RUN START: q1_session 0.3.0, mode=cartoon+interactive ================
+[2026-08-09T12:13:31.866Z] [INFO] events file = D:/personal project/NEXA-4/only_for_testing/future_testing/logs/skeleton_interactive_events.jsonl
+[2026-08-09T12:13:31.866Z] [RAYLIB-INFO] Initializing raylib 6.0
+[2026-08-09T12:13:31.866Z] [RAYLIB-INFO] Platform backend: DESKTOP (GLFW)
+[2026-08-09T12:13:31.866Z] [RAYLIB-INFO] Supported raylib modules:
+[2026-08-09T12:13:31.866Z] [RAYLIB-INFO]     > rcore:..... loaded (mandatory)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > rlgl:...... loaded (mandatory)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > rshapes:... loaded (optional)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > rtextures:. loaded (optional)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > rtext:..... loaded (optional)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > rmodels:... loaded (optional)
+[2026-08-09T12:13:31.867Z] [RAYLIB-INFO]     > raudio:.... loaded (optional)
+[2026-08-09T12:13:32.002Z] [RAYLIB-INFO] DISPLAY: Device initialized successfully 
+[2026-08-09T12:13:32.002Z] [RAYLIB-INFO]     > Display size: 1920 x 1080
+[2026-08-09T12:13:32.002Z] [RAYLIB-INFO]     > Screen size:  1280 x 720
+[2026-08-09T12:13:32.002Z] [RAYLIB-INFO]     > Render size:  1280 x 720
+[2026-08-09T12:13:32.002Z] [RAYLIB-INFO]     > Viewport offsets: 0, 0
+[2026-08-09T12:13:32.005Z] [RAYLIB-INFO] GLAD: OpenGL extensions loaded successfully
+[2026-08-09T12:13:32.006Z] [RAYLIB-INFO] GL: Supported extensions count: 247
+[2026-08-09T12:13:32.006Z] [RAYLIB-INFO] GL: OpenGL device information:
+[2026-08-09T12:13:32.006Z] [RAYLIB-INFO]     > Vendor:   Intel
+[2026-08-09T12:13:32.006Z] [RAYLIB-INFO]     > Renderer: Intel(R) UHD Graphics
+[2026-08-09T12:13:32.006Z] [RAYLIB-INFO]     > Version:  3.3.0 - Build 32.0.101.7085
+[2026-08-09T12:13:32.007Z] [RAYLIB-INFO]     > GLSL:     3.30 - Build 32.0.101.7085
+[2026-08-09T12:13:32.007Z] [RAYLIB-INFO] GL: VAO extension detected, VAO functions loaded successfully
+[2026-08-09T12:13:32.007Z] [RAYLIB-INFO] GL: NPOT textures extension detected, full NPOT textures supported
+[2026-08-09T12:13:32.008Z] [RAYLIB-INFO] GL: DXT compressed textures supported
+[2026-08-09T12:13:32.008Z] [RAYLIB-INFO] GL: ETC2/EAC compressed textures supported
+[2026-08-09T12:13:32.009Z] [RAYLIB-INFO] PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+[2026-08-09T12:13:32.009Z] [RAYLIB-INFO] TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:13:32.010Z] [RAYLIB-INFO] TEXTURE: [ID 1] Default texture loaded successfully
+[2026-08-09T12:13:32.011Z] [RAYLIB-INFO] SHADER: [ID 1] Vertex shader compiled successfully
+[2026-08-09T12:13:32.012Z] [RAYLIB-INFO] SHADER: [ID 2] Fragment shader compiled successfully
+[2026-08-09T12:13:32.014Z] [RAYLIB-INFO] SHADER: [ID 3] Program shader loaded successfully
+[2026-08-09T12:13:32.015Z] [RAYLIB-INFO] SHADER: [ID 3] Default shader loaded successfully
+[2026-08-09T12:13:32.016Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+[2026-08-09T12:13:32.020Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+[2026-08-09T12:13:32.021Z] [RAYLIB-INFO] RLGL: Default OpenGL state initialized successfully
+[2026-08-09T12:13:32.028Z] [RAYLIB-INFO] TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+[2026-08-09T12:13:32.028Z] [RAYLIB-INFO] FONT: Default font loaded successfully (224 glyphs)
+[2026-08-09T12:13:32.029Z] [RAYLIB-INFO] SYSTEM: Working Directory: D:\personal project\NEXA-4\only_for_testing\future_testing\logs\skeleton
+[2026-08-09T12:13:32.029Z] [RAYLIB-INFO] TIMER: Target time per frame: 16.667 milliseconds
+[2026-08-09T12:13:32.032Z] [INFO] trial 1/3 started: ph-a (left) vs ph-b (right)
+[2026-08-09T12:16:03.512Z] [RAYLIB-INFO] TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+[2026-08-09T12:16:03.518Z] [RAYLIB-INFO] SHADER: [ID 3] Default shader unloaded successfully
+[2026-08-09T12:16:03.519Z] [RAYLIB-INFO] TEXTURE: [ID 1] Default texture unloaded successfully
+[2026-08-09T12:16:03.590Z] [RAYLIB-INFO] Window closed successfully
+[2026-08-09T12:16:03.590Z] [INFO] session end: ABORTED, trials 0/3, exit code 1

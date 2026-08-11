@@ -1,0 +1,74 @@
+=== BT-1: the human query -- View(subject, valid_at, known_at) ===
+  View(Machine-17, valid_at=2027-04-12, known_at=2027-04-15):
+    exists:        True
+    location:      Production Cell B
+    transform:     T-42
+    configuration: C4
+    state:         installed
+    valid_since:   2027-04-10
+    known_since:   2027-04-12
+    evidence:      installation-inspection I-18
+    authority:     install-supervisor
+  -> PASS
+
+=== BT-2: knowledge lag -- installed 04-10, recorded 04-12 ===
+  known_at=2027-04-11 -> -- not known --
+  known_at=2027-04-13 -> Cell B/T-42/C4/inst
+  the system must not claim knowledge it did not have: PASS
+
+=== BT-3: RECORD CORRECTION -- move was 05-18, not 05-20 (learned 07-05) ===
+  asking about valid_at=2027-05-19:
+    as known at 2027-06-01 (before correction) -> Cell B/T-42/C4/oper
+    as known at 2027-12-31 (after correction)  -> Cell C/T-58/C4/oper
+  belief about the SAME past instant changed (Production Cell B -> Production Cell C) while the superseded record
+  PA-4 remains on file: True -> PASS
+
+=== BT-4: planned layer must NOT be confused with observed ===
+  planned  -> Cell A/T-11/C4/plan
+  observed -> Cell B/T-42/C4/inst
+  plan said Cell A, reality is Cell B; both retained, neither overwrites the other: PASS
+
+=== BT-5: NEGATIVE CONTROL -- a projection that ignores known_at ===
+  ignoring known_at : ['Cell C/T-58/C4/oper', 'Cell C/T-58/C4/oper', 'Cell C/T-58/C4/oper']
+  honouring known_at: ['-- not known --', 'Cell B/T-42/C4/oper', 'Cell C/T-58/C4/oper']
+  known_at is load-bearing (naive collapses to one answer, proper does not): PASS
+
+=== BT-6: full bitemporal sweep (valid_at x known_at) ===
+  rows = valid_at, cols = known_at ; cell = Cell/transform/config/state
+  valid_at\known 03-10       04-11       04-13       04-16       05-25       06-15       07-04       07-06       12-31      
+  2027-03-15    -           -           -           -           -           -           -           -           -        
+  2027-04-05    -           -           -           -           -           -           -           -           -        
+  2027-04-10    -           -         B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i
+  2027-04-12    -           -         B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i B/T-42/C4/i
+  2027-04-16    -           -         B/T-42/C4/i B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o
+  2027-05-17    -           -         B/T-42/C4/i B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o
+  2027-05-19    -           -         B/T-42/C4/i B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o B/T-42/C4/o C/T-58/C4/o C/T-58/C4/o
+  2027-05-21    -           -         B/T-42/C4/i B/T-42/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o
+  2027-06-09    -           -         B/T-42/C4/i B/T-42/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o C/T-58/C4/o
+  2027-06-12    -           -         B/T-42/C4/i B/T-42/C4/o C/T-58/C4/o C/T-58/C5/o C/T-58/C5/o C/T-58/C5/o C/T-58/C5/o
+  2027-08-01    -           -         B/T-42/C4/i B/T-42/C4/o C/T-58/C4/o C/T-58/C5/o C/T-58/C5/o C/T-58/C5/o C/T-58/C5/o
+  99 projections computed, 5 distinct states -> PASS
+
+=== BT-7: RIVAL HYPOTHESIS -- is (x, y, z, t) sufficient? ===
+  question                                  | answerable by (x,y,z,t) alone
+    where is it?                             | True
+    was it PLANNED or INSTALLED?             | False
+    which CONFIGURATION (C4/C5)?             | False
+    is it operational or under inspection?   | False
+    who AUTHORIZED the installation?         | False
+    was the record later CORRECTED?          | False
+    what did we believe on 2027-06-01?       | False
+  (x,y,z,t) answers 1 of 7; the bitemporal projection answers all 7 -> PASS
+  CONFIRMS the owner's argument: trajectory is a PROJECTION of the record, not a
+  replacement for it. Configuration/state/authority/knowledge are not geometry.
+
+=== BT-8: Allen interval relations over valid intervals ===
+    install->move            [2027-04-10, 2027-05-18) vs [2027-05-18, 2027-06-10) -> meets
+    plan vs install          [2027-04-01, 2027-04-10) vs [2027-04-10, None) -> meets
+    inspection in operation  [2027-04-15, 2027-04-16) vs [2027-04-10, 2027-06-10) -> during
+  distinct relations computed: ['during', 'meets'] -> PASS
+
+== BT RESULT: ALL PASS (BT-1=P, BT-2=P, BT-3=P, BT-4=P, BT-5=P, BT-6=P, BT-7=P, BT-8=P) ==
+Bounded: one machine, 6 records, 4 transition events, 99 projections, single actor,
+no concurrency, no storage layer. Confirms the STRUCTURE is sufficient for this
+scenario; it does not establish scale, usability, or a UI design.

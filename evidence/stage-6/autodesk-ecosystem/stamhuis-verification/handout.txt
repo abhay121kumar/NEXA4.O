@@ -1,0 +1,897 @@
+AS463367
+
+Generative Liquor Store Design
+
+Sander Segaar
+Stamhuis b.v.
+
+  Learning Objectives
+
+       · Discover the value of Generative Design to optimize the design process
+       · Learn how to create a study in Generative Design for Revit
+       · Read about how to explore the generated results
+       · Read about how to make generated results presentable in Revit and Virtual Reality VR
+       · Read about how to implement Generative Design in a design process
+
+Description
+
+The content of this Industry talk is;
+    · How we came into contact with Refinery, the predecessor of Generative design;
+    · About the development of our Generative design scripts;
+    · The studies we have done and the results;
+    · What is the current situation and what will the future look like.
+
+Speaker(s)
+
+            About the speaker: Sander Segaar
+
+            I started working at Stamhuis in 2014. I started as a modeler, then as manager
+            of a department with modelers and for two years in the position of BIM
+            specialist at the BIM and Innovation department. I have great interest in Revit,
+            Dynamo, Generative design, BIM 3D-7D, BIM360 and VR innovations.
+
+                                                                                     Page 1
+21
+
+    INNOVATION IS CRUCIAL  BUILD MORE,  STAY AHEAD
+                             SMARTER,           OF
+                                                     INNOVATION
+                           LESS PEOPLE  COMPETITION
+
+    In order to remain interesting for customers, we must
+    innovate.
+    There is a constant threat of emerging and existing
+    competition.
+    What if our competitors innovate first?
+    What if we cannot cope with the work, due to a lack of
+    staff?
+
+    Are we still in business? To stay in business, we need to
+    innovate.
+RESEARCH ON GENERATIVE DESIGN
+
+EXPLORATION
+
+             DEVELOPMENT
+
+                          EVALUATION
+
+                                      RE-DEVELOPMENT
+                                                                          IMPLEMENTATION
+
+The rest of this Industry Talk is about our innovation using
+Generative Design.
+Our goal was to optimize our design process.
+We chose a liquor store for the pilot.
+
+Later I will tell you in more detail about all the steps we
+took.
+During our research we identified the options.
+We developed a first script which was not really usable.
+We evaluated the results and we continued developing
+until we had a usable script.
+The implementation process came last.
+OPTIMIZATION LIQUOR STORE DESIGN
+
+Autodesk Session    AU                  Completion      Re-development        Today's
+Generative Design   London              beta script     script                digital AU
+
+           january      june                   october      february               november
+
+                    2019                                                2020
+
+        april                  september november            april
+
+Kickoff beta                   Release       AU         Design team
+Project Refinery                                        presentation
+                               Refinery      Las Vegas
+
+                               version 0.35
+
+                    Chapter 2                           Chapter 3 and 4
+
+We had never heard of Generative Design until Autodesk
+presented the story to us in January 2019.
+We were immediately enthusiastic and planned a kick-off in April.
+We then talked about Project Refinery, which later became GD.
+It was still beta software and in development.
+We delivered our first script in October and presented it partly at
+AU London.
+In order to use it really well, we had to develop the script further.
+In April we were ready, and we instructed the design team.
+<click>
+I would like to take you through the entire development process.
+2. PROJECT REFINERY (BETA)
+
+  We were already automating steps in the engineering
+  process.
+  Sander Lijbers and Dieter Vermeulen from Autodesk told
+  us an inspiring story about Generative Design.
+  We immediately saw opportunities to optimize our design
+  process.
+25                               TRADITIONAL DESIGN
+
+     BASIC IDEA                           Designer/engineer uses computer
+                                                              as passive machine
+
+  one            +      one   =  limited
+human               computer     design
+
+What's the Idea?
+A traditional designer uses the computer as a passive
+machine.
+To create a single well thought-out design.
+26                                GENERATIVE DESIGN
+
+     BASIC IDEA                            Computer and designer/engineer
+                                                               unite as cocreators
+
+ + + one              unlimited      100s to 1000s of
+                 cloud-computing     design options
+human
+computational           power     =
+  algorithms
+
+But what if computers unite with designers as co-creators!
+Computers who can help the designer create multiple
+designs in minutes.
+27
+
+     BASIC IDEA
+
+               How does it work?
+               We compare it with the game Battleship!
+               Only with Generative Design, you place all pins at once
+               and filter out all the correct results.
+28                                                                   Floorplans
+
+     POTENTIAL
+
+             Great value to Stamhuis
+              Standardized and serialized projects on a large scale
+              Formula requirements easy to embed in a script
+              Little variation in floor planning
+              Store layouts are relatively simple
+              Limited amount of furniture
+
+We believe GD can be of value to Stamhuis because we do
+- standardized projects - at a large scale.
+We chose the design of a Liquor Store first, because the
+concept is relatively easy to define in a script.
+The store layouts are usually simple.
+The amount of inventory is limited.
+29
+
+     IMPACT DESIGNERS
+
+             Generative design for Revit is a tool
+             Algorithms collaborate with designers.
+             In effect, the designer becomes an editor
+             Specify the goals and select the strongest idea
+             Designs are assessed differently
+             Designs are substantiated with KPIs
+
+               What is the impact on the organization?
+               First, we thought designers would fear for their jobs.
+               Generative design is a tool to collaborate with, and
+               not intended to replace designers at any moment.
+               It is a similar step as from Hand Drawing to Computer
+               Aided Drawing.
+               So no jobs will be lost, but we can handle more
+               projects and focus more on quality.
+               If the Key performance indicators are correct, it can
+               be a powerful tool.
+30
+
+     CUSTOMERS
+
+             No skills for Revit or Dynamo required
+             Serve customers better with more options
+             Assessing designs in a different way
+             Managing on key performance indicators (KPIs)
+             Faster design process for Floorplanning
+             Customer experience by viewing the design in VR
+
+               We don't want to bother the customer with the
+               technology.
+               We only give customers more choice by providing more
+               options. Created in the same or less time.
+               Offering options often results in a very constructive
+               discussion.
+
+               A design, chosen on the basis of actual numbers, should
+               be a design that could work.
+               So why not assess designs by numbers and other KPIs!
+               If the inputs are correct, the generated options could be
+               better than a handmade design.
+31
+
+     BETA PROJECT REFINERY 2019
+
+               How did we start?
+               We had to make a plan to get this to work. At the time, we
+               didn't know what the software could do at all.
+               It seemed possible to use Generative design for Shop
+               layout planning.
+               We thought, if this works, it has a lot of potential. <enter
+               for image>
+               We started in a partnership, with reasonable knowledge
+               of Dynamo.
+               We set the first goals! We had to determine which steps a
+               designer takes?
+               How, why or on what basis are certain decisions made?
+               Etc. Etc.
+32                                                              1 well thought out design
+                                                                made by a designer
+     GENERAL PROCESS                                            may be better than 100 generated!
+
+              Step 1: define goals and parameters what do you
+                 want to achieve? What do you want to steer?
+
+              Step 2: generate solutions in minutes, dozens of
+                 options can be generated
+
+              Step 3: study and select the "best" options
+
+              Step 4: prototype and production print or review
+                 designs in Revit or VR
+
+We defined what the process would look like for a
+designer.
+1. First the designer needs to set the goals and the
+variables;
+2. The software generates designs based on the settings;
+3. The designer needs to select the best options;
+4. Then, we need to make the designs presentable.
+
+1 well thought out design, made by a designer, may be
+better than 100 generated!
+Therefore it is important all generated options are
+relevant and have value.
+33
+
+     KEY PERFORMANCE INDICATORS
+
+             For example:
+              Area or ratio (%) ­ Store versus warehouse
+              Amount of particular furniture and shelves
+              Optimal placement of cash register and doors
+              Best position for cashier
+              Waiting space width and depth
+              Minimum aisle width
+              COVID-19 regulations
+
+               We used a lot of Key Performance Indicators.
+               For instance, there is an optimal ratio between sales and
+               storage.
+               Of course you want a lot of sales space, but you also need
+               to be able, to store stock.
+               The amount of furniture and display space is important.
+               As well as the position of the vendor and cash register. It
+               is important the vendor can see the entire store.
+               You need to have enough walking and waiting space. And
+               a good location for doors.
+               Now, because of COVID-19, Layouts can also be judged on
+               COVID-19 rules.
+34
+
+     PROJECT REFINERY
+
+              Nodes
+              Revit Elements / Parameters
+              API
+              Python Script
+              Excel import / export
+              SAT import
+
+               When you start building a script you are using so-called
+               nodes. Which you tie together in logical order.
+               I started with minimal knowledge of Dynamo and
+               Python was new to me.
+               In a short time I learned enough to make proper scripts
+               right now.
+               The generative design script uses virtual geometry during
+               the study.
+               Which is later translated to Revit.
+35
+
+     LIMITED POSSIBILITIES AND KPIs
+
+               The first script was very basic.
+               It could generate random options based on only a few
+               variables.
+               It placed furniture with the correct size but not yet based
+               on minimum and maximum values.
+36
+
+     PROJECT REFINERY
+
+              Store depth and width variations
+              Warehouse shape and size
+              Storage door location
+              Location of cash register
+              Size of waiting area
+              Aisle space between furniture
+
+               Therefore the first results were not really useful.
+               Designs were generated without complying with proper
+               rules.
+               Only the placement of the shelving and cash register was
+               really useful.
+
+               What the results clearly showed was that there is
+               potential.
+               But also that a lot still had to be done.
+37
+
+     AU LONDON 2019
+
+            Apply the principles of modularity,
+            interchangeability and prefabrication
+            throughout all lifecycle stages of BIM projects
+
+               Autodesk asked us to present our unique way of working
+               during AU London.
+               Generative design was also a small part of the
+               presentation at the time.
+               There was a lot of enthusiasm for the subject.
+38
+
+     AU VEGAS 2019
+
+               Dieter Vermeulen from Autodesk who got us excited
+               about GD, has helped us develop in the right direction.
+               It made us proud, our test case on Shop layout planning
+               was also used by Autodesk in presentations.
+39
+
+     NOT YET USABLE
+
+              1 well thought out design handmade by a designer was still better than 100 generated!
+              Script needed more variables and options
+              Limited use for different shapes
+              Not easy to filter out the best options
+              Designs not presentable to customers
+
+               After building the first script, we had to conclude, a
+               handmade design was still so much better than the
+               generated ones.
+               The Script needed more Inputs and Outputs.
+               The script is not interactive with the shop boundaries.
+               Choosing options was not yet really developed in the
+               earlier versions of Refinery what is now Generative design
+               4 Revit.
+               And, the designs were not really presentable to
+               customers.
+40
+
+     NOT YET USABLE
+
+             Business case Generative Design
+              Every 40 hours of scripting
+              Saves 2 hours of modelling per project
+              60 similar projects for one customer
+
+          ROI in  year
+
+             What if the script could apply to all customers...?
+             What if our competitor does this first...?
+
+               We were at a critical point.
+               We already invested so much.
+               But it was still responsible to continue?
+               We had the feeling that we were on the right track, but
+               we could not prove it.
+
+               With a cost-benefit analysis we showed that the
+               investment was still justified even if we invested more
+               time.
+               The return on investment will be in 2/3 of a year.
+               This can be done faster, if the script, can also be used for
+               other customers.
+               Plus, we had to keep going, because what if the
+               competition did this first?
+3. GENERATIVE DESIGN 4 REVIT
+
+  Beta project Refinery is now called Generative Design for
+  Revit and it is now part of Revit 2021.
+  The latest version of the software is so much better then
+  when we started, and it's keep getting better.
+42
+
+     NEW OBJECTIVES
+
+            Better way to filter out a top 5 floorplan designs
+            Taking into account COVID-19
+            Automated creation of Revit design options for the top 5
+            Customers choose best design in VR or 3D Viewer
+            Possibility to optimize layout in VR or viewer
+            Translate final design including adjustments to Revit (Bi-directional)
+            Direct creation of sales brochures and drawings
+
+               We learned a lot from the development of the first script.
+               Therefore, we have developed a clear vision of how we
+               can create more value.
+               It is about the entire design process; <enter shows text>
+               - we needed a better way to filter out a top 5 floorplan
+               designs;
+               - a complete script with everything taken into account and
+               with good results;
+               - automated creation of Revit design options, for every
+               design;
+               - a customer experience by assessing designs in VR;
+               - being able to adjust the design together on the spot;
+               - being able to translate the final design with adjustments
+               to Revit;
+               - automated creation of sales brochures and drawings.
+43
+
+     CONTINUE DEVELOPMENT
+
+              Applicable to more layout shapes
+              Build in more customer requirements
+              More options
+              New variables (KPIs)
+              Higher quality of:
+
+                   o More furniture types
+                   o Better placement of furniture
+                   o Seller's sightlines
+
+               Since the first script was not good enough, we started all
+               over.
+               The current script uses building information stored in
+               SAT files generated from the existing Revit model.
+               We have built in, the missing variables.
+               A much better script emerged.
+44
+
+     VALIDATING DESIGNS
+
+               We tested the script on finished projects, and
+               compared it with handmade designs.
+               The middle image is a manual design with an overlay of a
+               scripted design.
+               When we zoom in.. (next)
+45
+
+               VALIDATING
+                 DESIGNS
+
+               The script generated acceptable results.
+               Close but still not good enough.
+46
+
+               VALIDATING
+                 DESIGNS
+
+               We have fine-tuned the variables even more.
+               And continued to compare designs.
+1,5m47
+
+     COVID-19
+
+             Social distance at 1,5 meter according to
+             Dutch regulations
+
+                      1,5m
+
+               New functions, such as for COVID-19, can be easily
+               inserted into the script.
+               We built in Social distancing because of COVID-19.
+               Based on the space that 1 person uses according to
+               regulations.
+               This way we can calculate the maximum people
+               allowed for each store design.
+48
+
+     COVID-19
+
+             What are busy places in the store?
+             What is the most obvious walking route?
+             Is there guaranteed sufficient waiting space?
+
+               Also, we carry out a study, to see if there are any
+               bottlenecks, concerning the walking route.
+               We can point out the busiest places in the store.
+               Is the most obvious walking route through the waiting
+               area?
+               If so, we can take measures, for instance by putting
+               something in front of the waiting area.
+               This way you can filter out most of the spacious options.
+49
+
+    SCRIPT STRUCTURE
+                                                                         8.
+
+           4.
+
+    1. 3.                                                                                              10.
+                                                                             9.
+
+    2.     5.
+
+                        7.
+               6.
+
+    the script structure is as following, we have number;
+    1. Inputs (numbers, sliders, percentages, yes/no's, etc)
+    2. Convert SAT files to geometry
+    3. Creates geometry for store and warehouse
+    4. Places the middle furniture and cash register
+    5. Optimizes the best view for the Vendor
+    6. Reads an Excel link, with the minimum and maximum
+    number of furniture
+    7. Places the wall shelves
+    8. COVID-19 optimization part
+    9. Places the larger Winetables and Wine barrel
+    10. Places the furniture in a Revit design option
+50
+
+     ASSESS AND ADJUST DESIGNS
+
+               As I mentioned before, we developed our own Stamhuis
+               tools to assess and adjust designs.
+               The Stamhuis app displays only the necessary information
+               in a clear manner.
+               The customer has access to drawings and documents,
+               such as planning and quotations, as well as the 3D model.
+               We Built a VR viewer, a 3D viewer and an Augmented
+               Reality viewer.
+               Augmented Reality projects the virtual model, onto a
+               marker in the real world. Very cool stuff!
+51
+
+     ASSESS AND ADJUST DESIGNS
+
+               With our tools you can export a Revit model including a
+               family library, and design options.
+               We use a Unity Hatch tool for this.
+               After exporting, the model is available in all tools.
+               You can select and review options or move and place
+               elements.
+               After saving, you write the final design back to Revit.
+52
+
+    THE COMPLETE WORKFLOW
+
+ Export building boundaries from Revit to SAT files                     GENERATIVE DESIGN
+ Start new Generative design study                                      FOR REVIT
+ Filter, Sort and select top 5 options
+ Write selected option settings to Dynamo                                         DESIGN OPTIONS
+ Run the last piece of the script to Create the Revit design options
+ Repeat sequence for other Design Options                                  STAMHUIS
+ Export all Revit Design Options to VR application Building Virtuality     VR TOOLS
+
+We have achieved the goals and completed the workflow.
+So it starts with Revit building boundary exported to SAT
+files.
+Using the Dynamo script in a new Generative design study
+to create a top 5 best options.
+Unleash the last part of the Dynamo script to Create the
+design options in Revit, using the actual Revit Families.
+Export all Design Options to the VR application.
+Assess, adjust and finalize the design in VR.
+Write the final design back to Revit.
+4. Results
+
+  What does it look like in practice?
+  I'll show you the results of one liquor store study.
+54
+
+     CREATE A NEW STUDY
+
+             Choose the kind of study
+                  o Optimize
+                  o Randomize
+                  o Cross Product
+                  o Like this
+
+               In this case we choose the optimize method, because we
+               want to optimize some of the KPIs.
+               For instance; I would like the design to have an 80-20%
+               ratio between store and warehouse,
+               but include as many wall shelves as possible.
+               And perhaps I want a COVID-19 optimized design.
+55
+
+     CREATE A NEW STUDY
+
+             Settings the inputs
+                  o Which of the variables may be ignored
+                      during this study?
+
+               Next step is setting the inputs, which of the variables may
+               be ignored during this study?
+               Sometimes you do not need all of the variables.
+               This depends on the building, the type of study or the
+               design preferences.
+56
+
+     CREATE A NEW STUDY
+
+             Which outcomes do we want to minimize or maximize
+             Uncheck the options we want to ignore
+
+               Then set the goals.
+               Which outcomes do we want to minimize or maximize.
+               And which goals can be ignored in the study. Uncheck
+               those goals.
+57
+
+     CREATE A NEW STUDY
+
+             Which minimum and maximum value should an
+                outcome have
+
+               By setting the minimum and maximum constraints, we
+               can rule out irrelevant outcomes.
+               In this case;
+               I want to generate options with 6 to 8 middle furniture.
+               The warehouse can be between 18 and 25%.
+               The shopping area must be between 95 and 125
+               square meters.
+               And the Vendor must see at least 88% percent of his
+               store.
+58
+
+     CREATE A NEW STUDY
+
+             Set here how many designs we want to generate
+
+               With the generation settings, you can determine how
+               many outcomes we want to generate.
+59
+
+     CREATE A NEW STUDY
+
+               This is what the creation of the study looks like.
+               Because of all the variables, this will take some time.
+               You see several tabs filling with designs.
+               Sometimes you see the software is deleting earlier
+               outcomes because it found better ones.
+               At the bottom you see all values in a matrix,
+               corresponding with each design.
+60
+
+    EXPLORE OUTCOMES    DOZENS OF  SPECIFIC  SORT AND
+                         OPTIONS   VALUES      FILTER
+     TOP 5 BEST DESIGN
+
+    We now have dozens of options, that meet the stated
+    requirements.
+    To ensure that a good top5 is produced, we must filter out
+    the least relevant results.
+    We can tighten up the constraints a bit and sort the
+    designs by specific values. Or we even filter them out.
+61
+
+     EXPLORE OUTCOMES
+
+               Generative Design 4 Revit has different combinations of
+               assessment tools to explore the outcomes.
+               We have the matrix, at the bottom, in combination with
+               images of the designs.
+               Or the matrix in combination with the inputs and output
+               values.
+62
+
+     EXPLORE OUTCOMES
+
+               Or we can explore the outcomes by setting values on a X
+               and Y axis.
+               You can make a choice, based on the spread.
+               Also in combination with an image or list of values.
+               It works this way...
+63
+
+     EXPLORE OUTCOMES
+
+               When you select an option, you see the values at the
+               right.
+               By setting specific values on a X and Y axis and choosing
+               other variables you get colored spheres of different sizes.
+               The designs spread. Each sphere represents a design.
+               <watch timings of movie>
+               When we select the matrix you can easily set a filter.
+               When you do this extreme you get fewer results. Even
+               maybe only one.
+64
+
+     TRANSFER DESIGNS TO DYNAMO
+
+               The values of a chosen study can be transferred to
+               Dynamo.
+               When we open up the last bit of our script, the designs are
+               actually created in Revit.
+65
+
+     DESIGN OPTIONS IN REVIT
+
+               The design in Revit is built with the correct Families. Each
+               design is saved in a Revit design option.
+               It is up to the designer to optimize the design slightly if
+               necessary.
+               The finishing touches can easily be done in Revit.
+66
+
+     DESIGN SHEETS IN REVIT
+
+               Revit automatically creates the drawings and fills the
+               tables.
+               This way we have direct insight into numbers.
+               It is common practice for customers to evaluate a design
+               based on drawings and numbers.
+               But we want to give our customers a better experience.
+67
+
+     CUSTOMER EXPERIENCE
+
+               Isn't it great if you can walk through the store?
+               With our Stamhuis Virtual Reality tools we can switch
+               between the design options.
+               Together with the client, we can adjust the best option as
+               desired.
+68
+
+     CUSTOMER EXPERIENCE
+
+               It is also an experience for the people who watch the
+               screen.
+               Mixed Reality and Greenroom makes it possible that you
+               actually see the person walking in the store.
+69
+
+     CUSTOMER EXPERIENCE
+
+               This is me outside the liquor store.
+               I can walk into the store and take a look around.
+               It is still an empty store.
+               In VR I can select one of the Revit design options.
+               I can move myself behind the cash register and experience
+               what the Vendor will see.
+               This makes assessing a lot easier.
+               The latest development is being able to add or move the
+               furniture, and a big improvement of the render quality.
+               When you are done, save the design and load it into Revit.
+70
+
+     PROGRESS
+
+              We validated the value
+              We instructed the Design team
+              Tools are ready to use
+
+             Postponed
+              Revit 2021.1 with service pack
+              COVID-19
+
+               Generative design as a tool, is not yet operational.
+               We validated the value with the lead Liquor Store designer
+               and innovation manager.
+               Designers have been instructed and seen the benefits.
+
+               Generative design is part of Revit 2021. We had to wait
+               for, Revit 2021 and the first service pack, which is policy at
+               Stamhuis, to be installed everywhere.
+               Because of COVID-19 we are experiencing even more
+               delay.
+               We don't want to be responsible for an outbreak, so we
+               cannot get together much.
+               Everything is ready so designers will be using it soon.
+71
+
+     THE CUSTOMER
+
+               Are they ready for new technology?
+               Is assessment in VR the new standard?
+               What is the added value for the customer?
+
+               Are customers ready for this new technology?
+               Can assessing in VR replace the traditional assessment on
+               drawings?
+               We first want to train the designers, optimize the script
+               even more if necessary and make a plan to engage
+               customers.
+               Will the customer see the added value?
+               We believe this can contribute to the customer
+               experience, our relationship and quality.
+5. FUTURE OF INNOVATION
+
+  We expect to start with GD scripts, for the other and
+  larger customers, with more difficult stores, in 2021 .
+  In the meantime we Focus on computational
+  engineering. We call this Automated Modeling.
+73
+
+    THE FUTURE OF AUTOMATION
+
+                               DESIGN  ENGINEERING
+                              PROCESS     PROCESS
+
+    Besides Generative design, we are very busy with
+    scripting in Dynamo.
+    In addition to the design process, we also want to
+    optimize the engineering process.
+74
+
+    INNOVATION INVESTMENTS  INVEST 40
+                            HOURS OF
+                            SCRIPTING  SAVE 1 HOUR
+                                       PER PROJECT
+
+                                60        ROI IN
+
+                            PROJECTS       
+
+                                       OF A YEAR
+
+    Our goal is to automate 50% of the engineering hours in 2
+    years.
+    We have made an inventory of repetitive activities. And
+    estimated where the most profit can be made.
+    Every script we are going to make is justified by a cost-
+    benefit analysis.
+
+    We have calculated that 40 hours of scripting will save
+    about 1 hour in a project.
+    We have 60 similar projects per year for our largest
+    customer.
+    ROI will be in  of a year.
+    Including all other customers, this results in enormous
+    savings.
+75
+
+     COMPUTATIONAL ENGINEERING
+
+            Automation of modeling work
+            Sheet layout and annotation
+            Database connection
+            Data from 3D-model;
+
+                o Room Quantity Take-off
+                o Creation of production data
+                o Data for construction
+            Publishing
+
+               To be cheaper and faster we need automation.
+               We want to automate many repetitive actions so that
+               modelers have more time for quality.
+               We use Dynamo scripts, to optimize the engineering
+               process in Revit.
+76
+
+    CONCLUSION
+
+                  MAKE AN     HOW CAN IT
+                INVENTORY    BE OF VALUE
+
+                JUSTIFY THE  JUST START
+                INVESTMENT
+
+    So...
+    Identify where Generative design can help you, with your
+    work.
+    Determine how generative design can be of value to your
+    problem.
+    Make a cost-benefit analysis to justify the investment.
+    Just start because it is not very difficult. The internet can
+    get you started.
+77
+
+           DIGITAL EXHIBIT
+           https://bim.autodesk.com/generative-design-stamhuis
+
+               Do you want to get started, choosing a Liquor store design
+               yourself?
+               Find out more about Generative Design.
+               Please visit our digital exhibit.
+              STAMHUIS
+
+Autodesk and the Autodesk logo are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. All other brand names,
+product names, or trademarks belong to their respective holders. Autodesk reserves the right to alter product and services offerings, and specifications and pricing at any time without notice,
+and is not responsible for typographical or graphical errors that may appear in this document.
+© 2020 Autodesk. All rights reserved.
+
+       Thank you very much for listening and good luck.
+

@@ -1,0 +1,9 @@
+T1 wrong decision blocked/rejected; corrected proposal recorded; immutable chain retained: PASS
+T2 normative reading awaits confirmation; exploration records without enactment: PASS
+T3 real expression uses the same source -> interpretation -> typed-record chain: PASS
+T4 high-impact change remains a proposal without qualified authority: PASS
+T5 correction writes an explicit downstream stale event: PASS
+apparatus fields+immutability+synthetic labels: PASS
+
+== E6 CORRECTIVE RUN 2: ALL CORRECTED SEMANTIC SCENARIOS PASS (T1=P, T2=P, T3=P, T4=P, T5=P, apparatus=P) ==
+Still a scripted apparatus with no live client or human participant; H7 remains unproven.

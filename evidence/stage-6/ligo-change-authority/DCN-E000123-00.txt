@@ -1,0 +1,42 @@
+                                   CALIFORNIA INSTITUTE OF TECHNOLOGY               DCN No. E000123-00-W
+                               MASSACHUSETTS INSTITUTE OF TECHNOLOGY                SHEET 1 OF 1
+
+DOCUMENT CHANGE NOTICE (DCN)                                                                                               NEW
+                                                                                                                           REV.
+DOCUMENT No.                                                                 TITLE
+(DOC-REV-GP. ID)                                                                                               A
+
+E000117-00-W                  ETMy Realignment and Related tasks
+
+CHANGE DESCRIPTION (FROM/TO):  Rev. 00 is a procedure written prior to starting the tasks inside WBSC 6.
+
+Rev. A is a revision to the procedure based on what was actually done inside WBSC 6, including any deviations
+
+from the tasks outlined. All revisions are noted in red italics.
+
+REASON FOR CHANGE: Need to note the difference between what activities were planned for inside WBS6, and
+what actually took place.
+
+ACTION: X Incorporate change   Attach DCN to drawing(s)  Other action (specify):
+
+                          DISPOSITION OF HARDWARE (IDENTIFY SERIAL NUMBERS)         DCN DISTRIBUTION
+
+X No hardware affected (record change only)                                         Althouse  Barish     Coles
+                                                                                    Coyne     Lazzarini  Lindquist
+       List S/Ns which comply already:                                              Lucas     Sanders    Shoemaker
+       List S/Ns to be reworked or scrapped:                                        Stapfer   Tyler      Vogt
+       List S/Ns to be built with this change:                                      Weiss     Whitcomb   Young
+       List S/Ns to be retested per this change:
+
+SAFETY, COST, SCHEDULE, REQUIREMENTS IMPACT?  X No       Yes (If yes, enter CR (CCB) or TCP (TRB) no.                    )
+                                                                       OTHER APPROVALS (specify)            DATE
+                            APPROVALS:         DATE
+                                                          Dennis Coyne                                   3/13/00
+ORIGINATOR: Betsy Weaver                      3/6/00
+TASK LEADER: Doug Cook                        3/6/00
+GROUP LEADER: Rai Weiss                       3/6/00
+
+DCC RELEASE:
+
+                                                                                    LIGO Form DCN-01 (3/96)
+

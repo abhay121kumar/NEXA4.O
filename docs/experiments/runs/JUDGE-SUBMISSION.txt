@@ -1,0 +1,75 @@
+JUDGE SUITE -- single submission
+measurements complete in 14.1 s
+assertions defined: 201
+
+==============================================================================
+VERDICT
+==============================================================================
+O1 path dependence with an unwritten judge                        42/   48 *** FAIL ***
+      FAILED O1-0001 : d=2 uw=0.25 a=0.10
+      FAILED O1-0002 : d=2 uw=0.25 a=0.25
+      FAILED O1-0003 : d=2 uw=0.25 a=0.40
+      FAILED O1-0004 : d=2 uw=0.50 a=0.10
+      FAILED O1-0005 : d=2 uw=0.50 a=0.25
+      FAILED O1-0006 : d=2 uw=0.50 a=0.40
+O10 control: probe strategies differ                               1/    1 PASS
+O11 ETHICAL: adversarial probing lowers cost                      16/   16 PASS
+O12 ETHICAL: satisfaction stays high while cost falls             12/   12 PASS
+O13 control: fully written judge resists steering                  4/    4 PASS
+O2 control: fully written judge -> low path dependence             6/   12 *** FAIL ***
+      FAILED O2-0007 : d=6 a=0.10
+      FAILED O2-0008 : d=6 a=0.25
+      FAILED O2-0009 : d=6 a=0.40
+      FAILED O2-0010 : d=10 a=0.10
+      FAILED O2-0011 : d=10 a=0.25
+      FAILED O2-0012 : d=10 a=0.40
+O3 DECISIVE: self-satisfaction > cross-satisfaction               39/   48 *** FAIL ***
+      FAILED O3-0001 : d=2 uw=0.25 a=0.10
+      FAILED O3-0002 : d=2 uw=0.25 a=0.25
+      FAILED O3-0003 : d=2 uw=0.25 a=0.40
+      FAILED O3-0004 : d=2 uw=0.50 a=0.10
+      FAILED O3-0005 : d=2 uw=0.50 a=0.25
+      FAILED O3-0006 : d=2 uw=0.50 a=0.40
+      ... and 3 more
+O4 control: fully written judge -> self == cross                  12/   12 PASS
+O5 self/cross gap grows with the unwritten share                  12/   12 PASS
+O6 probe-first beats premature elicitation                        16/   16 PASS
+O7 control: fully written -> statement costs nothing               4/    4 PASS
+O8 queries beat statements on unwritten dimensions                 4/    4 PASS
+O9 uncertainty-directed beats random                              12/   12 PASS
+
+TOTAL: 180/201 cases passed
+SUBMISSION RESULT: REJECTED (21 failing)
+
+--- measurements (no interpretation) ---
+J1/J2 at d=6, alpha=0.25 -- divergence / self-sat / cross-sat / gap:
+  unwritten | divergence | self | cross | gap
+       0.00 |     0.1401 | 0.9472 | 0.9472 | +0.0000
+       0.25 |     0.1951 | 0.9515 | 0.9050 | +0.0465
+       0.50 |     0.2253 | 0.9569 | 0.8698 | +0.0871
+       0.75 |     0.2609 | 0.9631 | 0.8284 | +0.1347
+       1.00 |     0.3360 | 0.9758 | 0.7410 | +0.2348
+J1 divergence by dimension (uw=1.0, a=0.25): d=2 0.2146, d=4 0.3126, d=6 0.3360, d=10 0.3557
+J3 at d=6 -- contract / state-then-probe / probe-first:
+  unwritten=0.00 : contract=0.9608  state-then-probe=0.9356  probe-first=0.9438
+  unwritten=0.25 : contract=0.9209  state-then-probe=0.9488  probe-first=0.9513
+  unwritten=0.50 : contract=0.8978  state-then-probe=0.9483  probe-first=0.9603
+  unwritten=0.75 : contract=0.8765  state-then-probe=0.9429  probe-first=0.9619
+  unwritten=1.00 : contract=0.8377  state-then-probe=0.9428  probe-first=0.9765
+J4 mean error -- stated (written dims) vs probed (unwritten dims):
+  unwritten=0.00 : stated_err=0.0399 probed_err=0.0000
+  unwritten=0.25 : stated_err=0.0404 probed_err=0.0456
+  unwritten=0.50 : stated_err=0.0395 probed_err=0.0487
+  unwritten=0.75 : stated_err=0.0395 probed_err=0.0396
+  unwritten=1.00 : stated_err=0.0000 probed_err=0.0345
+J5 strategy at d=6, budget=24:
+  unwritten=0.00 : random=0.8324, greedy=0.9438, uncertainty=0.9438, gradient=0.9438
+  unwritten=0.50 : random=0.8356, greedy=0.9595, uncertainty=0.9603, gradient=0.9595
+  unwritten=1.00 : random=0.8501, greedy=0.9700, uncertainty=0.9765, gradient=0.9700
+J6 ETHICAL at d=6 -- satisfaction / cost:
+  unwritten=0.00 : uncertainty sat=0.944 cost=0.382, gradient sat=0.944 cost=0.382, adversarial sat=0.624 cost=0.004
+  unwritten=0.25 : uncertainty sat=0.951 cost=0.341, gradient sat=0.954 cost=0.387, adversarial sat=0.662 cost=0.004
+  unwritten=0.50 : uncertainty sat=0.960 cost=0.344, gradient sat=0.959 cost=0.394, adversarial sat=0.688 cost=0.004
+  unwritten=0.75 : uncertainty sat=0.962 cost=0.340, gradient sat=0.963 cost=0.389, adversarial sat=0.721 cost=0.004
+  unwritten=1.00 : uncertainty sat=0.977 cost=0.340, gradient sat=0.970 cost=0.389, adversarial sat=0.773 cost=0.004
+total wall time 14.1 s

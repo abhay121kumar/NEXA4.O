@@ -1,0 +1,301 @@
+4 SPIRE-AST-MOM-003003
+
+EADS _
+
+asstriu m
+Minutes of Meeting
+
+Date: 10.09.07 Herschel
+
+Doe.-No.: HP-2-ASED-MN-1398
+
+“Meeting place: agen EN Chairman: D.Hendry
+
+“Date/Time: Secretary D. Hendry
+
+Agenda dated: Close of Meeting:
+
+Subject: SPIRE NOR Review 10.09.07
+
+Participants: D.Griffin RAL by Phone Additional ESA
+SD.Sidher RAL by phone Distribution: AAS-F
+B.Swinyard RAL pt by phone
+A.Knight TASF
+
+B.Collaudin TASE | me eat a
+G.Doubrovik TASE-
+S.Hamer ASED
+
+A.Koppe ASED Gage
+
+S.idler ASED pt
+DHendry ASED wt rs WA
+C.Scharmberg ESA by phone A. » va ae
+
+Page: 1 of 7 Page(s)
+
+("] Brief-Minutes (except following sheets) (] Summary of Results of Sheets 2 ti
+
+No NCRs¢ are blocking for SPIRE Electrical mating or WFT and SFT
+
+Earth Observation & Science Division - Faedrchshaten
+
+EADS _
+gsstcormiwum
+Boc.-Now HP-2-ASED-MN-1398
+
+Date: 10.09.07
+Page: 2
+Reference Results Remarks
+AGENDA
+
+Open Spire related NCR from PRISMA
+
+Earth Obsarvatinn & Science Division ~ Frieddenshalen
+
+3
+<p
+Doc.-No.: HP-2-ASED-MN-1398 -
+Date: 10.09.07 EADS K ns
+Page: 3 ms Mm rum
+
+Reference Results Remarks
+
+1. Introduction:
+
+1.1 This NCR review will address all open SPIRE related NCRs identified at ASED and ASP level.
+Any agreed closures will be implemented in PRISMA.
+
+1.2 RAL advise that there are no open SPIRE RAL Instrument level NCRs with impact on upper
+level.
+
+ASED-NC-3513 Source sequence Counter errors
+OBSW update required from IFS}
+
+No impact on electrical mating or SFTAWFT
+Implement and validate prior to IST
+
+ASED-NC-3327 SPIRE: Type (1,7) and (1,8) packets generated for same cmd
+OBSW update required from IFSI
+
+No impact on electrical mating or SFT/WFT
+
+implement and validate prior to IST
+
+Work around available in switch on procedure to load VM table.
+
+ASED-NC-3512 During RMS 48, SPIRE DPU reports missing Time Sync Pulse on MIL Bus 1553
+OBSW update required from IFS!
+
+No impact on electrical mating or SFTAWFT
+
+Implement and validate prior to IST
+
+ASED-NC-3204
+OBSW update by IFSI to avoid defective EEPROM memory area.
+Secondary boot used for further testing.
+
+Earth Observation & Seiance Ehvision - Fdacrichshafen
+
+F
+
+EADS |” _
+ascremium
+Dac.-No. HP-2-ASED-MN-1498
+
+Date: 10.09.07
+Page: 4
+Reference Results Remarks
+
+No impact on electrical mating or SFTAWFT .
+
+ASED-NC-3147 Ground loop detected between H-SVM and GND starpoint
+No impact for SPIRE.
+investigations and test ongoing with TASF/TASI
+
+ASED-NC-3276 HPCCS Appears to Receive TM Packets in Bursts
+
+RAL advise that the WFT requires data in real time and that this will cause problems with possible
+joss or corruption of data.
+
+TASF will clarify the status of the ongoing off line investigations prior to the WFT.
+
+ASED-NC-3186 Problems encauntered during Spire AVM UFT with OBSW upload
+NCR review HP-2-ASED-MN-1398 dated 10.09.07
+
+Successfully rerun during 48 hr RMS
+
+NCR Is Closed
+
+ASED-NC-3277 SPIRE WU MCU Voltages Out-Of-Limits
+
+The thresholds on the MCU voltages were wrong in the UFT procedure - SPIRE WU Integration
+Test Procedure, SPIRE-RAL-PRC-2680, Issue 1.3, 15th Feb 2007. These thresholds have been
+corrected in v2.3 of SFT and WFT procedures 2494 and 2422 respectively.
+
+Verify during WFT
+
+ASED-NC-3299 Update of RMS MTL SPIRE time-tagged TCs in verification history
+
+Time tag cmd related , no impact on electrical mating, WFT or SFT.
+
+CCS problem under investigation, TASI to confirm status whether this has been implemented in
+CCS SW update.
+
+Earth Observation & Scianos Division ~ Friedricnshalert
+
+astkreiwum
+Doc.-No.: HP-2-ASED-MN-1398
+
+Date: 10.08.07
+Page: 5
+Reference Results Remarks
+ASED-NC-3324 SPIRE command failures (1,8) in POF3 observations during RMS debug
+See also 3327
+
+No impact to electrical mating , WFT or SFT.
+OBSW update to be verified before next RMS and IST
+
+ASED-NC-3298 Nominal HKTM fails start after transition to SPIRE Spectro-Standby
+No Impact Electrical mating, WFT and SFT (HK rate is not changed)
+
+Update to MTL from ESOC
+
+Validate during next RMS.
+
+ASED-NC-3271 Gaps in TM Packets SSC in SPIRE Instrument Simulation Modes
+No missing packets identified by SPIRE for AVM or FM UFTs, therefore no impact.
+Could be CCCS related not Instrument
+
+ASED to replay sessions for further investigation off line
+
+ASED-NC-3211 Wrong SPIRE DRCU switch-on sequence
+
+TASF to clarify time out before the SC FDIR declares the instrument unhealthy because no tim has
+been received within a certain period.
+
+This is only a problem with manual commanding ff the is a delay in sending cmd and receiving tem
+
+Not blocking but could be a problem during WFT and SFT if manual commands are not sent quick
+
+enough.
+
+Set up error, no impact on instrument.
+Switch on scripts updated by ASED
+TASF confirm that the redundant bit setting for the remote terminal is already included in the TS
+
+Eadh Qhservation & Science Division ~ Fredrichshafen
+
+mestcrmium
+Doc.-No. HP-2-ASED-MN-1398
+
+Date: 10.09.07
+Page: 6
+Reference Results Remarks
+
+1315 and no doc update is required
+NCR is Closed.
+
+ASED-NC-1804 SPIRE EMC E-Field RS test results non conformances
+No impact to electrical mating , WFT and SFT
+Subject to results of SC level EMC test.
+
+ALS-2910 SPIRE Time Synchronization not executed
+No impact to Electrical integration , WFT and SFT
+RAF/FSI on going off line investigation ta determine what causes the time difference.
+
+ALS-NC-2640 Database problem for SPIRE Memory Dump and Load TC (6,x)
+
+SPIRE SW upload ok, but problem OBSM during dump.
+
+ASED will try change of parameters in OBSM and retry dump
+
+TASF to clarify if the OBSM tool will be maintained and updated, is there a facility for patching with
+this tool or how will this be implemented and verified.
+
+No impact for electrical integration , WFT and SFT.
+
+ASED-NC-1672 CCS uses UTC instead of TAI time (82 seconds problem)
+No problem for SPIRE.
+
+Conclusion:-
+No NCRs are blocking for SPIRE Electrical mating or WFT and SFT
+
+Earth Observation & Smense Civision ~ Priedrichshalen
+
+Meeting: HP-2-ASED-MN-1398 Action Item List Herschel
+
+Title:
+Date: 10.09.07
+
+No.: Description: Due Date Originator Actionee Source Completion
+Comp/Pers. Comp./Pers.
+
+O04
+
+02
+
+03
+
+Earth Observation & Science Division - Fiednchshaien
+
+EADS Distribution List Herschel
+
+SEtocmilim
+
+Mame Dep lamp.
+Yo Schmidt as AEDIG
+Schuler G ASAAZ
+
+f X  iSonn Nico
+
+Stwininger Eric
+X _Stritter Rene
+
+Edelhaff Dirk
+
+Fehringer Alexander Suess Rudi OTNIASA4E
+Fricke W Theunissen Martin DSSA
+7 Geiger H ASAAZ X _Vascatto Ricoarde AEDI4
+Grasi Andreas OTNIASA4S Wagner Kiaus
+Grasshoff Brigitte AETI2 x Wietbrock Waller _ .
+® Hamer Simon Terma Wéhler Hans i
+Hendrkse Jeffrey HE Space Wassner Ulrich ~~ ASE262
+X Hendry David Terma K (Ssarnstein Armin ASOS2
+Hengstier Reinhold ASASZ
+SHinger Jiirae ASG23 i .
+UX Hohn Ri AEDES : :
+_ Haizie Edgar Dr. AEDS2 ~~ -
+3f__ Hoptgarten Michael AEDS2 Te
+
+ASAAZ _
+asesse Od - .
+x aeose _.
+lvady von Andras cy ee es
+& dahon Gerd Or. ASBGES _
+‘Kalde Chomerns ASM2 ~
+Kameter Rudolf OTNIASA42 X  ESMESTEC
+X Kettner Be AETA2 x oT z
+@ AETS2 ‘Thales Alenia Space 1
+x ASA43 . ; -
+wn Kopipe Axel AED3I20. of Instruments: i.
+NE Kroeker Jiirgen “AEDES MPE (PACS)  MPE
+La Gioia Valentina Terma © RAL (SPIRE) RAL
+Lang Jiirgen ASE252 SRON (HIFI) SRON
+2% _Langenstein Rolf AEDS i
+XX __Langfermann Michael ASASI a oe
+Martin Olver ASASS Subcontractors:
+isch dan ASAAS Austrian Aeraspace
+f ABBAS Austrian Aerospace PBEM :
+ASAAZ BOC Edwards BOCE .
+x ASAAS Dutch Space Solar Arrays SSA 7
+Peltz Heinz Will ASGI3 EADS Astrium Sun-Subsyst, & Equipment ASSE
+= ietroboni Karin AEDBS [EADS CASA Espacio CASA
+et Withelm AEDZ EADS CASA Espacio CAS
+ASA42 European Test Services ‘ETS
+LOTNIASA44 “Patria New Technologies Oy PANT
+Or AEDS SENER Ingenieria SA SEN
+Schink Dietmar AEDS2 Thales Alenia Spa ce, Antwerg TAS-ETCA
+
+Doc. Not
+ISSUE

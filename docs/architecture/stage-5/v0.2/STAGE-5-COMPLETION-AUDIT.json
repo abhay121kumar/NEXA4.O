@@ -1,0 +1,50 @@
+{
+  "all_passed": true,
+  "audit": "stage-5-completion-readiness",
+  "checks": {
+    "C01_current_baseline_has_all_step7_elements_and_situations": true,
+    "C02_all_eight_v0_1_documents_have_in_file_supersession_notice": true,
+    "C03_v0_1_nonreproducibility_is_candidly_recorded": true,
+    "C04_current_v0_2_source_matches_immutable_snapshot": true
+  },
+  "historical_limitation": "v0.1 source execution remains unreproducible; it is recorded rather than repaired by relabelling v0.2 as v0.1",
+  "historical_notice_missing": [],
+  "owner_approval_required": true,
+  "snapshot": {
+    "changed": [],
+    "manifest_present": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "step7": {
+    "bytes": 9062,
+    "elements": {
+      "component boundaries": true,
+      "failure containment": true,
+      "information each component may read": true,
+      "operations it must never perform": true,
+      "records each component may propose or append": true,
+      "replay and recovery boundaries": true,
+      "responsibilities owned by each component": true,
+      "synchronous versus asynchronous": true,
+      "trust and authority boundaries": true,
+      "which capabilities are replaceable": true,
+      "which concepts remain domain-private": true
+    },
+    "elements_covered": 11,
+    "elements_missing": [],
+    "file": "v0.2\\ARCHITECTURE-BASELINE-v0.2.md",
+    "present": true,
+    "situations": {
+      "continuing outcomes rather than deliverables": true,
+      "several parties with different authority": true,
+      "subjects with no physical representation": true,
+      "the CPython governance case": true,
+      "the aircraft supplemental case": true,
+      "the building case": true,
+      "work performed partly outside the software": true
+    },
+    "situations_covered": 7,
+    "situations_missing": []
+  }
+}

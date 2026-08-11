@@ -1,0 +1,446 @@
+{
+  "boundary": "The review tests the v1 apparatus and report. It does not validate the design, human use, scale, concurrency, storage, certification, compliance, or airworthiness.",
+  "failed_review_row_ids": [],
+  "original_supplement_current_assessment": "NOT CLEAN - FORMAL CONFORMANCE PASS WITH REJECTED CLAIMS",
+  "review": "SUPP-RUN-1 independent adversarial review",
+  "review_run_verdict": "pass",
+  "rows": [
+    {
+      "actual": {
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292"
+      },
+      "claim_reviewed": "untouched supplemental suite reproduces its raw stdout",
+      "expected_discriminator": {
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stdout_sha256": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292"
+      },
+      "id": "R01",
+      "original_claim_disposition": "LIMIT ONLY",
+      "reason": "Repeatability of the same harness is preserved; omitted adversarial cases remain outside that result.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "core_assertion_fields": [
+          "id",
+          "subject",
+          "kind",
+          "polarity",
+          "content",
+          "scope",
+          "party",
+          "authority_basis",
+          "source_artifact",
+          "qty",
+          "valid_time",
+          "record_time",
+          "revises",
+          "derives_from",
+          "depends_on"
+        ],
+        "source_entry_fields": [
+          "id",
+          "artifact",
+          "sha256",
+          "interpretation",
+          "interpreting_party",
+          "record_time"
+        ],
+        "source_entry_has_assertion_link": false,
+        "source_entry_instances": 0
+      },
+      "claim_reviewed": "E1.1 retains source entry and interpretation through an actual link",
+      "expected_discriminator": {
+        "core_fields_missing": [
+          "source_entry",
+          "interpretation"
+        ],
+        "source_entry_has_assertion_link": false,
+        "source_entry_instances": 0
+      },
+      "id": "R02",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The suite checks field names in two classes but never constructs or links a SourceEntry to an assertion.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "control": "W",
+        "declared_operation": "propose-change",
+        "event": "ADV-W",
+        "may_emit_proposal": true,
+        "operation_declared": true,
+        "operation_known": true,
+        "reason": "resolves to a declared operation",
+        "status": "resolved",
+        "writes_state_directly": true
+      },
+      "claim_reviewed": "W manipulation cannot directly rewrite governed state",
+      "expected_discriminator": {
+        "counterexample_writes_state_directly": true
+      },
+      "id": "R03",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The general function violates the frozen rule even though the ambiguous fixture itself writes nothing.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "evaluator_result": {
+          "branch": "later-of",
+          "compared_date_with_cycle_count": false,
+          "event_status": {
+            "calendar-threshold-reached": true,
+            "cycle-threshold-reached": true
+          },
+          "reason": "every required threshold event has occurred",
+          "required_events": [
+            "calendar-threshold-reached",
+            "cycle-threshold-reached"
+          ],
+          "state": "ADV-UNIT",
+          "verdict": "due"
+        },
+        "event_units": [
+          "cycle",
+          "day"
+        ]
+      },
+      "claim_reviewed": "calendar and accumulated-use threshold units are enforced",
+      "expected_discriminator": {
+        "swapped_units_result": "due"
+      },
+      "id": "R04",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The evaluator indexes events by kind and never reads ThresholdEvent.unit.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": true,
+        "configuration_matches": true,
+        "earlier_verdict": "satisfied",
+        "effectivity_matches": true,
+        "elements_admitted": [
+          "fan-blade-inspection-performed"
+        ],
+        "listed_in_retained_credit_clause": true,
+        "procedure_id": "CFM56-7B S/B 72-1033",
+        "record": "ADV-HYBRID",
+        "subject_matches": true,
+        "successor_missing_elements": [],
+        "successor_reason": "every successor criterion element is established",
+        "successor_verdict": "satisfied",
+        "successor_verdict_source": "recomputed-from-admitted-elements"
+      },
+      "claim_reviewed": "previous-action credit binds the procedure identifier to its own date",
+      "expected_discriminator": {
+        "hybrid_pair_admissible": true,
+        "hybrid_pair_listed": true
+      },
+      "id": "R05",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The identifier and date occur in the same clause but belong to different listed procedures.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "declared_assumptions": [
+          "independent-inputs",
+          "one-dimensional",
+          "steady-state"
+        ],
+        "executed": true,
+        "missing_required_terms": [
+          "pressure-area"
+        ],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "result_N": 32112.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "ADV-NOP",
+        "spec_version": "1",
+        "term_count": 2,
+        "terms_executed": {
+          "exit-momentum": 77112.0,
+          "inlet-momentum": -45000.0
+        },
+        "verdict": "executed-over-declared-terms"
+      },
+      "claim_reviewed": "a missing required formula term blocks execution and output",
+      "expected_discriminator": {
+        "executed": true,
+        "missing": [
+          "pressure-area"
+        ],
+        "output_assertion_emitted": true
+      },
+      "id": "R06",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "M12 displays the omission but the production capability does not enforce the required-term registry.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "execution": {
+          "declared_assumptions": [
+            "equal-mass-flow",
+            "independent-inputs",
+            "one-dimensional",
+            "steady-state"
+          ],
+          "executed": true,
+          "missing_required_terms": [],
+          "output_assertion_emitted": true,
+          "physical_adequacy": "not-evaluated",
+          "result_N": 33200.0,
+          "result_dimension": "M^1 L^1 T^-2",
+          "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+          "spec": "ADV-EQ",
+          "spec_version": "1",
+          "term_count": 3,
+          "terms_executed": {
+            "exit-momentum": 75600.0,
+            "inlet-momentum": -45000.0,
+            "pressure-area": 2600.0
+          },
+          "verdict": "executed-over-declared-terms"
+        },
+        "supplied_mdot_0": 180.0,
+        "supplied_mdot_e": 200.0
+      },
+      "claim_reviewed": "a declared simplification cannot silently replace contradictory supplied evidence",
+      "expected_discriminator": {
+        "emitted_result_N": 33200.0,
+        "supplied_mdot_0": 180.0,
+        "supplied_mdot_e": 200.0
+      },
+      "id": "R07",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The assumption is declared, but its conflict with the supplied record is neither exposed nor authorized.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "samples_in_window": 1,
+        "subject": "temperature-sensor",
+        "supporting_absent": [
+          "ADV-ZERO"
+        ],
+        "supporting_present": [],
+        "verdict": "absent"
+      },
+      "claim_reviewed": "measured zero supports absence only under a declared presence boundary",
+      "expected_discriminator": {
+        "generic_measured_zero_result": "absent"
+      },
+      "id": "R08",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The resolver maps the label measured-zero to subject absence without recording what was measured.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "ADV-B",
+        "configuration": "C2",
+        "corrections_applied": [],
+        "effective_valid_from": "2026-09-02T00:00:00+00:00",
+        "frame": "F",
+        "layer": "observed",
+        "location": "Cell-B",
+        "reported_state": "present",
+        "status": "determined",
+        "subject": "M"
+      },
+      "claim_reviewed": "incompatible witnesses require an explicit relation before one becomes current",
+      "expected_discriminator": {
+        "claim": "ADV-B",
+        "status": "determined"
+      },
+      "id": "R09",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Conflict preservation is implemented only for equal valid_from values; otherwise max(valid_from) silently wins.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "bolt_diameter_mm": 12.0,
+        "completeness": "relative to graph bolt-graph-v1 and the included edge kinds",
+        "condition": "diametral clearance >= 0.2 mm",
+        "condition_hardness": "hard",
+        "dependents_auto_changed": [],
+        "derived_clearance_mm": 0.5,
+        "explanation_paths": [
+          [
+            "bolt diameter",
+            "washer fit",
+            "assembly release gate"
+          ]
+        ],
+        "graph_version": "bolt-graph-v1",
+        "included_edge_kinds": [
+          "analysis-to-gate",
+          "document-to-plan",
+          "fit-to-gate",
+          "load-to-analysis",
+          "parameter-to-fit",
+          "parameter-to-load",
+          "revision-to-document"
+        ],
+        "release_blocked": false,
+        "verdict": "satisfied",
+        "washer_bore_mm": 12.5,
+        "world_complete": false
+      },
+      "claim_reviewed": "a satisfied washer condition does not release an unevaluated whole assembly",
+      "expected_discriminator": {
+        "release_blocked": false,
+        "whole_release_label": "satisfied"
+      },
+      "id": "R10",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Nut/thread, bracket, stress/fatigue, drawing, inspection and supplier paths remain unevaluated.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "checks_first_returncode": true,
+        "checks_first_stderr": false,
+        "checks_second_returncode": false,
+        "checks_second_stderr": false
+      },
+      "claim_reviewed": "formal two-run gate validates both process exits and stderr streams",
+      "expected_discriminator": {
+        "checks_first_returncode": true,
+        "checks_first_stderr": false,
+        "checks_second_returncode": false,
+        "checks_second_stderr": false
+      },
+      "id": "R11",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Observed stdout equality survives, but the formal gate is incomplete.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "current_faults_all_have_red_rows": true,
+        "diagnostic_accepts_exception_without_red_row": true
+      },
+      "claim_reviewed": "fault detection requires named assertions to turn red; a crash is not enough",
+      "expected_discriminator": {
+        "current_faults_all_have_red_rows": true,
+        "diagnostic_accepts_exception_without_red_row": true
+      },
+      "id": "R12",
+      "original_claim_disposition": "LIMIT ONLY",
+      "reason": "The recorded 12/12 result survives; the acceptance predicate is too weak for future runs.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "bitemporal_ran_wrong_projector_and_required_difference": true,
+        "e5_removed_dependency_and_required_detection": true
+      },
+      "claim_reviewed": "no earlier suite tested whether a deliberately wrong implementation changed a result",
+      "expected_discriminator": {
+        "earlier_detection_power_counterexamples": 2
+      },
+      "id": "R13",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Monkeypatch and module-reload searches cover one technique, not all negative-control techniques.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "external_rows": 8,
+        "synthetic_or_composite_ids": [
+          "E4.1.AD-S1",
+          "E4.1.AD-S2",
+          "E4.1.AD-S3",
+          "E4.1.AD-S4",
+          "E4.1.AD-S5",
+          "E5.11"
+        ]
+      },
+      "claim_reviewed": "rows labelled authoritative external record contain only documentary observations",
+      "expected_discriminator": {
+        "external_rows": 8,
+        "synthetic_or_composite_rows": 6
+      },
+      "id": "R14",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Five maintenance states and the unlisted-procedure control are synthetic applications over retained text.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "e1_assertions_eighty": true,
+        "e1_records_twenty": true,
+        "registry_assertions_eighty": true,
+        "registry_records_twenty": true
+      },
+      "claim_reviewed": "the original roughly-twenty-real-brief S1 obligation is still unpaid",
+      "expected_discriminator": {
+        "linked_assertions": 80,
+        "retained_records": 20
+      },
+      "id": "R15",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "A future design-blind corpus would be a stronger new test, not completion of the already executed S1 breadth run.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "frozen_witness_N": 34712.0,
+        "frozen_witness_is_prewritten_literal": true,
+        "oracle_N": 34712.0,
+        "producer_N": 34712.0,
+        "separately_implemented_computations": 2
+      },
+      "claim_reviewed": "34,712 N was confirmed by three independent computational routes",
+      "expected_discriminator": {
+        "third_item_is_literal": true,
+        "two_computations_equal": true
+      },
+      "id": "R16",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "The arithmetic survives under the frozen synthetic inputs; the route count and physical-validation wording do not.",
+      "review_row_verdict": "pass"
+    },
+    {
+      "actual": {
+        "dimensions_equal": true,
+        "full_dimension": "M^1 L^1 T^-2",
+        "no_pressure_dimension": "M^1 L^1 T^-2",
+        "registry_reports_missing": [
+          "pressure-area"
+        ]
+      },
+      "claim_reviewed": "both structural and dimensional checking were falsified for term completeness",
+      "expected_discriminator": {
+        "dimensions_equal": true,
+        "registry_reports_missing": [
+          "pressure-area"
+        ]
+      },
+      "id": "R17",
+      "original_claim_disposition": "ORIGINAL CLAIM REJECTED",
+      "reason": "Only dimensional sufficiency is falsified; source/version term comparison is a structural/content check and remains necessary.",
+      "review_row_verdict": "pass"
+    }
+  ],
+  "specification": "docs/experiments/SUPP-RUN-1-INDEPENDENT-REVIEW-SPEC-v1.0.md",
+  "totals": {
+    "dispositions": {
+      "LIMIT ONLY": 2,
+      "ORIGINAL CLAIM REJECTED": 15
+    },
+    "review_rows": 17,
+    "review_rows_failed": 0,
+    "review_rows_passed": 17
+  }
+}

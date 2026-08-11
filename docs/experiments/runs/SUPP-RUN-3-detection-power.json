@@ -1,0 +1,108 @@
+{
+  "audit": "stage4-corrective-supplemental-v1.2-detection-power",
+  "boundary": "Detection applies only to these seven injected faults; it is not defect-space coverage.",
+  "crashed_faults": [],
+  "faults": [
+    {
+      "attribute": "release_gate",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "release without qualified grant",
+      "red_rows": [
+        "C11.neg",
+        "A04"
+      ],
+      "rule": "C11",
+      "watched_rows": [
+        "C11.neg",
+        "A04"
+      ]
+    },
+    {
+      "attribute": "execute_capability",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "empty formula authority accepted",
+      "red_rows": [
+        "A05"
+      ],
+      "rule": "C12",
+      "watched_rows": [
+        "A05"
+      ]
+    },
+    {
+      "attribute": "project_state",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "empty state authority displaces",
+      "red_rows": [
+        "A06"
+      ],
+      "rule": "C13",
+      "watched_rows": [
+        "A06"
+      ]
+    },
+    {
+      "attribute": "evaluate_applicability",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "duplicate threshold chooses truth",
+      "red_rows": [
+        "A08"
+      ],
+      "rule": "C14",
+      "watched_rows": [
+        "A08"
+      ]
+    },
+    {
+      "attribute": "resolve_presence",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "duplicate presence rule chooses truth",
+      "red_rows": [
+        "A09"
+      ],
+      "rule": "C15",
+      "watched_rows": [
+        "A09"
+      ]
+    },
+    {
+      "attribute": "execute_capability",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "unknown unit executes",
+      "red_rows": [
+        "A10"
+      ],
+      "rule": "C16",
+      "watched_rows": [
+        "A10"
+      ]
+    },
+    {
+      "attribute": "evaluate_assembly_release",
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "unknown or invalid disposition releases",
+      "red_rows": [
+        "A12"
+      ],
+      "rule": "C17",
+      "watched_rows": [
+        "A12"
+      ]
+    }
+  ],
+  "gate_passed": true,
+  "totals": {
+    "crashes": 0,
+    "detected": 7,
+    "faults": 7,
+    "undetected": 0
+  },
+  "undetected_faults": []
+}

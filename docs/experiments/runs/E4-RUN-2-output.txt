@@ -1,0 +1,27 @@
+inactive channels (0 samples in window, contribute 0, reported): ['HVAC_DehumidifierPower']
+outlier-flagged channel-days (>3x median): 666 across 25 channels  e.g. Elec_EnergyChildBDownstairs@2013-08-10, Elec_EnergyDishwasher@2013-08-05, Elec_EnergyDryer1of2@2013-08-05
+
+A. Year-1 household balance per CS-1 v1.1 (kWh):
+   EXCLUDE/keep-flags     consumption=  13905 generation=  22114 balance= +8209
+   EXCLUDE/replace-flags  consumption=  13405 generation=  20727 balance= +7321
+   IMPUTE/keep-flags      consumption=  13943 generation=  22136 balance= +8192
+   IMPUTE/replace-flags   consumption=  13442 generation=  20748 balance= +7306
+   complete days: 364, excluded: 1 (2013-09-28)
+   variant band=903  assumed-1%-instrument u=262  half-width H=713
+   decision interval [+6593, +8922] kWh -> QDR-1 verdict: SATISFIED
+   acceptance: >=300 complete days=True, generation within 25% of ref=False, consumption within 25%=True -> FAIL
+   refs are documented statements (13,039 consumed; +484 surplus), not ground truth.
+
+B. published 9543259/d1b44937.. vs served 12743335/3ada5ec4.. -> integrity/version DISCREPANCY (unresolved): PASS
+B2. inverter-side (lifetime last-first)=10013 kWh vs panel-side=20727 kWh, diff -107.0% -> two custodial
+    records of one quantity; recorded as record-vs-record comparison input (nontrivial totals=True): PASS
+
+C. defrost 0 kWh model vs 423 kWh measured: with AD-1 -> DISCREPANCY (side not auto-blamed);
+   without declaration -> UNDETERMINED: PASS
+D. 2023 obs vs 2025 criterion, no applicability bridge -> UNDETERMINED enforced: PASS
+E. 3.14 overhead [1%,8%] vs <10% target (scope-compatible) -> SATISFIED: PASS
+F. unauthorized resolution blocked; authorized waiver accepted: PASS
+
+== E4 RUN 2 VERDICT: FAILURES PRESENT (A=F, B=P, B2=P, C=P, D=P, E=P, F=P) ==
+Scenario-bounded: CS-1 v1.1 with ASSUMED 1%% instrument uncertainty and a 3x-median outlier guard;
+the balance verdict holds for this spec only. Run 1's false pass is documented and retained.

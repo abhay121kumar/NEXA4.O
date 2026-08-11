@@ -1,0 +1,11 @@
+C1 exact source hash + assertion marker + anchor checks=85/85: PASS
+C2 complete immutable envelope fields=19, exact=True: PASS
+C3 breadth: briefs=20, families={'physical-facilities': 8, 'software-governance': 12}, source-bound assertions=80: PASS
+C4 eight primary kinds covered in both families with anchors: {'physical-facilities': ['assumption', 'decision', 'observation', 'outcome', 'preference', 'proposal', 'requirement', 'responsibility'], 'software-governance': ['assumption', 'decision', 'observation', 'outcome', 'preference', 'proposal', 'requirement', 'responsibility']} -> PASS
+C5 assertion -> interpretation -> source event -> exact artifact chain: PASS
+C6 instruction/reference/partial-solution/responsibility coverage: PASS
+C7 private-field rejection and neutral schema vocabulary: PASS
+C8 depth remains explicit: principal assertions, not full-text or universal coverage: PASS
+
+== E1 RUN 3: ALL CORRECTED BOUNDED CHECKS PASS (C1-source-custody=P, C2-envelope=P, C3-breadth=P, C4-kind-coverage=P, C5-chain=P, C6-s1-entries=P, C7-firewall=P, C8-depth-boundary=P) ==
+Supported claim: 20 retained issuer/canonical records and both anchors fit one complete provenance envelope at four-principal-assertion depth. No full-text, scale, or universal-representation claim is made.

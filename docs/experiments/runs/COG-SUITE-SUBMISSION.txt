@@ -1,0 +1,54 @@
+COG SUITE -- single submission
+grid: 6 dims x 6 jnds x 5 budgets x 3 ks x 40 trials
+measurements complete in 13.2 s (540 recognition cells, 216 spec cells)
+assertions defined: 1287
+
+==============================================================================
+VERDICT
+==============================================================================
+G1 control: recognition < random                            535/ 540 *** FAIL ***
+      FAILED G1-0466 : d=12 jnd=0.005 budget=10 k=2
+      FAILED G1-0481 : d=12 jnd=0.010 budget=10 k=2
+      FAILED G1-0496 : d=12 jnd=0.020 budget=10 k=2
+      FAILED G1-0511 : d=12 jnd=0.050 budget=10 k=2
+      FAILED G1-0526 : d=12 jnd=0.100 budget=10 k=2
+G10 known target -> zero error                                6/   6 PASS
+G11 recognition fails below the JND                           8/   9 *** FAIL ***
+      FAILED G11-0007 : tol=0.010 d=1
+G11 recognition succeeds above the JND (d<=3)                 9/   9 PASS
+G12 tighter purpose box <= unseeded at LOW budget            14/  15 *** FAIL ***
+      FAILED G12-0002 : box=1.00 d=3 budget=10
+G13 seeding does not break the precision floor               15/  15 PASS
+G14 biased proposer worse than unbiased                      12/  12 PASS
+G14b more budget does NOT rescue a biased proposer            4/   4 PASS
+G15 disagreement worsens unmet need                          12/  12 PASS
+G15b more stakeholders worsen unmet need at fixed disagreement    3/   3 PASS
+G16 tolerance vs Weber floor classification                   8/   8 PASS
+G2 sanity: jnd=0 converges                                   14/  18 *** FAIL ***
+      FAILED G2-0007 : d=3 k=2 budget=160
+      FAILED G2-0010 : d=5 k=2 budget=160
+      FAILED G2-0013 : d=8 k=2 budget=160
+      FAILED G2-0016 : d=12 k=2 budget=160
+G3 floor: err >= 0.3*jnd at max budget                       90/  90 PASS
+G4 saturation: budget doubling gains <25% when jnd>0         90/  90 PASS
+G5 monotone in jnd                                           90/  90 PASS
+G6 monotone in dimensionality                                90/  90 PASS
+G7 more candidates help                                     180/ 180 PASS
+G8 spec error grows with d when load>0                       24/  24 PASS
+G9 training reduces spec error                               72/  72 PASS
+
+TOTAL: 1276/1287 cases passed
+SUBMISSION RESULT: REJECTED (11 failing)
+
+--- measurement extracts for the report (no interpretation here) ---
+floor/jnd at budget=160, d=3, k=4: jnd=0.005->0.951, jnd=0.010->0.989, jnd=0.020->0.869, jnd=0.050->0.991, jnd=0.100->0.952
+budget saturation d=3 k=4 jnd=0.02: b=10:0.0756, b=20:0.0262, b=40:0.0175, b=80:0.0174, b=160:0.0174
+candidates d=3 jnd=0.02 budget=40: k=2:0.0719, k=4:0.0175, k=8:0.0117
+bias d=3 jnd=0.02: bias=0.000 b40=0.0184 b160=0.0185, bias=0.005 b40=0.0452 b160=0.3703, bias=0.010 b40=0.0782 b160=0.5032, bias=0.020 b40=0.0988 b160=0.5003, bias=0.050 b40=0.0706 b160=0.0981
+multi 5 people: dis=0.00:0.0120, dis=0.05:0.0468, dis=0.10:0.0877, dis=0.20:0.1596
+purpose box d=3 budget=10: unseeded=0.0733 box=1.00:0.0834, box=0.60:0.0520, box=0.30:0.0321, box=0.15:0.0229, box=0.05:0.0156
+purpose box d=3 budget=40: unseeded=0.0198 box=1.00:0.0203, box=0.60:0.0184, box=0.30:0.0209, box=0.15:0.0188, box=0.05:0.0139
+success rate d=3: tol=0.001 rec=0.00 spec=0.00, tol=0.005 rec=0.05 spec=0.00, tol=0.010 rec=0.23 spec=0.00, tol=0.020 rec=0.63 spec=0.00, tol=0.050 rec=0.98 spec=0.05, tol=0.100 rec=1.00 spec=0.21
+spec vs recognition d=8: spec(base.10,load.25,tr1)=0.2284 recognition(b40,k4)=0.0686
+
+total wall time 13.2 s

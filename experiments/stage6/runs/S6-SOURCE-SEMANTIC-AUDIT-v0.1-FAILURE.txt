@@ -1,0 +1,8 @@
+Two deterministic runs exited 1 before any result was accepted.
+
+SSA-01 was false; SSA-02 through SSA-06 were true; all negative controls were true.
+
+Cause discovered by direct page inspection: the retained page contains the phrase
+"no longer valid", but the v0.1 extractor retained an internal line break and tested
+the raw contiguous string. This is an extraction-normalization bug, not a source
+contradiction. v0.1 remains preserved as failed history.

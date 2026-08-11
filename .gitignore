@@ -1,0 +1,42 @@
+# ---- binaries / build artifacts (never commit) ----
+*.exe
+*.dll
+*.pyd
+*.so
+*.dylib
+*.obj
+*.o
+*.a
+*.lib
+*.pyc
+__pycache__/
+*.7z
+*.7z.exe
+*.msi
+
+# ---- vendored third-party toolchains (re-downloadable) ----
+only_for_testing/future_testing/tools/
+
+# ---- CMake / Ninja build output ----
+only_for_testing/future_testing/testing_script/q1_instrument/build/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/.ninja_deps
+**/.ninja_log
+
+# ---- generated stimuli renders (regenerable from manifest seed) ----
+only_for_testing/future_testing/stimuli/**/frame_*.png
+only_for_testing/future_testing/stimuli/**/stimset_sheet.png
+only_for_testing/future_testing/stimuli/**/*.stl
+only_for_testing/future_testing/stimuli/**/*.gcode
+!only_for_testing/future_testing/stimuli/**/manifest.json
+!only_for_testing/future_testing/stimuli/**/manifest.sha256
+
+# ---- large evidence downloads (keep the notes, not the payloads) ----
+evidence/**/*.zip
+evidence/stage-6/excluded-controls/openbim-schependomlaan/*.ifc
+
+# ---- local scratch / tool caches ----
+.tmp/
+.tools/
+.scratch/

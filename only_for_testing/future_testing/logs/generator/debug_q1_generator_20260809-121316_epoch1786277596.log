@@ -1,0 +1,333 @@
+[2026-08-09T12:13:16.152Z] [INFO] ================ RUN START: q1_generator 0.1.0-stageA ================
+[2026-08-09T12:13:16.153Z] [INFO] output dir = D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev
+[2026-08-09T12:13:16.153Z] [INFO] ---- building variant 'dev-stable' ----
+[2026-08-09T12:13:16.154Z] [INFO] PASS: dev-stable: Manifold status NoError
+[2026-08-09T12:13:16.154Z] [INFO] dev-stable: mesh 31 verts, 58 tris
+[2026-08-09T12:13:16.154Z] [INFO] PASS: dev-stable: mesh has a plausible triangle count
+[2026-08-09T12:13:16.155Z] [INFO] dev-stable: volume 135.529971 cm^3, CoM y=54.762736 z=27.586526
+[2026-08-09T12:13:16.155Z] [INFO] PASS: dev-stable: volume in sane range (5..500 cm^3)
+[2026-08-09T12:13:16.155Z] [INFO] PASS: dev-stable: CoM height is inside the object envelope
+[2026-08-09T12:13:16.155Z] [INFO] dev-stable: stand 100.834299 g, margins F/R 42.853760/57.146240 mm, tap_ratio 0.070453, rock tap/dist 2.568507/1.894974 deg, crit 36.456861 deg, decay 4.400000/s, slides=no -> stable
+[2026-08-09T12:13:16.155Z] [INFO] PASS: dev-stable: STL written
+[2026-08-09T12:13:16.155Z] [INFO] PASS: dev-stable: STL size matches triangle count exactly
+[2026-08-09T12:13:16.155Z] [INFO] ---- building variant 'dev-wobbly' ----
+[2026-08-09T12:13:16.156Z] [INFO] PASS: dev-wobbly: Manifold status NoError
+[2026-08-09T12:13:16.156Z] [INFO] dev-wobbly: mesh 38 verts, 72 tris
+[2026-08-09T12:13:16.156Z] [INFO] PASS: dev-wobbly: mesh has a plausible triangle count
+[2026-08-09T12:13:16.156Z] [INFO] dev-wobbly: volume 57.758620 cm^3, CoM y=49.281996 z=34.935087
+[2026-08-09T12:13:16.156Z] [INFO] PASS: dev-wobbly: volume in sane range (5..500 cm^3)
+[2026-08-09T12:13:16.156Z] [INFO] PASS: dev-wobbly: CoM height is inside the object envelope
+[2026-08-09T12:13:16.156Z] [INFO] dev-wobbly: stand 42.972413 g, margins F/R 46.563834/15.436166 mm, tap_ratio 0.750362, rock tap/dist 10.733250/5.490775 deg, crit 14.304104 deg, decay 2.402000/s, slides=no -> rocks_large
+[2026-08-09T12:13:16.157Z] [INFO] PASS: dev-wobbly: STL written
+[2026-08-09T12:13:16.157Z] [INFO] PASS: dev-wobbly: STL size matches triangle count exactly
+[2026-08-09T12:13:16.157Z] [INFO] ---- building variant 'dev-tippy' ----
+[2026-08-09T12:13:16.157Z] [INFO] PASS: dev-tippy: Manifold status NoError
+[2026-08-09T12:13:16.157Z] [INFO] dev-tippy: mesh 28 verts, 52 tris
+[2026-08-09T12:13:16.158Z] [INFO] PASS: dev-tippy: mesh has a plausible triangle count
+[2026-08-09T12:13:16.158Z] [INFO] dev-tippy: volume 35.928931 cm^3, CoM y=51.539550 z=39.198355
+[2026-08-09T12:13:16.158Z] [INFO] PASS: dev-tippy: volume in sane range (5..500 cm^3)
+[2026-08-09T12:13:16.158Z] [INFO] PASS: dev-tippy: CoM height is inside the object envelope
+[2026-08-09T12:13:16.158Z] [INFO] dev-tippy: stand 26.731125 g, margins F/R 53.034557/-13.034557 mm, tap_ratio 99.000000, rock tap/dist 20.000000/15.000000 deg, crit 0.000000 deg, decay 1.670000/s, slides=yes -> tips
+[2026-08-09T12:13:16.159Z] [INFO] PASS: dev-tippy: STL written
+[2026-08-09T12:13:16.159Z] [INFO] PASS: dev-tippy: STL size matches triangle count exactly
+[2026-08-09T12:13:16.159Z] [INFO] PASS: dev-stable classed STABLE (got stable)
+[2026-08-09T12:13:16.159Z] [INFO] PASS: dev-wobbly classed ROCKS_LARGE (got rocks_large)
+[2026-08-09T12:13:16.160Z] [INFO] PASS: dev-tippy classed TIPS (got tips)
+[2026-08-09T12:13:16.160Z] [INFO] PASS: dev-stable does not slide
+[2026-08-09T12:13:16.160Z] [INFO] PASS: dev-wobbly does not slide
+[2026-08-09T12:13:16.160Z] [INFO] PASS: dev-tippy slides (lip too small) — calibration-grade
+[2026-08-09T12:13:16.160Z] [INFO] ==== STAGE B: offline fixed-timestep rendering ====
+[2026-08-09T12:13:16.161Z] [INFO] PASS: sha256 of empty string matches FIPS vector
+[2026-08-09T12:13:16.161Z] [INFO] PASS: sha256 of 'abc' matches FIPS vector
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO] Initializing raylib 6.0
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO] Platform backend: DESKTOP (GLFW)
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO] Supported raylib modules:
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO]     > rcore:..... loaded (mandatory)
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO]     > rlgl:...... loaded (mandatory)
+[2026-08-09T12:13:16.161Z] [RAYLIB-INFO]     > rshapes:... loaded (optional)
+[2026-08-09T12:13:16.162Z] [RAYLIB-INFO]     > rtextures:. loaded (optional)
+[2026-08-09T12:13:16.162Z] [RAYLIB-INFO]     > rtext:..... loaded (optional)
+[2026-08-09T12:13:16.162Z] [RAYLIB-INFO]     > rmodels:... loaded (optional)
+[2026-08-09T12:13:16.162Z] [RAYLIB-INFO]     > raudio:.... loaded (optional)
+[2026-08-09T12:13:16.235Z] [RAYLIB-INFO] DISPLAY: Device initialized successfully 
+[2026-08-09T12:13:16.235Z] [RAYLIB-INFO]     > Display size: 1920 x 1080
+[2026-08-09T12:13:16.235Z] [RAYLIB-INFO]     > Screen size:  320 x 240
+[2026-08-09T12:13:16.235Z] [RAYLIB-INFO]     > Render size:  320 x 240
+[2026-08-09T12:13:16.236Z] [RAYLIB-INFO]     > Viewport offsets: 0, 0
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GLAD: OpenGL extensions loaded successfully
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: Supported extensions count: 247
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: OpenGL device information:
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO]     > Vendor:   Intel
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO]     > Renderer: Intel(R) UHD Graphics
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO]     > Version:  3.3.0 - Build 32.0.101.7085
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO]     > GLSL:     3.30 - Build 32.0.101.7085
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: VAO extension detected, VAO functions loaded successfully
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: NPOT textures extension detected, full NPOT textures supported
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: DXT compressed textures supported
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] GL: ETC2/EAC compressed textures supported
+[2026-08-09T12:13:16.237Z] [RAYLIB-INFO] PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+[2026-08-09T12:13:16.238Z] [RAYLIB-INFO] TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:13:16.238Z] [RAYLIB-INFO] TEXTURE: [ID 1] Default texture loaded successfully
+[2026-08-09T12:13:16.238Z] [RAYLIB-INFO] SHADER: [ID 1] Vertex shader compiled successfully
+[2026-08-09T12:13:16.239Z] [RAYLIB-INFO] SHADER: [ID 2] Fragment shader compiled successfully
+[2026-08-09T12:13:16.239Z] [RAYLIB-INFO] SHADER: [ID 3] Program shader loaded successfully
+[2026-08-09T12:13:16.240Z] [RAYLIB-INFO] SHADER: [ID 3] Default shader loaded successfully
+[2026-08-09T12:13:16.240Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+[2026-08-09T12:13:16.241Z] [RAYLIB-INFO] RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+[2026-08-09T12:13:16.241Z] [RAYLIB-INFO] RLGL: Default OpenGL state initialized successfully
+[2026-08-09T12:13:16.247Z] [RAYLIB-INFO] TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+[2026-08-09T12:13:16.247Z] [RAYLIB-INFO] FONT: Default font loaded successfully (224 glyphs)
+[2026-08-09T12:13:16.248Z] [RAYLIB-INFO] SYSTEM: Working Directory: D:\personal project\NEXA-4
+[2026-08-09T12:13:16.249Z] [RAYLIB-INFO] TEXTURE: [ID 3] Texture loaded successfully (640x720 | R8G8B8A8 | 1 mipmaps)
+[2026-08-09T12:13:16.249Z] [RAYLIB-INFO] TEXTURE: [ID 1] Depth renderbuffer loaded successfully (32 bits)
+[2026-08-09T12:13:16.249Z] [RAYLIB-INFO] FBO: [ID 1] Framebuffer object created successfully
+[2026-08-09T12:13:16.250Z] [RAYLIB-INFO] SHADER: [ID 4] Vertex shader compiled successfully
+[2026-08-09T12:13:16.250Z] [RAYLIB-INFO] SHADER: [ID 5] Fragment shader compiled successfully
+[2026-08-09T12:13:16.252Z] [RAYLIB-INFO] SHADER: [ID 6] Program shader loaded successfully
+[2026-08-09T12:13:16.252Z] [RAYLIB-INFO] VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+[2026-08-09T12:13:16.252Z] [RAYLIB-INFO] VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+[2026-08-09T12:13:16.252Z] [INFO] offscreen render rig ready (640x720, 165 frames @ 30 steps/s)
+[2026-08-09T12:13:16.253Z] [RAYLIB-INFO] VAO: [ID 4] Mesh uploaded successfully to VRAM (GPU)
+[2026-08-09T12:13:16.255Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.282Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0000.png] File saved successfully
+[2026-08-09T12:13:16.282Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0000.png] Image exported successfully
+[2026-08-09T12:13:16.301Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.330Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0001.png] File saved successfully
+[2026-08-09T12:13:16.331Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0001.png] Image exported successfully
+[2026-08-09T12:13:16.351Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.380Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0002.png] File saved successfully
+[2026-08-09T12:13:16.380Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0002.png] Image exported successfully
+[2026-08-09T12:13:16.400Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.433Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0003.png] File saved successfully
+[2026-08-09T12:13:16.434Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0003.png] Image exported successfully
+[2026-08-09T12:13:16.457Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.487Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0004.png] File saved successfully
+[2026-08-09T12:13:16.487Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0004.png] Image exported successfully
+[2026-08-09T12:13:16.503Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.532Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0005.png] File saved successfully
+[2026-08-09T12:13:16.532Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0005.png] Image exported successfully
+[2026-08-09T12:13:16.547Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.574Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0006.png] File saved successfully
+[2026-08-09T12:13:16.574Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0006.png] Image exported successfully
+[2026-08-09T12:13:16.596Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.622Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0007.png] File saved successfully
+[2026-08-09T12:13:16.622Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0007.png] Image exported successfully
+[2026-08-09T12:13:16.641Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.668Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0008.png] File saved successfully
+[2026-08-09T12:13:16.669Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0008.png] Image exported successfully
+[2026-08-09T12:13:16.689Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.721Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0009.png] File saved successfully
+[2026-08-09T12:13:16.721Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0009.png] Image exported successfully
+[2026-08-09T12:13:16.741Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.768Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0010.png] File saved successfully
+[2026-08-09T12:13:16.769Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0010.png] Image exported successfully
+[2026-08-09T12:13:16.786Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.833Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0011.png] File saved successfully
+[2026-08-09T12:13:16.833Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0011.png] Image exported successfully
+[2026-08-09T12:13:16.857Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.886Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0012.png] File saved successfully
+[2026-08-09T12:13:16.887Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0012.png] Image exported successfully
+[2026-08-09T12:13:16.902Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.931Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0013.png] File saved successfully
+[2026-08-09T12:13:16.931Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0013.png] Image exported successfully
+[2026-08-09T12:13:16.949Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:16.974Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0014.png] File saved successfully
+[2026-08-09T12:13:16.975Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0014.png] Image exported successfully
+[2026-08-09T12:13:16.998Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.023Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0015.png] File saved successfully
+[2026-08-09T12:13:17.023Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0015.png] Image exported successfully
+[2026-08-09T12:13:17.043Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.070Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0016.png] File saved successfully
+[2026-08-09T12:13:17.070Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0016.png] Image exported successfully
+[2026-08-09T12:13:17.088Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.113Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0017.png] File saved successfully
+[2026-08-09T12:13:17.114Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0017.png] Image exported successfully
+[2026-08-09T12:13:17.139Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.167Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0018.png] File saved successfully
+[2026-08-09T12:13:17.168Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0018.png] Image exported successfully
+[2026-08-09T12:13:17.183Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.210Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0019.png] File saved successfully
+[2026-08-09T12:13:17.211Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0019.png] Image exported successfully
+[2026-08-09T12:13:17.231Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.271Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0020.png] File saved successfully
+[2026-08-09T12:13:17.272Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0020.png] Image exported successfully
+[2026-08-09T12:13:17.303Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.343Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0021.png] File saved successfully
+[2026-08-09T12:13:17.344Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0021.png] Image exported successfully
+[2026-08-09T12:13:17.366Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.405Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0022.png] File saved successfully
+[2026-08-09T12:13:17.405Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0022.png] Image exported successfully
+[2026-08-09T12:13:17.436Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.472Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0023.png] File saved successfully
+[2026-08-09T12:13:17.472Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0023.png] Image exported successfully
+[2026-08-09T12:13:17.497Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.534Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0024.png] File saved successfully
+[2026-08-09T12:13:17.534Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0024.png] Image exported successfully
+[2026-08-09T12:13:17.558Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.600Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0025.png] File saved successfully
+[2026-08-09T12:13:17.601Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0025.png] Image exported successfully
+[2026-08-09T12:13:17.630Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.672Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0026.png] File saved successfully
+[2026-08-09T12:13:17.673Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0026.png] Image exported successfully
+[2026-08-09T12:13:17.698Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.737Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0027.png] File saved successfully
+[2026-08-09T12:13:17.737Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0027.png] Image exported successfully
+[2026-08-09T12:13:17.765Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.809Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0028.png] File saved successfully
+[2026-08-09T12:13:17.810Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0028.png] Image exported successfully
+[2026-08-09T12:13:17.859Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.899Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0029.png] File saved successfully
+[2026-08-09T12:13:17.900Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0029.png] Image exported successfully
+[2026-08-09T12:13:17.923Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:17.969Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0030.png] File saved successfully
+[2026-08-09T12:13:17.969Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0030.png] Image exported successfully
+[2026-08-09T12:13:18.005Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.051Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0031.png] File saved successfully
+[2026-08-09T12:13:18.052Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0031.png] Image exported successfully
+[2026-08-09T12:13:18.081Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.129Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0032.png] File saved successfully
+[2026-08-09T12:13:18.129Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0032.png] Image exported successfully
+[2026-08-09T12:13:18.152Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.202Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0033.png] File saved successfully
+[2026-08-09T12:13:18.202Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0033.png] Image exported successfully
+[2026-08-09T12:13:18.234Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.275Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0034.png] File saved successfully
+[2026-08-09T12:13:18.275Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0034.png] Image exported successfully
+[2026-08-09T12:13:18.311Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.346Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0035.png] File saved successfully
+[2026-08-09T12:13:18.347Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0035.png] Image exported successfully
+[2026-08-09T12:13:18.380Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.423Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0036.png] File saved successfully
+[2026-08-09T12:13:18.423Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0036.png] Image exported successfully
+[2026-08-09T12:13:18.449Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.487Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0037.png] File saved successfully
+[2026-08-09T12:13:18.487Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0037.png] Image exported successfully
+[2026-08-09T12:13:18.517Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.567Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0038.png] File saved successfully
+[2026-08-09T12:13:18.568Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0038.png] Image exported successfully
+[2026-08-09T12:13:18.595Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.632Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0039.png] File saved successfully
+[2026-08-09T12:13:18.632Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0039.png] Image exported successfully
+[2026-08-09T12:13:18.656Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.701Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0040.png] File saved successfully
+[2026-08-09T12:13:18.701Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0040.png] Image exported successfully
+[2026-08-09T12:13:18.732Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.776Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0041.png] File saved successfully
+[2026-08-09T12:13:18.776Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0041.png] Image exported successfully
+[2026-08-09T12:13:18.805Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.845Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0042.png] File saved successfully
+[2026-08-09T12:13:18.845Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0042.png] Image exported successfully
+[2026-08-09T12:13:18.871Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.917Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0043.png] File saved successfully
+[2026-08-09T12:13:18.918Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0043.png] Image exported successfully
+[2026-08-09T12:13:18.955Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:18.995Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0044.png] File saved successfully
+[2026-08-09T12:13:18.996Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0044.png] Image exported successfully
+[2026-08-09T12:13:19.020Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.066Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0045.png] File saved successfully
+[2026-08-09T12:13:19.067Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0045.png] Image exported successfully
+[2026-08-09T12:13:19.093Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.139Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0046.png] File saved successfully
+[2026-08-09T12:13:19.139Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0046.png] Image exported successfully
+[2026-08-09T12:13:19.168Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.210Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0047.png] File saved successfully
+[2026-08-09T12:13:19.211Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0047.png] Image exported successfully
+[2026-08-09T12:13:19.232Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.265Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0048.png] File saved successfully
+[2026-08-09T12:13:19.266Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0048.png] Image exported successfully
+[2026-08-09T12:13:19.289Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.329Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0049.png] File saved successfully
+[2026-08-09T12:13:19.329Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0049.png] Image exported successfully
+[2026-08-09T12:13:19.364Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.411Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0050.png] File saved successfully
+[2026-08-09T12:13:19.411Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0050.png] Image exported successfully
+[2026-08-09T12:13:19.437Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.484Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0051.png] File saved successfully
+[2026-08-09T12:13:19.485Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0051.png] Image exported successfully
+[2026-08-09T12:13:19.515Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.550Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0052.png] File saved successfully
+[2026-08-09T12:13:19.551Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0052.png] Image exported successfully
+[2026-08-09T12:13:19.574Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.610Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0053.png] File saved successfully
+[2026-08-09T12:13:19.611Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0053.png] Image exported successfully
+[2026-08-09T12:13:19.636Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.680Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0054.png] File saved successfully
+[2026-08-09T12:13:19.680Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0054.png] Image exported successfully
+[2026-08-09T12:13:19.703Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.743Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0055.png] File saved successfully
+[2026-08-09T12:13:19.743Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0055.png] Image exported successfully
+[2026-08-09T12:13:19.768Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.802Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0056.png] File saved successfully
+[2026-08-09T12:13:19.803Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0056.png] Image exported successfully
+[2026-08-09T12:13:19.822Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.856Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0057.png] File saved successfully
+[2026-08-09T12:13:19.856Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0057.png] Image exported successfully
+[2026-08-09T12:13:19.882Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.926Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0058.png] File saved successfully
+[2026-08-09T12:13:19.926Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0058.png] Image exported successfully
+[2026-08-09T12:13:19.949Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:19.989Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0059.png] File saved successfully
+[2026-08-09T12:13:19.989Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0059.png] Image exported successfully
+[2026-08-09T12:13:20.013Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.046Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0060.png] File saved successfully
+[2026-08-09T12:13:20.046Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0060.png] Image exported successfully
+[2026-08-09T12:13:20.069Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.129Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0061.png] File saved successfully
+[2026-08-09T12:13:20.129Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0061.png] Image exported successfully
+[2026-08-09T12:13:20.153Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.188Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0062.png] File saved successfully
+[2026-08-09T12:13:20.188Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0062.png] Image exported successfully
+[2026-08-09T12:13:20.214Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.257Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0063.png] File saved successfully
+[2026-08-09T12:13:20.258Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0063.png] Image exported successfully
+[2026-08-09T12:13:20.282Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.324Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0064.png] File saved successfully
+[2026-08-09T12:13:20.324Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0064.png] Image exported successfully
+[2026-08-09T12:13:20.358Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.405Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0065.png] File saved successfully
+[2026-08-09T12:13:20.405Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0065.png] Image exported successfully
+[2026-08-09T12:13:20.443Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.490Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0066.png] File saved successfully
+[2026-08-09T12:13:20.490Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0066.png] Image exported successfully
+[2026-08-09T12:13:20.514Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.541Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0067.png] File saved successfully
+[2026-08-09T12:13:20.541Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0067.png] Image exported successfully
+[2026-08-09T12:13:20.574Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.610Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0068.png] File saved successfully
+[2026-08-09T12:13:20.610Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0068.png] Image exported successfully
+[2026-08-09T12:13:20.631Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.657Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0069.png] File saved successfully
+[2026-08-09T12:13:20.658Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0069.png] Image exported successfully
+[2026-08-09T12:13:20.677Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.706Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0070.png] File saved successfully
+[2026-08-09T12:13:20.706Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0070.png] Image exported successfully
+[2026-08-09T12:13:20.727Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.755Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0071.png] File saved successfully
+[2026-08-09T12:13:20.755Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0071.png] Image exported successfully
+[2026-08-09T12:13:20.775Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.802Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0072.png] File saved successfully
+[2026-08-09T12:13:20.803Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0072.png] Image exported successfully
+[2026-08-09T12:13:20.824Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.854Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0073.png] File saved successfully
+[2026-08-09T12:13:20.855Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0073.png] Image exported successfully
+[2026-08-09T12:13:20.872Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.902Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0074.png] File saved successfully
+[2026-08-09T12:13:20.902Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0074.png] Image exported successfully
+[2026-08-09T12:13:20.922Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:20.956Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0075.png] File saved successfully
+[2026-08-09T12:13:20.957Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0075.png] Image exported successfully
+[2026-08-09T12:13:20.980Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:21.006Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0076.png] File saved successfully
+[2026-08-09T12:13:21.006Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0076.png] Image exported successfully
+[2026-08-09T12:13:21.027Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:21.053Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0077.png] File saved successfully
+[2026-08-09T12:13:21.053Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0077.png] Image exported successfully
+[2026-08-09T12:13:21.072Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:21.098Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0078.png] File saved successfully
+[2026-08-09T12:13:21.098Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0078.png] Image exported successfully
+[2026-08-09T12:13:21.119Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:21.147Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0079.png] File saved successfully
+[2026-08-09T12:13:21.147Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0079.png] Image exported successfully
+[2026-08-09T12:13:21.165Z] [RAYLIB-INFO] TEXTURE: [ID 3] Pixel data retrieved successfully
+[2026-08-09T12:13:21.195Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0080.png] File saved successfully
+[2026-08-09T12:13:21.195Z] [RAYLIB-INFO] FILEIO: [D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/dev/dev-stable/frame_0080.png] Image exported successfully

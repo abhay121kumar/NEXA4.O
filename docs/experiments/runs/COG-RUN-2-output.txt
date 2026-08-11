@@ -1,0 +1,69 @@
+=== (A) TAUTOLOGY AUDIT of run 1 -- could each prediction have failed? ===
+  Method: perturb the model in the direction that would break the prediction and
+  see whether the reported outcome actually changes. If it cannot change, the
+  'support' was built in by me and is NOT evidence.
+
+  P3 'error floors at the JND':
+    with jnd=0 -> 0.00000 ; with jnd=0.10 -> 0.09277
+    VERDICT: TAUTOLOGICAL IN KIND -- the floor exists because I injected JND-scaled
+    noise into choose(). What is NOT tautological is the COEFFICIENT: floor/JND
+    measured at 0.80-0.96 across four JND values, and budget-independence.
+  P7 'target_known -> specification wins': TAUTOLOGICAL. I set the error to zero.
+    It records a modelling decision, not a finding.
+  P1/P4: MODEL-DEPENDENT. Run 1's own sensitivity sweep flipped the ranking within
+    a plausible parameter range, so these are conditional, not established.
+  P6 'budget grows with d': EMERGENT -- d=1 err 0.0102 vs d=12 err 0.1154 at equal budget.
+    Nothing in the model forces this; it follows from search in higher dimensions.
+
+=== (B1) FALSIFIABLE: does 'purpose' (constraints, not coordinates) actually help? ===
+  A purpose statement ('must reach over the edge', 'like a cup but flatter') is
+  modelled as an axis-aligned constraint box containing the target. If seeding the
+  search inside that box does NOT help, the theory's central move fails.
+  box width | seeded err | unseeded err | improvement | interactions saved to err<=0.05
+       1.00 |     0.0184 |       0.0186 |        1.3% | 15 -> 15
+       0.60 |     0.0186 |       0.0186 |        0.1% | 15 -> 10
+       0.30 |     0.0200 |       0.0186 |       -7.8% | 15 -> 5
+       0.15 |     0.0189 |       0.0186 |       -1.6% | 15 -> 5
+       0.05 |     0.0171 |       0.0186 |        7.9% | 15 -> 5
+  purpose seeding produces a real improvement: NO - theory's central move FAILS here
+
+=== (B2) FALSIFIABLE: recognition cannot find what the machine never proposes ===
+  The proposer samples around its current point. If the target lies far outside the
+  reachable region (a genuinely novel object), recognition should fail regardless of
+  budget. Modelled as a proposer whose steps are bounded and biased away.
+  proposer bias | err budget=60 | err budget=200 | recovers with budget?
+          0.000 |        0.0161 |         0.0160 | NO
+          0.005 |        0.1019 |         0.4366 | NO
+          0.010 |        0.1666 |         0.5178 | NO
+          0.020 |        0.1811 |         0.5177 | NO
+          0.050 |        0.0690 |         0.1099 | NO
+  a biased/limited proposer breaks recognition irrecoverably: YES
+
+=== (B3) FALSIFIABLE: how good must the machine's proposals be? ===
+  candidates k | err@budget60 | note
+             2 |       0.0722 | 2AFC minimum
+             3 |       0.0284 | 
+             4 |       0.0159 | 
+             8 |       0.0128 | 
+            16 |       0.0092 | 
+  more candidates per round genuinely helps: YES
+
+=== (B4) THE DECISIVE ENGINEERING QUESTION ===
+  Real tolerances vs the Weber recognition floor (JND = 2%% of the dimension):
+  case                                     | rel tol | JND rel | recognition sufficient?
+  H7 bore, 10 mm nominal, +0.015/-0 mm     | 0.00150 | 0.02000 | NO - needs formal spec
+  Bearing seat, 50 mm, +/-0.012 mm         | 0.00024 | 0.02000 | NO - needs formal spec
+  Sheet-metal bend, 100 mm, +/-0.5 mm      | 0.00500 | 0.02000 | NO - needs formal spec
+  Cabinet panel, 600 mm, +/-2 mm           | 0.00333 | 0.02000 | NO - needs formal spec
+  Room layout, 4000 mm, +/-50 mm           | 0.01250 | 0.02000 | NO - needs formal spec
+  Site massing, 30000 mm, +/-1000 mm       | 0.03333 | 0.02000 | YES
+  the boundary is real and falls INSIDE the engineering range: YES
+
+== SUMMARY ==
+  B1 purpose seeding helps:              False
+  B2 poor proposer breaks it:            True
+  B3 proposal count matters:             True
+  B4 tolerance boundary is real:         True
+
+Bounded: simulated respondents, stated psychophysical model, NO human subjects.
+Tautology audit above marks which run-1 'supports' were built in by construction.

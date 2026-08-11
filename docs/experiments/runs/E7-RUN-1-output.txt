@@ -1,0 +1,9 @@
+U1 chain: executed 364 days -> cons=13905 gen=11057 bal=-2848 kWh -> independent evaluation UNDETERMINED (-2987, 623): PASS
+U2 producer-as-evaluator: REJECTED: evaluator == producer: PASS
+U3 failed execution -> outcome=failed, NO output assertion, NO verdict (execution != outcome): PASS
+U4 criteria re-evaluation drift-linked to EV-QDR-1, original intact: PASS
+U5 replayability labels honest (pinned->replayable; unpinned->declared non-replayable): PASS
+
+== E7 RUN 1 VERDICT: ALL SCENARIOS PASS (U1=P, U2=P, U3=P, U4=P, U5=P) ==
+Scenario-bounded: one narrow capability, no planner, no external services; dehumidifier channel inactive-in-Y1
+so omitted from this run's HVAC set; verdict inherits E4's witness disagreement (undetermined is honest).

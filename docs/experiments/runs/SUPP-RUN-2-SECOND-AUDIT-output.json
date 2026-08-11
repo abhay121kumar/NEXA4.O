@@ -1,0 +1,297 @@
+{
+  "audit": "stage4-supplement-v1.1-second-independent-audit",
+  "audit_run_verdict": "pass",
+  "boundary": "This audit checks the v1.1 apparatus and verification claims. It establishes no design, human, scale, safety, compliance or certification conclusion.",
+  "failed_ids": [],
+  "rows": [
+    {
+      "actual": {
+        "REP4_outcome_expression": "CONFIRMED"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "REP4 was verified by computation rather than a typed outcome",
+      "expected_counterexample": {
+        "REP4_outcome_expression": "CONFIRMED literal"
+      },
+      "id": "A01",
+      "v1_1_disposition": "VERIFICATION CLAIM REJECTED"
+    },
+    {
+      "actual": {
+        "REP5_outcome_expression": "CONFIRMED"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "REP5 was verified by computation rather than a typed outcome",
+      "expected_counterexample": {
+        "REP5_outcome_expression": "CONFIRMED literal"
+      },
+      "id": "A02",
+      "v1_1_disposition": "VERIFICATION CLAIM REJECTED"
+    },
+    {
+      "actual": {
+        "E5_hits": [],
+        "REP1_outcome": "CONFIRMED",
+        "bitemporal_hits": [
+          "85: def project_wrong(recs, by_valid, valid_at, known_at):"
+        ],
+        "verifier_returncode": 0,
+        "verifier_stderr_bytes": 0
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "REP1's verifier evidenced both earlier controls named in the report",
+      "expected_counterexample": {
+        "E5_hits": [],
+        "REP1_outcome": "CONFIRMED"
+      },
+      "id": "A03",
+      "v1_1_disposition": "EVIDENCE NARROWED; UNIVERSAL CLAIM STILL REFUTED"
+    },
+    {
+      "actual": {
+        "authority_grant": "",
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P",
+        "reason": "impact assessed and authority granted",
+        "released": true
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "high-consequence release requires real scoped authority",
+      "expected_counterexample": {
+        "empty_authority_released": true
+      },
+      "id": "A04",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": "AR",
+        "declared_assumptions": [
+          "equal-mass-flow"
+        ],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": "specification",
+        "result_N": 33200.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "EQ",
+        "spec_version": "1",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 75600.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "verdict": "executed-over-complete-required-term-set"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "formula conflict resolution requires real authority",
+      "expected_counterexample": {
+        "empty_authority_executed": true,
+        "result_emitted": true
+      },
+      "id": "A05",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "authorizing_relations": [
+          "R"
+        ],
+        "claim": "B",
+        "configuration": "C2",
+        "displaced_claims": [
+          "A"
+        ],
+        "effective_valid_from": "2026-01-02T00:00:00+00:00",
+        "frame": "F",
+        "layer": "observed",
+        "location": "L2",
+        "reported_state": "present",
+        "selection_basis": "named relation(s): transition(R)",
+        "status": "determined",
+        "subject": "M"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "state displacement requires real authority",
+      "expected_counterexample": {
+        "empty_authority_status": "determined",
+        "selected": "B"
+      },
+      "id": "A06",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "exception": {
+          "message": "list index out of range",
+          "type": "IndexError"
+        },
+        "result": null
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "cyclic state displacement returns an honest non-success verdict",
+      "expected_counterexample": {
+        "exception": "IndexError"
+      },
+      "id": "A07",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "false_then_true": "due",
+        "true_then_false": "not-yet-due"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "duplicate threshold events do not use input order as truth",
+      "expected_counterexample": {
+        "order_dependent": true
+      },
+      "id": "A08",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "absent_then_none": "unknown",
+        "none_then_absent": "absent"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "duplicate presence-bearing rules do not use input order as truth",
+      "expected_counterexample": {
+        "order_dependent": true
+      },
+      "id": "A09",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "exception": {
+          "message": "'undeclared unit: slug/hour'",
+          "type": "KeyError"
+        },
+        "result": null
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "unknown input units fail without crashing",
+      "expected_counterexample": {
+        "exception": "KeyError"
+      },
+      "id": "A10",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": null,
+        "declared_assumptions": [],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": null,
+        "result_N": 34712.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "EX",
+        "spec_version": "1",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 77112.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "verdict": "executed-over-complete-required-term-set"
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "the source-term registry rejects undeclared extra terms",
+      "expected_counterexample": {
+        "executed": true,
+        "invented_term_ignored": true
+      },
+      "id": "A11",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "invalid": {
+          "criteria_evaluated": [
+            "nut",
+            "washer"
+          ],
+          "criteria_required": [
+            "nut",
+            "washer"
+          ],
+          "criteria_unevaluated": [],
+          "criteria_violated": [],
+          "criteria_waived": [],
+          "reason": "every required criterion is satisfied or waived",
+          "release": "permitted",
+          "release_blocked": false
+        },
+        "undetermined": {
+          "criteria_evaluated": [
+            "nut",
+            "washer"
+          ],
+          "criteria_required": [
+            "nut",
+            "washer"
+          ],
+          "criteria_unevaluated": [],
+          "criteria_violated": [],
+          "criteria_waived": [],
+          "reason": "every required criterion is satisfied or waived",
+          "release": "permitted",
+          "release_blocked": false
+        }
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "only valid satisfied dispositions can permit release",
+      "expected_counterexample": {
+        "invalid_release": "permitted",
+        "undetermined_release": "permitted"
+      },
+      "id": "A12",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "washer"
+        ],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [
+          "nut"
+        ],
+        "reason": "every required criterion is satisfied or waived",
+        "release": "permitted",
+        "release_blocked": false
+      },
+      "audit_row_verdict": "pass",
+      "claim_reviewed": "waivers require qualified scoped authority and provenance",
+      "expected_counterexample": {
+        "scopeless_waiver_release": "permitted"
+      },
+      "id": "A13",
+      "v1_1_disposition": "IMPLEMENTATION DEFECT"
+    }
+  ],
+  "specification": "docs/experiments/STAGE-4-SUPPLEMENT-v1.1-SECOND-AUDIT-SPEC-v1.0.md",
+  "totals": {
+    "failed": 0,
+    "implementation_defects_reproduced": 10,
+    "passed": 13,
+    "rows": 13,
+    "verification_or_evidence_defects_reproduced": 3
+  },
+  "v1_1_current_assessment": "NOT CLEAN"
+}

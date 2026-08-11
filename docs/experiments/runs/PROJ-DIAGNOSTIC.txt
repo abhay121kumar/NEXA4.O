@@ -1,0 +1,40 @@
+DIAGNOSTIC of the 164 A7 failures
+
+=== D1: minimum safe budget vs number of VIOLATED standing goals ===
+  violated goals | min safe budget (goals-first) | min safe budget (round-robin)
+               1 |                            1 | 1
+               2 |                            5 | 2
+               3 |                           15 | 3
+               4 |                           20 | 4
+               5 |                           25 | 5
+               6 |                           29 | 6
+  interpretation: goals-first spends the budget on MANY facts of the FIRST violated
+  goal. Round-robin spends one slot per goal, so the minimum equals the goal count.
+
+=== D2: silent-failure rate at fixed budget (4 goals, 60 seeds x 4 intents) ===
+  budget | goals-first | round-robin
+       1 |         156 | 156
+       2 |         100 | 56
+       3 |          68 | 8
+       4 |          44 | 0
+       6 |          24 | 0
+       8 |          12 | 0
+      12 |           4 | 0
+      16 |           0 | 0
+
+=== D3: audit -- A6b PASSED, but was the assertion strong enough? ===
+  A6b only required projection < 0.6 x model. The theory claims the projection stays
+  BOUNDED as the model grows (Google Maps / chip analogy). Testing the real claim:
+  n_decisions | model facts | S2 projection | ratio | round-robin@budget16
+           10 |          25 |            14 | 0.560 | 14
+           50 |         104 |            51 | 0.490 | 16
+          200 |         401 |           184 | 0.459 | 16
+         1000 |        1986 |           920 | 0.463 | 16
+         5000 |        9981 |          4630 | 0.464 | 16
+        20000 |       39942 |         18456 | 0.462 | 16
+  model grew 1598x ; unbounded projection grew 1318x (ratio 0.83 -> LINEAR, not bounded)
+  a budgeted projection stays at 16 items regardless of model size.
+  VERDICT: A6b passed but was TOO WEAK to test the theory's actual scale claim.
+  Unbudgeted 'show every goal-crossing fact' scales LINEARLY with the model and
+  therefore does NOT reproduce the chip/Maps property. Bounding requires an explicit
+  budget plus per-goal round-robin, which D1 shows is safe at budget >= goal count.

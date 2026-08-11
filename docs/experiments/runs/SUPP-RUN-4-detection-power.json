@@ -1,0 +1,89 @@
+{
+  "audit": "stage4-corrective-supplemental-v1.3-detection-power",
+  "boundary": "Detection applies to six injected faults only; it is not defect-space coverage.",
+  "crashed_faults": [],
+  "faults": [
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "blank proposal releases",
+      "red_rows": [
+        "C18.reg"
+      ],
+      "rule": "C18",
+      "watched_rows": [
+        "C18.reg"
+      ]
+    },
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "empty criteria registry releases",
+      "red_rows": [
+        "C19.reg"
+      ],
+      "rule": "C19",
+      "watched_rows": [
+        "C19.reg"
+      ]
+    },
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "string false coerces to true",
+      "red_rows": [
+        "C20.reg"
+      ],
+      "rule": "C20",
+      "watched_rows": [
+        "C20.reg"
+      ]
+    },
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "invalid presence vocabulary becomes unknown",
+      "red_rows": [
+        "C21.reg"
+      ],
+      "rule": "C21",
+      "watched_rows": [
+        "C21.reg"
+      ]
+    },
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "invalid magnitude emits result",
+      "red_rows": [
+        "C22.reg.text",
+        "C22.reg.nonfinite"
+      ],
+      "rule": "C22",
+      "watched_rows": [
+        "C22.reg.text",
+        "C22.reg.nonfinite"
+      ]
+    },
+    {
+      "detected_by_red_row": true,
+      "exception": null,
+      "fault": "naive temporal query selects state",
+      "red_rows": [
+        "C23.reg"
+      ],
+      "rule": "C23",
+      "watched_rows": [
+        "C23.reg"
+      ]
+    }
+  ],
+  "gate_passed": true,
+  "totals": {
+    "crashes": 0,
+    "detected": 6,
+    "faults": 6,
+    "undetected": 0
+  },
+  "undetected_faults": []
+}

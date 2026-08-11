@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="en" data-critters-container><head>
+  <meta charset="utf-8">
+  <title>PDR: Net Zero Energy Residential Test Facility Instrumented Data;  Year 2</title>
+  <base href="/pdr/">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style type="text/css" id="fa-auto-css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free";
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free";
+  --fa-font-light: normal 300 1em/1 "Font Awesome 6 Pro";
+  --fa-font-thin: normal 100 1em/1 "Font Awesome 6 Pro";
+  --fa-font-duotone: normal 900 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-regular: normal 400 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-light: normal 300 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-duotone-thin: normal 100 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+  --fa-font-sharp-solid: normal 900 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-regular: normal 400 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-light: normal 300 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-thin: normal 100 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-duotone-solid: normal 900 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-regular: normal 400 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-light: normal 300 1em/1 "Font Awesome 6 Sharp Duotone";
+  --fa-font-sharp-duotone-thin: normal 100 1em/1 "Font Awesome 6 Sharp Duotone";
+}
+
+svg:not(:root).svg-inline--fa, svg:not(:host).svg-inline--fa {
+  overflow: visible;
+  box-sizing: content-box;
+}
+
+.svg-inline--fa {
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285705em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left {
+  margin-right: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-pull-right {
+  margin-left: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  top: 0.25em;
+}
+.svg-inline--fa.fa-fw {
+  width: var(--fa-fw-width, 1.25em);
+}
+
+.fa-layers svg.svg-inline--fa {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: 1em;
+}
+.fa-layers svg.svg-inline--fa {
+  transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-counter-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: 0.625em;
+  line-height: 0.1em;
+  vertical-align: 0.225em;
+}
+
+.fa-xs {
+  font-size: 0.75em;
+  line-height: 0.0833333337em;
+  vertical-align: 0.125em;
+}
+
+.fa-sm {
+  font-size: 0.875em;
+  line-height: 0.0714285718em;
+  vertical-align: 0.0535714295em;
+}
+
+.fa-lg {
+  font-size: 1.25em;
+  line-height: 0.05em;
+  vertical-align: -0.075em;
+}
+
+.fa-xl {
+  font-size: 1.5em;
+  line-height: 0.0416666682em;
+  vertical-align: -0.125em;
+}
+
+.fa-2xl {
+  font-size: 2em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+
+.fa-fw {
+  text-align: center;
+  width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-left: var(--fa-li-margin, 2.5em);
+  padding-left: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  left: calc(-1 * var(--fa-li-width, 2em));
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.08em);
+  padding: var(--fa-border-padding, 0.2em 0.25em 0.15em);
+}
+
+.fa-pull-left {
+  float: left;
+  margin-right: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right {
+  float: right;
+  margin-left: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  animation-name: fa-beat;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  animation-name: fa-bounce;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  animation-name: fa-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  animation-name: fa-beat-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  animation-name: fa-flip;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  animation-name: fa-shake;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  animation-name: fa-spin;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 2s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  animation-name: fa-spin;
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+.fa-bounce,
+.fa-fade,
+.fa-beat-fade,
+.fa-flip,
+.fa-pulse,
+.fa-shake,
+.fa-spin,
+.fa-spin-pulse {
+    animation-delay: -1ms;
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+    transition-delay: 0s;
+    transition-duration: 0s;
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-shake {
+  0% {
+    transform: rotate(-15deg);
+  }
+  4% {
+    transform: rotate(15deg);
+  }
+  8%, 24% {
+    transform: rotate(-18deg);
+  }
+  12%, 28% {
+    transform: rotate(18deg);
+  }
+  16% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  36% {
+    transform: rotate(12deg);
+  }
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  transform: rotate(var(--fa-rotate-angle, 0));
+}
+
+.fa-stack {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em;
+  position: relative;
+  width: 2.5em;
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: var(--fa-stack-z-index, auto);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  height: 1em;
+  width: 1.25em;
+}
+.svg-inline--fa.fa-stack-2x {
+  height: 2em;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.sr-only,
+.fa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:not(:focus),
+.fa-sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}</style><link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico">
+  <!-- For iPhone 6 Plus with @3× display: -->
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/images/apple-touch-icon-180x180.png">
+  <!-- For iPad with @2× display running iOS ≥ 7: -->
+  <link rel="apple-touch-icon-precomposed" sizes="152x152" href="./assets/images/apple-touch-icon-152x152.png">
+  <!-- For iPad with @2× display running iOS ≤ 6: -->
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="./assets/images/apple-touch-icon-144x144.png">
+  <!-- For iPhone with @2× display running iOS ≥ 7: -->
+  <link rel="apple-touch-icon-precomposed" sizes="120x120" href="./assets/images/apple-touch-icon-120x120.png">
+  <!-- For iPhone with @2× display running iOS ≤ 6: -->
+  <link rel="apple-touch-icon-precomposed" sizes="114x114" href="./assets/images/apple-touch-icon-114x114.png">
+  <!-- For the iPad mini and the first- and second-generation iPad (@1× display) on iOS ≥ 7: -->
+  <link rel="apple-touch-icon-precomposed" sizes="76x76" href="./assets/images/apple-touch-icon-76x76.png">
+  <!-- For the iPad mini and the first- and second-generation iPad (@1× display) on iOS ≤ 6: -->
+  <link rel="apple-touch-icon-precomposed" sizes="72x72" href="./assets/images/apple-touch-icon-72x72.png">
+  <!-- For non-Retina iPhone, iPod Touch, and Android 2.1+ devices: -->
+  <link rel="apple-touch-icon-precomposed" href="./assets/images/apple-touch-icon.png"><!-- 57×57px -->
+<style nonce="6d7ab3b73aea91dffe5efb28903f4176">*{font-family:sans-serif}:root{--science-theme-background-default:#008097;--science-theme-background-hover:#d9f9ff;--science-theme-background-dark:#007287;--science-theme-background-light:#f5fbfd;--science-theme-background-light2:#e3f7fd;--science-theme-background-blue:#017abb;--science-theme-background-blue-hover:#cdeeff;--nist-green-default:#257a2d;--nist-green-dark:#1c6022;--nist-green-light:#6bad73;--nist-green-lighter:#f0f7f1;--nist-green-hover:#def8e0;--nist-blue-default:#12659c;--nist-blue-dark:#0c4870;--nist-blue-light:#197dc0;--nist-blue-lighter:#2293dd;--nist-blue-lighter02:#ecf7ff;--nist-blue-dark2:#1c4d9b;--nist-blue-dark3:rgb(9, 108, 221);--background-light-grey:#f3f3f3;--background-light-grey02:#d3d3d3;--background-light-grey03:#ababab;--active-item:#33ccff;--data-changed-saved:#e2fcec;--data-changed:#fffeee;--editable:#ecf2f9;--tag-blue:#c0e6ff;--disabled-grey:#bababa;--disabled-grey-text:#6c6c6c;--chips-background-default:#003c97;--chips-background-light:#e3efff;--chips-background-lighter:#f7f7fa;--chips-background-dark:#00076c;--chips-background-hover:#e4efff;--background-orange-default:#e53b10;--background-orange-light:#ffd49d;--background-orange-lighter:#fff2e1;--background-orange-dark:rgb(43, 28, 0);--background-orange-hover:#fce9d2;--background-beach-sunset-default:#1b4965;--background-beach-sunset-light:#5fa8d3;--background-beach-sunset-lighter:#cae9ff;--background-beach-sunset-dark:#0d3046;--background-beach-sunset-hover:#c1e8ff;--background-orange1-default:#67595e;--background-orange1-light:#f1e8e8;--background-orange1-lighter:#faf6f5;--background-orange1-dark:rgb(43, 16, 0);--background-orange1-hover:#f1e8e8;--background-purple-default:#bf619e;--background-purple-light:#ffe6f6;--background-purple-lighter:#fdf3f9;--background-purple-dark:#71385d;--background-purple-hover:#ffe6f6;--background-am-green-default:#2f983a;--background-am-green-dark:#1c6022;--background-am-green-light:color-mix(in srgb, var(--background-am-green-default) 25%, transparent);--background-am-green-lighter:color-mix(in srgb, var(--background-am-green-default) 5%, transparent);--background-am-green-hover:#cfffd4}a:link{color:var(--nist-blue-light);background-color:transparent;text-decoration:none}a:visited{color:rgb(119, 0, 117);background-color:transparent;text-decoration:none}a{font-family:sans-serif}.badge-notify{background-color:green;color:white;position:relative;top:-10px;left:-3px;font-size:9px;font-weight:bold;height:15px;width:15px;padding:3px 3px 3px 3px;border-radius:25px}a,a:active,a:visited,a:focus{outline:none !important;border:none !important;text-decoration:none !important;box-shadow:none !important;-webkit-tap-highlight-color:transparent !important;-webkit-user-select:none;user-select:none;-moz-outline-style:none}@layer primeng{}@layer primeng{}:root{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";--font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";--surface-a:#ffffff;--surface-b:#f8f9fa;--surface-c:#e9ecef;--surface-d:#dee2e6;--surface-e:#ffffff;--surface-f:#ffffff;--text-color:#495057;--text-color-secondary:#6c757d;--primary-color:#2196F3;--primary-color-text:#ffffff;--surface-0:#ffffff;--surface-50:#fafafa;--surface-100:#f5f5f5;--surface-200:#eeeeee;--surface-300:#e0e0e0;--surface-400:#bdbdbd;--surface-500:#9e9e9e;--surface-600:#757575;--surface-700:#616161;--surface-800:#424242;--surface-900:#212121;--gray-50:#fafafa;--gray-100:#f5f5f5;--gray-200:#eeeeee;--gray-300:#e0e0e0;--gray-400:#bdbdbd;--gray-500:#9e9e9e;--gray-600:#757575;--gray-700:#616161;--gray-800:#424242;--gray-900:#212121;--content-padding:1rem;--inline-spacing:0.5rem;--border-radius:3px;--surface-ground:#f8f9fa;--surface-section:#ffffff;--surface-card:#ffffff;--surface-overlay:#ffffff;--surface-border:#dee2e6;--surface-hover:#e9ecef;--maskbg:rgba(0, 0, 0, 0.4);--highlight-bg:#E3F2FD;--highlight-text-color:#495057;--focus-ring:0 0 0 0.2rem #a6d5fa;color-scheme:light}:root{--blue-50:#f4fafe;--blue-100:#cae6fc;--blue-200:#a0d2fa;--blue-300:#75bef8;--blue-400:#4baaf5;--blue-500:#2196f3;--blue-600:#1c80cf;--blue-700:#1769aa;--blue-800:#125386;--blue-900:#0d3c61;--green-50:#f6fbf6;--green-100:#d4ecd5;--green-200:#b2ddb4;--green-300:#90cd93;--green-400:#6ebe71;--green-500:#4caf50;--green-600:#419544;--green-700:#357b38;--green-800:#2a602c;--green-900:#1e4620;--yellow-50:#fffcf5;--yellow-100:#fef0cd;--yellow-200:#fde4a5;--yellow-300:#fdd87d;--yellow-400:#fccc55;--yellow-500:#fbc02d;--yellow-600:#d5a326;--yellow-700:#b08620;--yellow-800:#8a6a19;--yellow-900:#644d12;--cyan-50:#f2fcfd;--cyan-100:#c2eff5;--cyan-200:#91e2ed;--cyan-300:#61d5e4;--cyan-400:#30c9dc;--cyan-500:#00bcd4;--cyan-600:#00a0b4;--cyan-700:#008494;--cyan-800:#006775;--cyan-900:#004b55;--pink-50:#fef4f7;--pink-100:#fac9da;--pink-200:#f69ebc;--pink-300:#f1749e;--pink-400:#ed4981;--pink-500:#e91e63;--pink-600:#c61a54;--pink-700:#a31545;--pink-800:#801136;--pink-900:#5d0c28;--indigo-50:#f5f6fb;--indigo-100:#d1d5ed;--indigo-200:#acb4df;--indigo-300:#8893d1;--indigo-400:#6372c3;--indigo-500:#3f51b5;--indigo-600:#36459a;--indigo-700:#2c397f;--indigo-800:#232d64;--indigo-900:#192048;--teal-50:#f2faf9;--teal-100:#c2e6e2;--teal-200:#91d2cc;--teal-300:#61beb5;--teal-400:#30aa9f;--teal-500:#009688;--teal-600:#008074;--teal-700:#00695f;--teal-800:#00534b;--teal-900:#003c36;--orange-50:#fff8f2;--orange-100:#fde0c2;--orange-200:#fbc791;--orange-300:#f9ae61;--orange-400:#f79530;--orange-500:#f57c00;--orange-600:#d06900;--orange-700:#ac5700;--orange-800:#874400;--orange-900:#623200;--bluegray-50:#f7f9f9;--bluegray-100:#d9e0e3;--bluegray-200:#bbc7cd;--bluegray-300:#9caeb7;--bluegray-400:#7e96a1;--bluegray-500:#607d8b;--bluegray-600:#526a76;--bluegray-700:#435861;--bluegray-800:#35454c;--bluegray-900:#263238;--purple-50:#faf4fb;--purple-100:#e7cbec;--purple-200:#d4a2dd;--purple-300:#c279ce;--purple-400:#af50bf;--purple-500:#9c27b0;--purple-600:#852196;--purple-700:#6d1b7b;--purple-800:#561561;--purple-900:#3e1046;--red-50:#fff5f5;--red-100:#ffd1ce;--red-200:#ffada7;--red-300:#ff8980;--red-400:#ff6459;--red-500:#ff4032;--red-600:#d9362b;--red-700:#b32d23;--red-800:#8c231c;--red-900:#661a14;--primary-50:#f4fafe;--primary-100:#cae6fc;--primary-200:#a0d2fa;--primary-300:#75bef8;--primary-400:#4baaf5;--primary-500:#2196f3;--primary-600:#1c80cf;--primary-700:#1769aa;--primary-800:#125386;--primary-900:#0d3c61}@layer primeng{*{box-sizing:border-box}}@charset "UTF-8";:root{--bs-blue:#0d6efd;--bs-indigo:#6610f2;--bs-purple:#6f42c1;--bs-pink:#d63384;--bs-red:#dc3545;--bs-orange:#fd7e14;--bs-yellow:#ffc107;--bs-green:#198754;--bs-teal:#20c997;--bs-cyan:#0dcaf0;--bs-black:#000;--bs-white:#fff;--bs-gray:#6c757d;--bs-gray-dark:#343a40;--bs-gray-100:#f8f9fa;--bs-gray-200:#e9ecef;--bs-gray-300:#dee2e6;--bs-gray-400:#ced4da;--bs-gray-500:#adb5bd;--bs-gray-600:#6c757d;--bs-gray-700:#495057;--bs-gray-800:#343a40;--bs-gray-900:#212529;--bs-primary:#0d6efd;--bs-secondary:#6c757d;--bs-success:#198754;--bs-info:#0dcaf0;--bs-warning:#ffc107;--bs-danger:#dc3545;--bs-light:#f8f9fa;--bs-dark:#212529;--bs-primary-rgb:13,110,253;--bs-secondary-rgb:108,117,125;--bs-success-rgb:25,135,84;--bs-info-rgb:13,202,240;--bs-warning-rgb:255,193,7;--bs-danger-rgb:220,53,69;--bs-light-rgb:248,249,250;--bs-dark-rgb:33,37,41;--bs-primary-text-emphasis:#052c65;--bs-secondary-text-emphasis:#2b2f32;--bs-success-text-emphasis:#0a3622;--bs-info-text-emphasis:#055160;--bs-warning-text-emphasis:#664d03;--bs-danger-text-emphasis:#58151c;--bs-light-text-emphasis:#495057;--bs-dark-text-emphasis:#495057;--bs-primary-bg-subtle:#cfe2ff;--bs-secondary-bg-subtle:#e2e3e5;--bs-success-bg-subtle:#d1e7dd;--bs-info-bg-subtle:#cff4fc;--bs-warning-bg-subtle:#fff3cd;--bs-danger-bg-subtle:#f8d7da;--bs-light-bg-subtle:#fcfcfd;--bs-dark-bg-subtle:#ced4da;--bs-primary-border-subtle:#9ec5fe;--bs-secondary-border-subtle:#c4c8cb;--bs-success-border-subtle:#a3cfbb;--bs-info-border-subtle:#9eeaf9;--bs-warning-border-subtle:#ffe69c;--bs-danger-border-subtle:#f1aeb5;--bs-light-border-subtle:#e9ecef;--bs-dark-border-subtle:#adb5bd;--bs-white-rgb:255,255,255;--bs-black-rgb:0,0,0;--bs-font-sans-serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bs-gradient:linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));--bs-body-font-family:var(--bs-font-sans-serif);--bs-body-font-size:1rem;--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:#212529;--bs-body-color-rgb:33,37,41;--bs-body-bg:#fff;--bs-body-bg-rgb:255,255,255;--bs-emphasis-color:#000;--bs-emphasis-color-rgb:0,0,0;--bs-secondary-color:rgba(33, 37, 41, 0.75);--bs-secondary-color-rgb:33,37,41;--bs-secondary-bg:#e9ecef;--bs-secondary-bg-rgb:233,236,239;--bs-tertiary-color:rgba(33, 37, 41, 0.5);--bs-tertiary-color-rgb:33,37,41;--bs-tertiary-bg:#f8f9fa;--bs-tertiary-bg-rgb:248,249,250;--bs-heading-color:inherit;--bs-link-color:#0d6efd;--bs-link-color-rgb:13,110,253;--bs-link-decoration:underline;--bs-link-hover-color:#0a58ca;--bs-link-hover-color-rgb:10,88,202;--bs-code-color:#d63384;--bs-highlight-color:#212529;--bs-highlight-bg:#fff3cd;--bs-border-width:1px;--bs-border-style:solid;--bs-border-color:#dee2e6;--bs-border-color-translucent:rgba(0, 0, 0, 0.175);--bs-border-radius:0.375rem;--bs-border-radius-sm:0.25rem;--bs-border-radius-lg:0.5rem;--bs-border-radius-xl:1rem;--bs-border-radius-xxl:2rem;--bs-border-radius-2xl:var(--bs-border-radius-xxl);--bs-border-radius-pill:50rem;--bs-box-shadow:0 0.5rem 1rem rgba(0, 0, 0, 0.15);--bs-box-shadow-sm:0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);--bs-box-shadow-lg:0 1rem 3rem rgba(0, 0, 0, 0.175);--bs-box-shadow-inset:inset 0 1px 2px rgba(0, 0, 0, 0.075);--bs-focus-ring-width:0.25rem;--bs-focus-ring-opacity:0.25;--bs-focus-ring-color:rgba(13, 110, 253, 0.25);--bs-form-valid-color:#198754;--bs-form-valid-border-color:#198754;--bs-form-invalid-color:#dc3545;--bs-form-invalid-border-color:#dc3545}*,::after,::before{box-sizing:border-box}@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}body{margin:0;font-family:var(--bs-body-font-family);font-size:var(--bs-body-font-size);font-weight:var(--bs-body-font-weight);line-height:var(--bs-body-line-height);color:var(--bs-body-color);text-align:var(--bs-body-text-align);background-color:var(--bs-body-bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}ul{padding-left:2rem}ul{margin-top:0;margin-bottom:1rem}b{font-weight:bolder}a{color:rgba(var(--bs-link-color-rgb),var(--bs-link-opacity,1));text-decoration:underline}a:hover{--bs-link-color-rgb:var(--bs-link-hover-color-rgb)}img,svg{vertical-align:middle}.container{--bs-gutter-x:1.5rem;--bs-gutter-y:0;width:100%;padding-right:calc(var(--bs-gutter-x) * .5);padding-left:calc(var(--bs-gutter-x) * .5);margin-right:auto;margin-left:auto}@media (min-width:576px){.container{max-width:540px}}@media (min-width:768px){.container{max-width:720px}}@media (min-width:992px){.container{max-width:960px}}@media (min-width:1200px){.container{max-width:1140px}}@media (min-width:1400px){.container{max-width:1320px}}:root{--bs-breakpoint-xs:0;--bs-breakpoint-sm:576px;--bs-breakpoint-md:768px;--bs-breakpoint-lg:992px;--bs-breakpoint-xl:1200px;--bs-breakpoint-xxl:1400px}.badge{--bs-badge-padding-x:0.65em;--bs-badge-padding-y:0.35em;--bs-badge-font-size:0.75em;--bs-badge-font-weight:700;--bs-badge-color:#fff;--bs-badge-border-radius:var(--bs-border-radius);display:inline-block;padding:var(--bs-badge-padding-y) var(--bs-badge-padding-x);font-size:var(--bs-badge-font-size);font-weight:var(--bs-badge-font-weight);line-height:1;color:var(--bs-badge-color);text-align:center;white-space:nowrap;vertical-align:baseline;border-radius:var(--bs-badge-border-radius)}.badge:empty{display:none}:root{--bs-btn-close-filter: }:root{--bs-carousel-indicator-active-bg:#fff;--bs-carousel-caption-color:#fff;--bs-carousel-control-icon-filter: }body,div{border:0;margin:0;padding:0}@@ -1,431 +0,0 @@
+@charset "UTF-8";body{height:100%;width:100%}a,div,span,li{outline:none;text-decoration:none;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-touch-callout:none}img{border:none;border:0px}@media (min-width: 960px){}@media (min-width: 960px) and (max-width:1200px){}@media (min-width: 640px) and (max-width: 960px){}@media (min-width:480px) and (max-width: 640px){}@media (max-width: 480px){}img{border:0;max-width:100%;height:auto}</style><link rel="stylesheet" href="styles.a6a4880594ba1017.css" media="print" ngCspMedia="all"><noscript><link rel="stylesheet" href="styles.a6a4880594ba1017.css"></noscript><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.card[_ngcontent-PDR-LandingPageService-c686396022]{margin-bottom:0;box-shadow:none}a[_ngcontent-PDR-LandingPageService-c686396022]{font-family:sans-serif}body[_ngcontent-PDR-LandingPageService-c686396022]   .p-highlight[_ngcontent-PDR-LandingPageService-c686396022]{background-color:#fff}.p-menu[_ngcontent-PDR-LandingPageService-c686396022]   .p-menu-list[_ngcontent-PDR-LandingPageService-c686396022]{color:#000;background-color:#b8d4e6;font-weight:700}body[_ngcontent-PDR-LandingPageService-c686396022], html[_ngcontent-PDR-LandingPageService-c686396022]{height:100%}.app-loading[_ngcontent-PDR-LandingPageService-c686396022]{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:90%}.app-loading[_ngcontent-PDR-LandingPageService-c686396022]   .spinner[_ngcontent-PDR-LandingPageService-c686396022]{height:200px;width:200px;animation:_ngcontent-PDR-LandingPageService-c686396022_rotate 2s linear infinite;transform-origin:center center;position:absolute;inset:0;margin:auto}.app-loading[_ngcontent-PDR-LandingPageService-c686396022]   .spinner[_ngcontent-PDR-LandingPageService-c686396022]   .path[_ngcontent-PDR-LandingPageService-c686396022]{stroke-dasharray:1,200;stroke-dashoffset:0;animation:_ngcontent-PDR-LandingPageService-c686396022_dash 1.5s ease-in-out infinite;stroke-linecap:round;stroke:#ddd}@keyframes _ngcontent-PDR-LandingPageService-c686396022_rotate{to{transform:rotate(360deg)}}@keyframes _ngcontent-PDR-LandingPageService-c686396022_dash{0%{stroke-dasharray:1,200;stroke-dashoffset:0}50%{stroke-dasharray:89,200;stroke-dashoffset:-35px}to{stroke-dasharray:89,200;stroke-dashoffset:-124px}}
+
+/*# sourceMappingURL=app.component.css.map*/</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.bar-right-pub[_ngcontent-PDR-LandingPageService-c3360411094]{float:right;margin-top:12px}</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.header-container[_ngcontent-PDR-LandingPageService-c3360411094]{background-color:#000;width:100%;min-height:3.1em;padding:.5em 4em 0}.logo-text[_ngcontent-PDR-LandingPageService-c3360411094]{font-family:sans-serif,Roboto,Helvetica Neue;line-height:16.5px;vertical-align:text-top;color:#fff;font-size:14px;padding-left:4%;white-space:nowrap}#logo[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;background-color:#000;margin-left:10px;cursor:pointer}#user[_ngcontent-PDR-LandingPageService-c3360411094]{z-index:999;padding:10px;border-radius:2px;background-color:#ffffffe6;position:absolute;right:10px;overflow:hidden;margin-right:20px}.user-icon-wrapper[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;vertical-align:bottom;color:#f0f0f0;cursor:pointer;margin-bottom:4px}.user-icon[_ngcontent-PDR-LandingPageService-c3360411094]{position:relative;top:-2px}.user-icon-wrapper[_ngcontent-PDR-LandingPageService-c3360411094]:hover{color:#0df}.home-icon[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;vertical-align:bottom;color:#f0f0f0;cursor:pointer;margin-top:-6px;margin-right:16px;font-size:x-large}.home-icon[_ngcontent-PDR-LandingPageService-c3360411094]:hover{color:#0df}.customNavbar[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;margin:0 10px 3px 0;color:#fff}.bar-right[_ngcontent-PDR-LandingPageService-c3360411094]{float:right;margin-top:12px}.badgesm[_ngcontent-PDR-LandingPageService-c3360411094]{font-size:12px;font-weight:700;color:#fff;padding:3px 7px;vertical-align:50%;height:20px;width:20px;min-width:10px;z-index:10;line-height:1;text-align:center;white-space:nowrap;background-color:#777;border-radius:10px}.badge-notify[_ngcontent-PDR-LandingPageService-c3360411094]{background-color:green;color:#fff;position:relative;top:-10px;left:-5px;font-size:9px;height:20px;width:20px;padding:5px 3px 3px}a[_ngcontent-PDR-LandingPageService-c3360411094]:link, a[_ngcontent-PDR-LandingPageService-c3360411094]:hover, a[_ngcontent-PDR-LandingPageService-c3360411094]:visited{color:#fff;background-color:transparent;text-decoration:none}.badge-style[_ngcontent-PDR-LandingPageService-c3360411094]{background-color:var(--nist-green-default);color:#fff;border-radius:100%;padding:2px;font-size:small}.logo-container[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;width:90px;height:30px;overflow:hidden}.image-container[_ngcontent-PDR-LandingPageService-c3360411094]{width:200px;height:100px;overflow:hidden;position:relative;margin-left:-60px;margin-top:-2em}.scaled-image[_ngcontent-PDR-LandingPageService-c3360411094]{width:100%;height:100%;object-fit:cover;object-position:left center;transform:scale(.6);clip-path:inset(0 14% 0 0);transition:transform .3s ease-in-out}.version[_ngcontent-PDR-LandingPageService-c3360411094]{display:inline-block;color:#f0f0f0;border:1px solid #f0f0f0;vertical-align:text-top;margin-left:3em;font-size:10px;margin-top:-4px;border-radius:7px;padding:3px 5px}</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">#footer[_ngcontent-PDR-LandingPageService-c1251215236]{background:#000;color:#fff;position:relative;padding-bottom:10px}.footer__inner[_ngcontent-PDR-LandingPageService-c1251215236]{padding-left:4em;padding-right:4em;padding-bottom:10px}#footer[_ngcontent-PDR-LandingPageService-c1251215236]   .footer__logo[_ngcontent-PDR-LandingPageService-c1251215236]   img[_ngcontent-PDR-LandingPageService-c1251215236]{width:300px;margin-left:-20px}field-items[_ngcontent-PDR-LandingPageService-c1251215236]   img[_ngcontent-PDR-LandingPageService-c1251215236]{width:100%}img[_ngcontent-PDR-LandingPageService-c1251215236]{border:0;max-width:100%;height:auto}.clearfix[_ngcontent-PDR-LandingPageService-c1251215236]:after{content:".";display:block;height:0;clear:both;visibility:hidden}#footer[_ngcontent-PDR-LandingPageService-c1251215236]   .footer__contact[_ngcontent-PDR-LandingPageService-c1251215236]{font-size:12px;line-height:10px;border-bottom:.1px solid #202020;padding-bottom:.6rem}.footer__address[_ngcontent-PDR-LandingPageService-c1251215236]{line-height:12px}.custom-icon[_ngcontent-PDR-LandingPageService-c1251215236]:hover{color:#8ac34e}.item-list[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline;padding:0;padding:0rem .2rem 0rem 0rem;list-style-type:none;background-image:none;margin-bottom:24px;margin-bottom:1.5rem;margin-left:0}.menu--footer-main-menu[_ngcontent-PDR-LandingPageService-c1251215236]{clear:both;border-top:1px solid #595959;border-bottom:1px solid #595959;padding-bottom:40px;padding-bottom:2.5rem}.block[_ngcontent-PDR-LandingPageService-c1251215236]{margin-bottom:1rem}.menu--footer-main-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]{margin:0;padding:0;list-style:none}dl[_ngcontent-PDR-LandingPageService-c1251215236], menu[_ngcontent-PDR-LandingPageService-c1251215236], ol[_ngcontent-PDR-LandingPageService-c1251215236], ul[_ngcontent-PDR-LandingPageService-c1251215236]{margin:0 0 20px 16px;margin:0rem 0rem 1.25rem 1rem;padding:0 0 0 32px;padding:0rem 0rem 0rem 2rem}ul[_ngcontent-PDR-LandingPageService-c1251215236], menu[_ngcontent-PDR-LandingPageService-c1251215236], dir[_ngcontent-PDR-LandingPageService-c1251215236]{display:block;list-style-type:disc;-webkit-margin-before:1em;-webkit-margin-after:1em;-webkit-margin-start:0px;-webkit-margin-end:0px;-webkit-padding-start:40px}.menu--footer-main-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]{padding:0;margin-bottom:0;vertical-align:top;font-size:16px;font-size:1rem;line-height:20px;line-height:1.25rem}#footer[_ngcontent-PDR-LandingPageService-c1251215236]   .social-links[_ngcontent-PDR-LandingPageService-c1251215236]{float:right}.social-btn--large[_ngcontent-PDR-LandingPageService-c1251215236]{height:40px}ul.list-horiz[_ngcontent-PDR-LandingPageService-c1251215236] > li[_ngcontent-PDR-LandingPageService-c1251215236], li.list-horiz[_ngcontent-PDR-LandingPageService-c1251215236]{list-style:none;display:inline-block;margin:0}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:hover, .social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:visited, .social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:active{color:#fff}a[_ngcontent-PDR-LandingPageService-c1251215236]:visited{color:#2d9de7}.social-btn--large[_ngcontent-PDR-LandingPageService-c1251215236]   i[_ngcontent-PDR-LandingPageService-c1251215236]:before{font-size:26px;line-height:40px;height:40px;width:40px;text-align:center;display:inline-block}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   .ext[_ngcontent-PDR-LandingPageService-c1251215236]{display:none}span.ext[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline-block;padding-right:0;text-indent:-99999px;width:12px}span.ext[_ngcontent-PDR-LandingPageService-c1251215236]{width:10px;height:10px;padding-right:12px;text-decoration:none}.element-invisible[_ngcontent-PDR-LandingPageService-c1251215236], .element-focusable[_ngcontent-PDR-LandingPageService-c1251215236], #navigation[_ngcontent-PDR-LandingPageService-c1251215236]   .block-menu[_ngcontent-PDR-LandingPageService-c1251215236]   .block__title[_ngcontent-PDR-LandingPageService-c1251215236], #navigation[_ngcontent-PDR-LandingPageService-c1251215236]   .block-menu-block[_ngcontent-PDR-LandingPageService-c1251215236]   .block__title[_ngcontent-PDR-LandingPageService-c1251215236]{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]{clear:both;margin-bottom:.3rem;line-height:18px}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]{margin:0;padding:0;list-style:none;text-align:center}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline-block;font-size:.9rem;padding:0;margin-bottom:0;margin-left:0}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]{margin:0;padding:0;list-style:none}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li.first[_ngcontent-PDR-LandingPageService-c1251215236]:before{content:none}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]:before{content:"|";margin-left:5px!important;margin-right:5px!important;display:inherit;position:static;font:inherit;line-height:inherit;color:inherit}#footer[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{color:#fff}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li.first[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{margin-left:0}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{font-weight:400;white-space:nowrap}.menu[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{text-decoration:none}.menu--footer-menu[_ngcontent-PDR-LandingPageService-c1251215236]   ul.menu[_ngcontent-PDR-LandingPageService-c1251215236]   li[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline-block;padding:0;margin-bottom:0;margin-left:0}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]{margin-right:2px;margin-left:0;padding:0;height:40px;color:gray}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:hover, .social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:visited, .social-btn[_ngcontent-PDR-LandingPageService-c1251215236]:active{color:gray}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i[_ngcontent-PDR-LandingPageService-c1251215236]:before{font-size:22px;line-height:40px;height:40px;width:40px;text-align:center;display:inline-block}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i[_ngcontent-PDR-LandingPageService-c1251215236]{transition:background-color .3s ease}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i[_ngcontent-PDR-LandingPageService-c1251215236]:hover{color:#fff;background:gray;height:40px;line-height:40px;text-align:center;display:inline-block}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-facebook[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#3a5897}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-linkedin[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#04669a}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-instagram[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#b601fd}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-twitter[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#49c9f2}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-youtube[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#e52d27}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   i.faa-rss[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background:#fd8f00}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]{margin-right:2px;margin-left:0;padding:0;height:34px;color:#fff}.fa[_ngcontent-PDR-LandingPageService-c1251215236], .social-share[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline-block;font: 14px/1 FontAwesome;font-size:inherit;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.menu--footer-menu.first[_ngcontent-PDR-LandingPageService-c1251215236]{padding-top:1rem}ul[_ngcontent-PDR-LandingPageService-c1251215236], menu[_ngcontent-PDR-LandingPageService-c1251215236], dir[_ngcontent-PDR-LandingPageService-c1251215236]{display:block;-webkit-margin-before:1em;-webkit-margin-after:1em;-webkit-margin-start:0px;-webkit-margin-end:0px;-webkit-padding-start:40px}.nist-social--x-white[_ngcontent-PDR-LandingPageService-c1251215236]{width:16px;height:16px;margin-top:14px;margin-left:12px;cursor:pointer;vertical-align:bottom}.x-icon[_ngcontent-PDR-LandingPageService-c1251215236]{display:inline-block;width:40px;height:40px;margin-top:-10px;vertical-align:middle}.x-icon[_ngcontent-PDR-LandingPageService-c1251215236]:hover{background-color:#d3d3d3}.social-icon[_ngcontent-PDR-LandingPageService-c1251215236]{font-size:22px;line-height:40px;height:40px;width:40px;text-align:center;display:inline-block}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   fa-icon[_ngcontent-PDR-LandingPageService-c1251215236]{transition:background-color .3s ease}.social-btn[_ngcontent-PDR-LandingPageService-c1251215236]   fa-icon[_ngcontent-PDR-LandingPageService-c1251215236]:hover{color:#fff;background:var(--hover-bg-color);height:40px;line-height:40px;text-align:center;display:inline-block}.footerlinks[_ngcontent-PDR-LandingPageService-c1251215236]{width:100%;padding:16px 20px;color:#fff;background:#000;box-sizing:border-box}.footerlinks-content[_ngcontent-PDR-LandingPageService-c1251215236]{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.footerlinks[_ngcontent-PDR-LandingPageService-c1251215236]{width:100%;margin:0 auto;text-align:center;line-height:1.8;display:flex;flex-wrap:wrap;justify-content:center;padding-right:20px}.footerlinks[_ngcontent-PDR-LandingPageService-c1251215236]   a[_ngcontent-PDR-LandingPageService-c1251215236]{text-decoration:none;margin:0 6px;white-space:nowrap}.separator[_ngcontent-PDR-LandingPageService-c1251215236]{margin:0 4px;color:#999}.ctslogo[_ngcontent-PDR-LandingPageService-c1251215236]{grid-column:3;justify-self:end}.ctslogo[_ngcontent-PDR-LandingPageService-c1251215236]   img[_ngcontent-PDR-LandingPageService-c1251215236]{max-width:108px;max-height:108px;width:auto;height:auto}.spaceholder[_ngcontent-PDR-LandingPageService-c1251215236]{grid-column:1;max-width:108px;max-height:108px;width:108px;height:108px}</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.logo-container[_ngcontent-PDR-LandingPageService-c225031770]{display:inline-block;width:90px;height:30px;overflow:hidden}.image-container[_ngcontent-PDR-LandingPageService-c225031770]{width:200px;height:100px;overflow:hidden;position:relative;margin-left:-60px;margin-top:-2em}.scaled-image[_ngcontent-PDR-LandingPageService-c225031770]{width:100%;height:100%;object-fit:cover;object-position:left center;transform:scale(.6);clip-path:inset(0 14% 0 0);transition:transform .3s ease-in-out}.logo-text[_ngcontent-PDR-LandingPageService-c225031770]{font-weight:bolder;font-size:14px;margin-bottom:-4px;color:#fff}</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.landingcard{width:100%;padding:2rem 4rem;margin-bottom:0rem;border:0px}.landingcard-mobile{padding:10px 20px 2rem;margin-bottom:0rem;border:0px}.landing-body{display:inline-block;border:0px;margin:0}.landing-body h3{font-size:1.25em;font-weight:400}.landing-body h2{font-size:1.375em;font-weight:400}.metricspopup{top:100px;width:200px}.rightmenu-button{float:right;top:1em;width:2.3em;height:2.3em;z-index:10}.sticky-button{position:fixed;top:1em;right:1.5em;overflow:hidden;width:2.3em;height:2.3em;z-index:10}.sticky-menu{position:fixed;top:1em;right:4em;overflow:hidden;z-index:10;width:250px}.sticky-menu-popup-top{float:right;position:fixed;margin-top:4em;right:2em;width:160px;height:2.3em;z-index:10}.sticky-menu-popup{float:right;position:fixed;top:4em;right:2em;width:160px;height:2.3em;z-index:10}.rightmenu{float:right;top:1em;right:1em;z-index:99;width:250px}.normal-sdbar{position:fixed;right:40px}.sticky-sdbar{width:100%;position:fixed;right:0;height:500px;display:inline-block;vertical-align:top!important}.p-menu-dynamic{position:fixed;top:1em;right:1.5em}.science-theme-banner{width:100%;height:50px;background-size:cover;background-position-y:25%}#block_container{display:flex}#bloc1{width:auto;border:1px solid blue}#bloc2{width:20%;border:1px solid red}.help-title{font-size:larger;color:orange;padding-left:10px}.help-frame{padding:10px}.sidebar-container{width:20%;margin-right:20px;height:fit-content;max-height:90%;border:3px solid orange;border-radius:10px;background-color:#f7f7f7;padding-bottom:5px;padding-top:5px;overflow:auto;position:relative}.help-slider{float:right;padding-top:10px;padding-right:10px;position:relative;right:0;top:0;bottom:0}.splitter{display:inline-block;width:12px;font-size:x-large;cursor:col-resize;background-color:var(--background-light-grey);z-index:99;margin-left:20px;vertical-align:top}.menu-button{background:var(--nist-green-default)!important}.menu-button:hover{background:var(--nist-green-light)!important}
+</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.messagebar[_ngcontent-PDR-LandingPageService-c2048749114]{width:100%;min-height:2em;padding-top:.2em;font-size:15px;background-color:#eee;border:1pt solid #CCCCCC;border-radius:8px}.msg-dismiss[_ngcontent-PDR-LandingPageService-c2048749114]{color:#ffd940}.instruction[_ngcontent-PDR-LandingPageService-c2048749114]{text-align:right;margin-right:2.1em;color:#000}.information[_ngcontent-PDR-LandingPageService-c2048749114], .tip[_ngcontent-PDR-LandingPageService-c2048749114]{padding:1em;color:#000}.celebration[_ngcontent-PDR-LandingPageService-c2048749114]{padding:1em;text-align:right;color:green}.error[_ngcontent-PDR-LandingPageService-c2048749114], .syserror[_ngcontent-PDR-LandingPageService-c2048749114]{padding:1em;color:red}.warning[_ngcontent-PDR-LandingPageService-c2048749114]{padding:1em;color:#9b3e00}</style><style nonce="6d7ab3b73aea91dffe5efb28903f4176" ng-app-id="PDR-LandingPageService">.outer[_ngcontent-PDR-LandingPageService-c3836823584]{display:-webkit-flexbox;display:-ms-flexbox;display:-webkit-flex;display:flex;-webkit-flex-align:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;justify-content:center;width:100%;height:50vh}.done-notice[_ngcontent-PDR-LandingPageService-c3836823584]{font-size:30px;text-align:center}</style><script id="NERDm#Resource:3C53B142D0C3268EE0531A570681EA991497" type="application/ld+json" class="structured-data NERDm Resource">{
+  "@context": [
+    "https://data.nist.gov/od/dm/nerdm-pub-context.jsonld",
+    {
+      "@base": "ark:/88434/mds005v42c"
+    }
+  ],
+  "_schema": "https://data.nist.gov/od/dm/nerdm-schema/v0.7#",
+  "_extensionSchemas": [
+    "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/PublicDataResource"
+  ],
+  "@type": [
+    "nrdp:PublicDataResource",
+    "dcat:Dataset"
+  ],
+  "@id": "ark:/88434/mds005v42c",
+  "title": "Net Zero Energy Residential Test Facility Instrumented Data;  Year 2",
+  "contactPoint": {
+    "hasEmail": "mailto:william.healy@nist.gov",
+    "fn": "William Healy"
+  },
+  "modified": "2016-12-01",
+  "status": "available",
+  "ediid": "3C53B142D0C3268EE0531A570681EA991497",
+  "landingPage": "https://pages.nist.gov/netzero/",
+  "description": [
+    "This dataset presents measurements from the NIST Net-Zero Energy Residential Test Facility (NZERTF) for a full year of operation.  The NZERTF is a laboratory built in the form of a single-family house that serves as a testbed for technologies and operational strategies to achieve energy efficient performance while maintaining a healthy and comfortable indoor environment.  The facility is equipped with well-instrumented heating, cooling, ventilation, water heating, lighting, and electrical subsystems as would be present in an efficient home.  A photovoltaic array on the roof provides onsite renewable energy.  The dataset includes nearly 400 measured parameters for a full year of operation on a minutely basis.  Those parameters include indoor temperatures and humidities, outdoor weather conditions, electrical consumption by all devices, hot water consumption, photovoltaic energy generation, and operational schedules of the virtual occupants of the facility.  The data presented here are for the second year of operation which occurred from February 1, 2015 through January 31, 2016"
+  ],
+  "keyword": [
+    "residential energy use; energy conservation; photovoltaics; net-zero energy; heating",
+    "ventilation",
+    "and air conditioning; water heating;"
+  ],
+  "theme": [
+    "Energy: Alternative energy",
+    "Heating & cooling equipment",
+    "Buildings and Construction: Indoor air quality",
+    "Energy: Energy efficiency"
+  ],
+  "topic": [
+    {
+      "@type": "Concept",
+      "scheme": "https://data.nist.gov/od/dm/nist-themes/v1.1",
+      "tag": "Energy: Alternative energy"
+    },
+    {
+      "@type": "Concept",
+      "tag": "Heating & cooling equipment"
+    },
+    {
+      "@type": "Concept",
+      "scheme": "https://data.nist.gov/od/dm/nist-themes/v1.1",
+      "tag": "Buildings and Construction: Indoor air quality"
+    },
+    {
+      "@type": "Concept",
+      "scheme": "https://data.nist.gov/od/dm/nist-themes/v1.1",
+      "tag": "Energy: Energy efficiency"
+    }
+  ],
+  "references": [
+    {
+      "@type": [
+        "deo:BibliographicReference"
+      ],
+      "@id": "#ref:el/net-zero-energy-residential-test-facility/nzertf-publications",
+      "refType": "IsSupplementTo",
+      "location": "https://www.nist.gov/el/net-zero-energy-residential-test-facility/nzertf-publications",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/bib/v0.7#/definitions/DCiteReference"
+      ]
+    },
+    {
+      "@type": [
+        "deo:BibliographicReference"
+      ],
+      "@id": "#ref:10.6028/jres.122.014",
+      "refType": "IsSupplementTo",
+      "location": "https://doi.org/10.6028/jres.122.014",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/bib/v0.7#/definitions/DCiteReference"
+      ]
+    }
+  ],
+  "accessLevel": "public",
+  "license": "https://www.nist.gov/open/license",
+  "inventory": [
+    {
+      "forCollection": "",
+      "childCount": 2,
+      "descCount": 2,
+      "byType": [
+        {
+          "forType": "dcat:Distribution",
+          "childCount": 2,
+          "descCount": 2
+        },
+        {
+          "forType": "nrdp:AccessPage",
+          "childCount": 2,
+          "descCount": 2
+        }
+      ],
+      "childCollections": []
+    }
+  ],
+  "components": [
+    {
+      "accessURL": "https://pages.nist.gov/netzero/data.html",
+      "format": {
+        "description": "Comma-Separated Values (CSV) text"
+      },
+      "description": "Minutely data for the entire year is downloaded by subsystem or for the entire facility.",
+      "mediaType": "text/csv",
+      "title": "NIST Net-Zero - Data Page",
+      "@type": [
+        "nrdp:AccessPage",
+        "dcat:Distribution"
+      ],
+      "@id": "#netzero/data.html",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/AccessPage"
+      ]
+    },
+    {
+      "accessURL": "https://doi.org/10.18434/T46W2X",
+      "format": {
+        "description": "Web page"
+      },
+      "mediaType": "text/html",
+      "title": "DOI Access for Net Zero Energy Residential Test Facility Instrumented Data; Year 2",
+      "@type": [
+        "nrdp:AccessPage",
+        "dcat:Distribution"
+      ],
+      "@id": "#10.18434/T46W2X",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/AccessPage"
+      ]
+    }
+  ],
+  "publisher": {
+    "@type": "org:Organization",
+    "name": "National Institute of Standards and Technology"
+  },
+  "language": [
+    "en"
+  ],
+  "bureauCode": [
+    "006:55"
+  ],
+  "programCode": [
+    "006:045"
+  ],
+  "version": "1.0.0"
+}</script><script id="schema.org:3C53B142D0C3268EE0531A570681EA991497" type="application/ld+json" class="structured-data schema.org">{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "about": "ark:/88434/mds005v42c",
+  "name": "Net Zero Energy Residential Test Facility Instrumented Data;  Year 2",
+  "version": "1.0.0",
+  "description": "This dataset presents measurements from the NIST Net-Zero Energy Residential Test Facility (NZERTF) for a full year of operation.  The NZERTF is a laboratory built in the form of a single-family house that serves as a testbed for technologies and operational strategies to achieve energy efficient performance while maintaining a healthy and comfortable indoor environment.  The facility is equipped with well-instrumented heating, cooling, ventilation, water heating, lighting, and electrical subsystems as would be present in an efficient home.  A photovoltaic array on the roof provides onsite renewable energy.  The dataset includes nearly 400 measured parameters for a full year of operation on a minutely basis.  Those parameters include indoor temperatures and humidities, outdoor weather conditions, electrical consumption by all devices, hot water consumption, photovoltaic energy generation, and operational schedules of the virtual occupants of the facility.  The data presented here are for the second year of operation which occurred from February 1, 2015 through January 31, 2016",
+  "license": "https://www.nist.gov/open/license",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "researchers"
+  },
+  "citation": "William Healy (2016), Net Zero Energy Residential Test Facility Instrumented Data;  Year 2, National Institute of Standards and Technology, https://pages.nist.gov/netzero/ (Version: 1.0, Accessed 2026-08-05)",
+  "dateModified": "2016-12-01",
+  "inLanguage": [
+    "en"
+  ],
+  "schemaVersion": "http://schema.org/version/10.0/",
+  "mainEntityOfPage": "https://pages.nist.gov/netzero/",
+  "url": "https://data.nist.gov/od/id/3C53B142D0C3268EE0531A570681EA991497",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "residential energy use; energy conservation; photovoltaics; net-zero energy; heating",
+    "ventilation",
+    "and air conditioning; water heating;",
+    "Energy: Alternative energy",
+    "Heating & cooling equipment",
+    "Buildings and Construction: Indoor air quality",
+    "Energy: Energy efficiency"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "National Institute of Standards and Technology"
+  },
+  "maintainer": {
+    "@type": "Person",
+    "name": "William Healy",
+    "email": "william.healy@nist.gov"
+  },
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "William Healy",
+      "email": "william.healy@nist.gov"
+    }
+  ]
+}</script><script nonce="6d7ab3b73aea91dffe5efb28903f4176">(() => {
+  const children = document.head.children;
+  function onLoad() {this.media = this.getAttribute('ngCspMedia');}
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    child.hasAttribute('ngCspMedia') && child.addEventListener('load', onLoad);
+  }
+})();</script></head>
+
+<body>
+  <app-root ngcspnonce="6d7ab3b73aea91dffe5efb28903f4176" _nghost-pdr-landingpageservice-c686396022 ng-version="18.2.14" ng-server-context="ssr"><app-header-pub _ngcontent-pdr-landingpageservice-c686396022 titleln1="PUBLIC" titleln2="DATA REPOSITORY" _nghost-pdr-landingpageservice-c3360411094><div _ngcontent-pdr-landingpageservice-c3360411094 class="header-container"><lib-nist-logo _ngcontent-pdr-landingpageservice-c3360411094 _nghost-pdr-landingpageservice-c225031770><div _ngcontent-pdr-landingpageservice-c225031770 class="logo-container"><div _ngcontent-pdr-landingpageservice-c225031770 class="image-container"><img _ngcontent-pdr-landingpageservice-c225031770 src="assets/images/f_nist-logo-brand-white_nist-logo-brand-white.png" alt="Your Image" class="scaled-image"></div></div><div _ngcontent-pdr-landingpageservice-c225031770 style="display: inline-block; font-weight: bolder;"><div _ngcontent-pdr-landingpageservice-c225031770 class="logo-text">PUBLIC </div><div _ngcontent-pdr-landingpageservice-c225031770 class="logo-text">DATA REPOSITORY</div></div></lib-nist-logo><div _ngcontent-pdr-landingpageservice-c3360411094 class="badge badge-pill version"> 1.15.6 </div><div _ngcontent-pdr-landingpageservice-c3360411094 class="bar-right-pub"><div _ngcontent-pdr-landingpageservice-c3360411094 class="home-icon"><fa-icon _ngcontent-pdr-landingpageservice-c3360411094 aria-hidden="true" size="xs" class="ng-fa-icon"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="house" class="svg-inline--fa fa-house fa-xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg></fa-icon></div><!----><div _ngcontent-pdr-landingpageservice-c3360411094 class="customNavbar"><div _ngcontent-pdr-landingpageservice-c686396022 class="custom-navbar"><a _ngcontent-pdr-landingpageservice-c686396022 href="/pdr/pdr/about" target="_blank"><b _ngcontent-pdr-landingpageservice-c686396022 style="color: white !important;">About</b></a> | <a _ngcontent-pdr-landingpageservice-c686396022 target="_blank" style="color: white !important;" href="https://data.nist.gov/sdp/#/help/contactus"><b _ngcontent-pdr-landingpageservice-c686396022>Help</b></a> | <a _ngcontent-pdr-landingpageservice-c686396022 target="_blank" style="color: white !important;" href="https://data.nist.gov/sdp/"><b _ngcontent-pdr-landingpageservice-c686396022>Search</b></a> | <a _ngcontent-pdr-landingpageservice-c686396022 href="/pdr/datacart/global_datacart" target="_blank" style="color: white !important;"><span _ngcontent-pdr-landingpageservice-c686396022 style="margin-right: 5px;"><b _ngcontent-pdr-landingpageservice-c686396022>Cart</b></span><fa-icon _ngcontent-pdr-landingpageservice-c686396022 class="ng-fa-icon"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="cart-shopping" class="svg-inline--fa fa-cart-shopping" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c686396022 class="w3-badge badge-notify"></span></a></div></div></div></div></app-header-pub><div _ngcontent-pdr-landingpageservice-c686396022 style="min-height: 58%;"><router-outlet _ngcontent-pdr-landingpageservice-c686396022></router-outlet><pdr-landing-page class="ng-tns-c2598874395-0 ng-star-inserted"><!----><div class="ng-tns-c2598874395-0" style="width: 500px;"><pdr-message class="ng-tns-c2598874395-0" _nghost-pdr-landingpageservice-c2048749114><!----></pdr-message></div><div class="landingcard ng-tns-c2598874395-0"><!----></div><div class="ng-tns-c2598874395-0 ng-star-inserted"><pdr-done class="ng-tns-c2598874395-0" _nghost-pdr-landingpageservice-c3836823584><div _ngcontent-pdr-landingpageservice-c3836823584 class="outer"><div _ngcontent-pdr-landingpageservice-c3836823584 class="container done-notice"><fa-icon _ngcontent-pdr-landingpageservice-c3836823584 class="ng-fa-icon ng-star-inserted"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="spinner" class="svg-inline--fa fa-spinner fa-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></svg></fa-icon><!----><span _ngcontent-pdr-landingpageservice-c3836823584>Loading...</span></div></div></pdr-done></div><!----><div class="ng-tns-c2598874395-0" style="display: none;"><pdr-done class="ng-tns-c2598874395-0" _nghost-pdr-landingpageservice-c3836823584><div _ngcontent-pdr-landingpageservice-c3836823584 class="outer"><div _ngcontent-pdr-landingpageservice-c3836823584 class="container done-notice"><!----><span _ngcontent-pdr-landingpageservice-c3836823584></span></div></div></pdr-done></div></pdr-landing-page><!----></div><app-footer _ngcontent-pdr-landingpageservice-c686396022 _nghost-pdr-landingpageservice-c1251215236><div _ngcontent-pdr-landingpageservice-c1251215236 id="footer"><div _ngcontent-pdr-landingpageservice-c1251215236 class="footer__inner"><div _ngcontent-pdr-landingpageservice-c1251215236 class="social-links"><div _ngcontent-pdr-landingpageservice-c1251215236 class="item-list"><ul _ngcontent-pdr-landingpageservice-c1251215236><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://x.com/NIST"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon x-twitter" style="--hover-bg-color: lightgray;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="x-twitter" class="svg-inline--fa fa-x-twitter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://www.facebook.com/NIST/"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon facebook" style="--hover-bg-color: #039BE5;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="facebook" class="svg-inline--fa fa-facebook" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://www.linkedin.com/company/nist"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon linkedin" style="--hover-bg-color: #0288D1;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="linkedin" class="svg-inline--fa fa-linkedin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://www.instagram.com/nist/"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon instagram" style="--hover-bg-color: #C2185B;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="instagram" class="svg-inline--fa fa-instagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://www.youtube.com/nist"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon youtube" style="--hover-bg-color: #FF3D00;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" class="svg-inline--fa fa-youtube" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://www.nist.gov/news-events/nist-rss-feeds"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon rss" style="--hover-bg-color: #FF9800;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="rss" class="svg-inline--fa fa-rss" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM32 160c159.1 0 288 128.9 288 288c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><li _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 target="_blank" rel="noopener noreferrer" class="social-btn social-btn--large extlink ext" href="https://service.govdelivery.com/accounts/USNIST/subscriber/new"><fa-icon _ngcontent-pdr-landingpageservice-c1251215236 class="ng-fa-icon social-icon envelope" style="--hover-bg-color: #009122;"><svg role="img" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="envelope" class="svg-inline--fa fa-envelope" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></fa-icon><span _ngcontent-pdr-landingpageservice-c1251215236 class="ext"><span _ngcontent-pdr-landingpageservice-c1251215236 class="element-invisible"> (link is external) </span></span></a></li><!----></ul></div></div><!----><div _ngcontent-pdr-landingpageservice-c1251215236 class="footer__logo"><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov" target="_blank" title="National Institute of Standards and Technology" rel="home" class="footer__logo-link"><img _ngcontent-pdr-landingpageservice-c1251215236 id="logo" src="/pdr/assets/images/f_nist-logo-brand-white_nist-logo-brand-white.png" alt="National Institute of Standards and Technology" title="National Institute of Standards and Technology"></a></div></div><div _ngcontent-pdr-landingpageservice-c1251215236 class="footerlinks"><div _ngcontent-pdr-landingpageservice-c1251215236 class="footerlinks-content"><div _ngcontent-pdr-landingpageservice-c1251215236 class="spaceholder"></div><div _ngcontent-pdr-landingpageservice-c1251215236 class="footerlinks"><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/privacy-policy">Site Privacy</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/oism/accessibility">Accessibility</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/privacy">Privacy Program</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications">Copyrights</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.commerce.gov/vulnerability-disclosure-policy">Vulnerability Disclosure</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/no-fear-act-policy">No Fear Act Policy</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/foia">FOIA</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/environmental-policy-statement">Environmental Policy</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/summary-report-scientific-integrity">Scientific Integrity</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.nist.gov/nist-information-quality-standards">Information Quality Standards</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.commerce.gov/">Commerce.gov</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="http://www.science.gov/">Science.gov</a><span _ngcontent-pdr-landingpageservice-c1251215236 class="separator">|</span><!----></span><span _ngcontent-pdr-landingpageservice-c1251215236><a _ngcontent-pdr-landingpageservice-c1251215236 href="http://www.usa.gov/">USA.gov</a><!----></span><!----></div><div _ngcontent-pdr-landingpageservice-c1251215236 class="ctslogo"><a _ngcontent-pdr-landingpageservice-c1251215236 href="https://www.coretrustseal.org/" target="_blank" rel="noopener noreferrer" title="CoreTrustSeal"><img _ngcontent-pdr-landingpageservice-c1251215236 src="assets/images/core-trust-seal-logo.png" alt="CoreTrustSeal logo"></a></div></div></div></div></app-footer></app-root>
+<script src="runtime.9809ac4896a1bebb.js" type="module" nonce="6d7ab3b73aea91dffe5efb28903f4176"></script><script src="polyfills.e86fe3dbc2e32d4d.js" type="module" nonce="6d7ab3b73aea91dffe5efb28903f4176"></script><script src="main.19a3112eaf28bc52.js" type="module" nonce="6d7ab3b73aea91dffe5efb28903f4176"></script>
+
+<script nonce="6d7ab3b73aea91dffe5efb28903f4176">(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.nonce='6d7ab3b73aea91dffe5efb28903f4176';d.innerHTML="window.__CF$cv$params={r:'a267dc50eea1dd66',t:'MTc4NTk1NDQ5Ng=='};var a=document.createElement('script');a.nonce='6d7ab3b73aea91dffe5efb28903f4176';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" nonce="6d7ab3b73aea91dffe5efb28903f4176" data-cf-beacon='{"version":"2024.11.0","token":"9ef5b487afff42a68917b2d63593a474"}' crossorigin="anonymous"></script>
+</body></html>

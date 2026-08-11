@@ -1,0 +1,81 @@
+PERCEPT SUITE -- single submission
+derived stiffness threshold from a reference condition: 1.1369
+measurements complete in 1.6 s
+assertions defined: 86 (grid-generated)
+
+==============================================================================
+VERDICT
+==============================================================================
+RETRO COG: passive reaction under-performs active                  5/    5 PASS
+RETRO INTENT: frictionless six verbs cannot teach structure        1/    1 PASS
+RETRO JUDGE: a lying representation raises confident-wrongness     1/    1 PASS
+RETRO REPR: the lie IS visible in structure accuracy               1/    1 PASS
+RETRO REPR: the prediction loop catches a structure lie            0/    1 *** FAIL ***
+      FAILED RETRO-REPR-1 : verdict_err honest=0.0000 lying=0.0000
+U1 intuition accumulates with exposure                             5/    5 PASS
+U10 a lying representation yields worse structure accuracy         5/    5 PASS
+U10b confidence is NOT reduced by the lie (confident + wrong)      5/    5 PASS
+U11 verdict-prediction accuracy detects a structure lie            0/    5 *** FAIL ***
+      FAILED U11-0001 : steps=40
+      FAILED U11-0002 : steps=80
+      FAILED U11-0003 : steps=160
+      FAILED U11-0004 : steps=320
+      FAILED U11-0005 : steps=640
+U2 more exposure does not reduce intuition                         4/    4 PASS
+U3 an inconsistent mapping degrades intuition                     12/   20 *** FAIL ***
+      FAILED U3-0005 : steps=80 reshuffle=10
+      FAILED U3-0007 : steps=80 reshuffle=60
+      FAILED U3-0008 : steps=80 reshuffle=150
+      FAILED U3-0009 : steps=160 reshuffle=10
+      FAILED U3-0010 : steps=160 reshuffle=25
+      FAILED U3-0011 : steps=160 reshuffle=60
+      ... and 2 more
+U4 control: frequent reshuffle collapses intuition to chance       2/    3 *** FAIL ***
+      FAILED U4-0001 : steps=160 reshuffle=10
+U5 active beats yoked-passive at matched data                     10/   15 *** FAIL ***
+      FAILED U5-0011 : d=12 steps=40
+      FAILED U5-0012 : d=12 steps=80
+      FAILED U5-0013 : d=12 steps=160
+      FAILED U5-0014 : d=12 steps=320
+      FAILED U5-0015 : d=12 steps=640
+U6 control: passive learner stays near chance                      2/    3 *** FAIL ***
+      FAILED U6-0003 : d=12
+U7 noisy consequence degrades intuition                            3/    3 PASS
+U8 resistance is required to learn structure                       5/    5 PASS
+U9 control: frictionless representation does not improve with time     4/    4 PASS
+
+TOTAL: 65/86 cases passed
+SUBMISSION RESULT: REJECTED (21 failing)
+
+--- measurements (no interpretation) ---
+T1 lawfulness -- structure accuracy by exposure x reshuffle interval:
+  steps | rs=none | rs=10   | rs=25   | rs=60   | rs=150 
+     40 |  0.806 |  0.759 |  0.769 |  0.775 |  0.794
+     80 |  0.759 |  0.806 |  0.738 |  0.794 |  0.784
+    160 |  0.781 |  0.831 |  0.822 |  0.853 |  0.834
+    320 |  0.828 |  0.791 |  0.816 |  0.825 |  0.806
+    640 |  0.856 |  0.847 |  0.816 |  0.897 |  0.853
+T2 action vs yoked-passive (d=8):
+  steps=  40 : active=0.787 passive=0.734 gap=+0.053
+  steps=  80 : active=0.759 passive=0.703 gap=+0.056
+  steps= 160 : active=0.828 passive=0.719 gap=+0.109
+  steps= 320 : active=0.812 passive=0.706 gap=+0.106
+  steps= 640 : active=0.841 passive=0.697 gap=+0.144
+T3 consequence noise: nz=0.00 acc=0.822, nz=0.05 acc=0.822, nz=0.10 acc=0.816, nz=0.15 acc=0.787
+T4 resistance:
+  steps=  40 : resistive=0.766 frictionless=0.694 gap=+0.072
+  steps=  80 : resistive=0.762 frictionless=0.722 gap=+0.041
+  steps= 160 : resistive=0.766 frictionless=0.728 gap=+0.037
+  steps= 320 : resistive=0.806 frictionless=0.725 gap=+0.081
+  steps= 640 : resistive=0.831 frictionless=0.691 gap=+0.141
+T6 the danger -- structure accuracy / confidence / verdict error:
+  steps=  40 : honest acc=0.766 conf=0.250 verr=0.0000 | lying acc=0.694 conf=0.250 verr=0.0000
+  steps=  80 : honest acc=0.762 conf=0.500 verr=0.0000 | lying acc=0.722 conf=0.500 verr=0.0000
+  steps= 160 : honest acc=0.766 conf=0.919 verr=0.0000 | lying acc=0.728 conf=0.916 verr=0.0000
+  steps= 320 : honest acc=0.806 conf=1.000 verr=0.0000 | lying acc=0.725 conf=1.000 verr=0.0000
+  steps= 640 : honest acc=0.831 conf=1.000 verr=0.0000 | lying acc=0.691 conf=1.000 verr=0.0000
+RETRO summary:
+  INTENT frictionless vs resistive : 0.691 vs 0.831
+  REPR verdict error honest vs lying: 0.0000 vs 0.0000
+  JUDGE confident-wrongness honest vs lying: 0.1125 vs 0.2469
+total wall time 1.6 s

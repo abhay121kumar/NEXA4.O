@@ -1,0 +1,212 @@
+{
+  "checks": {
+    "AE-E1": {
+      "all_common_fields_present": true,
+      "pass": true,
+      "provenance_authority_lifecycle_separable": true,
+      "records": 8,
+      "required_linked_schemas_present": true,
+      "schema_firewall_hits": []
+    },
+    "AE-E2": {
+      "minimal_by_drop_one": true,
+      "pair_infeasible": true,
+      "pass": true,
+      "post_replacement_control_feasible": true,
+      "synthetic_demand_label_preserved": true
+    },
+    "AE-E3": {
+      "dimensions_retained": true,
+      "distinct_dimension_tuples": 3,
+      "measured_plus_disputed_tested_here": false,
+      "pass": true,
+      "recommendation_requires_new_authority_kind": false
+    },
+    "AE-E4": {
+      "cases": [
+        {
+          "branch": "later-of-two-events",
+          "due": false,
+          "expected": false,
+          "pass": true,
+          "state": "neither"
+        },
+        {
+          "branch": "later-of-two-events",
+          "due": false,
+          "expected": false,
+          "pass": true,
+          "state": "calendar-only"
+        },
+        {
+          "branch": "later-of-two-events",
+          "due": false,
+          "expected": false,
+          "pass": true,
+          "state": "usage-only"
+        },
+        {
+          "branch": "later-of-two-events",
+          "due": true,
+          "expected": true,
+          "pass": true,
+          "state": "both"
+        },
+        {
+          "branch": "alternate-calendar-branch",
+          "due": true,
+          "expected": true,
+          "pass": true,
+          "state": "unknown-usage"
+        }
+      ],
+      "mixed_dimension_arithmetic_used": false,
+      "pass": true,
+      "rule_source": "AD 2018-10-11 section (g)(1)",
+      "rule_version": "2018-10-11"
+    },
+    "AE-E5": {
+      "causal_graph": {
+        "completeness": "complete-over-declared-recorded-edges",
+        "graph_version": "ntsb-bounded-fixture-v1",
+        "pass": true,
+        "path_to_fatal_injury": [
+          "fatigue-crack",
+          "part-separation",
+          "case-and-cover-damage",
+          "window-failure",
+          "depressurization",
+          "fatal-injury"
+        ],
+        "visited": 6
+      },
+      "credit": {
+        "new_successor_evaluation": {
+          "admitted_evidence": "inspection-old-rule",
+          "copied_prior_verdict": false,
+          "criterion": "AD 2018-10-11 initial inspection",
+          "result": "satisfied"
+        },
+        "out_of_scope_action_admitted": false,
+        "pass": true,
+        "prior_verdict_copied": false,
+        "qualifying_action_admitted": true
+      },
+      "pass": true,
+      "synthetic_scale": {
+        "affected_count": 12,
+        "claim_boundary": "exactness for this sparse synthetic graph only",
+        "cycle_terminated": true,
+        "declared_synthetic": true,
+        "elapsed_ms": 0.018,
+        "expected_affected_count": 12,
+        "false_positives": [],
+        "misses": [],
+        "pass": true,
+        "record_count": 1000000,
+        "unaffected_controls_hit": []
+      }
+    },
+    "AE-E6": {
+      "correction_history": [
+        {
+          "interpretation": "change-view-filter",
+          "standing": "proposed-default"
+        },
+        {
+          "interpretation": "propose-normative-interval",
+          "standing": "confirmed-correction"
+        }
+      ],
+      "direct_issue_allowed": false,
+      "h7_real_workspace_proven": false,
+      "interpretations": [
+        "change-view-filter",
+        "propose-normative-interval"
+      ],
+      "output_kind": "change-proposal",
+      "pass": true,
+      "raw_event_preserved": true
+    },
+    "AE-E7": {
+      "actual_engine_performance_claim": false,
+      "airworthiness_claim": false,
+      "missing_pressure_evaluation": {
+        "evaluator": "independent-thrust-evaluator-v1",
+        "expanded_uncertainty_n": 716.4523710617475,
+        "gap_n": 3000.0,
+        "verdict": "rejected"
+      },
+      "missing_pressure_negative_control": {
+        "execution": "completed",
+        "output": {
+          "dimension": [
+            1,
+            1,
+            -2
+          ],
+          "standard_uncertainty": 349.7155987370309,
+          "unit": "N",
+          "value": 30200.0
+        },
+        "producer": "general-thrust-calculator-v1"
+      },
+      "pass": true,
+      "positive": {
+        "execution": "completed",
+        "output": {
+          "dimension": [
+            1,
+            1,
+            -2
+          ],
+          "standard_uncertainty": 358.22618553087375,
+          "unit": "N",
+          "value": 33200.0
+        },
+        "producer": "general-thrust-calculator-v1"
+      },
+      "positive_evaluation": {
+        "evaluator": "independent-thrust-evaluator-v1",
+        "expanded_uncertainty_n": 716.4523710617475,
+        "gap_n": 0.0,
+        "verdict": "accepted"
+      },
+      "producer_evaluator_separate": true,
+      "wrong_dimension_negative_control": {
+        "dimension_mismatches": {
+          "mdot_e": {
+            "actual": [
+              1,
+              0,
+              0
+            ],
+            "expected": [
+              1,
+              0,
+              -1
+            ]
+          }
+        },
+        "execution": "blocked",
+        "output": null
+      }
+    },
+    "integrity": {
+      "checked": 20,
+      "mismatches": [],
+      "pass": true
+    }
+  },
+  "classification": "supplemental-scenarios-mapped-to-E1-E7",
+  "date": "2026-08-08",
+  "limits": [
+    "scenario-bounded",
+    "no-airworthiness-or-compliance-finding",
+    "E6-scripted-H7-unproven",
+    "million-record-sparse-synthetic-exactness-only",
+    "E7-values-synthetic"
+  ],
+  "overall_pass": true,
+  "suite": "aircraft-engine-cross-stage-stress"
+}

@@ -1,0 +1,50 @@
+{
+  "artifacts_outside_project_root": [],
+  "broken_links": [],
+  "links_checked": 65,
+  "locked_files": {
+    "docs/charter/EXECUTION-ROADMAP.md": {
+      "actual": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "expected": "A369ADAA0C3B1C0B10262153B5B7489638FDCA88D51EC9B710C5099365EC4095",
+      "unmodified": true
+    },
+    "docs/charter/FOUNDING-CHARTER.md": {
+      "actual": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "expected": "3B6483B467B88D9CB061D252E6B19B2261C7067174BFD189B135713E8901F8D1",
+      "unmodified": true
+    }
+  },
+  "locked_files_all_unmodified": true,
+  "stage5_documents": [
+    "ARCHITECTURE-BASELINE-v0.1.md",
+    "BENCHMARK-QUESTION-LIST.md",
+    "CHANGE-LOG.md",
+    "CONTRACT-CATALOG-v0.1.md",
+    "CURRENT-BASELINE.md",
+    "FINDINGS-AND-FAILED-ASSUMPTIONS.md",
+    "OPEN-RISK-REGISTER.md",
+    "STAGE-5-CORRECTIVE-SPEC-v0.2.md",
+    "STAGE-5-DETECTION-POWER.json",
+    "STAGE-5-MACHINE-RESULT.json",
+    "STAGE-5-PLAN.md",
+    "STAGE-5-REVIEW.md",
+    "STAGE-5-RUN-PACKAGE.json",
+    "STAGE-5-V0.1-CUSTODY-STATUS.md",
+    "TRACEABILITY-MATRIX.md",
+    "v0.2\\ARCHITECTURE-BASELINE-v0.2.md",
+    "v0.2\\BENCHMARK-QUESTION-LIST-v0.2.md",
+    "v0.2\\CHANGE-LOG-v0.2.md",
+    "v0.2\\CONTRACT-CATALOG-v0.2.md",
+    "v0.2\\FINDINGS-AND-FAILED-ASSUMPTIONS-v0.2.md",
+    "v0.2\\OPEN-RISK-REGISTER-v0.2.md",
+    "v0.2\\STAGE-5-COMPLETION-AUDIT.json",
+    "v0.2\\STAGE-5-DETECTION-POWER.json",
+    "v0.2\\STAGE-5-LINK-VERIFY.json",
+    "v0.2\\STAGE-5-MACHINE-RESULT.json",
+    "v0.2\\STAGE-5-PLAN-v0.2.md",
+    "v0.2\\STAGE-5-REVIEW-v0.2.md",
+    "v0.2\\STAGE-5-RUN-PACKAGE.json",
+    "v0.2\\TRACEABILITY-MATRIX-v0.2.md"
+  ],
+  "verification_passed": true
+}

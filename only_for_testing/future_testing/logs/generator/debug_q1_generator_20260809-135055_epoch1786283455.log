@@ -1,0 +1,8 @@
+[2026-08-09T13:50:55.300Z] [INFO] ================ RUN START: q1_generator 0.2.0, mode=stimset ================
+[2026-08-09T13:50:55.301Z] [INFO] stimset root = D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/stimset-seed20260809, seed = 20260809 (no-render: sampling + checks only)
+[2026-08-09T13:50:55.358Z] [INFO] primary sampling: 30/30 accepted in 155 attempts
+[2026-08-09T13:50:55.358Z] [INFO] pair design found with strict degree cap 8
+[2026-08-09T13:50:55.358Z] [INFO] cal-1: tips
+[2026-08-09T13:50:55.359Z] [INFO] cal-2: rocks_small + slides
+[2026-08-09T13:50:55.359Z] [INFO] cal-3: rocks_large
+[2026-08-09T13:50:55.359Z] [ERROR] FAIL: stimset generation completed (sampling, pairs, calibration)

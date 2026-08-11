@@ -1,0 +1,51 @@
+P-A represent whole chain in unchanged envelope: PASS (9 assertions, 0 new fields)
+
+P-B compound deadline max(20,000 cycles-since-new, effective+113 days):
+   calendar side computable from valid-time -> due 2018-09-04
+   usage-counter fields in envelope: NONE ; threshold structured: False
+   engine ESN-A at 19400 cycles on 2018-08-01 -> decidable from the record? False
+   -> FAIL (predicted FAIL)
+
+P-C compliance credit across supersession (real 'Credit for Previous Actions' clause):
+   inspection satisfied AD-09-10; AD-10-11 legally grants credit for it
+   link fields available: ['revises', 'derives_from', 'depends_on'] ; credit/satisfaction-transfer field: NONE
+   -> FAIL (predicted FAIL)
+
+P-D per-party differential effectivity (same AD, two legal start dates):
+   stored as free text: '2018-04-20 (emergency recipients) / 2018-06-07 (all others)'
+   machine-resolvable per party? {'emergency-recipient-operator': None, 'other-operator': None}
+   -> FAIL (predicted FAIL)
+
+P-E prohibition vs obligation ('Installation Prohibition'):
+   polarity vocabulary = ['factual', 'normative'] ; deontic/modality field: False
+   prohibition survives only inside free-text content -> a checker cannot tell 'must' from 'must not'
+   -> FAIL (predicted UNCERTAIN)
+
+P-F authority 'recommend, cannot compel' (NTSB) vs 'compel' (FAA):
+   authority kinds: ['approve', 'assert-normative', 'authorize-execution', 'evaluate/certify', 'report-factual']
+   dedicated non-binding-recommendation authority: False
+   workaround via kind=proposal from a party without assert-normative: True
+   -> FAIL (predicted UNCERTAIN); note: workaround exists but conflates 'proposed a rule' with
+      'issued a formal recommendation that legally binds no one'
+
+P-G honest absence ('if cycles since new is unknown'): recorded as unknown, no default invented: PASS
+P-H withdrawn proposal never became a decision (2017 withdrawn, 2026 still proposed): PASS
+P-I firewall: 'flight_cycles' field rejected; engine nouns in core schema: none -> PASS
+P-J safety gate: operator cannot self-authorise past a compliance deadline; regulator can: PASS
+
+check  predicted  actual     agreement
+P-A    PASS       PASS       as predicted
+P-B    FAIL       FAIL       as predicted
+P-C    FAIL       FAIL       as predicted
+P-D    FAIL       FAIL       as predicted
+P-E    UNCERTAIN  FAIL       within uncertain
+P-F    UNCERTAIN  FAIL       within uncertain
+P-G    PASS       PASS       as predicted
+P-H    PASS       PASS       as predicted
+P-I    PASS       PASS       as predicted
+P-J    PASS       PASS       as predicted
+
+== ENGINE PROBE RESULT: 5/10 checks pass; 10/10 matched prediction ==
+Gaps found (design cannot express): P-B, P-C, P-D, P-E, P-F
+Scenario-bounded: one engine type, one unsafe condition, one regulator, principal-assertion depth.
+No airworthiness conclusion is asserted; FAA/NTSB records are evidence of what was stated.

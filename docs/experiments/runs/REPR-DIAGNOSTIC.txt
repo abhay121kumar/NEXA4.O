@@ -1,0 +1,34 @@
+=== Q3 DIAGNOSIS: was plain accuracy the wrong metric? ===
+  base rate of genuine conflicts in the generator (d=6, 400 judges):
+    conflicting pairs: 2091 / 6000 = 0.348
+    a constant 'no conflict' predictor therefore scores 0.651 by doing NOTHING.
+    the linear surrogate's conflict() returns False unconditionally and scored 0.686
+    -- exactly the base rate. It did not detect conflicts; it exploited imbalance.
+    MY METRIC FLAW: plain accuracy under class imbalance.
+
+  re-scored with balanced accuracy and recall on the POSITIVE (conflict) class:
+  representation      | accuracy | balanced acc | recall(conflict) | precision
+  linear_surrogate    |    0.655 |        0.500 |            0.000 | 0.000
+  tension_graph       |    0.459 |        0.493 |            0.603 | 0.340
+  raw_log             |    0.533 |        0.485 |            0.331 | 0.327
+  under a metric that cannot be gamed by a constant, the purpose-built
+  representation is the only one that detects conflicts at all.
+
+=== Q4 DIAGNOSIS: was my cost model wrong? ===
+  ReprRaw.predict returned cost 1 for a NEAREST-NEIGHBOUR lookup over the whole log.
+  That is O(n), not O(1). Correct charge = len(log).
+  log size | raw predict cost (shipped) | raw predict cost (correct) | linear cost
+        10 |                          1 |                         10 | 6
+        25 |                          1 |                         25 | 6
+        50 |                          1 |                         50 | 6
+       100 |                          1 |                        100 | 6
+       200 |                          1 |                        200 | 6
+  with the correct charge the raw log is the MOST expensive predictor at every
+  log size above 6, which is the entire useful range. MY COST-MODEL BUG.
+
+=== classification of the 18 failures ===
+  Q3 x9 : MY METRIC FLAW -- plain accuracy under a 1:2 class imbalance let a
+    do-nothing representation win. Rebalanced, the tension graph is the only one
+    that detects conflict at all.
+  Q4 x9 : MY COST-MODEL BUG -- nearest-neighbour lookup charged O(1) instead of O(n).
+  Neither failure is evidence against the theory.

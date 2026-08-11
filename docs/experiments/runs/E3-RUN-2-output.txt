@@ -1,0 +1,8 @@
+X1 dispute attaches to evidence, assertion untouched: PASS
+X2 superseded AND still disputed, both visible, record intact: PASS
+X3 'proven' stays relative: premise dispute surfaces on the proof via derives-from, proof itself undisputed: PASS
+X4 accepted-then-withdrawn, full history retained: PASS
+X5 bitemporal: believed-then=['A-OBS-V1'], believed-now=['A-OBS-V2'], old value intact: PASS
+
+== E3 RUN 2 VERDICT: ALL SCENARIOS PASS (X1=P, X2=P, X3=P, X4=P, X5=P) ==
+Scenario-bounded: five targeted edge scenarios on toy records; concurrency and scale untested.

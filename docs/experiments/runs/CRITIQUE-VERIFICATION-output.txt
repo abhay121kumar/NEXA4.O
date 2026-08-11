@@ -1,0 +1,68 @@
+=== CRITIQUE #7: 'dimensional analysis CANNOT detect an omitted valid term' ===
+  full equation      dimension: [M L T^-2]
+  pressure-term REMOVED dimension: [M L T^-2]
+  is the TRUNCATED equation still dimensionally a valid force? True
+  -> a dimensional checker sees NOTHING wrong with the truncated form.
+  CRITIQUE #7 CONFIRMED - my headline claim was FALSE
+  My report said structural checking 'catches it regardless of uncertainty'.
+  It does not. My 'negative control' added pressure TO force -- a different,
+  much easier error. RETRACTED.
+
+=== CRITIQUE #1: the '1 of 7' result is hard-coded ===
+  literal lambda answers found in exp_bitemporal.py:
+    was it PLANNED or INSTALLED?               -> False
+    which CONFIGURATION (C4/C5)?               -> False
+    is it operational or under inspection?     -> False
+    who AUTHORIZED the installation?           -> False
+    was the record later CORRECTED?            -> False
+    what did we believe on 2027-06-01?         -> False
+  6 of the 7 questions are typed constants -> CRITIQUE CONFIRMED
+
+=== CRITIQUE #3: TransitionEvents never drive the projection ===
+  TransitionEvent objects constructed: 3
+  'EVENTS' referenced inside project(): False
+  -> CRITIQUE CONFIRMED: events are dead data; a corrected fact can contradict the
+     retained transition history and nothing notices.
+
+=== CRITIQUE #2: projection silently resolves conflicts by latest-wins ===
+  selection line: ['best = max(covering, key=lambda f: (f.valid_from, f.record_time))']
+  returns a conflict set when two records legitimately disagree? no
+  -> CRITIQUE CONFIRMED. This violates the design's own no-last-write-wins rule.
+
+=== CRITIQUE #6: the scale test's 'independent ground truth' is the same predicate ===
+  implementation predicate: valid_from <= t AND record_time <= k   -> True
+  'oracle' predicate:       valid_from <= t AND record_time <= k   -> True
+  -> CRITIQUE CONFIRMED: the same rule written twice is not an independent oracle.
+
+=== CRITIQUE #11: the generic modality table is invalid ===
+  'require' verdict independent of the condition:      True
+  'permit' verdict independent of whether it happened:  True
+  'waive' constant across all 4 input combinations:     True
+  -> CRITIQUE CONFIRMED: the '11 of 16 disagreements' headline is meaningless because
+     three of the four modalities are themselves wrong. The single installation-
+     prohibition case (forbid, condition unmet, action performed -> violated) survives.
+
+=== CRITIQUE #12: 'adopted' is not compliance evidence ===
+  compliance modelled as a boolean 'adopted' flag: True
+  missing from the compliance decision: applicable_action, subject, performed_on, evidence
+  -> CRITIQUE CONFIRMED: 'sufficient and necessary' was overstated; force+authority is
+     NECESSARY (the force-blind checker really does invent a violation) but not SUFFICIENT.
+
+=== CRITIQUE #9: three methods are not three independent validations ===
+  all three methods evaluate the SAME F(): definitions of F = 1
+  all three share the same inputs, distributions and independence assumptions
+  -> CRITIQUE CONFIRMED: they cross-check NUMERICAL PROPAGATION only, not model completeness.
+
+=== CRITIQUE #8: single-mdot form needs an explicit equal-mass-flow assumption ===
+  NASA general form: F = mdot_e*Ve - mdot_0*V0 + (pe-p0)*Ae
+  implemented form : F = mdot*(Ve - V0) + (pe-p0)*Ae
+  these are equal only if mdot_e == mdot_0 (i.e. fuel mass flow neglected)
+  with 2% fuel addition: general=34712.0 N vs implemented=33200.0 N -> difference 1512.0 N
+  -> CRITIQUE CONFIRMED: the assumption is load-bearing and was never declared.
+
+== VERIFICATION OF THE CRITIQUE ==
+  CONFIRMED by computation: C1, C11, C12, C2, C3, C6, C7, C8, C9
+  rejected:                 none
+
+Every item above was checked against the actual source or by re-computation.
+I am not agreeing out of deference; the code says the critique is right.

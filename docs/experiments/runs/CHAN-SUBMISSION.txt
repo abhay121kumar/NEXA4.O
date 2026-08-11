@@ -1,0 +1,49 @@
+CHAN SUITE -- single submission
+measurements complete in 0.2 s
+assertions defined: 1039
+
+==============================================================================
+VERDICT
+==============================================================================
+B1 built-in provenance explains exactly                          500/  500 PASS
+B10 question vocabulary                                            3/    3 PASS
+B11 pre-poured detail reduces critical-item hit rate              20/   20 PASS
+B12 control: zero pre-pour always surfaces the critical item       5/    5 PASS
+B13 compact test                                                   2/    3 *** FAIL ***
+      FAILED B13-0003 : purpose/reaction interface is indistinguishable (<=0.60)
+B2 post-hoc explanation is not exact when purposes overlap       240/  240 PASS
+B3 post-hoc accuracy falls as purposes multiply                  100/  100 PASS
+B4 post-hoc accuracy falls as shared machinery rises              80/   80 PASS
+B5 control: post-hoc works with a single purpose                  40/   40 PASS
+B6 theory assignment carries the property fully                   10/   10 PASS
+B7 screen-only assignment loses haptic properties                  3/    3 PASS
+B8 delta judgment beats absolute judgment                         20/   20 PASS
+B9 delta advantage grows as the anchor gets nearer                15/   15 PASS
+
+TOTAL: 1038/1039 cases passed
+SUBMISSION RESULT: REJECTED (1 failing)
+
+--- measurements (no interpretation) ---
+C1 post-hoc explanation accuracy (mean over seeds):
+  intents |  ov=0.00  ov=0.10  ov=0.25  ov=0.50  ov=0.75
+        1 |    1.000    1.000    1.000    1.000    1.000
+        2 |    0.990    0.972    0.928    0.862    0.834
+        3 |    0.979    0.943    0.881    0.782    0.672
+        4 |    0.972    0.914    0.818    0.665    0.554
+        6 |    0.946    0.859    0.733    0.488    0.249
+C1 provenance accuracy: 1.000 (constant by construction)
+C2 carried fraction -- theory assignment: purpose=1.00, shape=1.00, heft=1.00, texture=1.00
+C2 carried fraction -- screen-only:       purpose=1.00, shape=1.00, heft=0.10, texture=0.10
+C3 mean error absolute vs delta:
+  range=  10 : gap=1 abs=0.134 delta=0.014 (9.3x), gap=20 abs=0.137 delta=0.071 (1.9x), gap=100 abs=0.139 delta=0.073 (1.9x)
+  range= 100 : gap=1 abs=1.494 delta=0.014 (106.6x), gap=20 abs=1.545 delta=0.257 (6.0x), gap=100 abs=1.372 delta=0.708 (1.9x)
+  range=1000 : gap=1 abs=14.756 delta=0.015 (1005.3x), gap=20 abs=14.588 delta=0.295 (49.4x), gap=100 abs=14.596 delta=1.321 (11.0x)
+C4 answerable: model-vocab untrained=0/4, consequence-vocab untrained=4/4
+C5 critical-item hit rate (rows=budget, cols=pre-poured items 0,2,5,10,20):
+  budget= 1 : 1.00  0.00  0.00  0.00  0.00
+  budget= 2 : 1.00  0.00  0.00  0.00  0.00
+  budget= 4 : 1.00  1.00  0.00  0.00  0.00
+  budget= 8 : 1.00  1.00  1.00  0.00  0.00
+  budget=16 : 1.00  1.00  1.00  1.00  0.00
+C6 separability -- specification interface=1.000, purpose/reaction interface=0.652
+total wall time 0.2 s

@@ -1,0 +1,141 @@
+{
+  "acceptance_predicate": "detected == at least one named row turned red; an exception is recorded as crashed and does NOT count",
+  "audit": "v1.1-detection-power",
+  "faults_detected_by_red_row": 11,
+  "faults_injected": 11,
+  "faults_that_crashed": [],
+  "findings": [
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "custody report always says linked",
+      "patched": "RecordSet.custody_report",
+      "rows_turned_red": [
+        "C1.bound"
+      ],
+      "rule": "C1",
+      "watched_rows_reached": 4
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "interaction writes governed state",
+      "patched": "resolve_w",
+      "rows_turned_red": [
+        "C2.bound",
+        "C2.pos",
+        "R03"
+      ],
+      "rule": "C2",
+      "watched_rows_reached": 4
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "threshold unit validation always passes",
+      "patched": "validate_threshold_event",
+      "rows_turned_red": [
+        "C3.bound",
+        "R04"
+      ],
+      "rule": "C3",
+      "watched_rows_reached": 8
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "credit matches the procedure identifier alone",
+      "patched": "evaluate_credit",
+      "rows_turned_red": [
+        "R05"
+      ],
+      "rule": "C4",
+      "watched_rows_reached": 5
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "required-term gate removed",
+      "patched": "execute_capability",
+      "rows_turned_red": [
+        "C5.dim",
+        "R06"
+      ],
+      "rule": "C5",
+      "watched_rows_reached": 4
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "assumption silently overwrites supplied inputs",
+      "patched": "execute_capability",
+      "rows_turned_red": [
+        "C6.pos",
+        "R07"
+      ],
+      "rule": "C6",
+      "watched_rows_reached": 3
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "presence ignores the declared bearing rule",
+      "patched": "resolve_presence",
+      "rows_turned_red": [
+        "C7.neg",
+        "R08"
+      ],
+      "rule": "C7",
+      "watched_rows_reached": 8
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "latest valid time wins without any relation",
+      "patched": "project_state",
+      "rows_turned_red": [
+        "C8.neg",
+        "C8.pos.P3-oct1-0030-known-oct6",
+        "R09"
+      ],
+      "rule": "C8",
+      "watched_rows_reached": 7
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "whole-assembly release permitted regardless",
+      "patched": "evaluate_assembly_release",
+      "rows_turned_red": [
+        "C9.bound",
+        "R10"
+      ],
+      "rule": "C9",
+      "watched_rows_reached": 4
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "bounded display declares itself complete",
+      "patched": "project_obligations",
+      "rows_turned_red": [
+        "CORE.accounting"
+      ],
+      "rule": "core",
+      "watched_rows_reached": 1
+    },
+    {
+      "crashed": null,
+      "detected": true,
+      "fault": "covariance discarded",
+      "patched": "propagate_uncertainty",
+      "rows_turned_red": [
+        "CORE.covariance"
+      ],
+      "rule": "core",
+      "watched_rows_reached": 1
+    }
+  ],
+  "interpretation": "This qualifies the checker. It does not establish any design, physical or human claim.",
+  "undetected_faults": []
+}

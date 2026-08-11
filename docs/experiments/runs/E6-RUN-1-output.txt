@@ -1,0 +1,10 @@
+T1 ST-1: 3 readings, wrong default (decision) blocked+rejected, corrected to proposal, full chain kept: PASS
+T2 ST-2: normative reading stays 'proposed' pending explicit confirmation; exploration recorded under policy: PASS
+T3 EX-1: real expression through the SAME interpretation chain; typed coordination (not 'intent'), not synthetic: PASS
+T4 ST-3: high-impact manipulation yields proposals only; unauthorized acceptance BLOCKED (BLOCKED accept A-ST1-WRONG by user-1 (no authority)): PASS
+T5 correction marks downstream stale (DERIVED-X from rejected A-ST1-WRONG): PASS
+
+apparatus honesty: every manipulation event carries synthetic=True (never evidence, never a brief): True
+
+== E6 RUN 1 VERDICT: ALL SCENARIOS PASS (T1=P, T2=P, T3=P, T4=P, T5=P) ==
+Scenario-bounded: scripted apparatus, no real UI, no real user; H7 remains unproven for real workspaces.

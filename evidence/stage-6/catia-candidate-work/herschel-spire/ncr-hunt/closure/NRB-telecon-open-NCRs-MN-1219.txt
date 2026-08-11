@@ -1,0 +1,252 @@
+                                                                       SPIRE-AST-MOM-002732
+
+Minutes of Meeting
+
+Date:           11.05.2006                              Herschel
+Doc.-No.:       HP-2-ASED-MN-1219
+                EADS Astrium FN                         Chairman:      D.Hendry
+Meeting place:
+
+Date/Time:      11.05.2006 / 14-00                      Secretary      D.Hendry
+Agenda dated:   NRB
+                                                        Close of Meeting: 11.05.06
+
+Subject:        SPIRE EQM Open NCRs NRB (telecon)
+Participants:
+                J.Rautakoski (ESA)                      Additional     ESA
+                C.Scharmberg (ESA)                      Distribution:  ASP
+                E.Sawyer (SPIRE)
+                A.Knight (AAS-F)
+                S. Idler (ASED)
+                D.Hendry (ASED)
+                W.Hund (ASED) PT
+
+Page: 1 of 7 Page(s)                                    Summary of Results of Sheets 2 till
+    Brief-Minutes (except following sheets)
+
+Earth Observation & Science Division - Friedrichshafen
+Doc.-No.:  HP-2-ASED-MN-1219
+Date:      11.05.2006
+Page:      2
+
+Reference                                Results                                                                Remarks
+
+           Open EQM NCRs
+
+           ASED Status list see Annex 1
+
+           ASED-NC-1248 SPIRE SIH PSW JFETV Gnd open line
+           Actions still open on ASED
+           A1 Clarify why this open line was measured after the gnd wires had been removed from the inner
+           harness and the shields used as the grounding path, all other lines checked were OK
+           A2 Confirm configuration for FM harness ie,Inner, external and SVM with respect to gnd wires.
+           A3 Confirm resistance measurements and correct values for FM
+           NCR remains OPEN
+           ASED-NC-1340 SPIRE FPU SIH Connectors not fully fixed.
+           SPIRE confirm that the connectors are the same for EM and FM
+           ASED use standard Glenair connectors on the harness, in the frame of the ASED Thermal
+           qualification programme Glenair is mated with Cristex and thermally tested.
+           Mechanical testing is not performed.
+           During the STM 2 campaign the connections will again be checked during integration and mating
+           SPIRE will provide a mounted sample of the Cristex connector for further investigation.
+           NCR remains OPEN
+
+            ASED-NC-1375 Source sequence counter Errors between instruments and CCS
+            This problem has been seen on all instruments at various rates PACS have modified their OBSW
+            (Probably to perform a re sync) SPIRE will contact directly the SW developer as they are common to
+            both instruments and investigate a possible fix.
+            NCR remains OPEN
+            ASED-NC-1662 High correlation between cryo cover temp and SPIRE L1
+            AAS-F have performed an analysis and produced a assessment/TN which confirms the correlation
+            within the EQM environment.
+            NCR is CLOSED
+
+Earth Observation & Science Division ­ Friedrichshafen
+Doc.-No.:  HP-2-ASED-MN-1219
+Date:      11.05.2006
+Page:      3
+
+Reference                                               Results                                                    Remarks
+
+           ASED-NC-1688 Evaporator temp not correct with respect to L0 Temp
+           SPIRE confirm this is a calibration error within their MIB and that there is no HW fault.
+           SPIRE will confirm if this has already been corrected in the current version to be used for STM 2
+           testing or if it will only be implemented for FM
+           NCR is CLOSED with note for FM validation.
+
+           ASED-NC-1800 SPIRE EMC H-Field RS test results non conformances
+           The EMC meeting HP-2-ASED-MN-1205 dated 05.05.06 states the NCR could be closed "as the
+           distance of the SA to the SPIRE harness allows additional 20db attenuation of the H-field. For H-field
+           high system margins are expected"
+           NCR is CLOSED
+
+           ASED-NC-1804 SPIRE EMC E-Field RS test results non conformances
+
+           SPIRE have produced a draft analysis ref SPIRE-RAL-REP-002577
+           EMC teting is on going at RAL with additional filters in some lines the test should establish the
+           performance of both filtered and unfiltered channels.
+           NCR remains OPEN
+
+           ASED-NC-1812 SPIRE detector chain partial failure
+           Problem was attributed to the QLA SW and this has now been updated.
+           SPIRE will provide the version number of the new QLA SW NCR is CLOSED
+
+Earth Observation & Science Division ­ Friedrichshafen
+Doc.-No.:  HP-2-ASED-MN-1219
+Date:      11.05.2006
+Page:      4
+
+Reference                                               Results                                                 Remarks
+
+           ASED-NC-1083 SPIRE Mil bus functional behaviour out of requirement detected with IDAS
+           ASED confirm this was a measurement set up error and the Mil bus operated correctly through out
+           the entire EQM test campaign
+           The set up has now been modified as detailed in attached annex 2.
+           NCR is CLOSED
+
+           ASED-NC-1297 Launch latch configuration
+           SPIRE to provide a update to the HDD containing the launch latch configuration, the harness and pin
+           out has been manufactured in line with the detail provided in an e-mail from SPIRE.
+           SPIRE to formalise
+
+           AOB
+           For future NCR status review an Agenda point will be added to the Progress meetings, ESA request
+           that ASED PA provide the status prior to the PM..
+           ASED and AAS-F PA participation is requested and can be by telecom unless other wise decided
+           ASED PA suggest that when the PRISMA NCR system is fully functional that ESA PA can generate
+           the status as input for the PM but until this is effective ASED PA will perform the task
+
+Earth Observation & Science Division ­ Friedrichshafen
+Doc.-No.:  HP-2-ASED-MN-1219
+Date:      11.05.2006
+Page:      5
+
+                                                        Action Items List
+
+No.: Description:                                       Due Date Originator  Actionee  Source  Completion
+
+                                                        Comp./Pers. Comp./Pers.
+
+Earth Observation & Science Division ­ Friedrichshafen
+HP-112000-ASED-NC-1248                                                    Open Discrepancy between EICD and IID-B NO
+SPIRE SIH PSW_JFETV Gnd open line
+Integration;Open;12-JUL-05 SPIRE Elec Integration                               Use as is for EQM                        RFW to be raised for PFM
+HP-112000-ASED-NC-1340
+SPIRE FPU SIH Connectors not fully fixed                                  Open  Use as is for EQM                        TBD
+Integration; Open; Cat 4; Unit                                            Open                                           Spire to supply sample of
+HP-112000-ASED-NC-1375                                                          Open SPIRE to investigate                connector and fixing screws
+"Source Sequence Counter Errors between instruments and CCS                     Also seen on PACS and confirmed as       YES
+"Test",Open,"Soft","Unit", 22-AUG-05, SPIRE SFT Warm                            OBSW fault.                              If not identified and
+                                                                                HIFI see smaller number of errors and    resolved.
+HP-112000-ASED-NC-1662,                                                         SPIRE sees only a few.                   Overflow of errors might
+"High correlation between cryo cover temp and SPIRE L1 temp ",                  To be further investigated by            result in a missed serious
+"Test",Open,"Cat1","Subsystem", 25-OCT-05, SPIRE IMT Pt 2                       Instruments                              error.
+
+HP-112000-ASED-NC-1688                                                    Open  Open Way forward to be discussed at      TBD
+,"Evaporator temperature not correct wrt L0 temperature                         H-EPLM PM
+","Test",Open,"Cat1","Unit", 07-NOV-05, PACS/SPIRE // Mode IMT                  ESA will provide a Thermal model for
+HP-112000-ASED-NC-1800                                                          EQM which can be used for further
+SPIRE EMC H-Field RS Test Results non conformances                              correlation.
+","Test",Open,"Cat1","Module", 29-NOV-05 , SPIRE EMC test
+HP-112000-ASED-NC-1804                                                    Open  Open SPIRE/ESA to Investigate.           TBD
+SPIRE EMC E-Field RS test results non conformances                        Open  Possible calibration error (if so, then  TBD
+","Test",Open,"Cat1","Module", 30-NOV-05, SPIRE EMC Test                        this should be solved in the MIB)
+HP-112000-ASED-NC-1812                                                          Open Spire to analyse results and
+SPIRE detector chain partial failure                                            see list of Harness related NCRs
+"Test",Open,"Soft","EGSE", 02-DEC-05 , SPIRE EMC Test
+HP-112200-ASED-NC-1083,                                                   Open Open SPIRE to analyse results and         TBD
+"SPIRE: MIL bus functional behaviour out of requirement detect. w. IDAS"            see list of harness related NCRs
+"Test",Open,"Soft","EGSE", 18-MAY-05, SPIRE IDAS Check out
+                                                                          Open Open SPIRE QLA SW fault                   TBD
+                                                                                    To be corrected by SPIRE
+
+                                                                          Open IDAS measurement protocol                 None
+                                                                                                                         IDAS measurement
+                                                                                                                         protocol to be validated on
+                                                                                                                         EQM CW 50
+EADS Astrium                            Distribution List                                                   Herschel
+
+                Name                    Dep./Comp.          Name                                            Dep./Comp.
+
+               Alberti von Mathias Dr.  ASG22               Schweickert Gunn                                ASG22
+     X Barlage Bernhard                 AED13               Steininger Eric                                 AED32
+                                        ASA42       X Stritter Rene                                         AED11
+               Bayer Thomas             ASA45               Suess Rudi                                      OTN/ASA44
+               Brune Holger             AED2                Thörmer Klaus-Horst Dr.                         OTN/AED65
+               Edelhoff Dirk            ASG13               Wagner Klaus                                    ASG22
+               Fehringer Alexander      AED 65              Wietbrock Walter                                AET12
+               Fricke Wolfgang Dr.      ASA42               Wöhler Hans                                     ASG22
+               Geiger Hermann           OTN/ASA44
+               Grasl Andreas            AET12       X Alcatel Alenia Space Cannes                           ASP
+               Grasshoff Brigitte       AED32       X ESA/ESTEC                                             ESA
+               Hartmann Hans            ASG22
+               Hauser Armin             Terma                                Instruments:
+     X Hendry David                     ASA42
+               Hengstler Reinhold       ASG22                                MPE (PACS)                     MPE
+               Hinger Jürgen            AED65
+     X Hohn Rüdiger                     AED32       X RAL (SPIRE)                                           RAL
+               Hölzle Edgar Dr.         ASA42
+               Huber Johann             ASE252                               SRON (HIFI)                    SRON
+               Hund Walter              AED312
+     X Idler Siegmund                   Terma                                Subcontractors:
+     X Ilsen Stijn                      FAE12
+               Ivády von András         ASG22                                Air Liquide, Space Department  AIR
+               Jahn Gerd Dr.            ASM2
+               Kalde Clemens            OTN/ASA42                            Air Liquide, Space Department  AIRS
+               Kameter Rudolf           AET42
+               Kettner Bernhard         AET32                                Air Liquide, Orbital System    AIRT
+               Knoblauch August         ASA43
+     X Koelle Markus                    AED312                               Alcatel Alenia Space Antwerp   ABSP
+               Koppe Axel               AED65
+               Kroeker Jürgen           Terma                                Austrian Aerospace             AAE
+               La Gioia Valentina       OTN/ASQ22
+     X Lamprecht Ernst                  ASE252                               Austrian Aerospace             AAEM
+     X Lang Jürgen                      AED15
+               Langenstein Rolf         ASA41                                APCO Technologies S. A.        APCO
+               Langfermann Michael      ASA43
+               Much Christoph           ASA42                                Bieri Engineering B. V.        BIER
+               Müller Jörg              ASA43
+               Müller Martin            ASG13                                BOC Edwards                    BOCE
+               Peltz Heinz-Willi        AED65
+               Pietroboni Karin         AED2                                 Dutch Space Solar Arrays       DSSA
+               Platzer Wilhelm          ASA42
+               Reichle Konrad           OTN/ASA44                            EADS Astrium Sub-Subsyst. & Equipment ASSE
+               Runge Axel               AED32
+     X Schink Dietmar                   OTN/ASA44                            EADS CASA Espacio              CASA
+     X Schlosser Christian              FAE12
+               Schmidt Rudolf                                                EADS CASA Espacio              ECAS
+
+                                                                             EADS Space Transportation      ASIP
+
+                                                                             Eurocopter                     ECD
+
+                                                                             European Test Services         ETS
+
+                                                                             HTS AG Zürich                  HTSZ
+
+                                                                             Linde                          LIND
+
+                                                                             Patria New Technologies Oy     PANT
+
+                                                                             Phoenix, Volkmarsen            PHOE
+
+                                                                             Prototech AS                   PROT
+
+                                                                             QMC Instruments Ltd.           QMC
+
+                                                                             Rembe, Brilon                  REMB
+
+                                                                             Rosemount Aerospace GmbH       ROSE
+
+                                                                             RYMSA, Radiación y Microondas S.A. RYM
+
+                                                                             SENER Ingenieria SA            SEN
+
+                                                                             Stöhr, Königsbrunn             STOE
+
+                                                                             Terma A/S, Herlev              TER
+
+Doc. No:  Dokumentennummer                                                                                  Page 1
+Issue:    -
+Date:     TT.MM.JJ                      File: MN-1219 Distrubution list.doc
+

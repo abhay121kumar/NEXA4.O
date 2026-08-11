@@ -1,0 +1,40 @@
+=== L5 DIAGNOSIS: was it a harness bug? ===
+  metric = fraction of edits that landed on the commitment the human intended
+  mapping knowledge | buggy harness | fixed harness
+               1.00 |         0.896 | 1.000
+               0.70 |         0.894 | 0.691
+               0.40 |         0.889 | 0.394
+               0.00 |         0.889 | 0.000
+  the buggy harness produces nearly the same number for every mapping level:
+  it chose the target at random in BOTH branches, so the variable under test had
+  no path to the metric. L5 was MY HARNESS BUG. With the fix, on-target edit rate
+  tracks mapping knowledge exactly (1.00 -> 0.00), so the theory's claim about
+  feature trees is now measurable -- and was previously UNTESTED, not refuted.
+
+=== L15 DIAGNOSIS: was my visibility model too kind? ===
+  shipped model: EVERY unstated commitment has the same non-zero visibility
+  -> geometric waiting time -> guaranteed eventual convergence to 1.00
+  rounds needed to reach 1.00 under the shipped uniform model:
+    visibility=0.1 : reached 1.00 in 200/200 runs, median round 26.0
+    visibility=0.3 : reached 1.00 in 200/200 runs, median round 12.0
+    visibility=0.6 : reached 1.00 in 200/200 runs, median round 8.0
+
+  heterogeneous model: some tacit preferences are never triggered by any reachable
+  proposal (visibility 0). Fraction never-visible -> plateau:
+  never-visible share | plateau after 200 rounds
+                  0.0 | 1.000
+                  0.1 | 0.932
+                  0.2 | 0.854
+                  0.3 | 0.783
+                  0.5 | 0.661
+  the plateau equals 1 - (never-visible share), as expected. My shipped model had
+  share=0, so it could not plateau. L15 was MY FALSE ASSUMPTION, not evidence that
+  tacit intent fully converges. The theory's honest difficulty stands untested by
+  the shipped run and is quantified here: the ceiling is set by what no proposal
+  can ever expose.
+
+=== classification of the 5 failures ===
+  L5  x3 : HARNESS BUG (mine) -- variable under test had no path to the metric.
+           The feature-tree claim is UNTESTED by the shipped run, not refuted.
+  L15 x2 : FALSE ASSUMPTION (mine) -- uniform non-zero visibility guarantees
+           convergence. With never-visible items the plateau appears exactly.

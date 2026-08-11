@@ -1,0 +1,58 @@
+                                                      LIGO ­ E1200420-v2                                           sheet 1 of 2
+                                                                                                                    New Rev
+Document Change Notice (DCN) Title:                                                                                 V4
+
+Document No.            HEPI Pier Pod Design Change Notice
+Doc-Rev
+D080521-v3
+
+(Continue on sheet 2 if needed)
+
+CHANGE DESCRIPTION (FROM/TO):
+Initial Release has been changed to v4 by changing R13 from a 2 KOhm resistor to a 33.2K Ohm resistor. This
+will change the gain of the L4C channels from 22 to 333. A thin film resistor should be used for this replacement.
+An example of good parts are Digikey P/N:
+RNCP1206FTD33K2CT-ND.
+
+REASON FOR CHANGE: To raise the gain of the L4C channels in the Pier Pods.
+
+ACTION:        Incorporate Change          Attach DCN to Drawings               Other Action (specify):
+
+             DISPOSITION OF HARDWARE                                                             DCN DISTRIBUTION
+            (IDENTIFY SERIAL NUMBERS)
+No hardware was affected (record change only):                Required:
+List S/Ns which comply already: None                          excomm (Lab Grp Leads, LSC Spokesperson)
+                                                              Michael Landry (LHO AdL Liaison)
+List S/Ns to be reworked/scrapped: All                        Brian O'Reilly (LLO AdL Liaison)
+                                                              Bill Tyler (Lab Safety & QA)
+List S/N's to be built with this change: all future Chassis.
+                                                                  Recommended (AdL Area/Subsys Leads & Cog. Sci./Eng., subsystem
+                                                                  email distribution lists): [please delete if/as appropriate for this DCN]
+
+                                                                  Ken Mason     Brian Lantz  Richard McCarthy
+
+                                                                  Celine Remet  Mike Fyffe   Vincent L'Huiller
+
+List S/Ns to be retested per this change:
+
+Other disposition/instructions or additional comments:        Additional Distribution List for this DCN:
+
+SAFETY, COST, SCHEDULE, REQUIREMENTS IMPACT?                  NO      YES
+
+(If YES, enter CR (CCB) or TCP (TRB) #)                           OTHER APPROVALS (SPECIFY)
+
+         APPROVALS:                        DATE                                                                    DATE
+
+ORIGINATOR: Ben Abbott                     4/24/2012
+
+TASK LEADER: Brian Lantz
+
+GROUP LEADER:
+
+DCC RELEASE:
+
+                                                                                Form F0900007-v1
+LIGO ­ E1200420-v2  sheet 2 of 2
+
+                    Form F0900007-v1
+

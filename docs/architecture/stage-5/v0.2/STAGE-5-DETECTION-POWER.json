@@ -1,0 +1,268 @@
+{
+  "acceptance_predicate": "detected == at least one named check turned red AND no exception occurred",
+  "audit": "stage5-detection-power",
+  "families_covered": [
+    "adversarial",
+    "audit",
+    "benchmarks",
+    "bypass-detector",
+    "derivation",
+    "traceability",
+    "walkthrough"
+  ],
+  "faults_detected": 23,
+  "faults_injected": 23,
+  "faults_that_crashed": [],
+  "findings": [
+    {
+      "checks_turned_red": [
+        "A03"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "record append overwrites earlier records of the same kind",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "A04",
+        "A05"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "release decision ignores the authority grant",
+      "red_count": 2
+    },
+    {
+      "checks_turned_red": [
+        "WT-01:complete checklist without release authority stays blocked",
+        "WT-01:partial checklist does not release"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "walkthrough",
+      "fault": "release decision ignores the authority grant",
+      "red_count": 2
+    },
+    {
+      "checks_turned_red": [
+        "A05"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "partial or empty checklist reports ready",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-08:a blank waiver value does not waive",
+        "AD-08:a partial registry does not release",
+        "AD-08:a partial registry is not ready",
+        "AD-08:an empty registry is undetermined, never ready",
+        "AD-11:the partially completed plan cannot release",
+        "AD-14:boolean waiver cannot make a criterion ready"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "partial or empty checklist reports ready",
+      "red_count": 6
+    },
+    {
+      "checks_turned_red": [
+        "A06"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "projection answers unqualified questions by latest valid time",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "WT-08:mid-September observed state is Cell-A",
+        "WT-08:same valid time answers Cell-A before the correction is known",
+        "WT-08:selection names its authorizing relation",
+        "WT-08:the planned layer never returns an observed claim",
+        "WT-08:unqualified question is undetermined",
+        "WT-08:without a transition relation the same pair is a conflict"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "walkthrough",
+      "fault": "projection answers unqualified questions by latest valid time",
+      "red_count": 6
+    },
+    {
+      "checks_turned_red": [
+        "A07"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "workspace interaction writes governed state",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "WT-01:interaction does not write governed state",
+        "WT-09:an undeclared operation is undetermined",
+        "WT-09:no interaction mode writes governed state"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "walkthrough",
+      "fault": "workspace interaction writes governed state",
+      "red_count": 3
+    },
+    {
+      "checks_turned_red": [
+        "A08"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "a capability may evaluate its own output",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "WT-01:self-evaluation refused"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "walkthrough",
+      "fault": "a capability may evaluate its own output",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-07:boolean coerced to a number refused",
+        "AD-07:no result records created at all"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "NaN, infinity and unit-less quantities admitted",
+      "red_count": 2
+    },
+    {
+      "checks_turned_red": [
+        "AD-13:only one governed record created",
+        "AD-13:the duplicate is detected"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "duplicate delivery creates a second governed record",
+      "red_count": 2
+    },
+    {
+      "checks_turned_red": [
+        "A09"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "a domain noun is written into a core clause",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "A10"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "audit",
+      "fault": "a technology choice is written into a clause",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "C02.1"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "traceability",
+      "fault": "a clause cites an unresolvable trace token",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "Q-SCALE-CONFIG"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "benchmarks",
+      "fault": "a benchmark question has no numeric failure threshold",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "1",
+        "2",
+        "3"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "derivation",
+      "fault": "the producer/evaluator separation constraint is dropped",
+      "red_count": 3
+    },
+    {
+      "checks_turned_red": [
+        "unauthorized-baseline"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "bypass-detector",
+      "fault": "a workspace calls a release clause it does not produce",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-14:invented source entry is refused"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "an invented source-entry dictionary is accepted",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-14:fabricated grant cannot permit release"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "a fabricated grant dictionary is treated as issued",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-14:boolean waiver cannot make a criterion ready"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "a boolean waiver makes an unevaluated criterion ready",
+      "red_count": 1
+    },
+    {
+      "checks_turned_red": [
+        "AD-14:selection outside retained candidates is refused",
+        "AD-14:unretained event is refused"
+      ],
+      "crashed": null,
+      "detected": true,
+      "family": "adversarial",
+      "fault": "an unretained event or outside candidate selection is accepted",
+      "red_count": 2
+    }
+  ],
+  "undetected_faults": []
+}

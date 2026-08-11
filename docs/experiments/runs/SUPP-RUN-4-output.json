@@ -1,0 +1,482 @@
+{
+  "boundary": "Bounded boundary guards only; not exhaustive input validation or evidence of design adequacy.",
+  "design_adequacy": "not-established",
+  "failed_ids": [],
+  "human_participation": false,
+  "rows": [
+    {
+      "actual": {
+        "authority_grant": "AG-1",
+        "authority_valid": true,
+        "consequence_class": "high",
+        "impact_assessed": true,
+        "proposal": "P-HIGH",
+        "proposal_valid": true,
+        "reason": "impact assessed and qualified scoped authority granted",
+        "released": true
+      },
+      "cannot_prove": "real authority, safe release, or complete Stage 3 proposal admission",
+      "case": "positive",
+      "claim": "admitted proposal can reach qualified release gate",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": true,
+      "id": "C18.pos",
+      "passed": true,
+      "rule": "C18"
+    },
+    {
+      "actual": {
+        "authority_grant": "AG-1",
+        "authority_valid": true,
+        "impact_assessed": true,
+        "proposal": "",
+        "proposal_valid": false,
+        "reason": "change proposal did not pass minimum admission",
+        "released": false
+      },
+      "cannot_prove": "real authority, safe release, or complete Stage 3 proposal admission",
+      "case": "regression",
+      "claim": "blank proposal cannot release",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": false,
+      "id": "C18.reg",
+      "passed": true,
+      "rule": "C18"
+    },
+    {
+      "actual": {
+        "authority_grant": "AG-1",
+        "authority_valid": true,
+        "impact_assessed": true,
+        "proposal": "P",
+        "proposal_valid": false,
+        "reason": "change proposal did not pass minimum admission",
+        "released": false
+      },
+      "cannot_prove": "real authority, safe release, or complete Stage 3 proposal admission",
+      "case": "boundary",
+      "claim": "undeclared consequence class cannot release",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": false,
+      "id": "C18.bound",
+      "passed": true,
+      "rule": "C18"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [
+          "nut",
+          "washer"
+        ],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "nut",
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "extraneous_dispositions": [],
+        "extraneous_waivers": [],
+        "invalid_waivers": [],
+        "reason": "every required criterion is satisfied or validly waived",
+        "release": "permitted",
+        "release_blocked": false
+      },
+      "cannot_prove": "real assembly safety or checklist completeness",
+      "case": "positive",
+      "claim": "non-empty satisfied registry permits",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "permitted",
+      "id": "C19.pos",
+      "passed": true,
+      "rule": "C19"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [],
+        "criteria_invalid": [],
+        "criteria_required": [],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "invalid_waivers": [],
+        "reason": "required criteria registry is empty or invalid",
+        "release": "undetermined",
+        "release_blocked": true
+      },
+      "cannot_prove": "real assembly safety or checklist completeness",
+      "case": "regression",
+      "claim": "empty registry cannot release",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "undetermined",
+      "id": "C19.reg",
+      "passed": true,
+      "rule": "C19"
+    },
+    {
+      "actual": {
+        "criteria_evaluated": [],
+        "criteria_invalid": [],
+        "criteria_required": [
+          "washer"
+        ],
+        "criteria_undetermined": [],
+        "criteria_unevaluated": [],
+        "criteria_violated": [],
+        "criteria_waived": [],
+        "extraneous_dispositions": [
+          "unregistered"
+        ],
+        "extraneous_waivers": [],
+        "invalid_waivers": [],
+        "reason": "unregistered disposition or waiver key",
+        "release": "undetermined",
+        "release_blocked": true
+      },
+      "cannot_prove": "real assembly safety or checklist completeness",
+      "case": "boundary",
+      "claim": "unregistered disposition prevents release",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "undetermined",
+      "id": "C19.bound",
+      "passed": true,
+      "rule": "C19"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "duplicate_kinds": [],
+        "event_status": {
+          "calendar-threshold-reached": false,
+          "cycle-threshold-reached": true
+        },
+        "invalid_events": [],
+        "reason": "at least one required threshold event has not occurred",
+        "required_events": [
+          "calendar-threshold-reached",
+          "cycle-threshold-reached"
+        ],
+        "state": "S1",
+        "verdict": "not-yet-due"
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "positive",
+      "claim": "Boolean false remains not-yet-due",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "not-yet-due",
+      "id": "C20.pos",
+      "passed": true,
+      "rule": "C20"
+    },
+    {
+      "actual": {
+        "branch": null,
+        "duplicate_kinds": [],
+        "event_status": {},
+        "invalid_events": [
+          {
+            "kind": "calendar-threshold-reached",
+            "reached": "False",
+            "reason": "reached must be exactly true, false or null",
+            "unit": "day"
+          }
+        ],
+        "reason": "threshold truth validation failed before applicability",
+        "required_events": [],
+        "state": "S2",
+        "verdict": "invalid"
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "regression",
+      "claim": "string False is invalid, not truthy",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C20.reg",
+      "passed": true,
+      "rule": "C20"
+    },
+    {
+      "actual": {
+        "branch": null,
+        "duplicate_kinds": [],
+        "event_status": {},
+        "invalid_events": [
+          {
+            "kind": "calendar-threshold-reached",
+            "reached": 1,
+            "reason": "reached must be exactly true, false or null",
+            "unit": "day"
+          }
+        ],
+        "reason": "threshold truth validation failed before applicability",
+        "required_events": [],
+        "state": "S3",
+        "verdict": "invalid"
+      },
+      "cannot_prove": "actual maintenance applicability",
+      "case": "boundary",
+      "claim": "integer one is not Boolean true",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C20.bound",
+      "passed": true,
+      "rule": "C20"
+    },
+    {
+      "actual": {
+        "duplicate_properties": [],
+        "ignored_observations": [],
+        "samples_in_window": 1,
+        "subject": "S",
+        "supporting_absent": [
+          "O"
+        ],
+        "supporting_present": [],
+        "verdict": "absent"
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "positive",
+      "claim": "declared bearing interprets measured zero",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "absent",
+      "id": "C21.pos",
+      "passed": true,
+      "rule": "C21"
+    },
+    {
+      "actual": {
+        "duplicate_properties": [],
+        "ignored_observations": [],
+        "invalid_inputs": [
+          {
+            "bearing": "banana",
+            "measured_property": "power",
+            "reason": "undeclared presence bearing"
+          }
+        ],
+        "reason": "presence input validation failed",
+        "samples_in_window": 0,
+        "subject": "S",
+        "supporting_absent": [],
+        "supporting_present": [],
+        "verdict": "invalid"
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "regression",
+      "claim": "undeclared bearing is invalid, not unknown",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C21.reg",
+      "passed": true,
+      "rule": "C21"
+    },
+    {
+      "actual": {
+        "duplicate_properties": [],
+        "ignored_observations": [],
+        "invalid_inputs": [
+          {
+            "observation": "O",
+            "reason": "observation time is not offset-aware"
+          }
+        ],
+        "reason": "presence input validation failed",
+        "samples_in_window": 0,
+        "subject": "S",
+        "supporting_absent": [],
+        "supporting_present": [],
+        "verdict": "invalid"
+      },
+      "cannot_prove": "actual subject presence",
+      "case": "boundary",
+      "claim": "offset-naive observation is invalid",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C21.bound",
+      "passed": true,
+      "rule": "C21"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": null,
+        "declared_assumptions": [
+          "one-dimensional",
+          "steady-state"
+        ],
+        "duplicate_terms": [],
+        "executed": true,
+        "missing_required_terms": [],
+        "output_assertion_emitted": true,
+        "physical_adequacy": "not-evaluated",
+        "resolution_selects": null,
+        "result_N": 34712.0,
+        "result_dimension": "M^1 L^1 T^-2",
+        "source_sha256": "56E5DD99146A728757747AB1D24713EB506A28CD9160A8E4D819993F0B4D748C",
+        "spec": "CS-THRUST-1D",
+        "spec_version": "1.2",
+        "term_count": 3,
+        "terms_executed": {
+          "exit-momentum": 77112.0,
+          "inlet-momentum": -45000.0,
+          "pressure-area": 2600.0
+        },
+        "undeclared_extra_terms": [],
+        "verdict": "executed-over-exact-required-term-set"
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "positive",
+      "claim": "finite numeric admitted formula executes",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": 34712.0,
+      "id": "C22.pos",
+      "passed": true,
+      "rule": "C22"
+    },
+    {
+      "actual": {
+        "executed": false,
+        "output_assertion_emitted": false,
+        "reason": "non-numeric-input",
+        "result_N": null,
+        "symbol": "mdot_e",
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "regression",
+      "claim": "text magnitude refuses without crash",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "non-numeric-input",
+      "id": "C22.reg.text",
+      "passed": true,
+      "rule": "C22"
+    },
+    {
+      "actual": [
+        {
+          "executed": false,
+          "output_assertion_emitted": false,
+          "reason": "non-finite-input",
+          "result_N": null,
+          "symbol": "mdot_e",
+          "verdict": null
+        },
+        {
+          "executed": false,
+          "output_assertion_emitted": false,
+          "reason": "non-finite-input",
+          "result_N": null,
+          "symbol": "mdot_e",
+          "verdict": null
+        }
+      ],
+      "cannot_prove": "physical adequacy or measured thrust",
+      "case": "regression",
+      "claim": "NaN and Infinity refuse without output",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "non-finite-input",
+      "id": "C22.reg.nonfinite",
+      "passed": true,
+      "rule": "C22"
+    },
+    {
+      "actual": {
+        "executed": false,
+        "invalid_fields": [
+          "id",
+          "source_artifact",
+          "source_sha256",
+          "version"
+        ],
+        "output_assertion_emitted": false,
+        "reason": "invalid-formula-specification",
+        "result_N": null,
+        "verdict": null
+      },
+      "cannot_prove": "physical adequacy or source truth",
+      "case": "boundary",
+      "claim": "unadmitted formula metadata refuses",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid-formula-specification",
+      "id": "C22.bound",
+      "passed": true,
+      "rule": "C22"
+    },
+    {
+      "actual": {
+        "authorizing_relations": [
+          "R-AB"
+        ],
+        "claim": "B",
+        "configuration": "C5",
+        "displaced_claims": [
+          "A"
+        ],
+        "effective_valid_from": "2026-01-02T00:00:00+00:00",
+        "frame": "plant-grid",
+        "layer": "observed",
+        "location": "Cell-B",
+        "reported_state": "installed",
+        "selection_basis": "named qualified relation(s)",
+        "status": "determined",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "positive",
+      "claim": "qualified request preserves v1.2 projection",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "B",
+      "id": "C23.pos",
+      "passed": true,
+      "rule": "C23"
+    },
+    {
+      "actual": {
+        "invalid_qualifiers": [
+          "valid_at",
+          "known_at"
+        ],
+        "layer": "observed",
+        "reason": "invalid projection qualifiers",
+        "status": "invalid",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "regression",
+      "claim": "offset-naive request refuses without crash",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C23.reg",
+      "passed": true,
+      "rule": "C23"
+    },
+    {
+      "actual": {
+        "blank_relation_id_count": 0,
+        "duplicate_relation_ids": [
+          "R-DUP"
+        ],
+        "layer": "observed",
+        "reason": "invalid relation identity",
+        "status": "invalid",
+        "subject": "M-17"
+      },
+      "cannot_prove": "world-complete state or actual installation",
+      "case": "boundary",
+      "claim": "duplicate relation identity is invalid",
+      "evidence_class": "boundary rule plus synthetic input",
+      "expected": "invalid",
+      "id": "C23.bound",
+      "passed": true,
+      "rule": "C23"
+    }
+  ],
+  "suite": "stage4-corrective-supplemental-v1.3",
+  "totals": {
+    "failed": 0,
+    "passed": 19,
+    "rows": 19
+  }
+}

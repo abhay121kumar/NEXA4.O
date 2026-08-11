@@ -1,0 +1,65 @@
+INVERT SUITE -- single submission
+measurements complete in 0.5 s
+assertions defined: 122 (grid-generated)
+
+==============================================================================
+VERDICT
+==============================================================================
+AA1 derived source cannot decay                                   30/   30 PASS
+AA10 separate stores compound their failures                      30/   30 PASS
+AA11 seven separate stores lose coherence even at high sync        5/    5 PASS
+AA2 annotation decays under imperfect maintenance                 25/   25 PASS
+AA3 control: perfect maintenance -> no decay                       5/    5 PASS
+AA4 decay deepens with the number of edits                         5/    5 PASS
+AA5 stored relationship propagates a change fully                  3/    3 PASS
+AA5b stored number does not                                        3/    3 PASS
+AA6 unlinked tolerances are invisible without requirement links     3/    3 PASS
+AA7 intervals direct refinement to the coarse numbers              3/    3 PASS
+AA8 provenance as byproduct beats documentation                    4/    4 PASS
+AA9 control: perfect documentation matches byproduct capture       1/    1 PASS
+RETRO annotation retention still pays, but later                   2/    2 PASS
+RETRO derived retention beats annotation retention                 3/    3 PASS
+
+TOTAL: 122/122 cases passed
+SUBMISSION RESULT: ACCEPTED (all cases)
+
+--- measurements (no interpretation) ---
+Z1 annotation consistency after N edits (derived is 1.000 everywhere):
+  edits | p=1.00 | p=0.90 | p=0.80 | p=0.70 | p=0.60 | p=0.50
+     10 |  1.000 |  0.974 |  0.943 |  0.916 |  0.889 |  0.856
+     20 |  1.000 |  0.952 |  0.903 |  0.850 |  0.801 |  0.753
+     40 |  1.000 |  0.925 |  0.852 |  0.776 |  0.700 |  0.625
+     80 |  1.000 |  0.913 |  0.818 |  0.731 |  0.636 |  0.539
+    160 |  1.000 |  0.894 |  0.799 |  0.703 |  0.606 |  0.512
+Z3 external referents: share=0.1 stored-rel=1.000 stored-num=0.941, share=0.3 stored-rel=1.000 stored-num=0.823, share=0.5 stored-rel=1.000 stored-num=0.699
+Z4 unlinked-tolerance detection: share=0.10 linked=0.965 unlinked=0.000, share=0.25 linked=1.000 unlinked=0.000, share=0.40 linked=1.000 unlinked=0.000
+Z5 refinement hit-rate: budget=2 intervals=1.000 points=0.290, budget=5 intervals=1.000 points=0.291, budget=10 intervals=1.000 points=0.303
+Z6 provenance capture:
+  document p=1.0 fatigue=0.00 -> 1.000 | byproduct -> 1.000
+  document p=1.0 fatigue=0.01 -> 0.704 | byproduct -> 1.000
+  document p=0.7 fatigue=0.00 -> 0.701 | byproduct -> 1.000
+  document p=0.7 fatigue=0.01 -> 0.404 | byproduct -> 1.000
+  document p=0.4 fatigue=0.00 -> 0.393 | byproduct -> 1.000
+  document p=0.4 fatigue=0.01 -> 0.130 | byproduct -> 1.000
+Z7 joint coherence of N separate stores (unified = 1.000):
+  psync | n=1 | n=2 | n=3 | n=4 | n=5 | n=6 | n=7
+   0.80 | 0.812 | 0.650 | 0.495 | 0.422 | 0.328 | 0.263 | 0.210
+   0.84 | 0.823 | 0.728 | 0.603 | 0.517 | 0.417 | 0.390 | 0.312
+   0.88 | 0.880 | 0.735 | 0.662 | 0.608 | 0.510 | 0.472 | 0.398
+   0.92 | 0.927 | 0.850 | 0.777 | 0.672 | 0.642 | 0.568 | 0.540
+   0.96 | 0.963 | 0.950 | 0.897 | 0.877 | 0.807 | 0.797 | 0.782
+RETRO inventory break-even recomputed with decay (cost, lower better):
+  p_maint | share | geometry-only | annotation-retained | derived-retained
+     1.00 |   0.0 |         10.00 |               11.50 | 11.50
+     1.00 |   0.2 |         13.02 |               11.20 | 11.20
+     1.00 |   0.5 |         17.54 |               10.75 | 10.75
+     1.00 |   0.8 |         22.06 |               10.30 | 10.30
+     0.90 |   0.0 |         10.00 |               11.50 | 11.50
+     0.90 |   0.2 |         13.02 |               11.46 | 11.20
+     0.90 |   0.5 |         17.54 |               11.41 | 10.75
+     0.90 |   0.8 |         22.06 |               11.35 | 10.30
+     0.80 |   0.0 |         10.00 |               11.50 | 11.50
+     0.80 |   0.2 |         13.02 |               11.75 | 11.20
+     0.80 |   0.5 |         17.54 |               12.12 | 10.75
+     0.80 |   0.8 |         22.06 |               12.49 | 10.30
+total wall time 0.5 s

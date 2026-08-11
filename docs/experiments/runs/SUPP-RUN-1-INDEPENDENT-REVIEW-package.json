@@ -1,0 +1,98 @@
+{
+  "formal_runner_verdict": "pass",
+  "input_hashes": {
+    "docs/experiments/P1-V2-VERIFIED-REGISTRY.md": {
+      "actual": "554F41EFB92A7230DAF1E3FD927F2F4C2CF853BF6F9603C5C5783C831D9C3CD3",
+      "expected": "554F41EFB92A7230DAF1E3FD927F2F4C2CF853BF6F9603C5C5783C831D9C3CD3",
+      "match": true
+    },
+    "docs/experiments/STAGE-4-CORRECTIVE-SUPPLEMENTAL-SPEC-v1.0.md": {
+      "actual": "8AB214E08D16F2800D478C937C4BF1B3D1DEF35EB2176C83E5C57C49794E13C5",
+      "expected": "8AB214E08D16F2800D478C937C4BF1B3D1DEF35EB2176C83E5C57C49794E13C5",
+      "match": true
+    },
+    "docs/experiments/SUPP-RUN-1-INDEPENDENT-REVIEW-SPEC-v1.0.md": {
+      "actual": "519B6AF474790803283CC9AFAD3D8DC74A1B2B5076D500C2B9F3946478D5E7FB",
+      "expected": "519B6AF474790803283CC9AFAD3D8DC74A1B2B5076D500C2B9F3946478D5E7FB",
+      "match": true
+    },
+    "docs/experiments/runs/E1-RUN-3.md": {
+      "actual": "BB99EE3700DC7EB32B7E9D902AC2B21C6CFBCC8ADE3A0D4538FBE05A7E018029",
+      "expected": "BB99EE3700DC7EB32B7E9D902AC2B21C6CFBCC8ADE3A0D4538FBE05A7E018029",
+      "match": true
+    },
+    "docs/experiments/runs/SUPP-RUN-1-output.txt": {
+      "actual": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292",
+      "expected": "9423E3765BA73B9A2B9332CEE14F8917792852E610DB5A61027F22D7D37F8292",
+      "match": true
+    },
+    "experiments/e5_change_identity_run2.py": {
+      "actual": "010CA1C1140CBE13F1297A1C9E29D176E7C3ECFD6C9178AB0D19AB6C65D89739",
+      "expected": "010CA1C1140CBE13F1297A1C9E29D176E7C3ECFD6C9178AB0D19AB6C65D89739",
+      "match": true
+    },
+    "experiments/exp_bitemporal_scale.py": {
+      "actual": "A2CBEB877D193FCF2551C193636D5E57681E7EEF941230D34E3902FE64A34009",
+      "expected": "A2CBEB877D193FCF2551C193636D5E57681E7EEF941230D34E3902FE64A34009",
+      "match": true
+    },
+    "experiments/supp_diagnose_v1.py": {
+      "actual": "1163439A2252EED208C81BDB2CE742B6B6783CD75E3A7C28A45EED65633FD16B",
+      "expected": "1163439A2252EED208C81BDB2CE742B6B6783CD75E3A7C28A45EED65633FD16B",
+      "match": true
+    },
+    "experiments/supp_impl_v1.py": {
+      "actual": "6E2F088283150BAA4C9A808339E6E8E3EF52447FF2358495544157A486361480",
+      "expected": "6E2F088283150BAA4C9A808339E6E8E3EF52447FF2358495544157A486361480",
+      "match": true
+    },
+    "experiments/supp_independent_review_v1.py": {
+      "actual": "92B951CBBFE07A3C910AA06CF03687F1252326A10AE0B394820158694F127E1E",
+      "expected": "92B951CBBFE07A3C910AA06CF03687F1252326A10AE0B394820158694F127E1E",
+      "match": true
+    },
+    "experiments/supp_oracle_v1.py": {
+      "actual": "0C8155C1E8829D9E9C5057F4F33BBA67503C9E69515CFB9E9F0B68DABD577C78",
+      "expected": "0C8155C1E8829D9E9C5057F4F33BBA67503C9E69515CFB9E9F0B68DABD577C78",
+      "match": true
+    },
+    "experiments/supp_run_v1.py": {
+      "actual": "CDE47CE87E931A41E7877BCF2076821DC9031C0930CD69DDE4B3C846526C865F",
+      "expected": "CDE47CE87E931A41E7877BCF2076821DC9031C0930CD69DDE4B3C846526C865F",
+      "match": true
+    },
+    "experiments/supp_suite_v1.py": {
+      "actual": "C4F6ACBEEF6B56168D3A98FCBC4EE33180BC544E9A5ABEB1F1E4EDDFC722AA6D",
+      "expected": "C4F6ACBEEF6B56168D3A98FCBC4EE33180BC544E9A5ABEB1F1E4EDDFC722AA6D",
+      "match": true
+    }
+  },
+  "meaning": "the independent review ran as frozen; it rejected original supplemental claims",
+  "raw_output": "docs/experiments/runs/SUPP-RUN-1-INDEPENDENT-REVIEW-output.json",
+  "raw_output_sha256": "4576D117D54AD4C9CBB3B3F7D821FEC63438E430D14A5BC489B0D60F9FFAA859",
+  "review_code_sha256": "92B951CBBFE07A3C910AA06CF03687F1252326A10AE0B394820158694F127E1E",
+  "review_result": {
+    "original_supplement_current_assessment": "NOT CLEAN - FORMAL CONFORMANCE PASS WITH REJECTED CLAIMS",
+    "review_run_verdict": "pass",
+    "totals": {
+      "dispositions": {
+        "LIMIT ONLY": 2,
+        "ORIGINAL CLAIM REJECTED": 15
+      },
+      "review_rows": 17,
+      "review_rows_failed": 0,
+      "review_rows_passed": 17
+    }
+  },
+  "runner_code_sha256": "70D9EA3D4DDDC52C448FC147E89A300F04FA0C470B65012C8C9AB383A545572F",
+  "two_run_determinism": {
+    "byte_identical": true,
+    "first_returncode": 0,
+    "first_sha256": "4576D117D54AD4C9CBB3B3F7D821FEC63438E430D14A5BC489B0D60F9FFAA859",
+    "first_stderr_bytes": 0,
+    "runs": 2,
+    "second_returncode": 0,
+    "second_sha256": "4576D117D54AD4C9CBB3B3F7D821FEC63438E430D14A5BC489B0D60F9FFAA859",
+    "second_stderr_bytes": 0
+  }
+}

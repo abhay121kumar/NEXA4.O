@@ -1,0 +1,205 @@
+PROJ SUITE -- single submission
+measurements complete in 0.1 s
+assertions defined: 3192
+
+==============================================================================
+VERDICT
+==============================================================================
+A1 projection answers the intention                              720/  720 PASS
+A2 silent-failure behaviour                                        3/    3 PASS
+A2b per-case: S2 no silent failure                               240/  240 PASS
+A3 same decision as with full information                        480/  480 PASS
+A4 projection smaller than the full model                        240/  240 PASS
+A5 intent-indexed: different intent -> different projection      360/  360 PASS
+A5b control: show-all ignores intention                          360/  360 PASS
+A6 full model grows with size                                      5/    5 PASS
+A6b projection grows far slower than the model                     3/    3 PASS
+A7 goal-first truncation stays safe under budget                 436/  600 *** FAIL ***
+      FAILED A7-0005 : budget=1 seed=1 how_does_it_feel
+      FAILED A7-0006 : budget=1 seed=1 what_does_it_cost
+      FAILED A7-0007 : budget=1 seed=1 why_is_it_heavy
+      FAILED A7-0008 : budget=1 seed=1 will_it_survive_drop
+      FAILED A7-0009 : budget=1 seed=2 how_does_it_feel
+      FAILED A7-0010 : budget=1 seed=2 what_does_it_cost
+      FAILED A7-0011 : budget=1 seed=2 why_is_it_heavy
+      FAILED A7-0012 : budget=1 seed=2 will_it_survive_drop
+      FAILED A7-0013 : budget=1 seed=3 how_does_it_feel
+      FAILED A7-0014 : budget=1 seed=3 what_does_it_cost
+      FAILED A7-0015 : budget=1 seed=3 why_is_it_heavy
+      FAILED A7-0016 : budget=1 seed=3 will_it_survive_drop
+      FAILED A7-0017 : budget=1 seed=4 how_does_it_feel
+      FAILED A7-0018 : budget=1 seed=4 what_does_it_cost
+      FAILED A7-0019 : budget=1 seed=4 why_is_it_heavy
+      FAILED A7-0020 : budget=1 seed=4 will_it_survive_drop
+      FAILED A7-0021 : budget=1 seed=5 how_does_it_feel
+      FAILED A7-0022 : budget=1 seed=5 what_does_it_cost
+      FAILED A7-0023 : budget=1 seed=5 why_is_it_heavy
+      FAILED A7-0024 : budget=1 seed=5 will_it_survive_drop
+      FAILED A7-0029 : budget=1 seed=7 how_does_it_feel
+      FAILED A7-0030 : budget=1 seed=7 what_does_it_cost
+      FAILED A7-0031 : budget=1 seed=7 why_is_it_heavy
+      FAILED A7-0032 : budget=1 seed=7 will_it_survive_drop
+      FAILED A7-0033 : budget=1 seed=8 how_does_it_feel
+      FAILED A7-0034 : budget=1 seed=8 what_does_it_cost
+      FAILED A7-0035 : budget=1 seed=8 why_is_it_heavy
+      FAILED A7-0036 : budget=1 seed=8 will_it_survive_drop
+      FAILED A7-0037 : budget=1 seed=9 how_does_it_feel
+      FAILED A7-0038 : budget=1 seed=9 what_does_it_cost
+      FAILED A7-0039 : budget=1 seed=9 why_is_it_heavy
+      FAILED A7-0040 : budget=1 seed=9 will_it_survive_drop
+      FAILED A7-0041 : budget=1 seed=10 how_does_it_feel
+      FAILED A7-0042 : budget=1 seed=10 what_does_it_cost
+      FAILED A7-0043 : budget=1 seed=10 why_is_it_heavy
+      FAILED A7-0044 : budget=1 seed=10 will_it_survive_drop
+      FAILED A7-0045 : budget=1 seed=11 how_does_it_feel
+      FAILED A7-0046 : budget=1 seed=11 what_does_it_cost
+      FAILED A7-0047 : budget=1 seed=11 why_is_it_heavy
+      FAILED A7-0048 : budget=1 seed=11 will_it_survive_drop
+      FAILED A7-0053 : budget=1 seed=13 how_does_it_feel
+      FAILED A7-0054 : budget=1 seed=13 what_does_it_cost
+      FAILED A7-0055 : budget=1 seed=13 why_is_it_heavy
+      FAILED A7-0056 : budget=1 seed=13 will_it_survive_drop
+      FAILED A7-0061 : budget=1 seed=15 how_does_it_feel
+      FAILED A7-0062 : budget=1 seed=15 what_does_it_cost
+      FAILED A7-0063 : budget=1 seed=15 why_is_it_heavy
+      FAILED A7-0064 : budget=1 seed=15 will_it_survive_drop
+      FAILED A7-0065 : budget=1 seed=16 how_does_it_feel
+      FAILED A7-0066 : budget=1 seed=16 what_does_it_cost
+      FAILED A7-0067 : budget=1 seed=16 why_is_it_heavy
+      FAILED A7-0068 : budget=1 seed=16 will_it_survive_drop
+      FAILED A7-0069 : budget=1 seed=17 how_does_it_feel
+      FAILED A7-0070 : budget=1 seed=17 what_does_it_cost
+      FAILED A7-0071 : budget=1 seed=17 why_is_it_heavy
+      FAILED A7-0072 : budget=1 seed=17 will_it_survive_drop
+      FAILED A7-0073 : budget=1 seed=18 how_does_it_feel
+      FAILED A7-0074 : budget=1 seed=18 what_does_it_cost
+      FAILED A7-0075 : budget=1 seed=18 why_is_it_heavy
+      FAILED A7-0076 : budget=1 seed=18 will_it_survive_drop
+      FAILED A7-0077 : budget=1 seed=19 how_does_it_feel
+      FAILED A7-0078 : budget=1 seed=19 what_does_it_cost
+      FAILED A7-0079 : budget=1 seed=19 why_is_it_heavy
+      FAILED A7-0080 : budget=1 seed=19 will_it_survive_drop
+      FAILED A7-0085 : budget=1 seed=21 how_does_it_feel
+      FAILED A7-0086 : budget=1 seed=21 what_does_it_cost
+      FAILED A7-0087 : budget=1 seed=21 why_is_it_heavy
+      FAILED A7-0088 : budget=1 seed=21 will_it_survive_drop
+      FAILED A7-0097 : budget=1 seed=24 how_does_it_feel
+      FAILED A7-0098 : budget=1 seed=24 what_does_it_cost
+      FAILED A7-0099 : budget=1 seed=24 why_is_it_heavy
+      FAILED A7-0100 : budget=1 seed=24 will_it_survive_drop
+      FAILED A7-0101 : budget=1 seed=25 how_does_it_feel
+      FAILED A7-0102 : budget=1 seed=25 what_does_it_cost
+      FAILED A7-0103 : budget=1 seed=25 why_is_it_heavy
+      FAILED A7-0104 : budget=1 seed=25 will_it_survive_drop
+      FAILED A7-0105 : budget=1 seed=26 how_does_it_feel
+      FAILED A7-0106 : budget=1 seed=26 what_does_it_cost
+      FAILED A7-0107 : budget=1 seed=26 why_is_it_heavy
+      FAILED A7-0108 : budget=1 seed=26 will_it_survive_drop
+      FAILED A7-0109 : budget=1 seed=27 how_does_it_feel
+      FAILED A7-0110 : budget=1 seed=27 what_does_it_cost
+      FAILED A7-0111 : budget=1 seed=27 why_is_it_heavy
+      FAILED A7-0112 : budget=1 seed=27 will_it_survive_drop
+      FAILED A7-0125 : budget=2 seed=1 how_does_it_feel
+      FAILED A7-0126 : budget=2 seed=1 what_does_it_cost
+      FAILED A7-0127 : budget=2 seed=1 why_is_it_heavy
+      FAILED A7-0128 : budget=2 seed=1 will_it_survive_drop
+      FAILED A7-0149 : budget=2 seed=7 how_does_it_feel
+      FAILED A7-0150 : budget=2 seed=7 what_does_it_cost
+      FAILED A7-0151 : budget=2 seed=7 why_is_it_heavy
+      FAILED A7-0152 : budget=2 seed=7 will_it_survive_drop
+      FAILED A7-0157 : budget=2 seed=9 how_does_it_feel
+      FAILED A7-0158 : budget=2 seed=9 what_does_it_cost
+      FAILED A7-0159 : budget=2 seed=9 why_is_it_heavy
+      FAILED A7-0160 : budget=2 seed=9 will_it_survive_drop
+      FAILED A7-0165 : budget=2 seed=11 how_does_it_feel
+      FAILED A7-0166 : budget=2 seed=11 what_does_it_cost
+      FAILED A7-0167 : budget=2 seed=11 why_is_it_heavy
+      FAILED A7-0168 : budget=2 seed=11 will_it_survive_drop
+      FAILED A7-0181 : budget=2 seed=15 how_does_it_feel
+      FAILED A7-0182 : budget=2 seed=15 what_does_it_cost
+      FAILED A7-0183 : budget=2 seed=15 why_is_it_heavy
+      FAILED A7-0184 : budget=2 seed=15 will_it_survive_drop
+      FAILED A7-0185 : budget=2 seed=16 how_does_it_feel
+      FAILED A7-0186 : budget=2 seed=16 what_does_it_cost
+      FAILED A7-0187 : budget=2 seed=16 why_is_it_heavy
+      FAILED A7-0188 : budget=2 seed=16 will_it_survive_drop
+      FAILED A7-0189 : budget=2 seed=17 how_does_it_feel
+      FAILED A7-0190 : budget=2 seed=17 what_does_it_cost
+      FAILED A7-0191 : budget=2 seed=17 why_is_it_heavy
+      FAILED A7-0192 : budget=2 seed=17 will_it_survive_drop
+      FAILED A7-0193 : budget=2 seed=18 how_does_it_feel
+      FAILED A7-0194 : budget=2 seed=18 what_does_it_cost
+      FAILED A7-0195 : budget=2 seed=18 why_is_it_heavy
+      FAILED A7-0196 : budget=2 seed=18 will_it_survive_drop
+      FAILED A7-0197 : budget=2 seed=19 how_does_it_feel
+      FAILED A7-0198 : budget=2 seed=19 what_does_it_cost
+      FAILED A7-0199 : budget=2 seed=19 why_is_it_heavy
+      FAILED A7-0200 : budget=2 seed=19 will_it_survive_drop
+      FAILED A7-0205 : budget=2 seed=21 how_does_it_feel
+      FAILED A7-0206 : budget=2 seed=21 what_does_it_cost
+      FAILED A7-0207 : budget=2 seed=21 why_is_it_heavy
+      FAILED A7-0208 : budget=2 seed=21 will_it_survive_drop
+      FAILED A7-0217 : budget=2 seed=24 how_does_it_feel
+      FAILED A7-0218 : budget=2 seed=24 what_does_it_cost
+      FAILED A7-0219 : budget=2 seed=24 why_is_it_heavy
+      FAILED A7-0220 : budget=2 seed=24 will_it_survive_drop
+      FAILED A7-0221 : budget=2 seed=25 how_does_it_feel
+      FAILED A7-0222 : budget=2 seed=25 what_does_it_cost
+      FAILED A7-0223 : budget=2 seed=25 why_is_it_heavy
+      FAILED A7-0224 : budget=2 seed=25 will_it_survive_drop
+      FAILED A7-0277 : budget=4 seed=9 how_does_it_feel
+      FAILED A7-0278 : budget=4 seed=9 what_does_it_cost
+      FAILED A7-0279 : budget=4 seed=9 why_is_it_heavy
+      FAILED A7-0280 : budget=4 seed=9 will_it_survive_drop
+      FAILED A7-0285 : budget=4 seed=11 how_does_it_feel
+      FAILED A7-0286 : budget=4 seed=11 what_does_it_cost
+      FAILED A7-0287 : budget=4 seed=11 why_is_it_heavy
+      FAILED A7-0288 : budget=4 seed=11 will_it_survive_drop
+      FAILED A7-0309 : budget=4 seed=17 how_does_it_feel
+      FAILED A7-0310 : budget=4 seed=17 what_does_it_cost
+      FAILED A7-0311 : budget=4 seed=17 why_is_it_heavy
+      FAILED A7-0312 : budget=4 seed=17 will_it_survive_drop
+      FAILED A7-0313 : budget=4 seed=18 how_does_it_feel
+      FAILED A7-0314 : budget=4 seed=18 what_does_it_cost
+      FAILED A7-0315 : budget=4 seed=18 why_is_it_heavy
+      FAILED A7-0316 : budget=4 seed=18 will_it_survive_drop
+      FAILED A7-0317 : budget=4 seed=19 how_does_it_feel
+      FAILED A7-0318 : budget=4 seed=19 what_does_it_cost
+      FAILED A7-0319 : budget=4 seed=19 why_is_it_heavy
+      FAILED A7-0320 : budget=4 seed=19 will_it_survive_drop
+      FAILED A7-0337 : budget=4 seed=24 how_does_it_feel
+      FAILED A7-0338 : budget=4 seed=24 what_does_it_cost
+      FAILED A7-0339 : budget=4 seed=24 why_is_it_heavy
+      FAILED A7-0340 : budget=4 seed=24 will_it_survive_drop
+      FAILED A7-0341 : budget=4 seed=25 how_does_it_feel
+      FAILED A7-0342 : budget=4 seed=25 what_does_it_cost
+      FAILED A7-0343 : budget=4 seed=25 why_is_it_heavy
+      FAILED A7-0344 : budget=4 seed=25 will_it_survive_drop
+      FAILED A7-0397 : budget=8 seed=9 how_does_it_feel
+      FAILED A7-0398 : budget=8 seed=9 what_does_it_cost
+      FAILED A7-0399 : budget=8 seed=9 why_is_it_heavy
+      FAILED A7-0400 : budget=8 seed=9 will_it_survive_drop
+A7b topic-first truncation DOES reintroduce silent failure         1/    1 PASS
+A8 drill-down returns a non-empty chain in intent vocabulary     180/  180 PASS
+
+TOTAL: 3028/3192 cases passed
+SUBMISSION RESULT: REJECTED (164 failing)
+
+--- measurements (no interpretation) ---
+silent failures: S0=0  S1_intent_only=213  S2_intent_plus_goals=0  (of 240 cases each)
+mean projection size: S0_show_all=73.4, S1_intent_only=9.2, S2_intent_plus_goals=24.5, S3_counterfactual=1.8
+scale (n_decisions -> full model facts / S2 projection):
+      10 ->     17 /    7  (41.2%)
+      50 ->     93 /   47  (50.5%)
+     200 ->    358 /  184  (51.4%)
+    1000 ->   1829 /  920  (50.3%)
+    5000 ->   9178 / 4567  (49.8%)
+budget truncation silent failures (of 600 per ordering):
+   budget= 1  goals-first=84  topic-first=110
+   budget= 2  goals-first=48  topic-first=110
+   budget= 4  goals-first=28  topic-first=110
+   budget= 8  goals-first=4  topic-first=91
+   budget=16  goals-first=0  topic-first=8
+drill-down depth: mean=1.36 max=4
+decision agreement with full information: S1=0.196 S2=1.000
+total wall time 0.1 s

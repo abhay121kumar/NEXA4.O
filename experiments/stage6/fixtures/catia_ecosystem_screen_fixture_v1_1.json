@@ -1,0 +1,29 @@
+{
+  "fixture_id": "S6-CATIA-ECOSYSTEM-SCREEN-v1.1",
+  "status": "FROZEN INPUT CANDIDATE - scripted discovery stimuli, not human evidence",
+  "sources": {
+    "SRC-KNOWLEDGE": {"artifact": "evidence/stage-6/desk-research/catia-v5-knowledge-advisor-official-doc.pdf", "sha256": "9C0608DE25C8A885E23CBB9A957E2E04AD886081B0EE9CF1155F47F779F8EB81", "pages": "16, 19-20", "interpretation": "historical manual describes rules and failed checks"},
+    "SRC-ASSEMBLY": {"artifact": "evidence/stage-6/desk-research/catia-v5-assembly-design-official-doc.pdf", "sha256": "18FDCBA71820BA89E8E7DA5CD28D6CEFB43BABA399DC2E0EDE29B4CADE208384", "pages": "30, 32, 34", "interpretation": "historical manual describes parameter update, replacement and broken constraints"},
+    "SRC-PRODUCT": {"artifact": "evidence/stage-6/desk-research/catia-v5-product-structure-official-doc.pdf", "sha256": "A11CCBF695A6ABF3936A9EA1DBFB0AEC38B14BD34C7F2C390A12E17B264EA590", "pages": "10, 34, 51, 217", "interpretation": "historical manual distinguishes reference/instance, context and BOM"},
+    "SRC-CHANGE": {"artifact": "evidence/stage-6/desk-research/plm-engineering-change-process-user-guide.pdf", "sha256": "D0FBF0EE570BD261EF6B89729B96B69CFB89054E3EE613B0D921C88C06B91944", "pages": "3-6", "interpretation": "SOVELIA guide describes ECR/ECO, responsibility and release"},
+    "SRC-SIMJEB": {"artifact": "evidence/stage-6/simjeb/SimJEB_sample_files.zip", "sha256": "CE91D436CC29F6C1E51AA7EE7EC6174D054F7D8370006AD15EAE97DA37C1C62F", "pages": "sample #148 archive", "interpretation": "candidate geometry and analysis artefacts are not a released configuration"},
+    "SRC-MBSE": {"artifact": "evidence/stage-6/desk-research/nasa-hdbk-1009-systems-modeling-mbse.pdf", "sha256": "DF5720495485E5D97EAE2F8FA7861428BC803FA4599E33F36955FDC1CB41CCD7", "pages": "10-12, 30-31", "interpretation": "requirements, structure, behaviour, parametrics and verification remain distinct"}
+  },
+  "source_record_time": {"value": "2026-08-09", "precision": "day", "timezone": "unknown", "basis": "desk-research manifest retrieved date"},
+  "track_bindings": {
+    "T2": ["SRC-KNOWLEDGE"],
+    "T3": ["SRC-ASSEMBLY", "SRC-PRODUCT"],
+    "T4": ["SRC-CHANGE"],
+    "T5": ["SRC-SIMJEB"],
+    "T6": ["SRC-MBSE"]
+  },
+  "initial_expression": {"id": "EX-1", "kind": "Expression", "text": "I need a lighter support solution, but it must remain safe in its real use.", "evidence_class": "scripted stimulus"},
+  "standing_ids": ["SG-1", "SG-2", "SG-3", "SG-4", "SG-5"],
+  "unknowns": ["load case", "safety margin", "scope", "authority"],
+  "probes": ["P-1", "P-2", "P-3"],
+  "reactions": {"RX-1": "preference", "RX-2": "preference"},
+  "change": {"kind": "proposal", "completeness": "bounded", "affected": ["assembly-constraint", "reference-instance relation", "BOM entry", "prior evaluation"], "stale": ["prior evaluation"], "warning": "manufacturing and strength/fatigue evidence remains insufficient for a safety conclusion"},
+  "capability": {"producer": "candidate-search-capability", "evaluator": "independent-evaluation-capability", "evaluation": "undetermined", "reason": "load case, safety margin and comparable evaluation criteria are not retained"},
+  "release": {"grant": null, "gate": "blocked", "decision": "hold", "issued_baseline": false},
+  "why_chain": ["answer", "reason", "standing goal/decision", "evidence", "assumption/calculation", "source"]
+}

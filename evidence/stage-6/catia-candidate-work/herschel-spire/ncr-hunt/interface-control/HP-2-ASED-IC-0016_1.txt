@@ -1,0 +1,187 @@
+
+SPIRE-AST-DOC-002178
+
+EADS Astrium                                                      EPLM SPIRE SIH ICD PFM
+                                                                                                                                                   Herschel
+
+Issue           Date                Sheet             Description of Change                                                                                      Release
+1.0             04.05.04            All               Release of the document
+
+
+
+
+
+
+
+
+Doc. No:         HP-2-ASED-IC-0016                                                                                                                       Page         2
+Issue:           1
+Date:            04.05.04                                 File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           Table of Content
+           1                 Scope                                                                                                                         6
+           2                 Documents                                                                                                                     7
+           2.1               Applicable Documents                                                                                                          7
+           2.2               Reference Documents                                                                                                           7
+           3                 EPLM SPIRE SIH PFM Pin Allocation List Harness                                                                                8
+
+
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     3
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           Table of Figures
+
+           -
+
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     4
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           List of Tables
+
+           -
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     5
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           1             Scope
+           This Interface Control Document (ICD) describes the electrical interfaces of the HERSCHEL EPLM
+           PACS SIH PFM Harness Pin Allocation.
+           It has to be used as sub ICD of the overall HERSCHEL EPLM electrical ICD HP-2-ASED-IC-0001.
+
+           For information management a database (ACCESS based) called CAIE (Computer Aided Interface
+           Engineering) will be used. The HEPLM CAIE Data Base contents provides all the necessary
+           information for supporting the automated verification of the electrical interfaces with (IDAS) an
+           Integrated Data Acquisition System
+
+           This document summarised the Harness Pin Allocation for PACS EPLM Scientific Instrument Harness
+           PFM.
+           All necessary pin to pin connections are described in the Data Base extract in chapter 3.
+
+
+
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     6
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           2             Documents
+           2.1           Applicable Documents
+           [AD1]       Electrical Interface Control Document EPLM PLM, HP-2-ASED-IC-0001 issue 4
+           [AD2]       Herschel/Planck Instrument Interface Document, Part A, SCI-PT-IIDA-04624
+           [AD3]       Herschel/Planck Instrument Interface Document, Part B; Instrument “SPIRE”,
+                       SCI-PT-IIDB/SPIRE-02124, Issue 3.2, 01.03.04
+           [AD4]       Cryo Harness Interconnection diagram - SIH SPIRE, HP-2-ASED-ID-0091; Issue B
+
+
+           2.2           Reference Documents
+           [RD1]      Herschel-Planck EMC Analyses, H-P-1-ASPI-AN-0202
+           [RD2]      HERSCHEL PLM Grounding Scheme", HP-2-ASED-DW-0001
+           [RD3]      Herschel PLM EICD, HP-2-ASPI-ID-062
+           [RD4]      Cryo Harness Description, HP-2-ASED-TN-0103
+           [RD5]      CRYO-HARNESS BRANCH CHARACTERISTICS, HP-2-ASED-TN-0085
+
+
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     7
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+           3             EPLM SPIRE SIH PFM Pin Allocation List Harness
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                     8
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+
+EADS Astrium                                         EPLM SPIRE SIH ICD PFMICD
+                                                                                                                                     Herschel
+
+
+
+                                                         E N D   O F   D O C U M E N T
+
+
+
+
+
+
+
+
+
+
+Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
+                                                                                                                                                   577
+Issue:          1
+Date:           04.05.04                            File: HP-2-ASED-IC-0016_10.doc
+
+

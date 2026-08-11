@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<link rel="canonical" href="https://buildingscience.com/documents/reports/rr-1401-design-challenges-nist-net-zero-energy-residential-test-facility/view" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org); Commerce 2" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<link rel="icon" href="/sites/default/files/bsc-favicon_0.png" type="image/png" />
+
+      <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PMPPBP8');</script>
+<!-- End Google Tag Manager -->
+    <title>RR-1401: Design Challenges of the NIST Net Zero Energy Residential Test Facility | buildingscience.com</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css__FuD3ub71CSSfmyXrTk7TYFNA9T5GCfV6BFyAa6Di6U.css?delta=0&amp;language=en&amp;theme=ec_bscd9&amp;include=eJyNj0EOgzAMBD8E5NzXRE7iQqTYRrEDyu-L2kMr6IGLJe-OvdogYmoVVh-g1izuKWywowrhEK5mpas6FwlQRrVeMs9Xn1AVZlS_L9n-fGVJOERYLS7gAuixSEUXhVZhZNPpfDKOhNxuYj5KacR6FyfIPGD0QWN6uC8U04986lygSzOfskbZsHZ3RByxg3Y1pE-pLeOu7j0nktQKvgDpL5Y_" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_hGVcmlaiiy8J7TgkQz-VV51BGbP5nJXw8EYVoPZX5DY.css?delta=1&amp;language=en&amp;theme=ec_bscd9&amp;include=eJyNj0EOgzAMBD8E5NzXRE7iQqTYRrEDyu-L2kMr6IGLJe-OvdogYmoVVh-g1izuKWywowrhEK5mpas6FwlQRrVeMs9Xn1AVZlS_L9n-fGVJOERYLS7gAuixSEUXhVZhZNPpfDKOhNxuYj5KacR6FyfIPGD0QWN6uC8U04986lygSzOfskbZsHZ3RByxg3Y1pE-pLeOu7j0nktQKvgDpL5Y_" />
+<link rel="stylesheet" media="all" href="//use.fontawesome.com/releases/v5.13.0/css/all.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_HCe5Jjd4_EoHpttLpyO72ZioR_lXLjvf-nEY5pVjK7o.css?delta=3&amp;language=en&amp;theme=ec_bscd9&amp;include=eJyNj0EOgzAMBD8E5NzXRE7iQqTYRrEDyu-L2kMr6IGLJe-OvdogYmoVVh-g1izuKWywowrhEK5mpas6FwlQRrVeMs9Xn1AVZlS_L9n-fGVJOERYLS7gAuixSEUXhVZhZNPpfDKOhNxuYj5KacR6FyfIPGD0QWN6uC8U04986lygSzOfskbZsHZ3RByxg3Y1pE-pLeOu7j0nktQKvgDpL5Y_" />
+<link rel="stylesheet" media="all" href="//cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" media="print" href="/sites/default/files/css/css_dISbZvjEBalnUSiLhyTjmAVdtTJOPsPsz7i42fN_KvE.css?delta=5&amp;language=en&amp;theme=ec_bscd9&amp;include=eJyNj0EOgzAMBD8E5NzXRE7iQqTYRrEDyu-L2kMr6IGLJe-OvdogYmoVVh-g1izuKWywowrhEK5mpas6FwlQRrVeMs9Xn1AVZlS_L9n-fGVJOERYLS7gAuixSEUXhVZhZNPpfDKOhNxuYj5KacR6FyfIPGD0QWN6uC8U04986lygSzOfskbZsHZ3RByxg3Y1pE-pLeOu7j0nktQKvgDpL5Y_" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_PJaIj13o4a_UpjZRY_WvkEY0jPwcr_h5L2j4iVhOQM0.css?delta=6&amp;language=en&amp;theme=ec_bscd9&amp;include=eJyNj0EOgzAMBD8E5NzXRE7iQqTYRrEDyu-L2kMr6IGLJe-OvdogYmoVVh-g1izuKWywowrhEK5mpas6FwlQRrVeMs9Xn1AVZlS_L9n-fGVJOERYLS7gAuixSEUXhVZhZNPpfDKOhNxuYj5KacR6FyfIPGD0QWN6uC8U04986lygSzOfskbZsHZ3RByxg3Y1pE-pLeOu7j0nktQKvgDpL5Y_" />
+
+    <script src="https://www.google.com/recaptcha/api.js?hl=en&amp;render=explicit&amp;onload=drupalRecaptchaOnload" async defer></script>
+
+    <!-- Facebook Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1728913047323877');
+fbq('track', "PageView");</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1728913047323877&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first page-node-1161 documentsreportsrr-1401-design-challenges-nist-net-zero-energy-residential-test-facilityview path-node node--type-bsc-document">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMPPBP8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner" aria-label="Site header">
+                        <nav class="navbar" id="navbar-top">
+                          <section class="row region region-secondary-menu">
+    <nav role="navigation" aria-labelledby="block-auxiliarymenu-menu" id="block-auxiliarymenu" class="block block-menu navigation menu--auxiliary-menu">
+            
+  <h2 class="visually-hidden" id="block-auxiliarymenu-menu">Auxiliary Menu</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item menu-item--collapsed">
+                <a href="/about-us" class="nav-link nav-link--about-us" data-drupal-link-system-path="node/552">About</a>
+              </li>
+                <li class="nav-item">
+                <a href="/portfolio" class="nav-link nav-link--portfolio" data-drupal-link-system-path="node/551">Portfolio</a>
+              </li>
+                <li class="nav-item">
+                <a href="/contact" class="nav-link nav-link--contact" data-drupal-link-system-path="node/539">Contact</a>
+              </li>
+                <li class="nav-item">
+                <a href="/cart" class="nav-link nav-link--cart" data-drupal-link-system-path="cart">Cart</a>
+              </li>
+                <li class="nav-item">
+                <a href="/user/login" class="nav-link nav-link--user-login" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<div class="search-api-form block block-search-api-block block-search-api-form-block" data-drupal-selector="search-api-form" id="block-searchapiform">
+  
+    
+      <div class="content">
+      
+<form action="/document-search" method="get" id="search-api-form" accept-charset="UTF-8">
+  
+
+
+
+
+        
+  <div class="js-form-item js-form-type-search form-type-search js-form-item-search form-item-search form-no-label mb-3">
+          <label for="edit-search" class="visually-hidden">Search</label>
+                    <input title="Enter the terms you wish to search for." data-drupal-selector="edit-search" type="search" id="edit-search" name="search" value="" size="15" maxlength="128" placeholder="" class="form-search form-control" />
+
+                      </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper mb-3" id="edit-actions"><input data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" class="button js-form-submit form-submit btn btn-primary form-control" />
+</div>
+
+</form>
+
+    </div>
+  </div>
+
+  </section>
+
+              
+                                  </nav>
+                          <nav class="navbar navbar-expand-lg" id="navbar-main">
+                                  <a href="/" title="Home" rel="home" class="navbar-brand">
+              <img src="/sites/default/files/bsc_black_logo.png" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+    <div id="block-mobilemenu" class="block block-mini-layouts block-mini-layoutmobile-menu">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block-content-basic block block-block-content block-block-content1b723db7-38dc-4065-8ea8-7e7fa360ae64">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blockblock-contentbasicbody">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="mobile-close">
+<i class="fas fa-window-close"></i>
+</div></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+      <a href="/" title="Home" rel="home" class="navbar-brand">
+              <img src="/sites/default/files/bsc_black_logo.png" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+    <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="-menu">Main navigation</h2>
+  
+
+        
+              <ul class="clearfix nav navbar-nav" data-component-id="bootstrap_barrio:menu_main">
+                    <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/services" class="nav-link dropdown-toggle nav-link--services" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/543">Our Services</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/service/forensic-investigations" class="nav-link--service-forensic-investigations" data-drupal-link-system-path="node/10">Forensic Investigations</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/building-performance-and-enclosure-consulting" title="Building Performance and Enclosure Consulting" class="nav-link--service-building-performance-and-enclosure-consulting" data-drupal-link-system-path="node/9">Building Performance and Enclosure Consulting</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/education-and-training" title="Education and Training" class="nav-link--service-education-and-training" data-drupal-link-system-path="node/8">Education and Training</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/research-development-and-demonstration" title="Research, Development and Demonstration" class="nav-link--service-research-development-and-demonstration" data-drupal-link-system-path="node/7">Research, Development and Demonstration</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles &amp; Papers</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=3&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type3items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;3&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building Science Insights</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=4&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type4items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;4&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building Science Digests</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=5&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type5items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;5&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Published Articles</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=6&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type6items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;6&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Conference Papers</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=7&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type7items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;7&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Research Reports</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=8&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type8items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;8&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building America Reports</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guidance</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=9&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type9items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;9&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Designs That Work</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=10&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type10items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;10&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Enclosures That Work</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=16&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type16items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;16&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Guides &amp; Manuals</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=17&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type17items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;17&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Information Sheets</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Popular Topics</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=31&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics31field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;31&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Crawlspaces</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=37&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics37field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;37&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">High R-value Retrofits</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=36&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics36field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;36&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Foundations and Slabs</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=49&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics49field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;49&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Unvented Roof/Attic</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=38&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics38field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;38&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">High R-value walls</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=50&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics50field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;50&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Vapor Barriers</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/building-science-live" class="nav-link dropdown-toggle nav-link--building-science-live" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/550">Building Science Live</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/building-science-live/cup-of-joes" class="nav-link--building-science-live-cup-of-joes" data-drupal-link-system-path="building-science-live/cup-of-joes">Cup of Joe&#039;s</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/building-science-live/westford-symposium" class="nav-link--building-science-live-westford-symposium" data-drupal-link-system-path="building-science-live/westford-symposium">Westford Symposium</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/building-science-live/building-science-briefs" class="nav-link--building-science-live-building-science-briefs" data-drupal-link-system-path="building-science-live/building-science-briefs">Building Science Briefs</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/bookstore" class="nav-link dropdown-toggle nav-link--bookstore" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/538">Bookstore</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=686" class="nav-link--bookstorefield-book-category-target-id686" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;686&quot;}" data-drupal-link-system-path="node/538">Builder&#039;s Guides</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=687" class="nav-link--bookstorefield-book-category-target-id687" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;687&quot;}" data-drupal-link-system-path="node/538">Building Enclosures</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=688" class="nav-link--bookstorefield-book-category-target-id688" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;688&quot;}" data-drupal-link-system-path="node/538">Controlling Moisture</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=690" class="nav-link--bookstorefield-book-category-target-id690" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;690&quot;}" data-drupal-link-system-path="node/538">Ventilation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=693" class="nav-link--bookstorefield-book-category-target-id693" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;693&quot;}" data-drupal-link-system-path="node/538">eBooks/PDF’s</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/upcoming-events-and-training" class="nav-link dropdown-toggle nav-link--upcoming-events-and-training" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/542">Events &amp; Training</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/events/building-science-fundamentals-5" class="nav-link--events-building-science-fundamentals-5" data-drupal-link-system-path="product/2551">Building Science Fundamentals</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/events/deep-energy-retrofits" class="nav-link--events-deep-energy-retrofits" data-drupal-link-system-path="product/2611">Deep Energy Retrofits</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/events/renovation-and-rehabilitation" class="nav-link--events-renovation-and-rehabilitation" data-drupal-link-system-path="product/1888">Renovation and Rehabilitation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/upcoming-other-events" title="Upcoming Other Events" class="nav-link--upcoming-other-events" data-drupal-link-system-path="node/531">Upcoming Other Events</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/past-events" class="nav-link--past-events" data-drupal-link-system-path="node/536">Past Events</a>
+              </li>
+        </ul>
+  
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--auxiliary-menu">
+            
+  <h2 class="visually-hidden" id="-menu">Auxiliary Menu</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item menu-item--collapsed">
+                <a href="/about-us" class="nav-link nav-link--about-us" data-drupal-link-system-path="node/552">About</a>
+              </li>
+                <li class="nav-item">
+                <a href="/portfolio" class="nav-link nav-link--portfolio" data-drupal-link-system-path="node/551">Portfolio</a>
+              </li>
+                <li class="nav-item">
+                <a href="/contact" class="nav-link nav-link--contact" data-drupal-link-system-path="node/539">Contact</a>
+              </li>
+                <li class="nav-item">
+                <a href="/cart" class="nav-link nav-link--cart" data-drupal-link-system-path="cart">Cart</a>
+              </li>
+                <li class="nav-item">
+                <a href="/user/login" class="nav-link nav-link--user-login" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+<div id="block-mobilemenubutton" class="block-content-basic block block-block-content block-block-contentfd949875-848b-47a5-b027-70bc48ad2bc7">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blockblock-contentbasicbody">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="mobile-button">
+<i class="fas fa-bars"></i>
+</div></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+
+                              <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse justify-content-end" id="CollapsingNavbar">
+                                      <nav role="navigation" aria-labelledby="block-ec-bscd9-main-menu-menu" id="block-ec-bscd9-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-ec-bscd9-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="clearfix nav navbar-nav" data-component-id="bootstrap_barrio:menu_main">
+                    <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/services" class="nav-link dropdown-toggle nav-link--services" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/543">Our Services</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/service/forensic-investigations" class="nav-link--service-forensic-investigations" data-drupal-link-system-path="node/10">Forensic Investigations</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/building-performance-and-enclosure-consulting" title="Building Performance and Enclosure Consulting" class="nav-link--service-building-performance-and-enclosure-consulting" data-drupal-link-system-path="node/9">Building Performance and Enclosure Consulting</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/education-and-training" title="Education and Training" class="nav-link--service-education-and-training" data-drupal-link-system-path="node/8">Education and Training</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/service/research-development-and-demonstration" title="Research, Development and Demonstration" class="nav-link--service-research-development-and-demonstration" data-drupal-link-system-path="node/7">Research, Development and Demonstration</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles &amp; Papers</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=3&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type3items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;3&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building Science Insights</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=4&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type4items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;4&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building Science Digests</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=5&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type5items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;5&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Published Articles</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=6&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type6items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;6&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Conference Papers</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=7&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type7items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;7&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Research Reports</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=8&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type8items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;8&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Building America Reports</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guidance</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=9&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type9items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;9&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Designs That Work</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=10&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type10items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;10&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Enclosures That Work</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=16&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type16items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;16&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Guides &amp; Manuals</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=All&amp;field_doc_document_type=17&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topicsallfield-doc-document-type17items-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;17&quot;,&quot;field_doc_topics&quot;:&quot;All&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Information Sheets</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <span class="nav-link dropdown-toggle nav-link-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Popular Topics</span>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=31&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics31field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;31&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Crawlspaces</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=37&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics37field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;37&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">High R-value Retrofits</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=36&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics36field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;36&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Foundations and Slabs</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=49&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics49field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;49&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Unvented Roof/Attic</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=38&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics38field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;38&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">High R-value walls</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/document-search?search_title=&amp;search=&amp;field_doc_topics=50&amp;field_doc_document_type=All&amp;items_per_page=10" class="nav-link--document-searchsearch-titlesearchfield-doc-topics50field-doc-document-typeallitems-per-page10" data-drupal-link-query="{&quot;field_doc_document_type&quot;:&quot;All&quot;,&quot;field_doc_topics&quot;:&quot;50&quot;,&quot;items_per_page&quot;:&quot;10&quot;,&quot;search&quot;:&quot;&quot;,&quot;search_title&quot;:&quot;&quot;}" data-drupal-link-system-path="node/631">Vapor Barriers</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/building-science-live" class="nav-link dropdown-toggle nav-link--building-science-live" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/550">Building Science Live</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/building-science-live/cup-of-joes" class="nav-link--building-science-live-cup-of-joes" data-drupal-link-system-path="building-science-live/cup-of-joes">Cup of Joe&#039;s</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/building-science-live/westford-symposium" class="nav-link--building-science-live-westford-symposium" data-drupal-link-system-path="building-science-live/westford-symposium">Westford Symposium</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/building-science-live/building-science-briefs" class="nav-link--building-science-live-building-science-briefs" data-drupal-link-system-path="building-science-live/building-science-briefs">Building Science Briefs</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/bookstore" class="nav-link dropdown-toggle nav-link--bookstore" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/538">Bookstore</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=686" class="nav-link--bookstorefield-book-category-target-id686" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;686&quot;}" data-drupal-link-system-path="node/538">Builder&#039;s Guides</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=687" class="nav-link--bookstorefield-book-category-target-id687" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;687&quot;}" data-drupal-link-system-path="node/538">Building Enclosures</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=688" class="nav-link--bookstorefield-book-category-target-id688" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;688&quot;}" data-drupal-link-system-path="node/538">Controlling Moisture</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=690" class="nav-link--bookstorefield-book-category-target-id690" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;690&quot;}" data-drupal-link-system-path="node/538">Ventilation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/bookstore?field_book_category_target_id=693" class="nav-link--bookstorefield-book-category-target-id693" data-drupal-link-query="{&quot;field_book_category_target_id&quot;:&quot;693&quot;}" data-drupal-link-system-path="node/538">eBooks/PDF’s</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/upcoming-events-and-training" class="nav-link dropdown-toggle nav-link--upcoming-events-and-training" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/542">Events &amp; Training</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/events/building-science-fundamentals-5" class="nav-link--events-building-science-fundamentals-5" data-drupal-link-system-path="product/2551">Building Science Fundamentals</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/events/deep-energy-retrofits" class="nav-link--events-deep-energy-retrofits" data-drupal-link-system-path="product/2611">Deep Energy Retrofits</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/events/renovation-and-rehabilitation" class="nav-link--events-renovation-and-rehabilitation" data-drupal-link-system-path="product/1888">Renovation and Rehabilitation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/upcoming-other-events" title="Upcoming Other Events" class="nav-link--upcoming-other-events" data-drupal-link-system-path="node/531">Upcoming Other Events</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/past-events" class="nav-link--past-events" data-drupal-link-system-path="node/536">Past Events</a>
+              </li>
+        </ul>
+  
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+
+                                                    </div>
+                                                  </nav>
+                  </header>
+          <div class="highlighted">
+        <aside class="container-fluid section clearfix" role="complementary">
+            <div data-drupal-messages-fallback class="hidden"></div>
+
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper clearfix">
+              <div id="main" class="container-fluid">
+          
+          <div class="row row-offcanvas row-offcanvas-left clearfix">
+              <main class="main-content col order-last" id="content" role="main">
+                <section class="section">
+                  <a href="#main-content" id="main-content" tabindex="-1"></a>
+                    <div id="block-ec-bscd9-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+  <h1 class="title"><span class="field field--name-title field--type-string field--label-hidden">RR-1401: Design Challenges of the NIST Net Zero Energy Residential Test Facility</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-ec-bscd9-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+<article data-history-node-id="1161" about="/documents/reports/rr-1401-design-challenges-nist-net-zero-energy-residential-test-facility/view" class="node node--type-bsc-document node--view-mode-full clearfix">
+  <header>
+    
+        
+      </header>
+  <div class="node__content clearfix">
+      <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="views-element-container block block-views block-views-blockdocument-content-type-block-3">
+  
+    
+      <div class="content">
+      <div><div class="view view-document-content-type view-id-document_content_type view-display-id-block_3 js-view-dom-id-dc50c59350b0ac56622e100dac6b3c02a05840ffeff96fdba0e4d61ac54520e9">
+  
+    
+      
+      <div class="view-content row">
+          <div class="views-row">
+    <div class="views-field views-field-field-doc-author"><div class="field-content"><a href="/users/bpettit" hreflang="en">Betsy Pettit</a></div></div>
+  </div>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+<div class="block block-layout-builder block-field-blocknodebsc-documentfield-doc-effective-date">
+  
+    
+      <div class="content">
+      
+  <div class="field field--name-field-doc-effective-date field--type-datetime field--label-visually_hidden">
+    <div class="field__label visually-hidden">Effective Date</div>
+              <div class="field__item"><time datetime="2014-09-18T10:15:00Z" class="datetime">September 18, 2014</time>
+</div>
+          </div>
+
+    </div>
+  </div>
+<div class="block block-layout-builder block-field-blocknodebsc-documentfield-doc-abstract">
+  
+    
+      <div class="content">
+      
+  <div class="clearfix text-formatted field field--name-field-doc-abstract field--type-text-long field--label-above">
+    <div class="field__label">Abstract</div>
+              <div class="field__item"><p>As materials and equipment have improved, energy reduction as a goal has increasingly been replaced with the goal of net-zero energy use. But the general approach to building energy efficient homes that has been recommended has always been the same. This approach to achieving net-zero energy homes is reflected in the ten general principles for the design of net-zero energy capable houses that are presented and discussed in the first part of this paper. In the second part of the paper, specific strategies and details are described that were used for the design of the Net Zero Energy Residential Test Facility (NZERTF), a NIST laboratory in the form of a typical residence for a family of four that has been constructed on the NIST campus in Gaithersburg, MD.</p></div>
+          </div>
+
+    </div>
+  </div>
+<div class="block block-layout-builder block-field-blocknodebsc-documentfield-doc-text">
+  
+    
+      <div class="content">
+      
+  <div class="clearfix text-formatted field field--name-field-doc-text field--type-text-long field--label-visually_hidden">
+    <div class="field__label visually-hidden">Text</div>
+              <div class="field__item"><h4>1 Introduction</h4><p><strong>1.1 Background and Purpose</strong></p><p>In 2009, the National Institute of Standards and Technology (NIST) received American Recovery and Reinvestment Act funding for the construction of a net zero energy residential test facility (NZERTF) on the NIST Campus in Gaithersburg MD. The facility was to be constructed as a typical residence for a family of four that could be demonstrated to achieve net-zero site energy use on an annual basis. Net-zero energy use was to be accomplished through the combination of low energy loads due to a high performance enclosure, efficient mechanical systems, and low energy fixtures and appliances in combination with site-generated energy using roof-mounted solar panels. Following the demonstration of net-zero site energy use, the facility is to be used by NIST’s Energy and Environment Division as a research laboratory to test and measure residential energy technologies, indoor environmental quality, materials, and other aspects of sustainable performance in a realistic context.</p><p>Building Science Corporation (BSC), a building science consulting and architecture firm, has been researching and designing durable, healthy, and energy efficient homes for 20 years and is one of the original teams in the U.S. Department of Energy’s Building America program<a href="#F01"><sup><span class="s14">1</span></sup></a>. During this time, BSC has developed proven methods for construction of high performance enclosures and a practical approach to design for low energy homes. Using this experience and expertise, BSC worked with NIST to develop the architectural and mechanical design of the NZERTF. BSC’s work was partially funded by the Building America program.</p><p>The purpose of this report is to describe a general approach to the design of new, low energy, net-zero capable homes and then to describe the specific strategies used in the architectural and Mechanical/Electrical/Plumbing (MEP) design of the NZERTF that promote low energy use, good indoor air quality, durability, minimal environmental impact, and net-zero energy capability.</p><p><strong>1.2 Approach</strong></p><p>Trends in the United States and throughout the world have motivated builders to build low energy use, environmentally friendly and affordable, or at least more economical, homes. As materials and equipment have improved, energy reduction as a goal has increasingly been replaced with the goal of net-zero energy use. But the general approach that is recommended has always been the same. This is reflected in the general principles that are enumerated in the first part of this report – namely that reduction of energy use through means that are consistent with the homeowner’s way of life and available technologies is the primary goal; on-site generation of energy is simply an alternative, clean and renewable source for the energy after energy consumption has been reduced as much as is feasible.</p><p>The second part of the report explains the strategies and details that were included in the design of the NZERTF specifically to promote energy efficiency and durability of the various components and systems. The uniqueness of the NZERTF project, including government procurement and a construction process that restricts communication between the contractor and the architect, and the fact that construction of low energy use homes requires non-standard residential techniques and processes meant that more design detail and explanation was needed than is typical for residential construction. As such, an important component of the NZERTF design was to promote design communication by including sufficient design detail information in the construction set to indicate the adjustments to standard practice that are needed in the construction of low energy use homes.<a href="#F02"><sup><span class="s14">2</span></sup></a></p><h4><span class="s14">2 General Design Approach for a Net-Zero Energy House</span></h4><p><span class="s14"><strong>2.1 What is a net-zero energy house?</strong><br></span></p><p><span class="s14">A zero energy house is one in which all energy needs of the house are met using energy that is generated on-site using renewable sources. A zero energy house is independent of all off-site energy sources and must have the capability to harvest and store energy on the site. Most homeowners do not have the resources to meet these criteria, i.e., access to on-site clean and renewable energy sources, sufficient energy storage capacity, and low enough energy use on a continuing basis. On the other hand, a net-zero energy house is one in which the total amount of energy consumed in a year is less than or equal to the total amount of energy generated on-site during that year. While this still requires on-site energy generation, a net-zero energy house is connected to the electrical grid and the grid acts as the “storage” for the site-generated energy that is not immediately consumed.<br></span></p><p><span class="s14">While meeting the goal of net-zero energy is less difficult than the more stringent zero energy goal, it still requires a significant energy reduction effort. Reduction of energy consumption by houses has been a topic of research for decades but has received more attention recently as the environmental impact of continued and growing use of fossil fuels becomes evident. New building materials and building techniques as well as availability of more efficient equipment and appliances have made construction of low energy houses possible though progress has been<br>somewhat offset by increasing house sizes and the extensive use of electronic devices in homes.<a href="#f03"><sup><span class="s14">3 </span></sup></a>Nevertheless, many low energy houses are being built and there are a number of case studies that demonstrate that net-zero energy use is being achieved.<a href="#f04"><sup><span class="s14">4</span></sup></a><br></span></p><p><span class="s14">For a low energy house, a significant portion of the total annual energy consumption can be attributed to miscellaneous electric loads (MELs), also called plug loads. The energy consumption of MELs is primarily a function of the activities of the occupants of the house rather than the low energy characteristics of the house. For this reason, it is more accurate to refer to the design of a new house as being net-zero energy capable rather than being net-zero energy.<br></span></p><p><span class="s14">The term “net-zero energy” as used in this paper could refer to either net-zero site energy or to net-zero source energy.<a href="#f05"><sup><span class="s14">5 </span></sup></a>Energy use reduction is the goal in either case, but the calculation used to determine energy consumption for site energy is based only on energy use at the site whereas source energy use takes into account the energy used to generate and to deliver energy to the site as well as what is used at the site. Source energy consumption more accurately reflects the environmental impact of energy use.<a href="#F06"><sup><span class="s14">6</span></sup></a><br></span></p><h4><span class="s14">2.2 Ten Principles for Design of a Net-Zero Energy Capable House</span></h4><p><span class="s14">The overall approach for designing a net-zero energy capable house is to first incorporate as many energy reducing techniques as are economically and technically feasible and appropriate for the project. The next step is to do a thorough energy use analysis to project total annual energy consumption, revisiting earlier decisions and making adjustments as needed to get the projected consumption as low as possible. Finally, enough on-site renewable energy is provided to exceed the projected annual energy consumption. These steps would conventionally be done using weather conditions in a typical year, appreciating that deviations from that typical year could make the goal of achieving net-zero operation either more or less difficult.<br></span></p><p><span class="s14">It should be noted that this approach does not start by calculating the maximum potential for renewable energy generated in a year and then designing with the goal of keeping annual energy consumption below that amount. Instead, the primary goal is to reduce energy use as much as possible. The on-site renewable energy reduces, but does not eliminate, the dependence on external energy sources since electricity from the grid is used at those times when the energy needed within the home exceeds the energy being generated. Therefore reducing energy consumption remains the most important factor.<br></span></p><p><span class="s14">The ten principles described in this section are consistent with the approach of minimum energy consumption and using renewables to meet the annual energy requirements. They are derived from Building Science Corporation (BSC)’s continuing research and experience with low energy houses, much of which has been done in conjunction with the U.S. Department of Energy’s Building America program.<br></span></p><p><span class="s14">The design and construction of a net-zero energy capable house requires a team effort. The capabilities needed within the team include owner, architect, building contractor, building scientist, structural consultant, MEP professional, energy analyst, renewables consultant, and landscape designer. With the exception of the owner, all team members should have experience with low energy house design and construction. Design and construction of a net-zero energy capable house differs from, and is less forgiving than, standard residential design and construction.</span></p><p><em><strong>2.2.1 Principle 1: Design for comfort and function</strong></em></p><p>While it may seem strange that the first principle for a net-zero energy house design does not mention energy use at all, a house that does not meet the comfort level and functions needed by the occupants will not be used or maintained in the manner intended. As a result, the energy use assumptions made during the design will be invalid. The design should strive to meet these requirements with as little energy use as possible.</p><p>For example, the placement of windows can enhance comfort level without using any energy. Operable windows can be arranged to provide airflow by natural ventilation when neither heating nor cooling is needed. During the winter, sunlight through south-facing windows can enhance comfort to occupants through radiant heat transfer. However, these windows could also cause overheating in the summer (and thus increased energy use to maintain comfort) so some means of shading of the windows, such as appropriately sized overhangs, would be needed.</p><p>Because of this first principle, tradeoffs may be needed between a design of the smallest, most compact home layout possible and a more expansive structure that better meets the living style of the occupants. With careful orientation of the building and layout of space, with a high performance building enclosure and with high efficiency HVAC systems and appliances, the energy use can be kept low even for a more expansive building form. While small and compact is a good energy reduction technique, if it doesn’t meet the needs of the occupants, additions will soon be made which will increase the floor and surface area, increase energy use and require further adjustments if net-zero energy use is still to be met.</p><p>In heating or cooling dominated climate zones, delivery of heated or cooled air to the living spaces in a consistent manner is a major factor for comfort and actual energy use. If some living space is felt to be too hot, too cold or too stuffy, adjustments will be made by the occupants (for example, leaving windows open or continually adjusting the thermostat or ventilation controls) that will undermine the efficiency of the enclosure or HVAC design.</p><p>A house can be designed and built to be net-zero energy capable, but ultimately it is the occupants’ use of the house, generally driven by their comfort and functional needs, as well as the way that the house is maintained that determines whether the net-zero energy goal is met.</p><p><strong><em>2.2.2 Principle 2: Establish an airtight building enclosure</em></strong></p><p>The building enclosure separates the indoors from the outdoors. Therefore it must provide for airflow control as well as water, vapor and thermal control. The design of a high performance enclosure, as is required for a net-zero energy capable house, must clearly specify how these functions are to be provided.</p><p>Uncontrolled air leakage across the enclosure can be responsible for much of the energy use for heating/cooling of a house as well as being the primary source of moisture within the structure.<a href="#F07"><sup><span class="s14">7</span></sup></a></p><p>Airtightness of the enclosure is one of the most important requirements of a low energy house. Airtightness is provided by the airflow control system of the enclosure. This is a continuous system of air impermeable materials and building components (such as windows and doors) that separates the conditioned space of the house from unconditioned air and from contact with the ground. The effectiveness of the airflow control system of a house is usually measured in terms of leakage rate (Q<sub><span class="s14">50</span></sub>) or air changes per hour (with units of h<sub><span class="s14">-1</span></sub>) measured under a fan pressurization test with a 50 Pa pressure differential between the inside and outside air. Building<br>Science Corporation set the target airtightness for the NZERTF at 1.5 h<sub><span class="s14">-1</span></sub>.</p><p>An effective airflow control system is one that is durable and is simple to construct. For a house with a conditioned attic and a conditioned basement, the boundary between conditioned and unconditioned space is the same as the exterior of the house. In this case, wrapping an air barrier membrane completely and continuously around the exterior sheathing of the roof and walls creates a very effective airflow control system provided there is appropriate air sealing to the foundation and at the windows, doors and all wall/roof penetrations. Inclusion of the basement and attic in conditioned space has additional advantages. Location of mechanical equipment and ductwork in the conditioned space reduces wasted energy. Conditioned attic and basement space is more useful, even if just for storage. And an unconditioned basement can increase the likelihood of indoor air quality and moisture problems. If the house is airtight and well insulated, the overall reduction in wasted energy consumption will generally compensate for the increased total volume of conditioned space.</p><p>If the attic or the basement is not conditioned, or if there is an attached garage, it is more difficult to establish a sufficiently tight air control layer system since components of the airflow control layer must be connected through the discrete structural elements of the enclosure. In these cases, it may be more effective to establish the air control layer system on the interior side of the enclosure using a method called the “airtight drywall approach.”<a href="#F08"><span class="s14">8 </span></a>This method requires very careful attention to detailing, taping and caulking in order to create a continuous air control layer system around the entire conditioned interior, but it is effective when done correctly.</p><p>While airtightness alone will not achieve net-zero energy use, it is one of the more effective ways to reduce excess energy consumption. Other benefits of airtightness include improved durability of the wall materials due to better moisture control and improved comfort due to reduced drafting and better control of the source of incoming air and any contaminants it may bring into the building.</p><p><strong><em>2.2.3 Principle 3: Provide controlled ventilation</em></strong></p><p>All buildings require ventilation – the purposeful, controlled flow of outside air into conditioned space. ASHRAE Standard 62.2 “Ventilation and Acceptable Indoor Air Quality in Low-Rise Residential Buildings” specifies the amount of ventilation that the system should support based on the size of the house and the number of bedrooms. One method of meeting ASHRAE Standard 62.2 is through the use of an “exhaust-only” ventilation system. In this type of system, air is removed from the house using fans which exhaust air from the baths and kitchen to the outside; this creates a pressure differential forcing outside air to enter the house through any air infiltration paths that exist in the enclosure. From an energy use standpoint, this approach is not optimal since conditioned air is exhausted from the house. From an interior air quality standpoint, this approach is not optimal since the unfiltered outside air enters through unintended and potentially contaminated passageways in the building enclosure.</p><p>An airtight, high performance enclosure works best with a balanced ventilation system – one that mechanically controls and balances the flow of both the supply air and the exhaust air. By controlling the path of the supply air, the incoming air can be filtered and distributed appropriately within the house. Many balanced systems also perform heat exchange between the streams of incoming and outgoing air. The heat exchange reduces the excess energy use caused by exhausting conditioned air and bringing unconditioned air directly into the interior.</p><p>There are two types of balanced air systems with heat exchange: an HRV (heat recovery ventilator) system that exchanges heat between the supply and exhaust air streams and an ERV (energy or enthalpy recovery ventilator) system that exchanges heat and moisture between the air streams. While these systems provide some energy recovery, they also require energy to operate the fans, so it is important to specify a properly sized system with a highly efficient and quiet fan.</p><p>There are a variety of ways to configure a balanced ventilation system. Three options typically considered for a low energy house include integration with the central air system, integration with the bath exhaust system, or independent installation with a dedicated duct system.<a href="#F09"><sup><span class="s14">9 </span></sup></a>Design, installation, and commissioning of these systems must be done by an HVAC professional who is familiar with the systems and with low energy houses.</p><p>BSC typically commissions the ventilation system to provide about half of the ASHRAE 62.2- specified rate for normal use. BSC also believes that the controls should include a higher setting that allows the installed system to be run at the ASHRAE 62.2-specified rate. If the ventilation system is part of the bathroom exhaust system, a timed boost switch is needed in the bathroom. But perhaps the most important requirement is that the controls be simple and easy to understand and that the occupants fully understand the intended use of the system and how changes to that will impact air quality and energy use.</p><p>For a very tight house, the operation of the kitchen range hood, the clothes dryer or other exhaust devices that are not integrated with the ventilation system can cause some depressurization of the house. In this case, makeup supply air will need to be provided when any of these devices are operating.</p><p>It is recommended that a passive radon mitigation system be installed in all tight houses that have basements or slab-on-grade floors. This is a sub-slab ventilation system with a vent stack extending up through the roof creating a negative pressure zone under the slab so that soil gas is vented out. If needed, a fan can be added to the system in the future.<a href="#F10"><sup><span class="s14">10</span></sup></a></p><p><strong><em><span class="s14">2.2.4 Principle 4: Install insulation that exceeds current energy code requirements</span></em></strong></p><p><span class="p">While airtightness reduces direct loss of conditioned air by infiltration through the enclosure, insulation resists transfer of heat by conduction through the enclosure. The thermal control </span>system of the enclosure consists of all those materials that are installed to control the transfer of heat through the enclosure. Resistance to heat flow is usually quantified in terms of R-value. When comparing two materials, if the same amount of the two materials is used, heat transfer through the material with the larger R-value will be less than that through the material with the smaller R-value.</p><p>For houses using standard residential construction techniques, exterior wall insulation is applied in the bays between the framing members. Since walls are composed of a combination of materials, some of which are highly conductive, the overall R-value of the wall is considerably less than that of the insulation. For example, a 38 mm x 140 mm (2x6) wall framed at 406 mm (16 in.) on center (o.c.) with an R-value of 3.3 m<sup><span class="s14">2</span></sup>∙K/W (19 ft<sup><span class="s14">2</span></sup>∙h∙°F/Btu) insulation installed in the framing bays has an overall wall insulation R-value of 2.4 m<sup><span class="s14">2</span></sup>∙K/W (13.7 ft<sup><span class="s14">2</span></sup>∙h∙°F/Btu).<a href="#F11"><sup><span class="s14">11 </span></sup></a>This takes into account not only the R-values of all materials in the wall but also the effect of thermal bridging that the framing introduces through the walls.</p><p>Use of continuous insulation in addition to the framing bay insulation is recommended for high performance enclosures to reduce thermal bridging, especially in a heating dominated climate. This can be accomplished by applying a continuous layer of insulation to the exterior side of the walls or to the interior side of the walls, or by construction of a double wall so that the framing does not extend completely through the wall. Similarly, minimizing thermal bridging through the roof (or attic floor) framing can be accomplished by applying a continuous layer of insulation to either the exterior or interior side of the assembly. If it is applied to the interior, special construction techniques may be needed to provide sufficient depth along the eave for the insulation.</p><p>The 2012 International Energy Conservation Code (IECC) (International Code Council, 2012) for residences specifies minimum performance requirements for the enclosure based on the climate region in which the house is located. In general, the minimum R-values specified by the IECC code are not consistent with a high performance enclosure. Instead, high performance enclosures should use as much insulation as is possible (exceeding the IECC requirements), include continuous insulation to reduce thermal bridging, and install the insulation so that there are no internal air gaps (and so that the insulation will not shift or pull away to create air gaps over time). The latter requirement is to prevent convective looping within the insulation that can undermine its thermal resistance function.</p><p>Windows are the weakest component in the thermal control layer of the building enclosure because of the low R-value of glazing. However, windows are important for the comfort and function of the house (e.g., natural lighting and views). Where possible, the size and number of windows in locations that contribute the most to heating and cooling loads should be minimized. The most important characteristics of the windows are an R-value of at least 0.88 m<sup><span class="s14">2</span></sup>∙K/W (5 ft<sup><span class="s14">2</span></sup>∙h∙°F/Btu) (higher in heating dominated climates), air and water tightness, and installation in a way that supports continuity of the airflow, water, and thermal control systems of the enclosure.</p><p>Similar to the airflow control system, the thermal control system is located along the boundary between the conditioned and unconditioned air. As with the airflow control system, connections between components of the system must be detailed carefully so that the control function is provided continuously. While a discontinuity in the airflow control system results in direct loss of conditioned air through air infiltration, a discontinuity in the thermal control system results in reduced overall resistance to heat transfer because of thermal bridging. In either case, the discontinuity causes excess energy use to maintain the interior conditioning and may contribute to potential envelope moisture problems.</p><p><strong><em>2.2.5 Principle 5: Establish water and moisture control for the building enclosure</em></strong></p><p><span class="p">There are many aspects of water and moisture control required for any building (see <a href="#Fig01">Figure 1</a>). The site must be graded to drain surface water away from the foundation wall of the building; groundwater must be kept away from the foundation and footings; the exterior of the building must be designed to drain water off of, and away from, the building; the building enclosure must have a water control system which reduces the likelihood of water from penetrating any further into the enclosure and redirects it to the outside, usually via flashing; and, any water or moisture that does manage to get into the enclosure must be able to dry. Failure to provide for these conditions will ultimately damage the building structure and materials and contribute to poor indoor air quality.</span></p><p><span class="p"><a name="Fig01" id="Fig01"></a><img style="display: block; margin-left: auto; margin-right: auto;" class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_01_drain_building_web.jpg?itok=WWcA79jQ" alt></span></p><p style="text-align: center;"><strong>Figure 1: Fundamental Rainwater Control</strong></p><p>While these requirements apply to all buildings, the design and implementation of the water control system of the enclosure and the ability for moisture in the enclosure to dry need more attention for a high performance enclosure. Due to the airtightness, type of materials, and thickness of a high performance enclosure, it cannot be assumed that water or moisture that gets into the enclosure will be able to dry. The design of the enclosure must minimize the potential for water getting past the water control system but also provide specific support for drying of any water or moisture that does get in.</p><p>The water control system for the roof and walls of a house is usually provided by a water control layer (e.g., building wrap or membrane) located just behind the cladding or roofing that is interconnected with flashings, window and door installations, and other penetration drainage mechanisms. All connections between components of the water control system must be shingle- lapped so that water does not get behind the water control layer as it flows down. If tape is used on the water control layer, it must be tightly adhered to the surface; any “fish-mouthing” at the top edge of the tape will collect rather than shed water, ultimately allowing water through the water control layer. With the water control layer directly behind the wall cladding, there needs to be a gap between the cladding and the water control layer sufficient to allow drainage.</p><p>Provision for drying of the wall depends on the design of the high performance enclosure. For example, if drying to the exterior is prevented by the presence of vapor impermeable materials on the exterior, such as insulating sheathing applied over the structural sheathing, there must be sufficient vapor permeability of the materials to the interior side of the sheathing to allow drying. Since this vapor permeability will also allow vapor from the interior to enter the enclosure, an analysis must be made to verify that the amount of exterior insulation is sufficient to keep the structural sheathing warm enough to minimize the risk of condensation.<a href="#F12"><sup><span class="s14">12</span></sup></a></p><p><strong><em>2.2.6 Principle 6: Configure building on site to maximize renewable energy potential</em></strong></p><p>To achieve a net-zero energy house, clean and renewable energy must be generated on site. This is usually in the form of solar energy systems, but it could also be a ground source heat exchange loop, wind or water power, or some type of biomass. The site layout and the orientation and form of the house should take into account plans for the inclusion and possible future addition of renewables.</p><p>For solar energy, the location on the site with the largest unshaded southern exposure needs to be reserved for the solar renewables. For photovoltaics, this location may be used for a ground- mounted array of panels or for a roof-mounted array on a south facing sloped roof of the house or of an outbuilding such as a garage; for solar thermal, the panels should be placed as close to the point of use as possible to minimize heat loss and frictional losses in the pipes between the panels and the end use. When using a south facing roof for solar panels, it is best if the slope of the roof is within the optimal range recommended for solar panels in the region, which is typically the same as the latitude of the site<span class="s14">13</span>; in this case the panels can be laid flat on the roof which will maximize the number of panels that can be installed as well as their efficiency. If the site is large, a site survey and shade analysis may be useful in determining the optimal location for the solar array. For a small site, the best solution is to simply incorporate as much unshaded south facing roof surface as possible; <a href="#Fig2">Figure 2</a> shows one such installation in which the entirety of the available roof is used for solar panels.</p><p style="text-align: center;"><a name="Fig2" id="Fig2"></a><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_02_solar_panels_north_lot_web.jpg?itok=-mKyYvdi" alt></p><p style="text-align: center;"><strong>Figure 2: Solar Panel Distribution on a Small North-Facing Lot</strong></p><p>Passive solar energy can be collected and transferred into the house by placing windows on the southern exposure of the house. However, too much exposed southern glazing can cause overheating in the summer and even in the winter. Therefore, careful sizing and placement of the windows and design of overhangs or other shading methods are needed in order for this solar energy strategy to actually reduce net energy use.</p><p>For wind power or a ground source heat exchange loop, the location of the renewable equipment depends on other site features such as soil type or predominant wind direction. Thus a general layout of the renewables equipment on the site will inform the options for the placement and orientation of the house.</p><p>In addition to orienting or placing the new house in a location that is compatible with provision of the renewable energy source, orientation for other energy reduction strategies appropriate for the climate region should be considered. For example, the orientation, layout and form of the house should be arranged to take advantage of daylighting, to support passive solar heating, to avoid unwanted solar heat gain, and to create unconditioned or semi-conditioned living space such as a three-season porch.</p><p><strong><em>2.2.7 Principle 7: Select efficient mechanical equipment</em></strong></p><p>For standard residential construction, heating and cooling typically consumes more than half of the annual energy use in most climates. With a high performance enclosure, the heating and cooling load is significantly reduced and accounts for a smaller part of the total energy consumption. For example, for a BSC case study of a net-zero energy capable house design in a heating dominated climate, the source energy consumption for heating and cooling accounted for more than 54 % of the total annual source energy use if standard construction were to be used. (Building Science Corporation, 2010a) However, with a high performance enclosure, the heating and cooling source energy use was reduced to 25 % of the total (see <a href="#Fig03">Figure 3</a>).</p><p style="text-align: center;"><a name="Fig03" id="Fig03"></a><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_03-np-ma-foulds-residence-db-updated_web.jpg?itok=g1l2cK4b" alt></p><p style="text-align: center;"><strong>Figure 3: Parametric Study for Concord Cape Prototype; taken from Building Science Corporation (2010a)</strong><a href="#F14"><sup>14</sup></a></p><p>With the smaller heating and cooling loads of a high performance enclosure, smaller and more efficient mechanical equipment can be selected to further reduce energy use. Options for highly efficient forced air heating and cooling include an efficient furnace for heat and an efficient heat pump for cooling; an efficient heat pump for central air heating and cooling; or one or more mini-split air source heat pumps for both heating and cooling. A hydro-air system with a sealed combustion high efficiency gas boiler may also be an efficient heating solution. It is important that the heating and cooling system not be oversized since, in most cases, that will reduce the overall efficiency of the system. For a small house with very low heating and cooling loads, use of a mini-split system may be the only system that is small enough. The most important characteristics are that the system be efficient, be sized correctly, and be installed, operated, and maintained in a way that is consistent with the capabilities of the system.</p><p>Even though electricity is generated on site for a net-zero energy capable house, an all-electric system may not provide the most energy efficient solution. If natural gas is available at the site, the use of an efficient sealed combustion gas rather than electric furnace or boiler may result in lower source energy consumption.</p><p>Traditionally, dehumidification of living space has been assumed to be adequately provided by the air cooling system. However, with the reduced cooling load of a high performance enclosure, the cooling system may not run long enough to provide adequate dehumidification. Therefore, supplemental dehumidification should be considered in climates that require cooling.<a href="#F15"><sup><span class="s14">15</span></sup></a></p><p>All ductwork and mechanical equipment should be located in conditioned space; otherwise it is any leakage or heat transfer leads to wasted energy. In addition, supply trunks should be insulated and all ductwork should be sealed so that conditioned air is delivered as designed. Hot water heat loss is reduced by insulating the pipes and by placing all hot water use in the same general section of the house. Energy efficient options for hot water heating include a gas water heater, a solar hot water system with gas or heat pump backup, or gas or electric tankless systems. Any gas space and water heating appliance used must have sealed combustion.</p><p>All of the energy efficient mechanical systems should be designed, installed, and commissioned by an HVAC professional who is familiar with the specified systems and with low energy houses. Controls for the equipment need to be straightforward and fully explained to the occupants.</p><p><strong><em>2.2.8 Principle 8: Select efficient lighting layout, fixtures and appliances</em></strong></p><p>The best way to keep energy consumption of interior lighting low is to design a lighting system that meets, but does not exceed, the needs of the occupants. The design should clearly distinguish between ambient lighting, task lighting, and accent lighting based on the functions to be performed at particular locations within the house. The ambient lighting level can be quite low. The building orientation, room layout and window placement should maximize useful daylighting in those areas that are used during the day. High efficiency, Energy Star qualified lighting fixtures with fluorescent or LED lamps that provide high quality light should be specified. And finally, lighting controls should be convenient and simple.</p><p>The refrigerator, dishwasher, and clothes washer should be Energy Star certified. All appliance selection should also take into account the posted energy use ratings to determine how the different products available will contribute to energy consumption. Less energy will be used if the appliances selected adequately meet the occupants’ requirements but do not exceed what is needed in size or in function. If natural gas is available at the site, selection of gas appliances may result in lower source energy use.</p><p>In general, integrated home control and monitoring systems are not needed for a low energy house. Inclusion of any such system should be based on the expectations of the occupants rather than installed as an energy reduction strategy.</p><p><strong><em>2.2.9 Principle 9: Use energy modeling to further reduce and project total energy use and to size on-site renewables</em></strong></p><p>While energy modeling or other forms of energy use projection will have been used to make decisions throughout the design, the primary focus up to this point has been selecting reasonable low energy use strategies and meeting the requirements of the occupants. The next step is to perform a thorough and detailed analysis of the projected energy loads and energy consumption.</p><p>The energy modeling method needs to be detailed enough to accurately reflect the important characteristics of the location, the site, the enclosure and the layout of the house, to calculate and categorize loads (heating, cooling, hot water, etc.), to size mechanical equipment, and to project and categorize energy consumption on daily, monthly, and yearly bases. Methods to effectively model newer energy saving technologies such as tankless water heaters, solar thermal with a backup water heater and geothermal systems are also needed. Using the information generated by the analysis, additional energy reduction can be explored or tradeoffs between other possible strategies can be considered.</p><p>After the energy use has been reduced as far as is possible within the constraints of the project, the size and layout of the on-site renewable energy can be finalized. If there is sufficient potential for the on-site renewable energy to exceed the final projected annual energy consumption, the designed house will be net-zero energy capable. Whether the house meets the goal of net-zero energy or not will depend upon the future actions of the occupants.</p><p><strong><em>2.2.10 Principle 10: Include coordination and commissioning of systems in the project plans</em></strong></p><p>The construction techniques required for a high performance enclosure have some important differences from those used for standard residential construction. Similarly, the mechanical equipment specified for a low energy house differs from standard equipment. If the building enclosure is not built correctly or the mechanical equipment is not installed and commissioned correctly, not only will the house fail to be low energy but it will also be very uncomfortable. Therefore, the project plans and documents must be very specific about construction techniques, testing and verification to be performed and commissioning required of all systems including the renewables.</p><p>The best results will be obtained if everyone on the team understands the goals of the project, the reasons that particular techniques and tests were specified, and the operational parameters that need to be met by the specified equipment.</p><p>&nbsp;</p><h4>3. Design of the NZERTF</h4><p>All of the principles described in Section 2 were applied to develop the strategies for reaching the net-zero energy goal during the design of the NZERTF. The following sections describe how the resulting design incorporates and supports specific energy reducing techniques to be net-zero energy capable.</p><p><strong>3.1 Overview of Design of NZERTF</strong></p><p>This section covers the background, general requirements and design decisions made about the form and layout of the house.</p><p><strong><em>3.1.1 Purpose and General Requirements</em></strong></p><p>In the fall of 2009, the Energy and Environment Division of NIST’s Engineering Laboratory began to work with BSC to design a high performance, net-zero energy capable house to be located on NIST’s Gaithersburg, MD campus for use as a research and test facility. The style and size of the house was to be a typical residence that might be built in the local suburban area for a family of four. The house is to be used as a demonstration home for the first year following completion to show that net-zero energy use can be met using roof-mounted photovoltaics while still maintaining the aesthetics and life style typical for homes in the surrounding area and delivering indoor environmental quality that meets or exceeds that in typical homes. During the demonstration phase, energy use is to be tracked for a simulated family of four “occupying” the house using techniques developed by the NIST researchers. Following the demonstration phase, the house is to be used by the NIST researchers as a measurement science laboratory to develop and assess performance metrics and evaluate current and emerging systems for net-zero energy homes.</p><p><strong><em>3.1.2 The NZERTF Site</em></strong></p><p>Gaithersburg, MD is in climate zone 4A (Mixed Humid). The general criteria for this climate zone are as follows: more than 508 mm (20 inches) annual precipitation, less than or equal to 4500 cooling degree days at 10 °C (50 °F) basis and less than or equal to 5400 heating degree days at 18 °C (65 °F) basis. While the heating load often predominates in a Mixed-Humid climate, the cooling and humidity loads are also significant.</p><p>The site for the house is a large south-facing lot that rises about 3 m (10 ft) above the road within the first 30.5 m (100 ft). The slope is less steep in the other directions. There are mature trees along the east and west edges of the site. Since solar energy is to be used to meet the net-zero energy goal, shading studies of the site were performed by NIST. It was determined that the best location for capturing solar energy would be just north and west of the crest of the hill. Use of this location required that several plum trees to the south and southwest be relocated to other parts of the campus, but all of the mature trees aligning the site to the east and west could remain. While these trees provide some obstruction of view from the east and west, the site – and therefore the house – is clearly visible from both the south and the north (see <a href="#Fig04">Figure 4</a>).</p><p><a name="Fig04" id="Fig04"></a><img style="display: block; margin-left: auto; margin-right: auto;" class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_04_nist_site_model_view_web.jpg?itok=8knjuMGu" alt></p><p style="text-align: center;"><strong>Figure 4: NZERTF Site Plan</strong></p><p>Electricity, communication cable, natural gas, water, sewer, and storm drainage are available at the site. During the demonstration phase, the house is to be configured as an all-electric house. Following that, natural gas equipment will be used, so gas lines were brought to the house and capped for future use. In addition to the solar energy, geothermal energy is planned for use after the demonstration phase so three types of geothermal loops were installed to the south, to the northwest and to the north of the house and capped for future use.</p><p><strong><em>3.1.3 House Design Decisions for Net Zero Goals<br></em></strong></p><p>The design of the house is based on a modern, enlarged Dutch Colonial style with a full unfinished basement, a first floor with a side extension to the east for additional living space, and a nearly full second floor with front and rear shed dormers (see Figure 5). Porches on the front and back of the house provide additional living space during the shoulder seasons and add exterior features to the two most visible sides of the house. The interior of the house includes a typical modern kitchen at the rear with adjacent dining area, a living room at the front, a master bedroom suite on the second floor, three additional bedrooms one of which is on the first floor and can be used as an office, and three full bathrooms. The total interior living space is about 250 m<sup><span class="s14">2 </span></sup>(2700 ft<sup><span class="s14">2</span></sup>). This style of house with a similar interior layout can be found throughout the mid-Atlantic region as well as in New England.</p><p style="text-align: center;"><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_05_nist-site-model-front-view_web.jpg?itok=c1ua0j3J" alt></p><p style="text-align: center;"><strong>Figure 5: 3-D Rendering of NZERTF from SSE</strong></p><p class="s20"><em>3.1.3.1 Exterior Design</em></p><p>In this section, general design decisions about the exterior that were made specifically to address energy efficiency and/or durability of the house are described.</p><h4>House Form and Orientation</h4><p>The relatively compact footprint and volume of the house contributes to energy efficiency primarily because of a low surface area to volume ratio. Even though this type of house can accommodate nearly a full second floor, the roof configuration lowers the overall profile of the house and reduces the exposed wall surface area.</p><p>With solar energy as the renewable energy source, a south-facing sloped surface is needed on which photovoltaic panels can be mounted. The 4:12 sloped roof of the shed dormer across the front of the house provides a fully unshaded surface for the solar panels. The roof of the porch (also 4:12) can be used for this purpose as well. While this slope is not ideal from the perspective of optimizing solar production, it represents a typical configuration in residential construction.</p><p>The south-facing roof of the detached garage, that is located to the west side of the house, provides additional space for solar panels. For the demonstration phase, the garage roof is not to be used for photovoltaics; but should additional or alternative solar panels be needed for research purposes, the 9.5:12 sloped garage roof could be used.</p><h4>Location, Type and Size of Windows</h4><p>With the house placed on the site to maximize sun exposure, techniques for controlling solar heat gain were considered while determining the number, location and size of the windows. <a href="#T01">Table 1</a> shows the distribution of the total window area over the exterior walls.</p><p style="text-align: center;"><strong><a name="T01" id="T01"></a>Table 1: Exterior Window Distribution</strong></p><table style="width: 600px;" border="0"><tbody><tr><td>&nbsp;</td><td style="text-align: center;">North</td><td style="text-align: center;">South</td><td style="text-align: center;">East</td><td style="text-align: center;">West</td><td style="text-align: center;">Total</td></tr><tr><td>Surface area of exterior wall</td><td style="text-align: center;">71.3 m<sup>2</sup><br>(767 ft<sup>2</sup>)</td><td style="text-align: center;">71.3 m<sup>2</sup><br>(767 ft<sup>2</sup>)</td><td style="text-align: center;">83.7 m<sup>2</sup><br>(901 ft<sup>2</sup>)</td><td style="text-align: center;">83.7 m<sup>2</sup><br>(901 ft<sup>2</sup>)</td><td style="text-align: center;">310 m<sup>2</sup><br>(3,336 ft<sup>2</sup>)</td></tr><tr><td>Total area of glazing</td><td style="text-align: center;">11.7 m<sup>2</sup><br>(126 ft<sup>2</sup>)</td><td style="text-align: center;">16.5 m<sup>2</sup><br>(178 ft<sup>2</sup>)</td><td style="text-align: center;">6.2 m<sup>2</sup><br>(67 ft<sup>2</sup>)</td><td style="text-align: center;">4.2 m<sup>2</sup><br>(45 ft<sup>2</sup>)</td><td style="text-align: center;">38.6 m<sup>2</sup><br>(416 ft<sup>2</sup>)</td></tr><tr><td>% glazing of surface area</td><td style="text-align: center;">16.4%</td><td style="text-align: center;">23.2%</td><td style="text-align: center;">7.4%</td><td style="text-align: center;">5%</td><td style="text-align: center;">12.5%</td></tr></tbody></table><p>In a mixed-humid climate, solar gain through south-facing windows can lower the heating load during the winter but increase the cooling load in the summer. The general guideline in this climate is to place south-facing windows so that they are fully blocked in the summer to prevent solar heat gain but exposed to allow solar heat gain in the winter. For the NZERTF design, there is more glazing on the south facade than on any other side. The windows on the 2<span class="s14">nd </span>floor and in the living area extension to the east are directly below an overhang; the depth of overhang is designed so that the summer sun at its solstice is totally blocked by the overhang whereas the winter sun at its solstice reaches the entire window. The first floor south-facing windows along the main section of the house (about 44 % of the south-facing glazing) are fully shaded in the summer by the roof of the front porch; during the winter, about 50 % of that glazing is unshaded (see <a href="#Fig06">Figure 6</a>).</p><p style="text-align: center;"><a name="Fig06" id="Fig06"></a><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_06_np-a-el-nzertf_web.jpg?itok=DDc5ghiI" alt></p><p style="text-align: center;"><strong>Figure 6: East Elevation with Summer &amp; Winter Solstice</strong></p><p>Because of the deep front porch, the full potential of solar heat gain during the winter of the first floor south-facing windows is not realized. However, the front porch provides a number of other benefits: aesthetically, the porch roof connects to the main gable roof and extends it forward from the base of the front shed dormer so that the house appears less tall when viewed from the road below; the shaded porch provides an extended living space during temperate weather; and the porch roof provides additional south-facing roof area for installation of solar panels. Since the house design only has a minimal amount of interior surfaces with thermal mass (mainly tile and drywall) a tradeoff was made in favor of the benefits provided by the porch roof versus the maximum solar heat gain that could be obtained in the winter through the four first floor front windows at the porch.</p><p>Sunlight coming in through the glazing on the east and west contributes to the passive solar gain of the building enclosure during the winter; unshaded east and west facing glazing adds to the cooling load with unwanted solar heat gain during the summer. For the east and west sides, glazing is only about 7.4 % and 5 % respectively of the surface area. Windows on the north side contribute to the heating load during the winter because of the relatively low thermal resistance of glazing. About 16.4 % of the north facing wall is glazing but nearly one-third of that is the patio door leading to the screen porch and thus is somewhat protected from exterior conditions. This conservative use of glazing is consistent with the style of the house and the low energy use goal but is sufficient to provide natural lighting and ventilation for the interior where needed as is described later.</p><p>All windows are double hung except where interior or exterior conditions require a shortened window in which case awning windows were specified. One low energy use strategy would have been to use only casement and awning windows since these are generally more airtight than double hung windows. This approach was not used for the NZERTF since that would not be typical for a house of this style.</p><p class="s20"><em>3.1.3.2 Interior Design</em></p><p>This section describes general interior house design decisions that were made specifically to address energy efficiency of the house.</p><h4>Room Layout and Window Distribution</h4><p>The main section of the floor plan of the NZERTF is approximately square. The living spaces and bedrooms were placed in corners of the plan with the circulation occurring in the center (see <a href="#Fig07">Figure 7</a>). With this layout, all rooms have windows on at least two adjacent sides. Since all windows are operable, this supports the use of natural ventilation as an option both within the individual rooms and, if room doors are open, for the entire house when the weather is appropriate. An advantage of a double hung window is that airflow can come from the bottom or the top. Lowering the top sash allows for natural ventilation while still providing privacy.</p><p>The window arrangement also provides daylighting in the living areas throughout the day. In the second floor bedrooms, most of the daylighting is provided by the north- or south-facing windows because the east or west windows are located in alcoves which limit the range of the natural light.</p><p style="text-align: center;"><a name="Fig07" id="Fig07"></a><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_07_nist_floor_plans_web.jpg?itok=rzBxl8H_" alt></p><p style="text-align: center;"><strong>Figure 7: First Floor (<em>left</em>) and Second Floor (<em>right</em>) Plans</strong></p><p>It was a tradition in old New England houses that the front of the house face south and the kitchen, as a source of heat, be on the north; with this arrangement the kitchen augments the heat in the winter and avoids overheating in the summer.<a href="#f16"><sup><span class="s14">16 </span></sup></a>While modern kitchen appliances minimize this effect, there is still some validity to this reason for placing the kitchen on the north side. But more beneficially, with this location the kitchen has the best natural lighting because light from the north does not produce glare and is even throughout the day.</p><p>The layout of the house was arranged so that all bathrooms, the kitchen and the laundry are in the same quadrant of the house – the northwest quadrant. Since the hot water heater is also located in the northwest quadrant of the basement, this simplifies the plumbing and minimizes the length (and heat loss) of the water lines.</p><h4>Conditioned Attic and Basement</h4><p>Since both the attic and the basement were to contain mechanical equipment, they were both included in the conditioned space. Heating, cooling, ventilation, and hot water equipment as well as ductwork are located in the basement. The inverters for the solar panels and some ductwork are located in the attic. The basement is actively conditioned with supply diffusers whereas the attic is conditioned through transfer vents between the 2<sup><span class="s14">nd </span></sup>floor and the attic.</p><h4>Built-in Chases for Ducts</h4><p>To support future research efforts, a large amount of ductwork must run between the basement and rest of the house. To provide space for vertical ductwork, the interior design included several chases integrated as design elements. Thickened walls were designed between the entry hall and the living room, between the entry hall and the back of the house, and between the living room and the dining area to create formal entries to the spaces while providing ductwork chases from the basement to the 2<sup><span class="s14">nd </span></sup>floor. Similarly, two “columns” on either end of a room divider between the kitchen and the dining area function as chases up to the 2<sup><span class="s14">nd </span></sup>floor. There is also a hidden chase connecting the basement to the attic through “dead space” behind the hall walls on the first and second floors.</p><p>In addition to the chases, the wall between the kitchen and the 1<span class="s14">st </span>floor bathroom was widened to a 38 mm x 140 mm (2x6) partition to provide more space for ductwork and plumbing in that wall.</p><h3><strong><em>3.1.4 Additional special requirements</em></strong></h3><p>In many ways, the NZERTF was designed as a typical net-zero energy capable house. However there were some additional requirements that required special attention during design as described in this section.</p><p class="s20"><em>3.1.4.1 Accessibility</em></p><p>The house was designed so that all entrances and all movement through the first floor are barrier- free based on the Uniform Federal Accessibility Standards (UFAS) (Code of Federal Regulations, 1997) and so that the first floor bathroom is accessible. In addition, access to the garage was designed to be barrier free.</p><p>Both the staircase to the basement and the main interior staircase were designed to be wide enough and to have adequate wall support for future stair lifts. To permit access to the stair lift to the basement, the opening at the top of the basement stair would need to be widened to the full width of the basement staircase. Also, the closet at the top of the main staircase would need to be opened to provide a storage place for the stair lift when not in use. Since these openings are within a bearing wall, the structure was designed to span across them so that this adaptation can be made in the future without requiring structural changes.</p><p class="s20"><em>3.1.4.2 Support for research</em></p><p>In addition to the systems installed for use during the demonstration phase, support was provided for future systems including duplicate ductwork for the central air system run-outs for an alternative air distribution system; ductwork for a future ducted 2-1 multi-split system; tubing for future radiant floor heating in the basement slab; capability for two central air handlers to be in place concurrently. Also, ductwork for a future high velocity cooling system was installed using a design provided by NIST.</p><p>The design of the electrical system was required to provide several independent systems – one for normal household use only, one for garage use, and one for instrumentation and monitoring. Only electricity for normal household use is subject to the net-zero energy use requirement.</p><p class="s20"><em>3.1.4.3 Made in USA</em></p><p>Because the construction costs were funded by ARRA, a “Buy American” provision applied to the project. NIST’s implementation of this provision required that all products delivered to the site have documented proof that they were manufactured in the U.S. Exceptions to this requirement were allowed only if it could be demonstrated that no U.S.-made product could be substituted and still deliver the function and energy use parameters required to meet the net-zero energy goal.</p><p class="s20"><em>3.1.4.4 LEED for Homes Certification</em></p><p>The building was to be LEED Certified under the LEED for Homes 2008 standard. During the design phase, it was determined that LEED for Homes Platinum would be achievable. This added certain requirements that were not related to the net-zero energy goal, but contribute to sustainable practice.</p><p class="s20"><em>3.1.4.5 NIST-provided Indoor Air Quality (IAQ) Specification</em></p><p>As part of the NIST research effort associated with the NZERTF performance, the indoor air will be monitored for volatile organic compounds (VOC) and aldehyde levels. In support of this effort, specific restrictions were provided by NIST for the contents of products used in the building’s construction. The products to which these restrictions applied include structural wood products, adhesives and sealants, interior wood-based products, interior paints and other coatings, interior-side insulation, cabinetry and wallboard. These restrictions were stricter and more specific than those in LEED for Homes.</p><h3 class="s13"><strong>3.2 Structure Design Decisions for Net Zero Goal</strong></h3><p>The structure for the NZERTF is typical of conventional construction but there were several structural design decisions made specifically to improve energy efficiency or to support a specific NZERTF requirement. These are described in the following sections.</p><h3><strong><em>3.2.1 Advanced Framing</em></strong></h3><p>The framing uses an approach often referred to as “advanced framing.”<a href="#f17"><sup><span class="s14">17 </span></sup></a>This technique replaces<br>the standard 406 mm (16 in.) on center (o.c.) 38 mm x 89 mm (2x4) or 38 mm x 140 mm (2x6) construction with 38 mm x 140 mm (2x6) framing at 610 mm (24 in.) o.c. along with single top plates, 2-stud corners, single headers in bearing walls, no headers in non-bearing walls, no blocking at partition walls, no jack studs and no cripples. Rafters and floor joists are also installed at 610 mm (24 in.) o.c. rather than the standard 406 mm (16 in.) o.c. Use of advanced framing reduces the amount of wood that is required and increases the volume of cavity space so that more cavity insulation can be installed. For the NZERTF, all interior partitions, as well as the center east-west load-bearing wall, were also framed at 610 mm (24 in.) o.c. This provides slightly more space within the interior walls that can be used for ductwork or other equipment.</p><p>For some implementations of advanced framing, the exterior plywood or oriented strand board (OSB) sheathing of standard construction is also eliminated except where required as shear panels. However, for the NZERTF, plywood sheathing was applied to all of the framing. Because of the wind exposure design criteria for the NZERTF site, the wall sheathing is needed to resist the roof uplift. Since plywood is not available in sheets that are long enough to span from the sole plate to the top plate, horizontal blocking was added to the wall framing where needed to secure the ends of the plywood sheets as required to resist the uplift.</p><p>Wall framing elevations for all exterior walls and for the interior bearing wall were developed during design and included in the NZERTF construction set. These elevations show the location and size of every framing element and sheathing panel and indicate the size of the header in those places where a header is needed. Also included in the construction set are 3-dimensional drawings showing the advanced framing details. The details for the 2-stud corners and the termination of partition walls demonstrate the use of drywall clips to attach the interior gypsum wallboard (see <a href="#Fig08">Figure 8</a>).</p><p style="text-align: center;"><a name="Fig08" id="Fig08"></a><img class="image-style-panopoly-image-original media-element file-default panopoly-image-original image-style-panopoly-image-original" typeof="foaf:Image" src="https://www.buildingscience.com/sites/default/files/rr-1401_figure_08_np-a-dtfram-nzertf_web.jpg?itok=AB75SI85" alt></p><p style="text-align: center;"><strong>Figure 8: Advaced Framing: Bottom of 2-Stud Corner (from Construction Set)</strong></p><p>While 610 mm (24 in.) o.c. framing is acceptable for supporting interior gypsum wallboard, it is preferable to have 406 mm (16 in.) o.c. support for tile backer board because of the potential weight of the tile. For the NZERTF, 406 mm (16 in.) o.c. interior-side horizontal ladder blocking was added to the exterior wall framing in those areas where there was to be tile on the interior.</p><p>3.2.2 Open-Web Floor Trusses</p><p>To accommodate the layout of the ductwork, as well as to make it easier to add cabling and wiring in the future, 356 mm (14 in.) deep open-web wood trusses were specified for the 1<sup>st</sup> and 2n<sup>d</sup> floor joists. Several removable access panels were called for in the 1<sup>st</sup> floor ceiling and on the 2<sup>nd</sup> floor (in closet floors) so that the NIST researchers would have access to the space below the floor. The basement ceiling trusses are left exposed for the same purpose.</p><p><a href="/documents/reports/rr-1401-design-challenges-nist-net-zero-energy-residential-test-facility/view">For complete report, download complete .pdf</a></p><hr><p><strong>Footnotes:</strong></p><ol><li><span class="s11"><a name="F01" id="F01"></a><a href="http://www.eere.energy_gov/buildings/building_america">http://www.eere.energy_gov/buildings/building_america</a></span></li><li><span class="s11"><span class="s11"><a name="F02" id="F02"></a>Lukachko (2011)</span></span></li><li><span class="s11"><span class="s11"><a name="f03" id="f03"></a>Brown, Richard et al (2006)</span></span></li><li><span class="s11"><span class="s11"><a name="f04" id="f04"></a>Ueno, K. et al (2013)</span></span></li><li><span class="s11"><span class="s11"><a name="f05" id="f05"></a>Torcellini, P. et al (2006)</span></span></li><li><span class="s11"><span class="s11"><span class="s11"><a name="F06" id="F06"></a>Ueno, K. and Straube, J. (2010)</span></span></span></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="F07" id="F07"></a>Straube, J. (2008)</span></span></span></span></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="F08" id="F08"></a>Building Science Corporation (2009a)</span></span></span></span></span></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="F09" id="F09"></a>Building Science Corporation (2013)</span></span></span></span></span></span></span></li><li><a name="F10" id="F10"></a><a href="http://www.epa.gov/radon/pdfs/buildradonout.pdf">http://www.epa.gov/radon/pdfs/buildradonout.pdf</a></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="F11" id="F11"></a>Building Science Corporation (2009b)</span></span></span></span></span></span></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="F12" id="F12"></a><span class="s11"><span class="s11">Lstiburek, J. (2008a)</span></span></span></span></span></span></span></span></li><li><a name="F13" id="F13"></a>U.S. Department of Energy, “Installing and Maintaining a Home Solar Electric System” <a class="s18" href="http://energy.gov/energysaver/articles/installing-and-maintaining-home-solar-electric-system">http://energy.gov/energysaver/articles/installing-and-maintaining-home-solar-electric-system</a>. Last accessed August 26, 2014.</li><li><span class="s11"><a name="F14" id="F14"></a>Building Science Corporation (2010a)</span></li><li><span class="s11"><span class="s11"><a name="F15" id="F15"></a>Building Science Corporation (2009c)</span></span></li><li><span class="s11"><span class="s11"><span class="s11"><a name="f16" id="f16"></a>Brown, G.Z. and DeKay, Mark (2001), p. 145.</span></span></span></li><li><span class="s11"><span class="s11"><span class="s11"><span class="s11"><a name="f17" id="f17"></a>Lstiburek, J. (2010).</span></span></span></span></li></ol></div>
+          </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+
+                </section>
+              </main>
+                          <div class="sidebar_first sidebar col-md-3 order-first" id="sidebar_first">
+                <aside class="section" role="complementary">
+                    <div class="views-element-container block block-views block-views-blockdocument-content-type-block-1" id="block-views-block-document-content-type-block-1">
+  
+      <h2>Related Documents</h2>
+    
+      <div class="content">
+      <div><div class="view view-document-content-type view-id-document_content_type view-display-id-block_1 js-view-dom-id-6a624b88b3c1bd3d89632da7342048cbe1d57a0bf8caac06b12e78c0ab55c3d5">
+  
+    
+      
+      <div class="view-content row">
+          <div class="views-row">
+    <div class="views-field views-field-field-ref-doc-doc"><div class="field-content"><div class="item-list"><ul class="list-group"><li class="list-group-item"><a href="/documents/insights/bsi-081-zeroing-in" hreflang="und">BSI-081: Zeroing In</a></li><li class="list-group-item"><a href="/documents/insights/bsi-070-first-deal-with-the-manure" hreflang="und">BSI-070: First Deal with the Manure and Then Don&#039;t Suck</a></li><li class="list-group-item"><a href="/documents/confpapers/cp-1103-new-england-net-zero-production-houses/view" hreflang="und">CP-1103: New England Net Zero Production Houses</a></li><li class="list-group-item"><a href="/documents/bareports/ba-1303-new-england-net-zero-new-construction-evaluations/view" hreflang="und">BA-1303: Transformations, Inc.: Partnering to Build Net-Zero Energy Houses in Massachusetts</a></li><li class="list-group-item"><a href="/documents/confpapers/cp-1102-san-francisco-net-zero-urban-infill/view" hreflang="und">CP-1102: San Francisco Bay Area Net Zero Urban Infill</a></li></ul></div></div></div>
+  </div>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+<div class="views-element-container block block-views block-views-blockdocument-content-type-block-2" id="block-views-block-document-content-type-block-2">
+  
+    
+      <div class="content">
+      <div><div class="view view-document-content-type view-id-document_content_type view-display-id-block_2 js-view-dom-id-67f184d0615aee03afbbc9b3caf14d813b79c42bd915585feecb7013ecbda51e">
+  
+    
+      
+      <div class="view-content row">
+          <div class="views-row">
+    <div class="views-field views-field-field-doc-main-file"><div class="field-content"><div class="pdfpreview" id="pdfpreview-3163">
+  <div class="pdfpreview-image-wrapper">
+    <a href="/sites/default/files/migrate/pdf/RR-1401_Technical_Note_Design_Challenges_NZERTF.pdf"><img alt="" title="" class="pdfpreview-file image-style-large" src="/sites/default/files/styles/large/public/pdfpreview/3163-RR-1401_Technical_Note_Design_Challenges_NZERTF.png?itok=41Slq84z" width="371" height="480" loading="lazy" typeof="foaf:Image" />
+
+</a>
+
+  </div>
+  </div>
+</div></div><div class="views-field views-field-field-doc-main-file-1"><div class="field-content"><a href="/sites/default/files/migrate/pdf/RR-1401_Technical_Note_Design_Challenges_NZERTF.pdf">Download Report</a></div></div>
+  </div>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+
+                </aside>
+              </div>
+                                  </div>
+        </div>
+          </div>
+          <div class="featured-bottom">
+        <aside class="container-fluid clearfix" role="complementary">
+          
+          
+            <section class="row region region-featured-bottom-third">
+    <div class="mailchimp-signup-subscribe-form block block-mailchimp-signup block-mailchimp-signup-subscribe-blocksign-up-for-our-newsletter" data-drupal-selector="mailchimp-signup-subscribe-block-sign-up-for-our-newsletter-form" id="block-mailchimpsubscriptionformsignupforournewsletter">
+  
+      <h2>Sign Up For Our Newsletter</h2>
+    
+      <div class="content">
+      
+<form action="/documents/reports/rr-1401-design-challenges-nist-net-zero-energy-residential-test-facility/view" method="post" id="mailchimp-signup-subscribe-block-sign-up-for-our-newsletter-form" accept-charset="UTF-8">
+  <div id="mailchimp-newsletter-194890bc8c-mergefields" class="mailchimp-newsletter-mergefields">
+
+
+
+
+
+  <div class="js-form-item js-form-type-email form-type-email js-form-item-mergevars-email form-item-mergevars-email mb-3">
+          <label for="edit-mergevars-email" class="js-form-required form-required">Email Address</label>
+                    <input autocomplete="email" data-drupal-selector="edit-mergevars-email" type="email" id="edit-mergevars-email" name="mergevars[EMAIL]" value="" size="25" maxlength="254" class="form-email required form-control" required="required" aria-required="true" />
+
+                      </div>
+</div><input data-drupal-selector="form-u7hdrygucxx56hoezxreiem-kibaf1paektzu1ldxa8" type="hidden" name="form_build_id" value="form-U7HdRyguCxx56hOeZXReiem_kibaf1PaeKTZU1LdxA8" class="form-control" />
+<input data-drupal-selector="edit-mailchimp-signup-subscribe-block-sign-up-for-our-newsletter-form" type="hidden" name="form_id" value="mailchimp_signup_subscribe_block_sign_up_for_our_newsletter_form" class="form-control" />
+
+
+                      <div  data-drupal-selector="edit-captcha" class="captcha captcha-type-challenge--recaptcha">
+                  <div class="captcha__element">
+            <input data-drupal-selector="edit-captcha-sid" type="hidden" name="captcha_sid" value="868590" class="form-control" />
+<input data-drupal-selector="edit-captcha-token" type="hidden" name="captcha_token" value="EcQgjUQjNQgCmAwq40Qm6AM4e3B_vyAEIl-tNujVgoc" class="form-control" />
+<input data-drupal-selector="edit-captcha-response" type="hidden" name="captcha_response" value="" class="form-control" />
+<div class="g-recaptcha" data-sitekey="6Lf26OYgAAAAALYqH6yxzKNbVtrVG2l9-qc5QunX" data-theme="light" data-type="image"></div><input data-drupal-selector="edit-captcha-cacheable" type="hidden" name="captcha_cacheable" value="1" class="form-control" />
+
+          </div>
+                        </div>
+            <div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper mb-3" id="edit-actions--2"><input data-drupal-selector="edit-submit" type="submit" id="edit-submit--2" name="op" value="Sign Up" class="button js-form-submit form-submit btn btn-primary form-control" />
+</div>
+
+</form>
+
+    </div>
+  </div>
+<div class="search-block-form block block-search block-search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+      <h2>Search our website</h2>
+    
+    <div class="content container-inline">
+        <div class="content container-inline">
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="search-form search-block-form form-row">
+  
+
+
+
+
+        
+  <div class="js-form-item js-form-type-search form-type-search js-form-item-keys form-item-keys form-no-label mb-3">
+          <label for="edit-keys" class="visually-hidden">Search</label>
+                    <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search form-control" />
+
+                      </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper mb-3" id="edit-actions--3"><input data-drupal-selector="edit-submit" type="submit" id="edit-submit--3" value="Search" class="button js-form-submit form-submit btn btn-primary form-control" />
+</div>
+
+</form>
+
+    </div>
+  
+  </div>
+</div>
+
+  </section>
+
+        </aside>
+      </div>
+        <footer class="site-footer">
+              <div class="container-fluid">
+                      <div class="site-footer__top clearfix">
+                <section class="row region region-footer-first">
+    <div id="block-footerlogo" class="block-content-basic block block-block-content block-block-contente18c6a1a-d48f-44b4-aece-2516bfe24f02">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blockblock-contentbasicbody">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><img src="/sites/default/files/2022-12/bsc_white_logo.png" width="200" /></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+  </section>
+
+                <section class="row region region-footer-second">
+    <nav role="navigation" aria-labelledby="block-auxiliarymenu-2-menu" id="block-auxiliarymenu-2" class="block block-menu navigation menu--auxiliary-menu">
+            
+  <h2 class="visually-hidden" id="block-auxiliarymenu-2-menu">Auxiliary Menu</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="nav-item menu-item--collapsed">
+                <a href="/about-us" class="nav-link nav-link--about-us" data-drupal-link-system-path="node/552">About</a>
+              </li>
+                <li class="nav-item">
+                <a href="/portfolio" class="nav-link nav-link--portfolio" data-drupal-link-system-path="node/551">Portfolio</a>
+              </li>
+                <li class="nav-item">
+                <a href="/contact" class="nav-link nav-link--contact" data-drupal-link-system-path="node/539">Contact</a>
+              </li>
+                <li class="nav-item">
+                <a href="/cart" class="nav-link nav-link--cart" data-drupal-link-system-path="cart">Cart</a>
+              </li>
+                <li class="nav-item">
+                <a href="/user/login" class="nav-link nav-link--user-login" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+  </section>
+
+                <section class="row region region-footer-third">
+    <nav role="navigation" aria-labelledby="block-mainnavigation-menu" id="block-mainnavigation" class="block block-menu navigation menu--main">
+      
+  <h2 id="block-mainnavigation-menu">Our Services</h2>
+  
+
+        
+              <ul class="clearfix nav navbar-nav" data-component-id="bootstrap_barrio:menu_main">
+                    <li class="nav-item">
+                          <a href="/service/forensic-investigations" class="nav-link nav-link--service-forensic-investigations" data-drupal-link-system-path="node/10">Forensic Investigations</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/service/building-performance-and-enclosure-consulting" title="Building Performance and Enclosure Consulting" class="nav-link nav-link--service-building-performance-and-enclosure-consulting" data-drupal-link-system-path="node/9">Building Performance and Enclosure Consulting</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/service/education-and-training" title="Education and Training" class="nav-link nav-link--service-education-and-training" data-drupal-link-system-path="node/8">Education and Training</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/service/research-development-and-demonstration" title="Research, Development and Demonstration" class="nav-link nav-link--service-research-development-and-demonstration" data-drupal-link-system-path="node/7">Research, Development and Demonstration</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+  </section>
+
+                <section class="row region region-footer-fourth">
+    <nav role="navigation" aria-labelledby="block-footer-menu" id="block-footer" class="block block-menu navigation menu--footer">
+            
+  <h2 class="visually-hidden" id="block-footer-menu">Footer</h2>
+  
+
+        
+              <ul class="clearfix nav flex-row" data-component-id="bootstrap_barrio:menu_columns">
+                    <li class="nav-item">
+                <a href="/bookstore" class="nav-link nav-link--bookstore" data-drupal-link-system-path="node/538">Bookstore</a>
+              </li>
+                <li class="nav-item">
+                <a href="/upcoming-events-and-training" class="nav-link nav-link--upcoming-events-and-training" data-drupal-link-system-path="node/542">Events &amp; Training</a>
+              </li>
+                <li class="nav-item">
+                <a href="/newsletter-archive" class="nav-link nav-link--newsletter-archive" data-drupal-link-system-path="newsletter-archive">Newsletter Archive</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<div id="block-copyrightblock" class="block-content-basic block block-block-content block-block-content3d20f6a9-0f7d-4e1d-8ff0-1fdab18d7a01">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blockblock-contentbasicbody">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Copyright 1997-2026, buildingscience.com Corporation<br>
+Our <a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="3633ee57-019e-41e9-99f4-17f27959e757" href="/node/526">Privacy Policy</a><br>
+<a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="9d50bbd1-d4b3-4c6d-b836-f32c5257f8b3" href="/node/535">Editorial Policies and Conditions of Use</a></p>
+</div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+  </section>
+
+            </div>
+                                <div class="site-footer__bottom">
+                <section class="row region region-footer-fifth">
+    <div id="block-mobilefixedfooter-2" class="block-content-basic block block-block-content block-block-contentd02670b1-30f0-473d-9f37-3ba48f4ff26d">
+  
+    
+      <div class="content">
+        <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blockblock-contentbasicbody">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="content-row">
+<div class="col-xs-4">
+<a href="/bookstore">
+<i class="fas fa-book-open"></i><br>
+Books
+</a>
+</div>
+<div class="col-xs-4">
+<a href="/upcoming-events-and-training">
+<i class="fas fa-calendar-alt"></i><br>
+Events
+</a>
+</div>
+<div class="col-xs-4">
+<a href="/document-search">
+<i class="fas fa-search"></i><br>
+Search
+</a>
+</div>
+</div></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+  </section>
+
+            </div>
+                  </div>
+          </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/1161","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxTrustedUrl":{"\/search\/node":true,"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/document-search":true},"user":{"uid":0,"permissionsHash":"d4c5fda0a73175cce30c9fcea6ba7cf730c50d59b656a22c84450cb34310ca96"}}</script>
+<script src="/sites/default/files/js/js_PwSzfwg61OUp1FwGNU7brlavRJnZCJOrByz9Zs7F6og.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=ec_bscd9&amp;include=eJxdjEsKgDAMRC-kdu1pSpKGWGibkmbj7RWEKq5mePNBVR9u0COCWdYgRRHKOvwsuclCWisbcbxLuXN4ZGGKOCjtAeeeUnvx78WYoDsdEERVCm8TRG6fdLoLnFg6zg"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="//cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/sites/default/files/js/js_pLHhRCMxNCYf43vwy19iaGtPV_hoC-d4zTkFcDwjyuA.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=ec_bscd9&amp;include=eJxdjEsKgDAMRC-kdu1pSpKGWGibkmbj7RWEKq5mePNBVR9u0COCWdYgRRHKOvwsuclCWisbcbxLuXN4ZGGKOCjtAeeeUnvx78WYoDsdEERVCm8TRG6fdLoLnFg6zg"></script>
+
+  </body>
+</html>

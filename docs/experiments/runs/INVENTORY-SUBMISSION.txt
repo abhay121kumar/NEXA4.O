@@ -1,0 +1,54 @@
+INVENTORY SUITE -- single submission
+measurements complete in 1.4 s
+assertions defined: 49 (grid-generated)
+
+==============================================================================
+VERDICT
+==============================================================================
+Y1 control: a geometry-only task needs no category                12/   12 PASS
+Y10 retention pays above a revision-share break-even               1/    1 PASS
+Y10b retention does NOT pay when there is no revision              1/    1 PASS
+Y2 each category is load-bearing for some task                     7/    7 PASS
+Y3 each category is useless for some task                          7/    7 PASS
+Y4 retaining everything is never worse                             7/    7 PASS
+Y5 CENTRAL: the discarded categories matter most                   1/    1 PASS
+Y6 the needed category rescues its task                            5/    5 PASS
+Y7 some tasks need a COMBINATION, not one category                 1/    1 PASS
+Y8 losing provenance causes re-failure                             3/    3 PASS
+Y9 control: provenance eliminates re-failure                       4/    4 PASS
+
+TOTAL: 49/49 cases passed
+SUBMISSION RESULT: ACCEPTED (all cases)
+
+--- measurements (no interpretation) ---
+F1 by task x regime:
+  task                     geometry +functio +relatio +physics +manufac +priorit +confide +provena discarde all_seve
+  interface_changed           0.242    0.242    1.000    0.242    0.242    0.242    0.242    0.242    0.242    1.000
+  remove_useless              0.200    1.000    0.200    0.200    0.200    0.200    0.200    0.200    1.000    1.000
+  shed_weight                 0.249    0.249    0.249    0.249    0.249    0.547    0.559    0.249    1.000    1.000
+  change_process              0.345    0.345    0.345    0.345    1.000    0.345    0.345    0.345    0.345    1.000
+  load_increased              0.281    0.281    0.281    1.000    0.281    0.281    0.281    0.281    0.281    1.000
+  avoid_refailure             0.403    0.403    0.403    0.403    0.403    0.403    0.403    1.000    1.000    1.000
+  geometry_only               1.000    1.000    1.000    1.000    1.000    1.000    1.000    1.000    1.000    1.000
+mean gain over geometry-only, by fate group (revision tasks only):
+  discarded four = +0.358 | compiled two = +0.235 | exiled one = +0.120
+per-fate mean gain (X2): destroyed=+0.072, compiled=+0.101, exiled=+0.103
+re-failure rate by cycles:
+  cycles= 1 : with provenance=0.000  without=0.000
+  cycles= 3 : with provenance=0.000  without=0.025
+  cycles= 5 : with provenance=0.000  without=0.045
+  cycles=10 : with provenance=0.000  without=0.114
+break-even (total cost, lower is better):
+  revision share | geometry-only | all seven
+             0.0 |         10.00 | 11.50
+             0.1 |         11.22 | 11.35
+             0.2 |         12.44 | 11.20
+             0.3 |         13.67 | 11.05
+             0.4 |         14.89 | 10.90
+             0.5 |         16.11 | 10.75
+             0.6 |         17.33 | 10.60
+             0.7 |         18.56 | 10.45
+             0.8 |         19.78 | 10.30
+             0.9 |         21.00 | 10.15
+             1.0 |         22.22 | 10.00
+total wall time 1.4 s

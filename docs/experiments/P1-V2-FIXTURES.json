@@ -1,0 +1,227 @@
+{
+  "version": "2.0",
+  "frozen_at": "2026-08-06T20:00:00+05:30",
+  "depth": "Four principal source-bound assertions per record; not exhaustive full-text encoding.",
+  "briefs": [
+    {
+      "id": "P02", "family": "physical-facilities", "title": "Rebuild by Design competition notice",
+      "party": "U.S. Department of Housing and Urban Development and Hurricane Sandy Rebuilding Task Force", "document_date": "2013-07-29",
+      "source": {"file": "P02-rebuild-by-design.json", "sha256": "4df22545b34ad5bb62dc93074c7d3d9aebcca8d2ed89e954bdabaa47a22e04e1", "url": "https://www.federalregister.gov/api/v1/documents/2013-18163.json", "entry": "abstract"},
+      "assertions": [
+        {"id": "P02-A1", "kind": "outcome", "content": "Increase resilience in the Hurricane Sandy-affected region.", "marker": "increase resilience in the region"},
+        {"id": "P02-A2", "kind": "requirement", "content": "Solutions must be regionally scalable and locally contextual.", "marker": "regionally-scalable but locally-contextual solutions"},
+        {"id": "P02-A3", "kind": "outcome", "content": "Selected proposals are intended for implementation with public and private funding.", "marker": "implement selected proposals"},
+        {"id": "P02-A4", "kind": "responsibility", "content": "The issuer runs a multi-stage regional design competition.", "marker": "multi-stage regional design competition"}
+      ]
+    },
+    {
+      "id": "P03", "family": "physical-facilities", "title": "St Andrews Music Centre design contest notice",
+      "party": "University of St Andrews", "document_date": "2015-10-14",
+      "source": {"file": "P03-st-andrews-music-centre.html", "sha256": "a0d6a6116a06008744f0cb1ca0b3814f5352dc26cd4225c1b1dfef9ef67efe04", "url": "https://www.publiccontractsscotland.gov.uk/Search/show/Search_View.aspx?ID=OCT223211", "entry": "II.1.2 Short description"},
+      "assertions": [
+        {"id": "P03-A1", "kind": "outcome", "content": "Create a new music centre at Queens Terrace in St Andrews.", "marker": "new Music Centre located in Queens Terrace"},
+        {"id": "P03-A2", "kind": "requirement", "content": "Submissions must reach design-concept standards.", "marker": "completed to Design Concept standards"},
+        {"id": "P03-A3", "kind": "preference", "content": "The design should combine innovation with performance interiors.", "marker": "flair and innovation encompassing performance interiors"},
+        {"id": "P03-A4", "kind": "requirement", "content": "Proposals must address practical and cost-effective structure and building services.", "marker": "practical, cost effective structural engineering and building services solutions"}
+      ]
+    },
+    {
+      "id": "P04", "family": "physical-facilities", "title": "Ross Pavilion international design contest notice",
+      "party": "Ross Development Trust", "document_date": "2017-02-10",
+      "source": {"file": "P04-ross-pavilion.html", "sha256": "c6ecb2a64c2c346d8a87d153bcf2cb8417f00b184cc28d911b733ffabc40aa09", "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=FEB272813", "entry": "II.1.4 Short description"},
+      "assertions": [
+        {"id": "P04-A1", "kind": "outcome", "content": "Regenerate and renew the West Princes Street Gardens site.", "marker": "regenerating and renewing an emblematic site"},
+        {"id": "P04-A2", "kind": "requirement", "content": "Replace the bandstand with a new landmark pavilion.", "marker": "new landmark Pavilion to replace the Bandstand"},
+        {"id": "P04-A3", "kind": "requirement", "content": "Provide a visitor centre with a cafe.", "marker": "visitor centre with café"},
+        {"id": "P04-A4", "kind": "preference", "content": "Make the venue flexible, contemporary, and sensitive to its historic setting.", "marker": "sensitive to context and historic setting"}
+      ]
+    },
+    {
+      "id": "P05", "family": "physical-facilities", "title": "The Maltings cultural venue procurement notice",
+      "party": "Northumberland County Council with The Maltings (Berwick) Trust", "document_date": "2021-12-16",
+      "source": {"file": "P05-maltings-cultural-venue.html", "sha256": "83403f1abbde0390714febf851ba40285fb56d972cf80d827e8c673227fa65cb", "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=DEC435901", "entry": "II.1.4 Short description"},
+      "assertions": [
+        {"id": "P05-A1", "kind": "outcome", "content": "Design a new cultural venue for Berwick-upon-Tweed.", "marker": "new cultural venue for Berwick-upon-Tweed"},
+        {"id": "P05-A2", "kind": "requirement", "content": "Develop the venue on the existing site.", "marker": "on the existing site"},
+        {"id": "P05-A3", "kind": "outcome", "content": "Transform the customer experience and support a larger programme.", "marker": "transforms the customer experience"},
+        {"id": "P05-A4", "kind": "outcome", "content": "Contribute to year-round regeneration of Berwick-upon-Tweed.", "marker": "major catalyst for the year-round regeneration"}
+      ]
+    },
+    {
+      "id": "P06", "family": "physical-facilities", "title": "Timespan redevelopment feasibility-study notice",
+      "party": "Timespan through the Royal Incorporation of Architects in Scotland", "document_date": "2024-09-13",
+      "source": {"file": "P06-timespan-redevelopment.html", "sha256": "5c22e88244b6ae9293906b4e66b1faafe741552504c92bca5a41c2576cad03c7", "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=SEP514259", "entry": "II.1.4 and II.2.4"},
+      "assertions": [
+        {"id": "P06-A1", "kind": "outcome", "content": "Revitalise the entire Timespan building for the 2025-2028 strategy.", "marker": "revitalisation of our entire building"},
+        {"id": "P06-A2", "kind": "requirement", "content": "The institution must become more accessible, sustainable, and inclusive.", "marker": "accessible, sustainable, and inclusive institution"},
+        {"id": "P06-A3", "kind": "responsibility", "content": "The study team must produce designs and costs to RIBA Stage 1.", "marker": "designs and costs to RIBA Stage 1"},
+        {"id": "P06-A4", "kind": "preference", "content": "The study should prioritise sustainability, accessibility, and community involvement.", "marker": "prioritise sustainability, accessibility, and community involvement"}
+      ]
+    },
+    {
+      "id": "P07", "family": "physical-facilities", "title": "Dalintober zero-carbon housing design competition notice",
+      "party": "Argyll Community Housing Association Limited", "document_date": "2021-04-15",
+      "source": {"file": "P07-dalintober-zero-carbon-housing.html", "sha256": "f0af0e14615d8dbd9faf31c3403e1e08ddc348effa4346b5509cda0145c6b725", "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=APR412130", "entry": "II.1.4 and II.2.4"},
+      "assertions": [
+        {"id": "P07-A1", "kind": "outcome", "content": "Create a sustainable community at Dalintober in Campbeltown.", "marker": "new sustainable community for Dalintober"},
+        {"id": "P07-A2", "kind": "requirement", "content": "The community is planned around approximately twenty new homes.", "marker": "approximately 20 new homes"},
+        {"id": "P07-A3", "kind": "responsibility", "content": "An appointed architectural practice is responsible for the design.", "marker": "appoint an architectural practice"},
+        {"id": "P07-A4", "kind": "requirement", "content": "The procurement uses a two-stage competitive procedure with negotiation.", "marker": "2 staged, competitive procedure with negotiation"}
+      ]
+    },
+    {
+      "id": "P08", "family": "physical-facilities", "title": "BRE Scotland office-pavilion notice",
+      "party": "Clyde Gateway URC and Building Research Establishment Scotland", "document_date": "2016-03-07",
+      "source": {"file": "P08-bre-office-pavilion.html", "sha256": "5cfa79584a62f274fc7d861684f26c3dcda5d62f4534472f567c8d4477acf985", "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAR236851", "entry": "II.1.5 Short description"},
+      "assertions": [
+        {"id": "P08-A1", "kind": "outcome", "content": "Deliver a new office pavilion as BRE Scotland's headquarters.", "marker": "new office pavilion"},
+        {"id": "P08-A2", "kind": "requirement", "content": "Provide approximately 6,000 square feet.", "marker": "providing 6,000sqft"},
+        {"id": "P08-A3", "kind": "requirement", "content": "Target BREEAM Outstanding performance.", "marker": "target of BREEAM Outstanding"},
+        {"id": "P08-A4", "kind": "preference", "content": "Produce a distinctive and innovative architectural design.", "marker": "distinctive, architecturally stimulating and innovative design solution"}
+      ]
+    },
+    {
+      "id": "P09", "family": "physical-facilities", "title": "Tartu University educational and scientific building design contest",
+      "party": "University of Tartu", "document_date": "2023-07-25",
+      "source": {"file": "P09-tartu-university-building.html", "sha256": "9c4e926fba195f5046de54ac120b9c3ec24b06bf5aede938f5013780002130ef", "url": "https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/5017d39e-17a6-4ba4-8d65-cf1bc734ee9c", "entry": "Procedure details: Description"},
+      "assertions": [
+        {"id": "P09-A1", "kind": "outcome", "content": "Design a new educational and scientific building for the University of Tartu.", "marker": "new educational and scientific building at Tartu University"},
+        {"id": "P09-A2", "kind": "requirement", "content": "Include the building, a parking house, and a street in the proposal.", "marker": "together with a parking house and a street"},
+        {"id": "P09-A3", "kind": "requirement", "content": "Account for modern environmental demands.", "marker": "take into account modern environmental demands"},
+        {"id": "P09-A4", "kind": "preference", "content": "Seek an optimal-cost and feasible solution using healthy, durable materials.", "marker": "feasible at optimal cost"}
+      ]
+    },
+    {
+      "id": "S01", "family": "software-governance", "title": "IETF QUIC working-group charter",
+      "party": "Internet Engineering Task Force", "document_date": "snapshot 2026-08-06",
+      "source": {"file": "S01-ietf-quic-charter.html", "sha256": "2cc5454ad686a028dc8b5a79599be777234c512e243d6d9509611c77cae50686", "url": "https://datatracker.ietf.org/wg/quic/about/", "entry": "Charter for Working Group"},
+      "assertions": [
+        {"id": "S01-A1", "kind": "responsibility", "content": "Maintain and evolve the existing QUIC specifications.", "marker": "Maintenance and evolution of the existing QUIC specifications"},
+        {"id": "S01-A2", "kind": "requirement", "content": "Adopted maintenance work must be motivated by production deployment at scale.", "marker": "production deployments of QUIC at scale"},
+        {"id": "S01-A3", "kind": "outcome", "content": "Support version and extension evolution while retaining QUIC security properties.", "marker": "version and extension negotiation"},
+        {"id": "S01-A4", "kind": "requirement", "content": "Work outside the charter remains explicitly excluded.", "marker": "out of scope"}
+      ]
+    },
+    {
+      "id": "S02", "family": "software-governance", "title": "TC39 Temporal proposal",
+      "party": "TC39 Temporal champions", "document_date": "Stage 4 snapshot 2026-08-06",
+      "source": {"file": "S02-tc39-temporal.md", "sha256": "cb955c461085b6093f0ef7547ee06e903b657321e12b8105a9f271c169572d57", "url": "https://github.com/tc39/proposal-temporal", "entry": "Overview / Motivation"},
+      "assertions": [
+        {"id": "S02-A1", "kind": "proposal", "content": "Provide standard objects and functions for dates and times.", "marker": "Provides standard objects and functions"},
+        {"id": "S02-A2", "kind": "observation", "content": "The proposal records Date as a long-standing ECMAScript pain point.", "marker": "long-standing pain point in ECMAScript"},
+        {"id": "S02-A3", "kind": "requirement", "content": "Temporal objects are immutable.", "marker": "All Temporal objects are immutable"},
+        {"id": "S02-A4", "kind": "requirement", "content": "Leap seconds are not represented.", "marker": "Leap seconds"}
+      ]
+    },
+    {
+      "id": "S03", "family": "software-governance", "title": "Kubernetes KEP-127 user namespaces",
+      "party": "Kubernetes SIG Node", "document_date": "snapshot 2026-08-06",
+      "source": {"file": "S03-kubernetes-kep-127.md", "sha256": "786abf4c0ccd928037f685f3a571fec0bae2da2ac2946bdfe51ae0cdb4f8c299", "url": "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/127-user-namespaces", "entry": "Summary, Goals, and Non-Goals"},
+      "assertions": [
+        {"id": "S03-A1", "kind": "proposal", "content": "Support running pods inside user namespaces.", "marker": "support running pods inside user namespaces"},
+        {"id": "S03-A2", "kind": "outcome", "content": "Increase node-to-pod isolation through mapped user and group identifiers.", "marker": "Increase node to pod isolation"},
+        {"id": "S03-A3", "kind": "outcome", "content": "Increase pod-to-pod isolation with non-overlapping mappings.", "marker": "Increase pod to pod isolation"},
+        {"id": "S03-A4", "kind": "requirement", "content": "Keep declared non-goals outside the proposal's acceptance boundary.", "marker": "Non-Goals"}
+      ]
+    },
+    {
+      "id": "S04", "family": "software-governance", "title": "PEP 572 assignment expressions",
+      "party": "Python proposal authors and Python governance process", "document_date": "2018-02-28",
+      "source": {"file": "S04-pep-572.html", "sha256": "1583cf7c19fb3f88cc2799d04e0ad851720e5371ccce94511eef32981f696679", "url": "https://peps.python.org/pep-0572/", "entry": "Abstract, Syntax and semantics, Status"},
+      "assertions": [
+        {"id": "S04-A1", "kind": "proposal", "content": "Add assignment expressions to Python.", "marker": "assignment expressions"},
+        {"id": "S04-A2", "kind": "requirement", "content": "Define explicit syntax and semantics for the new expression form.", "marker": "Syntax and semantics"},
+        {"id": "S04-A3", "kind": "preference", "content": "Use real-code evidence and readability considerations to judge the proposal.", "marker": "importance of real code"},
+        {"id": "S04-A4", "kind": "decision", "content": "The proposal's recorded status is accepted.", "marker": "Accepted"}
+      ]
+    },
+    {
+      "id": "S05", "family": "software-governance", "title": "PEP 8016 steering-council model",
+      "party": "Python governance proposal authors and community", "document_date": "2018-11-01",
+      "source": {"file": "S05-pep-8016.html", "sha256": "ccb6626e56295a26a8ac3855ea739e8f4521276613f88ff3d246b9073fdead5e", "url": "https://peps.python.org/pep-8016/", "entry": "Abstract and Specification"},
+      "assertions": [
+        {"id": "S05-A1", "kind": "proposal", "content": "Govern Python through a steering council model.", "marker": "model of Python governance based around a steering council"},
+        {"id": "S05-A2", "kind": "responsibility", "content": "The council holds broad authority but should exercise it rarely.", "marker": "broad authority"},
+        {"id": "S05-A3", "kind": "requirement", "content": "The governance design must address conflicts of interest.", "marker": "Conflicts of interest"},
+        {"id": "S05-A4", "kind": "decision", "content": "The community-selection process accepted this governance proposal historically.", "marker": "PEP Acceptance"}
+      ]
+    },
+    {
+      "id": "S06", "family": "software-governance", "title": "Rust RFC 2094 non-lexical lifetimes",
+      "party": "Rust RFC authors and language team", "document_date": "2017",
+      "source": {"file": "S06-rust-rfc-2094.html", "sha256": "189c7f3c4d578eca0c92383e9861838b1146470ace286be94586dde12e771629", "url": "https://rust-lang.github.io/rfcs/2094-nll.html", "entry": "Summary and Detailed design"},
+      "assertions": [
+        {"id": "S06-A1", "kind": "proposal", "content": "Define lifetimes through the control-flow graph rather than only lexical blocks.", "marker": "lifetimes that are defined via the control-flow graph"},
+        {"id": "S06-A2", "kind": "requirement", "content": "Derive the analysis from the compiler's MIR.", "marker": "derived based on the MIR"},
+        {"id": "S06-A3", "kind": "outcome", "content": "Limit reference lifetime to portions where the reference may later be used.", "marker": "where the reference is live"},
+        {"id": "S06-A4", "kind": "assumption", "content": "Use liveness as the analysis basis for the proposal.", "marker": "in compiler speak"}
+      ]
+    },
+    {
+      "id": "S07", "family": "software-governance", "title": "NumPy NEP 29 support-window policy",
+      "party": "NumPy community proposal authors", "document_date": "2019-07-13",
+      "source": {"file": "S07-numpy-nep-29.html", "sha256": "6319a3f87e2882e4b2888a0ba1ae4bfa77c5a384538a48c3674f3a25a3128de6", "url": "https://numpy.org/neps/nep-0029-deprecation_policy.html", "entry": "Abstract and Recommendation"},
+      "assertions": [
+        {"id": "S07-A1", "kind": "outcome", "content": "Coordinate Python and NumPy support windows across the scientific ecosystem.", "marker": "community policy standard"},
+        {"id": "S07-A2", "kind": "requirement", "content": "Retain Python support for the specified forty-two-month window.", "marker": "42 months"},
+        {"id": "S07-A3", "kind": "requirement", "content": "Retain NumPy support for the specified twenty-four-month window.", "marker": "24 months"},
+        {"id": "S07-A4", "kind": "decision", "content": "The retained NEP records a final status.", "marker": "Status : Final"}
+      ]
+    },
+    {
+      "id": "S08", "family": "software-governance", "title": "W3C WebAssembly working-group charter",
+      "party": "World Wide Web Consortium", "document_date": "2017-08",
+      "source": {"file": "S08-w3c-wasm-charter.html", "sha256": "fd2c623b4d004ec0ad3f30c2fba8e7d6477304e089f27e1e0592e201294256e7", "url": "https://www.w3.org/2017/08/wasm-charter", "entry": "Scope and Deliverables"},
+      "assertions": [
+        {"id": "S08-A1", "kind": "responsibility", "content": "Develop the WebAssembly specifications and related interfaces.", "marker": "the Working Group"},
+        {"id": "S08-A2", "kind": "requirement", "content": "Supply a test suite and implementation report with the specification.", "marker": "testsuite and implementation report"},
+        {"id": "S08-A3", "kind": "outcome", "content": "Improve performance and interoperability with the web platform over successive versions.", "marker": "better interoperate with the web platform"},
+        {"id": "S08-A4", "kind": "proposal", "content": "Consider incrementally adding threads, shared memory, and SIMD.", "marker": "Threads + shared memory"}
+      ]
+    },
+    {
+      "id": "S09", "family": "software-governance", "title": "IETF HTTP working-group charter",
+      "party": "Internet Engineering Task Force", "document_date": "snapshot 2026-08-06",
+      "source": {"file": "S09-ietf-httpbis-charter.html", "sha256": "4fcf960581beaec3bfcc1e800c3fb916c3353fdffe80890f9c77d61a81171c27", "url": "https://datatracker.ietf.org/wg/httpbis/about/", "entry": "Charter for Working Group"},
+      "assertions": [
+        {"id": "S09-A1", "kind": "responsibility", "content": "Maintain and develop HTTP core specifications.", "marker": "maintaining and developing the core specifications"},
+        {"id": "S09-A2", "kind": "requirement", "content": "Generic extensions must not be specific to one application.", "marker": "not specific to one application"},
+        {"id": "S09-A3", "kind": "outcome", "content": "Improve interoperability and ecosystem health.", "marker": "improve interoperability and ecosystem health"},
+        {"id": "S09-A4", "kind": "responsibility", "content": "Provide a forum for implementers, practitioners, and researchers.", "marker": "forum for implementers, practitioners, and researchers"}
+      ]
+    },
+    {
+      "id": "S10", "family": "software-governance", "title": "Go type-parameters proposal",
+      "party": "Go proposal authors and Go language process", "document_date": "2021-08-20",
+      "source": {"file": "S10-go-type-parameters.md", "sha256": "8057b117c3151acb836a538dea147ca353548f3571ba6aa2b68dfbb4064c7b96", "url": "https://github.com/golang/proposal/blob/master/design/43651-type-parameters.md", "entry": "Status and Abstract"},
+      "assertions": [
+        {"id": "S10-A1", "kind": "proposal", "content": "Add optional type parameters to Go type and function declarations.", "marker": "add optional type parameters"},
+        {"id": "S10-A2", "kind": "requirement", "content": "Constrain type parameters with interface types.", "marker": "constrained by interface types"},
+        {"id": "S10-A3", "kind": "requirement", "content": "Keep the design fully backward compatible with Go 1.", "marker": "fully backward compatible with Go 1"},
+        {"id": "S10-A4", "kind": "decision", "content": "The retained proposal records acceptance as a future language change.", "marker": "proposed and accepted"}
+      ]
+    },
+    {
+      "id": "S11", "family": "software-governance", "title": "IETF TLS working-group charter",
+      "party": "Internet Engineering Task Force", "document_date": "snapshot 2026-08-06",
+      "source": {"file": "S11-ietf-tls-charter.html", "sha256": "4bf49c0bad8e04ea317abec7027425abed63b450bb3b6bf906bd5055097f2960", "url": "https://datatracker.ietf.org/wg/tls/about/", "entry": "Charter for Working Group"},
+      "assertions": [
+        {"id": "S11-A1", "kind": "responsibility", "content": "Standardise and evolve the TLS protocol family.", "marker": "TLS working group"},
+        {"id": "S11-A2", "kind": "outcome", "content": "Improve TLS applicability for emerging protocols and use cases.", "marker": "emerging protocols and use cases"},
+        {"id": "S11-A3", "kind": "requirement", "content": "Retain explicit security-property analysis in protocol work.", "marker": "security properties"},
+        {"id": "S11-A4", "kind": "requirement", "content": "Handle deprecated protocol elements within the charter boundary.", "marker": "deprecated"}
+      ]
+    },
+    {
+      "id": "S12", "family": "software-governance", "title": "PEP 484 type hints",
+      "party": "Python proposal authors and Python governance process", "document_date": "2014-09-29",
+      "source": {"file": "S12-pep-484.html", "sha256": "5ecc1d4bff3be5db71fd593ae2a57b187739844b5dd421f0809b94a64a9b1ae9", "url": "https://peps.python.org/pep-0484/", "entry": "Abstract, Rationale and Goals, Non-goals"},
+      "assertions": [
+        {"id": "S12-A1", "kind": "proposal", "content": "Provide standard syntax for Python type annotations.", "marker": "standard syntax for type annotations"},
+        {"id": "S12-A2", "kind": "outcome", "content": "Enable offline type checking and related tooling.", "marker": "offline type checker"},
+        {"id": "S12-A3", "kind": "requirement", "content": "Do not require runtime type checking from annotations.", "marker": "no type checking happens at runtime"},
+        {"id": "S12-A4", "kind": "responsibility", "content": "Permit third-party packages to provide compatible tooling.", "marker": "third party packages"}
+      ]
+    }
+  ]
+}

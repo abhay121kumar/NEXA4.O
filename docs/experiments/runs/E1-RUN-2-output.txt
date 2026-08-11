@@ -1,0 +1,8 @@
+P1 candidate rows=20; verified 20-real-brief prerequisite=False
+shared envelope required fields missing from run-1 apparatus: ['interpretation', 'source_entry'] -> FAIL
+assertion-level source mapping: generic_registry=1 exact_urls=0 -> FAIL
+S1 direct-instruction/reference entry coverage present=(False, False, True) -> FAIL
+bounded reduced-shape firewall scenario remains reproducible: PASS
+
+== E1 CORRECTIVE RUN 2: FAIL — REAL-BRIEF AND ENVELOPE OBLIGATIONS OPEN (P1-count=P, P1-real=F, S1-expression-coverage=F, assertion-provenance=F, bounded-shape=P, envelope=F) ==
+Run 1 is narrowed to: 20 hand-entered principal summaries fit a reduced envelope. Charter S1 is not satisfied.

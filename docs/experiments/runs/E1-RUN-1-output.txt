@@ -1,0 +1,41 @@
+S1a anchors: 17 assertions stored, failures so far: 0
+
+S1b per-brief representability (principal-assertion depth):
+   B-P01  PASS
+   B-P02  PASS
+   B-P03  PASS
+   B-P04  PASS
+   B-P05  PASS
+   B-P06  PASS
+   B-P07  PASS
+   B-P08  PASS
+   B-P09  PASS
+   B-S01  PASS
+   B-S02  PASS
+   B-S03  PASS
+   B-S04  PASS
+   B-S05  PASS
+   B-S06  PASS
+   B-S07  PASS
+   B-S08  PASS
+   B-S09  PASS
+   B-S10  PASS
+   B-S11  PASS
+
+S1c kind coverage across families:
+   assumption      physical/software              ok
+   decision        physical/software              ok
+   observation     physical/software              ok
+   outcome         physical/software              ok
+   preference      physical/software              ok
+   proposal        physical/software              ok
+   requirement     physical/software              ok
+   responsibility  physical/software              ok
+
+S1d firewall (adding a domain field 'seat_count' must fail): PASS
+S1e honest absence (Sydney no-budget recorded as documented absence, no default invented): PASS
+
+store: 96 assertions over 22 subjects; envelope violations: 0
+
+== E1 RUN 1 VERDICT: ALL SCENARIOS PASS ==
+Scenario-bounded: principal-assertion depth over 2 anchors + 20 briefs; NOT full-text encoding; not a universality proof.

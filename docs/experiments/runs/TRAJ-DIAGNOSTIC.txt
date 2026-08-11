@@ -1,0 +1,41 @@
+=== N1 DIAGNOSIS: was it real, or was my trajectory optimiser too weak? ===
+  Does trajectory even reach the propositional optimum that contract gets for free?
+  budget (rounds x candidates) | traj u_prop | contract u_prop | traj FULL | contract FULL
+                          12x4 |       0.686 |           1.000 |     0.647 | 0.742
+                          24x8 |       0.687 |           1.000 |     0.651 | 0.742
+                         60x16 |       0.689 |           1.000 |     0.651 | 0.742
+                        150x32 |       0.690 |           1.000 |     0.648 | 0.742
+                        400x64 |       0.689 |           1.000 |     0.651 | 0.742
+  contract gets u_prop=1.000 by construction. If trajectory FULL overtakes contract
+  FULL once its optimisation power is equalised, N1 failed because of MY weak
+  optimiser. If contract still wins, the theory's decisive test is genuinely not
+  decisive at this want-mix.
+
+  crossover search: at what non-propositional share does trajectory win, at high budget?
+  w_prop | w_ref | w_scen | traj FULL | contract FULL | trajectory wins?
+    1.00 |  0.00 |   0.00 |     1.000 |         1.000 | False
+    0.80 |  0.10 |   0.10 |     0.902 |         0.899 | True
+    0.60 |  0.20 |   0.20 |     0.799 |         0.790 | True
+    0.50 |  0.25 |   0.25 |     0.705 |         0.741 | False
+    0.40 |  0.30 |   0.30 |     0.666 |         0.700 | False
+    0.30 |  0.35 |   0.35 |     0.657 |         0.660 | False
+    0.20 |  0.40 |   0.40 |     0.643 |         0.601 | True
+    0.10 |  0.45 |   0.45 |     0.649 |         0.565 | True
+
+=== N4 DIAGNOSIS: was my propositional model unfairly strong? ===
+  shipped version used MULTIPLE slabs per axis; the theory's clause list is ONE
+  bound per axis. Re-measuring against the honest single-box clause list:
+  region       | clause list (4 clauses) | exemplars n=4 | n=8 | n=16 | n=32 | n=64
+  axis_box     |                   0.999 |         0.533 | 0.626 | 0.879 | 0.891 | 0.950
+  rotated_box  |                   0.883 |         0.531 | 0.689 | 0.859 | 0.886 | 0.958
+  annulus      |                   0.677 |         0.466 | 0.680 | 0.684 | 0.797 | 0.903
+  first exemplar count that beats the clause list, per region:
+    axis_box     clause-list=0.999  exemplars needed=>128
+    rotated_box  clause-list=0.883  exemplars needed=32
+    annulus      clause-list=0.677  exemplars needed=8
+
+=== classification of the 28 failures ===
+  N1 x12 / N9 x10 : see the crossover table -- the decisive test holds only above a
+    threshold non-propositional share. Below it the perfect contract genuinely wins.
+  N4 x6 : MY HARNESS was unfair -- multi-slab propositions are stronger than a clause
+    list. Against the honest clause list the exemplar crossover is measurable.

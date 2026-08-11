@@ -1,0 +1,7 @@
+C1 real fixture: measured + disputed coexist; any singular H4 value loses exactly 1 fact: PASS
+C2 assertion immutability: PASS
+C3 bitemporal lifecycle: known-before=accepted, known-after=withdrawn, valid-before-effective=accepted: PASS
+C4 repeated 01:00 with -04:00/-05:00 remains two instants: PASS
+
+== E3 CORRECTIVE RUN 3: ALL CORRECTED SCENARIOS PASS (C1=P, C2=P, C3=P, C4=P) ==
+Finding narrowed: the singular-status interpretation is insufficient for A-CP-014. H4 as a whole is not declared globally falsified, and the charter remains unchanged.

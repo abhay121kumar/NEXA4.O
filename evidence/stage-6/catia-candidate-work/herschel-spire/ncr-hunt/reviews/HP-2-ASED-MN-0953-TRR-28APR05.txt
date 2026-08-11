@@ -1,0 +1,575 @@
+
+SPIRE-AST-MOM-002449
+
+Doc.-No.:            HP-2-ASED-MN-0953
+
+Date:                28.04.2005
+
+Page:                2
+
+
+
+
+
+    Reference                                              Results                                                   Remarks
+
+
+                          Agenda
+
+                               •     EGSE H/W and S/W Status (summary of
+
+                                     yesterdays meeting
+
+
+                               •     Preparation of upcoming EQM tests:
+
+
+                                     -    Status of instrument inputs
+
+                                          (procedures, MIB files, TCL scripts
+
+                                          etc.)
+
+
+                                     -    Status of Astrium test procedure
+
+
+                                          preparation
+
+
+                                     -    Status of mechanical integration (SVM
+
+                                          panels, warm units, grounding,  …)
+
+
+                               •     Schedule
+
+
+                               •     AOB
+
+
+
+
+                          EGSE H/W and S/W Status:
+
+
+                          CCS version: HPCCS 2.0.507
+
+
+                          PLM EGSE versions are attached in annex 1
+
+                          (current version was updated 2 days ago).
+
+
+                          A brief test was done after upgrade. PLM EGSE
+
+                          and CCS is ready for the instrument tests.
+
+
+                          Test harness to the warm units (PLM EGSE
+
+
+                          harness + SVM harness) is available and has
+
+
+                          been tested at ASED (see HP-2-ASED-SD-
+
+
+                          0012).
+
+
+
+                          These activity sheets will be distributed to ASP
+
+                          and ESTEC.
+
+                          The status of database has been discussed in
+
+                          meeting yesterday:
+
+
+
+                          PACS version 7.18 is NOK because Txp.dat is
+
+
+                          not yet generated. This file will be provided by
+
+                                                                                                           AI 01: ASP (02.05.05)
+                          ASP until 02.05.05.
+
+
+
+                          PACS science packets are missing in Pid.dat
+
+                          and have to be delivered by PACS. This will be
+                                                                                                           AI 02: PACS
+                          discussed tomorrow.
+                                                                                                           (02.05.05)
+
+
+
+                          SPIRE version 15/04/05 is OK
+
+
+
+                          HIFI: Only an old version is available. V5 has
+
+
+                          been delivered from HIFI to ASP. Updated HIFI
+                                                                                                           AI 03: ASP (13.05.05)
+                          database from ASP will be delivered on 13.05.05
+
+
+
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+Doc.-No.:           HP-2-ASED-MN-0953
+
+Date:               28.04.2005
+
+Page:               3
+
+
+
+    Reference                                           Results                                                 Remarks
+
+
+                         Same level of check/verification as on Planck
+
+                         HFI (3 days per instrument) has to be done by
+
+                         ASP. Completing this verification is not
+
+                         mandatory for starting integration.
+
+
+                         Database for CCS, PLM SCOE and CDMU DFE
+
+
+                         are OK. I-EGSE database is OK as long as the
+
+
+                         limitation to 1000 packets is not changed. This
+
+
+                         subject will be technically discussed tomorrow.
+
+
+                         No database is requested for the EQM SCOE for
+
+                         the instrument warm unit integration and test.
+
+                         Four NCR’s on the HPSDB have been identified:
+
+
+
+                         NCR 455: VPD.dat for SPIRE (manually
+
+                         corrected)
+
+                         NCR TBD: TXP.dat file not generated (manually
+
+                         corrected)
+
+
+                         NCR 357: Association missing in CPC.dat
+
+                         (manually corrected).
+
+
+                         NCR 889: RM packet limitation to 1000 (ongoing
+
+                         discussions with instruments)
+
+
+                         No common NCR on the EGSE and HPSDB and
+
+                         no SPIRE NCR jeopardise start of coming tests.
+
+                         Instrument related NCR’s will be discussed in the
+
+                         dedicated TRR’s.
+
+
+                         A list of the HPSDB NCR’s is attached in
+
+                         annex 1.
+
+                         The IDAS is currently at SRON in Groningen for
+
+                         HIFI test harness verification and is expected
+
+                         back in OTN next Wednesday (04.05.05).
+
+
+
+                         SPIRE power measurements can be done by
+
+                         “manual measurements” without IDAS. IDAS is
+
+                         requested for Mil Bus verification. Reports of all
+
+                         IDAS measurements are available as printed
+
+                         document.
+
+
+
+
+                         Status of instrument inputs:
+
+
+                         SPIRE TCL’s have arrived yesterday and are
+
+                         therefore not yet tested. No TCL’s are available
+
+                         from PACS and HIFI.
+
+
+
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+Doc.-No.:           HP-2-ASED-MN-0953
+
+Date:               28.04.2005
+
+Page:               4
+
+
+
+    Reference                                           Results                                                 Remarks
+
+
+
+                         TCL scripts for short functional tests without any
+
+                         interaction between CCS and I-EGSE have been
+
+                         requested from the instruments but are not yet
+
+                         delivered.
+
+
+                         Instruments will not be invited by ASED for the
+
+
+                         testing as long as TCL scripts are available! The
+
+
+                         TCL scripts are expected at least 3 working days
+
+
+                         before the test.
+
+
+                         Instruments have to define limits (soft or hard) for
+
+                         instrument monitoring. Industry recommends
+
+                         instruments to provide these inputs for the first
+
+                         functional tests of the instruments (WU + FPU).
+
+                         ASP will write guidelines for the monitoring.
+
+                         There are no more MIB inputs possible. Changes
+
+                         to database with XML files or online only.
+                                                                                                      AI 04: ASED
+
+                                                                                                      (29.04.05)
+                         ASED will send an e-mail to remind instruments
+
+
+                         to deliver the TCL scripts in time, provide limits
+
+
+                         for monitoring and to inform instruments about
+
+
+                         the planning. PACS need date for TCL scripts is
+
+
+                         02.05.05, HIFI need date is 09.05.05.
+
+
+
+
+
+                         Status of Astrium test procedure preparation:
+
+
+                         A draft of the PACS electrical integration
+
+                         procedure was sent to PACS. Comments to that
+
+                         procedure already sent by PACS will be
+
+                         integrated.
+                                                                                                      AI 05: ASED
+
+                         A draft of the SPIRE electrical integration                                  (28.04.05)
+
+                         procedure will be sent to SPIRE by tomorrow.
+
+                         Comments from SPIRE are expected by next
+
+
+                         week.
+
+
+                         Status of warm unit harness verification:
+
+
+                         The complete harness from the PLM EGSE to
+
+
+                         the warm units has been verified (see statement
+
+                         above).
+
+
+
+                         For SPIRE it is proposed to do the power
+
+
+                         verification with DVM and oscilloscope, because
+
+
+                         the IDAS is not available until 04.05.05. A short
+
+
+                         verification of the Mil Bus could be done with an
+
+                         oscilloscope as it has been done with the EGSE
+
+
+                         harness. The complete verification of the Mil Bus
+
+
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+Doc.-No.:           HP-2-ASED-MN-0953
+Date:               28.04.2005
+Page:               5
+
+    Reference                                           Results                                                 Remarks
+
+                         with IDAS could be performed later, after the                                AI 06: ASED
+                         functional tests of the warm units in stand alone.                           (29.04.05)
+                         ASED will ask SPIRE to agree to that approach.
+                         Remark: Due to the schedule below electrical
+                         integration of SPIRE will be done with IDAS.
+                         The following test procedures will be used:
+                         •    HP-2-ASED-PR-0051, Instrument PLM EQM
+                              Level Test Procedure (issue 1 distributed)
+                         •    HP-2-ASED-PR-0031, Mechanical integration
+                              procedure (comments received and will be
+                              included in issue 1, due date 29.04.05)
+                         •    TCL script to set-up the EGSE (printed
+                              procedure will be issued)
+                         •    HP-2-ASED-TP-0055, PACS warm units
+                              integration procedure (due 04.05.05)
+                         •    HP-2-ASED-TP-0057, SPIRE warm units
+                              integration procedure (draft will be sent to
+                              SPIRE on 28.04.05)
+                         •    HP-2-ASED-TP-0058, HIFI warm units
+                              integration procedure (due 09.05.05) –
+                              (instrument inputs are given in SRON/-
+                              U/HIFI/PR/2004-007, issue 3)
+                         Instrument test procedures are listed in HP-2-
+                         ASED-PR-0051:
+                         HIFI: All procedures for the first tests are
+                         available, except the following:
+                         HIFI EQM IST & EMC Test Procedure (PR/2005-
+                         101), which is available as draft. This procedure
+                         is needed as issue 1 because it defines the
+                         functional tests already to be done as part of
+                         electrical functional test of the warm units.
+                         HIFI switch-on and switch off FCI secondary
+                         power procedure is not available at all.
+                         Both above procedures shall be available at delta
+                         DRB.
+                         PACS: All procedures for the electrical
+                         integration and functional tests of the warm units
+                         are available. The test procedure is expected to
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+Doc.-No.:            HP-2-ASED-MN-0953
+Date:                28.04.2005
+Page:                6
+
+    Reference                                              Results                                                   Remarks
+
+                          be updated for the new TCL files and for the
+                          DEC/MEC.
+                          SPIRE: All procedures for the electrical
+                          integration and functional tests of the warm units
+                          are available. Sketches of the test set-up and of
+                          the grounding scheme are missing in the
+                          procedures. Procedures RD 64 to RD 68 (PR
+                          002396, 002397, 002398 and 002284) have to
+                          be updated accordingly. ASED will request these
+                          updates in an e-mail.
+
+                          Status of mechanical integration:
+                          All 3 SPIRE warm units are mechanically
+                          integrated onto the SVM panel and the grounding
+                          has been verified. First activities of SPIRE when
+                          back at ASED is to install the WIH and perform
+                          the bench test. For these activities no TRR is
+                          requested and is considered as part of the
+                          incoming inspection. A formal TRR for the
+                          following electrical integration and functional test
+                          will be held after completion of bench test. TCL
+                          file verification (ASED) and MIB file verification
+                          (ASP) will be done in parallel to the bench test.
+                          All other instrument panels are prepared with the
+                          warm unit interfaces and grounding. A fit check
+                          and a mounting verification of all instrument
+                          warm units including grounding has already been
+                          done.
+
+                          Schedule:
+                          Warm unit integration and test (TRR’s shall be
+                          held prior start of electrical testing, lasting about
+                          1h – after completion of testing a post test review
+                          will be held):
+                          SPIRE: 10.05.05 (start of bench testing)
+                          SPIRE TRR on 11.05.05
+                          SPIRE PTR on completion of the tests
+                          PACS: 17.05.05 to 19.05.05
+                          HIFI: 23.05.05 to 26.05.05
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+Doc.-No.:            HP-2-ASED-MN-0953
+Date:                28.04.2005
+Page:                7
+
+    Reference                                              Results                                                   Remarks
+
+                          All dates still have to be agreed with and
+                          confirmed by the instruments and are depending
+                          on closure of above mentioned open points in
+                          time.
+
+                          AOB:
+                          Files configuration control:
+                          Files from instrument: Each file shall have proper
+                          identification with issue and date.
+                          The database is automatically identified by the
+                          last validation date.
+                          Change monitoring is integrated in the next issue
+                          of the HPSDB, expected end June.
+
+                          A script can be defined in the database which is
+                          executed if a soft or a hard limit is exceeded,
+                          however this script will start at the end of the
+                          queue. It is therefore dangerous to rely on such
+                          an automated execution of a “security script”.
+                          SCOS does not have the capability to give such
+                          scripts a higher priority. In addition the other on-
+                          going activities are not suspended
+
+                          There is a risk if a TCL script was not run on
+                          instrument level. Therefore TCL scripts have to
+                          be validated their with instrument’s CCS
+                          simulator. There is then still a risk because of
+                          potential differences between the CCS and the
+                          CCS simulators. Thanks to the tests performed
+                          at ASED end of last year/begin of this year we
+                          are relatively confidant, that the risk is low.
+
+                          NCR and SPR processing for instrument testing
+                          have to be agreed by all parties. Up to now, no
+                          response from instrument on e-mail from Dave
+                          Hendry, dated 05.04.05 has been received. Dave
+                          will send another e-mail proposing a way
+                          forward.
+
+
+
+
+Earth Observation & Science Division – Friedrichshafen
+
+                                              Fehler! Unbekannter Name für Dokument-
+EADS Astrium
+                                                                                                                                                Fehler!
+                                                                        Eigenschaft.
+
+                                                                                                                                Unbekannter
+
+
+              Name                                           Dep./Comp.                         Name                                            Dep./Comp.
+              Alberti von Mathias Dr.                        AOE22                              Wietbrock Walter                                AET12
+              Barlage Bernhard                               AED11                              Wöhler Hans                                     AOE22
+              Bayer Thomas                                   AOA52
+              Fehringer Alexander                            AOE13
+              Geiger Hermann                                 AOA52
+              Gerner Willi                                   AED11
+              Grasl Andreas                                  OTN/AET52
+              Grasshoff Brigitte                             AET12
+              Hauser Armin                                   AOE22
+     X        Hendry David                                   Terma Resid.               X       Alcatel                                         ASP
+              Hinger Jürgen                                  AOE22                      X       ESA/ESTEC                                       ESA
+     X        Hohn Rüdiger                                   AED65
+              Huber Johann                                   AOA52                              Instruments:
+              Hund Walter                                    ASE442                     X       MPE (PACS)                                      MPE
+     X        Idler Siegmund                                 AED432                             RAL (SPIRE)                                     RAL
+     X        Ivády von András                               FAE22                              SRON (HIFI)                                     SRON
+              Jahn Gerd Dr.                                  AOE22
+              Kalde Clemens                                  APE3                               Subcontractors:
+              Kameter Rudolf                                 OTN/AET52                          Air Liquide, Space Department                   AIR
+              Kettner Bernhard                               AET42                              Air Liquide, Space Department                   AIRS
+              Knoblauch August                               AET32                              Air Liquide, Orbital System                     AIRT
+     X        Koelle Markus                                  AOA53                              Alcatel Bell Space                              ABSP
+     X        Kroeker Jürgen                                 AED65                              Astrium Sub-Subsyst. & Equipment ASSE
+              Kunz Oliver Dr.                                AOE22                              Austrian Aerospace                              AAE
+     X        Lamprecht Ernst                                OTN/ASI21                          Austrian Aerospace                              AAEM
+              Lang Jürgen                                    ASE442                             APCO Technologies S. A.                         APCO
+              Langfermann Michael                            AOA51                              Bieri Engineering B. V.                         BIER
+     X        Mack Paul                                      OTN/AET52                          BOC Edwards                                     BOCE
+              Müller Jörg                                    AOA52                              Dutch Space Solar Arrays                        DSSA
+     X        Pastorino Michel                               ASPI Resid.                        EADS CASA Espacio                               CASA
+              Peltz Heinz-Willi                              AOE13                              EADS CASA Espacio                               ECAS
+              Pietroboni Karin                               AED65                              EADS Space Transportation                       ASIP
+              Platzer Wilhelm                                AED22                              Eurocopter                                      ECD
+              Rebholz Reinhold                               AOA51                              HTS AG Zürich                                   HTSZ
+              Reuß Friedhelm                                 AED62                              Linde                                           LIND
+     X        Rühe Wolfgang                                  AED65                              Patria New Technologies Oy                      PANT
+              Runge Axel                                     OTN/AET52                          Phoenix, Volkmarsen                             PHOE
+              Sachsse Bernt                                  AED21                              Prototech AS                                    PROT
+     X        Schink Dietmar                                 AED44                              QMC Instruments Ltd.                            QMC
+     X        Schlosser Christian                            OTN/AET52                          Rembe, Brilon                                   REMB
+              Schmidt Rudolf                                 FAE22                              Rosemount Aerospace GmbH                        ROSE
+              Schweickert Gunn                               AOE22                              RYMSA, Radiación y Microondas S.A. RYM
+              Steininger Eric                                AED44                              SENER Ingenieria SA                             SEN
+     X        Stritter Rene                                  AED11                              Stöhr, Königsbrunn                              STOE
+              Tenhaeff Dieter                                AOE22                              Terma A/S, Herlev                               TER
+              Thörmer Klaus-Horst Dr.                        OTN/AED65
+              Wagner Klaus                                   AOE22
+
+
+
+Doc. No:        HP-2-ASED-MN-0911
+
+Issue:          1
+Date:           22.02.05                              File: HP-2-ASED-MN-0953-GeneralTRR-final.doc
+
+
+

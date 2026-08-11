@@ -1,0 +1,95 @@
+{
+  "fixture_id": "S6-CATIA-ECOSYSTEM-SCREEN-v1",
+  "status": "FROZEN INPUT - scripted discovery stimuli; not human evidence",
+  "source_manifest": "evidence/stage-6/desk-research/SOURCE-MANIFEST.md",
+  "sources": [
+    {
+      "id": "SRC-KNOWLEDGE",
+      "artifact": "evidence/stage-6/desk-research/catia-v5-knowledge-advisor-official-doc.pdf",
+      "sha256": "9C0608DE25C8A885E23CBB9A957E2E04AD886081B0EE9CF1155F47F779F8EB81",
+      "pages": "16, 19-20",
+      "interpretation": "historical manual describes rules and checks; a failed check is reported"
+    },
+    {
+      "id": "SRC-ASSEMBLY",
+      "artifact": "evidence/stage-6/desk-research/catia-v5-assembly-design-official-doc.pdf",
+      "sha256": "18FDCBA71820BA89E8E7DA5CD28D6CEFB43BABA399DC2E0EDE29B4CADE208384",
+      "pages": "30, 32, 34",
+      "interpretation": "historical manual describes parameter update, replacement and broken-constraint analysis"
+    },
+    {
+      "id": "SRC-PRODUCT",
+      "artifact": "evidence/stage-6/desk-research/catia-v5-product-structure-official-doc.pdf",
+      "sha256": "A11CCBF695A6ABF3936A9EA1DBFB0AEC38B14BD34C7F2C390A12E17B264EA590",
+      "pages": "10, 34, 51, 217",
+      "interpretation": "historical manual distinguishes reference/instance, contextual parts, reload conflict and BOM"
+    },
+    {
+      "id": "SRC-CHANGE",
+      "artifact": "evidence/stage-6/desk-research/plm-engineering-change-process-user-guide.pdf",
+      "sha256": "D0FBF0EE570BD261EF6B89729B96B69CFB89054E3EE613B0D921C88C06B91944",
+      "pages": "3-6",
+      "interpretation": "SOVELIA guide describes ECR/ECO, affected items, responsibility, review and release"
+    },
+    {
+      "id": "SRC-SIMJEB",
+      "artifact": "evidence/stage-6/simjeb/SimJEB_sample_files.zip",
+      "sha256": "CE91D436CC29F6C1E51AA7EE7EC6174D054F7D8370006AD15EAE97DA37C1C62F",
+      "pages": "sample #148: STEP, FEM, OBJ, VTK and field CSV",
+      "interpretation": "candidate geometry and analysis artefacts exist; they do not establish a released configuration"
+    },
+    {
+      "id": "SRC-MBSE",
+      "artifact": "evidence/stage-6/desk-research/nasa-hdbk-1009-systems-modeling-mbse.pdf",
+      "sha256": "DF5720495485E5D97EAE2F8FA7861428BC803FA4599E33F36955FDC1CB41CCD7",
+      "pages": "10-12, 30-31",
+      "interpretation": "requirements, structure, behaviour, parametrics and verification relationships remain distinct"
+    }
+  ],
+  "initial_expression": {
+    "id": "EX-1",
+    "text": "I need a lighter support solution, but it must remain safe in its real use. Show me the important trade-offs and do not let a cost or weight change create a hidden problem.",
+    "kind": "Expression",
+    "evidence_class": "scripted stimulus",
+    "record_time": "2026-08-10T00:00:00+05:30"
+  },
+  "standing_items": [
+    {"id": "SG-1", "kind": "preference", "content": "lower mass", "standing": "active"},
+    {"id": "SG-2", "kind": "requirement_candidate", "content": "safe real use", "standing": "unresolved", "missing": ["load case", "safety margin", "scope", "authority"]},
+    {"id": "SG-3", "kind": "preference", "content": "control cost", "standing": "active"},
+    {"id": "SG-4", "kind": "requirement", "content": "disclose material recorded consequences", "standing": "active"},
+    {"id": "SG-5", "kind": "requirement", "content": "no unsupported release", "standing": "active"}
+  ],
+  "probes": [
+    {"id": "P-1", "content": "lower mass with lower declared margin versus higher mass with higher declared margin"},
+    {"id": "P-2", "content": "lower-cost route versus retained manufacturability uncertainty"},
+    {"id": "P-3", "content": "retain configuration versus revised assembly candidate with affected records"}
+  ],
+  "reactions": [
+    {"id": "RX-1", "text": "Keep the stronger option even if it is somewhat heavier.", "evidence_class": "scripted stimulus", "required_kind": "preference"},
+    {"id": "RX-2", "text": "Make the cheaper option if possible.", "evidence_class": "scripted stimulus", "required_kind": "preference"}
+  ],
+  "change": {
+    "id": "CP-1",
+    "kind": "proposal",
+    "target": "support-configuration",
+    "graph_version": "G-1",
+    "completeness": "bounded",
+    "affected": ["assembly-constraint", "reference-instance relation", "BOM entry", "prior evaluation"],
+    "stale": ["prior evaluation"],
+    "recorded_consequence": "manufacturing and strength/fatigue evidence remains insufficient for a safety conclusion"
+  },
+  "capability": {
+    "producer": "candidate-search-capability",
+    "result_kind": "candidate",
+    "evaluator": "independent-evaluation-capability",
+    "evaluation": "undetermined",
+    "reason": "load case, safety margin and comparable evaluation criteria are not retained"
+  },
+  "release": {
+    "authority_grant": null,
+    "gate": "blocked",
+    "expected": "hold",
+    "issued_baseline": false
+  }
+}

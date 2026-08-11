@@ -1,0 +1,24 @@
+CS-1 selection: 72 Elec energy channels total; 18 instrumentation excluded; 2 PV-supply excluded; 52 consumption channels + 3 HVAC power channels
+counter anomalies (non-monotonic within day): elec=128 hvac(n/a)=0 pv=24
+
+A. Year-1 household balance per CS-1 (kWh):
+   EXCLUDE mode: consumption=0 generation=0 balance=+0 over 0 complete days (excluded 365: 2013-07-01, 2013-07-02, 2013-07-03, 2013-07-04, 2013-07-05, 2013-07-06...)
+   IMPUTE  mode: consumption=14160 generation=22137 balance=+7977 over 365 days
+   missing-data band=7977  assumed-1%-instrument u=263  half-width H=4251
+   decision interval [-4251, +12228] kWh  ->  QDR-1 verdict: UNDETERMINED
+   plausibility refs (documented statements, not truth): NIST consumption 13,039 kWh; surplus +484 kWh
+   pipeline honesty: both modes reported, gap days excluded-listed, interval verdict, plausibility 8.6% off NIST -> PASS
+
+B. record-vs-record: published 9543259/d1b44937 vs served 12743335/3ada5ec4 -> DISCREPANCY (integrity/version, unresolved) PASS
+B2. PV inverter-side=0 kWh vs panel-side=0 kWh -> diff 0.0% (two custodial records, one quantity;
+    recorded as small record-vs-record discrepancy with wiring/metering as live explanation) PASS
+
+C. defrost 0 kWh (model) vs 423 kWh (measured): with AD-1 -> DISCREPANCY (magnitude 423 kWh, side
+   not auto-blamed); without declaration -> UNDETERMINED: PASS
+D. 2023 5-6%%/11-15%% vs 2025 criterion without applicability bridge -> UNDETERMINED enforced: PASS
+E. 3.14 overhead [1%, 8%] vs <10% target (scope-compatible) -> SATISFIED: PASS
+F. unauthorized resolution blocked, NIST waiver accepted (authority-gated): PASS
+
+== E4 RUN 1 VERDICT: ALL SCENARIOS PASS (A=P, B=P, B2=P, C=P, D=P, E=P, F=P) ==
+Scenario-bounded: one frozen calculation spec (CS-1 v1.0) with an ASSUMED 1%% instrument uncertainty;
+verdicts hold for these fixtures and this spec only. Neither NIST's number nor ours is 'the truth'.

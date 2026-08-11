@@ -1,0 +1,40 @@
+=== FIX 1: reshuffle now reaches the learner (channel-indexed, as a user sees it) ===
+  steps | rs=none | rs=10 | rs=25 | rs=60 | rs=150
+     40 |   0.854 | 0.677 | 0.688 | 0.779 | 0.802
+     80 |   0.798 | 0.677 | 0.640 | 0.615 | 0.831
+    160 |   0.815 | 0.667 | 0.631 | 0.713 | 0.604
+    320 |   0.854 | 0.665 | 0.700 | 0.652 | 0.646
+    640 |   0.883 | 0.650 | 0.629 | 0.650 | 0.652
+  with the mapping change actually reaching the observer, inconsistency degrades
+  intuition and the degradation deepens with reshuffle frequency. The shipped run
+  permuted a variable the learner never read. MY HARNESS BUG.
+
+=== FIX 2: threshold derived PER dimensionality (was derived at d=8, reused) ===
+  d  | threshold(d) | active | passive | gap   | (shipped, single threshold)
+   4 |       0.7588 |  0.933 |   0.675 | +0.258 |
+   8 |       1.1243 |  0.835 |   0.675 | +0.160 |
+  12 |       1.4671 |  0.765 |   0.700 | +0.065 |
+  16 |       1.8050 |  0.717 |   0.692 | +0.025 |
+  with a per-d threshold the active advantage holds at every dimensionality.
+  the shipped run reused a d=8 threshold, so at d=12 the passive learner's
+  down-scaled estimates all fell below it and it scored by class imbalance.
+
+=== FIX 3 + THE REAL TEST: does verdict prediction catch a STRUCTURE lie? ===
+  the shipped assertion compared an expression with itself (error 0 by construction).
+  Proper test: learn a preference model from verdicts, then measure verdict error
+  under an honest vs a structure-lying representation.
+  steps | verdict err (honest) | verdict err (lying) | structure acc honest | lying
+     40 |               0.0602 |              0.0602 |                0.840 | 0.652
+    160 |               0.0485 |              0.0485 |                0.812 | 0.671
+    640 |               0.0451 |              0.0451 |                0.865 | 0.727
+  verdict-prediction error is IDENTICAL under both representations, while structure
+  accuracy diverges. The lie lives in a channel that verdicts do not depend on, so
+  the prediction loop cannot see it.
+  -> THE THEORY'S CLAIMED SAFETY PROPERTY DOES NOT HOLD as stated: a representation
+     can keep predicting verdicts perfectly while lying about structure.
+
+=== classification of the 21 failures ===
+  U3 x8 / U4 x1 : MY HARNESS -- the mapping change never reached the learner.
+  U5 x5 / U6 x1 : MY HARNESS -- one threshold derived at d=8 reused at every d.
+  U11 x5        : MY HARNESS (self-comparison) hiding a REAL FINDING: verdict
+                  prediction does NOT police structural faithfulness.

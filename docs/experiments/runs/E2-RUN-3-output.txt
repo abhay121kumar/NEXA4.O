@@ -1,0 +1,10 @@
+C1 real porch geometry remains satisfiable; source benefit tension stays a trade-off: PASS
+C2 geometric counterfactual infeasible=True; removal-minimal=True; source/test attribution distinct: PASS
+C3 separate human explanation names both constraints, parties, values, and limit: PASS
+C4 satisfiable 0.40 control blocks an always-infeasible checker: PASS
+C5 CPython measured interval versus target/hard bound -> GOVERNED-EXCEPTION: PASS
+C6 all 20 records classified without sampling: {'physical-facilities': {'hard': 13, 'soft': 5, 'other': 14}, 'software-governance': {'hard': 17, 'soft': 1, 'other': 30}} -> PASS
+C7 breadth hard conflicts formally proven=0; zero reported as bounded absence, not universality: PASS
+
+== E2 RUN 3: ALL CORRECTED BOUNDED CHECKS PASS (C1-tradeoff=P, C2-core=P, C3-explanation=P, C4-control=P, C5-governed-exception=P, C6-breadth=P, C7-honest-zero=P) ==
+Supported claim: the two named anchor scenarios, one declared geometric counterfactual, its control, and all 20 breadth records satisfy the frozen E2 checks. No solver-scale or deeper full-text conflict-mining claim is made.

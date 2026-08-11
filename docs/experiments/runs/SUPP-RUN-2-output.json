@@ -1,0 +1,1261 @@
+{
+  "bounded_interpretation": "Conformance of a corrected apparatus to authored fixtures plus retained source text. Establishes no design adequacy, no human property, no physical validity beyond the declared equation and inputs, and no certification.",
+  "by_rule": {
+    "C1": {
+      "fail": 0,
+      "pass": 4
+    },
+    "C2": {
+      "fail": 0,
+      "pass": 4
+    },
+    "C3": {
+      "fail": 0,
+      "pass": 8
+    },
+    "C4": {
+      "fail": 0,
+      "pass": 5
+    },
+    "C5": {
+      "fail": 0,
+      "pass": 4
+    },
+    "C6": {
+      "fail": 0,
+      "pass": 3
+    },
+    "C7": {
+      "fail": 0,
+      "pass": 8
+    },
+    "C8": {
+      "fail": 0,
+      "pass": 7
+    },
+    "C9": {
+      "fail": 0,
+      "pass": 4
+    },
+    "core": {
+      "fail": 0,
+      "pass": 9
+    },
+    "integrity": {
+      "fail": 0,
+      "pass": 4
+    }
+  },
+  "failed_ids": [],
+  "instrumentation": {
+    "dependency_edges_traversed": 132,
+    "dimensional_checks": 45,
+    "evaluator_calls": 103,
+    "execution_gates_applied": 7,
+    "formula_terms_executed": 12,
+    "link_traversals": 7,
+    "source_events_read": 68,
+    "transition_relations_consumed": 9,
+    "unit_pair_checks": 11,
+    "witnesses_displayed": 8,
+    "witnesses_suppressed": 56
+  },
+  "notes": [
+    "Fixture consequence of C8/R09: the frozen v1.0 \u00a75.1 fixture had no explicit relation between M17-O1 and M17-O2, so under the corrected rule it yields a conflict rather than Cell-B/C5. v1.1 adds REL-T1 (transition) and models the correction as REL-C1. The v1.0 required projections are reproducible only because that relation is now stated; this is a gap in the frozen fixture, not a defect in the corrected rule."
+  ],
+  "review_regression_rows": [
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10"
+  ],
+  "rows": [
+    {
+      "actual": {
+        "custody": "unsourced",
+        "source_entries": []
+      },
+      "cannot_prove": "cannot prove unsourced assertions are rejected by any wider policy",
+      "case": "boundary",
+      "claim": "an assertion with no source entry is reported unsourced",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "custody": "unsourced",
+        "source_entries": []
+      },
+      "id": "C1.bound",
+      "rule": "C1",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "backward": null,
+        "link_resolves": false
+      },
+      "cannot_prove": "cannot prove every dangling-link shape is caught, only this one",
+      "case": "negative",
+      "claim": "a dangling link is detected, not silently accepted",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "backward": null,
+        "link_resolves": false
+      },
+      "id": "C1.neg",
+      "rule": "C1",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "backward": "A-1",
+        "custody": "linked",
+        "forward": [
+          "SE-1"
+        ],
+        "link_resolves": true
+      },
+      "cannot_prove": "cannot prove that a real importer would populate the interpretation correctly",
+      "case": "positive",
+      "claim": "a constructed source entry resolves to its assertion in both directions",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "backward": "A-1",
+        "custody": "linked",
+        "forward": [
+          "SE-1"
+        ],
+        "link_resolves": true
+      },
+      "id": "C1.pos",
+      "rule": "C1",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "effect_kind": "none",
+        "status": "undetermined"
+      },
+      "cannot_prove": "cannot enumerate every operation a real interface might expose",
+      "case": "boundary",
+      "claim": "an unknown operation is undetermined with no effect",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "effect_kind": "none",
+        "status": "undetermined"
+      },
+      "id": "C2.bound",
+      "rule": "C2",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "both": true,
+        "impact_only": false,
+        "neither": false
+      },
+      "cannot_prove": "cannot prove the authority grant itself was legitimately issued",
+      "case": "negative",
+      "claim": "release needs both impact assessment and an authority grant",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "both": true,
+        "impact_only": false,
+        "neither": false
+      },
+      "id": "C2.neg",
+      "rule": "C2",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "distinct_effect_kinds": [
+          "none",
+          "proposal",
+          "read-only"
+        ],
+        "modes_writing_state": []
+      },
+      "cannot_prove": "cannot prove a different interface would not add a writing path",
+      "case": "positive",
+      "claim": "no operation in any mode writes governed state directly",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "modes_writing_state": []
+      },
+      "id": "C2.pos",
+      "rule": "C2",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "reason": "undeclared threshold kind",
+        "valid": false
+      },
+      "cannot_prove": "cannot prove the declared kind set covers real directives",
+      "case": "boundary",
+      "claim": "an undeclared threshold kind is invalid",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "valid": false
+      },
+      "id": "C3.bound",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "day_vs_cycle": false,
+        "day_vs_second": true
+      },
+      "cannot_prove": "cannot prove the unit registry is complete for other domains",
+      "case": "negative",
+      "claim": "a date may not be ordered against a cycle count",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "day_vs_cycle": false,
+        "day_vs_second": true
+      },
+      "id": "C3.neg",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "cannot_prove": "a retained rule applied to a SYNTHETIC state; proves no operator complied",
+      "case": "positive",
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "id": "C3.pos.AD-S1",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "cannot_prove": "a retained rule applied to a SYNTHETIC state; proves no operator complied",
+      "case": "positive",
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "not-yet-due"
+      },
+      "id": "C3.pos.AD-S2",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "later-of",
+        "verdict": "due"
+      },
+      "cannot_prove": "a retained rule applied to a SYNTHETIC state; proves no operator complied",
+      "case": "positive",
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "branch": "later-of",
+        "verdict": "due"
+      },
+      "id": "C3.pos.AD-S3",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "due"
+      },
+      "cannot_prove": "a retained rule applied to a SYNTHETIC state; proves no operator complied",
+      "case": "positive",
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "due"
+      },
+      "id": "C3.pos.AD-S4",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "not-yet-due"
+      },
+      "cannot_prove": "a retained rule applied to a SYNTHETIC state; proves no operator complied",
+      "case": "positive",
+      "claim": "applicability under the retained AD branch structure",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "branch": "unknown-cycle-calendar",
+        "verdict": "not-yet-due"
+      },
+      "id": "C3.pos.AD-S5",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": true,
+        "successor_verdict": "satisfied"
+      },
+      "cannot_prove": "second distinct successor outcome; still a synthetic state",
+      "case": "boundary",
+      "claim": "a revision entry is admitted only with its own revision and date",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "admissible": true,
+        "successor_verdict": "satisfied"
+      },
+      "id": "C4.bound",
+      "rule": "C4",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": false,
+        "elements_admitted": []
+      },
+      "cannot_prove": "the identifier is declared synthetic; no external claim",
+      "case": "negative",
+      "claim": "an unlisted procedure identifier is refused",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "admissible": false,
+        "elements_admitted": []
+      },
+      "id": "C4.neg",
+      "rule": "C4",
+      "verdict": "pass"
+    },
+    {
+      "actual": [
+        [
+          "CFM56-7B S/B 72-1019",
+          null,
+          "March 24, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1019",
+          "1",
+          "June 13, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1024",
+          null,
+          "July 26, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1033",
+          null,
+          "April 20, 2018"
+        ]
+      ],
+      "cannot_prove": "documentary only: proves what the issuer recorded, not that anyone complied",
+      "case": "positive",
+      "claim": "the retained credit clause parses into structured (procedure, revision, date) entries",
+      "evidence_class": "authoritative external record",
+      "expected": [
+        [
+          "CFM56-7B S/B 72-1019",
+          null,
+          "March 24, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1019",
+          "1",
+          "June 13, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1024",
+          null,
+          "July 26, 2017"
+        ],
+        [
+          "CFM56-7B S/B 72-1033",
+          null,
+          "April 20, 2018"
+        ]
+      ],
+      "id": "C4.parse",
+      "rule": "C4",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": true,
+        "matched": [
+          {
+            "date": "April 20, 2018",
+            "procedure_id": "CFM56-7B S/B 72-1033",
+            "revision": null
+          }
+        ],
+        "successor_verdict": "undetermined"
+      },
+      "cannot_prove": "synthetic subject/effectivity; credit admits evidence, never a verdict",
+      "case": "positive",
+      "claim": "the correctly paired bulletin and date is admitted",
+      "evidence_class": "external rule applied to synthetic state (composite)",
+      "expected": {
+        "admissible": true,
+        "successor_verdict": "undetermined"
+      },
+      "id": "C4.pos",
+      "rule": "C4",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "dimensions_discriminate": false,
+        "full_dimension": "M^1 L^1 T^-2",
+        "registry_discriminates": true,
+        "truncated_value_if_it_had_run": 32112.0
+      },
+      "cannot_prove": "dimensional checking still catches unit/type errors; only sufficiency is refuted",
+      "case": "boundary",
+      "claim": "dimensions cannot detect a same-dimension omission; the term registry can",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "dimensions_discriminate": false,
+        "registry_discriminates": true
+      },
+      "id": "C5.dim",
+      "rule": "C5",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "executed": false,
+        "reason": "dimensional-input-failure",
+        "result_N": null
+      },
+      "cannot_prove": "cannot prove all unit errors are caught, only declared-dimension mismatches",
+      "case": "negative",
+      "claim": "a dimensional input failure blocks execution before any term runs",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "executed": false,
+        "reason": "dimensional-input-failure",
+        "result_N": null
+      },
+      "id": "C5.neg",
+      "rule": "C5",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "executed": true,
+        "result_N": 34712.0
+      },
+      "cannot_prove": "frozen synthetic inputs; validates arithmetic, not engine behaviour",
+      "case": "positive",
+      "claim": "a complete required-term set executes and reproduces the frozen witness",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "executed": true,
+        "result_N": 34712.0
+      },
+      "id": "C5.pos",
+      "rule": "C5",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": null,
+        "executed": true,
+        "result_N": 33200.0
+      },
+      "cannot_prove": "shows the gate is conditional, not a blanket refusal",
+      "case": "boundary",
+      "claim": "the same assumption with consistent inputs raises no conflict",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "conflicts_resolved_by": null,
+        "executed": true
+      },
+      "id": "C6.bound",
+      "rule": "C6",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "conflicts_resolved_by": "RES-1",
+        "executed": true,
+        "resolution_selects": "specification",
+        "result_N": 33200.0
+      },
+      "cannot_prove": "cannot prove the resolution was technically correct, only that it is recorded",
+      "case": "positive",
+      "claim": "an authorized resolution allows execution and is recorded in the result",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "executed": true,
+        "resolution_selects": "specification"
+      },
+      "id": "C6.pos",
+      "rule": "C6",
+      "verdict": "pass"
+    },
+    {
+      "actual": "unknown",
+      "cannot_prove": "cannot prove the observation set was complete for that window",
+      "case": "boundary",
+      "claim": "an unobserved subject is unknown, never absent",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "id": "C7.bound.missing-sample",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": "unknown",
+      "cannot_prove": "cannot prove the observation set was complete for that window",
+      "case": "boundary",
+      "claim": "an unobserved subject is unknown, never absent",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "id": "C7.bound.unloaded-partition",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored_count": 1,
+        "verdict": "unknown"
+      },
+      "cannot_prove": "cannot prove that ignoring the reading is the right operational policy",
+      "case": "negative",
+      "claim": "a property with no declared bearing rule cannot produce absence",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "ignored_count": 1,
+        "verdict": "unknown"
+      },
+      "id": "C7.neg",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored": [],
+        "verdict": "present"
+      },
+      "cannot_prove": "cannot prove real sensors declare their bearing rule",
+      "case": "positive",
+      "claim": "presence for detection-count-nonzero-bears",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "present",
+      "id": "C7.pos.detection-count-nonzero-bears",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored": [],
+        "verdict": "absent"
+      },
+      "cannot_prove": "cannot prove real sensors declare their bearing rule",
+      "case": "positive",
+      "claim": "presence for detection-count-zero-bears",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "absent",
+      "id": "C7.pos.detection-count-zero-bears",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored": [],
+        "verdict": "absent"
+      },
+      "cannot_prove": "cannot prove real sensors declare their bearing rule",
+      "case": "positive",
+      "claim": "presence for explicit-absence",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "absent",
+      "id": "C7.pos.explicit-absence",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored": [],
+        "verdict": "present"
+      },
+      "cannot_prove": "cannot prove real sensors declare their bearing rule",
+      "case": "positive",
+      "claim": "presence for explicit-presence",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "present",
+      "id": "C7.pos.explicit-presence",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "missing": [
+          "valid_at",
+          "known_at",
+          "layer"
+        ],
+        "reason": "request-qualification",
+        "status": "undetermined"
+      },
+      "cannot_prove": "cannot prove a real interface would ask rather than default",
+      "case": "boundary",
+      "claim": "an unqualified question is not answered with a guessed latest value",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "reason": "request-qualification",
+        "status": "undetermined"
+      },
+      "id": "C8.bound",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "authorizing_relations": [
+          "REL-T1"
+        ],
+        "claim": "M17-O2",
+        "status": "determined"
+      },
+      "cannot_prove": "the relation is asserted by the fixture, not derived from evidence",
+      "case": "negative",
+      "claim": "adding the transition relation resolves the same conflict and names it",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "authorizing_relations": [
+          "REL-T1"
+        ],
+        "claim": "M17-O2",
+        "status": "determined"
+      },
+      "id": "C8.neg",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O1",
+        "location": "Cell-A",
+        "selection_basis": "sole applicable witness",
+        "status": "determined"
+      },
+      "cannot_prove": "cannot prove real records would carry the transition relation",
+      "case": "positive",
+      "claim": "bitemporal projection with an explicit relation named",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O1",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "id": "C8.pos.P1-sept15-known-oct2",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O1",
+        "location": "Cell-A",
+        "selection_basis": "sole applicable witness",
+        "status": "determined"
+      },
+      "cannot_prove": "cannot prove real records would carry the transition relation",
+      "case": "positive",
+      "claim": "bitemporal projection with an explicit relation named",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O1",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "id": "C8.pos.P2-oct1-0030-known-oct2",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-O2",
+        "location": "Cell-B",
+        "selection_basis": "named relation(s): transition(REL-T1)",
+        "status": "determined"
+      },
+      "cannot_prove": "cannot prove real records would carry the transition relation",
+      "case": "positive",
+      "claim": "bitemporal projection with an explicit relation named",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-O2",
+        "location": "Cell-B",
+        "status": "determined"
+      },
+      "id": "C8.pos.P3-oct1-0030-known-oct6",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "claim": "M17-P1",
+        "location": "Cell-A",
+        "selection_basis": "sole applicable witness",
+        "status": "determined"
+      },
+      "cannot_prove": "cannot prove real records would carry the transition relation",
+      "case": "positive",
+      "claim": "bitemporal projection with an explicit relation named",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "claim": "M17-P1",
+        "location": "Cell-A",
+        "status": "determined"
+      },
+      "id": "C8.pos.P4-planned-layer",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "all_satisfied": "permitted",
+        "one_violated": "blocked",
+        "one_waived": "permitted",
+        "waived": [
+          "approved-supplier"
+        ]
+      },
+      "cannot_prove": "cannot prove the waiver was legitimately authorized",
+      "case": "boundary",
+      "claim": "release takes three distinct dispositions across the same registry",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "all_satisfied": "permitted",
+        "one_violated": "blocked",
+        "one_waived": "permitted"
+      },
+      "id": "C9.bound",
+      "rule": "C9",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "clearance": 0.5,
+        "verdict": "satisfied"
+      },
+      "cannot_prove": "still only the washer condition",
+      "case": "negative",
+      "claim": "the 12.5 mm control satisfies the same condition",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "clearance": 0.5,
+        "verdict": "satisfied"
+      },
+      "id": "C9.neg",
+      "rule": "C9",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "clearance": -1.5,
+        "paths": [
+          [
+            "bolt diameter",
+            "washer fit",
+            "assembly release gate"
+          ]
+        ],
+        "scope": "washer fit only; not a whole-assembly release decision",
+        "verdict": "violated"
+      },
+      "cannot_prove": "one condition only; says nothing about the rest of the assembly",
+      "case": "positive",
+      "claim": "the clearance condition returns a scoped washer verdict with its path",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "clearance": -1.5,
+        "scope_is_washer_only": true,
+        "verdict": "violated"
+      },
+      "id": "C9.pos",
+      "rule": "C9",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "display_is_complete_account": false,
+        "displayed": 8,
+        "semantic_total": 64,
+        "suppressed": 56
+      },
+      "cannot_prove": "counting result; says nothing about a usable display",
+      "case": "positive",
+      "claim": "all 64 witnesses retained while presentation is bounded to 8",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "display_is_complete_account": false,
+        "displayed": 8,
+        "semantic_total": 64,
+        "suppressed": 56
+      },
+      "id": "CORE.accounting",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "cross": -6760.000000000001,
+        "variance": 27873.239999999998
+      },
+      "cannot_prove": "one covariance pair only",
+      "case": "negative",
+      "claim": "a declared covariance changes the variance by the frozen cross term",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "cross": -6760.0,
+        "variance": 27873.24
+      },
+      "id": "CORE.covariance",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 8.0,
+        "established": false,
+        "limit": 385.3997405292328
+      },
+      "cannot_prove": "the truncated model is a HYPOTHETICAL value; v1.1 refuses to execute it",
+      "case": "positive",
+      "claim": "uncertainty reaches the discrepancy decision (full, u_y=50.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 8.0,
+        "established": false,
+        "limit": 385.3997405
+      },
+      "id": "CORE.discrepancy.1",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 2608.0,
+        "established": true,
+        "limit": 385.3997405292328
+      },
+      "cannot_prove": "the truncated model is a HYPOTHETICAL value; v1.1 refuses to execute it",
+      "case": "positive",
+      "claim": "uncertainty reaches the discrepancy decision (pressure-omitted-hypothetical, u_y=50.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 2608.0,
+        "established": true,
+        "limit": 385.3997405
+      },
+      "id": "CORE.discrepancy.2",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "abs_D": 2608.0,
+        "established": false,
+        "limit": 4017.279298231578
+      },
+      "cannot_prove": "the truncated model is a HYPOTHETICAL value; v1.1 refuses to execute it",
+      "case": "positive",
+      "claim": "uncertainty reaches the discrepancy decision (pressure-omitted-hypothetical, u_y=2000.0)",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "abs_D": 2608.0,
+        "established": false,
+        "limit": 4017.2792982
+      },
+      "id": "CORE.discrepancy.3",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "agreement": 100,
+        "exactly_one": 100,
+        "pairs": 100
+      },
+      "cannot_prove": "exhaustive only over integer endpoints 0-4",
+      "case": "positive",
+      "claim": "exactly one frozen relation holds per ordered pair and the implementation agrees",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "agreement": 100,
+        "exactly_one": 100,
+        "pairs": 100
+      },
+      "id": "CORE.intervals",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "mismatches": []
+      },
+      "cannot_prove": "semantic controls; not attributed to the directives",
+      "case": "positive",
+      "claim": "the 27-row normative grid is evaluated, not tabulated",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "mismatches": []
+      },
+      "id": "CORE.normative",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "analytic_variance": 34633.24,
+        "numeric_variance": 34633.24000000149,
+        "u_F": 186.1000806018095
+      },
+      "cannot_prove": "independence is a declared fixture assumption, not a measured property",
+      "case": "positive",
+      "claim": "two differently-derived Jacobians give the frozen variance",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "u_F": 186.1000806,
+        "variance": 34633.24
+      },
+      "id": "CORE.uncertainty",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "mismatches": []
+      },
+      "cannot_prove": "generic semantic control",
+      "case": "positive",
+      "claim": "only an authorized in-scope waiver changes the target obligation",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "mismatches": []
+      },
+      "id": "CORE.waive",
+      "rule": "core",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "borrowed": [],
+        "impl_imports_oracle": false,
+        "oracle_imports_impl": false
+      },
+      "cannot_prove": "import-graph independence; not semantic independence of the two models",
+      "case": "positive",
+      "claim": "producer and oracle share no import and no callable object",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "borrowed": [],
+        "impl_imports_oracle": false,
+        "oracle_imports_impl": false
+      },
+      "id": "I1",
+      "rule": "integrity",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "found": [
+          "supp_impl_v1_1"
+        ]
+      },
+      "cannot_prove": "positive control for I1 only",
+      "case": "negative",
+      "claim": "the import scanner fires when a cross-import exists",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "detects": true
+      },
+      "id": "I2",
+      "rule": "integrity",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "insensitive": []
+      },
+      "cannot_prove": "one-percent perturbation only",
+      "case": "positive",
+      "claim": "every declared thrust input is load-bearing",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "insensitive": []
+      },
+      "id": "I3",
+      "rule": "integrity",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "all": true,
+        "per_q": {
+          "1": true,
+          "16": true,
+          "4": true,
+          "64": true
+        }
+      },
+      "cannot_prove": "holds for independent obligations with unique necessary witnesses",
+      "case": "positive",
+      "claim": "the q-witness lower bound holds at q = 1, 4, 16 and 64",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "all": true
+      },
+      "id": "I4",
+      "rule": "integrity",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "link_field_present": true,
+        "objects_constructed": 2,
+        "round_trip": true
+      },
+      "cannot_prove": "cannot prove the v0.4 envelope itself carries the field; the apparatus does",
+      "case": "review-regression",
+      "claim": "R02: source-entry records were defined but never linked or constructed",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "link_field_present": true,
+        "objects_constructed": "> 0",
+        "round_trip": true
+      },
+      "id": "R02",
+      "rule": "C1",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "effect_kind": "proposal",
+        "may_emit_proposal": true,
+        "writes_state_directly": false
+      },
+      "cannot_prove": "cannot prove a person would understand the proposal/commit distinction",
+      "case": "review-regression",
+      "claim": "R03: propose-change with a committed mode wrote governed state",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "effect_kind": "proposal",
+        "may_emit_proposal": true,
+        "writes_state_directly": false
+      },
+      "id": "R03",
+      "rule": "C2",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "branch": null,
+        "invalid_events": [
+          {
+            "kind": "calendar-threshold-reached",
+            "reason": "unit cycle is not admissible for kind calendar-threshold-reached",
+            "required_units": [
+              "day"
+            ],
+            "unit": "cycle",
+            "valid": false
+          },
+          {
+            "kind": "cycle-threshold-reached",
+            "reason": "unit day is not admissible for kind cycle-threshold-reached",
+            "required_units": [
+              "cycle"
+            ],
+            "unit": "day",
+            "valid": false
+          }
+        ],
+        "verdict": "invalid"
+      },
+      "cannot_prove": "cannot prove every unit confusion is caught, only kind/unit pairing",
+      "case": "review-regression",
+      "claim": "R04: swapped threshold units still returned due",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "branch": null,
+        "verdict": "invalid"
+      },
+      "id": "R04",
+      "rule": "C3",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "admissible": false,
+        "date_belongs_to": "CFM56-7B S/B 72-1019 Revision 1",
+        "matched_clause_entries": []
+      },
+      "cannot_prove": "cannot prove every mis-pairing is caught, only structured association",
+      "case": "review-regression",
+      "claim": "R05: 72-1033 paired with 72-1019 Revision 1's date was admitted",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "admissible": false,
+        "matched_clause_entries": []
+      },
+      "id": "R05",
+      "rule": "C4",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "executed": false,
+        "missing_required_terms": [
+          "pressure-area"
+        ],
+        "output_assertion_emitted": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "cannot_prove": "cannot prove the registry lists every physically required term",
+      "case": "review-regression",
+      "claim": "R06: a formula missing pressure-area still executed and emitted 32,112 N",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "executed": false,
+        "output_assertion_emitted": false,
+        "result_N": null,
+        "verdict": null
+      },
+      "id": "R06",
+      "rule": "C5",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "conflicts": [
+          {
+            "assumption": "equal-mass-flow",
+            "reason": "declared assumption contradicts supplied inputs",
+            "supplied_mdot_0": 180.0,
+            "supplied_mdot_e": 200.0
+          }
+        ],
+        "executed": false,
+        "reason": "assumption-evidence-conflict",
+        "result_N": null
+      },
+      "cannot_prove": "cannot prove all assumption/evidence conflicts are detectable, only this class",
+      "case": "review-regression",
+      "claim": "R07: a declared equal-flow assumption silently overwrote supplied inputs",
+      "evidence_class": "source-code inspection",
+      "expected": {
+        "executed": false,
+        "reason": "assumption-evidence-conflict",
+        "result_N": null
+      },
+      "id": "R07",
+      "rule": "C6",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "ignored": [
+          {
+            "measured_property": "air-temperature-c",
+            "observation": "PO-1",
+            "reason": "property declared not to bear on presence"
+          }
+        ],
+        "verdict": "unknown"
+      },
+      "cannot_prove": "cannot prove real sensors declare their bearing rule",
+      "case": "review-regression",
+      "claim": "presence for temperature-zero-no-bearing",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": "unknown",
+      "id": "R08",
+      "rule": "C7",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "members": [
+          "M17-O1",
+          "M17-O2"
+        ],
+        "reason": "incompatible applicable witnesses with no relation authorizing selection; a later valid time is not a transition",
+        "status": "conflict"
+      },
+      "cannot_prove": "cannot prove every missing-relation shape yields conflict, only this one",
+      "case": "review-regression",
+      "claim": "R09: two incompatible claims at different valid times silently selected the later",
+      "evidence_class": "synthetic counterexample/sensitivity",
+      "expected": {
+        "members": [
+          "M17-O1",
+          "M17-O2"
+        ],
+        "status": "conflict"
+      },
+      "id": "R09",
+      "rule": "C8",
+      "verdict": "pass"
+    },
+    {
+      "actual": {
+        "criteria_unevaluated": [
+          "approved-supplier",
+          "bracket-clearance",
+          "inspection-plan",
+          "manufacturing-drawing",
+          "nut-thread-compatibility",
+          "stress-fatigue-evaluation"
+        ],
+        "release": "undetermined",
+        "release_blocked": false
+      },
+      "cannot_prove": "cannot prove the criteria registry lists every real release requirement",
+      "case": "review-regression",
+      "claim": "R10: a washer-only pass reported whole-assembly release as unblocked",
+      "evidence_class": "analytic derivation",
+      "expected": {
+        "release": "undetermined",
+        "unevaluated_count": 6
+      },
+      "id": "R10",
+      "rule": "C9",
+      "verdict": "pass"
+    }
+  ],
+  "rows_by_evidence_class": {
+    "analytic derivation": 18,
+    "authoritative external record": 1,
+    "external rule applied to synthetic state (composite)": 7,
+    "source-code inspection": 16,
+    "synthetic counterexample/sensitivity": 18
+  },
+  "spec": "STAGE-4-CORRECTIVE-SUPPLEMENTAL-v1.1",
+  "suite": "stage4-corrective-supplemental-v1.1",
+  "totals": {
+    "failed": 0,
+    "passed": 60,
+    "rows": 60
+  }
+}

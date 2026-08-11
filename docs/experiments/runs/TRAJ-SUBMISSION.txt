@@ -1,0 +1,72 @@
+TRAJ SUITE -- single submission
+measurements complete in 2.9 s
+assertions defined: 92
+
+==============================================================================
+VERDICT
+==============================================================================
+N1 DECISIVE: perfect day-one contract falls short of trajectory     4/   16 *** FAIL ***
+      FAILED N1-0001 : d=2 mix=(0.7, 0.2, 0.1)
+      FAILED N1-0002 : d=2 mix=(0.5, 0.3, 0.2)
+      FAILED N1-0003 : d=2 mix=(0.34, 0.33, 0.33)
+      FAILED N1-0005 : d=3 mix=(0.7, 0.2, 0.1)
+      FAILED N1-0006 : d=3 mix=(0.5, 0.3, 0.2)
+      FAILED N1-0007 : d=3 mix=(0.34, 0.33, 0.33)
+      ... and 6 more
+N10 path dependence is non-zero                                   20/   20 PASS
+N10b path dependence grows with the non-propositional share        4/    4 PASS
+N2 control: purely propositional want -> contract is not beaten     4/    4 PASS
+N3 shortfall grows with the non-propositional share                4/    4 PASS
+N4 exemplars beat axis-aligned clauses off-axis                    2/    8 *** FAIL ***
+      FAILED N4-0001 : rotated_box n=4
+      FAILED N4-0002 : rotated_box n=8
+      FAILED N4-0004 : rotated_box n=32
+      FAILED N4-0005 : annulus n=4
+      FAILED N4-0006 : annulus n=8
+      FAILED N4-0007 : annulus n=16
+N5 control: propositions competitive on an axis-aligned region     4/    4 PASS
+N6 scenario requirements surface only when played                  3/    3 PASS
+N6b nothing is contributed before any scenario is played           1/    1 PASS
+N7 selection converges worse as dimensionality rises               4/    4 PASS
+N8 pure selection violates the non-negotiable constraint           4/    4 PASS
+N8b representing the constraint holds it                           4/    4 PASS
+N9 synthesis beats every single structure                          6/   16 *** FAIL ***
+      FAILED N9-0001 : d=2 mix=(0.7, 0.2, 0.1)
+      FAILED N9-0003 : d=2 mix=(0.34, 0.33, 0.33)
+      FAILED N9-0005 : d=3 mix=(0.7, 0.2, 0.1)
+      FAILED N9-0006 : d=3 mix=(0.5, 0.3, 0.2)
+      FAILED N9-0007 : d=3 mix=(0.34, 0.33, 0.33)
+      FAILED N9-0009 : d=5 mix=(0.7, 0.2, 0.1)
+      ... and 4 more
+
+TOTAL: 64/92 cases passed
+SUBMISSION RESULT: REJECTED (28 failing)
+
+--- measurements (no interpretation) ---
+M1 final satisfaction (d=5), by want-mix (w_prop, w_ref, w_scen):
+  mix                | contract | trajectory | selection | exemplar | synthesis
+  (1.00,0.00,0.00) |    1.000 |      0.916 |     0.916 |    0.964 | 0.961
+  (0.70,0.20,0.10) |    0.847 |      0.753 |     0.759 |    0.803 | 0.804
+  (0.50,0.30,0.20) |    0.752 |      0.656 |     0.595 |    0.643 | 0.695
+  (0.34,0.33,0.33) |    0.678 |      0.636 |     0.535 |    0.565 | 0.657
+  (0.20,0.40,0.40) |    0.597 |      0.619 |     0.512 |    0.536 | 0.632
+M1 contract shortfall vs trajectory, by dimension (mix 0.2/0.4/0.4):
+  d=2 gap=+0.007, d=3 gap=+0.024, d=5 gap=+0.022, d=8 gap=+0.039
+M2 region accuracy, propositions vs exemplars:
+  axis_box     n=4 prop=0.997 ex=0.606, n=16 prop=0.995 ex=0.890, n=32 prop=0.992 ex=0.914
+  rotated_box  n=4 prop=0.908 ex=0.828, n=16 prop=0.928 ex=0.965, n=32 prop=0.904 ex=0.891
+  annulus      n=4 prop=0.685 ex=0.486, n=16 prop=0.703 ex=0.644, n=32 prop=0.683 ex=0.752
+M3 scenario-derived satisfaction by scenarios played: played=0 -> 0.000, played=1 -> 0.495, played=2 -> 0.480, played=3 -> 0.500
+M4 pure-selection convergence (u_prop):
+  d=2 : r=6 0.931, r=12 0.980, r=24 0.998, r=48 0.999
+  d=3 : r=6 0.898, r=12 0.964, r=24 0.993, r=48 0.996
+  d=5 : r=6 0.836, r=12 0.918, r=24 0.956, r=48 0.969
+  d=8 : r=6 0.771, r=12 0.855, r=24 0.897, r=48 0.906
+M4 hard-constraint hold rate: d=2 selection=0.00 represented=0.66, d=3 selection=0.00 represented=0.66, d=5 selection=0.00 represented=0.70, d=8 selection=0.00 represented=0.66
+M6 path dependence (mean spread of final designs, same person, 6 paths):
+  mix (1.00,0.00,0.00) : d=2 0.0146, d=3 0.0317, d=5 0.0710, d=8 0.1168
+  mix (0.70,0.20,0.10) : d=2 0.0239, d=3 0.0515, d=5 0.1045, d=8 0.1640
+  mix (0.50,0.30,0.20) : d=2 0.0445, d=3 0.0958, d=5 0.1525, d=8 0.2000
+  mix (0.34,0.33,0.33) : d=2 0.0633, d=3 0.1055, d=5 0.1781, d=8 0.2181
+  mix (0.20,0.40,0.40) : d=2 0.0736, d=3 0.1307, d=5 0.1942, d=8 0.2299
+total wall time 2.9 s

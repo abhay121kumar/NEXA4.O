@@ -1,0 +1,7 @@
+U1 full chain: execution=completed, output interval=[+288.1,+1150.4], independent verdict=SATISFIED: PASS
+U2 producer cannot evaluate its own output: PASS
+U3 failed execution adds no output and no verdict: PASS
+U4 actual criterion change 0 -> 1000 kWh: SATISFIED -> UNDETERMINED, drift linked, original intact: PASS
+U5 replayability is exact hash verification, not a label substring: PASS
+
+== E7 CORRECTIVE RUN 2: ALL CORRECTED SCENARIOS PASS (U1=P, U2=P, U3=P, U4=P, U5=P) ==

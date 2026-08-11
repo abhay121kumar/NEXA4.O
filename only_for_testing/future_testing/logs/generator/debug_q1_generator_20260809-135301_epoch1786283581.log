@@ -1,0 +1,28 @@
+[2026-08-09T13:53:01.895Z] [INFO] ================ RUN START: q1_generator 0.2.0, mode=stimset ================
+[2026-08-09T13:53:01.895Z] [INFO] stimset root = D:/personal project/NEXA-4/only_for_testing/future_testing/stimuli/stimset-seed20260809, seed = 20260809 (no-render: sampling + checks only)
+[2026-08-09T13:53:01.950Z] [INFO] primary sampling: 30/30 accepted in 155 attempts
+[2026-08-09T13:53:01.951Z] [INFO] pair design found with strict degree cap 8
+[2026-08-09T13:53:01.952Z] [INFO] cal-1: tips
+[2026-08-09T13:53:01.953Z] [INFO] cal-2: rocks_small + slides
+[2026-08-09T13:53:01.954Z] [INFO] cal-3: tips
+[2026-08-09T13:53:01.954Z] [INFO] PASS: stimset generation completed (sampling, pairs, calibration)
+[2026-08-09T13:53:01.954Z] [INFO] class mix: rocks_large=9 rocks_small=12 stable=9
+[2026-08-09T13:53:01.954Z] [INFO] PASS: class quotas met (>=9 per class)
+[2026-08-09T13:53:01.954Z] [INFO] PASS: no primary tips or slides (failures are calibration-only)
+[2026-08-09T13:53:01.954Z] [INFO] PASS: cal-1 is defective (calibration-grade)
+[2026-08-09T13:53:01.954Z] [INFO] PASS: cal-2 is defective (calibration-grade)
+[2026-08-09T13:53:01.954Z] [INFO] PASS: cal-3 is defective (calibration-grade)
+[2026-08-09T13:53:01.954Z] [INFO] PASS: pair design: 120 pairs, 40 per separation stratum
+[2026-08-09T13:53:01.954Z] [INFO] degrees: min=8 max=8 sum=240
+[2026-08-09T13:53:01.954Z] [INFO] PASS: appearances per variant within [7,9], sum 240
+[2026-08-09T13:53:01.954Z] [INFO] PASS: repeats: 18 total, 6 per stratum
+[2026-08-09T13:53:01.954Z] [INFO] PASS: 8 calibration trials
+[2026-08-09T13:53:02.009Z] [INFO] primary sampling: 30/30 accepted in 155 attempts
+[2026-08-09T13:53:02.010Z] [INFO] pair design found with strict degree cap 8
+[2026-08-09T13:53:02.010Z] [INFO] cal-1: tips
+[2026-08-09T13:53:02.010Z] [INFO] cal-2: rocks_small + slides
+[2026-08-09T13:53:02.010Z] [INFO] cal-3: tips
+[2026-08-09T13:53:02.012Z] [INFO] PASS: determinism: same seed reproduces the identical design byte-for-byte
+[2026-08-09T13:53:02.035Z] [INFO] PASS: manifest.json + manifest.sha256 written
+[2026-08-09T13:53:02.035Z] [INFO] stimset id: stimset-159c766d99ae
+[2026-08-09T13:53:02.035Z] [INFO] stimset finished: 0 failure(s)

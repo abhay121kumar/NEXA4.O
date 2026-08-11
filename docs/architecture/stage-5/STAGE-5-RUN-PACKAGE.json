@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "detection_power": "docs/architecture/stage-5/STAGE-5-DETECTION-POWER.json",
+    "machine_result": "docs/architecture/stage-5/STAGE-5-MACHINE-RESULT.json"
+  },
+  "bounded_interpretation": "A pass records that the Stage 5 specification is internally consistent, fully traced, and checkable. It selects no technology or domain, implements nothing, and establishes no human, scale, concurrency, certification or exchange property.",
+  "detection_power": {
+    "crashed": [],
+    "families_covered": [
+      "adversarial",
+      "audit",
+      "benchmarks",
+      "bypass-detector",
+      "derivation",
+      "traceability",
+      "walkthrough"
+    ],
+    "faults_detected": 19,
+    "faults_injected": 19,
+    "gate_passed": true,
+    "undetected": []
+  },
+  "determinism": {
+    "basis": "original stdout byte stream, text mode disabled",
+    "byte_identical": true,
+    "first_sha256": "6CD6E3A855E6D83F6EBF09E65C575E649858B791946024443878905BAD7BF627",
+    "second_sha256": "6CD6E3A855E6D83F6EBF09E65C575E649858B791946024443878905BAD7BF627"
+  },
+  "gates": {
+    "adversarial_all_held": true,
+    "audit_passed": true,
+    "benchmarks_valid": true,
+    "derivation_valid": true,
+    "ledger_valid": true,
+    "risk_register_complete": true,
+    "traceability_valid": true,
+    "walkthroughs_passed": true,
+    "zero_boundary_bypasses": true
+  },
+  "locked_files_modified_by_stage_5": false,
+  "locked_files_sha256_prefix": {
+    "docs/charter/EXECUTION-ROADMAP.md": "A369ADAA0C3B1C0B",
+    "docs/charter/FOUNDING-CHARTER.md": "3B6483B467B88D9C"
+  },
+  "module_sha256": {
+    "s5_adversarial.py": "1EA9FB1B0AE0BE343374D15179555A8B2105B6D08D32BC6A1307E7EF84348598",
+    "s5_all.py": "396B28F6CFA7BB1B00E928B7162444495D71F4BAC773C5B0414AC98524ACCF26",
+    "s5_audit.py": "A47E84DA23119B5316C90DB200DF269EE3B2004BFBD2913FB468460A780EB674",
+    "s5_benchmarks.py": "B2FDE94225BB963FA5540C361F680DE148EF9C0D92103BF6D861BDE49CDFB00C",
+    "s5_contracts.py": "6462FBF04525524CFE6E36383F621DB5EA349760710F6F0B8849FF0677A56BF8",
+    "s5_derive.py": "4175E06E44A4E81C35B71DBE1266B8E7C9C49AC9551FEDAD94B6869F599619D6",
+    "s5_engine.py": "4FFE78392F64DFB9364937C90FFC78B7E3B6F75D3F9F66F360BF4EECA77D22F3",
+    "s5_evidence.py": "CA2F1FAF82A5ECF561C4FEAA69F885F44A9DA91963C65088B3DA67700FCDC701",
+    "s5_faults.py": "8698199DE11D1EA15E6C9BC9FBA4230B9F4BD1B497AFEF1C5AE3E28BA8DFC20A",
+    "s5_run.py": "8CC57BDED4B4806718F4435B2558F077409F565AB33B9CBA99197142409BB951",
+    "s5_trace.py": "56A3B33BD5B3B19FBFE10C3729AAA3EF951A1359906AAF80B8FC891DA7D39DD5",
+    "s5_walkthrough.py": "1FA0ED5B7F86B5431D0E343A26A3C61B35439E2A76880A2489DAAD5C33853853"
+  },
+  "process_gate": {
+    "both_exit_zero": true,
+    "both_stderr_empty": true,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "runs": 2,
+    "stderr_byte_counts": [
+      0,
+      0
+    ]
+  },
+  "reason": "every Stage 5 gate passed and the checks were shown able to fail",
+  "run_verdict": "pass",
+  "stage": "stage-5"
+}

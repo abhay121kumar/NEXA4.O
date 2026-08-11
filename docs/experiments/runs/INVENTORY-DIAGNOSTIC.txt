@@ -1,0 +1,49 @@
+=== A/B: does the ordering survive imperfect records and different guess rates? ===
+  fidelity | guess | discarded gain | compiled gain | exiled gain | ordering holds?
+      1.00 |  0.28 |          0.372 |         0.258 |       0.134 | True
+      1.00 |  0.15 |          0.413 |         0.282 |       0.142 | True
+      1.00 |  0.40 |          0.352 |         0.241 |       0.133 | True
+      0.90 |  0.28 |          0.317 |         0.226 |       0.118 | True
+      0.90 |  0.15 |          0.358 |         0.250 |       0.126 | True
+      0.90 |  0.40 |          0.297 |         0.209 |       0.117 | True
+      0.75 |  0.28 |          0.242 |         0.183 |       0.092 | True
+      0.75 |  0.15 |          0.283 |         0.207 |       0.100 | True
+      0.75 |  0.40 |          0.222 |         0.166 |       0.091 | True
+      0.60 |  0.28 |          0.173 |         0.130 |       0.068 | True
+      0.60 |  0.15 |          0.214 |         0.154 |       0.076 | True
+      0.60 |  0.40 |          0.153 |         0.113 |       0.067 | True
+      0.50 |  0.28 |          0.132 |         0.100 |       0.052 | True
+      0.50 |  0.15 |          0.173 |         0.124 |       0.059 | True
+      0.50 |  0.40 |          0.112 |         0.083 |       0.051 | True
+  the MAGNITUDES in the shipped run are an artefact of solve() returning the exact
+  truth set; the ORDERING is not -- it follows from how many revision tasks each
+  fate-group covers (4 of 6 vs 2 of 6 vs 1 of 6) and survives every degradation here.
+  Honest statement: the shipped suite measured COVERAGE, not difficulty.
+
+=== C: RETRO-CHECK -- which of the seven did earlier work actually represent? ===
+  file                          | func | rela | phys | manu | prio | conf | prov | covered
+  intent_suite.py               |   -  |   -  |  yes |   -  |  yes |  yes |  yes | 4/7
+  judge_suite.py                |  yes |   -  |   -  |  yes |   -  |  yes |   -  | 3/7
+  repr_suite.py                 |  yes |   -  |  yes |   -  |  yes |   -  |   -  | 3/7
+  proj_suite.py                 |   -  |   -  |  yes |   -  |   -  |  yes |   -  | 2/7
+  traj_suite.py                 |   -  |  yes |   -  |  yes |   -  |   -  |  yes | 3/7
+  STAGE-3-PROVISIONAL-DESIGN.md |  yes |  yes |  yes |  yes |  yes |  yes |  yes | 7/7
+  NOTE: this is a lexical probe, not proof of first-class representation -- a hit
+  means the word appears, not that the category is modelled. Read it as an UPPER
+  bound on coverage. Where it shows a gap, the gap is real.
+
+  manual reading of what the simulated 'want' actually was, per suite:
+    judge_suite   : a preference value per dimension + tendency  -> PRIORITY only
+    traj_suite    : propositional/reference/scenario utility     -> PRIORITY (+scenario)
+    intent_suite  : (param, bound, hardness, priority)           -> PRIORITY + partial RELATIONSHIP
+    repr_suite    : preference + coupling + weight               -> PRIORITY + partial RELATIONSHIP
+    proj_suite    : facts, decisions, goals                      -> PRIORITY + PROVENANCE
+  none of the five modelled FUNCTION, MANUFACTURING, PHYSICS or CONFIDENCE as
+  first-class content of the want. Every suite reduced wanting to a scalar
+  preference over dimensions -- category 5, occasionally 7.
+
+=== classification ===
+  the ACCEPTED submission stands, but its magnitudes are construction, not
+  measurement. What it establishes: coverage ordering, the combination requirement,
+  re-failure dynamics, and the break-even. What it does NOT establish: how much
+  harder any individual revision actually is in practice.

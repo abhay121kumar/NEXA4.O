@@ -1,0 +1,32 @@
+DIAGNOSTIC of B13-0003 (the single failing case)
+
+=== D1: separability vs trace length (how long the observer watches) ===
+  interactions | specification interface | purpose/reaction interface
+             1 |                   0.500 | 0.500
+             3 |                   0.965 | 0.600
+             5 |                   0.996 | 0.604
+            12 |                   1.000 | 0.657
+            25 |                   1.000 | 0.721
+            50 |                   1.000 | 0.816
+           100 |                   1.000 | 0.887
+           200 |                   1.000 | 0.958
+
+=== D2: separability vs the consistency gap that leaks expertise (n=12) ===
+  trained p | untrained p | gap  | separability
+       0.85 |        0.75 | 0.10 | 0.657
+       0.80 |        0.75 | 0.05 | 0.574
+       0.78 |        0.75 | 0.03 | 0.531
+       0.76 |        0.75 | 0.01 | 0.515
+       0.75 |        0.75 | 0.00 | 0.525
+
+=== D3: observation needed before the leak is usable (>=0.70, >=0.80) ===
+  purpose/reaction reaches 0.70 at n=(14, 0.72), 0.80 at n=(40, 0.81)
+  specification interface reaches 0.500 from a SINGLE interaction
+
+=== classification ===
+  B13-0003 FAILED: purpose/reaction separability 0.652 > the asserted 0.60 bound.
+  The theory's claim as literally stated ('at no point could an observer tell') is
+  NOT supported: expertise leaks through reaction CONSISTENCY, not through vocabulary.
+  What IS supported is the comparative claim -- separability collapses from 1.000 to
+  0.652, and the specification interface reveals training in ONE interaction while the
+  purpose interface needs sustained observation.

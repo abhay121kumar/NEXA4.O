@@ -1,0 +1,16 @@
+=== BT-SCALE: correctness of bitemporal projection vs record count ===
+  N records | queries | linear==indexed | matches ground truth | linear ms | indexed ms
+        100 |     300 |            True |                 True |       1.1 |        0.2
+       1000 |     300 |            True |                 True |      10.7 |        1.8
+       5000 |     300 |            True |                 True |      54.0 |        9.6
+      20000 |     300 |            True |                 True |     211.1 |       39.0
+     100000 |     300 |            True |                 True |    1222.9 |      248.9
+  all sizes: two implementations agree AND match independent ground truth: PASS
+
+=== negative control: a deliberately WRONG projection must be caught ===
+  known_at-ignoring projection differs on 142/300 queries -> harness discriminates: PASS
+
+== BT-SCALE RESULT: ALL PASS ==
+Correctness holds to 100,000 records for this SPARSE, SINGLE-SUBJECT, append-only
+shape with 300 queries per size. This is NOT the Q8 million-order high-fan-out
+benchmark: no dependency graph, no concurrency, no storage, no fan-out propagation.
