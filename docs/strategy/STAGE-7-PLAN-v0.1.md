@@ -7,6 +7,22 @@
 **Mandatory honesty case:** NCR `0896`  
 **Execution boundary:** planning, development and non-evaluated pilots may occur only under the controls below; evaluated execution and measured participant trials remain forbidden until checkpoint C9 seals the complete package
 
+## Controlling Route 2 PoC amendment — 14 August 2026
+
+The owner withdrew the full C4 acceptance claim for the current run and selected a
+small visible four-case PoC. For this run, the completion contract is
+`STAGE-7-SMALL-VISIBLE-POC-CLOSURE-CONTRACT-v0.1.md`.
+
+The original C4/C6/C8-C12 machinery below is preserved as the formal evaluation path
+but is deferred. It must not be reported as passed, and it is not required to close
+the newly bounded Stage 7 PoC. The original completion language remains in this plan
+as historical formal-validation scope; where it conflicts with the Route 2 PoC scope,
+the dated amendment controls this run.
+
+**Route 2 closure:** PASS as a bounded non-evaluated PoC on 14 August 2026. See
+`STAGE-7-SMALL-VISIBLE-POC-CLOSURE-2026-08-14.md`. Formal evaluation remains deferred
+and not passed.
+
 ## 1. Purpose and completion condition
 
 Stage 7 must demonstrate the complete chosen workflow with the smallest working slice,

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\personal project\NEXA-4\experiments\stage7\poc\server.py", line 117, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\personal project\NEXA-4\experiments\stage7\poc\server.py", line 103, in main
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler_factory(index, judgment_path))
+  File "C:\Python313\Lib\socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\http\server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions

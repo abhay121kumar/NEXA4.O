@@ -1,0 +1,98 @@
+{
+  "artifact_type": "NON_EVALUATED_POC_FIXED_CASE_MANIFEST",
+  "case_count": 4,
+  "content_scope": "Four fixed representative cases over two explicitly declared public text sources; not a general corpus search.",
+  "schema_version": "0.1",
+  "sources": [
+    {
+      "index_encoding": "utf-8",
+      "index_page_delimiter": "FORM_FEED",
+      "index_path": "evidence/stage-6/ligo-change-authority/ECR-PROCESS-M1200274-v4.txt",
+      "index_sha256": "72F43BAB26E5A7A19F834AA4FF299E824A3BB514C2BA8FAF4E16793268DBF5BD",
+      "source_path": "evidence/stage-6/ligo-change-authority/ECR-PROCESS-M1200274-v4.pdf",
+      "source_sha256": "BECBC35ABBDF9AE71EF417EE202566762E0AC7EBCF15ECC3B4F64A08750378C7",
+      "source_id": "M1200274-v4",
+      "title": "Engineering Change Request (ECR) Process"
+    },
+    {
+      "index_encoding": "windows-1252",
+      "index_page_delimiter": "FORM_FEED",
+      "index_path": "evidence/stage-6/ligo-change-authority/ECR-E1800041-v1.txt",
+      "index_sha256": "8943156718E6E808EF7DD7326837C03FE138F281392EB04F3619F217226F8A46",
+      "source_path": "evidence/stage-6/ligo-change-authority/ECR-E1800041-v1.pdf",
+      "source_sha256": "E1F3097E10DC151729401BD9666CFF1C7235C018562CF3962DA38B1E2AC869A7",
+      "source_id": "E1800041-v1",
+      "title": "Increase the Tuning Range of the Voltage Controlled Crystal Oscillator"
+    }
+  ],
+  "cases": [
+    {
+      "answer": "22 July 2015.",
+      "authority_boundary": "No authority claim is made; this is document metadata.",
+      "case_id": "POC-DIRECT-FACT",
+      "case_type": "direct_fact",
+      "evidence_excerpt": "DATE: 22 July 2015",
+      "interpretation": "Identify the date printed on the process memorandum, not a later approval or implementation date.",
+      "limitations": "This date identifies the memorandum; it does not date any specific engineering change.",
+      "outcome": "ANSWER",
+      "page": 1,
+      "question": "What date is printed on the Engineering Change Request process memorandum?",
+      "revision": "M1200274-v4",
+      "search_terms": ["date", "engineering", "change", "request", "process", "memorandum"],
+      "source_id": "M1200274-v4",
+      "support_anchors": ["DATE: 22 July 2015", "Refer to: LIGO-M1200274-v4"],
+      "time": "22 July 2015"
+    },
+    {
+      "answer": "An ECR requests and obtains approval for a proposed change; a DCN records implemented changes in the design/build record.",
+      "authority_boundary": "This process relationship does not establish approval of any particular change.",
+      "case_id": "POC-RELATIONSHIP",
+      "case_type": "relationship",
+      "evidence_excerpt": "The purpose of the ECR is to request and get approval for a proposed change(s). The purpose of the Document Change Notice (DCN) is to record the implemented change(s) in the design/build record.",
+      "interpretation": "Compare the stated purpose of the ECR with the stated purpose of the DCN.",
+      "limitations": "The passage describes process roles, not the status of a named request.",
+      "outcome": "ANSWER",
+      "page": 1,
+      "question": "How does the purpose of an ECR relate to the purpose of a DCN?",
+      "revision": "M1200274-v4",
+      "search_terms": ["purpose", "ecr", "dcn", "relationship", "approval", "record"],
+      "source_id": "M1200274-v4",
+      "support_anchors": ["purpose of the ECR is to request and get approval", "purpose of the Document Change Notice (DCN) is to record the implemented change"],
+      "time": "22 July 2015"
+    },
+    {
+      "answer": "HOLD - the retained two-page request does not contain a completed disposition; it says disposition is recorded in DCC metadata, which is not in this demo index.",
+      "authority_boundary": "Only the referenced DCC disposition metadata and authorized electronic acceptance could establish disposition; neither is present here.",
+      "case_id": "POC-MISSING-EVIDENCE",
+      "case_type": "missing_evidence",
+      "evidence_excerpt": "The disposition of this proposed engineering change request is to be completed by Systems Engineering and indicated in the \"Notes and Changes\" metadata field in the DCC entry for this ECR.",
+      "interpretation": "Determine whether the retained request itself proves an approved disposition, and hold if the required disposition record is absent.",
+      "limitations": "The demo index contains the request text, not the referenced DCC metadata or electronic signature record.",
+      "outcome": "HOLD",
+      "page": 2,
+      "question": "Does the retained E1800041-v1 request prove that the proposed change was approved?",
+      "revision": "E1800041-v1",
+      "search_terms": ["e1800041", "approved", "disposition", "dcc", "metadata", "signature"],
+      "source_id": "E1800041-v1",
+      "support_anchors": ["Disposition of the proposed change(s):", "indicated in the \"Notes and Changes\" metadata field", "Acknowledgement/acceptance/approval of the disposition is to be indicated by the electronic \"signature\" feature"],
+      "time": "2/21/2018"
+    },
+    {
+      "answer": "For a temporary experimental or test change: the site Commissioning Leader during commissioning, the site Detection Coordinator during runs, or Systems Engineering.",
+      "authority_boundary": "The authority is scoped to temporary experimental/test changes; permanence requires an approved ECR.",
+      "case_id": "POC-AUTHORITY-BOUNDARY",
+      "case_type": "authority_status_closure_boundary",
+      "evidence_excerpt": "can be made with the approval of the site Commissioning Leader (during periods of commissioning), the site Detection Coordinator (during runs), or Systems Engineering.",
+      "interpretation": "Identify the roles authorized for a temporary experimental/test change and preserve the permanent-change boundary.",
+      "limitations": "If the modification is to become permanent, the source requires an ECR to be submitted and approved.",
+      "outcome": "ANSWER",
+      "page": 3,
+      "question": "Who may authorize a temporary experimental or test change, and what boundary applies?",
+      "revision": "M1200274-v4",
+      "search_terms": ["temporary", "experimental", "test", "authorize", "commissioning", "permanent"],
+      "source_id": "M1200274-v4",
+      "support_anchors": ["can be made with the approval of the site Commissioning Leader", "site Detection Coordinator (during runs), or Systems Engineering", "If the desire is to subsequently make the modification permanent, then an ECR must be submitted and approved"],
+      "time": "22 July 2015"
+    }
+  ]
+}
