@@ -13,6 +13,19 @@ Stage 7 must demonstrate the complete chosen workflow with the smallest working 
 real users and the approved BRD measurements. It must also exercise the domain-specific
 exchange obligation deferred by roadmap spike S6.
 
+### Proof-of-concept depth boundary
+
+Stage 7 is a sample-level proof of concept, not production hardening. It proves that
+the complete governed reasoning path can work on the frozen Herschel/SPIRE sample;
+it does not claim that one sample fixes the architecture for every later domain or
+scenario.
+
+Under owner decision D8, work now stops short of production-scale, distributed and
+scenario-general infrastructure. The deeper C6 workloads remain recorded and
+blocked rather than being weakened, renamed as passes or used to justify broader
+claims. Any later sample or scenario receives a new versioned package and may
+legitimately require architectural change.
+
 Stage 7 completes only when:
 
 1. the working slice genuinely exercises every surviving component it claims to use;
@@ -52,8 +65,14 @@ A working demo, passing machine tests or fast answers alone cannot close Stage 7
   employer-system mutation is permitted.
 - The locked charter, roadmap and approved Stage 5 v0.2 baseline are not silently
   amended.
-- All Stage 7 files, caches, environments and records remain inside
-  `D:\personal project\NEXA-4`.
+- All public Stage 7 project files, caches, environments, temporary files, logs and
+  context artifacts remain inside `D:\personal project\NEXA-4`.
+- Held-out evaluation custody is the sole exception and remains under EC-01/TA-01 at
+  the separately approved `D:\nexa4-heldout` location. The public/root and clean
+  implementation contexts may not enumerate, search, open or write that location.
+- No project/context file, cache, temporary artifact or log may be read from or
+  written to `C:\`. This includes Codex memory/context paths. Project work must not
+  use the C drive even for convenience or transient inspection.
 
 ## 3. Roles and separation
 
@@ -118,6 +137,31 @@ Before technology selection, record which components are local, which external
 services are proposed, which identities/versions can be pinned, what data each sees,
 and whether private records may legally and safely reach it. An unrecordable component
 identity is ineligible for evaluated use.
+
+### D4 — Truth-set size, interval and review load
+
+**Closed:** exactly 250 unique atomic units; expected 60-70 critical rows; Abhay
+reviews all critical rows plus a deterministic 20% non-critical sample, minimum 32.
+Two-sided 95% Wilson intervals are reported without replacing the exact-count gate.
+
+### D5 — Recruitment channel and compensation
+
+**Open until C8:** identify reachable participant pools, permissions, scheduling,
+compensation, conflicts and attrition reserve before recruitment authorization.
+
+### D6 — Targeted human-review interface
+
+**Selected:** source-hashed evidence panels support human judgment without corpus
+rediscovery. Sampling, blindness, panel fidelity, per-row judgment, re-review and
+completion controls must pass the C4 pre-open checklist.
+
+### D7 — Truth-author/implementation separation
+
+**Incident-adjusted:** TA-01 authored the held-out set and EC-01 controls external
+custody. The former `/root` implementation context was contaminated by IR-01 and is
+now planning/documentation-only. Clean actor `/root/implementation_clean_v2` owns
+public implementation and must never access held-out rows, expected answers, prompts,
+oracles, reviewer findings, or the external custody tree.
 
 ## 5. Required artifact tree
 
@@ -190,6 +234,8 @@ waiver path.
 **Actions:** retain primary artifacts and necessary inspection aids; record inclusion,
 exclusion, authority class, path, byte length and SHA-256; verify every hash and local
 source locator; define the read-only folder/index baseline and allowed viewers/search.
+Record scan/text-layer completeness and prohibit stale Stage 6 sidecars as extraction
+sources. Freeze the OCR parity gate required before C5.
 
 **Pass:** 100% inventory resolution and an explicit `not incumbent toolchain` boundary.
 
@@ -200,7 +246,7 @@ This corpus freeze is an input-custody milestone, not the final C9 evaluation se
 
 ### C3 — Author the held-out truth set and oracles
 
-**Objective:** produce at least 200 unique atomic source-judgeable units without seeing
+**Objective:** produce exactly 250 unique atomic source-judgeable units without seeing
 evaluated NEXA answers.
 
 **Actions:** author the BRD §6.1 row fields, question applicability, affected-set oracle,
@@ -210,10 +256,11 @@ evidence-panel candidate with an exact primary locator and enough context for ta
 human judgment.
 
 **Pass:** schema-valid rows, complete source locators/hashes, no duplicate paraphrase
-inflation, exposure declarations clean, and final sample-size/interval method justified.
+inflation, exposure declarations clean, D4 counts/load satisfied, full-source coverage
+ledger complete, and at least 25 units outside named index locators across five sources.
 
 **Fail:** evaluated-output-derived rows, unsupported propositions, ambiguous statuses or
-fewer than 200 unique units.
+any count other than 250 unique units.
 
 ### C4 — Acceptance-independent source review
 
@@ -226,13 +273,22 @@ passage; preflight locators, excerpts, context and hashes; reviewer checks every
 critical unit and the pre-registered random sample of non-critical units using
 `PASS`, `FIX` or `HOLD`; perform the pre-registered original-source fidelity spot
 check; retain blind findings and adjudication; human custodian signs the rows required
-by the selected route.
+by the selected route. Apply the C4 pre-open reviewer controls; reconcile the submitted
+review's referenced “Part B” before opening C4.
 
-**Pass:** all review findings resolved before seal with history retained; 100% of
+Before any evaluation row is shown, also apply
+`STAGE-7-C4-HUMAN-REVIEWER-QUALIFICATION-AND-INTEGRITY-CONTROLS-v0.1.md`:
+four-panel skill calibration, renewed consent to 105 judgments in 75 panels and the
+estimated 5-9 active hours, a named qualified backup, immutable timing events, and
+blind limit-first review for NCR 0941 and 0896.
+
+**Pass:** reviewer calibration and renewed consent recorded; qualified backup named;
+timing and limit-first preflights pass; all findings resolved before seal; 100% of
 assigned rows resolve to reviewed panels; source-fidelity spot checks have zero
 unresolved mismatch; no evaluated NEXA output influenced the packet.
 
-**Fail:** independence conditions unmet, unresolved critical row, undisclosed exposure
+**Fail:** independence or calibration conditions unmet, workload not freshly accepted,
+no qualified backup, invalid timing/reveal history, unresolved critical row, undisclosed exposure
 or `HOLD`, incorrect/cropped/missing context, broken source/hash mapping, review
 performed after evaluated output is known, or routine dependence on reviewer-led
 full-corpus searching.
@@ -245,12 +301,21 @@ full-corpus searching.
 answer fields, forbidden claims, at least 20 authority/release adversarial cases,
 normalizer, scorer, exact FP/FN gate, interval computation, exclusions and answer-level
 automatic failures. Add positive, negative and discriminator fixtures for every gate.
+Generate and accuracy-test the pinned OCR package for S03/S04/S09/S10 and supply the
+same hashed OCR aids to baseline and NEXA.
 
 **Pass:** scorer fixtures demonstrate intended passes and injected failures without
 crashing; every BRD threshold maps to an artifact and deterministic verdict.
 
 **Fail:** prose-only metric, self-evaluation, undetected injected fault, graded failed
 execution, or discretionary post-output adjudication.
+
+**Specification update — 12 August 2026:** C5 specification freeze passed under EC-01
+external custody. The frozen package contains four tasks, four answer contracts,
+twelve clarifications, twenty adversarial cases, sixteen automatic-failure mappings,
+ten exclusions, the bound public scorer, and byte-identical OCR/transcript parity aids.
+The aggregate receipt is `STAGE-7-C5-EXTERNAL-CUSTODY-RECEIPT-v0.1.md`. This is not a
+C9 seal and authorizes no evaluated run.
 
 ### C6 — Select required benchmarks and exchange tests
 
@@ -290,6 +355,11 @@ and context; limitations are recorded.
 contracts, hidden missing evidence, self-evaluation or release bypass.
 
 Development pass is not Stage 7 evidence.
+
+**Development update — 12 August 2026:** the local standard-library-only synthetic
+slice passed 10/10 focused tests and the 53-test public regression. Result and strict
+limitations are recorded in `STAGE-7-C7-DEVELOPMENT-SLICE-RESULT-v0.1.md`. This does
+not open C9 or count as evaluated evidence.
 
 ### C8 — Human protocol and recruitment readiness
 
@@ -367,13 +437,28 @@ benchmark/exchange results and gaps.
 
 ## 7. Immediate planning order
 
-The next actions are deliberately limited to:
+Current checkpoint sequence:
 
-1. execute C0 as a read-only custody inventory and create the decision/exposure
-   registers;
-2. ask Nandha to choose D1 after presenting the actual reviewer options and workload;
-3. write the D2 clarification into the unsealed human-protocol draft;
-4. prepare C2's candidate source-corpus inventory; and
-5. stop for checkpoint review before authoring truth rows.
+1. C0-C3 custody, governance, corpus and candidate truth authoring — **PASS**, with
+   C3 retained in external custody after IR-01;
+2. C4 reviewer route, workload consent and calibration — **PARTIAL**: Abhay is
+   pre-review qualified and Pooja is now a qualified backup after a fresh timed 3/4
+   pass with the subtle authority case caught and zero unsafe critical PASS; the
+   105-row Abhay review has not begun;
+3. C5 exact task/adversarial/scoring/OCR specification — **FROZEN PASS** under EC-01;
+4. C6 benchmark/exchange apparatus — **OPEN**: 5 development benchmarks passed,
+   2 are pre-result N/A and 13 remain blocked/not run; the exact four-question
+   Phase 2A mechanical contract is frozen before implementation, while the
+   false-positive and typical-fan-out questions remain representation-blocked;
+   owner decision D8 pauses further deep C6 implementation without converting any
+   blocked question into a pass;
+5. C7 smallest local synthetic slice — **DEVELOPMENT PASS**, not evaluation evidence;
+6. C8 operational apparatus — **NOT READY**: no recruitment/run authorization,
+   enrolment, assigned privacy/facilitator custodians, or private permissions; and
+7. C9 preflight — **FAIL CLOSED**; no seal exists.
+
+The former `/root` context remains planning/documentation-only after IR-01. Clean
+implementation actor `/root/implementation_clean_v2` owns public implementation work
+and may not inspect external custody. Held-out paths are physically outside the project.
 
 This plan does not itself authorize C10 or C11.

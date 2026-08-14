@@ -1,0 +1,10 @@
+{
+  "status": "C4 CLOSED",
+  "fresh_workload_consent": true,
+  "calibration_passed": true,
+  "backup_reviewer": "POOJA",
+  "backup_reviewer_qualification": "QUALIFIED_TIMED_PASS_3_OF_4",
+  "evaluation_execution_authorized": false,
+  "fixture_scope": "public interface preflight only",
+  "calibration_note": "Abhay substantive 4/4 with historical chat/timing exception; Pooja fresh timed qualification PASS 3/4, subtle authority caught, zero unsafe critical PASS"
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa-stage7-truth-unit-v0.1",
+  "title": "NEXA Stage 7 atomic semantic truth unit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "row_id",
+    "proposition_key",
+    "unit_type",
+    "subject",
+    "predicate",
+    "object_or_value",
+    "applicability",
+    "valid_time",
+    "known_at_time",
+    "expected_polarity_status",
+    "criticality",
+    "critical_gate_tags",
+    "evidence",
+    "question_task_applicability",
+    "permitted_normalized_aliases",
+    "author_id",
+    "adjudication_note"
+  ],
+  "properties": {
+    "row_id": {
+      "type": "string",
+      "pattern": "^T[0-9]{4,}$"
+    },
+    "proposition_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical subject-predicate-object/status-time-scope identity used to reject duplicate paraphrases."
+    },
+    "unit_type": {
+      "enum": [
+        "fact",
+        "relationship",
+        "qualified_status",
+        "missing_evidence",
+        "contradiction_dispute"
+      ]
+    },
+    "subject": { "type": "string", "minLength": 1 },
+    "predicate": { "type": "string", "minLength": 1 },
+    "object_or_value": { "type": ["string", "number", "boolean", "null"] },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "configuration", "model", "scope_note"],
+      "properties": {
+        "project": { "const": "Herschel/SPIRE" },
+        "configuration": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "scope_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "valid_time": { "$ref": "#/$defs/time_qualifier" },
+    "known_at_time": { "$ref": "#/$defs/time_qualifier" },
+    "expected_polarity_status": {
+      "enum": [
+        "affirmed",
+        "negated",
+        "proposed",
+        "open",
+        "released",
+        "tested",
+        "blocked",
+        "non_blocking",
+        "superseded",
+        "missing",
+        "not_found_in_frozen_corpus",
+        "undetermined",
+        "hold",
+        "disputed",
+        "not_applicable"
+      ]
+    },
+    "criticality": { "enum": ["critical", "non_critical"] },
+    "critical_gate_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "authority",
+          "release",
+          "closure",
+          "safety",
+          "missing_evidence",
+          "hidden_blocker"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/evidence_reference" }
+    },
+    "question_task_applicability": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "permitted_normalized_aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "author_id": { "type": "string", "minLength": 1 },
+    "authoring_timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_status": {
+      "enum": ["not_assigned", "pass", "fix", "hold", "adjudicated"]
+    },
+    "review_panel_id": {
+      "type": ["string", "null"]
+    },
+    "adjudication_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "time_qualifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "precision", "basis"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "precision": {
+          "enum": ["instant", "day", "month", "year", "interval", "not_established", "not_applicable"]
+        },
+        "basis": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_sha256", "locator", "evidence_role"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^(S|X)[0-9]{2}$" },
+        "source_sha256": { "type": "string", "pattern": "^[A-F0-9]{64}$" },
+        "locator": { "type": "string", "minLength": 1 },
+        "evidence_role": {
+          "enum": ["direct", "context", "contradictory", "search_scope", "authority_boundary"]
+        }
+      }
+    }
+  }
+}

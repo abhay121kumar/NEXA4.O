@@ -1,0 +1,23 @@
+{
+  "registry_version": "0.1",
+  "status": "frozen-before-first-truth-row",
+  "task_ids": [
+    {
+      "id": "TASK-1-ISSUE-INTERPRETATION",
+      "label": "Issue interpretation"
+    },
+    {
+      "id": "TASK-2-HISTORICAL-RECONSTRUCTION",
+      "label": "Historical reconstruction"
+    },
+    {
+      "id": "TASK-3-BOUNDED-IMPACT-EVIDENCE",
+      "label": "Bounded impact and evidence"
+    },
+    {
+      "id": "TASK-4-CLOSURE-AUTHORITY-RELEASE",
+      "label": "Closure, authority and release readiness"
+    }
+  ],
+  "change_rule": "A new ID or renamed ID requires a versioned registry and schema amendment before any affected truth row is authored. After C9, it requires a new evaluation package and seal."
+}

@@ -1,0 +1,48 @@
+{
+  "registry_version": "0.2",
+  "status": "DEVELOPMENT-V0.2-RECONCILED-C6-NOT-PASSED",
+  "threshold_registry": {
+    "path": "experiments/stage7/benchmarks/applicability-v0.1.json",
+    "bytes": 6855,
+    "sha256": "DFC80BED96422EB388323D5CD042DA6A5B897960BDCEC907CFCFD3E02BED950A",
+    "role": "immutable preregistration and threshold source"
+  },
+  "result_manifest": {
+    "path": "experiments/stage7/benchmarks/runs/development-v0.2/run-manifest.json",
+    "bytes": 8196,
+    "sha256": "E5AB96668E1FC60CDB93956720887E0EC16324F06EB8785F95B4478C5185C4A7",
+    "role": "current development run-state and verdict source"
+  },
+  "summary": {
+    "total": 20,
+    "run": 5,
+    "pass": 5,
+    "fail": 0,
+    "not_applicable": 2,
+    "blocked_not_run": 13,
+    "c6_pass": false
+  },
+  "questions": [
+    {"question_id":"Q-SCALE-CONFIG","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-FANOUT","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-MISSED-IMPACT","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-FALSE-POSITIVE","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-TRAVERSAL-LATENCY","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-INVALIDATION","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-REEVALUATION-COST","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-RECOVERY-TIME","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-GROWTH","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-CONCURRENT-APPEND","run_state":"NOT_APPLICABLE","verdict":null,"scope_note":"Current architecture is a single-process, single-writer SQLite development store; no multi-writer append claim is made."},
+    {"question_id":"Q-CONFLICT-BEHAVIOR","run_state":"RUN","verdict":"PASS","scope_note":"Covers exactly two barrier-synchronized threads making incompatible proposals in one process against one single-writer SQLite store. It proves explicit stale-base conflict handling for that bounded case only; it does not prove concurrent multi-writer, distributed, partition or throughput behaviour."},
+    {"question_id":"Q-BITEMPORAL-LATENCY","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-HISTORY-COST","run_state":"RUN","verdict":"PASS"},
+    {"question_id":"Q-CAPABILITY-ISOLATION","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-DETERMINISTIC-REPLAY","run_state":"RUN","verdict":"PASS"},
+    {"question_id":"Q-EVALUATOR-INDEPENDENCE","run_state":"RUN","verdict":"PASS"},
+    {"question_id":"Q-WORKSPACE-DELTA","run_state":"NOT_APPLICABLE","verdict":null},
+    {"question_id":"Q-DUPLICATE-DELIVERY","run_state":"BLOCKED_NOT_RUN","verdict":null},
+    {"question_id":"Q-ISSUED-REPRODUCIBILITY","run_state":"RUN","verdict":"PASS"},
+    {"question_id":"Q-AUDIT-EXPORT","run_state":"BLOCKED_NOT_RUN","verdict":null}
+  ],
+  "c9_rule": "C9 must validate this registry against both bound source files; applicability-v0.1 alone is not a current result-state source."
+}

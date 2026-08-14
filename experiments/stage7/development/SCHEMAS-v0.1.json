@@ -1,0 +1,24 @@
+{
+  "schema_bundle_version": "0.1",
+  "status": "FROZEN-DEVELOPMENT-ONLY",
+  "source_record": {
+    "required": ["source_id", "identity", "media_type", "byte_length", "sha256", "locators", "unsupported_features", "lossy_features"],
+    "additional_properties": false
+  },
+  "governed_record": {
+    "required": ["sequence", "record_id", "event_id", "kind", "actor_id", "producer_id", "valid_time_utc", "known_at_utc", "payload", "previous_hash", "record_hash"],
+    "append_only": true,
+    "additional_properties": false
+  },
+  "answer": {
+    "schema_version": "stage7-development-answer-v0.1",
+    "required": ["development_only", "summary", "claims", "evidence_cards", "impact", "material_limit"],
+    "evidence_card_required": ["source_id", "source_sha256", "locator", "excerpt", "material_limit", "full_source_drill_down"]
+  },
+  "audit_export": {
+    "schema_version": "stage7-development-audit-v0.1",
+    "canonicalization": "UTF-8 JSON; keys sorted; separators comma/colon; no ASCII escaping",
+    "hash": "uppercase SHA-256",
+    "chain": "record_hash covers sequence, previous_hash and canonical record body"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PRE-REGISTERED FOR PUBLIC PREFLIGHT ONLY - C4 CLOSED",
+  "policy_id": "stage7-c4-timing-flags-v0.1",
+  "frozen_at_utc": "2026-08-12T00:00:00Z",
+  "rapid_active_seconds_below": 30.0,
+  "uniform_window_size": 5,
+  "uniform_range_seconds_at_most": 2.0,
+  "notes": [
+    "Flags require documented review and are not automatic pass or fail rules.",
+    "Thresholds must not be changed after reviewer timing is observed.",
+    "This fixture contains no reviewer answer, truth content, expected answer, or evaluated output."
+  ]
+}

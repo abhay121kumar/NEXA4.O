@@ -1,0 +1,44 @@
+{
+  "schema_version": "stage7-c6-phase2a-contract-seal-v0.1",
+  "status": "FROZEN_PRE_IMPLEMENTATION",
+  "sealed_date": "2026-08-12",
+  "evaluated_output_used": false,
+  "implementation_started_under_contract": false,
+  "measured_run_started": false,
+  "questions": [
+    "Q-FANOUT",
+    "Q-MISSED-IMPACT",
+    "Q-INVALIDATION",
+    "Q-REEVALUATION-COST"
+  ],
+  "bound_files": [
+    {
+      "path": "docs/strategy/STAGE-7-C6-PHASE-2A-MECHANICAL-BENCHMARK-CONTRACT-v0.1.md",
+      "bytes": 9711,
+      "sha256": "A4CB67DB350841DF6CE916FDA4111599B562B3EFED954FF5A25EC596E71B2E1D"
+    },
+    {
+      "path": "docs/architecture/stage-5/v0.2/BENCHMARK-QUESTION-LIST-v0.2.md",
+      "bytes": 13533,
+      "sha256": "F040D41C8E07DAC77E481C388033F528521650C89948826174457FE43890BE9D"
+    },
+    {
+      "path": "experiments/stage7/benchmarks/applicability-v0.1.json",
+      "bytes": 6855,
+      "sha256": "DFC80BED96422EB388323D5CD042DA6A5B897960BDCEC907CFCFD3E02BED950A"
+    }
+  ],
+  "excluded_representation_dependent_questions": [
+    "Q-FALSE-POSITIVE",
+    "Q-TRAVERSAL-LATENCY"
+  ],
+  "authorization": {
+    "public_component_implementation_from_this_contract": true,
+    "diagnostic_runs_may_emit_benchmark_verdict": false,
+    "measured_run_requires_second_pre_run_manifest": true,
+    "held_out_access": false,
+    "evaluated_execution": false,
+    "c6_pass": false,
+    "c9_seal": false
+  }
+}

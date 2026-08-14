@@ -1,0 +1,1 @@
+{"scenario":"rounding-boundary","cases":[{"denominator":199,"allowed":1},{"denominator":200,"allowed":2}]}

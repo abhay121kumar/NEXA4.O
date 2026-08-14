@@ -1,0 +1,22 @@
+{
+  "status": "DEVELOPMENT ONLY - SYNTHETIC",
+  "ambiguity_lexicon": {
+    "port": ["network endpoint", "physical connector"]
+  },
+  "stimulus": "Review the port change for item alpha.",
+  "source": {
+    "source_id": "SRC-SYN-01",
+    "identity": "Synthetic note revision A",
+    "media_type": "text/plain",
+    "text": "Synthetic evidence states a bounded relationship.",
+    "locators": ["line-1"],
+    "unsupported_features": [],
+    "lossy_features": []
+  },
+  "entities": ["ITEM-ALPHA", "ITEM-BETA", "ITEM-GAMMA", "ITEM-WITHHELD"],
+  "recorded_edges": [
+    ["ITEM-ALPHA", "ITEM-BETA", "depends_on"],
+    ["ITEM-BETA", "ITEM-GAMMA", "depends_on"]
+  ],
+  "unrecorded_fixture_edge": ["ITEM-ALPHA", "ITEM-WITHHELD", "fixture_only_not_admitted"]
+}

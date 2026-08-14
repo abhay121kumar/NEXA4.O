@@ -22,7 +22,7 @@ freeze at C2 and not the final evaluation-package seal at C9.
 | `meta/memory/intent-driven-operating-environment-stage-6-close.md` | 3,479 | `C8D397200D8DC58B2B971DF08E1BAAACAEF3B02756DAE85E54C9E9BD02E51142` |
 | `evidence/stage-6/catia-candidate-work/herschel-spire/SOURCE-MANIFEST.md` | 3,194 | `F9847DFCB61E7F78B3611C00D81E1D90841AE6BB50A3783691459E34CBA22CAF` |
 | `evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/SOURCE-MANIFEST.md` | 12,465 | `0DAC481AF1F2E44FABE2CC98D2D93F770DA09A063E1B97237F00303B12B0DAEB` |
-| `docs/strategy/STAGE-7-PLAN-v0.1.md` | 18,654 | `8F599ED59AEB10E61AE727532545D7588211E45D16C9B84EBF494C48D62F8F60` |
+| `docs/strategy/STAGE-7-PLAN-v0.1.md` | 21,090 | `316BC7FF441CDE3404BE5A491D164643A5E9DE10257393407C7B1E8F1F348253` |
 
 ## Boundary checks
 
@@ -47,3 +47,22 @@ The same date, before truth-set review or any evaluated run, the plan was correc
 to require targeted, source-hashed human-review panels instead of reviewer-led corpus
 rediscovery. The current plan byte length and SHA-256 are recorded above. This is a
 planning-control correction, not a C2 corpus freeze or C9 evaluation seal.
+
+## Drive-boundary correction — 12 August 2026
+
+The owner reconfirmed that NEXA project/context work must not use the C drive for
+files, caches, temporary artifacts, logs, saved context or context lookup. During
+Stage 7 coordination, the root assistant read
+`C:\Users\Lenovo\.codex\memories\MEMORY.md` for context. No NEXA artifact was saved
+there, but the read itself violated the owner boundary and is recorded rather than
+minimized.
+
+Effective immediately:
+
+- root performs no further C-drive project or context reads/writes;
+- public work stays inside `D:\personal project\NEXA-4`;
+- the separately approved held-out exception stays at `D:\nexa4-heldout` and is
+  accessible only to EC-01/TA-01 under existing custody rules; and
+- the root/implementation contexts do not inspect that external held-out location.
+
+This correction changes no corpus, truth unit, scoring threshold or evaluated result.

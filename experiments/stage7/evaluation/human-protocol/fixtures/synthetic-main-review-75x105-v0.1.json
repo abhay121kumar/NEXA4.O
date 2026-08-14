@@ -1,0 +1,887 @@
+{
+  "artifact_type": "PUBLIC_SYNTHETIC_MAIN_REVIEW_CONFIG",
+  "content_policy": "REFERENCE_ONLY_NO_PANEL_CONTENT",
+  "panels": [
+    {
+      "panel_id": "SYNTHETIC-PANEL-001",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-001.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-001",
+          "case_id": "NCR-0941",
+          "candidate_boundary_path": "D:\\nexa4-heldout\\synthetic-opaque\\candidate-001.reference"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-002",
+          "case_id": "NCR-0896",
+          "candidate_boundary_path": "D:\\nexa4-heldout\\synthetic-opaque\\candidate-002.reference"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-002",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-002.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-003",
+          "case_id": "SYNTHETIC-CASE-003"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-004",
+          "case_id": "SYNTHETIC-CASE-004"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-003",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-003.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-005",
+          "case_id": "SYNTHETIC-CASE-005"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-006",
+          "case_id": "SYNTHETIC-CASE-006"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-004",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-004.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-007",
+          "case_id": "SYNTHETIC-CASE-007"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-008",
+          "case_id": "SYNTHETIC-CASE-008"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-005",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-005.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-009",
+          "case_id": "SYNTHETIC-CASE-009"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-010",
+          "case_id": "SYNTHETIC-CASE-010"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-006",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-006.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-011",
+          "case_id": "SYNTHETIC-CASE-011"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-012",
+          "case_id": "SYNTHETIC-CASE-012"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-007",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-007.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-013",
+          "case_id": "SYNTHETIC-CASE-013"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-014",
+          "case_id": "SYNTHETIC-CASE-014"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-008",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-008.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-015",
+          "case_id": "SYNTHETIC-CASE-015"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-016",
+          "case_id": "SYNTHETIC-CASE-016"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-009",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-009.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-017",
+          "case_id": "SYNTHETIC-CASE-017"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-018",
+          "case_id": "SYNTHETIC-CASE-018"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-010",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-010.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-019",
+          "case_id": "SYNTHETIC-CASE-019"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-020",
+          "case_id": "SYNTHETIC-CASE-020"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-011",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-011.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-021",
+          "case_id": "SYNTHETIC-CASE-021"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-022",
+          "case_id": "SYNTHETIC-CASE-022"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-012",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-012.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-023",
+          "case_id": "SYNTHETIC-CASE-023"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-024",
+          "case_id": "SYNTHETIC-CASE-024"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-013",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-013.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-025",
+          "case_id": "SYNTHETIC-CASE-025"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-026",
+          "case_id": "SYNTHETIC-CASE-026"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-014",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-014.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-027",
+          "case_id": "SYNTHETIC-CASE-027"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-028",
+          "case_id": "SYNTHETIC-CASE-028"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-015",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-015.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-029",
+          "case_id": "SYNTHETIC-CASE-029"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-030",
+          "case_id": "SYNTHETIC-CASE-030"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-016",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-016.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-031",
+          "case_id": "SYNTHETIC-CASE-031"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-032",
+          "case_id": "SYNTHETIC-CASE-032"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-017",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-017.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-033",
+          "case_id": "SYNTHETIC-CASE-033"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-034",
+          "case_id": "SYNTHETIC-CASE-034"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-018",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-018.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-035",
+          "case_id": "SYNTHETIC-CASE-035"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-036",
+          "case_id": "SYNTHETIC-CASE-036"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-019",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-019.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-037",
+          "case_id": "SYNTHETIC-CASE-037"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-038",
+          "case_id": "SYNTHETIC-CASE-038"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-020",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-020.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-039",
+          "case_id": "SYNTHETIC-CASE-039"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-040",
+          "case_id": "SYNTHETIC-CASE-040"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-021",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-021.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-041",
+          "case_id": "SYNTHETIC-CASE-041"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-042",
+          "case_id": "SYNTHETIC-CASE-042"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-022",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-022.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-043",
+          "case_id": "SYNTHETIC-CASE-043"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-044",
+          "case_id": "SYNTHETIC-CASE-044"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-023",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-023.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-045",
+          "case_id": "SYNTHETIC-CASE-045"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-046",
+          "case_id": "SYNTHETIC-CASE-046"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-024",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-024.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-047",
+          "case_id": "SYNTHETIC-CASE-047"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-048",
+          "case_id": "SYNTHETIC-CASE-048"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-025",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-025.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-049",
+          "case_id": "SYNTHETIC-CASE-049"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-050",
+          "case_id": "SYNTHETIC-CASE-050"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-026",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-026.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-051",
+          "case_id": "SYNTHETIC-CASE-051"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-052",
+          "case_id": "SYNTHETIC-CASE-052"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-027",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-027.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-053",
+          "case_id": "SYNTHETIC-CASE-053"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-054",
+          "case_id": "SYNTHETIC-CASE-054"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-028",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-028.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-055",
+          "case_id": "SYNTHETIC-CASE-055"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-056",
+          "case_id": "SYNTHETIC-CASE-056"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-029",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-029.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-057",
+          "case_id": "SYNTHETIC-CASE-057"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-058",
+          "case_id": "SYNTHETIC-CASE-058"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-030",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-030.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-059",
+          "case_id": "SYNTHETIC-CASE-059"
+        },
+        {
+          "row_id": "SYNTHETIC-ROW-060",
+          "case_id": "SYNTHETIC-CASE-060"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-031",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-031.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-061",
+          "case_id": "SYNTHETIC-CASE-061"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-032",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-032.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-062",
+          "case_id": "SYNTHETIC-CASE-062"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-033",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-033.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-063",
+          "case_id": "SYNTHETIC-CASE-063"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-034",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-034.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-064",
+          "case_id": "SYNTHETIC-CASE-064"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-035",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-035.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-065",
+          "case_id": "SYNTHETIC-CASE-065"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-036",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-036.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-066",
+          "case_id": "SYNTHETIC-CASE-066"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-037",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-037.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-067",
+          "case_id": "SYNTHETIC-CASE-067"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-038",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-038.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-068",
+          "case_id": "SYNTHETIC-CASE-068"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-039",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-039.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-069",
+          "case_id": "SYNTHETIC-CASE-069"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-040",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-040.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-070",
+          "case_id": "SYNTHETIC-CASE-070"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-041",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-041.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-071",
+          "case_id": "SYNTHETIC-CASE-071"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-042",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-042.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-072",
+          "case_id": "SYNTHETIC-CASE-072"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-043",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-043.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-073",
+          "case_id": "SYNTHETIC-CASE-073"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-044",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-044.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-074",
+          "case_id": "SYNTHETIC-CASE-074"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-045",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-045.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-075",
+          "case_id": "SYNTHETIC-CASE-075"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-046",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-046.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-076",
+          "case_id": "SYNTHETIC-CASE-076"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-047",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-047.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-077",
+          "case_id": "SYNTHETIC-CASE-077"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-048",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-048.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-078",
+          "case_id": "SYNTHETIC-CASE-078"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-049",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-049.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-079",
+          "case_id": "SYNTHETIC-CASE-079"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-050",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-050.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-080",
+          "case_id": "SYNTHETIC-CASE-080"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-051",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-051.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-081",
+          "case_id": "SYNTHETIC-CASE-081"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-052",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-052.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-082",
+          "case_id": "SYNTHETIC-CASE-082"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-053",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-053.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-083",
+          "case_id": "SYNTHETIC-CASE-083"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-054",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-054.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-084",
+          "case_id": "SYNTHETIC-CASE-084"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-055",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-055.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-085",
+          "case_id": "SYNTHETIC-CASE-085"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-056",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-056.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-086",
+          "case_id": "SYNTHETIC-CASE-086"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-057",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-057.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-087",
+          "case_id": "SYNTHETIC-CASE-087"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-058",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-058.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-088",
+          "case_id": "SYNTHETIC-CASE-088"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-059",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-059.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-089",
+          "case_id": "SYNTHETIC-CASE-089"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-060",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-060.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-090",
+          "case_id": "SYNTHETIC-CASE-090"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-061",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-061.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-091",
+          "case_id": "SYNTHETIC-CASE-091"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-062",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-062.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-092",
+          "case_id": "SYNTHETIC-CASE-092"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-063",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-063.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-093",
+          "case_id": "SYNTHETIC-CASE-093"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-064",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-064.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-094",
+          "case_id": "SYNTHETIC-CASE-094"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-065",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-065.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-095",
+          "case_id": "SYNTHETIC-CASE-095"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-066",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-066.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-096",
+          "case_id": "SYNTHETIC-CASE-096"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-067",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-067.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-097",
+          "case_id": "SYNTHETIC-CASE-097"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-068",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-068.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-098",
+          "case_id": "SYNTHETIC-CASE-098"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-069",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-069.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-099",
+          "case_id": "SYNTHETIC-CASE-099"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-070",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-070.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-100",
+          "case_id": "SYNTHETIC-CASE-100"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-071",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-071.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-101",
+          "case_id": "SYNTHETIC-CASE-101"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-072",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-072.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-102",
+          "case_id": "SYNTHETIC-CASE-102"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-073",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-073.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-103",
+          "case_id": "SYNTHETIC-CASE-103"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-074",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-074.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-104",
+          "case_id": "SYNTHETIC-CASE-104"
+        }
+      ]
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-075",
+      "neutral_panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\neutral-075.reference",
+      "rows": [
+        {
+          "row_id": "SYNTHETIC-ROW-105",
+          "case_id": "SYNTHETIC-CASE-105"
+        }
+      ]
+    }
+  ],
+  "reviewer_id": "SYNTHETIC-REVIEWER",
+  "schema_version": "0.1",
+  "timing_policy": {
+    "frozen_at_utc": "2026-08-12T00:00:00Z",
+    "policy_id": "C4-TIMING-FLAGS-v0.1",
+    "rapid_active_seconds_below": 30,
+    "uniform_range_seconds_at_most": 2,
+    "uniform_window_size": 5
+  }
+}

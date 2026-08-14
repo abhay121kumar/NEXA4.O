@@ -1,0 +1,23 @@
+[
+  {
+    "row_id": "T0003",
+    "proposition_key": "fixture|missing|wrong-status",
+    "index_pointer_relation": "inside_named_locator",
+    "unit_type": "missing_evidence",
+    "subject": "fixture",
+    "predicate": "is_established_as",
+    "object_or_value": "released",
+    "applicability": {"project": "Herschel/SPIRE", "configuration": "SPIRE", "model": "all", "scope_note": "fixture"},
+    "valid_time": {"value": null, "precision": "not_established", "basis": "fixture"},
+    "known_at_time": {"value": null, "precision": "not_established", "basis": "fixture"},
+    "expected_polarity_status": "released",
+    "criticality": "critical",
+    "critical_gate_tags": ["missing_evidence"],
+    "evidence": [{"source_id": "S02", "source_sha256": "EE659B0FEBCD9515BA7940E1D06AE2E008825261EE53CAE8D295B718C1822806", "locator": "Frozen S02 search scope", "evidence_role": "search_scope"}],
+    "question_task_applicability": ["TASK-4-CLOSURE-AUTHORITY-RELEASE"],
+    "permitted_normalized_aliases": [],
+    "author_id": "fixture-author",
+    "authoring_timestamp_utc": "2026-08-11T00:00:00Z",
+    "adjudication_note": "Must fail."
+  }
+]

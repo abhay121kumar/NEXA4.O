@@ -1,0 +1,12 @@
+{
+  "kind":"exchange",
+  "attachments":[
+    {"attachment_id":"ATT-PDF","format":"PDF","admitted_base64":"JVBERi1zeW50aGV0aWMtcHVibGlj","exported_base64":"JVBERi1zeW50aGV0aWMtcHVibGlj","declared_bytes":21,"declared_sha256":"13052EE76B8F8897A1142C222DE9D738763A8520933CAFCA0AF6E74499CB05CD","page_count":1,"unsupported_features":[],"lossy_features":[]},
+    {"attachment_id":"ATT-CFB","format":"CFB","admitted_base64":"0M8R4KGxGuFzeW50aGV0aWMtcHVibGlj","exported_base64":"0M8R4KGxGuFzeW50aGV0aWMtcHVibGlj","declared_bytes":24,"declared_sha256":"A733EF0D2C9062695C6D3DA094A710D6E45961EB476C2CA6D0E8E6452B91EF8E","sheet_inventory":["SYNTHETIC-SHEET"],"unsupported_features":["synthetic-macro-not-executed"],"lossy_features":["synthetic-derived-view-omits-formatting"]}
+  ],
+  "normalized_exports":[
+    {"export_id":"NORM-JSON","format":"JSON","required_fields":["schema_version","stable_id","value","unsupported","lossy"],"records":[{"schema_version":"0.1","stable_id":"SYN-1","value":null,"unsupported":[],"lossy":[]}],"first_bytes_base64":"bm9ybWFsaXplZC1wdWJsaWM=","second_bytes_base64":"bm9ybWFsaXplZC1wdWJsaWM="},
+    {"export_id":"NORM-CSV","format":"CSV","required_fields":["schema_version","stable_id","value","unsupported","lossy"],"records":[{"schema_version":"0.1","stable_id":"SYN-2","value":"synthetic","unsupported":[],"lossy":[]}],"first_bytes_base64":"bm9ybWFsaXplZC1wdWJsaWM=","second_bytes_base64":"bm9ybWFsaXplZC1wdWJsaWM="}
+  ],
+  "audit_packet":{"artifacts":[{"ref_id":"AUDIT-1","bytes_base64":"YXVkaXQtcHVibGlj","sha256":"6CEA4B49BEA827877D77CA1B3A60113B6F7E54892F73CC7D974CF26510D393F0"}],"references":[{"ref_id":"AUDIT-1","expected_sha256":"6CEA4B49BEA827877D77CA1B3A60113B6F7E54892F73CC7D974CF26510D393F0"}]}
+}

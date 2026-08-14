@@ -1,0 +1,1 @@
+{"scenario":"mutate exchange-positive with round-trip mismatch, normalized required-field drop, or broken audit reference","expected_pass":false}

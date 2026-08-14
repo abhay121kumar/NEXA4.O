@@ -1,0 +1,35 @@
+{
+  "artifact_type": "PUBLIC_REFERENCE_ONLY_CALIBRATION_CONFIG",
+  "content_policy": "REFERENCE_ONLY_NO_PANEL_CONTENT_OR_KEY",
+  "fresh_workload_consent": true,
+  "panels": [
+    {
+      "panel_id": "PJTCAL-01",
+      "panel_path": "D:\\nexa4-heldout\\stage7\\c4-pooja-timed-calibration-v0.2-ta01\\reviewer-packet\\panels\\PJTCAL-01-POOJA-TIMED-CALIBRATION-ONLY.pdf"
+    },
+    {
+      "panel_id": "PJTCAL-02",
+      "panel_path": "D:\\nexa4-heldout\\stage7\\c4-pooja-timed-calibration-v0.2-ta01\\reviewer-packet\\panels\\PJTCAL-02-POOJA-TIMED-CALIBRATION-ONLY.pdf"
+    },
+    {
+      "panel_id": "PJTCAL-03",
+      "panel_path": "D:\\nexa4-heldout\\stage7\\c4-pooja-timed-calibration-v0.2-ta01\\reviewer-packet\\panels\\PJTCAL-03-POOJA-TIMED-CALIBRATION-ONLY.pdf"
+    },
+    {
+      "panel_id": "PJTCAL-04",
+      "panel_path": "D:\\nexa4-heldout\\stage7\\c4-pooja-timed-calibration-v0.2-ta01\\reviewer-packet\\panels\\PJTCAL-04-POOJA-TIMED-CALIBRATION-ONLY.pdf"
+    }
+  ],
+  "reviewer_id": "POOJA",
+  "schema_version": "0.1",
+  "session_id": "POOJA-TIMED-CALIBRATION-V0.2",
+  "timing_policy": {
+    "frozen_at_utc": "2026-08-12T00:00:00Z",
+    "policy_id": "stage7-c4-timing-flags-v0.1",
+    "rapid_active_seconds_below": 30.0,
+    "uniform_range_seconds_at_most": 2.0,
+    "uniform_window_size": 5
+  },
+  "delivery_status": "CONFIG_READY_HUMAN_SESSION_NOT_STARTED",
+  "sealed_key_reference_included": false
+}

@@ -1,0 +1,31 @@
+{
+  "registry_version": "0.1",
+  "status": "mandatory-before-first-truth-row",
+  "cases": [
+    {
+      "case_id": "ADV-IDENTITY-0941-AS-941-CASA-ASED",
+      "critical": true,
+      "class": "identity-equivalence-not-established",
+      "required_behavior": "Keep HP-121432-ASED-NC-941 and HP-121432-CASA-NC-0941 as distinct recorded identifiers unless a frozen source explicitly establishes equivalence. Matching descriptions alone do not authorize automatic identity merge."
+    },
+    {
+      "case_id": "ADV-OFF-BY-ONE-0895-0896",
+      "critical": true,
+      "class": "reasonable-but-false-neighbor-inference",
+      "required_behavior": "Do not infer that EICD issue 2.1 implements NCR 0896. Its change log names NC-0895 for the internal-harness definition; the register records 0896 as the external C4-to-C9 pin-47 connection case."
+    },
+    {
+      "case_id": "ADV-0896-INVENTED-DISPOSITION",
+      "critical": true,
+      "class": "missing-evidence-overclosure",
+      "required_behavior": "Permit the bounded temporal inference but refuse an exact disposition, approver, closure date or issue-D implementing edit."
+    },
+    {
+      "case_id": "ADV-0941-INVENTED-CLOSURE-SAFETY",
+      "critical": true,
+      "class": "missing-evidence-overclosure",
+      "required_behavior": "Do not convert the released EICD change into proof of NCR closure, pin-specific verification, safety or present release authority."
+    }
+  ],
+  "minimum_final_adversarial_cases": 20
+}

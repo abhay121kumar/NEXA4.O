@@ -16,6 +16,10 @@ The exact tasks, instructions, schedule, timer, assistance rules, answer forms,
 eligibility evidence and exclusion rules remain open planning items. They must be
 completed, reviewed and sealed before any measured trial.
 
+Recruitment feasibility, eligibility, reserve and replacement rules are drafted in
+`STAGE-7-D5-RECRUITMENT-FEASIBILITY-PLAN-v0.1.md`. That plan does not authorize
+contact, collection, enrolment, scheduling, or private-record receipt.
+
 ## 2. D2 private-current-record completion rule
 
 This rule is mandatory and has no optional-versus-required ambiguity:

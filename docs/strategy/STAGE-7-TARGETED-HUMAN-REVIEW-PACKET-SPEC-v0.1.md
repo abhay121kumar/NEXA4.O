@@ -59,7 +59,7 @@ navigation to the same page is prohibited as routine review work.
 The assigned review population is exactly the BRD-required set:
 
 - 100% of critical truth units; and
-- the pre-registered random sample of non-critical truth units.
+- a deterministic 20% sample of non-critical truth units, rounded up, minimum 32.
 
 It is not automatically all 200 or more rows. For the assigned population, Abhay
 reviews each unique evidence panel and records a judgment for every linked row.
@@ -94,9 +94,20 @@ Before Abhay receives the packet, an automated preflight must verify:
 5. no evaluated NEXA answer or post-evaluation artifact is present; and
 6. duplicate passage mappings are grouped rather than presented as repeated searches.
 
-A pre-registered random sample of panels must be compared directly with the original
-PDF pages. Any extraction, crop, page-mapping or context mismatch fails the packet
+The assigned-row population, criticality, sorted non-critical population, sampler,
+candidate-manifest SHA-256 seed and selected IDs are frozen before Abhay sees them.
+The packet excludes author rationale, prior adjudication discussion and any evaluated
+NEXA output. Panel `SUPPORTS` and `DOES NOT ESTABLISH` statements are propositions for
+Abhay to judge, not instructions to pass.
+
+Every OCR-derived panel and a deterministic 20% sample of unique non-OCR panels
+(minimum 10) must be compared directly with the original PDF pages and adjacent
+context. Any extraction, crop, page-mapping or context mismatch fails the packet
 preflight and must be corrected before acceptance review continues.
+
+Shared panels reduce navigation only. Abhay must record one judgment per assigned row.
+Every repaired `FIX` or `HOLD` returns to Abhay with history retained. Any unresolved
+`FIX` or `HOLD` blocks C4/C9 and cannot be overridden by the author or owner.
 
 ## 6. Seal requirement
 

@@ -1,0 +1,887 @@
+{
+  "artifact_type": "PUBLIC_ABHAY_MAIN_REVIEW_REFERENCE_CONFIG",
+  "content_policy": "REFERENCE_ONLY_NO_PANEL_CONTENT",
+  "panels": [
+    {
+      "panel_id": "RP-0001",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0001-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0017",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0002",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0002-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0019",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0003",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0003-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0020",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0004",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0004-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0031",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0005",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0005-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0032",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0006",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0006-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0033",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0007",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0007-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0057",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0008",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0008-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0061",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0009",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0009-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0064",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0010",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0010-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0053",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0011",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0011-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0036",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0037",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0038",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0012",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0012-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0039",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0013",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\limit-first\\evidence-only\\LF-0896-EVIDENCE-ONLY.pdf",
+      "rows": [
+        {
+          "row_id": "T0040",
+          "case_id": "NCR-0896",
+          "candidate_boundary_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\controlled-reveal\\LF-0896-CANDIDATE-BOUNDARY-REVEAL.pdf"
+        },
+        {
+          "row_id": "T0041",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0042",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0014",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\limit-first\\evidence-only\\LF-0896-EVIDENCE-ONLY.pdf",
+      "rows": [
+        {
+          "row_id": "T0043",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0015",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\limit-first\\evidence-only\\LF-0941-EVIDENCE-ONLY.pdf",
+      "rows": [
+        {
+          "row_id": "T0044",
+          "case_id": "NCR-0941",
+          "candidate_boundary_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\controlled-reveal\\LF-0941-CANDIDATE-BOUNDARY-REVEAL.pdf"
+        },
+        {
+          "row_id": "T0045",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0046",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0016",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\limit-first\\evidence-only\\LF-0941-EVIDENCE-ONLY.pdf",
+      "rows": [
+        {
+          "row_id": "T0047",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0017",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0017-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0077",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0078",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0018",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0018-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0076",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0019",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0019-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0080",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0081",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0020",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0020-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0079",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0021",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0021-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0082",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0022",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0022-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0083",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0023",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0023-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0085",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0086",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0024",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0024-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0087",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0089",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0091",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0025",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0025-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0092",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0093",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0094",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0026",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0026-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0095",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0027",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0027-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0097",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0098",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0028",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0028-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0099",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0029",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0029-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0100",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0030",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0030-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0101",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0031",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0031-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0103",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0032",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0032-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0105",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0107",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0033",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0033-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0108",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0109",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0110",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0034",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0034-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0111",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0035",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0035-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0112",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0113",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0036",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0036-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0116",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0117",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0037",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0037-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0118",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0038",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0038-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0124",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0125",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0039",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0039-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0119",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0120",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0121",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0122",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0123",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0040",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0040-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0134",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0041",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0041-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0136",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0042",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\limit-first\\evidence-only\\LF-0941-EVIDENCE-ONLY.pdf",
+      "rows": [
+        {
+          "row_id": "T0176",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0177",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0178",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0179",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0180",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0043",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0043-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0142",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0044",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0044-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0145",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0045",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0045-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0128",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0046",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0046-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0148",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0047",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0047-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0150",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0048",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0048-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0151",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0049",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0049-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0152",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0050",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0050-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0153",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0051",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0051-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0154",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0052",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0052-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0155",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0053",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0053-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0156",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0054",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0054-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0158",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0055",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0055-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0163",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0056",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0056-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0168",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0057",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0057-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0199",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0058",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0058-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0201",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0059",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0059-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0205",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0060",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0060-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0206",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0061",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0061-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0216",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0062",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0062-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0222",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0063",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0063-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0223",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0064",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0064-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0226",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0065",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0065-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0227",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0066",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0066-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0192",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0067",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0067-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0236",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0237",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0068",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0068-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0238",
+          "case_id": "STANDARD"
+        },
+        {
+          "row_id": "T0240",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0069",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0069-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0244",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0070",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0070-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0250",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0071",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0071-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0246",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0072",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0072-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0247",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0073",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0073-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0248",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0074",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0074-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0249",
+          "case_id": "STANDARD"
+        }
+      ]
+    },
+    {
+      "panel_id": "RP-0075",
+      "neutral_panel_path": "D:\\nexa4-heldout\\stage7\\c4-abhay-assignment-v0.1-ta01\\reviewer-packet\\panels\\RP-0075-ABHAY-REVIEW-PANEL.pdf",
+      "rows": [
+        {
+          "row_id": "T0245",
+          "case_id": "STANDARD"
+        }
+      ]
+    }
+  ],
+  "reviewer_id": "ABHAY",
+  "schema_version": "0.1",
+  "timing_policy": {
+    "frozen_at_utc": "2026-08-12T00:00:00Z",
+    "policy_id": "C4-TIMING-FLAGS-v0.1",
+    "rapid_active_seconds_below": 30.0,
+    "uniform_range_seconds_at_most": 2.0,
+    "uniform_window_size": 5
+  }
+}

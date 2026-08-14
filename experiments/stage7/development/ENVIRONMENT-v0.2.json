@@ -1,0 +1,1 @@
+{"status":"FROZEN DEVELOPMENT ONLY","python":"3.13.7","dependencies":["stdlib:sqlite3","stdlib:subprocess"],"network":false,"sqlite_runtime":"recorded-per-run","memory_containment":"NOT_ENFORCEABLE with selected Windows stdlib runner","evaluated":false}

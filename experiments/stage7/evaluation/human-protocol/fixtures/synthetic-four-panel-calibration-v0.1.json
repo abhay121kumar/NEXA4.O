@@ -1,0 +1,33 @@
+{
+  "artifact_type": "PUBLIC_SYNTHETIC_CALIBRATION_CONFIG",
+  "content_policy": "REFERENCE_ONLY_NO_PANEL_CONTENT",
+  "fresh_workload_consent": true,
+  "panels": [
+    {
+      "panel_id": "SYNTHETIC-PANEL-01",
+      "panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\panel-01.reference"
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-02",
+      "panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\panel-02.reference"
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-03",
+      "panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\panel-03.reference"
+    },
+    {
+      "panel_id": "SYNTHETIC-PANEL-04",
+      "panel_path": "D:\\nexa4-heldout\\synthetic-opaque\\panel-04.reference"
+    }
+  ],
+  "reviewer_id": "SYNTHETIC-REVIEWER",
+  "schema_version": "0.1",
+  "session_id": "SYNTHETIC-CALIBRATION-SESSION-01",
+  "timing_policy": {
+    "frozen_at_utc": "2026-08-12T00:00:00Z",
+    "policy_id": "C4-TIMING-FLAGS-v0.1",
+    "rapid_active_seconds_below": 30.0,
+    "uniform_range_seconds_at_most": 2.0,
+    "uniform_window_size": 5
+  }
+}

@@ -52,18 +52,11 @@
 #include "common/presentation.hpp"
 #include "common/stl_read.hpp"
 #include "common/timeline.hpp"
+#include "q1_session/run_session.hpp"
+#include "q1_session/ui_common.hpp"
 
 using nlohmann::ordered_json;
 namespace fs = std::filesystem;
-
-// raylib_trace_to_debug() — raylib's internal messages -> DebugLog file.
-// Installed BEFORE InitWindow() so init messages are captured too.
-static void raylib_trace_to_debug(int logLevel, const char* text, va_list args) {
-    char buf[1024];
-    std::vsnprintf(buf, sizeof(buf), text, args);
-    const char* lvl = (logLevel >= 5) ? "ERROR" : (logLevel == 4) ? "WARN" : "INFO";
-    DebugLog::write(std::string("RAYLIB-") + lvl, buf);
-}
 
 // ------------------------------------------------------- cartoon (dev only) --
 // Procedural placeholder panes. DEV/INSPECT ONLY: its per-variant colors are
@@ -142,59 +135,8 @@ static void draw_stim_frame(Rectangle pane, const Stim& st, int s) {
     rlPopMatrix();
 }
 
-// -------------------------------------------------------------- frame seq --
-// FrameSeq — streaming player for one frozen PNG sequence: decodes a frame
-// only when the index changes; texture reused via UpdateTexture.
-struct FrameSeq {
-    std::vector<std::string> files;
-    Texture2D tex{};
-    int loaded = -1;
-
-    bool load_dir(const std::string& dir) {
-        std::error_code ec;
-        for (const auto& e : fs::directory_iterator(dir, ec)) {
-            const std::string n = e.path().filename().string();
-            if (n.rfind("frame_", 0) == 0 && e.path().extension() == ".png")
-                files.push_back(e.path().string());
-        }
-        std::sort(files.begin(), files.end());
-        return !files.empty();
-    }
-    bool ensure(int idx) {
-        if (idx == loaded) return true;
-        Image im = LoadImage(files[static_cast<size_t>(idx)].c_str());
-        if (im.data == nullptr) return false;
-        if (tex.id == 0) tex = LoadTextureFromImage(im);
-        else UpdateTexture(tex, im.data);
-        UnloadImage(im);
-        loaded = idx;
-        return true;
-    }
-    void unload() { if (tex.id) UnloadTexture(tex); }
-};
-
-// ui_button() — minimal immediate-mode button; true on click.
-static bool ui_button(Rectangle r, const char* label) {
-    const Vector2 m = GetMousePosition();
-    const bool hover = CheckCollisionPointRec(m, r);
-    DrawRectangleRec(r, hover ? Color{80, 80, 92, 255} : Color{55, 55, 62, 255});
-    DrawRectangleLinesEx(r, 1, Color{120, 120, 130, 255});
-    const int tw = MeasureText(label, 14);
-    DrawText(label, int(r.x + (r.width - tw) / 2), int(r.y + (r.height - 14) / 2), 14, RAYWHITE);
-    return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-}
-
-// draw_seq_pane() — current frame fitted into a pane (aspect kept; NO
-// per-variant zoom — both panes use the identical mapping). flip_y is used
-// for render-texture sources (stored upside down).
-static void draw_seq_pane(const Rectangle& pane, const Texture2D& tex, bool flip_y = false) {
-    const float sx = (pane.width - 8) / tex.width, sy = (pane.height - 8) / tex.height;
-    const float s = std::min(sx, sy);
-    const float w = tex.width * s, h = tex.height * s;
-    const Rectangle dst = {pane.x + (pane.width - w) / 2, pane.y + (pane.height - h) / 2, w, h};
-    DrawTexturePro(tex, {0, 0, float(tex.width), flip_y ? -float(tex.height) : float(tex.height)},
-                   dst, {0, 0}, 0, WHITE);
-}
+// FrameSeq / ui_button / draw_seq_pane / raylib_trace_to_debug live in
+// q1_session/ui_common.hpp (shared with the full-session runner).
 
 // FreeView — inspect/engineer-mode live 3D viewer: rotate/tilt to ANY angle,
 // wheel to zoom, around the FULL SCENE of the paused moment — stand, phone,
@@ -331,9 +273,19 @@ struct FreeView {
 int main(int argc, char** argv) {
     bool selftest = false, blind = false, confirm_ui = false, orbit_ondemand = false;
     std::string frames_a, frames_b;
+    SessionArgs sargs;  // --run-session mode (full experiment session)
+    bool run_session_mode = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--selftest") == 0) selftest = true;
         else if (std::strcmp(argv[i], "--blind") == 0) blind = true;
+        else if (std::strcmp(argv[i], "--run-session") == 0 && i + 1 < argc) {
+            run_session_mode = true;
+            sargs.stimset_root = argv[++i];
+        } else if (std::strcmp(argv[i], "--subject") == 0 && i + 1 < argc) sargs.subject = argv[++i];
+        else if (std::strcmp(argv[i], "--session") == 0 && i + 1 < argc) sargs.session = argv[++i];
+        else if (std::strcmp(argv[i], "--seed") == 0 && i + 1 < argc)
+            sargs.seed = unsigned(std::strtoul(argv[++i], nullptr, 10));
+        else if (std::strcmp(argv[i], "--skip-verify") == 0) sargs.skip_verify = true;
         // the two run profiles (one exe, pick the perspective):
         else if (std::strcmp(argv[i], "--production") == 0) confirm_ui = true;   // clean product view
         else if (std::strcmp(argv[i], "--engineer") == 0) confirm_ui = false;    // full inspection tools
@@ -351,17 +303,23 @@ int main(int argc, char** argv) {
             else if (v != "auto") { std::cerr << "--orbit auto|ondemand\n"; return 2; }
         } else if (std::strcmp(argv[i], "--help") == 0) {
             std::cout <<
-                "q1_session — Q1 stimulus player\n"
-                "  --production --frames <dirA> <dirB>   clean product view: mandatory full\n"
-                "                                        playback, then Pause/Replay only\n"
+                "q1_session — Q1 stimulus player / session runner\n"
+                "  --run-session <stimset-root> --subject sub-01 --session ses-01 [--seed N]\n"
+                "        run the FULL experiment session (preview -> practice -> keep/reject\n"
+                "        -> 146 pairwise trials with break). Confirmatory presentation.\n"
+                "        [--selftest: turbo pilot run with auto-verdicts]  [--skip-verify]\n"
+                "  --production --frames <dirA> <dirB>   clean product view (single pair)\n"
                 "  --engineer   --frames <dirA> <dirB>   engineering view: stop/step/slow-mo/\n"
                 "                                        event-jump/scrub/free-view, labels\n"
                 "  options: --blind (hide+randomize sides)  --orbit auto|ondemand\n"
-                "           --selftest (scripted test run)\n"
-                "  keys: A/L verdict | SPACE pause | R replay | X stop | </> step | S speed\n"
-                "        B/N event jump | I orbit | V free view (drag rotate, wheel zoom)\n";
+                "  keys: A/L verdict | F/J keep-reject | SPACE pause | R replay | X stop\n"
+                "        </> step | S speed | B/N event jump | I orbit | V free view\n";
             return 0;
         }
+    }
+    if (run_session_mode) {
+        sargs.turbo = selftest;
+        return run_full_session(sargs);
     }
     const bool frames_mode = !frames_a.empty();
 

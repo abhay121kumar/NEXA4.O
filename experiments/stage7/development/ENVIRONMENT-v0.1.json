@@ -1,0 +1,19 @@
+{
+  "record_version": "0.1",
+  "status": "FROZEN-DEVELOPMENT-ONLY",
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.13.7",
+    "stdlib_only": true
+  },
+  "external_dependencies": [],
+  "network_access": false,
+  "external_services": [],
+  "private_record_eligible": false,
+  "evaluated_execution_authorized": false,
+  "component_paths": [
+    "experiments/stage7/development/development_slice.py",
+    "experiments/stage7/development/SCHEMAS-v0.1.json"
+  ],
+  "boundary": "Synthetic public development data only. This is not a sealed or evaluated system identity."
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "row_id": "T0007",
+    "proposition_key": "fixture|exchange|semantic-source",
+    "index_pointer_relation": "inside_named_locator",
+    "unit_type": "fact",
+    "subject": "fixture",
+    "predicate": "rests_only_on_exchange_fixture",
+    "object_or_value": true,
+    "applicability": {"project": "Herschel/SPIRE", "configuration": "SPIRE", "model": "all", "scope_note": "fixture"},
+    "valid_time": {"value": null, "precision": "not_applicable", "basis": "fixture"},
+    "known_at_time": {"value": null, "precision": "not_applicable", "basis": "fixture"},
+    "expected_polarity_status": "affirmed",
+    "criticality": "non_critical",
+    "critical_gate_tags": [],
+    "evidence": [{"source_id": "X01", "source_sha256": "E70816A3C38992D8E5FA81ABCC88DFBFAF75AE104184E782681521940C6B8E07", "locator": "Workbook", "evidence_role": "direct"}],
+    "question_task_applicability": ["TASK-3-BOUNDED-IMPACT-EVIDENCE"],
+    "permitted_normalized_aliases": [],
+    "author_id": "fixture-author",
+    "authoring_timestamp_utc": "2026-08-11T00:00:00Z",
+    "adjudication_note": "Must fail."
+  }
+]

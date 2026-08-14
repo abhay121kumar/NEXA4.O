@@ -72,3 +72,53 @@ completion; absent records leave Stage 7 `BLOCKED/INCOMPLETE`; and only a pre-se
 owner-approved amendment can change the condition. C1 passes. The protocol remains an
 unsealed draft, C8/C9 have not passed, and no recruitment, private-data handling,
 human trial or evaluated run is authorized. C2 is next.
+
+## C2 source and baseline freeze - 11 August 2026
+
+C2 passed with a 14-file, 12,814,693-byte hash-frozen package: ten semantic primary
+PDFs and four SPIRE-only legacy XLS exchange fixtures. The neutral participant index
+records identity/revision and navigation locations but contains no expected answers.
+Superseded/out-of-scope revisions, unrelated HIFI/PACS material, OCR/text aids and
+missing target records are explicitly separated. The baseline is only the same-byte
+source-folder/index workflow, never CATIA/EDMS/incumbent engineering. All 14 hashes
+and lengths resolve; all PDFs open; key signed/scanned pages were visually checked;
+the XLS fixtures have valid legacy compound-file signatures, with import fidelity
+deferred to C6. No truth row or evaluated output exists. C3 is next, but its author
+must be separated from the later implementation team because held-out exposure is a
+material role boundary.
+
+Public C3 controls were prepared without creating truth rows:
+`TRUTH-SET-SCHEMA-v0.1.json` operationalizes atomic unit fields, evidence hashes,
+time/applicability, criticality and review state; and
+`STAGE-7-C3-TRUTH-SET-AUTHORING-PROTOCOL-v0.1.md` freezes the source-to-row,
+anti-duplication, criticality, missing-evidence and targeted-review procedure. D7 is
+now open before the first populated row: the current Codex context must be designated
+either evaluation-side (truth author/custodian, then excluded from implementation) or
+implementation-side (no held-out answers; separate clean-context author required).
+This is a material leakage boundary, not a routine checkpoint.
+
+## Post-C2 adversarial correction - 11 August 2026
+
+Nandha independently accepted C2 and approved D7: the current Codex context remains
+implementation-side; a separate clean-context actor authors the truth set; Abhay
+reviews. Codex's actual corpus-curation exposure (14-file selection and SOURCE-INDEX
+authorship) is now explicit. The author must inspect all ten semantic PDFs without the
+index on the first pass, keep a coverage ledger, and produce at least 25 units outside
+named index locators across five sources. X01-X04 remain exchange-only.
+
+D4 is closed at exactly 250 units, expected 60-70 critical. Abhay reviews every
+critical row plus a deterministic 20% non-critical sample, minimum 32; Wilson 95%
+intervals are reported. Schema v0.1 is rejected history. Schema v0.2 and the standard-
+library validator now fail empty critical tags, invalid missing-evidence status,
+missing search scope, source/hash mismatch, task-ID typo and exchange-only evidence;
+all six negative fixtures and one positive fixture pass their tests.
+
+The scan audit found S03/S09 have zero extracted text, S04 only 22 characters, and S10
+432 with PyMuPDF 1.28.2. The old S05 sidecar is 34 bytes against 11,730 PDF-text
+characters. Existing sidecars are prohibited. Before C5, identical OCR aids for both
+conditions must be generated with pinned Tesseract 5.5.0.20241111 and pass critical-
+token, 99% character-accuracy and page-mapping gates. NCR 941/0941 identity equivalence
+is not established; 0895/0896 conflation is a mandatory adversarial case. The review's
+referenced Part B was not supplied, so C4 remains closed pending reconciliation even
+though six provisional reviewer controls were added. No truth row or evaluated output
+exists.

@@ -8,6 +8,15 @@ You are **not** expected to search the whole ESA corpus, rediscover the evidence
 read every PDF line by line. We will supply each assigned claim with the exact source,
 page, focused excerpt, necessary context and a link to the original PDF.
 
+Your frozen assignment is every critical row plus a deterministic 20% sample of
+non-critical rows (minimum 32), grouped by reusable evidence panel.
+
+The current candidate contains **105 judgments** grouped into **75 panels**. Please
+plan approximately **5-9 active hours**, which may be split into reasonable sessions.
+This is an estimate, not a speed target. Before review starts, you will receive four
+short practice panels; one deliberately overstates approval. You must pass the
+practice check before receiving evaluation rows.
+
 ## Confirmed conditions
 
 1. I did not write the truth set, prompts, scorer or NEXA implementation.
@@ -57,3 +66,20 @@ On 11 August 2026, Abhay also confirmed:
 
 The targeted-panel readiness check passes. No evidence panel, truth row or evaluated
 NEXA answer has yet been supplied to Abhay.
+
+## Fresh workload confirmation received
+
+Please reply `YES` or explain `NO`:
+
+> I understand the current assignment is 105 separate judgments in 75 panels,
+> estimated at about 5-9 active hours. I accept that workload, may split it into
+> sessions, and will complete the four-panel practice check first.
+
+On 12 August 2026, Abhay answered `YES`, accepted 105 judgments in 75 panels and the
+estimated 5-9 active hours, confirmed he may split the work into reasonable sessions,
+and acknowledged that this replaces his earlier general agreement. He also renewed
+all four independence, exposure, confidentiality, and personal-review conditions.
+
+The four `CALIBRATION-ONLY` answers were subsequently locked and scored 4/4 by EC-01.
+The sealed answer key was not released with the panels. C4 remains closed on the
+separate unstaffed-backup gate.

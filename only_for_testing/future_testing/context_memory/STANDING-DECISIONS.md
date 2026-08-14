@@ -93,7 +93,8 @@ The debug instrument must never silently become the scientific instrument.
 5. **One global camera framing** computed from the envelope of ALL candidates with margin; NO per-variant zoom (perceived size differences are data). Camera path — controlled 360° orbit → exact canonical three-quarter view (az≈38°, el≈18°), fixed during behavior — is part of the frozen, hashed artifact and identical for both panes and all variants. No free camera in confirmatory mode; A/B always share azimuth/elevation/zoom/frame index.
 6. **Prompt wording:** "Which would you choose for your phone in this scenario?" Never criterion-collapsing wording ("which is more stable?").
 7. **Orbit policy** (auto every trial vs logged on-demand "Inspect shape") is decided by the pilot BEFORE freeze; on-demand requests are logged evidence (`inspect_shape`, orbit_count).
-8. **Pixel differences never close perceptibility.** Automated diffs are integrity floors only. The perceptibility assumption is closed exclusively by a human pilot (blind side assignment; ask "did you notice any behavioral difference? what happened?" — never "which is better").
+8. **Pixel differences never close perceptibility.** Automated diffs are integrity floors only. The perceptibility assumption is closed exclusively by a human check.
+   **Amendment (user decision, 2026-08-12): the user is the SOLE human verifier for this project — no external/naive observers, no blind requirement.** Wherever "human verification" is needed, the user decides and verifies personally. PO-1 (user's three-pair check) therefore stands as the perceptibility closure. Recorded as the user's explicit call as project decision-maker.
 
 ## SD-7 (from user session rules, 2026-08-09) — Environment discipline
 
