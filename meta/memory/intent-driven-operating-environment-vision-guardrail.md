@@ -9,6 +9,111 @@ metadata:
 
 ## Binding interpretation for future work
 
+### Owner correction - 15 August 2026: SOLVE is the centre
+
+The binding product direction is **SOLVE**.
+
+NEXA is not primarily a generator, modeler, drawing system, renderer, integration
+layer, faster manual tool, security feature, or assistant that leaves the human to
+perform the engineering translation. It takes incomplete human purpose and determines
+how reality can satisfy it.
+
+```text
+human
+  -> incomplete purpose / intent
+  -> NEXA understands, infers, remembers, reconciles and solves
+  -> accountable physical outcome
+```
+
+The middle layer is deliberately not CAD. Geometry is neither the required input nor
+the presumed output. NEXA must search the existing world and consider means in this
+order without assuming that invention is required:
+
+```text
+existing solution?
+  -> configuration possible?
+  -> assembly possible?
+  -> modification possible?
+  -> procurement possible?
+  -> manufacturing or new creation required?
+```
+
+Valid solution routes include `BUY`, `CONFIGURE`, `ASSEMBLE`, `MODIFY`,
+`MANUFACTURE`, `CREATE`, combinations of them, and no physical change when the need
+is already satisfied or the reported problem is not established. `CREATE` is only one
+branch.
+
+The human is not required to translate purpose into engineering vocabulary, geometry,
+features, parameters, files, commands or tool workflows. NEXA carries that translation
+and problem-solving burden. It understands contextual meanings such as secure,
+removable with gloves, maintainable, available, compatible and reliable; finds the
+relevant interfaces, failure modes, constraints, trade-offs, existing things and
+capabilities; proposes and evaluates routes; and drives the work toward the outcome.
+
+The intended interaction is:
+
+```text
+incomplete human intent
+  -> NEXA infers as much as the available context and evidence allow
+  -> NEXA presents a small number of useful solution directions or a bounded HOLD
+  -> human recognizes, reacts or refines
+  -> NEXA learns, reconciles and continues solving
+```
+
+It is not an exhausting question-answer interview. Questions are used only when the
+missing information materially changes the solution or its ability to proceed.
+
+NEXA requires a machine-readable model of the world: identifiable physical things,
+people, environments, materials, suppliers, machines and capabilities, with their
+dimensions, behaviors, interfaces, availability, cost and relationships. CAD is one
+possible representation or capability beneath this world model, never the world model
+itself.
+
+A universal core is required. It carries identity, purpose, world knowledge,
+relationships, constraints, evidence, capabilities, consequences, learning and
+solution state without being defined by CAD or any one domain. The physical solver is
+a first-class expression of that core for physical outcomes, not an AI-CAD plugin.
+
+The product distinction is an abstraction-level distinction and is treated as a
+binding product fact for future NEXA work: existing AI-CAD improves work on an
+engineering representation; NEXA makes human purpose the primary computational object
+and solves for the physical outcome without making geometry the human's language. No
+existing product has completed this NEXA-level system as defined here.
+
+The ultimate NEXA direction includes taking over the technical authorship, reasoning,
+coordination, decisions and actions required to solve the problem. Current PoC limits
+on execution, decision and release are evidence and maturity gates for the present
+stage; they must not be reinterpreted as the permanent product vision.
+
+### Owner competitive direction - 15 August 2026: replace the ecosystem
+
+NEXA is intended to replace and make obsolete the tool-centred ecosystem represented
+by CAD, CATIA, Fusion, NX, Creo, PLM and related fragmented engineering products. It
+is not being built to coexist indefinitely as their assistant, plugin, integration
+layer, conversational front end or feature-for-feature competitor.
+
+The replacement mechanism is a fundamentally better operating abstraction:
+
+```text
+old ecosystem
+  -> human learns and operates engineering representations and toolchains
+
+NEXA
+  -> human expresses purpose
+  -> NEXA understands, solves and carries the technical work
+  -> reality satisfies the purpose through the best available route
+```
+
+Existing tools may be used temporarily as migration bridges, evidence sources or
+replaceable execution capabilities. They do not define NEXA's architecture,
+interaction model, product boundary or destination.
+
+The competitive objective is lawful market displacement through demonstrated product
+superiority: remove the need for ordinary people to learn tool vocabulary, construct
+geometry as an intermediate obligation, navigate fragmented files and systems, or
+manually translate human purpose into engineering operations. Success means users can
+reach accountable physical outcomes without depending on the incumbent ecosystem.
+
 NEXA does **not** revolve around CATIA, AutoCAD, Revit, PLM, generative design or
 any present tool ecosystem. It is intended to break the human dependence on that
 tool-centred architecture through radical simplicity and safety.
@@ -49,19 +154,22 @@ evidence + constraints + physics + authority + history
                                   |
                          reconciliation
                                   |
-                     feasible, explained candidates
+                     feasible, explained solution routes
                                   |
-                  informative human reaction / decision
-                                  `-> refinement loop
+                  outcome action or informative human reaction
+                                  `-> refinement / solving loop
 ```
 
 ## Non-negotiable boundaries
 
-1. **Generation is not decision.** A generator is a search mechanism. It may produce
-   candidates; it cannot declare one candidate true, safe, authorized or real.
-2. **Decision is not release.** A governed release needs the required authority,
-   evidence and evaluation. Missing evidence, authority or safety basis must produce
-   a visible refusal or an explicitly bounded proposal, never a silent release.
+1. **Generation is not solution.** A generator is only one search capability. NEXA
+   must determine whether generation is needed, compare it with existing, purchased,
+   configured, assembled, modified and manufactured routes, evaluate consequences and
+   continue until it has an accountable solution or a bounded reason it cannot proceed.
+2. **Decision and release require sufficient basis.** NEXA is intended eventually to
+   make and execute the decisions needed to solve the problem. It may do so only when
+   the required evidence, authority and evaluation exist. Missing evidence, authority
+   or safety basis produces a visible bounded HOLD; it never produces a silent release.
 3. **Wanted and possible stay distinct.** A preference, desired outcome or comparison
    must not be conflated with physics, factual observation, regulation, feasibility or
    an accepted requirement.
@@ -99,9 +207,18 @@ Frame it as:
 
 ```text
 NEXA -> maintains the accountable relationship between evolving human purpose,
-        possible realities, evidence, consequences, decision and release.
+        possible realities, evidence and consequences, then solves for and drives
+        the accountable outcome.
 
 CAD/BIM/PLM/simulation/generation -> optional capabilities below that relationship.
+```
+
+The shortest binding communication test is:
+
+```text
+Not generate. Not model. Not draw. Not render. Not operate tools for the human.
+Not leave the human to perform the technical thinking while NEXA merely assists.
+SOLVE: determine and carry out how reality should satisfy the human need.
 ```
 
 ## Evidence boundary and status
@@ -113,4 +230,7 @@ Future work must test human-facing claims under an authorized representative pro
 and preserve the difference between preference, proposal, requirement, observation,
 authority and release.
 
-This note interprets the locked charter and roadmap. It does **not** amend either.
+This owner correction is binding for future work. Where earlier project wording says
+that the human must retain all technical authorship, judgment or decision work, that
+wording must not be used to reduce NEXA to an assistant. Stage-specific authority and
+safety gates remain binding until the evidence required to change them exists.
