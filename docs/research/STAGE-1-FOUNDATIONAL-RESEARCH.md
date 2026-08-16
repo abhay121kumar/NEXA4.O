@@ -1,5 +1,11 @@
 # Stage 1 — Foundational Research
 
+> **Owner vision amendment — 16 August 2026:** this preserved research predates the
+> binding product decision that no existing product has completed NEXA as now defined.
+> Its source findings and uncertainty notes remain historical research evidence, but
+> they do not reopen the direct `HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY`
+> architecture or place engineering systems inside NEXA.
+
 **Status:** APPROVED · Started: 5 August 2026 · Research pass completed: 5 August 2026 · Approved by Nandha: 5 August 2026
 
 **Governing documents:** `../charter/FOUNDING-CHARTER.md` and `../charter/EXECUTION-ROADMAP.md`

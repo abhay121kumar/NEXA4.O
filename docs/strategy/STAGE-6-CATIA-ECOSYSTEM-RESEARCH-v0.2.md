@@ -1,5 +1,10 @@
 # Stage 6 - CATIA ecosystem research v0.2
 
+> **Vision correction — 16 August 2026:** this preserved research record studies an
+> external engineering-centric dependency. The named systems are not downstream NEXA
+> capabilities, adapters or required execution paths. Their retained artifacts may be
+> bounded evidence about historical reality only.
+
 **Status:** ACTIVE PRIMARY RESEARCH · NOT A DOMAIN SELECTION, BRD, OR STAGE 7 START · 10 August 2026
 
 This successor keeps `v0.1` as the initial composed-corpus record.  It resumes the
@@ -51,12 +56,12 @@ purpose / constraints / evidence / authority / history / physical consequences
                               |
            candidates, warnings, decisions, release and later observation
                               |
-CATIA | ENOVIA | SIMULIA | DELMIA | supplier | factory | service
-          (replaceable downstream capabilities and evidence sources)
+historical records / observed reality / people / organisations
+          (bounded evidence and real-world actors, not a tool layer beneath NEXA)
 ```
 
-The lower tools may remain useful during transition.  They must not be the place where
-meaning, authority, or the only answer to "why?" is trapped.
+Incumbent artifacts may remain useful as evidence during transition. The originating
+tools are not admitted as NEXA architecture and do not mediate purpose to reality.
 
 ## Critical distinctions the research must preserve
 
@@ -196,8 +201,8 @@ This proves several things relevant to NEXA:
    visibility, control and the burden of many specialised systems.
 4. NEXA cannot simply repeat CERN's architecture with a nicer user interface.
    NEXA must retain a unified, explainable model of evolving purpose, evidence,
-   uncertainty, decisions and consequences above the adapters—while preserving the
-   specialised capability outputs beneath it.
+   uncertainty, decisions and consequences without rebuilding those adapters or
+   specialised systems as a layer beneath it.
 
 Modern CERN PLM guidance confirms the risk has not disappeared.  It documents
 manually managed BOMs, migration paths that can create duplicate dependencies, and a

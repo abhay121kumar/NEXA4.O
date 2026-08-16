@@ -1,5 +1,10 @@
 # Stage 7 targeted human-review packet specification
 
+> **Owner vision amendment — 16 August 2026:** the human judgment role below is a
+> Stage 7 truth-validation control, not a permanent allocation that leaves technical
+> authorship, reasoning or solving with the human. NEXA's binding architecture remains
+> `HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY`.
+
 **Status:** REQUIRED DESIGN INPUT — NOT YET AUTHORED OR SEALED  
 **Date:** 11 August 2026
 

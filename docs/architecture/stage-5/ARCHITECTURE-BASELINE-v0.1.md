@@ -1,5 +1,9 @@
 # Stage 5 architecture baseline v0.1
 
+> **Owner architectural correction — 16 August 2026:** this superseded historical
+> baseline is not the current NEXA topology. Engineering systems are not architectural
+> capabilities beneath NEXA; see the amended founding charter and vision guardrail.
+
 > **Historical v0.1 record — superseded for approval.** Use the complete
 > [v0.2 architecture baseline](v0.2/ARCHITECTURE-BASELINE-v0.2.md). The v0.1
 > claim of 56 mandatory boundaries is corrected: only five declared separations

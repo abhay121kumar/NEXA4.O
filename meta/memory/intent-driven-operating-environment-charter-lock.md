@@ -1,6 +1,6 @@
 ---
 name: intent-driven-operating-environment-charter-lock
-description: FOUNDING CHARTER — Intent-Driven Operating Environment LOCKED v1.0 (Nandha, 2026-08-05) at docs/charter/FOUNDING-CHARTER.md; Section I = owner-locked vision principles, I-B = business stratum, II = falsifiable hypotheses, III = open questions, IV = spikes, Appendix A = non-constitutional review evidence; lock does NOT establish novelty, select technology, choose an entry domain or approve code
+description: Founding Charter lock history plus binding 2026-08-16 owner amendment - HUMAN to PURPOSE/INTENT to NEXA to REALITY, with no engineering-ecosystem dependency
 metadata:
   type: project
 ---
@@ -13,15 +13,11 @@ v0.1–v0.6 entirely in chat during the owner-led discussion of 2026-08-05
 "write to disk" instruction).
 
 WHAT IT IS: the founding charter of a **global, domain-independent operating
-environment** — humans, organisations and connected systems express desired
-outcomes, constraints, decisions, observations and responsibilities; the
-environment maintains an authoritative semantic record, evaluates claims by
-their evidence, plans and coordinates capabilities and accountable actions,
-and supports producing and maintaining experiences, records, states and
-outcomes. **This is NOT a NEXA 3.0 (home-design) document** — the home
-product is untouched by this lock; engineering, CAD/BIM/Unreal etc. appear
-in the charter only as examples, capabilities, bridges, implementations or
-hypotheses (Appendix A audit).
+environment**. The binding amended definition is HUMAN -> PURPOSE / INTENT ->
+NEXA -> REALITY. NEXA maintains the accountable relationship between purpose
+and reality and does not replace, integrate, orchestrate or require an
+engineering ecosystem. Engineering artifacts may be evidence; their tools
+are not NEXA components. **This is NOT a NEXA 3.0 (home-design) document.**
 
 CLASSIFICATION BOUNDARIES (preserved, owner's instruction): Section I =
 established vision principles (P0–P8) · I-B = business principles, not
@@ -29,11 +25,11 @@ invention laws · II = falsifiable architectural hypotheses (H1–H10) ·
 III = open research questions (Q1–Q14) · IV = experiments/spikes (S1–S6),
 not settled architecture · Appendix A = review evidence, non-constitutional.
 
-LOCK SEMANTICS (owner's words): locking does not convert hypotheses into
-facts, establish novelty, select a technology, choose an entry domain or
-approve product code. Sections II–IV may be revised by future evidence
-through a documented amendment process; Section I changes only by Nandha's
-explicit decision.
+LOCK SEMANTICS: the 5 August lock did not establish novelty or an
+implementation. The explicit 16 August owner amendment establishes the NEXA
+abstraction distinction and absence of a completed existing NEXA-level
+product as binding product facts, while patentability and any particular
+implementation remain separate evidence questions.
 
 EXPLICITLY NOT DONE in the lock action (owner's instruction): no research
 started, no system design, no technology selection, no implementation.
@@ -47,3 +43,10 @@ RESOLVED — EXECUTION ROADMAP v1.0 locked, see
 [[intent-driven-operating-environment-roadmap-lock]]. Still open: venture
 repo/home; entry domain (roadmap Stage 6); component final names (roadmap
 Stage 5). The charter body remains unaltered.
+
+ADDENDUM 2026-08-16: Nandha explicitly amended the locked vision. NEXA does
+not replace, integrate, orchestrate or require the engineering ecosystem; it
+breaks dependence on engineering-centric translation itself. The binding
+architecture is HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY. The charter
+body now records this owner-authorized amendment, including corrections to P0,
+P2, P5, H1 and H5. Earlier lock history is preserved rather than rewritten.

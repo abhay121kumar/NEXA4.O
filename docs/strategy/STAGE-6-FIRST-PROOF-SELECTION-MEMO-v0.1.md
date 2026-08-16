@@ -1,5 +1,12 @@
 # Stage 6 first-proof selection memo v0.1
 
+> **Architectural interpretation corrected on 16 August 2026:** Herschel/SPIRE is a
+> bounded historical reality/evidence sample. Its engineering-change records and the
+> CATIA-era ecosystem are not NEXA's architecture, product category, required
+> intermediates or permanent workflow. The active vision and Stage 8 boundary are
+> defined by `../../meta/memory/intent-driven-operating-environment-vision-guardrail.md`
+> and `STAGE-8-LIVE-PURPOSE-TO-REALITY-SOLVE-LOOP-CONTRACT-v0.3.md`.
+
 **Status:** APPROVED — STAGE 6 CLOSED BY NANDHA, 11 AUGUST 2026  
 **Date:** 11 August 2026  
 **Evidence acquisition:** STOPPED/CLOSED FOR THIS SELECTION by owner direction; not exhaustive; preserved unexecuted leads are not pending Stage 6 work and are not disproven  

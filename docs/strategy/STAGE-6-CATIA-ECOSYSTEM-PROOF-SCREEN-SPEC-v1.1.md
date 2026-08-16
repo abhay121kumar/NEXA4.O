@@ -1,5 +1,9 @@
 # Stage 6 CATIA ecosystem proof screen - specification v1.1
 
+> **Owner vision amendment — 16 August 2026:** this preserved screen uses CATIA-era
+> artifacts as evidence about historical reality. The engineering ecosystem is not a
+> NEXA capability layer, dependency, integration target or conceptual middle.
+
 **Status:** DRAFTED, NOT RUN, 10 August 2026. This supersedes v1 **only for a new
 screen attempt**. v1 and its insufficient review remain preserved history.
 

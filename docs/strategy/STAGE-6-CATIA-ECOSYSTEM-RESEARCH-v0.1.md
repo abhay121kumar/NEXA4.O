@@ -1,5 +1,10 @@
 # Stage 6 - CATIA ecosystem research v0.1
 
+> **Vision correction — 16 August 2026:** this preserved research note studies the
+> engineering-centric dependency NEXA intends to break. CATIA/PLM/BIM/generative
+> systems are not NEXA components or replaceable capabilities beneath it. Their
+> retained artifacts may be evidence about historical reality only.
+
 **Status:** PRIMARY RESEARCH FRAME, NOT SELECTED, 10 August 2026. This note does
 not approve a product domain, BRD, technology, interface, safety claim, or Stage 7.
 It corrects the earlier mistake of treating a small CAD artefact as an adequate
@@ -14,10 +19,9 @@ CAD screen would therefore not test the intended architecture.
 
 The correct Stage 6 question is:
 
-> Can a person begin with purpose, examples, situations and partial preferences
-> without operating the CATIA/PLM/BIM/generative toolchain, while NEXA progressively
-> refines an accountable intent model against reality and invokes any such tools only
-> as replaceable capabilities?
+> Can a person begin with purpose, examples, situations and partial preferences while
+> NEXA maintains the accountable relationship to reality and solves without requiring,
+> integrating or invoking the CATIA/PLM/BIM/generative ecosystem?
 
 That is a stronger claim than "generate a CAD model." It does not license NEXA to
 invent a requirement from a reaction: preferences, binding requirements, factual

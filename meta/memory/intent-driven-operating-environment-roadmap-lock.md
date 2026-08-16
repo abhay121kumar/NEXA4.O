@@ -1,6 +1,6 @@
 ---
 name: intent-driven-operating-environment-roadmap-lock
-description: EXECUTION ROADMAP v1.0 LOCKED (Nandha, 2026-08-05) at docs/charter/EXECUTION-ROADMAP.md; Stages 1–3 approved, Stage 3 closed 2026-08-06 with provisional v0.4; Stage 4 not started; locked charter and roadmap unchanged
+description: Execution Roadmap lock history, governed after 2026-08-16 by the amended purpose-to-reality vision with no engineering-ecosystem dependency
 metadata:
   type: project
 ---
@@ -10,12 +10,11 @@ v1.0** for the Intent-Driven Operating Environment, written to
 `docs/charter/EXECUTION-ROADMAP.md`, sibling to the FOUNDING CHARTER v1.0
 (locked the same day; see [[intent-driven-operating-environment-charter-lock]]).
 
-APPROVAL DETAIL: approved with ONE wording correction, applied at lock —
-Stage 1's completion condition must not claim research can "answer whether
-anyone has already built this loop" (an unprovable universal negative); it
-instead requires "the best-supported conclusion about which systems came
-closest, which parts of the loop they implemented, where they stopped, and
-which novelty questions remain unresolved."
+HISTORICAL APPROVAL DETAIL: the 5 August wording used a universal-negative
+caution. The 16 August owner amendment supersedes that product-position
+boundary: no existing product has completed NEXA as now defined. Comparison
+research studies ingredients and retained engineering-centric dependencies;
+it does not reopen the binding abstraction distinction.
 
 WHAT IT REPLACES: the elaborate governance-roadmap drafts v1–v3
 (checkpoints CP-R/E/X/B/T/D/S/0, scoring rubrics, reconfirmation gates,
@@ -157,3 +156,10 @@ CPython governed exception, and all-20 breadth classification. All seven experim
 have valid bounded verdicts and are ready for Nandha's review. Stage 4 remains open and
 Stage 5 must not start until Nandha approves. No pass becomes a global fact; charter and
 roadmap wording, Charter §IV, stage order, and prior approvals remain unchanged.
+
+ADDENDUM 2026-08-16: Nandha issued a binding architectural correction after
+Stage 7 PoC closure and during Stage 8 definition. The roadmap remains the
+historical stage sequence, but its capability, domain and external-format
+language must not be read as placing the engineering ecosystem beneath NEXA.
+Current and future work is governed by HUMAN -> PURPOSE / INTENT -> NEXA ->
+REALITY, with incumbent engineering artifacts admitted only as bounded evidence.

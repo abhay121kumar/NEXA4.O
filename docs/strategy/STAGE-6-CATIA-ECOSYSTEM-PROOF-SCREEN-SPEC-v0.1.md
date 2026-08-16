@@ -1,14 +1,19 @@
 # Stage 6 - CATIA ecosystem proof-screen specification v0.1
 
+> **Vision correction — 16 August 2026:** this preserved screen treats the CATIA/PLM
+> world as evidence of an engineering-centric dependency, not as an ecosystem NEXA
+> should reproduce, integrate or orchestrate. Its artifacts may describe historical
+> reality; its systems are outside NEXA.
+
 **Status:** DRAFTED FOR EXECUTION, 10 August 2026. This is a Stage 6 selection
 screen, not a product, interface, CAD model, commercial decision, or Stage 7 proof.
 It has no result yet.
 
 ## Purpose
 
-Test whether the approved NEXA foundation can face the whole kind of problem exposed
-by the CATIA/PLM ecosystem without reducing NEXA to a better CAD, PLM or
-generative-design wrapper.
+Test whether the approved NEXA foundation can begin with purpose and reason about the
+historical reality exposed by CATIA/PLM artifacts without requiring that ecosystem or
+reducing NEXA to a better CAD, PLM or generative-design wrapper.
 
 The screen begins before a complete specification exists. It tests whether NEXA can
 maintain an evolving, accountable model of purpose while reconciling it with recorded

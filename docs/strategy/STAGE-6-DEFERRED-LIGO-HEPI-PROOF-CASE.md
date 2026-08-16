@@ -1,5 +1,9 @@
 # Deferred Stage 6 proof case - LIGO HEPI Pier Interface
 
+> **Vision correction — 16 August 2026:** this is a bounded historical evidence case.
+> Altium, CAD and the engineering record chain are not NEXA components or an ecosystem
+> NEXA must integrate, orchestrate or replace.
+
 **Status:** RETAINED AS A SECONDARY GENERIC-CORE CASE; NOT A CATIA PRIORITY; 10 August 2026
 
 This record preserves the public research in
@@ -50,15 +54,13 @@ The case must not be described as a complete physical or authority chain.
 
 ## Why it is deferred
 
-NEXA is intended to break the fragmented, tool-centred engineering ecosystem, not
-to become an improved PCB or Altium workflow.  This case exercises the generic
-record/decision model but not the CATIA-class problem: large mechanical assemblies,
-geometry and tolerances, multi-level configuration, structural/physical fan-out,
-manufacturing/supplier impact, and the human path from partial purpose to engineered
-reality.
+NEXA breaks the dependency that makes human purpose pass through a fragmented,
+tool-centred engineering ecosystem. This case can evidence identity, status,
+relationship, authority and history, but it does not define the NEXA architecture or
+the purpose-to-reality solve loop.
 
-It remains a valuable later control case.  It must not replace CATIA ecosystem
-research or be used as evidence that NEXA can replace CATIA.
+It remains a valuable later evidence/control case. It must not be used to place CATIA,
+Altium or any engineering workflow inside NEXA.
 
 ## Sources
 

@@ -121,7 +121,7 @@ claim is selected.
 
 Nandha directed that further data searching stop because the retained material is sufficient for testing; the next work is organization and first-sample selection. No unsearched lead may be restated as disproven.
 
-The proposed first proof sample is the Herschel/SPIRE PFM cryogenic-harness interface-change path centred on NCR `0941`. The selected human-level workflow is ordinary expression to typed proposal, bounded impact, evidence/evaluation, authority/release readiness, concise answer and audit export. CATIA-derived records are evidence/capabilities below the relationship, not NEXA's centre.
+The proposed first proof sample is the Herschel/SPIRE PFM cryogenic-harness interface-change path centred on NCR `0941`. Under the binding 16 August 2026 correction, this is a historical evidence sample only: CATIA-derived records may evidence prior reality, but CATIA and the engineering ecosystem are not capabilities below NEXA, required intermediates, or NEXA's workflow. The binding architecture is HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY.
 
 Selection memo: `docs/strategy/STAGE-6-FIRST-PROOF-SELECTION-MEMO-v0.1.md`.  
 Concise BRD: `docs/strategy/STAGE-6-FIRST-PROOF-BRD-v0.1.md`.

@@ -1,5 +1,10 @@
 # Stage 6 Autodesk AEC ecosystem search v0.1
 
+> **Vision correction — 16 August 2026:** Autodesk is an external example of the
+> engineering-centric dependency NEXA exists to break, not a process architecture to
+> integrate or replace inside NEXA. This closed search is retained as comparison
+> evidence only.
+
 **Status:** SEARCH CLOSED BY OWNER DIRECTION, 11 AUGUST 2026 - NO AUTODESK CASE SELECTED  
 **Started:** 11 August 2026  
 **Last updated:** 11 August 2026  
@@ -7,7 +12,9 @@
 
 ## 1. Why this search exists
 
-NEXA is not being designed as better AutoCAD, better Revit, or another generator. It is intended to replace the fragmented process architecture that makes people translate their purpose across drawings, models, scripts, analyses, issue systems, approvals, construction records, and operational systems.
+NEXA is not better AutoCAD, better Revit or another generator. It breaks the premise
+that purpose must pass through drawings, models, scripts, analyses, issue systems and
+the Autodesk ecosystem at all.
 
 The question is therefore not, "Can Autodesk generate geometry?" It is:
 

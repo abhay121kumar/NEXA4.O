@@ -1,8 +1,14 @@
 # Stage 8 live intent and evidence loop contract v0.1
 
-**Status:** FROZEN OWNER-APPROVED SCOPE — IMPLEMENTATION NOT STARTED  
-**Approved:** 15 August 2026  
-**Depth:** one bounded, non-evaluated product-slice demonstration  
+> **SUPERSEDED on 15 August 2026:** preserved as the approved evidence-loop history.
+> The active owner-approved scope is
+> `STAGE-8-LIVE-PURPOSE-FORMATION-CONTRACT-v0.4.md`. Versions 0.2 and 0.3 are
+> preserved as superseded history. Version 0.4 begins the sequential research chain
+> with purpose formation only instead of combining the full solve loop in one stage.
+
+**Status:** SUPERSEDED/PRESERVED — DO NOT IMPLEMENT
+**Approved:** 15 August 2026
+**Depth:** one bounded, non-evaluated product-slice demonstration
 **Formal evaluation:** preserved and deferred
 
 ## 1. Objective

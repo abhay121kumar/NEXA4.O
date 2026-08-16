@@ -2,7 +2,7 @@
 
 - [Intent-Driven Operating Environment — Stage 7 planning open](intent-driven-operating-environment-stage-7-open.md) — Nandha continued on 2026-08-11 after Stage 6 closure; planning checkpoints C0-C12 are defined, but no evaluated run or participant trial has started and C9 independent-review/freeze remains mandatory
 
-- [NEXA vision guardrail](intent-driven-operating-environment-vision-guardrail.md) - Founder direction recorded 2026-08-10: NEXA is above and intended to break tool-centred CAD/BIM/PLM ecosystems; it maintains the accountable relationship between evolving human purpose, possible realities, evidence, consequences, decision and release; capabilities remain downstream and replaceable
+- [NEXA vision guardrail](intent-driven-operating-environment-vision-guardrail.md) - Binding founder direction, corrected 2026-08-16: HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY; NEXA does not replace, integrate, orchestrate or require the engineering ecosystem, and engineering-centric systems are external historical-evidence sources only, never architectural capabilities beneath NEXA
 
 - [Intent-Driven Operating Environment — Stage 6 closure](intent-driven-operating-environment-stage-6-close.md) — Nandha approved and closed Stage 6 on 2026-08-11; Herschel/SPIRE is the primary first-proof case, Autodesk is a separate control/comparison track, and Stage 7 planning is authorized under mandatory independent-review and freeze/hash gates
 

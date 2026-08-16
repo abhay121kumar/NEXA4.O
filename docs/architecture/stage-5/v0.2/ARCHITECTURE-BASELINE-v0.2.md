@@ -1,5 +1,10 @@
 # Stage 5 architecture baseline v0.2
 
+> **Owner architectural correction — 16 August 2026:** this frozen Stage 5 baseline
+> remains evidence about tested responsibility separations, not the current product
+> topology. Any reading that places engineering tools or a capability taxonomy beneath
+> NEXA is superseded by the founding-charter amendment and current vision guardrail.
+
 **Status:** CORRECTIVE BASELINE — Stage 5 remains open pending Nandha's review and
 explicit approval. This supersedes v0.1 as the current review basis; it does not
 erase the historical v0.1 artifacts.

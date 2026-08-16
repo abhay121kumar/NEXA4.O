@@ -1,8 +1,20 @@
 # EXECUTION ROADMAP — Intent-Driven Operating Environment
 
+> **Owner architectural amendment — 16 August 2026:** preserve this locked roadmap as
+> stage history, but interpret all present and future work through the amended founding
+> charter: `HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY`. References below to
+> capability invocation, domain workflows, engineering artifacts or external formats
+> do not place the engineering ecosystem inside NEXA. Such artifacts may be bounded
+> evidence; the originating tools are not required architecture or intermediates.
+
 **Status:** LOCKED v1.0 · Decider: Nandha · Locked: 5 August 2026
 
-**Lock record.** Drafted in chat 2026-08-05; approved by the owner with one wording correction (Stage 1 completion condition — research cannot prove the universal negative that nobody has ever built the loop; it can only establish the best-supported conclusion about nearest systems). Supersedes the unlocked governance-roadmap drafts v1–v3 (chat only, never written to disk). Governed by FOUNDING CHARTER v1.0 (`FOUNDING-CHARTER.md`, LOCKED 2026-08-05).
+**Historical lock record.** Drafted in chat 2026-08-05 and approved by the owner.
+Its earlier caution about universal novelty is preserved as history, but the explicit
+owner amendment of 16 August 2026 now establishes that no existing product has
+completed NEXA as currently defined. This does not establish patentability or validate
+a particular implementation. Governed by the amended FOUNDING CHARTER
+(`FOUNDING-CHARTER.md`).
 
 **Standing rule (the only one):** a stage ends when its completion condition is met and Nandha approves the deliverable; approval of a deliverable never converts a hypothesis into a fact.
 
@@ -16,7 +28,10 @@
 
 **Deliverable:** **one** concise research document with separate sections per question, each containing: sources (with dates), findings, contradictions, open questions, and design implications. No exhaustive dossiers.
 
-**Complete when:** there is enough evidence to design Stage 3 and the Stage 4 experiments — and the nearest-prior-systems section provides the best-supported conclusion about which systems came closest, which parts of the loop they implemented, where they stopped, and which novelty questions remain unresolved.
+**Complete when:** there is enough evidence to design Stage 3 and the Stage 4
+experiments, and the nearest-prior-systems section identifies which ingredients other
+systems implemented, where they retain engineering-centric dependency, and what NEXA
+can learn without importing that dependency.
 
 ## Stage 2 — Two cross-domain test cases
 

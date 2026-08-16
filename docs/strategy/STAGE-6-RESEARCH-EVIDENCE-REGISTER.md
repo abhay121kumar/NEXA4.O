@@ -1,5 +1,8 @@
 # Stage 6 research and evidence register
 
+> **Vision correction — 16 August 2026:** every engineering case in this register is a
+> bounded evidence sample, not a NEXA domain, ontology, workflow or tool layer.
+
 **Status:** EVIDENCE ACQUISITION CLOSED; FIRST-PROOF SELECTION PROPOSED FOR OWNER APPROVAL  
 **Opened:** 11 August 2026  
 **Last updated:** 11 August 2026  
@@ -7,7 +10,9 @@
 
 ## Governing question
 
-Can NEXA demonstrate, using evidence-rich public engineering cases, that a person can move from an incompletely expressed purpose to an accountable result without learning the fragmented command language of CAD, BIM, PLM, simulation, approval, construction, and operational systems?
+Can a bounded historical sample help test whether NEXA can move from incomplete human
+purpose toward accountable reality without requiring the engineering-centric
+representations or ecosystem that produced the sample records?
 
 The proof case is an entry point for testing the generic core. It is not NEXA's permanent domain and does not make any vendor ecosystem the centre of NEXA.
 

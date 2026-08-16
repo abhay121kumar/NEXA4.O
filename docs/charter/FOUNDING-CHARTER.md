@@ -4,23 +4,53 @@
 
 **Lock record.** Drafted and revised v0.1–v0.6 in the owner-led discussion of 5 August 2026 (in chat only, zero disk writes during discussion); approved by the owner and written to disk as v1.0 the same day. Classification boundaries preserved by construction: Section I — established vision principles; Section I-B — business principles, not invention laws; Section II — falsifiable architectural hypotheses; Section III — open research questions; Section IV — experiments, not settled architecture; Appendix A — review evidence, non-constitutional.
 
-**What this lock does NOT do (owner's words):** locking the charter does not convert hypotheses into facts, establish novelty, select a technology, choose an entry domain or approve product code. Future evidence may revise Sections II–IV through a documented amendment process. Section I may change only through the owner's explicit decision.
+**Historical lock boundary (5 August 2026):** the original lock did not convert
+hypotheses into facts, establish novelty, select a technology, choose an entry domain
+or approve product code. The explicit owner amendment below now establishes the
+NEXA-level abstraction distinction and the absence of a completed existing NEXA-level
+product as binding product facts. It does not establish patent claims or prove any
+particular implementation.
+
+**Owner amendment — 16 August 2026.** Nandha explicitly corrected Section I and the
+architectural reading of this charter. NEXA does not replace, integrate, orchestrate,
+or require the engineering ecosystem. It breaks the dependency on engineering-centric
+thinking and representation itself. The amendments below are binding and supersede
+the earlier phrases “replaceable capabilities beneath the environment,” “the human
+keeps authorship and decision,” and any hypothesis that makes a domain compiler,
+engineering model, or incumbent tool ecosystem a necessary conceptual layer. This
+owner amendment changes the charter; it does not rewrite the historical lock record.
 
 ---
 
 ## 0. Vision
 
-> **A global, domain-independent operating environment in which humans, organisations and connected systems express desired outcomes, constraints, decisions, observations and responsibilities; the environment maintains an authoritative semantic record, evaluates claims according to their evidence, plans and coordinates the required capabilities and accountable actions, and supports the production and maintenance of experiences, records, states and outcomes.**
+> **NEXA is a global, domain-independent operating environment that begins with what a
+> human or organisation is trying to make true. It maintains the accountable
+> relationship between evolving purpose and evolving reality; reasons across
+> possibilities, evidence, constraints, consequences, decisions, responsibility,
+> authority, state and history; and solves and drives what should become true without
+> requiring purpose to pass through an engineering-centric representation or software
+> ecosystem.**
 
 *Notes bound to this sentence:*
 
 - **"Supports the production and maintenance"** is deliberate: some outcomes are achieved through coordinated human, organisational, digital and physical action. The environment coordinates, records and evaluates; it does not claim that every outcome is produced entirely inside it.
 - The allocation of decision authority between humans and connected systems is **not settled by this sentence** — it is governed by Q13.
 
-*Topology:* the environment is not a pipeline. Its centre is the authoritative semantic record; around it, contracted paths carry knowledge in and out from different directions:
+*Topology:* the environment is not an engineering pipeline and its centre is not a
+model, document, design or tool. The shortest architectural statement is:
+
+```text
+HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY
+```
+
+The accountable state within NEXA carries knowledge in and out through controlled
+contracts:
 
 - **Entry paths** — expressed intent, workspace interaction, imported artefacts, scans and measurements, sensor observations, capability and simulation results. Each enters through its **own controlled contract**, fixing what kind of assertion it may make, with what authority (H3) and what initial status (H4). No entry path is forced through another; a scanned structure does not pretend to be intent, a supplier price feed does not pretend to be a measurement of the design, an organisational decision does not pretend to be a computation.
-- **Around the record** — **Capability Planning, Execution and Evaluation**: planning proposes which capabilities to invoke and how; execution runs them; evaluation grades every resulting claim by its evidence; the assurance loop re-evaluates when rules, capabilities or observed reality change.
+- **Around the accountable state** — NEXA interprets purpose, reasons about possible
+  realities, evaluates evidence and consequences, reconciles constraints and standing
+  goals, preserves decisions and responsibility, and selects or holds the next action.
 - **Exit paths** — **experiences, records, states and outcomes**: interactive views, issued records, maintained states, and support for accountable actions carried out by people, organisations and machines. Each exit declares the statuses of what it was produced from (P7).
 
 What is architectural is the **set of contracts**, not any fixed order of stages. Sequences exist per workflow; the environment imposes none globally.
@@ -31,7 +61,10 @@ What is architectural is the **set of contracts**, not any fixed order of stages
 
 - **Accountable state** — the current recorded condition of the subject of the work, including assertions, responsibilities, evidence, disagreements, history and required future conditions. It must never be interpreted as merely a digital model state.
 - **Authoritative semantic record** — one authoritative *system of record* that preserves multiple assertion types, disagreements, histories, evidence and perspectives without silently collapsing them into one claim. Its authority comes from being where assertions and their statuses are kept and reconciled — never from a pretence that its contents are verified as a whole.
-- **Capability** — any invocable means of reasoning, modelling, calculation, simulation, planning, documentation, execution or physical-process coordination. Capabilities are replaceable, and may be software, services, machines or organised human work.
+- **Means** — anything that may help reality satisfy the purpose. A means is discovered
+  from the accountable purpose-to-reality problem; it is not selected from a required
+  engineering-tool taxonomy. Historical tools and their artifacts may be observed as
+  evidence, but the tools are not NEXA architectural components.
 - **Interpretation layer** *(working name: Intent, Observation and Decision Interpretation)* — the component that turns expressions (intentions, constraints, decisions, observations, responsibilities) into recorded assertions. "Intent Engine" was rejected as too narrow: observations, responsibilities, imported state and multi-party authority are also first-class inputs. **The final name remains open until the contracts are researched (CP-D).**
 - **Issued record** — an exit-path artefact that has entered contractual, regulatory, manufacturing or historical use: versioned, traceable to the exact record state and rules it was produced from, reproducible on demand, never silently overwritten.
 
@@ -43,25 +76,64 @@ What is architectural is the **set of contracts**, not any fixed order of stages
 
 **P0 — Organised around outcomes and accountable state.**
 
-> "The operating environment is organised around outcomes and accountable state, not around existing software categories, domain workflows, file formats or representations. CAD, BIM, PLM, simulation, planning and rendering are replaceable capabilities beneath the environment, never its conceptual centre."
+> "NEXA is organised around human purpose and its accountable relationship to reality.
+> CAD, CAE, BIM, PLM, simulation, planning, rendering, generative design and other
+> engineering-centric systems are not beneath NEXA and are not required intermediates.
+> They are external examples of the dependency NEXA exists to break. Their artifacts
+> may provide bounded evidence about history or reality without making the originating
+> ecosystem part of NEXA."
 
-**Applicability test (binding on every other section):** the architecture must remain meaningful when there is no CAD model, no geometry, no physical product, no 3D workspace, no manufacturing output, and no single engineering discipline. **It must also remain meaningful when the required outcome is continuing rather than completed, when no single user owns the intent, and when execution occurs partly outside the software.** Any principle, hypothesis or contract that fails this test is either misclassified (it belongs in a domain plugin) or wrongly worded.
+**Applicability test (binding on every other section):** the architecture must remain
+meaningful when there is no CAD model, geometry, engineering document, specialist
+ontology, engineering software, physical product, 3D workspace, manufacturing output,
+or single discipline. It must also remain meaningful when the required outcome is
+continuing rather than completed, when no single user owns the intent, and when action
+occurs partly outside software. Any principle, hypothesis or contract that requires an
+engineering-centric intermediate has been worded wrongly.
 
 **P1 — The invention is generic and global; domains are entry points.** The long-term object is the operating environment itself. Any first domain (architecture, mechanical, others) is a proof and a commercial wedge, and must never redefine the architecture around itself (§V).
 
-**P2 — Humans express intentions and decisions; the system performs the operational work — by default, not by decree.** The human keeps judgment, authorship and responsibility; the system keeps execution, bookkeeping and coordination. The human may always choose to descend: inspecting, performing or overriding low-level operations remains optional and available whenever useful — for trust, for craft, for edge cases — but is never compulsory as the primary way of working. (Symmetry with P3: P3 guarantees freedom of expression at any depth; P2 guarantees freedom of operation at any depth. What is eliminated is compulsion, not access.) Mastering a tool chain must never again be mistaken for the work itself.
+**P2 — Humans express purpose; NEXA carries the translation and solving burden.** NEXA
+is intended to take over the technical interpretation, authorship, reasoning,
+coordination, decisions and actions needed to make the purpose true. The human may
+inspect, react, refine, intervene or override whenever useful, but is not required to
+perform the technical thinking or operate a representation. Present-stage evidence,
+safety and authority gates control what NEXA may decide or execute now; they do not
+reduce the permanent vision to an assistant that leaves responsibility and work with
+the human.
 
 **P3 — Freedom from tool operation, at every level of expression.** Users may express outcomes, constraints, preferences, domain concepts, partial solution ideas, references, examples and direct instructions — the system meets them at whatever depth they choose to speak. The boundary is not "no domain content in intent"; it is that no expression may depend on tool-specific command sequences or low-level software procedures. "A 10 mm bearing hole, H7, concentric to this shaft" is intent; "activate the hole wizard, then set parameters in dialog three" is the disease being eliminated. *(The hole is an illustrative example — Appendix A.)*
 
 **P4 — Open ownership and maximum portability.** The customer owns the intent record and the semantic record. Conversions in and out are transparent; anything that cannot be converted is reported honestly, never silently dropped; there is no hidden lock-in, and leaving is always possible. Universal lossless exchange is the *ambition* — proprietary and poorly documented formats may make it unreachable — so the principle is honesty about loss, not a promise of losslessness.
 
-**P5 — Proposal and evaluation are separated, and evidence is graded.** Capabilities and ML components propose; an independent evaluation layer assigns status and confidence; the human decides. Not every claim is provable: some admit mathematical proof, others only simulation, physical test, measurement, estimation or expert judgment. The system must always use the strongest applicable method **and say which one it used** — no claim is ever presented as stronger than its evidence. "Deterministic" means the evaluation itself is reproducible (same inputs, same verdict, replayable), not that everything is provable.
+**P5 — Proposal and evaluation are separated, and evidence is graded.** Candidate
+possibilities do not approve themselves. A mechanically independent evaluation path
+assigns status and confidence. Human or NEXA decision authority is explicit,
+scope-bound and evidence-bound rather than assumed. Not every claim is provable: the
+system uses the strongest applicable evidence and states what it used; no claim is
+presented as stronger than its evidence. “Deterministic” means the governed evaluation
+is reproducible, not that everything is provable.
 
 **P6 — An interactive workspace appropriate to the domain is a major — possibly primary — experience, technically separate from the authoritative record.** For spatial domains that workspace may be an immersive real-time 3D environment; for others it may be dashboards, plans, notebooks, or forms of interaction not yet designed. *Settled:* experience sovereignty and separation from the record. *Open:* the workspace form per domain, the technology (any named engine is a benchmark candidate only), and whether one workspace is primary anywhere or everywhere (H9, S5, CP-T).
 
 **P7 — Exit paths produce experiences, records, states and outcomes — reproducible, and accountable once issued.** Some outcomes are generated artefacts (documents, models, datasets); some are **continuing actions and maintained states** (a running service, an ongoing compliance posture, a maintained schedule); some are achieved through coordinated human, organisational, digital and physical action that the environment supports and records rather than performs. Whatever is regenerable is regenerated from the record; whatever is **issued** becomes a versioned record per the Glossary — traceable, reproducible on demand, never silently overwritten. Named output types anywhere in this charter (drawings, toolpaths, permit sets…) are illustrative examples, not the definition.
 
 **P8 — Provenance everywhere.** Every decision (human or system), every number, every verdict, every conversion carries its origin. The decision and change history is a first-class asset of the project.
+
+**P9 — Research evidence is part of the product foundation.** NEXA's foundation is
+not validated by a polished final demonstration. Each search, prompt, mathematical or
+physical rule, experiment, failure, correction and owner decision is preserved in its
+own research context. Foundational blocks are researched sequentially; a later success
+cannot retroactively prove an earlier assumption, and nothing is promoted without
+status, provenance, scope and limitation.
+
+> **We are decomposing the research so we can prove the foundations independently;
+> we are not decomposing NEXA itself into a fixed waterfall.**
+
+Research stages are bounded methodology, not NEXA architecture. They close with honest
+demonstrated, falsified or underdetermined verdicts rather than waiting for complete
+knowledge. Later evidence may trigger a scoped, preserved revision; it does not justify
+automatic stage creation or an endless research programme.
 
 ---
 
@@ -79,21 +151,37 @@ What is architectural is the **set of contracts**, not any fixed order of stages
 
 *Believed and design-guiding; explicitly falsifiable; each names its test. Nothing here is law.*
 
-**H1 — The five-component cut is right.** Intent, Observation and Decision Interpretation *(working name — final naming open, CP-D)* · semantic record kernel · Capability Planning, Execution and Evaluation · workspace(s) · exit paths — **connected by contracts, not arranged in a fixed sequence.** *Test:* the contracts survive CP-D and two dissimilar domain designs without boundary redraws.
+**H1 — SUPERSEDED by the owner amendment of 16 August 2026.** The earlier
+five-component cut and named capability layer are not the product architecture. Any
+future component cut must implement the direct `purpose / intent -> NEXA -> reality`
+relationship without reintroducing engineering-system categories as the middle.
 
 **H2 — A minimal, justified core is achievable.** Candidate universal abstractions: identity, versioning, relationship, constraint, status, provenance — joined by **party, responsibility, obligation, authority, schedule, resource, risk**. Suspected cross-domain concepts from engineering (space, time, material, cost, tolerance, units) remain suspects — examples drawn from one family of domains, not commitments. Admission rule: a concept enters the core only when **broadly necessary across domains and formally justified in writing.** *Test:* S1 across dissimilar domain families; the vocabulary both need but the core lacks is the finding.
 
-**H3 — Bidirectional knowledge flow; two first-class entry directions.** The record is fed by intent interpretation, direct interaction, imported artefacts, scans and measurements, capability results and real-world feedback. **Design-from-intent** (start from goals, derive a design) and **understanding-from-reality** (start from an existing or observed subject, then let intent reinterpret and modify it) are both native workflows — neither is the special case. Authority is partitioned by assertion kind: intent is authoritative for the normative (what should be true); observation is authoritative for the factual (what is measured to be true); the designed portion is reconciled between them, and normative-vs-factual disagreement surfaces as explicit discrepancy, never a silent overwrite in either direction. *Test:* S2.
+**H3 — Purpose and reality are distinct, bidirectional sources.** Purpose states what
+should become true; observations and bounded evidence state what may already be true.
+NEXA reconciles them without requiring either side to become an engineering design.
+Authority is partitioned by assertion kind, and disagreement between desired and
+observed reality remains explicit rather than being silently overwritten. *Test:* S2.
 
 **H4 — An explicit epistemic ledger.** Every assertion carries status (`proposed · assumed · derived · simulated · tested · measured · proven · disputed`), an evidence class per P5, confidence, and provenance. The record must hold incomplete, uncertain and provisional information — representing uncertainty is a feature; false certainty is the failure mode. Evaluation *changes* status; it never blocks representation. Strictness lives in two places only: status upgrades require the corresponding evidence, and every exit path declares the statuses it was produced from. *Test:* S2/S4.
 
-**H5 — Progressive lowering is a candidate structure for domain compilers, where domains benefit from compilation.** Within the capability layer, some domains (engineering among them) may be well served by compiler-style progressive lowering of intent into operations; **specialised domain compilers exist beneath the capability layer when needed — an optional implementation pattern, not the layer itself.** The compiler framing is explicitly an open technical hypothesis imported from compiler engineering. *Test:* S3.
+**H5 — REFRAMED by the owner amendment of 16 August 2026.** NEXA may internally use
+temporary representations or transformations while solving, but no domain compiler,
+engineering representation or specialist software is a required architectural layer.
+Any internal transformation must remain invisible as a human prerequisite and must be
+discardable without changing the purpose-to-reality contract.
 
 **H6 — Evaluation runs as a continuous assurance loop.** Verdicts are recomputed when rules, capabilities, prices or observed reality change; verdict drift is surfaced, not discovered by accident. *Test:* S4 re-run after a rule change.
 
 **H7 — Direct interaction can be lifted into intent.** A grab-and-drag or an in-workspace instruction becomes a recorded decision/constraint through the same chain as language — the known round-trip failure of model-driven engineering, treated as solvable until evidence says otherwise. *Test:* S5.
 
-**H8 — Novelty is unproven.** The assumption that no one has built this complete loop is a claim under continuous audit (MBSE/PLM, intent-based networking, MDE history, generative platforms, research prototypes). If a prior system built it, we study why it stopped where it stopped. **No novelty claim in this charter may be treated as established.**
+**H8 — Owner-established abstraction distinction.** Existing systems may contain
+individual ingredients, but no existing product has completed NEXA as defined here:
+human purpose as the primary computational object, no required engineering-centric
+intermediate, and an accountable solve path to reality. Prior-system study remains
+useful for learning and competitive awareness; it does not reopen this product fact.
+Patentability and particular implementation claims are separate questions.
 
 **H9 — One workspace can be primary across domains.** Possibly false: some domains may remain drawings-first, dashboard-first or instrument-first. Workspace technology and per-domain primacy are CP-T decisions made on S5 evidence and benchmarks, not founding commitments.
 
@@ -113,7 +201,9 @@ What is architectural is the **set of contracts**, not any fixed order of stages
 - **Q8** — Cross-domain constraint propagation in one graph — tractable at what scale?
 - **Q9** — How lossless can direct-interaction lifting be in practice?
 - **Q10** — What does reproducible evaluation mean over numeric engines and engine upgrades, and how is it labeled?
-- **Q11** — Novelty audit (standing): who came closest, and why did they stop?
+- **Q11** — Prior-system audit (standing): which ingredients exist elsewhere, where
+  do those systems retain engineering-centric dependency, and what can NEXA learn
+  without adopting that dependency?
 - **Q12** — The workspace protocol: delta streaming out, intent lifting in, verdict overlays, multi-user presence — the minimal contract?
 - **Q13** — Control and responsibility: when may the system act automatically, when must it request approval, and how are safety-critical or legally accountable decisions reserved to qualified humans — enforced technically, not just by policy?
 - **Q14** — Many humans, many organisations: conflicting goals, permissions, contractual authority, changing ownership. Whose intent wins, how are conflicts represented and resolved, how do authority and liability transfer over a project's life?
@@ -135,18 +225,28 @@ What is architectural is the **set of contracts**, not any fixed order of stages
 
 ---
 
-## V. THE ENTRY-DOMAIN FIREWALL
+## V. THE EVIDENCE-SAMPLE FIREWALL
 
-1. Core contracts are designed at the core level; domain needs are met in the domain plugin layer.
-2. If the entry domain appears to require a core change, the change must be justified in writing as **broadly necessary across domains** — "the building needs it" is never sufficient.
-3. Entry-domain business strategy (wedge, pricing, migration bridges) lives in the BRD, never in this charter.
-4. The firewall test: every concept in the core must have a written justification of broad necessity and a formal definition. Shared cross-domain concepts are permitted on those terms — the test is justified necessity, not the absence of domain nouns.
+1. A bounded domain sample supplies evidence about one reality; it does not define the
+   NEXA architecture, workflow or ontology.
+2. Sample-specific terms remain at the evidence boundary unless they are formally
+   justified as universally necessary to the purpose-to-reality relationship.
+3. A specialist tool, artifact type or workflow can never enter the core merely
+   because the sample uses it.
+4. The firewall test is direct: remove the sample's engineering vocabulary and tool
+   ecosystem. If NEXA can no longer represent purpose, reality, evidence,
+   consequences, responsibility, authority and decision, the architecture is biased
+   and must be corrected.
 
 ---
 
 ## VI. What this charter is not
 
-Not a product specification, not a roadmap, and not a technology selection (workspace engines, geometry kernels, model providers are CP-T decisions made on benchmarks and spike evidence). Sections II–IV are expected to change under evidence, through the documented amendment process named in the lock record. Section I changes only by the owner's explicit decision. No novelty claim herein is established (H8). Component names marked "working name" are open until CP-D.
+Not a product specification, roadmap or technology selection. Sections II–IV may
+change under evidence through documented amendment; Section I changes only by explicit
+owner decision. The owner-established NEXA abstraction distinction is binding. Claims
+about a particular implementation, patent, safety, usability, execution or scale still
+require their own evidence.
 
 ---
 
@@ -157,7 +257,7 @@ Not a product specification, not a roadmap, and not a technology selection (work
 | Reference | Where | Classification |
 |---|---|---|
 | "10 mm bearing hole, H7…" vs "hole wizard" | P3 | Illustrative example |
-| CAD, BIM, PLM, simulation, planning, rendering | P0 | Named only to be classified: replaceable capabilities |
+| CAD, CAE, BIM, PLM, simulation, planning, rendering | P0 + owner amendment | External engineering-centric paradigm; artifacts may be evidence, systems are not NEXA architecture |
 | Drawings, toolpaths, permit sets | P7 | Illustrative examples of issued records |
 | Manufacturing, physical products | P7, H3, vision | Optional domain capability; one outcome class |
 | Unreal / any real-time 3D engine | P6, H9, S5 | Replaceable implementation candidate + open hypothesis |
@@ -167,5 +267,5 @@ Not a product specification, not a roadmap, and not a technology selection (work
 | Imported models, exchange formats | S6, §I-B | Migration bridge |
 | Vendor APIs | §I-B | Migration bridge, never architecture |
 | "Building program / machined part" | S1 | Illustrative; S1 forcibly includes a non-engineering domain |
-| MBSE/PLM/IBN/MDE/generative platforms | H8, Q11 | Prior-art audit targets (novelty unproven) |
+| MBSE/PLM/IBN/MDE/generative platforms | H8, Q11 | External ingredient/comparison systems that retain a different conceptual centre |
 | Architecture / mechanical engineering | P1, §V | Entry-point candidates only, behind the firewall |

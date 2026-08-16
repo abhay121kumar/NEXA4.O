@@ -1,5 +1,9 @@
 # Stage 5 corrective review v0.2 — for owner decision
 
+> **Owner architectural correction — 16 August 2026:** the bounded test results remain
+> historical evidence. The reviewed component/capability framing does not override the
+> later binding `purpose / intent -> NEXA -> reality` architecture.
+
 **Status:** STAGE 5 APPROVED AND CLOSED BY NANDHA, 9 August 2026. Stage 6 has not
 started and requires a separate owner instruction.
 

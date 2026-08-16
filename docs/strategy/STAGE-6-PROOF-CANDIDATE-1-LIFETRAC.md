@@ -1,5 +1,9 @@
 # Stage 6 proof candidate 1 - LifeTrac corrective engineering outcome
 
+> **Vision correction — 16 August 2026:** this unselected historical candidate does
+> not define NEXA's architecture. Its engineering artifacts may be treated as evidence
+> about a prior reality; its tools are not capabilities beneath NEXA.
+
 **Status:** CANDIDATE FOR NANDHA'S VERIFICATION, 9 August 2026. This is not a chosen
 domain, BRD, product design, safety approval, or instruction to build a machine.
 
@@ -11,14 +15,14 @@ path:
 > An outcome author asks for a modular tractor drive/wheel configuration that preserves
 > stated torque and operational constraints after a documented coupling failure. The
 > environment turns the intent and evidence into an accountable proposal, shows its
-> dependencies and unresolved risks, invokes replaceable design/analysis capabilities
-> where available, and never presents the proposal as an approved or safe physical
+> dependencies and unresolved risks, determines the accountable direction without
+> depending on design/analysis software, and never presents the proposal as an approved or safe physical
 > release without the missing authority and test evidence.
 
 This is deliberately not "make a CAD model of a tractor." The point is to replace the
-human's dependence on a chain such as 3D model -> drawing -> CAM -> tool operation as
-the centre of the work. CAD, drawing, calculation, BOM, fabrication, and test material
-become evidence or replaceable capabilities beneath the intent-to-outcome process.
+human's dependence on a chain such as 3D model -> drawing -> CAM -> tool operation.
+CAD, drawings, calculations, BOMs, fabrication records and test material may be
+historical evidence; the originating ecosystem does not sit beneath NEXA.
 
 ## Why this candidate fits better than the initial alternatives
 

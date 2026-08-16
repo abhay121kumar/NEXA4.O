@@ -5,10 +5,12 @@ Stage 7 work is approved by this opening record.
 
 ## Correct framing
 
-The product vision is a global, domain-independent operating environment. It is not a
-CAD replacement for one profession, and it is not a narrow customer tool. CAD, BIM,
-PLM, simulation, planning, and rendering are replaceable capabilities beneath the
-environment.
+The product vision is a global, domain-independent operating environment. NEXA does
+not replace, integrate, orchestrate or require CAD, CAE, BIM, PLM, simulation,
+planning, rendering or the engineering ecosystem. It breaks the dependency on
+engineering-centric translation itself. Retained artifacts from those systems may
+serve as bounded evidence about historical reality, but the systems are not
+capabilities beneath NEXA.
 
 Stage 6 does not choose the product's only user. It chooses the first public proof
 case: one domain and one outcome path used to test and demonstrate the generic core.
@@ -22,8 +24,9 @@ intent. It is:
 
 The loop may use informative candidates and reactions to clarify what matters. A
 reaction remains a preference or proposal unless it is explicitly formalized and
-authorized as a binding requirement. CAD/BIM/PLM/generative tools remain replaceable
-capabilities below this interaction, never the required human language. See
+authorized as a binding requirement. Engineering-centric systems remain outside this
+interaction. Their evidence may be read, but their representations are neither the
+human language nor the NEXA architecture. See
 `../../meta/memory/intent-driven-operating-environment-vision-guardrail.md`.
 
 ## What this stage will decide
@@ -55,8 +58,9 @@ general product category.
    current primary research frame is the full CATIA/PLM ecosystem: knowledge rules,
    parts and assemblies, product identity, change authority, analysis and downstream
    records. The proof must be more than a change form or a generated CAD object:
-   ordinary engineering intent is interpreted, evaluated, lowered into replaceable
-   capabilities, and returned with evidence, authority, impact, and history. See
+ordinary human purpose is interpreted and reconciled against evidence-bounded reality,
+   with consequences, authority, responsibility and history exposed without requiring
+   the CATIA/PLM ecosystem. See
    `STAGE-6-CATIA-ECOSYSTEM-RESEARCH-v0.1.md`.
 2. **Software/runtime change governance** for compatibility, performance, rollout,
    and release. It must not become generic issue tracking or a software-only rewrite
