@@ -1,0 +1,40 @@
+{
+  "commands": [
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    }
+  ],
+  "generic_faults_red": 4,
+  "grader_cases": 9,
+  "grader_cases_matched": 9,
+  "required_red_reasons": [
+    "RED_HASH_MISMATCH",
+    "RED_LOCATOR_NOT_UNIQUE",
+    "RED_LOCATOR_TOO_SHORT",
+    "RED_NON_DISTINCT_EVIDENCE_ROLES",
+    "RED_RUN_NOT_PASS",
+    "RED_SPECIFIED_NOT_IMPLEMENTED",
+    "RED_UNBOUND_CAPABILITY_TOKEN"
+  ],
+  "schema_version": "stage9-preflight-result-v0.2",
+  "status": "PASS",
+  "test_counts": {
+    "grader_preflight": 15,
+    "lane_a_grounding": 5,
+    "lane_b_inventory": 3,
+    "synthetic_positive": 3,
+    "total": 26
+  }
+}

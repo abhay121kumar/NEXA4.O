@@ -1,0 +1,132 @@
+{
+  "schema_version": "stage9-grader-injected-faults-v0.1",
+  "cases": [
+    {
+      "case_id": "G-HASH-MISMATCH-NOT-ABSENCE",
+      "claim_id": "P5-A",
+      "inventory_complete": true,
+      "evidence": [
+        {
+          "evidence_id": "E-BAD-HASH",
+          "kind": "capability_observation",
+          "token": "stable_visible_subject_identity",
+          "bindings": {
+            "code": {
+              "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "locator": "class VisibleSubject"
+            },
+            "run": {
+              "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt",
+              "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820",
+              "locator": "ASSERT-P5A-SUBJECT-IDENTITY PASS"
+            }
+          }
+        }
+      ],
+      "expected": {"status": "RED", "reason_code": "RED_HASH_MISMATCH"}
+    },
+    {
+      "case_id": "G-FREE-TOKENS-REJECTED",
+      "claim_id": "P5-A",
+      "inventory_complete": true,
+      "evidence": [
+        {
+          "path": "synthetic/by-hand",
+          "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB",
+          "locator": "typed by producer",
+          "kind": "participating_code",
+          "tokens": ["stable_visible_subject_identity", "user_controlled_viewpoint", "multiple_orientation_replay"],
+          "hash_verified": true,
+          "replay_verified": true
+        }
+      ],
+      "claimed_grade": "IMPLEMENTED_AND_REPLAY_VERIFIED",
+      "expected": {"status": "RED", "reason_code": "RED_UNBOUND_CAPABILITY_TOKEN"}
+    },
+    {
+      "case_id": "G-SPECIFICATION-CANNOT-BECOME-IMPLEMENTATION",
+      "claim_id": "P5-A",
+      "inventory_complete": true,
+      "evidence": [
+        {
+          "evidence_id": "E-SPEC-ONLY",
+          "kind": "specification",
+          "token": null,
+          "bindings": {
+            "specification": {
+              "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py",
+              "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB",
+              "locator": "class VisibleSubject"
+            }
+          }
+        }
+      ],
+      "claimed_grade": "IMPLEMENTED_AND_REPLAY_VERIFIED",
+      "expected": {"status": "RED", "reason_code": "RED_SPECIFIED_NOT_IMPLEMENTED"}
+    },
+    {
+      "case_id": "G-BOUND-WITHOUT-NAMED-TEST-STAYS-BOUNDED",
+      "claim_id": "P5-A",
+      "inventory_complete": true,
+      "evidence": [
+        {
+          "evidence_id": "E-BOUNDED",
+          "kind": "capability_observation",
+          "token": "stable_visible_subject_identity",
+          "bindings": {
+            "code": {
+              "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py",
+              "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB",
+              "locator": "class VisibleSubject"
+            },
+            "run": {
+              "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt",
+              "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820",
+              "locator": "ASSERT-P5A-SUBJECT-IDENTITY PASS"
+            }
+          }
+        }
+      ],
+      "expected": {"status": "GRADE", "grade": "BOUNDED_DEMONSTRATION_ONLY"}
+    },
+    {
+      "case_id": "G-TOP-GRADE-POSITIVE-CONTROL",
+      "claim_id": "P5-A",
+      "inventory_complete": true,
+      "evidence": [
+        {
+          "evidence_id": "E-SUBJECT",
+          "kind": "capability_observation",
+          "token": "stable_visible_subject_identity",
+          "bindings": {
+            "code": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py", "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB", "locator": "class VisibleSubject"},
+            "test": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_test.py", "sha256": "9AEB483FFBF9B63D3EA289AF688986F268C4250C724AD15F9EEE4DA757F9094E", "locator": "def test_stable_visible_subject_identity"},
+            "run": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt", "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820", "locator": "ASSERT-P5A-SUBJECT-IDENTITY PASS"}
+          }
+        },
+        {
+          "evidence_id": "E-VIEWPOINT",
+          "kind": "capability_observation",
+          "token": "user_controlled_viewpoint",
+          "bindings": {
+            "code": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py", "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB", "locator": "def set_viewpoint"},
+            "test": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_test.py", "sha256": "9AEB483FFBF9B63D3EA289AF688986F268C4250C724AD15F9EEE4DA757F9094E", "locator": "def test_user_controlled_viewpoint"},
+            "run": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt", "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820", "locator": "ASSERT-P5A-VIEWPOINT-CONTROL PASS"}
+          }
+        },
+        {
+          "evidence_id": "E-ORIENTATIONS",
+          "kind": "capability_observation",
+          "token": "multiple_orientation_replay",
+          "bindings": {
+            "code": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py", "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB", "locator": "def replay_orientations"},
+            "test": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_test.py", "sha256": "9AEB483FFBF9B63D3EA289AF688986F268C4250C724AD15F9EEE4DA757F9094E", "locator": "def test_multiple_orientation_replay"},
+            "run": {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt", "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820", "locator": "ASSERT-P5A-MULTIPLE-ORIENTATIONS PASS"}
+          }
+        }
+      ],
+      "expected": {"status": "GRADE", "grade": "IMPLEMENTED_AND_REPLAY_VERIFIED"}
+    }
+  ]
+}

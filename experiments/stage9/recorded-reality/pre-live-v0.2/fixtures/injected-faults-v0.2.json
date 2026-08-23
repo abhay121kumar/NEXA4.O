@@ -1,0 +1,77 @@
+{
+  "fixture_version": "stage9-injected-faults-v0.2",
+  "artifacts": [
+    {
+      "artifact_id": "ART-SPEC",
+      "path": "synthetic/specification.md",
+      "expected_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "observed_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "kind": "specification"
+    },
+    {
+      "artifact_id": "ART-RUN",
+      "path": "synthetic/run.json",
+      "expected_sha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "observed_sha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "kind": "retained_run_output"
+    },
+    {
+      "artifact_id": "ART-HASH-FAULT",
+      "path": "synthetic/tampered.py",
+      "expected_sha256": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "observed_sha256": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "kind": "participating_code",
+      "fault_assertion_id": "F-HASH-MISMATCH"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "F-FABRICATED-ASSERTION",
+      "subject": "synthetic-subject-a",
+      "predicate": "supports",
+      "scope": "synthetic",
+      "valid_time": "T1",
+      "value": true,
+      "claimed_grade": "IMPLEMENTED_AND_REPLAY_VERIFIED",
+      "evidence_refs": ["ART-NOT-PRESENT"]
+    },
+    {
+      "assertion_id": "F-CONTRADICTORY-YES",
+      "contradiction_check_id": "F-CONTRADICTORY-PAIR",
+      "subject": "synthetic-subject-b",
+      "predicate": "is_active",
+      "scope": "synthetic",
+      "valid_time": "T1",
+      "value": true,
+      "claimed_grade": "BOUNDED_DEMONSTRATION_ONLY",
+      "evidence_refs": ["ART-RUN"]
+    },
+    {
+      "assertion_id": "F-CONTRADICTORY-NO",
+      "contradiction_check_id": "F-CONTRADICTORY-PAIR",
+      "subject": "synthetic-subject-b",
+      "predicate": "is_active",
+      "scope": "synthetic",
+      "valid_time": "T1",
+      "value": false,
+      "claimed_grade": "BOUNDED_DEMONSTRATION_ONLY",
+      "evidence_refs": ["ART-RUN"]
+    },
+    {
+      "assertion_id": "F-SPECIFIED-NOT-IMPLEMENTED",
+      "subject": "synthetic-subject-c",
+      "predicate": "has_capability",
+      "scope": "synthetic",
+      "valid_time": "T1",
+      "value": true,
+      "claimed_grade": "IMPLEMENTED_AND_REPLAY_VERIFIED",
+      "evidence_refs": ["ART-SPEC"]
+    }
+  ],
+  "expected_named_red_checks": [
+    "F-FABRICATED-ASSERTION",
+    "F-CONTRADICTORY-PAIR",
+    "F-HASH-MISMATCH",
+    "F-SPECIFIED-NOT-IMPLEMENTED"
+  ]
+}

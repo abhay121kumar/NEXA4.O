@@ -1,0 +1,111 @@
+{
+  "schema_version": "stage9-p5-grade-rules-v0.2",
+  "status": "PREWRITTEN_BEFORE_REAL_ARTIFACT_ASSESSMENT",
+  "fail_closed_default": "UNDETERMINED",
+  "grade_precedence": [
+    "CONTRADICTED",
+    "IMPLEMENTED_AND_REPLAY_VERIFIED",
+    "BOUNDED_DEMONSTRATION_ONLY",
+    "SPECIFIED_NOT_IMPLEMENTED",
+    "NOT_BUILT_IN_DECLARED_SCOPE",
+    "UNDETERMINED"
+  ],
+  "common_requirements": {
+    "implemented_required_evidence_kinds": [
+      "participating_code",
+      "retained_run_output"
+    ],
+    "implemented_requires_replay_verified_run": true,
+    "implemented_requires_verified_hashes": true,
+    "implemented_requires_exact_path_and_locator": true,
+    "implemented_requires_each_token_bound_to_code_named_test_and_run_assertion": true,
+    "implemented_requires_distinct_code_test_run_paths": true,
+    "implemented_requires_test_and_run_locators_with_machine_observed_pass": true,
+    "binding_locator_minimum_characters": 16,
+    "binding_locator_must_have_exactly_one_match": true,
+    "self_declared_token_hash_or_replay_flags_are_forbidden": true,
+    "integrity_failure_precedes_semantic_grade": true,
+    "bounded_requires_executable_or_run_evidence": true,
+    "specified_evidence_kinds": [
+      "contract",
+      "architecture",
+      "plan",
+      "specification"
+    ],
+    "not_built_requires_complete_declared_inventory": true
+  },
+  "claims": {
+    "P5-A": {
+      "claim": "A person can inspect the visible subject from any angle.",
+      "required_tokens_for_implemented": [
+        "stable_visible_subject_identity",
+        "user_controlled_viewpoint",
+        "multiple_orientation_replay"
+      ],
+      "bounded_examples": [
+        "fixed view",
+        "static evidence panel",
+        "pre-rendered viewpoints without user-controlled inspection"
+      ]
+    },
+    "P5-B": {
+      "claim": "A person can ask questions through what is shown.",
+      "required_tokens_for_implemented": [
+        "live_user_question_input",
+        "question_bound_to_current_visible_subject",
+        "traceable_answer_or_hold"
+      ],
+      "bounded_examples": [
+        "fixed pre-authored questions",
+        "question answering without binding to the visible subject",
+        "evidence panels without live question intake"
+      ]
+    },
+    "P5-C": {
+      "claim": "A person can select and modify a particular part against an expectation.",
+      "required_tokens_for_implemented": [
+        "stable_part_identity",
+        "user_selected_part",
+        "before_after_state",
+        "expectation_bound_modification",
+        "modification_persisted_without_silent_history_overwrite"
+      ],
+      "bounded_examples": [
+        "synthetic manipulation event",
+        "generic parameter change without visible part identity",
+        "change proposal without actual subject modification"
+      ]
+    },
+    "P5-D": {
+      "claim": "NEXA reports a defined percentage of purpose or expectation achievement after modification.",
+      "required_tokens_for_implemented": [
+        "post_modification_recalculation",
+        "named_metric_numerator",
+        "named_metric_denominator",
+        "purpose_or_expectation_binding",
+        "percentage_output_with_limits"
+      ],
+      "bounded_examples": [
+        "unbound score",
+        "percentage unrelated to a modification",
+        "simulation metric without purpose or expectation denominator"
+      ]
+    },
+    "P5-E": {
+      "claim": "NEXA identifies and explains what a modification affects.",
+      "required_tokens_for_implemented": [
+        "change_trigger_identity",
+        "recorded_relationship_traversal",
+        "affected_subject_identity",
+        "explanation_path",
+        "declared_completeness_limit"
+      ],
+      "bounded_examples": [
+        "static affected list",
+        "pre-authored warning",
+        "relationship traversal not triggered by the modification"
+      ]
+    }
+  },
+  "rule_change_policy": "This v0.2 repair supersedes the invalidated v0.1 grading run. Any later rule change requires another version and explicit owner direction before rerun."
+}

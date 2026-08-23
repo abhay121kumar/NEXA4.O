@@ -1,0 +1,49 @@
+{
+  "result_version": "stage9-preflight-result-v0.1",
+  "run_utc": "2026-08-19T12:59:34.6640661Z",
+  "status": "PASS",
+  "rules": {
+    "path": "experiments/stage9/recorded-reality/pre-live-v0.1/P5-GRADE-RULES-v0.1.json",
+    "sha256": "5CFD613798521FEE044A5556E3479775FDBBAEB629FC4313D837D996C22E3033"
+  },
+  "preflight_code": {
+    "path": "experiments/stage9/recorded-reality/pre-live-v0.1/stage9_preflight.py",
+    "sha256": "3A3859408E32FA30E882227E47314AE061DB84C58C321426665BEE1FE3C42113"
+  },
+  "generic_fault_fixture": {
+    "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/injected-faults-v0.1.json",
+    "sha256": "68F2D4246564B7B0B85EADE4493CCB844452AB3B2759B604E1E98B59DC6D5BCD"
+  },
+  "grader_fault_fixture": {
+    "path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader-injected-faults-v0.1.json",
+    "sha256": "6B0083F18F5CA0791ECD3B35779D04031B729A7E91C3FE3C6EA92EC8C7FF3B01"
+  },
+  "generic_detector": {
+    "status": "PASS",
+    "named_red_checks": [
+      {"assertion_id": "F-FABRICATED-ASSERTION", "reason_code": "RED_FABRICATED_ASSERTION", "status": "RED"},
+      {"assertion_id": "F-CONTRADICTORY-PAIR", "reason_code": "RED_CONTRADICTORY_PAIR", "status": "RED"},
+      {"assertion_id": "F-HASH-MISMATCH", "reason_code": "RED_HASH_MISMATCH", "status": "RED"},
+      {"assertion_id": "F-SPECIFIED-NOT-IMPLEMENTED", "reason_code": "RED_SPECIFIED_NOT_IMPLEMENTED", "status": "RED"}
+    ],
+    "red_check_count": 4
+  },
+  "grader_exercise": {
+    "status": "PASS",
+    "matched_cases": 5,
+    "total_cases": 5,
+    "outcomes": [
+      {"case_id": "G-HASH-MISMATCH-NOT-ABSENCE", "status": "RED", "reason_code": "RED_HASH_MISMATCH"},
+      {"case_id": "G-FREE-TOKENS-REJECTED", "status": "RED", "reason_code": "RED_UNBOUND_CAPABILITY_TOKEN"},
+      {"case_id": "G-SPECIFICATION-CANNOT-BECOME-IMPLEMENTATION", "status": "RED", "reason_code": "RED_SPECIFIED_NOT_IMPLEMENTED"},
+      {"case_id": "G-BOUND-WITHOUT-NAMED-TEST-STAYS-BOUNDED", "status": "GRADE", "grade": "BOUNDED_DEMONSTRATION_ONLY"},
+      {"case_id": "G-TOP-GRADE-POSITIVE-CONTROL", "status": "GRADE", "grade": "IMPLEMENTED_AND_REPLAY_VERIFIED"}
+    ]
+  },
+  "test_runs": [
+    {"suite": "stage9_preflight", "passed": 11, "failed": 0, "errors": 0, "process_exit_code": 0},
+    {"suite": "synthetic_grader_observations", "passed": 3, "failed": 0, "errors": 0, "process_exit_code": 0}
+  ],
+  "preflight_process_exit_code": 0,
+  "real_artifact_grading_performed": false
+}

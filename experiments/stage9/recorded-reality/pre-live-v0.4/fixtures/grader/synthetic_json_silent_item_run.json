@@ -1,0 +1,14 @@
+{
+  "all_gates_passed": true,
+  "summaries": [
+    {
+      "name": "SYNTHETIC-P5A-SUBJECT-IDENTITY-SUMMARY",
+      "state_before": {
+        "baselines": 0
+      },
+      "state_after": {
+        "baselines": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "policy_version": "stage9-domain-erasure-v0.4",
+  "basis": "Sequential research map universal domain-erasure gate and Founding Charter section V evidence-sample firewall. The sample may populate a universal contract; it may not define it.",
+  "forbidden_case_insensitive_terms": [
+    "herschel",
+    "spire",
+    "harness",
+    "connector",
+    "pin",
+    "ncr",
+    "eicd",
+    "catia",
+    "autodesk",
+    "siemens",
+    "dassault",
+    "cad",
+    "cae",
+    "bim",
+    "plm",
+    "f-35",
+    "f35",
+    "f135"
+  ],
+  "term_matching": "case-insensitive, word-boundary; the same predicate the frozen Stage 8 package uses, so 'pinned' does not match 'pin'",
+  "policy_file_is_never_scanned": "This policy necessarily contains every forbidden term, so it is excluded from both lists by construction.",
+  "universal_contract_files": [
+    "experiments/stage9/recorded-reality/pre-live-v0.4/stage9_preflight.py",
+    "experiments/stage9/recorded-reality/pre-live-v0.4/P5-GRADE-RULES-v0.4.json",
+    "experiments/stage9/recorded-reality/pre-live-v0.4/domain_erasure_v04.py",
+    "experiments/stage9/recorded-reality/pre-live-v0.4/verify_freeze.py",
+    "experiments/stage9/recorded-reality/lane_a_grounding_v04.py",
+    "experiments/stage9/recorded-reality/lane_b_inventory_v04.py",
+    "experiments/stage9/recorded-reality/lane_b_grade_v04.py",
+    "experiments/stage9/recorded-reality/verify_stage9_result_v04.py",
+    "experiments/stage9/recorded-reality/start_run_v04.py",
+    "experiments/stage9/recorded-reality/build_freeze_manifest_v04.py"
+  ],
+  "declared_sample_population_files": [
+    "experiments/stage9/recorded-reality/build_lane_a_assertions_v04.py",
+    "experiments/stage9/recorded-reality/stage9_result_v04.py"
+  ],
+  "why_two_lists": "The mechanism must survive erasure; the populated sample must not be hidden. A file exempted as sample population must actually contain sample vocabulary, otherwise the exemption is unnecessary and the file belongs in the scanned list."
+}

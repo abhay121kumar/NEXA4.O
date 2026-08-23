@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa:stage8:purpose-event:v0.1",
+  "title": "Stage 8 append-only purpose event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "sequence",
+    "recorded_utc",
+    "event_type",
+    "actor",
+    "payload",
+    "previous_event_sha256",
+    "event_sha256"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 1},
+    "recorded_utc": {"type": "string", "format": "date-time"},
+    "event_type": {
+      "enum": [
+        "EXPRESSION_RECEIVED",
+        "INTERPRETATION_OFFERED",
+        "HUMAN_JUDGMENT_RECORDED",
+        "REFINEMENT_RECORDED",
+        "PURPOSE_STATE_RECORDED",
+        "SESSION_CLOSED"
+      ]
+    },
+    "actor": {"enum": ["OWNER", "NEXA", "RECORDER"]},
+    "payload": {"type": "object"},
+    "previous_event_sha256": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[A-F0-9]{64}$"}
+      ]
+    },
+    "event_sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}
+  }
+}
+

@@ -1,0 +1,48 @@
+{
+  "schema_version": "recorded-reality-run2-pre-acquisition-freeze-v0.1",
+  "status": "FROZEN_BEFORE_SOURCE_ACQUISITION",
+  "freeze_created_at_utc": "2026-08-23T17:29:39.6407713Z",
+  "aggregate_recipe": "SHA-256 of UTF-8 lines: path + NUL + decimal bytes + NUL + uppercase SHA-256 + LF, in files-array order",
+  "file_count": 6,
+  "total_bytes": 38744,
+  "aggregate_sha256": "F64A01FF6043BA94623C48CBEAB0E09B564863C373AACDD13A280510560DCD99",
+  "files": [
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ENGINE-DOMAIN-QUESTION-v0.1.md",
+      "bytes": 7545,
+      "sha256": "2AEC2243D34CB9EA1A647F28241362245E98E3FFDAAC1A96D71598D690E8939A"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-PROPOSAL-v0.1.md",
+      "bytes": 7456,
+      "sha256": "93CF7B46A6DD306850234CE5891E516CD45548FD11BA785EFA507A90B5C5D64B"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-OWNER-APPROVAL-2026-08-23.md",
+      "bytes": 1453,
+      "sha256": "9919F544E95EB5E4EC7FC107D0F50B4C1C6C07D01338176FBB03EB62CC418279"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ACQUISITION-CONTROL-v0.1.json",
+      "bytes": 2144,
+      "sha256": "5256D4BF5EAFD4B7A25BE32898D52A4A27E60172C2CDB7CDCE955938B5D37645"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-RESULT-v0.1.md",
+      "bytes": 2752,
+      "sha256": "D9DC54BB4350DFAD515441C97E7F25A83C8871E7D9292506DD0FCC2408B865B4"
+    },
+    {
+      "path": "meta/memory/intent-driven-operating-environment-vision-guardrail.md",
+      "bytes": 17394,
+      "sha256": "1D899F082E65FE33FD7685592D7C073DECE5AA997BCEB019C4D5AF15F8960D1C"
+    }
+  ],
+  "hard_stop": "Any request failure or response-identity failure stops acquisition; no substitution without new owner approval.",
+  "does_not_authorize": [
+    "alternate URLs or sources",
+    "recorded-reality assessment before corpus and controls freeze",
+    "Stage 10",
+    "design, simulation, physics or manufacturing work"
+  ]
+}

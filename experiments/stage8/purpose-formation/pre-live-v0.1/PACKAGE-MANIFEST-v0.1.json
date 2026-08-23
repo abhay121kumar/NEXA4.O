@@ -1,0 +1,78 @@
+{
+  "manifest_version": "stage8-purpose-formation-package-manifest-v0.1",
+  "status": "FROZEN_PRE_LIVE",
+  "frozen_date": "2026-08-16",
+  "manifest_excludes_self": true,
+  "governing_artifacts": [
+    {
+      "path": "docs/strategy/STAGE-8-LIVE-PURPOSE-FORMATION-CONTRACT-v0.4.md",
+      "sha256": "0D26F1E1DBD15D9CBD6D4B22657DB8C7F701BAA21A34FD1A918BC77ECEAE1E77"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/SEQUENTIAL-RESEARCH-MAP-v0.1.md",
+      "sha256": "1F68FDD93DF7B053C6158167074F1F280B25731FACAA1105D1AE464B96284181"
+    }
+  ],
+  "files": [
+    {
+      "path": "APPEND-ONLY-EVENT-CONTRACT-v0.1.md",
+      "bytes": 1645,
+      "sha256": "15C2AA517EDDB6C4468E144D0A48F262CC78C97B9F2ABCAE5301DE6FB1959371"
+    },
+    {
+      "path": "DOMAIN-ERASURE-POLICY-v0.1.json",
+      "bytes": 734,
+      "sha256": "C1DA18D85C421BF3FEEFAABC79238289EE1F2C92917D835C0EB6AAE3DB4E038B"
+    },
+    {
+      "path": "EVENT-SCHEMA-v0.1.json",
+      "bytes": 1108,
+      "sha256": "4BE52D21AEC5380B9B39DE03AD87338FDD8B4D73BD1E2514B23B5D9717E3EA9D"
+    },
+    {
+      "path": "HUMAN-JUDGMENT-CONTRACT-v0.1.md",
+      "bytes": 817,
+      "sha256": "2BAFA57D40856C36761328F81DDC9D363FFA0177AA83E59D58B5B88419A5B078"
+    },
+    {
+      "path": "INTERPRETATION-PROMPT-CONTRACT-v0.1.md",
+      "bytes": 2402,
+      "sha256": "29E6B36D9CAB960BD2617C33BD86FE3553E29767D321353DAFB6F4DDF1609FF2"
+    },
+    {
+      "path": "PURPOSE-STATE-SCHEMA-v0.1.json",
+      "bytes": 3198,
+      "sha256": "0BF39B41B6A8F6F3910B806CDBBFF967102A7624A2CB0C35BE7EE3A83BACF60B"
+    },
+    {
+      "path": "README.md",
+      "bytes": 763,
+      "sha256": "EF139CD72EAA31B8AC99D0A265CB24FDB19525712D25161C824E8C78E4AE9D72"
+    },
+    {
+      "path": "SESSION-TEMPLATE-v0.1.json",
+      "bytes": 283,
+      "sha256": "61F860E522D984D62287116FB008C9C8A1A9DF293A3DBE8A42DEE13943BB09F8"
+    },
+    {
+      "path": "test_validate_pre_live_package.py",
+      "bytes": 2201,
+      "sha256": "278F07F47B84DE85C8E74C6B024693187C1B195660B6846543DCEB24C280F2CD"
+    },
+    {
+      "path": "validate_pre_live_package.py",
+      "bytes": 5989,
+      "sha256": "C98A6C57D253EC25A619329F3512875B852B43201FB19011F210E84E352AE99A"
+    }
+  ],
+  "pre_live_declarations": {
+    "live_expression_present": false,
+    "expected_interpretation_present": false,
+    "expected_judgment_present": false,
+    "evidence_corpus_present": false,
+    "relationship_graph_present": false,
+    "solution_or_action_present": false,
+    "runtime_identity_preselected": false,
+    "research_run_started": false
+  }
+}

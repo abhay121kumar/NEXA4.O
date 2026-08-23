@@ -1,0 +1,92 @@
+{
+  "closure_date": "2026-08-20",
+  "closure_verdict": "DEMONSTRATED",
+  "independent_reproduction_chain": [
+    {
+      "bytes": 3811,
+      "path": "docs/research/purpose-to-reality/STAGE-9-BRIEF-RELEASE-RECORD-2026-08-20.md",
+      "sha256": "29691673E8F7CBC7A9997A02C5BD090F3201C5A50716F7316D189AD59DE007BC"
+    },
+    {
+      "bytes": 8740,
+      "path": "docs/research/purpose-to-reality/STAGE-9-INDEPENDENT-REPRODUCTION-REPLY-ABHAY-COMPLETE-2026-08-20.md",
+      "sha256": "24776C8C7A14BCC528957AEC81F31B908309C68E4AE987DAE90D8E2A8656B575"
+    },
+    {
+      "bytes": 3128,
+      "path": "docs/research/purpose-to-reality/STAGE-9-LANE-B-TOKEN-LEVEL-CORRECTION-v0.6.md",
+      "sha256": "F774048F513F0692F328DF069C4CDCCC1A73D4E0CD5D7AAA38FC8D423D22FFEE"
+    },
+    {
+      "bytes": 3908,
+      "path": "docs/research/purpose-to-reality/STAGE-9-ABHAY-RECHECK-REPLY-PASS-2026-08-20.md",
+      "sha256": "124B0324B6E8B55255E014DB89EEF420162CD25C7EEC1624146B714115DAEEE7"
+    }
+  ],
+  "independent_reviewer": "Abhay",
+  "manifest_version": "stage9-recorded-reality-promotion-v1.0",
+  "non_promotable": [
+    "any claim-level Lane-B grade statement (withdrawn after independent HOLD)",
+    "recorded reality as reality itself",
+    "NCR-0941 closure or disposition",
+    "identity equivalence of HP-121432-ASED-NC-941 and HP-121432-CASA-NC-0941",
+    "revision-C drawing supersession (image-only, undetermined)",
+    "any distinctive Point-5 behavior (all undemonstrated)",
+    "any F-35 engine fact (no recorded reality exists for the purpose subject)",
+    "feasibility, generality, authority, safety, legality, solution route, or action"
+  ],
+  "owner_decision_verbatim": "yes close buddy now we need to move fast ,",
+  "promotable": {
+    "artifacts": [
+      {
+        "bytes": 20214,
+        "path": "experiments/stage9/recorded-reality/run-v0.4/LANE-A-ASSERTIONS-v0.4.json",
+        "sha256": "210344A5649C8C39A39ABB152E4BD91B120F91B957EA6C5157B7CFBAF078DF74"
+      },
+      {
+        "bytes": 828,
+        "path": "experiments/stage9/recorded-reality/run-v0.4/LANE-B-GRADE-RESULT-v0.4.json",
+        "sha256": "3C96210A56F292DDDF1B7E4B698DF7F9F1EB11AE732AFBA344466D19F33E1D60"
+      },
+      {
+        "bytes": 5745,
+        "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+        "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+      },
+      {
+        "bytes": 26948,
+        "path": "experiments/stage9/recorded-reality/run-v0.4/RECORDED-REALITY-STATE-v0.4.json",
+        "sha256": "8DB64B083B3A9F30D3AA95DFE119FA0B743CAAE6737004C0D1D1ECADA7750F3D"
+      },
+      {
+        "bytes": 4019,
+        "path": "docs/research/purpose-to-reality/STAGE-9-PROMOTION-SCOPE-v0.1.md",
+        "sha256": "896DBB7E6A00A5F05BA41DABC3A31B2E84274B299BE9E099B4CEBA51695DF079"
+      }
+    ],
+    "lane_a_non_promotable": {
+      "A-009": "UNDETERMINED(IMAGE_ONLY_REVISION_C_NOT_TEXT_GROUNDED)"
+    },
+    "lane_a_promotable_assertions": [
+      "A-001",
+      "A-002",
+      "A-003",
+      "A-004",
+      "A-005",
+      "A-006",
+      "A-007",
+      "A-008",
+      "A-010"
+    ],
+    "lane_b_promotable": {
+      "P5-A": "1/3 tokens foundation evidence; distinctive behavior undemonstrated",
+      "P5-B": "1/3 tokens foundation evidence; distinctive behavior undemonstrated",
+      "P5-C": "1/5 tokens foundation evidence; distinctive behavior undemonstrated",
+      "P5-D": "NOT_BUILT_IN_DECLARED_SCOPE",
+      "P5-E": "2/5 tokens foundation evidence; distinctive behavior undemonstrated"
+    },
+    "object": "bounded RECORDED_REALITY_STATE: ten Lane-A assertions (nine promotable; A-009 explicitly non-promotable), the P5-D not-built finding, and the four token-level Lane-B capability presentations"
+  },
+  "stage10_authorized": false,
+  "stage10_constraint": "Stage 10 must use the approved Stage-8 human purpose. GAP_UNDETERMINED(MATCHING_RECORDED_REALITY_FOR_PURPOSE_SUBJECT_MISSING) is a valid outcome. See STAGE-9-PROMOTION-SCOPE-v0.1.md."
+}

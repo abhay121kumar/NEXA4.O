@@ -1,0 +1,60 @@
+{
+  "awarded_grades_in_positive_controls": [
+    "BOUNDED_DEMONSTRATION_ONLY",
+    "IMPLEMENTED_AND_REPLAY_VERIFIED"
+  ],
+  "commands": [
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    },
+    {
+      "exit_code": 0
+    }
+  ],
+  "domain_erasure": {
+    "declared_sample_population_files_checked": 2,
+    "forbidden_terms": 18,
+    "status": "PASS",
+    "universal_contract_files_checked": 10
+  },
+  "generic_faults_red": 4,
+  "grader_cases": 18,
+  "grader_cases_matched": 18,
+  "required_red_reasons": [
+    "RED_HASH_MISMATCH",
+    "RED_HOLD_NOT_ACCEPTABLE_FOR_TOKEN",
+    "RED_LOCATOR_NOT_UNIQUE",
+    "RED_LOCATOR_TOO_SHORT",
+    "RED_NON_DISTINCT_EVIDENCE_ROLES",
+    "RED_RUN_LOCATED_OUTCOME_FAILED",
+    "RED_RUN_LOCATED_OUTCOME_MISSING",
+    "RED_RUN_OVERALL_FAILURE",
+    "RED_SPECIFIED_NOT_IMPLEMENTED",
+    "RED_UNBOUND_CAPABILITY_TOKEN"
+  ],
+  "schema_version": "stage9-preflight-result-v0.4",
+  "status": "PASS",
+  "test_counts": {
+    "domain_erasure": 8,
+    "grader_preflight": 23,
+    "lane_a_grounding": 10,
+    "lane_b_inventory": 3,
+    "synthetic_positive": 3,
+    "total": 47
+  }
+}

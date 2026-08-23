@@ -1,0 +1,11 @@
+{
+  "all_gates_passed": true,
+  "checks": [
+    {
+      "check": "SYNTHETIC-P5A-SUBJECT-IDENTITY-CHECK",
+      "expected": true,
+      "actual": false,
+      "ok": false
+    }
+  ]
+}

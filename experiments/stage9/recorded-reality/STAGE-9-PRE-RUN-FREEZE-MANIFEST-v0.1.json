@@ -1,0 +1,25 @@
+{
+  "manifest_version": "stage9-pre-run-freeze-manifest-v0.1",
+  "status": "FROZEN_OWNER_APPROVED",
+  "owner_approval_date": "2026-08-19",
+  "scope": "Stage 9 boundary, preflight rules, executable checks, fixtures and retained preflight result before real Lane A or Lane B assessment",
+  "aggregate_recipe": "Sort is the listed manifest order; for each file encode path + NUL + decimal byte length + NUL + uppercase SHA-256 + LF as UTF-8, concatenate, then SHA-256.",
+  "file_count": 12,
+  "total_bytes": 60212,
+  "aggregate_sha256": "08B188CB8662F27A2E4043D47849B297A0C321FFF81774B455AD38E491E2D50D",
+  "files": [
+    {"path": "docs/research/purpose-to-reality/STAGE-9-RECORDED-REALITY-EVIDENCE-BOUNDARY-v0.1.md", "bytes": 18050, "sha256": "4C5C0BCA06076E619CBF79BA819E0120CEB13453AAA5F1EDBEAF2B2A1040634E"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/README.md", "bytes": 1575, "sha256": "082D6B9157AAB6950ABAB38DEC4FC117BCFA3F33C64E29D9C2579B5DCA1808CD"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/P5-GRADE-RULES-v0.1.json", "bytes": 3803, "sha256": "5CFD613798521FEE044A5556E3479775FDBBAEB629FC4313D837D996C22E3033"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/PREFLIGHT-RESULT-v0.1.json", "bytes": 2487, "sha256": "0ABE49C6358E1F9DF3B3387A9FF7E3DB06E396149766AE3F25644006638593DD"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/stage9_preflight.py", "bytes": 13875, "sha256": "3A3859408E32FA30E882227E47314AE061DB84C58C321426665BEE1FE3C42113"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/test_stage9_preflight.py", "bytes": 7773, "sha256": "69D7CE31062D59764D4C3773EBF71D8F7E4BB4C182D983A21AE4EA466C929DE4"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/verify_freeze.py", "bytes": 2226, "sha256": "736C6B015D6128F465B4AA2B558B65F6DA9EB9E5D3D1B6013A2E6199BDFFCE2C"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/injected-faults-v0.1.json", "bytes": 2537, "sha256": "68F2D4246564B7B0B85EADE4493CCB844452AB3B2759B604E1E98B59DC6D5BCD"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader-injected-faults-v0.1.json", "bytes": 6541, "sha256": "6B0083F18F5CA0791ECD3B35779D04031B729A7E91C3FE3C6EA92EC8C7FF3B01"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_component.py", "bytes": 359, "sha256": "8EA2C66501270E3171B75565EE4A6B18F4031D137EF6B3120B5873FD54133BCB"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_test.py", "bytes": 881, "sha256": "9AEB483FFBF9B63D3EA289AF688986F268C4250C724AD15F9EEE4DA757F9094E"},
+    {"path": "experiments/stage9/recorded-reality/pre-live-v0.1/fixtures/grader/synthetic_run.txt", "bytes": 105, "sha256": "57C6043DA15621A7029C416D3F8BB61126DA11BA29B7CB4BFB8E849B0223B820"}
+  ],
+  "real_lane_assessment_started_before_freeze": false
+}

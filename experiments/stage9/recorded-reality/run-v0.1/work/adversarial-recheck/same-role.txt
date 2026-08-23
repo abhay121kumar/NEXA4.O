@@ -1,0 +1,2 @@
+S
+PASS named assertion

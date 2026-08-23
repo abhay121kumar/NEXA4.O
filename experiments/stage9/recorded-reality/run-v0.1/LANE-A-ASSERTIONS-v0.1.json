@@ -1,0 +1,257 @@
+{
+  "schema_version": "stage9-lane-a-assertions-v0.1",
+  "status": "BOUNDED_RECORDED_REALITY_CLASSIFICATION",
+  "records_are_evidence_not_reality": true,
+  "source_index": {
+    "path": "experiments/stage9/recorded-reality/run-v0.1/work/lane-a-pages.jsonl",
+    "sha256": "EDC200595BA44E0A2CA0E8D9094ED04E88100170DFC3F7153AA7E7EEE879EA87",
+    "role": "fresh navigation index only; original PDF bytes remain authoritative"
+  },
+  "assertions": [
+    {
+      "assertion_id": "A-001",
+      "lane": "A",
+      "subject": "HP-121432-ASED-NC-941",
+      "predicate": "is recorded in the admitted NCR register as a major information-only NCR concerning SPIRE SIH double pin allocation at pin 7 bundle C3",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S02",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/NCR-status-V9-latest.pdf",
+        "sha256": "EE659B0FEBCD9515BA7940E1D06AE2E008825261EE53CAE8D295B718C1822806",
+        "identity_revision": "NCR status register V9",
+        "locator": "PDF page 9",
+        "support": "HP-121432-ASED-NC-941; Major; SIH SVM Inter; Information only; SPIRE SIH Double Pin allocation Pin 7 bundle C3"
+      }],
+      "record_time": "2006-05-16",
+      "valid_time": "2005-04-11",
+      "contradiction_or_dispute_links": ["A-004"],
+      "scope_and_lawful_access": "retained public Stage 9 corpus; the statement is about what the register records",
+      "limitations_and_missing_evidence": "The row does not itself establish present physical state, final disposition, acceptance or closure.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-002",
+      "lane": "A",
+      "subject": "HP-2-ASED-IC-0016 issue 2.1",
+      "predicate": "records implementation of a similarly described CASA-NC-0941 and an update of pin allocation to current development status",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S07",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/interface-control/HP-2-ASED-IC-0016_2_1.pdf",
+        "sha256": "1FC02A8A3324F64B7727DA986E57544C446CE22A166CD9DDBDE273BA4650FD57",
+        "identity_revision": "HP-2-ASED-IC-0016 issue 2.1",
+        "locator": "PDF page 2, issue history",
+        "support": "Implementation of HP-121432-CASA-NC-0941, SPIRE SIH Double Pin Allocation Pin 7 Bundle C3 (PFM & EQM); update pin allocation current development status"
+      }],
+      "record_time": "2006-08-03",
+      "valid_time": "2006-08-03",
+      "contradiction_or_dispute_links": ["A-004", "A-005"],
+      "scope_and_lawful_access": "retained public Stage 9 corpus; this is a released interface-control record",
+      "limitations_and_missing_evidence": "Implementation wording does not prove that CASA-NC-0941 and ASED-NC-941 are the same governed NCR, or that either NCR was explicitly closed.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-003",
+      "lane": "A",
+      "subject": "Herschel cryo-harness EICD verification record",
+      "predicate": "records NCR 0941 among four NCRs from independent EICD verification and states that dispositions were reflected in later EICD updates with related hardware modifications implemented",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S01",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/HERSCHEL-CRYO-HARNESS-HP-2-ASED-TN-0113-ISSUE-2.1.pdf",
+        "sha256": "4D89F80D8D01C5842CB61596A6A7BC1B76FE46C4A27C6B43CB627C7A95A13744",
+        "identity_revision": "HP-2-ASED-TN-0113 issue 2.1",
+        "locator": "PDF page 61",
+        "support": "Independent EICD verification resulted in NCRs 0896, 0941, 0995 and 0999; dispositions are reflected in next EICD database updates; related EQM and PFM cryo-harness hardware modifications were implemented."
+      }],
+      "record_time": "2006-02-15",
+      "valid_time": "UNKNOWN",
+      "contradiction_or_dispute_links": ["A-004", "A-005"],
+      "scope_and_lawful_access": "retained public Stage 9 corpus; the claim remains group-level",
+      "limitations_and_missing_evidence": "The page does not expose NCR-0941's individual disposition, rationale, authority record or closure event.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-004",
+      "lane": "A",
+      "subject": "identity relationship between HP-121432-ASED-NC-941 and HP-121432-CASA-NC-0941",
+      "predicate": "is the same governed NCR identity",
+      "status": "DISPUTED",
+      "evidence": [
+        {
+          "source_id": "S02",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/NCR-status-V9-latest.pdf",
+          "sha256": "EE659B0FEBCD9515BA7940E1D06AE2E008825261EE53CAE8D295B718C1822806",
+          "identity_revision": "NCR status register V9",
+          "locator": "PDF page 9",
+          "support": "ASED-NC-941 is recorded with the C3 pin-7 double-allocation description."
+        },
+        {
+          "source_id": "S07",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/interface-control/HP-2-ASED-IC-0016_2_1.pdf",
+          "sha256": "1FC02A8A3324F64B7727DA986E57544C446CE22A166CD9DDBDE273BA4650FD57",
+          "identity_revision": "HP-2-ASED-IC-0016 issue 2.1",
+          "locator": "PDF page 2",
+          "support": "CASA-NC-0941 is recorded with a matching C3 pin-7 double-allocation description."
+        }
+      ],
+      "record_time": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "contradiction_or_dispute_links": ["A-001", "A-002", "A-003"],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "Matching number and description are not an explicit identity bridge. The identifiers must not be silently equated.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-005",
+      "lane": "A",
+      "subject": "NCR-0941-specific closure/disposition record",
+      "predicate": "is present in the admitted eight-source corpus",
+      "status": "MISSING",
+      "evidence": [
+        {
+          "source_id": "S02",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/NCR-status-V9-latest.pdf",
+          "sha256": "EE659B0FEBCD9515BA7940E1D06AE2E008825261EE53CAE8D295B718C1822806",
+          "identity_revision": "NCR status register V9",
+          "locator": "PDF page 9",
+          "support": "The NCR-941 row has blank detailed reference and close-out fields and says only See NCR / Information only."
+        },
+        {
+          "source_id": "S01",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/HERSCHEL-CRYO-HARNESS-HP-2-ASED-TN-0113-ISSUE-2.1.pdf",
+          "sha256": "4D89F80D8D01C5842CB61596A6A7BC1B76FE46C4A27C6B43CB627C7A95A13744",
+          "identity_revision": "HP-2-ASED-TN-0113 issue 2.1",
+          "locator": "PDF page 61",
+          "support": "The disposition statement is collective and does not give NCR-0941's individual closure evidence."
+        }
+      ],
+      "record_time": "2006-05-16",
+      "valid_time": "UNKNOWN",
+      "contradiction_or_dispute_links": ["A-002", "A-003"],
+      "scope_and_lawful_access": "absence is bounded to the frozen admitted corpus, not to the world",
+      "limitations_and_missing_evidence": "No claim is made that closure evidence never existed or is not lawfully available elsewhere.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-006",
+      "lane": "A",
+      "subject": "cryostat closure decision in HP-2-ASED-MN-1012",
+      "predicate": "was planned for a later date rather than recorded as an approval already granted",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S05",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/reviews/HP-2-ASED-MN-1012.pdf",
+        "sha256": "5223DBF531546DECED5BEF8F607FBFBF9600536FBE7F9AE4D36657C7E7774F20",
+        "identity_revision": "HP-2-ASED-MN-1012",
+        "locator": "PDF page 10",
+        "support": "Planning: Decision whether cryostat can be closed: 19.07.2005, evening; document date 15.07.2005."
+      }],
+      "record_time": "2005-07-15",
+      "valid_time": "2005-07-19",
+      "contradiction_or_dispute_links": [],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "The page supports scheduled decision timing, not actual approval or release.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-007",
+      "lane": "A",
+      "subject": "SPIRE SIH mating and warm functional test",
+      "predicate": "is recorded as successfully performed while two work items still remained before CVV closure",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S06",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/HP-2-ASED-MN-1018-SPIRE-SIH-ELECTRICAL-INTEGRATION-PTR.pdf",
+        "sha256": "EF74F4D045ABF155471FFDF53FB2D8333906E147A85EBDB3C3877B83E151A892",
+        "identity_revision": "HP-2-ASED-MN-1018",
+        "locator": "PDF page 5",
+        "support": "Mating and warm functional test were performed successfully; two open work items were required before closure of the CVV."
+      }],
+      "record_time": "2005-07-19",
+      "valid_time": "2005-07-19",
+      "contradiction_or_dispute_links": [],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "Warm-test success is not universal system acceptance, NCR-0941 closure or release authority.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-008",
+      "lane": "A",
+      "subject": "NCR disposition distinctions in HP-2-ASED-TN-0124 issue 2.0",
+      "predicate": "records separate closed, could-be-closed and still-under-discussion states",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S08",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/HP-2-ASED-TN-0124-ISSUE-2.0/HP-2-ASED-TN-0124_issue_2_0.pdf",
+        "sha256": "766FADA220212C299FE3E4D7F672819EA670ADEEE6E68BF939478858A2500FE4",
+        "identity_revision": "HP-2-ASED-TN-0124 issue 2.0",
+        "locator": "PDF page 323",
+        "support": "NC-2379 could be closed; NC-2449 was under discussion and deferred to the next issue; NC-0697 was closed."
+      }],
+      "record_time": "2006-07-17",
+      "valid_time": "2006-07-17",
+      "contradiction_or_dispute_links": [],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "These other NCRs demonstrate status distinctions; they do not determine NCR-0941's status.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-009",
+      "lane": "A",
+      "subject": "HP-2-ASED-ID-0081-01 drawing",
+      "predicate": "has a retained released revision C followed by retained revision E",
+      "status": "SUPERSEDED",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/released-drawings/HP-2-ASED-ID-0081-01_C.pdf",
+          "sha256": "AB65265CA3492B0A219D5B8D33C99C50902CE563649F7F160ACADC033A3BB209",
+          "identity_revision": "HP-2-ASED-ID-0081-01 revision C",
+          "locator": "PDF pages 1-2",
+          "support": "The retained drawing identifies revision C and its historical change list."
+        },
+        {
+          "source_id": "S10",
+          "path": "evidence/stage-6/catia-candidate-work/herschel-spire/ncr-hunt/released-drawings/HP-2-ASED-ID-0081-01_E.pdf",
+          "sha256": "6B64A271F5A8557A8DCE8CD0BF4035FE3D2857502AABA47811CF8B02C4AE90B1",
+          "identity_revision": "HP-2-ASED-ID-0081-01 revision E",
+          "locator": "PDF pages 1-2",
+          "support": "The retained drawing identifies the later revision E and its change list."
+        }
+      ],
+      "record_time": "2009-01-29",
+      "valid_time": "2009-01-29",
+      "contradiction_or_dispute_links": [],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "Revision succession establishes document history, not NCR-0941 closure or current physical configuration.",
+      "safe_to_promote_to_stage10": true
+    },
+    {
+      "assertion_id": "A-010",
+      "lane": "A",
+      "subject": "EICD database verification scope",
+      "predicate": "included automated checks for double pin assignment and other connector-definition consistency conditions",
+      "status": "SUPPORTED",
+      "evidence": [{
+        "source_id": "S01",
+        "path": "evidence/stage-6/catia-candidate-work/herschel-spire/HERSCHEL-CRYO-HARNESS-HP-2-ASED-TN-0113-ISSUE-2.1.pdf",
+        "sha256": "4D89F80D8D01C5842CB61596A6A7BC1B76FE46C4A27C6B43CB627C7A95A13744",
+        "identity_revision": "HP-2-ASED-TN-0113 issue 2.1",
+        "locator": "PDF page 57",
+        "support": "The verification list includes double pin assignment, used/defined pin and opposite-connector checks."
+      }],
+      "record_time": "2006-02-15",
+      "valid_time": "UNKNOWN",
+      "contradiction_or_dispute_links": [],
+      "scope_and_lawful_access": "retained public Stage 9 corpus",
+      "limitations_and_missing_evidence": "This establishes historical recorded verification scope, not present correctness or NEXA architecture.",
+      "safe_to_promote_to_stage10": true
+    }
+  ],
+  "subset_sufficiency": {
+    "status": "SUPPORTED_FOR_BOUNDED_STAGE9_STATUS_CLASSIFICATION",
+    "reason": "The eight frozen sources were sufficient to classify source identity, revision/time, recorded NCR wording/status, implementation wording, readiness/test state, drawing succession, identity dispute and missing NCR-specific closure without adding a source.",
+    "limit": "This is not sufficiency for complete historical reconstruction, complete physical reality or closure proof."
+  }
+}

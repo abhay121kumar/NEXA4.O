@@ -1,0 +1,49 @@
+{
+  "record_type": "POST_CLOSURE_OWNER_CLASSIFICATION_CORRECTION",
+  "record_version": "v0.1",
+  "session_id": "S8-PF-20260819-001",
+  "recorded_utc": "2026-08-19T11:11:18.1550486Z",
+  "corrects": {
+    "artifact": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-001.json",
+    "bytes": 3216,
+    "sha256": "BEA3B91A547A1A965834E2B0CECE64026CD21A3BBABBB894481F5C8D2BC42FDD",
+    "incorrect_classification": "Point 5 was grouped with Points 1-4 as another dimension of the F-35 engine model."
+  },
+  "raw_owner_correction": "Point 5 is NEXA. That is the product. Points 1–4 describe the F-35 engine model, which is only the test case that proves NEXA works. Record that split, then write the Stage 9 question",
+  "corrected_split": {
+    "test_case": {
+      "subject": "virtual F-35 aircraft-engine model",
+      "role": "bounded test case used to exercise and observe NEXA",
+      "requirements": [
+        "looks complete on screen",
+        "parts move correctly",
+        "simulates real physics including airflow, heat and thrust",
+        "could actually be manufactured"
+      ],
+      "point_numbers": [1, 2, 3, 4]
+    },
+    "product": {
+      "subject": "NEXA",
+      "role": "the product capability being researched and ultimately built",
+      "capability": "The user can inspect the model from any angle, ask questions through what is shown, modify a particular part when it does not meet the expectation, and receive a post-edit assessment of the percentage of the purpose or expectations achievable and what is affected.",
+      "point_number": 5
+    }
+  },
+  "binding_boundary": [
+    "The F-35 engine model is not NEXA and does not define NEXA's architecture.",
+    "Points 1-4 are properties of the bounded test-case target, not universal NEXA capabilities.",
+    "Point 5 is NEXA product behavior, not a property of the engine model.",
+    "The test case may provide evidence that NEXA behavior works; it cannot by itself establish generality."
+  ],
+  "history": {
+    "prior_record_preserved": true,
+    "stage8_closed_record_mutated": false
+  },
+  "stage_boundary": {
+    "stage9_question_defined": true,
+    "stage9_started": false,
+    "search_authorized": false,
+    "implementation_authorized": false,
+    "model_creation_authorized": false
+  }
+}

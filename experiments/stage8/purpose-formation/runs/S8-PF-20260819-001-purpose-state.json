@@ -1,0 +1,72 @@
+{
+  "expression_parts": [
+    {
+      "kind": "purpose",
+      "status": "interpreted",
+      "text": "A virtual computer-based representation should exist so it can be seen and used as a starting point for later work."
+    },
+    {
+      "kind": "proposed_means",
+      "status": "expressed",
+      "text": "Create a full working design model of an engine associated with a U.S. F-35 fighter aircraft."
+    },
+    {
+      "kind": "preference",
+      "status": "expressed",
+      "text": "The engine representation should be virtual and in the computer."
+    },
+    {
+      "kind": "unresolved",
+      "status": "unresolved",
+      "text": "The exact meaning of full working, mechanical purpose, and civil purpose is not yet established."
+    }
+  ],
+  "human_judgment": {
+    "reason": "correct i want to create engine virutal in the computer and engine of aircraft usa F35 fighter jet , so i want to create full working design model show that after seeing this working model my mehcinal , civil purpose start working on that",
+    "refinement": "i want to create engine virutal in the computer and engine of aircraft usa F35 fighter jet , so i want to create full working design model show that after seeing this working model my mehcinal , civil purpose start working on that",
+    "verdict": "CORRECT"
+  },
+  "offered_interpretation": {
+    "ambiguities": [
+      "What kind of engine or central mechanism is meant.",
+      "What the unfinished word of was intended to refer to.",
+      "What real-world outcome the engine is meant to enable."
+    ],
+    "basis": [
+      "I want to make expresses a desired act of creation.",
+      "Engine of names an incomplete proposed object or means, but the expression stops before its subject or purpose."
+    ],
+    "desired_reality": "You may want to create some kind of engine or central mechanism, but what it is for, what it belongs to, and what you ultimately want to become true are not yet established.",
+    "limits": [
+      "The expression does not establish whether engine is physical, digital, organizational, conceptual, or metaphorical.",
+      "It does not establish that creating an engine is necessary or that any particular action is authorized."
+    ]
+  },
+  "original_expression": "i want to make engine of",
+  "purpose_state": {
+    "desired_reality": "A virtual computer-based, full working design model of an engine associated with a U.S. F-35 fighter aircraft exists and can be viewed as a starting point for the later mechanical and civil work the owner intends.",
+    "explicit_boundaries": [
+      "The intended representation is virtual and computer-based.",
+      "The requested object is an engine model associated with a U.S. F-35 fighter aircraft.",
+      "The model is intended to be viewed before later mechanical and civil work begins.",
+      "No physical construction, implementation, release, feasibility, evidence, or authority conclusion is part of this purpose state."
+    ],
+    "standing": "corrected",
+    "unresolved": [
+      "What full working means: visual completeness, functional behavior, simulation, manufacturability, or another standard.",
+      "Which engine identity, version, configuration, and scope are intended.",
+      "What mechanical purpose means in the intended downstream work.",
+      "What civil purpose means in the intended downstream work.",
+      "Who will perform the later work and what outcome that work should make true."
+    ]
+  },
+  "receipt_utc": "2026-08-19T10:33:41.5074314Z",
+  "schema_version": "stage8-purpose-state-v0.1",
+  "session_id": "S8-PF-20260819-001",
+  "stage_boundary": {
+    "action_authorized": false,
+    "gap_determined": false,
+    "possibility_selected": false,
+    "recorded_reality_established": false
+  }
+}

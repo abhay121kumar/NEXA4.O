@@ -1,0 +1,45 @@
+{
+  "manifest_version": "stage8-purpose-formation-promotion-v0.1",
+  "session_id": "S8-PF-20260819-001",
+  "research_verdict": "DEMONSTRATED",
+  "source_artifacts": [
+    {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-events.jsonl",
+      "bytes": 6995,
+      "sha256": "2444B33251F89192A34156451096EB74417A66BC4C592A8F36A46176A57B0CA5"
+    },
+    {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+      "bytes": 3756,
+      "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"
+    }
+  ],
+  "event_chain": {
+    "count": 6,
+    "last_full_event_sha256": "08BBE124ECDFE9BEB772FEC18BB82662A83883EB70687A61986CA395D51904AB",
+    "status": "PASS"
+  },
+  "promotable": {
+    "artifact": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+    "object": "corrected PURPOSE_STATE with explicit unresolved boundaries",
+    "desired_reality": "A virtual computer-based, full working design model of an engine associated with a U.S. F-35 fighter aircraft exists and can be viewed as a starting point for the later mechanical and civil work the owner intends.",
+    "standing": "corrected"
+  },
+  "unresolved": [
+    "What full working means: visual completeness, functional behavior, simulation, manufacturability, or another standard.",
+    "Which engine identity, version, configuration, and scope are intended.",
+    "What mechanical purpose means in the intended downstream work.",
+    "What civil purpose means in the intended downstream work.",
+    "Who will perform the later work and what outcome that work should make true."
+  ],
+  "non_promotable": [
+    "recorded reality",
+    "purpose-to-reality gap",
+    "feasibility",
+    "possibility selection",
+    "evidence verdict",
+    "authority",
+    "action"
+  ],
+  "next_stage_authorized": false
+}

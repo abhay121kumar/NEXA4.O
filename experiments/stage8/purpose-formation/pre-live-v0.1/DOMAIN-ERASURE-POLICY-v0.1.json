@@ -1,0 +1,36 @@
+{
+  "policy_version": "stage8-domain-erasure-v0.1",
+  "semantic_files": [
+    "APPEND-ONLY-EVENT-CONTRACT-v0.1.md",
+    "PURPOSE-STATE-SCHEMA-v0.1.json",
+    "EVENT-SCHEMA-v0.1.json",
+    "INTERPRETATION-PROMPT-CONTRACT-v0.1.md",
+    "HUMAN-JUDGMENT-CONTRACT-v0.1.md",
+    "SESSION-TEMPLATE-v0.1.json"
+  ],
+  "forbidden_case_insensitive_terms": [
+    "herschel",
+    "spire",
+    "harness",
+    "connector",
+    "pin",
+    "ncr",
+    "eicd",
+    "catia",
+    "autodesk",
+    "siemens",
+    "dassault",
+    "cad",
+    "cae",
+    "bim",
+    "plm"
+  ],
+  "forbidden_template_keys": [
+    "expected_interpretation",
+    "expected_judgment",
+    "expected_answer",
+    "expected_solution",
+    "expected_hold",
+    "live_expression"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "aggregate_recipe": "SHA-256 of UTF-8 lines: path + NUL + decimal bytes + NUL + uppercase SHA-256 + LF, in files-array order",
+  "aggregate_sha256": "0A3E2B8F797C0B95BDF3FCE6CF5BF83DE6B4325A33C9225671A4046BD550FF31",
+  "does_not_authorize": [
+    "source-byte acquisition",
+    "substantive engine assertions",
+    "physics research",
+    "design or feasibility",
+    "Stage 10"
+  ],
+  "file_count": 6,
+  "files": [
+    {
+      "bytes": 7545,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ENGINE-DOMAIN-QUESTION-v0.1.md",
+      "sha256": "2AEC2243D34CB9EA1A647F28241362245E98E3FFDAAC1A96D71598D690E8939A"
+    },
+    {
+      "bytes": 1295,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-OWNER-APPROVAL-2026-08-22.md",
+      "sha256": "3067B383088E2507D73D1F36FE82DE4F984AB3B24BDA1854AB54608E372CCD93"
+    },
+    {
+      "bytes": 4936,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-PLAN-v0.1.md",
+      "sha256": "C219FBD4C57517122DB64F045F353596A77489BCD4AEF168559E27C47E77E0A0"
+    },
+    {
+      "bytes": 1676,
+      "path": "docs/strategy/STAGE-8-PURPOSE-PRODUCT-TEST-CASE-SPLIT-2026-08-19.md",
+      "sha256": "DC01C67BBC07C6FE5A858521CA48F968C1F58AEEFDDB015609D1A65C3A2FCFFC"
+    },
+    {
+      "bytes": 3869,
+      "path": "docs/research/purpose-to-reality/STAGE-9-CLOSURE-2026-08-20.md",
+      "sha256": "FD8190A9F90404DFF829F8D37CBB6F82E4E947DFCA1E96B8F0BA862A9CB95D56"
+    },
+    {
+      "bytes": 17394,
+      "path": "meta/memory/intent-driven-operating-environment-vision-guardrail.md",
+      "sha256": "1D899F082E65FE33FD7685592D7C073DECE5AA997BCEB019C4D5AF15F8960D1C"
+    }
+  ],
+  "freeze_created_at_utc": "2026-08-22T06:09:05.3885613Z",
+  "schema_version": "recorded-reality-run2-source-discovery-freeze-v0.1",
+  "status": "FROZEN_BEFORE_METADATA_DISCOVERY",
+  "total_bytes": 36715
+}

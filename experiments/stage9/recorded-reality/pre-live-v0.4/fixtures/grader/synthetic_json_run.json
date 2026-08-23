@@ -1,0 +1,23 @@
+{
+  "all_gates_passed": true,
+  "checks": [
+    {
+      "check": "SYNTHETIC-P5A-SUBJECT-IDENTITY-CHECK",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC-P5A-VIEWPOINT-CONTROL-CHECK",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC-P5A-MULTIPLE-ORIENTATIONS-CHECK",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ]
+}

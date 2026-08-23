@@ -1,0 +1,57 @@
+{
+  "schema_version": "recorded-reality-run2-acquisition-control-v0.1",
+  "status": "PRE_ACQUISITION_FAIL_CLOSED",
+  "project_root": "D:\\personal project\\NEXA-4",
+  "target_directory": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources",
+  "substitution_allowed": false,
+  "stop_on_first_failure": true,
+  "sources": [
+    {
+      "source_id": "R2-S01",
+      "requested_url": "https://www.acc.af.mil/Portals/92/Docs/Fact%20Sheets%20-%202020%20Update/Facts%20Sheets%20-%202023%20Update/F35%20Lightning%20II_MAR%202023.pdf?ver=RYqP_9LUz9hOYamAoubIHg%3D%3D",
+      "target_file": "R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "expected_final_host": "www.acc.af.mil",
+      "expected_media_type": "application/pdf",
+      "expected_file_signature_hex": "25504446",
+      "expected_pdf_pages": 2,
+      "required_extracted_text_anchors": [
+        "Current as of March 24, 2023",
+        "Power Plant: One Pratt & Whitney",
+        "F135-PW-100 turbofan engine"
+      ]
+    },
+    {
+      "source_id": "R2-S02",
+      "requested_url": "https://www.rtx.com/en/prattwhitney/products/military-engines/f135",
+      "target_file": "R2-S02-PRATT-WHITNEY-F135-PUBLIC-PAGE-2026.html",
+      "expected_final_host": "www.rtx.com",
+      "expected_media_type": "text/html",
+      "required_raw_text_anchors": [
+        "F135 Engine",
+        "currently power all three variants",
+        "Pratt & Whitney"
+      ]
+    },
+    {
+      "source_id": "R2-S03",
+      "requested_url": "https://www.gao.gov/assets/730/721771.pdf",
+      "target_file": "R2-S03-GAO-22-104678-ACCESSIBLE.pdf",
+      "expected_final_host": "www.gao.gov",
+      "expected_media_type": "application/pdf",
+      "expected_file_signature_hex": "25504446",
+      "expected_pdf_pages": 60,
+      "required_extracted_text_anchors": [
+        "GAO-22-104678",
+        "F135 engine",
+        "built by Pratt & Whitney"
+      ]
+    }
+  ],
+  "does_not_authorize": [
+    "alternate URLs or sources",
+    "post-failure substitution",
+    "source assertion authoring before corpus freeze",
+    "design, simulation or physics research",
+    "Stage 10"
+  ]
+}

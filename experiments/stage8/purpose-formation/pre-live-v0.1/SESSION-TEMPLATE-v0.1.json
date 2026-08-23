@@ -1,0 +1,14 @@
+{
+  "package_version": "stage8-purpose-formation-pre-live-v0.1",
+  "runtime": {
+    "session_id": null,
+    "interpreter_identity": null,
+    "recorder_identity": null,
+    "opened_utc": null,
+    "closed_utc": null
+  },
+  "events": [],
+  "purpose_state": null,
+  "closure": null
+}
+
