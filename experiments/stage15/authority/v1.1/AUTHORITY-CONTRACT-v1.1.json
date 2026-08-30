@@ -1,0 +1,11 @@
+{
+  "schema_version":"stage15-authority-contract-v1.1",
+  "status":"FROZEN_BY_STAGE15_CONTROLS_MANIFEST",
+  "question":"Which authority facts are entailed by exact owner-governance words, without attaching authored holders or scopes to authentic files?",
+  "inputs":{
+    "governance":{"path":"docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md","sha256":"8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"},
+    "possibility":{"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+    "evidence":{"path":"experiments/stage14/evidence/v1.1/run-v1.1/EVIDENCE-STATE-v1.1.json","sha256":"7DF9BADB27C175C30A799123232A226224C962F3456BCB45E73792AF34E01852"}
+  },
+  "forbidden":["contract-authored authority records","hash-only authority provenance","scope not captured from exact words","identity treated as authority","authority-present treated as decision-recorded"]
+}

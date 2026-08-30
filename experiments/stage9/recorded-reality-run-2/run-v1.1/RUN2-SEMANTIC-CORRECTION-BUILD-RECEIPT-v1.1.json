@@ -1,0 +1,27 @@
+{
+  "schema_version": "run2-semantic-correction-build-receipt-v1.1",
+  "status": "CANDIDATE_BUILT_AND_MECHANICALLY_VERIFIED_NOT_PROMOTABLE",
+  "verified_time_utc": "2026-08-29T05:12:55.6526045Z",
+  "controls_freeze_sha256": "55760C1E86560E75BE8C1E5132F1B13F51A3CFAA6D5777F6C59EAB7C5DBBD805",
+  "run_start_receipt_sha256": "883B7CD7571D8B00D890F002B55F949168D09C1F6406D60996EAFAC61B5E9659",
+  "candidate": {
+    "path": "experiments/stage9/recorded-reality-run-2/run-v1.1/RUN2-SEMANTIC-CORRECTION-CANDIDATE-v1.1.json",
+    "bytes": 12261,
+    "sha256": "4D80C81DD2EC4B5035DCE6E2F448D922563ACDEF9EDD0F712CFB5B586A81CB94",
+    "assertions": 11,
+    "candidate_supported_pending_review": 8,
+    "undetermined": 2,
+    "legal_access_status_undetermined": 1,
+    "pending_independent_semantic_review": 11,
+    "promotion_blocked": 11,
+    "quote_checks": 8,
+    "scan_checks": 4
+  },
+  "post_freeze_test": {
+    "command": "python -B experiments/stage9/recorded-reality-run-2/test_run2_candidate_v11.py",
+    "tests_run": 10,
+    "failures": 0,
+    "observed": "OK"
+  },
+  "boundary": "The counts and PASS above concern mechanical grounding and fail-closed controls only. No candidate predicate has received independent semantic acceptance; Run 2 remains open and Stage 10 remains blocked."
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "stage15-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:22:59.782852Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "sha256": "87D58076CAF63C3BB0897FCCF8F69BFA6819F8487CD073FC0F0F06B8BE046357"
+  },
+  "authority_state": {
+    "path": "experiments/stage15/authority/v1.0/run-v1.0/AUTHORITY-STATE-v1.0.json",
+    "bytes": 8779,
+    "sha256": "93F850368DD0CA27FDBB0D6A2476A1B23CEB62A93A3123D238545FA424DC43B5"
+  },
+  "record_count": 4,
+  "stage15_closed": false,
+  "downstream_authorized": false
+}

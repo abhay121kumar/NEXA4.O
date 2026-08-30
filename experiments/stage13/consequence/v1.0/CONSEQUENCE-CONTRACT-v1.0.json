@@ -1,0 +1,66 @@
+{
+  "schema_version": "stage13-consequence-contract-v1.0",
+  "status": "FROZEN_BEFORE_CONSEQUENCE_RUN",
+  "authority": "OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md; Stage 12 closed DEMONSTRATED per STAGE-12-CONSTRAINT-CLOSURE-2026-08-29.md",
+  "bounded_question": "Can material recorded consequences the human did not know to ask about be surfaced through explicit relationships - a versioned machine-built graph with named edge paths - rather than developer-authored warnings, such that at least one responsible surprise is derived through a named path and disappears or becomes undetermined when its required edge is removed in a copied test graph?",
+  "audit_correction": "Checkpoint 6: the sweep's consequences were authored constants (it accepted an arbitrary nonsense consequence) with no graph, path, relevance proof or edge-removal falsification. Here consequences exist only as traversals of bounded_by edges machine-derived from the promoted Stage-12 state; 'responsible surprise' is computed as cross-dimension coupling from the gap state's own traces; edge-removal falsification runs live on a copied graph for every surprise.",
+  "inputs": {
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317",
+      "promotion_authority": "STAGE-11-POSSIBILITY-CLOSURE-2026-08-29.md"
+    },
+    "constraint_state": {
+      "path": "experiments/stage12/constraint/v1.0/run-v1.0/CONSTRAINT-STATE-v1.0.json",
+      "bytes": 8187,
+      "sha256": "59A6824E934ED14D9C8C618A852F5D7224EF13628F9F5A3A11E7F308C9B71042",
+      "promotion_authority": "STAGE-12-CONSTRAINT-CLOSURE-2026-08-29.md"
+    },
+    "gap_state_v11": {
+      "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+      "bytes": 4969,
+      "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14",
+      "promotion_authority": "STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md"
+    }
+  },
+  "implication_templates": {
+    "CON-EVIDENCE-BOUNDARY": {
+      "statement_template": "Choosing {possibility_id} cannot deliver design-grade fidelity: under {constraint_id}, the owner's full-working expectations that require design-grade data (real physics behaviour, manufacturability) stay foreclosed unless the design-grade-data condition is later resolved.",
+      "uncertainty": "bounded to the admitted corpus; says nothing about data outside it"
+    },
+    "CON-LEGAL-STATUS-UNDETERMINED": {
+      "statement_template": "Choosing {possibility_id} inherits an unresolved legal/export prerequisite under {constraint_id}: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    "CON-EXISTENCE-UNDETERMINED": {
+      "statement_template": "Choosing {possibility_id} risks duplicating or missing an existing sufficient thing under {constraint_id}: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    "CON-NO-NEW-ACQUISITION": {
+      "statement_template": "Choosing {possibility_id} stops at proposal under {constraint_id}: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    "CON-CAPABILITY-BOUNDARY": {
+      "statement_template": "Choosing {possibility_id} produces outcomes bounded to the independently accepted token record under {constraint_id}: no build claim may exceed that record until new accepted evidence exists.",
+      "uncertainty": "bounded to the accepted capability record"
+    },
+    "CON-PURPOSE-REMAINS-OWNER": {
+      "statement_template": "Choosing {possibility_id} waits on a human purpose decision under {constraint_id}: the machine cannot narrow, broaden or re-scope the purpose element.",
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    }
+  },
+  "boundaries": [
+    "consequences exist only as graph traversals; authored consequence instances are structurally impossible",
+    "no world-complete impact claim; the graph is complete only over the promoted records at its recorded graph version",
+    "no authority decision and no possibility selection",
+    "surprise is a computed cross-dimension property, never an asserted label"
+  ],
+  "run_preconditions": [
+    "all frozen controls reverified against STAGE13-CONTROLS-FREEZE-v1.0.json, fail closed",
+    "all three contract inputs reverified (bytes + SHA-256), fail closed",
+    "detection suite passes in the frozen state before the run",
+    "independent recomputation must match exactly",
+    "edge-removal falsification must succeed live for every derived surprise"
+  ]
+}

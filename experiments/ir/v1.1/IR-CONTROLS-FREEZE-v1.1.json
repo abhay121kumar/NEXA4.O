@@ -1,0 +1,27 @@
+{
+  "schema_version":"ir-controls-freeze-v1.1",
+  "status":"FROZEN_BEFORE_REAL_RUN",
+  "files":[
+    {"path":"experiments/ir/v1.1/IR-CONTRACT-v1.1.json","bytes":795,"sha256":"770CC1527916F6E75529779F365EE101102AC4D95B9C5213A1BABFA8D21462CB"},
+    {"path":"experiments/ir/v1.1/verify_ir_v11.py","bytes":3197,"sha256":"3B6A170F01AE3F37CDC0F0CE17ED38DA55015D4463652E175BA7F79819AE4E8D"},
+    {"path":"experiments/ir/v1.1/test_ir_v11.py","bytes":4185,"sha256":"0E8F73D8EEDF6BAC987CC7804517B21EF32B9CD5875E7028EFC2F10175C31B7B"},
+    {"path":"experiments/ir/v1.1/run_ir_v11.py","bytes":1636,"sha256":"ABAB8C075473B094F92F7255F04943F06ACBFA11DB7C9E057F8B1BE4CB8E57F0"},
+    {"path":"experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json","bytes":4969,"sha256":"C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json","bytes":28017,"sha256":"2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"},
+    {"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","bytes":5883,"sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+    {"path":"experiments/stage12/constraint/v1.1/run-v1.1/CONSTRAINT-STATE-v1.1.json","bytes":5213,"sha256":"FDCC5F980E8DE2F6B2CAAFE589E9E5A6C7CA741BD6A013B904EB9779EB81DB51"},
+    {"path":"experiments/stage13/consequence/v1.1/run-v1.1/CONSEQUENCE-STATE-v1.1.json","bytes":12307,"sha256":"5C74B9005309A2BB8B216C6AC40BE27D6AF03A2EAAEB0CCD217976E9195D124E"},
+    {"path":"experiments/stage14/evidence/v1.1/run-v1.1/EVIDENCE-STATE-v1.1.json","bytes":16508,"sha256":"7DF9BADB27C175C30A799123232A226224C962F3456BCB45E73792AF34E01852"},
+    {"path":"experiments/stage15/authority/v1.1/run-v1.1/AUTHORITY-STATE-v1.1.json","bytes":3238,"sha256":"FEAEDD34B0939A9FD78FA9532AEF1D03FA74C3CA470F24843D520F245D1636E9"},
+    {"path":"experiments/stage16/direction/v1.1/run-v1.1/DIRECTION-STATE-v1.1.json","bytes":4087,"sha256":"8A88847951DDFADE4C6357DB71F0814E69299739953FC11467C0593C4E01DD67"},
+    {"path":"docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md","bytes":2642,"sha256":"8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"},
+    {"path":"experiments/stage11/possibility/v1.1/verify_possibility_v11.py","bytes":2693,"sha256":"6C57B6859A2F84ADFB77D7413F463E3FCC26808083517A77BE0BBB9415B4B052"},
+    {"path":"experiments/stage12/constraint/v1.1/verify_constraint_v11.py","bytes":2241,"sha256":"2CC3AEBFFC56F8CC65789703B61D2070E9213E32DE09CD4649A46F9A2ED1182E"},
+    {"path":"experiments/stage13/consequence/v1.1/verify_consequence_v11.py","bytes":1961,"sha256":"54C0AA24F8A847C43AD9293755D9AB16C7EF6BE3D4D7D2919C2610A1B9D5819F"},
+    {"path":"experiments/stage14/evidence/v1.1/verify_evidence_v11.py","bytes":2198,"sha256":"71FCBFFC2C70306422954B505A6A132CDE427177019417294023C95C86E75836"},
+    {"path":"experiments/stage15/authority/v1.1/verify_authority_v11.py","bytes":2092,"sha256":"72539ABC28BEFEBFAD13136AADBB71E7371ED8EF9A1D6673E7A67EA2F53BECBA"},
+    {"path":"experiments/stage16/direction/v1.1/verify_direction_v11.py","bytes":1659,"sha256":"D27CAA22D9F3BC47208DE91EDFEB86B93E17586A6BBAA9F8E7936BBC8509B61E"}
+  ],
+  "pre_freeze_results":{"positive_and_adversarial_tests":12,"failures":0},
+  "semantic_attacks":["authored output","hash-only provenance","arbitrary consequence","evidence overgrade","identity-role-scope authority forgery","forged direction","cross-stage smuggling"]
+}

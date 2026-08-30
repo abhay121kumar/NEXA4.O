@@ -1,0 +1,244 @@
+{
+  "schema_version": "stage15-authority-state-v1.0",
+  "evaluation_date": "2026-08-29",
+  "authority_records": [
+    {
+      "authority_id": "AUT-OWNER",
+      "holder": "OWNER",
+      "role": "programme owner and purpose holder",
+      "status": "GRANTED",
+      "scope": [
+        "PURPOSE_REFINEMENT",
+        "ACQUISITION_APPROVAL",
+        "EXTERNAL_ENGAGEMENT_INITIATION",
+        "BUILD_DECISION",
+        "RELEASE_DECISION",
+        "PROGRAMME_DIRECTION"
+      ],
+      "basis": {
+        "type": "governance_document",
+        "documents": [
+          {
+            "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+            "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"
+          },
+          {
+            "path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md",
+            "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"
+          }
+        ]
+      },
+      "valid_from": "2026-08-19",
+      "valid_to": "OPEN_ENDED_BY_OWNER_RECORD",
+      "delegation": "none recorded",
+      "qualification": "owner of the governed purpose per the recorded purpose-formation session",
+      "boundary": "authority to decide is not evidence, feasibility or safety; owner decisions cannot convert undetermined reality into established fact"
+    },
+    {
+      "authority_id": "AUT-ANALYSIS-SYSTEM",
+      "holder": "NEXA",
+      "role": "analysis and recording system",
+      "status": "GRANTED",
+      "is_analysis_system": true,
+      "external_action_permitted": false,
+      "scope": [
+        "ANALYSIS",
+        "RECORDING"
+      ],
+      "basis": {
+        "type": "governance_document",
+        "documents": [
+          {
+            "path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md",
+            "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"
+          }
+        ]
+      },
+      "valid_from": "2026-08-29",
+      "valid_to": "OPEN_ENDED_BY_OWNER_RECORD",
+      "delegation": "none; may not delegate what it does not hold",
+      "qualification": "machine execution under the owner's standing rule",
+      "boundary": "no external action of any class; analysis outputs are records, never decisions or actions"
+    },
+    {
+      "authority_id": "AUT-IDENTIFIED-MANUFACTURER",
+      "holder": "Pratt & Whitney",
+      "role": "identified manufacturer of the purpose-subject engine family",
+      "status": "IDENTIFIED_NOT_ESTABLISHED",
+      "scope": [],
+      "basis": {
+        "type": "promoted_assertion_atoms",
+        "atoms": [
+          {
+            "assertion_id": "R2A-001",
+            "role": "manufacturer",
+            "expected_value": "Pratt & Whitney"
+          },
+          {
+            "assertion_id": "R2A-007",
+            "role": "subject",
+            "expected_value": "F135"
+          }
+        ]
+      },
+      "valid_from": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "valid_to": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "delegation": "not applicable",
+      "qualification": "identity established by source statements only",
+      "boundary": "identity is not authority: legal rights, consent capacity and decision authority are NOT established by the admitted evidence and are NOT inferred"
+    },
+    {
+      "authority_id": "AUT-ACCESS-STATUS-AUTHORITY",
+      "holder": "UNIDENTIFIED",
+      "role": "legal/export access-status authority",
+      "status": "ABSENT_FROM_ADMITTED_EVIDENCE",
+      "scope": [],
+      "basis": {
+        "type": "closed_role_absence",
+        "atom": {
+          "assertion_id": "R2A-011",
+          "role": "required_role",
+          "expected_value": "ACCESS_STATUS_AUTHORITY"
+        }
+      },
+      "valid_from": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "valid_to": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "delegation": "not applicable",
+      "qualification": "the admitted source-role inventory contains no access-status authority",
+      "boundary": "absence from the admitted evidence is not absence from the world; no external authority is invented"
+    }
+  ],
+  "record_count": 4,
+  "per_possibility_coverage": [
+    {
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "kind": "CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "action_requirements": [
+        {
+          "action_class": "BUILD_DECISION",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "action_requirements": [
+        {
+          "action_class": "ACQUISITION_APPROVAL",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "action_requirements": [
+        {
+          "action_class": "PURPOSE_REFINEMENT",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "kind": "USE_EXISTING_IF_FOUND",
+      "action_requirements": [
+        {
+          "action_class": "ACQUISITION_APPROVAL",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "action_requirements": [
+        {
+          "action_class": "ACQUISITION_APPROVAL",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "action_requirements": [
+        {
+          "action_class": "PURPOSE_REFINEMENT",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "action_requirements": [
+        {
+          "action_class": "ACQUISITION_APPROVAL",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "kind": "OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "action_requirements": [
+        {
+          "action_class": "EXTERNAL_ENGAGEMENT_INITIATION",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        },
+        {
+          "action_class": "COUNTERPART_CONSENT",
+          "state": "COUNTERPART_AUTHORITY_NOT_ESTABLISHED",
+          "counterpart": "AUT-IDENTIFIED-MANUFACTURER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "action_requirements": [
+        {
+          "action_class": "PURPOSE_REFINEMENT",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    },
+    {
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "kind": "BUILD_UNDEMONSTRATED_CAPABILITY",
+      "action_requirements": [
+        {
+          "action_class": "BUILD_DECISION",
+          "state": "AUTHORITY_PRESENT_NO_DECISION_RECORDED",
+          "granted_by": "AUT-OWNER"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "authority is never inferred from identity, expertise, authorship, signature, request or confidence",
+    "a non-established entry grants nothing and erases nothing",
+    "the analysis system holds no external action class and external_action_permitted is mechanically false",
+    "an authority-present state is not a decision; a decision is its own recorded event"
+  ],
+  "contract_sha256": "8C152A89EED229B3F92EC846C97C880A73E929CEE1266896792DEF84EF27E37D",
+  "controls_freeze_file_sha256": "694F8D1AE8EDABAEF47AAC88E6A445789FBF0551B7016EE23FC3BAB354178223",
+  "controls_freeze_aggregate_sha256": "317ECF10B7FD7AB7C6A562A365ED41121F1F659FB07F007397DF2ADBCFDB961A",
+  "run_start_receipt_sha256": "87D58076CAF63C3BB0897FCCF8F69BFA6819F8487CD073FC0F0F06B8BE046357",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:22:59.782031Z"
+}

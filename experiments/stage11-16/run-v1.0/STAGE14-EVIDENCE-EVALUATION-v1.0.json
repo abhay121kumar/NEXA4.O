@@ -1,0 +1,14 @@
+{
+  "computed_from": "basis-assertion statuses in the promoted Run-2 record",
+  "grades": {
+    "POS-00": "ESTABLISHED_BASIS",
+    "POS-01": "UNDETERMINED_DEPENDENT",
+    "POS-02": "UNDETERMINED_DEPENDENT",
+    "POS-03": "PARTIAL_BASIS",
+    "POS-04": "PARTIAL_BASIS",
+    "POS-05": "UNDETERMINED_DEPENDENT",
+    "POS-06": "PARTIAL_BASIS"
+  },
+  "schema_version": "stage14-evidence-evaluation-v1.0",
+  "uncertainty_note": "UNDETERMINED_DEPENDENT marks a route resting on the undetermined legal/access status; NO_ASSERTION_BASIS marks a route grounded only in gap/absence rather than positive record."
+}

@@ -1,0 +1,92 @@
+{
+  "consequences": [
+    {
+      "consequence_id": "CQ-01",
+      "of_possibilities": [
+        "POS-01"
+      ],
+      "requires_external_authority": true,
+      "requires_owner_decision": true,
+      "statement": "Locating/licensing an existing model cannot proceed until the owner approves a search boundary and a legal determination; until then its dependency stays undetermined.",
+      "under_constraints": [
+        "CON-02",
+        "CON-03",
+        "CON-06"
+      ]
+    },
+    {
+      "consequence_id": "CQ-02",
+      "of_possibilities": [
+        "POS-02"
+      ],
+      "requires_external_authority": true,
+      "requires_owner_decision": true,
+      "statement": "Rights-holder engagement is an external act with legal implications; it is executable only by the owner after a legal determination.",
+      "under_constraints": [
+        "CON-02",
+        "CON-06"
+      ]
+    },
+    {
+      "consequence_id": "CQ-03",
+      "of_possibilities": [
+        "POS-03"
+      ],
+      "requires_external_authority": false,
+      "requires_owner_decision": true,
+      "statement": "A public-boundary model can satisfy viewing and labeled-motion expectations but cannot satisfy design-grade physics or manufacturability; accepting that bounded fidelity is a purpose-scope decision the owner must make (with POS-05).",
+      "under_constraints": [
+        "CON-01",
+        "CON-05"
+      ]
+    },
+    {
+      "consequence_id": "CQ-04",
+      "of_possibilities": [
+        "POS-04"
+      ],
+      "requires_external_authority": false,
+      "requires_owner_decision": true,
+      "statement": "A generic model abandons the named subject; it requires an explicit owner purpose change and would not close D1 as stated.",
+      "under_constraints": [
+        "CON-01"
+      ]
+    },
+    {
+      "consequence_id": "CQ-05",
+      "of_possibilities": [
+        "POS-05"
+      ],
+      "requires_external_authority": false,
+      "requires_owner_decision": true,
+      "statement": "Refining 'full working' is itself an owner purpose decision; it cannot be made by the programme.",
+      "under_constraints": [
+        "CON-01",
+        "CON-02"
+      ]
+    },
+    {
+      "consequence_id": "CQ-06",
+      "of_possibilities": [
+        "POS-06"
+      ],
+      "requires_external_authority": false,
+      "requires_owner_decision": true,
+      "statement": "Building Point-5 behaviours is product implementation beyond the research programme's authorized scope; starting it is an owner build decision (the map's post-IR-C choice).",
+      "under_constraints": [
+        "CON-04"
+      ]
+    },
+    {
+      "consequence_id": "CQ-07",
+      "of_possibilities": [
+        "POS-00"
+      ],
+      "requires_external_authority": false,
+      "requires_owner_decision": false,
+      "statement": "No action needed on D2; the identity record stands on three independent official sources at zero cost. Recorded as executable-now context, though it changes nothing.",
+      "under_constraints": []
+    }
+  ],
+  "schema_version": "stage13-consequences-v1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "stage15-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T11:22:59.753948Z",
+  "evaluation_date": "2026-08-29",
+  "authorization": "owner standing rule v2 (automatic sequential execution with stage boundaries)",
+  "controls_freeze_file_sha256": "694F8D1AE8EDABAEF47AAC88E6A445789FBF0551B7016EE23FC3BAB354178223",
+  "controls_freeze_aggregate_sha256": "317ECF10B7FD7AB7C6A562A365ED41121F1F659FB07F007397DF2ADBCFDB961A",
+  "frozen_controls_verified": 5,
+  "contract_inputs_verified": 3,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 20 tests in 0.004s",
+    "status": "OK"
+  },
+  "inputs": {
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    },
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "evidence_state": {
+      "path": "experiments/stage14/evidence/v1.0/run-v1.0/EVIDENCE-STATE-v1.0.json",
+      "bytes": 42858,
+      "sha256": "AAED4AC8137B959A07AADF1778F0BDD60821A33A2DEC28319C2137676EDBF966"
+    }
+  }
+}

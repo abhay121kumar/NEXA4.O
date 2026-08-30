@@ -1,0 +1,22 @@
+{
+  "schema_version": "stage12-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:07:02.600418Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "sha256": "BE73996618BE3466BAA91F583B55ECC42F062FB3A566E7052C5D604300716161"
+  },
+  "constraint_state": {
+    "path": "experiments/stage12/constraint/v1.0/run-v1.0/CONSTRAINT-STATE-v1.0.json",
+    "bytes": 8187,
+    "sha256": "59A6824E934ED14D9C8C618A852F5D7224EF13628F9F5A3A11E7F308C9B71042"
+  },
+  "constraint_count": 6,
+  "quantitative_results": [
+    {
+      "relation_id": "QR-THRUST-MAGNITUDE-CONSISTENCY",
+      "result": "CONSISTENT"
+    }
+  ],
+  "stage12_closed": false,
+  "downstream_authorized": false
+}

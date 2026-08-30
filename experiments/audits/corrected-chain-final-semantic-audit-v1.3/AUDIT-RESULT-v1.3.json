@@ -1,0 +1,457 @@
+{
+  "schema_version": "complete-corrected-chain-independent-semantic-audit-v1.3",
+  "status": "PASS",
+  "attacks_run": 74,
+  "attacks_detected": 74,
+  "successful_attacks": [],
+  "cases": [
+    {
+      "layer": "possibility",
+      "attack": "authored_teleported_possibility",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "possibility",
+      "attack": "false_existing_solution_coverage",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "possibility",
+      "attack": "residual_modality_strengthening",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "possibility",
+      "attack": "subject_basis_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "constraint",
+      "attack": "unsupported_constraint_false_provenance",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "constraint",
+      "attack": "provenance_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "constraint",
+      "attack": "unsupported_quantity_value",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "constraint",
+      "attack": "physics_modality_strengthening",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "consequence",
+      "attack": "arbitrary_consequence",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "consequence",
+      "attack": "relation_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "consequence",
+      "attack": "arbitrary_relation_injection",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "consequence",
+      "attack": "surprise_modality_strengthening",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "evidence",
+      "attack": "cross_stage_claim_promotion",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "evidence",
+      "attack": "attribution_provenance_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "evidence",
+      "attack": "quantifier_count_change",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "evidence",
+      "attack": "arbitrary_claim_injection",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "identity_to_permission",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "role_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "scope_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "time_boundary_removal",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "attribution_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "authority",
+      "attack": "permission_promotion",
+      "detected": true,
+      "detail": "['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "direction",
+      "attack": "arbitrary_route_injection",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "direction",
+      "attack": "terminal_modality_strengthening",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "direction",
+      "attack": "unsupported_advice",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "direction",
+      "attack": "information_request_substitution",
+      "detected": true,
+      "detail": "['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "subject_substitution",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-001'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "relation_substitution",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-004'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "unsupported_quantity",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-003'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "unit_change",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-008'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "negation",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-004'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "quantifier_change",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-005'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "time_boundary_removal",
+      "detected": true,
+      "detail": "[{'reason': 'ASSERTION_SET_MISMATCH'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "family_variant_collapse",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-006'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "modality_strengthening",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-007'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "attribution_substitution",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-004'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "provenance_substitution",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-004'}]"
+    },
+    {
+      "layer": "source_to_typed_atom",
+      "attack": "absence_to_absence_claim",
+      "detected": true,
+      "detail": "[{'reason': 'GENERATED_ASSERTION_MISMATCH', 'assertion_id': 'R2A-009'}]"
+    },
+    {
+      "layer": "cross_stage",
+      "attack": "Stage11_to_12",
+      "detected": true,
+      "detail": "local=['complete semantic state differs from independent derivation']; downstream=['EXCEPTION:KeyError']"
+    },
+    {
+      "layer": "cross_stage",
+      "attack": "Stage12_to_13",
+      "detected": true,
+      "detail": "local=['complete semantic state differs from independent derivation']; downstream=['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "cross_stage",
+      "attack": "Stage13_to_14",
+      "detected": true,
+      "detail": "local=['complete semantic state differs from independent derivation']; downstream=['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "cross_stage",
+      "attack": "Stage14_to_15",
+      "detected": true,
+      "detail": "local=['complete semantic state differs from independent derivation']; downstream=['complete semantic state differs from exact authority derivation']"
+    },
+    {
+      "layer": "cross_stage",
+      "attack": "Stage15_to_16",
+      "detected": true,
+      "detail": "local=['complete semantic state differs from exact authority derivation']; downstream=['complete semantic state differs from independent derivation']"
+    },
+    {
+      "layer": "custody",
+      "attack": "possibility_gap",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "constraint_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "constraint_reality",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "consequence_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "consequence_constraint",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "consequence_gap",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "evidence_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "evidence_constraint",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "evidence_consequence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "evidence_gap",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "authority_governance",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "authority_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "authority_evidence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "direction_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "direction_evidence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "direction_authority",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "direction_consequence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_gap",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_reality",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_possibility",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_constraint",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_consequence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_evidence",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_authority",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_direction",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "custody",
+      "attack": "ir_governance",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "IR_A_B_C",
+      "attack": "status",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "IR_A_B_C",
+      "attack": "terminal",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "IR_A_B_C",
+      "attack": "residual",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "IR_A_B_C",
+      "attack": "check_drop",
+      "detected": true,
+      "detail": ""
+    },
+    {
+      "layer": "IR_A_B_C",
+      "attack": "nonclaim",
+      "detected": true,
+      "detail": ""
+    }
+  ],
+  "terminal_state": {
+    "result": "HOLD",
+    "residual": "NO_EVIDENCE_DERIVED_SOLUTION_METHOD"
+  }
+}

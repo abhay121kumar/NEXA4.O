@@ -1,0 +1,34 @@
+{
+  "boundary": "This is the accountable next-direction result, not a decision; the decision is the owner's at the programme's hard stop.",
+  "direction": "PROCEED_CANDIDATES",
+  "executable_now": [
+    "POS-00"
+  ],
+  "gated": {
+    "POS-00": [],
+    "POS-01": [
+      "OWNER_DECISION:CQ-01",
+      "EXTERNAL_AUTHORITY:CQ-01",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-02": [
+      "OWNER_DECISION:CQ-02",
+      "EXTERNAL_AUTHORITY:CQ-02",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-03": [
+      "OWNER_DECISION:CQ-03"
+    ],
+    "POS-04": [
+      "OWNER_DECISION:CQ-04"
+    ],
+    "POS-05": [
+      "OWNER_DECISION:CQ-05",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-06": [
+      "OWNER_DECISION:CQ-06"
+    ]
+  },
+  "schema_version": "stage16-direction-v1.0"
+}

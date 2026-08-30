@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tests_run": 8,
+  "state_sha256": "7DF9BADB27C175C30A799123232A226224C962F3456BCB45E73792AF34E01852",
+  "stage_verdict": "DEMONSTRATED",
+  "claims": 24,
+  "grade_counts": {
+    "ESTABLISHED_CONTEXT_ONLY": 1,
+    "UNDETERMINED": 4
+  },
+  "next_stage_authorized": true
+}

@@ -1,0 +1,1 @@
+{"schema_version":"stage11-possibility-contract-v1.2","status":"FROZEN_BY_CONTROLS_MANIFEST","input":{"path":"experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json","sha256":"C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"},"rule":"Every semantic output field is independently recomputed; authored methods and summary contradictions are forbidden."}

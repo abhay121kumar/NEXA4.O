@@ -1,0 +1,19 @@
+{
+  "schema_version": "stage13-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:11:47.461761Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "sha256": "64B4ADAC6CFCE3983423DD49C87FF214458BD28B7A1CC4CB8A07185CEDF0E719"
+  },
+  "consequence_state": {
+    "path": "experiments/stage13/consequence/v1.0/run-v1.0/CONSEQUENCE-STATE-v1.0.json",
+    "bytes": 24951,
+    "sha256": "890F3D20958980D771454087532A0A9D80D8CF6D2567C16C1455F129C361A2EB"
+  },
+  "graph_version": "4CE62A78D440E44ABE758D4EBB5FDC6C621CF5C58A51FB378CA5F9D75393DBDA",
+  "consequence_count": 22,
+  "surprise_count": 8,
+  "falsifications_performed": 8,
+  "stage13_closed": false,
+  "downstream_authorized": false
+}

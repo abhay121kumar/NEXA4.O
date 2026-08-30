@@ -1,0 +1,53 @@
+{
+  "schema_version": "stage13-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_CONSEQUENCE_RUN",
+  "freeze_created_at_utc": "2026-08-29T11:11:47.171422Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage13/consequence/v1.0/consequence_engine_v10.py",
+      "bytes": 9292,
+      "sha256": "E3EEC223869DF744A235C0BCB08843AC0C056FDC73288CE9EFD8D6EDD0DACCF2"
+    },
+    {
+      "path": "experiments/stage13/consequence/v1.0/verify_consequence_v10.py",
+      "bytes": 4131,
+      "sha256": "3DD38DFAA7723FB55EA370BA17D499D74ADDB5BF06FA282D67B1110520E420F5"
+    },
+    {
+      "path": "experiments/stage13/consequence/v1.0/test_consequence_engine_v10.py",
+      "bytes": 8638,
+      "sha256": "9614D0E1A0C23BE1482958D2A6DE0CC5554C38D219E4762B27488A362EF49291"
+    },
+    {
+      "path": "experiments/stage13/consequence/v1.0/CONSEQUENCE-CONTRACT-v1.0.json",
+      "bytes": 4968,
+      "sha256": "1E1EEF58D546D971F80B6D2B007C9E0F0E933452CF1AEDF6378B33947685B03C"
+    },
+    {
+      "path": "experiments/stage13/consequence/v1.0/run_stage13_v10.py",
+      "bytes": 7277,
+      "sha256": "5A641F5FD09394B0B09D3216B48E59DF69BD1A6C074D578A7C3D4AC39B35DD49"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "9DBE72A477DDAF91D8C3B8D4A1325CC32EEA772148BAB0CDD15A91D7DD89D027",
+  "detection_power": {
+    "suite": "test_consequence_engine_v10.py",
+    "tests_run": 14,
+    "tests_passed": 14,
+    "fault_injection": {
+      "faults_injected": 4,
+      "faults_detected_by_named_red_test": 4,
+      "crashes": 0,
+      "faults": [
+        "F1 ID-resolution skipped (2 red, via downstream error on the named tests)",
+        "F2 surprise asserted not computed (3 red)",
+        "F3 falsifier never fails (1 red)",
+        "F4 hollow verifier (2 red)"
+      ],
+      "note": "mutations on scratchpad copies only"
+    }
+  },
+  "stage13_run_authorized": "per OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md"
+}

@@ -1,0 +1,255 @@
+{
+  "schema_version": "stage13-consequence-state-v1.1",
+  "stage_verdict": "UNDERDETERMINED",
+  "graph": {
+    "edges": [
+      {
+        "edge_id": "E13-P11-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+        "from": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+        "from": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+        "from": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+        "from": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+        "from": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+        "from": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+        "from": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+        "from": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+        "from": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+        "type": "BOUNDED_BY"
+      }
+    ],
+    "graph_sha256": "6C47D269812CE5E5F161265A373DFF25C1E699530C101EF6AF402F60B9A20A78"
+  },
+  "consequences": [
+    {
+      "consequence_id": "K13-C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "A73C7BE8CB6E0FFE8A1745354FC4D6139E0D50561B47C792CCC398FA5D7CC372",
+        "edge_id": "E13-P11-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "9E114CE444458138C3531C53572BEBEF92FC2AB43740A90D2ED90AD9DE61B91A",
+        "edge_id": "E13-P11-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "CF8CA57908B11E60EBE7E1807B3F5BDFBE7F125FEBD25B5A94797363C8CFD5EC",
+        "edge_id": "E13-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+      "effect": "ROUTE_LACKS_BASIS",
+      "derivation": {
+        "rule": "MISSING_BASIS_ENTAILS_UNSUPPORTED_ROUTE",
+        "constraint_sha256": "94F8A140D9CCDF23AB51662066DCBB91656A0EE8E10DF2BFBDEBA67516322E21",
+        "edge_id": "E13-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "9D2C97F4E3204E2DA58E287C500CE25CC59F25828D048989210C674390FA4346",
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "EE526B596EA16E10A94B3F235AF55DE7AF0C5CBE77CBB781C5C57C046CD269B8",
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "2D90E2BA308F7F54630815FBC17A5847E012CA7BAEE4BD26F3BFB3FB89F3D2DE",
+        "edge_id": "E13-P11-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "0599699EFA1D44964F519F97492B6B8EEA6EA3D62280AA7951249A542AA90D77",
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "B250F74B49DF80E431BE5182D62083D84F242A9099E228A7890CBD74A1CF2671",
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "F77208444CD4FD89185796B229705A6CC1DEBB55460F3F7592F9643C8BFFD236",
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "153DA1E28700D795651BF097C0CA73977C8A11A49D1AB47046A6E7C73C78A460",
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "B651474C76E56EBC496AC7E9968304EBFE7160A205BBAEDF6C3A7C4C6AAA8679",
+        "edge_id": "E13-P11-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    }
+  ],
+  "consequence_count": 12,
+  "surprise_count": 0,
+  "residual": "NO_CROSS_DIMENSION_RECORDED_RELATION_SUPPORTS_A_RESPONSIBLE_SURPRISE",
+  "boundaries": [
+    "logical constraint effects only",
+    "no physical prediction",
+    "no authored implication prose",
+    "impact complete only over this graph version"
+  ],
+  "generated_at_utc": "2026-08-29T12:10:27.939175+00:00",
+  "controls_freeze_sha256": "ADF9C487610DA1BDA72A83C0E0FC60A6D13DB0F4546ABD31C22A6C0D93F3C9D4",
+  "edge_removal_checks": 12,
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

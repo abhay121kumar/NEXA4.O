@@ -1,0 +1,254 @@
+{
+  "schema_version": "stage13-consequence-state-v1.2",
+  "stage_verdict": "UNDERDETERMINED",
+  "graph": {
+    "edges": [
+      {
+        "edge_id": "E13-P12-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P12-D1-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+        "from": "P12-D1-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P12-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+        "from": "P12-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "from": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+        "from": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+        "from": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "to": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+        "from": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+        "from": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+        "from": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+        "from": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+        "type": "BOUNDED_BY"
+      },
+      {
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+        "from": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "to": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+        "type": "BOUNDED_BY"
+      }
+    ],
+    "graph_sha256": "6608DE81A41CF50454584125E882EA86C9400C1E2619AB1E2705260B000DF15B"
+  },
+  "consequences": [
+    {
+      "consequence_id": "K13-C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P12-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "0DB61A708B7F2835A1D48B848A5F88C07C68444BCA4EAD40C2047600E996D628",
+        "edge_id": "E13-P12-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+      "possibility_id": "P12-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "2CAB4136584CC37408D56D9C30010EB7D908F73408345B3E48AC3493A2F83CB1",
+        "edge_id": "E13-P12-D1-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P12-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "7A9DBA9BB114D7FFEAF34B66BFF2AFA6A943C3781CB1E3F5C39A67355F6DD1F5",
+        "edge_id": "E13-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+      "possibility_id": "P12-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+      "effect": "ROUTE_LACKS_BASIS",
+      "derivation": {
+        "rule": "MISSING_BASIS_ENTAILS_UNSUPPORTED_ROUTE",
+        "constraint_sha256": "6B7BFF40FC383AC953FFAE5FFB444B297F6268384EA5C305D4722AEA2F5B34E2",
+        "edge_id": "E13-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "69ADC35D4A20B46C5207BD547A448D92F0E7D5F4188A162340AFCADC6F6FEEEE",
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+      "possibility_id": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "8CC128A5C8E0D978F528E37DCFC0D9B79D37F9A664BE950500B3811D8D2CC737",
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+      "possibility_id": "P12-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "constraint_id": "C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+      "effect": "ROUTE_CANNOT_BE_DETERMINATE",
+      "derivation": {
+        "rule": "UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE",
+        "constraint_sha256": "12ECB2A406C992135500556B06F8E75CE05A17E1518810445E0250F5C8988D49",
+        "edge_id": "E13-P12-D3-EVIDENCE_RESOLUTION_REQUIRED--bounded_by--C12-P12-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+      "possibility_id": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+      "effect": "NO_INTERVENTION_METHOD_AVAILABLE",
+      "derivation": {
+        "rule": "NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD",
+        "constraint_sha256": "562F446FB767E6D76EB1CB48E2C99D5F232461BCE6992EA025A9287F5DEF17BC",
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+      "possibility_id": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "ED5F06E4ED63D36F7E469EA8C860C4F2E48D9FB5029DD61A882CC4F94B559CAA",
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+      "possibility_id": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "E66615264641B9EA99B11290DB2AE48F4ACBA12AD13313A378273FE25A13CDC3",
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+      "possibility_id": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "C4B320BE70745F001967A826A2583A59AE52B746F5D0C2FF7E0A96412D5AC803",
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    },
+    {
+      "consequence_id": "K13-C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+      "possibility_id": "P12-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "constraint_id": "C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+      "effect": "CAPABILITY_RESULT_NOT_ESTABLISHED",
+      "derivation": {
+        "rule": "UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT",
+        "constraint_sha256": "AA29EC6C20D2146E437B521AA4E96138CB533DBD4008D3E53C6B9313B3EB5FFF",
+        "edge_id": "E13-P12-D4-GAP_CLOSURE_WORK_REQUIRED--bounded_by--C12-P12-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E"
+      },
+      "responsible_surprise": false,
+      "surprise_proof": null
+    }
+  ],
+  "consequence_count": 12,
+  "surprise_count": 0,
+  "residual_codes": [
+    "NO_CROSS_DIMENSION_RECORDED_RELATION_SUPPORTS_RESPONSIBLE_SURPRISE"
+  ],
+  "non_claims": [
+    "NO_PHYSICAL_PREDICTION",
+    "NO_WORLD_COMPLETE_IMPACT"
+  ],
+  "generated_at_utc": "2026-08-29T17:19:42.024312+00:00",
+  "controls_freeze_sha256": "532C887BE06AC9F00E7F8C99E6F5D3D953682D3B87CC1F8BF6DE2A048250D5D6",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

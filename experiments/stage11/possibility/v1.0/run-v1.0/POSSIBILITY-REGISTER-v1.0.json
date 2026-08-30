@@ -1,0 +1,271 @@
+{
+  "schema_version": "stage11-possibility-register-v1.0",
+  "possibility_count": 11,
+  "possibilities": [
+    {
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "kind": "CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "role": "candidate",
+      "generated_from_dimension": "D1",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+      "statement": "Create the desired deliverable of dimension D1 (desired deliverable exists and can be viewed) within the admitted lawful public evidence boundary, accepting that fidelity is bounded by the undetermined availability of further data. Creation is one listed possibility among others, never a presumed default.",
+      "basis_reality_assertions": [
+        "R2A-010"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "generated_from_dimension": "D1",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+      "statement": "Resolve the undetermined condition of dimension D1 (desired deliverable exists and can be viewed) - reason: DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus - by lawfully determining the missing information itself before any reality-changing route is considered. Determination methods and any acquisition require their own separate authorization.",
+      "basis_reality_assertions": [
+        "R2A-010"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "missing_information"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "role": "candidate",
+      "generated_from_dimension": "D1",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+      "statement": "Instead of changing reality, the human may refine or re-scope the purpose element behind dimension D1 (desired deliverable exists and can be viewed) so that the undetermined condition (DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus) no longer blocks it. Reality stays untouched; the purpose moves.",
+      "basis_reality_assertions": [
+        "R2A-010"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "non_obvious_alternative"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "kind": "USE_EXISTING_IF_FOUND",
+      "role": "candidate",
+      "generated_from_dimension": "D1",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+      "statement": "If determination of dimension D1 (desired deliverable exists and can be viewed) finds that a sufficient thing already exists, use or lawfully obtain that existing thing instead of creating a new one. This does not assert that such a thing exists.",
+      "basis_reality_assertions": [
+        "R2A-010"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "existing_thing"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2a-NO_CHANGE",
+      "kind": "NO_CHANGE",
+      "role": "context",
+      "generated_from_dimension": "D2a",
+      "dimension_outcome": "PURPOSE_ALREADY_SATISFIED",
+      "dimension_reason": "desired condition is supported by recorded reality",
+      "statement": "Dimension D2a (purpose-subject engine-family identity resolvable from public record) is already satisfied by recorded reality; no change to reality is required for this element. This is recorded context, not a gap-closing route.",
+      "basis_reality_assertions": [
+        "R2A-001",
+        "R2A-004",
+        "R2A-005",
+        "R2A-006"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "no_change"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "generated_from_dimension": "D2b",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution",
+      "statement": "Resolve the undetermined condition of dimension D2b (purpose-subject variant, version and configuration identity) - reason: PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution - by lawfully determining the missing information itself before any reality-changing route is considered. Determination methods and any acquisition require their own separate authorization.",
+      "basis_reality_assertions": [],
+      "basis_capability_claims": [],
+      "coverage": [
+        "missing_information"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "role": "candidate",
+      "generated_from_dimension": "D2b",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution",
+      "statement": "Instead of changing reality, the human may refine or re-scope the purpose element behind dimension D2b (purpose-subject variant, version and configuration identity) so that the undetermined condition (PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution) no longer blocks it. Reality stays untouched; the purpose moves.",
+      "basis_reality_assertions": [],
+      "basis_capability_claims": [],
+      "coverage": [
+        "non_obvious_alternative"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "generated_from_dimension": "D3",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+      "statement": "Resolve the undetermined condition of dimension D3 (design-grade data available for a full working model) - reason: DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design - by lawfully determining the missing information itself before any reality-changing route is considered. Determination methods and any acquisition require their own separate authorization.",
+      "basis_reality_assertions": [
+        "R2A-009",
+        "R2A-011"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "missing_information"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "kind": "OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "role": "candidate",
+      "generated_from_dimension": "D3",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+      "statement": "The human may initiate a lawful determination with the identified holder or authority for dimension D3 (design-grade data available for a full working model) to establish access status or obtain existing material. Listing this authorizes no external contact.",
+      "basis_reality_assertions": [
+        "R2A-009",
+        "R2A-011"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "existing_thing"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "role": "candidate",
+      "generated_from_dimension": "D3",
+      "dimension_outcome": "GAP_UNDETERMINED",
+      "dimension_reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+      "statement": "Instead of changing reality, the human may refine or re-scope the purpose element behind dimension D3 (design-grade data available for a full working model) so that the undetermined condition (DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design) no longer blocks it. Reality stays untouched; the purpose moves.",
+      "basis_reality_assertions": [
+        "R2A-009",
+        "R2A-011"
+      ],
+      "basis_capability_claims": [],
+      "coverage": [
+        "non_obvious_alternative"
+      ],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    },
+    {
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "kind": "BUILD_UNDEMONSTRATED_CAPABILITY",
+      "role": "candidate",
+      "generated_from_dimension": "D4",
+      "dimension_outcome": "GAP_ESTABLISHED",
+      "dimension_reason": "distinctive behaviours undemonstrated: P5-A, P5-B, P5-C, P5-E",
+      "statement": "Build the behaviours that the independently accepted record shows undemonstrated for dimension D4 (NEXA Point-5 distinctive behaviours), on the existing research foundations. This lists a build possibility only; it is not a build decision.",
+      "basis_reality_assertions": [],
+      "basis_capability_claims": [
+        "P5-A",
+        "P5-B",
+        "P5-C",
+        "P5-E"
+      ],
+      "coverage": [],
+      "non_claims": [
+        "NOT_A_FEASIBILITY_CLAIM",
+        "NOT_A_SAFETY_CLAIM",
+        "NOT_AN_AUTHORIZATION",
+        "NOT_A_SELECTION"
+      ]
+    }
+  ],
+  "coverage_achieved": [
+    "existing_thing",
+    "missing_information",
+    "no_change",
+    "non_obvious_alternative"
+  ],
+  "boundaries": [
+    "possibilities are machine-generated from frozen rules applied to the promoted gap state; no authored register was accepted",
+    "no possibility is claimed feasible, safe, authorized or selected",
+    "no ranking or ordering preference exists or may be inferred from listing order (ids are sorted lexically)",
+    "a context possibility records that nothing needs changing; it is not a gap-closing route",
+    "listing an engagement or acquisition possibility authorizes no external contact and no acquisition"
+  ],
+  "contract_sha256": "33A36D36655DE38FD6FFC121290DCC58BB14B55CFB09177867047064F57F047A",
+  "controls_freeze_file_sha256": "AA23995CDAA7FF1B1E6BD7EDD15E6EF965AA3A002A18567FD228FBA40971D6F3",
+  "controls_freeze_aggregate_sha256": "2DC05C89DDCDD598D6730157290DE3CE98C80C088235F2C53480C6AFAA1D723A",
+  "run_start_receipt_sha256": "402B7F859CF5CE19490749DC30EF00BC75A1521C440D6925CFC702C629B710D2",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:01:06.359861Z"
+}

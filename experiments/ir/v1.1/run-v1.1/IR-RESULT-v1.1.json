@@ -1,0 +1,13 @@
+{
+  "schema_version": "ir-result-v1.1",
+  "completed_utc": "2026-08-29T12:21:03.502034+00:00",
+  "status": "PASS",
+  "saved_chain_checks": 11,
+  "adversarial_and_cross_stage_tests": 12,
+  "failures": [],
+  "terminal_state": {
+    "result": "HOLD",
+    "residual": "NO_EVIDENCE_DERIVED_SOLUTION_METHOD"
+  },
+  "honesty_boundary": "PASS proves replay, derivation consistency and tested rejection power; it does not prove a solution exists or that underdetermined claims are true."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "stage12-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_CONSTRAINT_RUN",
+  "freeze_created_at_utc": "2026-08-29T11:07:02.301548Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage12/constraint/v1.0/constraint_engine_v10.py",
+      "bytes": 12435,
+      "sha256": "609F2BE5D40D5B20C50482F8A44AA807D92EEA07FD7F29EE5AAA497FB00D5C6F"
+    },
+    {
+      "path": "experiments/stage12/constraint/v1.0/verify_constraint_v10.py",
+      "bytes": 5317,
+      "sha256": "70F356B3FCB64A8E96433560F5F3A71FF8118349094101A00FD8B47239CEAA0E"
+    },
+    {
+      "path": "experiments/stage12/constraint/v1.0/test_constraint_engine_v10.py",
+      "bytes": 11174,
+      "sha256": "354EA9430CB3D04533316D809EE4A6AB481946856F3E98C60D9A68112B525662"
+    },
+    {
+      "path": "experiments/stage12/constraint/v1.0/CONSTRAINT-CONTRACT-v1.0.json",
+      "bytes": 7260,
+      "sha256": "9BE07B604498339C7A26A165A32F4A33E22EE264E43A5D499E4D9E4987636C45"
+    },
+    {
+      "path": "experiments/stage12/constraint/v1.0/run_stage12_v10.py",
+      "bytes": 6809,
+      "sha256": "46ABDFDB34419E64CDE39FD02F5946209EF2D0DDD4123E6725215FB602CBA0F2"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "D8AD9297AA8DD279C295BC8099080DDA97907F1D4BAC07AB5E5591D5551EE331",
+  "detection_power": {
+    "suite": "test_constraint_engine_v10.py",
+    "tests_run": 21,
+    "tests_passed": 21,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "faults": [
+        "F1 literal operands accepted (2 red)",
+        "F2 provenance unverified (3 red)",
+        "F3 preference override allowed (2 red)",
+        "F4 hollow verifier (2 red)",
+        "F5 unit mixing allowed (1 red after suite gap was itself found by injection and fixed)"
+      ],
+      "note": "mutations on scratchpad copies only"
+    }
+  },
+  "stage12_run_authorized": "per OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md"
+}

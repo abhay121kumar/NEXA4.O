@@ -1,0 +1,988 @@
+{
+  "schema_version": "stage14-evidence-state-v1.0",
+  "grades": [
+    {
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--basis-R2A-010",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-010 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--constraint-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EVIDENCE-BOUNDARY provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--consequence-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EVIDENCE-BOUNDARY on POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--constraint-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EXISTENCE-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--consequence-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EXISTENCE-UNDETERMINED on POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--constraint-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-LEGAL-STATUS-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--consequence-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-LEGAL-STATUS-UNDETERMINED on POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 8,
+      "undetermined_claims": [
+        "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--dimension-outcome",
+        "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--basis-R2A-010"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--basis-R2A-010",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-010 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--constraint-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EXISTENCE-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--consequence-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EXISTENCE-UNDETERMINED on POS-D1-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--constraint-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-LEGAL-STATUS-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--consequence-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-LEGAL-STATUS-UNDETERMINED on POS-D1-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--constraint-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-NO-NEW-ACQUISITION provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--consequence-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-NO-NEW-ACQUISITION on POS-D1-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 8,
+      "undetermined_claims": [
+        "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+        "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--basis-R2A-010"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-REFINE_PURPOSE",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D1-REFINE_PURPOSE--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-REFINE_PURPOSE--basis-R2A-010",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-010 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-REFINE_PURPOSE--constraint-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-PURPOSE-REMAINS-OWNER provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-REFINE_PURPOSE--consequence-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-PURPOSE-REMAINS-OWNER on POS-D1-REFINE_PURPOSE follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 4,
+      "undetermined_claims": [
+        "CLM-POS-D1-REFINE_PURPOSE--dimension-outcome",
+        "CLM-POS-D1-REFINE_PURPOSE--basis-R2A-010"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--basis-R2A-010",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-010 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--constraint-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EVIDENCE-BOUNDARY provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--consequence-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EVIDENCE-BOUNDARY on POS-D1-USE_EXISTING_IF_FOUND follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--constraint-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EXISTENCE-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--consequence-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EXISTENCE-UNDETERMINED on POS-D1-USE_EXISTING_IF_FOUND follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--constraint-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-NO-NEW-ACQUISITION provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D1-USE_EXISTING_IF_FOUND--consequence-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-NO-NEW-ACQUISITION on POS-D1-USE_EXISTING_IF_FOUND follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 8,
+      "undetermined_claims": [
+        "CLM-POS-D1-USE_EXISTING_IF_FOUND--dimension-outcome",
+        "CLM-POS-D1-USE_EXISTING_IF_FOUND--basis-R2A-010"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2a-NO_CHANGE",
+      "role": "context",
+      "grade": "ESTABLISHED_BASIS",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D2a-NO_CHANGE--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'PURPOSE_ALREADY_SATISFIED' stands as recorded",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "desired condition is supported by recorded reality"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2a-NO_CHANGE--basis-R2A-001",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-001 holds as recorded (SUPPORTED_AS_SOURCE_LITERAL)",
+          "verdict": "HOLDS",
+          "evidence_class": "SOURCE_STATEMENT",
+          "source_ids": [
+            "R2-S01"
+          ],
+          "limits": [
+            "SOURCE_STATEMENT_ONLY",
+            "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+            "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2a-NO_CHANGE--basis-R2A-004",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-004 holds as recorded (SUPPORTED_AS_SOURCE_LITERAL)",
+          "verdict": "HOLDS",
+          "evidence_class": "SOURCE_STATEMENT",
+          "source_ids": [
+            "R2-S03"
+          ],
+          "limits": [
+            "SOURCE_STATEMENT_ONLY",
+            "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+            "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2a-NO_CHANGE--basis-R2A-005",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-005 holds as recorded (SUPPORTED_AS_SOURCE_LITERAL)",
+          "verdict": "HOLDS",
+          "evidence_class": "SOURCE_STATEMENT",
+          "source_ids": [
+            "R2-S03"
+          ],
+          "limits": [
+            "SOURCE_STATEMENT_ONLY",
+            "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+            "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2a-NO_CHANGE--basis-R2A-006",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-006 holds as recorded (SUPPORTED_AS_SOURCE_LITERAL)",
+          "verdict": "HOLDS",
+          "evidence_class": "SOURCE_STATEMENT",
+          "source_ids": [
+            "R2-S03"
+          ],
+          "limits": [
+            "SOURCE_STATEMENT_ONLY",
+            "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+            "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+          ]
+        }
+      ],
+      "claim_count": 5,
+      "undetermined_claims": [],
+      "independence": "CORROBORATED_MULTI_SOURCE",
+      "distinct_sources": [
+        "R2-S01",
+        "R2-S03"
+      ],
+      "limits": [
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "SOURCE_STATEMENT_ONLY",
+        "desired condition is supported by recorded reality"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--constraint-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EXISTENCE-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--consequence-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EXISTENCE-UNDETERMINED on POS-D2b-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--constraint-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-LEGAL-STATUS-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--consequence-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-LEGAL-STATUS-UNDETERMINED on POS-D2b-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--constraint-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-NO-NEW-ACQUISITION provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--consequence-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-NO-NEW-ACQUISITION on POS-D2b-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 7,
+      "undetermined_claims": [
+        "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--dimension-outcome"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D2b-REFINE_PURPOSE",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D2b-REFINE_PURPOSE--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D2b-REFINE_PURPOSE--constraint-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-PURPOSE-REMAINS-OWNER provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D2b-REFINE_PURPOSE--consequence-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-PURPOSE-REMAINS-OWNER on POS-D2b-REFINE_PURPOSE follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 3,
+      "undetermined_claims": [
+        "CLM-POS-D2b-REFINE_PURPOSE--dimension-outcome"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-009",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-009 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-011",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-011 holds as recorded (LEGAL_ACCESS_STATUS_UNDETERMINED)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "CLOSED_ROLE_INVENTORY",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+            "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+            "PERMISSION_OR_PROHIBITION_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--constraint-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EXISTENCE-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--consequence-CON-EXISTENCE-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EXISTENCE-UNDETERMINED on POS-D3-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--constraint-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-LEGAL-STATUS-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--consequence-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-LEGAL-STATUS-UNDETERMINED on POS-D3-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--constraint-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-NO-NEW-ACQUISITION provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--consequence-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-NO-NEW-ACQUISITION on POS-D3-OBTAIN_MISSING_INFORMATION follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 9,
+      "undetermined_claims": [
+        "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+        "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-009",
+        "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-011"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+        "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+        "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+        "PERMISSION_OR_PROHIBITION_NOT_INFERRED",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-009",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-009 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-011",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-011 holds as recorded (LEGAL_ACCESS_STATUS_UNDETERMINED)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "CLOSED_ROLE_INVENTORY",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+            "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+            "PERMISSION_OR_PROHIBITION_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--constraint-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-LEGAL-STATUS-UNDETERMINED provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--consequence-CON-LEGAL-STATUS-UNDETERMINED",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-LEGAL-STATUS-UNDETERMINED on POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--constraint-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-NO-NEW-ACQUISITION provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--consequence-CON-NO-NEW-ACQUISITION",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-NO-NEW-ACQUISITION on POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 7,
+      "undetermined_claims": [
+        "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--dimension-outcome",
+        "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-009",
+        "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-011"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+        "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+        "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+        "PERMISSION_OR_PROHIBITION_NOT_INFERRED",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D3-REFINE_PURPOSE",
+      "role": "candidate",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D3-REFINE_PURPOSE--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_UNDETERMINED' stands as recorded",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-009",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-009 holds as recorded (UNDETERMINED_SEMANTIC_PRESENCE)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "BOUNDED_FINITE_SCAN",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+            "SEMANTIC_ABSENCE_NOT_INFERRED",
+            "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-011",
+          "kind": "REALITY_BASIS",
+          "statement": "basis assertion R2A-011 holds as recorded (LEGAL_ACCESS_STATUS_UNDETERMINED)",
+          "verdict": "UNDETERMINED",
+          "evidence_class": "CLOSED_ROLE_INVENTORY",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ],
+          "limits": [
+            "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+            "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+            "PERMISSION_OR_PROHIBITION_NOT_INFERRED"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D3-REFINE_PURPOSE--constraint-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-PURPOSE-REMAINS-OWNER provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "GOVERNED_RULE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D3-REFINE_PURPOSE--consequence-CON-PURPOSE-REMAINS-OWNER",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-PURPOSE-REMAINS-OWNER on POS-D3-REFINE_PURPOSE follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 5,
+      "undetermined_claims": [
+        "CLM-POS-D3-REFINE_PURPOSE--dimension-outcome",
+        "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-009",
+        "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-011"
+      ],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+        "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+        "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+        "PERMISSION_OR_PROHIBITION_NOT_INFERRED",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED",
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "graph-version relative"
+      ]
+    },
+    {
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "role": "candidate",
+      "grade": "ESTABLISHED_BASIS",
+      "material_claims": [
+        {
+          "claim_id": "CLM-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--dimension-outcome",
+          "kind": "DIMENSION_OUTCOME",
+          "statement": "the generating dimension outcome 'GAP_ESTABLISHED' stands as recorded",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_GAP_RECORD",
+          "limits": [
+            "distinctive behaviours undemonstrated: P5-A, P5-B, P5-C, P5-E"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--constraint-CON-CAPABILITY-BOUNDARY",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-CAPABILITY-BOUNDARY provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "ACCEPTED_INDEPENDENT_RECORD",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--consequence-CON-CAPABILITY-BOUNDARY",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-CAPABILITY-BOUNDARY on POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        },
+        {
+          "claim_id": "CLM-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--constraint-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSTRAINT_PROVENANCE",
+          "statement": "constraint CON-EVIDENCE-BOUNDARY provenance verified",
+          "verdict": "HOLDS",
+          "evidence_class": "PROMOTED_REALITY_PROVENANCE",
+          "limits": []
+        },
+        {
+          "claim_id": "CLM-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--consequence-CON-EVIDENCE-BOUNDARY",
+          "kind": "CONSEQUENCE_PATH",
+          "statement": "the consequence of CON-EVIDENCE-BOUNDARY on POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY follows through its recorded graph path",
+          "verdict": "HOLDS",
+          "evidence_class": "DERIVED_GRAPH_PATH",
+          "limits": [
+            "graph-version relative"
+          ]
+        }
+      ],
+      "claim_count": 5,
+      "undetermined_claims": [],
+      "independence": "NO_SOURCE_ATOMS",
+      "distinct_sources": [],
+      "limits": [
+        "distinctive behaviours undemonstrated: P5-A, P5-B, P5-C, P5-E",
+        "graph-version relative"
+      ]
+    }
+  ],
+  "grade_counts": {
+    "UNDETERMINED_DEPENDENT": 9,
+    "ESTABLISHED_BASIS": 2
+  },
+  "boundaries": [
+    "material claims are machine-decomposed from the promoted chain; a possibility cannot attach or select evidence",
+    "grades are worst-case aggregations; an undetermined claim forces UNDETERMINED_DEPENDENT",
+    "no authority, decision or action follows from any grade",
+    "limits propagate from the typed atoms; nothing is more certain than its weakest material claim"
+  ],
+  "contract_sha256": "3CA7602D871C502A71AA5691C81AA66CBCEB5E855D2FDE893B592EFDDCFB2E2A",
+  "controls_freeze_file_sha256": "FC1B69B85ACBB87CDD9C14ABB9EB60FB79B3CACFE0DBAA9525319611B2A35120",
+  "controls_freeze_aggregate_sha256": "ADD46596E572F4A076724FA34BAC81C6B09A09817BC444A65CCDA25CA43D6491",
+  "run_start_receipt_sha256": "3F269FC64275DC1D4B3CE47B2D68C8BD13733F3B702D7CA627E719FB05B8DA7D",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:16:53.036893Z"
+}

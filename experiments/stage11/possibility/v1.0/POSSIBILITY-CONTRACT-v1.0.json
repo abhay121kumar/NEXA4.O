@@ -1,0 +1,94 @@
+{
+  "schema_version": "stage11-possibility-contract-v1.0",
+  "status": "FROZEN_BEFORE_POSSIBILITY_RUN",
+  "authority": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-2026-08-29.md; Stage 10 closed DEMONSTRATED per STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md",
+  "bounded_question": "Given only the promoted Stage-10 gap state and the promoted Run-2 typed reality, can materially different possibilities for how reality might come to satisfy the purpose be surfaced mechanically - including an existing sufficient thing, no change, missing information and a non-obvious alternative - without authored possibilities, without presuming design or creation, without any feasibility, safety, authorization or selection claim, and without ranking?",
+  "audit_correction": "The invalidated sweep validated authored constant possibilities by ID resolution only and accepted nonsense. Here no authored register exists: the engine generates every possibility by applying these frozen rules to the frozen gap state, and every basis is inherited from the gap state's own traces.",
+  "inputs": {
+    "gap_state_v11": {
+      "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+      "bytes": 4969,
+      "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14",
+      "promotion_authority": "STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md (owner decision A)"
+    },
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69",
+      "promotion_authority": "RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29.md (owner decision A)"
+    }
+  },
+  "generation_rules": {
+    "by_outcome": {
+      "PURPOSE_ALREADY_SATISFIED": [
+        {
+          "kind": "NO_CHANGE",
+          "role": "context",
+          "coverage": ["no_change"],
+          "statement_template": "Dimension {dimension_id} ({title}) is already satisfied by recorded reality; no change to reality is required for this element. This is recorded context, not a gap-closing route."
+        }
+      ],
+      "GAP_UNDETERMINED": [
+        {
+          "kind": "OBTAIN_MISSING_INFORMATION",
+          "role": "candidate",
+          "coverage": ["missing_information"],
+          "statement_template": "Resolve the undetermined condition of dimension {dimension_id} ({title}) - reason: {reason} - by lawfully determining the missing information itself before any reality-changing route is considered. Determination methods and any acquisition require their own separate authorization."
+        },
+        {
+          "kind": "REFINE_PURPOSE",
+          "role": "candidate",
+          "coverage": ["non_obvious_alternative"],
+          "statement_template": "Instead of changing reality, the human may refine or re-scope the purpose element behind dimension {dimension_id} ({title}) so that the undetermined condition ({reason}) no longer blocks it. Reality stays untouched; the purpose moves."
+        }
+      ],
+      "GAP_ESTABLISHED": [
+        {
+          "kind": "BUILD_UNDEMONSTRATED_CAPABILITY",
+          "role": "candidate",
+          "coverage": [],
+          "statement_template": "Build the behaviours that the independently accepted record shows undemonstrated for dimension {dimension_id} ({title}), on the existing research foundations. This lists a build possibility only; it is not a build decision."
+        }
+      ]
+    },
+    "by_dimension_extra": {
+      "D1": [
+        {
+          "kind": "USE_EXISTING_IF_FOUND",
+          "role": "candidate",
+          "coverage": ["existing_thing"],
+          "statement_template": "If determination of dimension {dimension_id} ({title}) finds that a sufficient thing already exists, use or lawfully obtain that existing thing instead of creating a new one. This does not assert that such a thing exists."
+        },
+        {
+          "kind": "CREATE_WITHIN_ADMITTED_BOUNDARY",
+          "role": "candidate",
+          "coverage": [],
+          "statement_template": "Create the desired deliverable of dimension {dimension_id} ({title}) within the admitted lawful public evidence boundary, accepting that fidelity is bounded by the undetermined availability of further data. Creation is one listed possibility among others, never a presumed default."
+        }
+      ],
+      "D3": [
+        {
+          "kind": "OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+          "role": "candidate",
+          "coverage": ["existing_thing"],
+          "statement_template": "The human may initiate a lawful determination with the identified holder or authority for dimension {dimension_id} ({title}) to establish access status or obtain existing material. Listing this authorizes no external contact."
+        }
+      ]
+    },
+    "required_coverage": ["no_change", "existing_thing", "missing_information", "non_obvious_alternative"]
+  },
+  "boundaries": [
+    "kinds are descriptive labels only, never architectural modules or a fixed taxonomy",
+    "no ranking, scoring, priority or selection exists anywhere in rules or output",
+    "no possibility is claimed feasible, safe, authorized or selected",
+    "no external contact, acquisition, purchase, or build is authorized by any listed possibility",
+    "the three Run-2 undetermined states remain undetermined inside every basis"
+  ],
+  "run_preconditions": [
+    "all frozen control files reverified against STAGE11-CONTROLS-FREEZE-v1.0.json, fail closed",
+    "both contract inputs reverified (bytes + SHA-256), fail closed",
+    "detection suite passes in the frozen state before generation",
+    "independent recomputation by the separate verifier must match the generated register exactly",
+    "a separate owner-authorized run under the standing machine-execution rule; this freeze alone does not execute Stage 11"
+  ]
+}

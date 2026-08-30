@@ -1,0 +1,53 @@
+{
+  "schema_version": "run2-typed-semantic-machine-evaluation-receipt-v1.0",
+  "completed_utc": "2026-08-29T06:55:40.2200313Z",
+  "status": "PASS",
+  "controls_freeze_sha256": "9DE5D9CC202970D73C9B792E78FBF22EDF1610FFBFC477E9AB8C523121D649B6",
+  "run_start_receipt_sha256": "4D2B8E89A5543E06ECF0E53404AD38C6C8949115695FCB760812DC612F695C84",
+  "result": {
+    "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+    "bytes": 28017,
+    "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69",
+    "assertions": 11,
+    "source_spans_checked": 15,
+    "capture_groups_checked": 45,
+    "formalization_residuals": 0
+  },
+  "adversarial_suite": {
+    "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/test_typed_semantic_v10.py",
+    "sha256": "1C619EFD36FE3435F55F716EAA4683454EA4FA1672B331A7287A7E4807B2119C",
+    "tests_run": 14,
+    "tests_passed": 14,
+    "tests_failed": 0,
+    "mutations_rejected": [
+      "authored predicate injection",
+      "subject swap",
+      "negation injection",
+      "quantifier change",
+      "numeric value change",
+      "unit change",
+      "time qualifier removal",
+      "family-to-variant scope collapse",
+      "modality strengthening",
+      "dangling antecedent context",
+      "semantic-absence promotion",
+      "legal-permission inference"
+    ]
+  },
+  "independent_recomputation": {
+    "verifier_sha256": "8AC3A6AFB9DFC3D603085F16AEA5DD8226C5B866056809F39EE4246CFAFA009A",
+    "freeze_files_checked": 15,
+    "freeze_failures": 0,
+    "comparison_failures": 0,
+    "status": "PASS",
+    "machine_semantic_gate": "NO_HUMAN_RESIDUAL"
+  },
+  "substantive_undetermined_outputs": [
+    {"assertion_id":"R2A-009","state":"UNDETERMINED_SEMANTIC_PRESENCE","reason":"Finite zero-hit term scans do not establish semantic or wider-world absence of design-grade data."},
+    {"assertion_id":"R2A-010","state":"UNDETERMINED_SEMANTIC_PRESENCE","reason":"A phrase scan and corpus MIME inventory do not establish existence or non-existence of a virtual working model."},
+    {"assertion_id":"R2A-011","state":"LEGAL_ACCESS_STATUS_UNDETERMINED","reason":"The closed admitted source-role inventory contains no access-status authority."}
+  ],
+  "human_semantic_session_released": false,
+  "run2_closed": false,
+  "stage10_authorized": false
+}

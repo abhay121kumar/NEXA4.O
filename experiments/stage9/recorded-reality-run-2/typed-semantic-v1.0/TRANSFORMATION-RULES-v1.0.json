@@ -1,0 +1,53 @@
+{
+  "schema_version": "domain-erased-source-transformation-rules-v1.0",
+  "rules": [
+    {
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "input": "one or more hash-bound exact contextual spans with named regular-expression captures",
+      "output": "SOURCE_LITERAL_RECORD",
+      "requirements": [
+        "each span occurs exactly once in freshly extracted or retained source text",
+        "each capture expression full-matches its declared span",
+        "every operator, argument and qualifier value originates from one named capture",
+        "no separately authored natural-language predicate is accepted"
+      ],
+      "limits": [
+        "the output records what the source literally states",
+        "the output does not establish present world truth, correctness, approval, feasibility or release"
+      ]
+    },
+    {
+      "rule_id": "FINITE_SCAN_NON_ENTAILMENT",
+      "input": "hash-bound corpus plus declared regular expressions",
+      "output": "FINITE_SCAN_RESULT_ONLY",
+      "requirements": [
+        "every hit count is recomputed over every admitted source",
+        "the output status remains UNDETERMINED_SEMANTIC_PRESENCE"
+      ],
+      "limits": [
+        "zero hits establish only zero hits for the declared patterns",
+        "zero hits do not establish semantic absence or wider-world absence"
+      ]
+    },
+    {
+      "rule_id": "CLOSED_ROLE_ABSENCE",
+      "input": "complete hash-bound admitted-source inventory and one required authority role",
+      "output": "MISSING_AUTHORITY_ROLE_BOUNDARY",
+      "requirements": [
+        "the custody source set equals the frozen corpus source set",
+        "the required authority role is absent from the complete admitted role inventory",
+        "the result remains an undetermined status rather than permission or prohibition"
+      ],
+      "limits": [
+        "role absence is bounded to the admitted corpus",
+        "role absence does not establish the external legal state"
+      ]
+    }
+  ],
+  "forbidden_rule_content": [
+    "sample subject identifiers",
+    "sample manufacturer names",
+    "expected sample answers",
+    "hard-coded assertion identifiers"
+  ]
+}

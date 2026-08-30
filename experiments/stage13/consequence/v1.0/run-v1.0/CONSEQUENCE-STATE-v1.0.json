@@ -1,0 +1,434 @@
+{
+  "schema_version": "stage13-consequence-state-v1.0",
+  "graph_version": "4CE62A78D440E44ABE758D4EBB5FDC6C621CF5C58A51FB378CA5F9D75393DBDA",
+  "edge_count": 33,
+  "consequence_count": 22,
+  "surprise_count": 8,
+  "consequences": [
+    {
+      "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EVIDENCE-BOUNDARY",
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "constraint_id": "CON-EVIDENCE-BOUNDARY",
+      "statement": "Choosing POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY cannot deliver design-grade fidelity: under CON-EVIDENCE-BOUNDARY, the owner's full-working expectations that require design-grade data (real physics behaviour, manufacturability) stay foreclosed unless the design-grade-data condition is later resolved.",
+      "edge_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--bounded_by--CON-EVIDENCE-BOUNDARY",
+        "E-CON-EVIDENCE-BOUNDARY--implies--CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EVIDENCE-BOUNDARY"
+      ],
+      "relevance_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "bounded to the admitted corpus; says nothing about data outside it"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EXISTENCE-UNDETERMINED",
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "Choosing POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY risks duplicating or missing an existing sufficient thing under CON-EXISTENCE-UNDETERMINED: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "edge_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--bounded_by--CON-EXISTENCE-UNDETERMINED",
+        "E-CON-EXISTENCE-UNDETERMINED--implies--CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EXISTENCE-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D1",
+      "responsible_surprise": false,
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-LEGAL-STATUS-UNDETERMINED",
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "Choosing POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY inherits an unresolved legal/export prerequisite under CON-LEGAL-STATUS-UNDETERMINED: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "edge_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+        "E-CON-LEGAL-STATUS-UNDETERMINED--implies--CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-LEGAL-STATUS-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "Choosing POS-D1-OBTAIN_MISSING_INFORMATION risks duplicating or missing an existing sufficient thing under CON-EXISTENCE-UNDETERMINED: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "edge_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--bounded_by--CON-EXISTENCE-UNDETERMINED",
+        "E-CON-EXISTENCE-UNDETERMINED--implies--CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D1",
+      "responsible_surprise": false,
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "Choosing POS-D1-OBTAIN_MISSING_INFORMATION inherits an unresolved legal/export prerequisite under CON-LEGAL-STATUS-UNDETERMINED: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "edge_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+        "E-CON-LEGAL-STATUS-UNDETERMINED--implies--CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "Choosing POS-D1-OBTAIN_MISSING_INFORMATION stops at proposal under CON-NO-NEW-ACQUISITION: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "edge_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--bounded_by--CON-NO-NEW-ACQUISITION",
+        "E-CON-NO-NEW-ACQUISITION--implies--CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION"
+      ],
+      "relevance_path": [
+        "E-POS-D1-OBTAIN_MISSING_INFORMATION--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "possibility_id": "POS-D1-REFINE_PURPOSE",
+      "constraint_id": "CON-PURPOSE-REMAINS-OWNER",
+      "statement": "Choosing POS-D1-REFINE_PURPOSE waits on a human purpose decision under CON-PURPOSE-REMAINS-OWNER: the machine cannot narrow, broaden or re-scope the purpose element.",
+      "edge_path": [
+        "E-POS-D1-REFINE_PURPOSE--bounded_by--CON-PURPOSE-REMAINS-OWNER",
+        "E-CON-PURPOSE-REMAINS-OWNER--implies--CSQ-POS-D1-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER"
+      ],
+      "relevance_path": [
+        "E-POS-D1-REFINE_PURPOSE--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EVIDENCE-BOUNDARY",
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "constraint_id": "CON-EVIDENCE-BOUNDARY",
+      "statement": "Choosing POS-D1-USE_EXISTING_IF_FOUND cannot deliver design-grade fidelity: under CON-EVIDENCE-BOUNDARY, the owner's full-working expectations that require design-grade data (real physics behaviour, manufacturability) stay foreclosed unless the design-grade-data condition is later resolved.",
+      "edge_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--bounded_by--CON-EVIDENCE-BOUNDARY",
+        "E-CON-EVIDENCE-BOUNDARY--implies--CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EVIDENCE-BOUNDARY"
+      ],
+      "relevance_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "bounded to the admitted corpus; says nothing about data outside it"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EXISTENCE-UNDETERMINED",
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "Choosing POS-D1-USE_EXISTING_IF_FOUND risks duplicating or missing an existing sufficient thing under CON-EXISTENCE-UNDETERMINED: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "edge_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--bounded_by--CON-EXISTENCE-UNDETERMINED",
+        "E-CON-EXISTENCE-UNDETERMINED--implies--CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EXISTENCE-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": "D1",
+      "responsible_surprise": false,
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-NO-NEW-ACQUISITION",
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "Choosing POS-D1-USE_EXISTING_IF_FOUND stops at proposal under CON-NO-NEW-ACQUISITION: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "edge_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--bounded_by--CON-NO-NEW-ACQUISITION",
+        "E-CON-NO-NEW-ACQUISITION--implies--CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-NO-NEW-ACQUISITION"
+      ],
+      "relevance_path": [
+        "E-POS-D1-USE_EXISTING_IF_FOUND--generated_from--D1"
+      ],
+      "possibility_dimension": "D1",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "Choosing POS-D2b-OBTAIN_MISSING_INFORMATION risks duplicating or missing an existing sufficient thing under CON-EXISTENCE-UNDETERMINED: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "edge_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--bounded_by--CON-EXISTENCE-UNDETERMINED",
+        "E-CON-EXISTENCE-UNDETERMINED--implies--CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--generated_from--D2b"
+      ],
+      "possibility_dimension": "D2b",
+      "constraint_origin_dimension": "D1",
+      "responsible_surprise": true,
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "Choosing POS-D2b-OBTAIN_MISSING_INFORMATION inherits an unresolved legal/export prerequisite under CON-LEGAL-STATUS-UNDETERMINED: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "edge_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+        "E-CON-LEGAL-STATUS-UNDETERMINED--implies--CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--generated_from--D2b"
+      ],
+      "possibility_dimension": "D2b",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "Choosing POS-D2b-OBTAIN_MISSING_INFORMATION stops at proposal under CON-NO-NEW-ACQUISITION: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "edge_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--bounded_by--CON-NO-NEW-ACQUISITION",
+        "E-CON-NO-NEW-ACQUISITION--implies--CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION"
+      ],
+      "relevance_path": [
+        "E-POS-D2b-OBTAIN_MISSING_INFORMATION--generated_from--D2b"
+      ],
+      "possibility_dimension": "D2b",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "possibility_id": "POS-D2b-REFINE_PURPOSE",
+      "constraint_id": "CON-PURPOSE-REMAINS-OWNER",
+      "statement": "Choosing POS-D2b-REFINE_PURPOSE waits on a human purpose decision under CON-PURPOSE-REMAINS-OWNER: the machine cannot narrow, broaden or re-scope the purpose element.",
+      "edge_path": [
+        "E-POS-D2b-REFINE_PURPOSE--bounded_by--CON-PURPOSE-REMAINS-OWNER",
+        "E-CON-PURPOSE-REMAINS-OWNER--implies--CSQ-POS-D2b-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER"
+      ],
+      "relevance_path": [
+        "E-POS-D2b-REFINE_PURPOSE--generated_from--D2b"
+      ],
+      "possibility_dimension": "D2b",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "Choosing POS-D3-OBTAIN_MISSING_INFORMATION risks duplicating or missing an existing sufficient thing under CON-EXISTENCE-UNDETERMINED: whether the desired deliverable already exists is undetermined, so determination-first ordering applies.",
+      "edge_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--bounded_by--CON-EXISTENCE-UNDETERMINED",
+        "E-CON-EXISTENCE-UNDETERMINED--implies--CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": "D1",
+      "responsible_surprise": true,
+      "uncertainty": "existence is undetermined inside and outside the corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "Choosing POS-D3-OBTAIN_MISSING_INFORMATION inherits an unresolved legal/export prerequisite under CON-LEGAL-STATUS-UNDETERMINED: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "edge_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+        "E-CON-LEGAL-STATUS-UNDETERMINED--implies--CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": false,
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "Choosing POS-D3-OBTAIN_MISSING_INFORMATION stops at proposal under CON-NO-NEW-ACQUISITION: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "edge_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--bounded_by--CON-NO-NEW-ACQUISITION",
+        "E-CON-NO-NEW-ACQUISITION--implies--CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION"
+      ],
+      "relevance_path": [
+        "E-POS-D3-OBTAIN_MISSING_INFORMATION--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-LEGAL-STATUS-UNDETERMINED",
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "Choosing POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER inherits an unresolved legal/export prerequisite under CON-LEGAL-STATUS-UNDETERMINED: the route may not assume detailed data is obtainable or prohibited, so a legal determination precedes any dependent step.",
+      "edge_path": [
+        "E-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+        "E-CON-LEGAL-STATUS-UNDETERMINED--implies--CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-LEGAL-STATUS-UNDETERMINED"
+      ],
+      "relevance_path": [
+        "E-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": false,
+      "uncertainty": "no access-status authority exists in the admitted corpus"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-NO-NEW-ACQUISITION",
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "Choosing POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER stops at proposal under CON-NO-NEW-ACQUISITION: nothing may be acquired without the owner's prior approval of an exact source list.",
+      "edge_path": [
+        "E-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--bounded_by--CON-NO-NEW-ACQUISITION",
+        "E-CON-NO-NEW-ACQUISITION--implies--CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-NO-NEW-ACQUISITION"
+      ],
+      "relevance_path": [
+        "E-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "possibility_id": "POS-D3-REFINE_PURPOSE",
+      "constraint_id": "CON-PURPOSE-REMAINS-OWNER",
+      "statement": "Choosing POS-D3-REFINE_PURPOSE waits on a human purpose decision under CON-PURPOSE-REMAINS-OWNER: the machine cannot narrow, broaden or re-scope the purpose element.",
+      "edge_path": [
+        "E-POS-D3-REFINE_PURPOSE--bounded_by--CON-PURPOSE-REMAINS-OWNER",
+        "E-CON-PURPOSE-REMAINS-OWNER--implies--CSQ-POS-D3-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER"
+      ],
+      "relevance_path": [
+        "E-POS-D3-REFINE_PURPOSE--generated_from--D3"
+      ],
+      "possibility_dimension": "D3",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "a standing owner rule, not an evidence claim"
+    },
+    {
+      "consequence_id": "CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-CAPABILITY-BOUNDARY",
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "constraint_id": "CON-CAPABILITY-BOUNDARY",
+      "statement": "Choosing POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY produces outcomes bounded to the independently accepted token record under CON-CAPABILITY-BOUNDARY: no build claim may exceed that record until new accepted evidence exists.",
+      "edge_path": [
+        "E-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--bounded_by--CON-CAPABILITY-BOUNDARY",
+        "E-CON-CAPABILITY-BOUNDARY--implies--CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-CAPABILITY-BOUNDARY"
+      ],
+      "relevance_path": [
+        "E-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--generated_from--D4"
+      ],
+      "possibility_dimension": "D4",
+      "constraint_origin_dimension": null,
+      "responsible_surprise": false,
+      "uncertainty": "bounded to the accepted capability record"
+    },
+    {
+      "consequence_id": "CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-EVIDENCE-BOUNDARY",
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "constraint_id": "CON-EVIDENCE-BOUNDARY",
+      "statement": "Choosing POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY cannot deliver design-grade fidelity: under CON-EVIDENCE-BOUNDARY, the owner's full-working expectations that require design-grade data (real physics behaviour, manufacturability) stay foreclosed unless the design-grade-data condition is later resolved.",
+      "edge_path": [
+        "E-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--bounded_by--CON-EVIDENCE-BOUNDARY",
+        "E-CON-EVIDENCE-BOUNDARY--implies--CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-EVIDENCE-BOUNDARY"
+      ],
+      "relevance_path": [
+        "E-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--generated_from--D4"
+      ],
+      "possibility_dimension": "D4",
+      "constraint_origin_dimension": "D3",
+      "responsible_surprise": true,
+      "uncertainty": "bounded to the admitted corpus; says nothing about data outside it"
+    }
+  ],
+  "edge_removal_falsifications": [
+    {
+      "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EVIDENCE-BOUNDARY",
+      "removed_edge": "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--bounded_by--CON-EVIDENCE-BOUNDARY",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-LEGAL-STATUS-UNDETERMINED",
+      "removed_edge": "E-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "removed_edge": "E-POS-D1-OBTAIN_MISSING_INFORMATION--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EVIDENCE-BOUNDARY",
+      "removed_edge": "E-POS-D1-USE_EXISTING_IF_FOUND--bounded_by--CON-EVIDENCE-BOUNDARY",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "removed_edge": "E-POS-D2b-OBTAIN_MISSING_INFORMATION--bounded_by--CON-EXISTENCE-UNDETERMINED",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "removed_edge": "E-POS-D2b-OBTAIN_MISSING_INFORMATION--bounded_by--CON-LEGAL-STATUS-UNDETERMINED",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "removed_edge": "E-POS-D3-OBTAIN_MISSING_INFORMATION--bounded_by--CON-EXISTENCE-UNDETERMINED",
+      "outcome": "DISAPPEARED"
+    },
+    {
+      "consequence_id": "CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-EVIDENCE-BOUNDARY",
+      "removed_edge": "E-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--bounded_by--CON-EVIDENCE-BOUNDARY",
+      "outcome": "DISAPPEARED"
+    }
+  ],
+  "contract_sha256": "1E1EEF58D546D971F80B6D2B007C9E0F0E933452CF1AEDF6378B33947685B03C",
+  "controls_freeze_file_sha256": "8B7F4F107C8ACBECAA2871D20E73C6DA3B1B952E86EDC0FFACB9CD84211B67C2",
+  "controls_freeze_aggregate_sha256": "9DBE72A477DDAF91D8C3B8D4A1325CC32EEA772148BAB0CDD15A91D7DD89D027",
+  "run_start_receipt_sha256": "64B4ADAC6CFCE3983423DD49C87FF214458BD28B7A1CC4CB8A07185CEDF0E719",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:11:47.460925Z"
+}

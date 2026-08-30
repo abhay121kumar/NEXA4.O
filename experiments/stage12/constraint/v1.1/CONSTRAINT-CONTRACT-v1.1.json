@@ -1,0 +1,12 @@
+{
+  "schema_version": "stage12-constraint-contract-v1.1",
+  "status": "FROZEN_BY_STAGE12_CONTROLS_MANIFEST",
+  "question": "Which constraint states are entailed by the promoted typed possibility proofs and typed evidence statuses?",
+  "inputs": {
+    "possibility": {"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+    "reality": {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json","sha256":"2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"}
+  },
+  "permitted_constraint_types": ["PRESERVE_UNDETERMINED_STATUS","MISSING_BASIS","CAPABILITY_UNDEMONSTRATED","METHOD_NOT_IDENTIFIED"],
+  "forbidden": ["authored constraint prose","hash-only semantic provenance","literal formula operands","unstated physics or compatibility rules"],
+  "math_rule": "No formula is evaluated unless its purpose, operands, units and comparator are all promoted typed inputs. Current inputs contain no purpose-bound formula."
+}

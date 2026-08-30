@@ -1,0 +1,52 @@
+{
+  "aggregate_recipe": {
+    "aggregate": "SHA-256 of concatenated line bytes",
+    "algorithm": "SHA-256",
+    "file_order": "files array order",
+    "line_encoding": "UTF-8",
+    "line_format": "path + NUL + decimal byte length + NUL + uppercase SHA-256 + LF"
+  },
+  "aggregate_sha256": "17DDCF9E39BDF622239D3BFA944F4422D4DD2FA0EC5976BC8F26EB37F4DC2A8B",
+  "file_count": 7,
+  "files": [
+    {
+      "bytes": 6994,
+      "path": "experiments/stage9/recorded-reality-run-2/run2_assess_v10.py",
+      "sha256": "7DC0CFB3B9EA9EF9FAFE4EE02D540CF2DCA3B7A4BF90E93267B8C7C96CC9251E"
+    },
+    {
+      "bytes": 4554,
+      "path": "experiments/stage9/recorded-reality-run-2/test_run2_assess_v10.py",
+      "sha256": "39B38D7E7C543333C297D3D0F7D0C511465EB615FF7668FA58FABECF090EE6CA"
+    },
+    {
+      "bytes": 9940,
+      "path": "experiments/stage9/recorded-reality-run-2/run2_build_assertions_v10.py",
+      "sha256": "91138A27DDFC093C3DD1AA038CA58D9326999ACDD326A3FF0ED0764D16A1A1D0"
+    },
+    {
+      "bytes": 1396,
+      "path": "experiments/stage9/recorded-reality-run-2/RUN2-DOMAIN-ERASURE-POLICY-v1.0.json",
+      "sha256": "15AE5A52C79470FA563FD21D3690062E05F47003A62404C9BD1D60B814EC147E"
+    },
+    {
+      "bytes": 2544,
+      "path": "evidence/stage-9/recorded-reality-run-2/RUN2-CORPUS-FREEZE-MANIFEST-v1.0.json",
+      "sha256": "C9526FB544E4A03911634657C9B745EB8E6C80C59481C96568B34CBF8E9E3887"
+    },
+    {
+      "bytes": 5090,
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "sha256": "58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"
+    },
+    {
+      "bytes": 2556,
+      "path": "docs/research/purpose-to-reality/OWNER-DIRECTION-AUTONOMOUS-SWEEP-2026-08-23.md",
+      "sha256": "D2BE5513817B9304A35B0FC0AA8DCC66CD8F168D1B8BE28782AFC6F7A3BB1BE0"
+    }
+  ],
+  "freeze_created_at_utc": "2026-08-23T17:59:41.986773Z",
+  "schema_version": "run2-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_RUN2_ASSESSMENT",
+  "total_bytes": 33074
+}

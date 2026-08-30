@@ -13,6 +13,12 @@ one append-only engine-domain recorded-reality supplement on 22 August 2026. It 
 not reopen or mutate the closed result. Stage 10 remains not started and requires a
 separate authorization after the supplement closes.
 
+**Supplement update, 29 August 2026:** the engine-domain supplement (Run 2) is
+CLOSED — `DEMONSTRATED` — and promoted by owner decision A. Record:
+`RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29.md`. Promoted artifact:
+`RUN2-TYPED-SEMANTIC-RESULT-v1.0.json` (SHA-256 `2A469586…CABD69`). Stage 10 still
+requires a corrected, frozen gap contract before any run.
+
 **Current boundary:** `STAGE-9-RECORDED-REALITY-EVIDENCE-BOUNDARY-v0.4.md`
 
 **Promotion scope and the Stage 10 constraint it creates:** `STAGE-9-PROMOTION-SCOPE-v0.1.md`

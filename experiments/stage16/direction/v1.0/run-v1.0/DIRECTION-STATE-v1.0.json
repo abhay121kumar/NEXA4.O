@@ -1,0 +1,388 @@
+{
+  "schema_version": "stage16-direction-state-v1.0",
+  "direction": {
+    "result": "HOLD",
+    "reason": "every gap-closing route carries at least one named gate: an owner decision not yet recorded, a counterpart whose authority is not established, or evidence that is undetermined",
+    "proceed_candidates": []
+  },
+  "routes": [
+    {
+      "possibility_id": "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "kind": "CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--dimension-outcome",
+            "CLM-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--basis-R2A-010"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "BUILD_DECISION",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EVIDENCE-BOUNDARY",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EXISTENCE-UNDETERMINED",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-LEGAL-STATUS-UNDETERMINED",
+          "responsible_surprise": true
+        }
+      ],
+      "surprise_count": 2
+    },
+    {
+      "possibility_id": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+            "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--basis-R2A-010"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "ACQUISITION_APPROVAL",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 1
+    },
+    {
+      "possibility_id": "POS-D1-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D1-REFINE_PURPOSE--dimension-outcome",
+            "CLM-POS-D1-REFINE_PURPOSE--basis-R2A-010"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "PURPOSE_REFINEMENT",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D1-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 0
+    },
+    {
+      "possibility_id": "POS-D1-USE_EXISTING_IF_FOUND",
+      "kind": "USE_EXISTING_IF_FOUND",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D1-USE_EXISTING_IF_FOUND--dimension-outcome",
+            "CLM-POS-D1-USE_EXISTING_IF_FOUND--basis-R2A-010"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "ACQUISITION_APPROVAL",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EVIDENCE-BOUNDARY",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EXISTENCE-UNDETERMINED",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-NO-NEW-ACQUISITION",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 1
+    },
+    {
+      "possibility_id": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--dimension-outcome"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "ACQUISITION_APPROVAL",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 2
+    },
+    {
+      "possibility_id": "POS-D2b-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D2b-REFINE_PURPOSE--dimension-outcome"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "PURPOSE_REFINEMENT",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D2b-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 0
+    },
+    {
+      "possibility_id": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "kind": "OBTAIN_MISSING_INFORMATION",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--dimension-outcome",
+            "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-009",
+            "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-011"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "ACQUISITION_APPROVAL",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+          "responsible_surprise": true
+        },
+        {
+          "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 1
+    },
+    {
+      "possibility_id": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "kind": "OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--dimension-outcome",
+            "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-009",
+            "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-011"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "EXTERNAL_ENGAGEMENT_INITIATION",
+          "holder": "AUT-OWNER"
+        },
+        {
+          "gate": "COUNTERPART_NOT_ESTABLISHED",
+          "action_class": "COUNTERPART_CONSENT",
+          "counterpart": "AUT-IDENTIFIED-MANUFACTURER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-LEGAL-STATUS-UNDETERMINED",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-NO-NEW-ACQUISITION",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 0
+    },
+    {
+      "possibility_id": "POS-D3-REFINE_PURPOSE",
+      "kind": "REFINE_PURPOSE",
+      "grade": "UNDETERMINED_DEPENDENT",
+      "gates": [
+        {
+          "gate": "EVIDENCE_UNDETERMINED",
+          "undetermined_claims": [
+            "CLM-POS-D3-REFINE_PURPOSE--dimension-outcome",
+            "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-009",
+            "CLM-POS-D3-REFINE_PURPOSE--basis-R2A-011"
+          ]
+        },
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "PURPOSE_REFINEMENT",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D3-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+          "responsible_surprise": false
+        }
+      ],
+      "surprise_count": 0
+    },
+    {
+      "possibility_id": "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "kind": "BUILD_UNDEMONSTRATED_CAPABILITY",
+      "grade": "ESTABLISHED_BASIS",
+      "gates": [
+        {
+          "gate": "AWAITING_DECISION",
+          "action_class": "BUILD_DECISION",
+          "holder": "AUT-OWNER"
+        }
+      ],
+      "state": "HOLD",
+      "consequences": [
+        {
+          "consequence_id": "CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-CAPABILITY-BOUNDARY",
+          "responsible_surprise": false
+        },
+        {
+          "consequence_id": "CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-EVIDENCE-BOUNDARY",
+          "responsible_surprise": true
+        }
+      ],
+      "surprise_count": 1
+    }
+  ],
+  "route_count": 10,
+  "context": [
+    {
+      "possibility_id": "POS-D2a-NO_CHANGE",
+      "grade": "ESTABLISHED_BASIS",
+      "note": "nothing needs changing on this element; context, not a direction"
+    }
+  ],
+  "information_requests": [
+    {
+      "route": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--basis-R2A-010"
+    },
+    {
+      "route": "POS-D1-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D1-OBTAIN_MISSING_INFORMATION--dimension-outcome"
+    },
+    {
+      "route": "POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D2b-OBTAIN_MISSING_INFORMATION--dimension-outcome"
+    },
+    {
+      "route": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-009"
+    },
+    {
+      "route": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--basis-R2A-011"
+    },
+    {
+      "route": "POS-D3-OBTAIN_MISSING_INFORMATION",
+      "undetermined_claim": "CLM-POS-D3-OBTAIN_MISSING_INFORMATION--dimension-outcome"
+    },
+    {
+      "route": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "undetermined_claim": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-009"
+    },
+    {
+      "route": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "undetermined_claim": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--basis-R2A-011"
+    },
+    {
+      "route": "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "undetermined_claim": "CLM-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--dimension-outcome"
+    }
+  ],
+  "boundaries": [
+    "the direction is computed from the promoted chain only; no typed boolean or authored input exists",
+    "a HOLD names every gate with its holder, counterpart or undetermined claims",
+    "no real-world execution follows; a direction is not an action and no route became true",
+    "the nothing-needs-changing context is preserved as context, never a proceed candidate"
+  ],
+  "contract_sha256": "AC03C0A811367B2C96928DA60A669599E8EC96524FE6E8D0A5C68B4805081011",
+  "controls_freeze_file_sha256": "BC1F0F60E154FCFF4C3542527ED4C3D354D6C45D356AB504708F843A468AAE58",
+  "controls_freeze_aggregate_sha256": "3029A77ACCD91807B0BB3EABF9210E7882DD2EB8D7868B5CC5F54D6DC1517B8D",
+  "run_start_receipt_sha256": "CBE2DDB5667D5A80681C4CA541BF97EA7E3D0B3D157D9D4CFF3A016A5E12C508",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:27:03.639628Z"
+}

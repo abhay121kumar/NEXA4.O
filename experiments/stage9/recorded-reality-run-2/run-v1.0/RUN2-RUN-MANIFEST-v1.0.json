@@ -1,0 +1,29 @@
+{
+  "aggregate_recipe": "path + NUL + bytes + NUL + uppercase SHA-256 + LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "5ABBB7042EA0BB2A677EBA6D870C89D8ECC6A390DBA90F890327B048FF63FD9E",
+  "file_count": 4,
+  "files": [
+    {
+      "bytes": 2031,
+      "path": "experiments/stage9/recorded-reality-run-2/RUN2-CONTROLS-FREEZE-v1.0.json",
+      "sha256": "2F98360B9FBD5D0A840DF8808D350D3135F66C814C598D040E22E8328733221C"
+    },
+    {
+      "bytes": 415,
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN-START-RECEIPT-v1.0.json",
+      "sha256": "4ADC991E92884D460B8E9D1271E212CF1CE60F1627420B4060283E9A4A66BCF7"
+    },
+    {
+      "bytes": 9604,
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+      "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+    },
+    {
+      "bytes": 977,
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-RECORDED-REALITY-STATE-v1.0.json",
+      "sha256": "5E505A8C18B4DF217083D089579917529FB98E5D5D24E416759584FD1AE5D972"
+    }
+  ],
+  "schema_version": "run2-run-manifest-v1.0",
+  "status": "RUN2_ASSESSMENT_COMPLETE_INDEPENDENT_RECHECK_DEFERRED_TO_FINAL_GATE"
+}

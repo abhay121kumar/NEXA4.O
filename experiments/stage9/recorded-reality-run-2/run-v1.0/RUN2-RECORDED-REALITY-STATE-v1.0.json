@@ -1,0 +1,27 @@
+{
+  "assertions_artifact": {
+    "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+    "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+  },
+  "generated_at_utc": "2026-08-23T18:00:14Z",
+  "independent_recheck": "DEFERRED_TO_FINAL_GATE_BY_OWNER_DIRECTION_2026-08-23",
+  "mechanical_verification": {
+    "assertions": 11,
+    "lane_counts": {
+      "ACCESS_LEGAL": 3,
+      "SUBJECT_SPECIFIC": 8
+    },
+    "quote_checks": 8,
+    "scan_checks": 4,
+    "status": "PASS"
+  },
+  "schema_version": "run2-recorded-reality-state-v1.0",
+  "stage10_authorized": false,
+  "status": "RUN2_ASSESSMENT_COMPLETE_INDEPENDENT_RECHECK_DEFERRED_TO_FINAL_GATE",
+  "status_counts": {
+    "LEGAL_ACCESS_STATUS_UNDETERMINED": 1,
+    "NOT_FOUND_IN_APPROVED_PUBLIC_CORPUS": 2,
+    "SUPPORTED": 8
+  },
+  "vision_boundary": "HUMAN -> PURPOSE / INTENT -> NEXA -> REALITY; the engine is a bounded purpose subject, not NEXA architecture"
+}

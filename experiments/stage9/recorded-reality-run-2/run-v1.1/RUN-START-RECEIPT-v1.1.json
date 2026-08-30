@@ -1,0 +1,11 @@
+{
+  "schema_version": "run2-semantic-correction-run-start-receipt-v1.1",
+  "status": "CONTROLS_VERIFIED_BEFORE_CANDIDATE_BUILD",
+  "receipt_time_utc": "2026-08-29T05:10:12.8739602Z",
+  "controls_freeze": "experiments/stage9/recorded-reality-run-2/RUN2-SEMANTIC-CORRECTION-CONTROLS-FREEZE-v1.1.json",
+  "controls_freeze_sha256": "55760C1E86560E75BE8C1E5132F1B13F51A3CFAA6D5777F6C59EAB7C5DBBD805",
+  "files_checked": 11,
+  "failures": [],
+  "authorized_output": "experiments/stage9/recorded-reality-run-2/run-v1.1/RUN2-SEMANTIC-CORRECTION-CANDIDATE-v1.1.json",
+  "boundary": "This authorizes creation of a non-promotable candidate package only. It does not authorize semantic acceptance, Run-2 closure, Stage 10 or later work."
+}

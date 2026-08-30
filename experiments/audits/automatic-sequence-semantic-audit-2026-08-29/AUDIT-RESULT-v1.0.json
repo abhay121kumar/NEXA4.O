@@ -1,0 +1,29 @@
+{
+  "schema_version": "automatic-sequence-semantic-audit-v1.0",
+  "status": "FAIL",
+  "experiments": 4,
+  "invalid_semantics_accepted": 4,
+  "results": [
+    {
+      "experiment": "S11_AUTHORED_TEMPLATE",
+      "invalid_semantics_accepted": true,
+      "independent_verifier_differences": 0
+    },
+    {
+      "experiment": "S12_HASH_ONLY_SEMANTIC_PROVENANCE",
+      "invalid_semantics_accepted": true,
+      "provenance_verified_flag": true
+    },
+    {
+      "experiment": "S13_AUTHORED_CONSEQUENCE_TEMPLATE",
+      "invalid_semantics_accepted": true,
+      "independent_verifier_differences": 0
+    },
+    {
+      "experiment": "S15_HASH_ONLY_AUTHORITY_GRANT",
+      "invalid_semantics_accepted": true,
+      "record_count": 4
+    }
+  ],
+  "meaning": "FAIL means the saved chain reproduces authored semantic content without proving that the content follows from its cited basis."
+}

@@ -1,0 +1,256 @@
+{
+  "assertions": [
+    {
+      "assertion_id": "R2A-001",
+      "evidence": [
+        {
+          "page": 2,
+          "source_id": "R2-S01",
+          "verbatim_quote": "Power Plant: One Pratt & Whitney \nF135-PW-100 turbofan engine"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "An F-35A fact-sheet line; it does not establish F-35B/F-35C configuration, present-day fleet configuration, or design-grade data.",
+      "predicate": "is officially recorded as one Pratt & Whitney F135-PW-100 turbofan engine",
+      "status": "SUPPORTED",
+      "subject": "F-35A power plant"
+    },
+    {
+      "assertion_id": "R2A-002",
+      "evidence": [
+        {
+          "page": 1,
+          "source_id": "R2-S01",
+          "verbatim_quote": "Current as of March 24, 2023"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "Bounds the validity time of R2A-001/R2A-003; later changes are not covered by this corpus.",
+      "predicate": "is time-bounded, declared current as of 24 March 2023",
+      "status": "SUPPORTED",
+      "subject": "R2-S01 identity record"
+    },
+    {
+      "assertion_id": "R2A-003",
+      "evidence": [
+        {
+          "page": 2,
+          "source_id": "R2-S01",
+          "verbatim_quote": "Thrust:\n 43,000 pounds"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "A published figure, not a measurement, test condition or performance map. Rating basis (wet/dry, condition) is not stated in the record.",
+      "predicate": "is recorded as 43,000 pounds in the official fact sheet",
+      "status": "SUPPORTED",
+      "subject": "published F-35A power-plant thrust figure"
+    },
+    {
+      "assertion_id": "R2A-004",
+      "evidence": [
+        {
+          "page": 6,
+          "source_id": "R2-S03",
+          "verbatim_quote": "The F-35 has a highly advanced single engine (F135 engine), which is \nbuilt by Pratt & Whitney."
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "Corroborates identity as of the July 2022 report; not configuration detail or present state.",
+      "predicate": "GAO records that the F-35 has a single F135 engine built by Pratt & Whitney",
+      "status": "SUPPORTED",
+      "subject": "independent official corroboration of the engine identity"
+    },
+    {
+      "assertion_id": "R2A-005",
+      "evidence": [
+        {
+          "page": 9,
+          "source_id": "R2-S03",
+          "verbatim_quote": "three variants of the F-35 aircraft: F-35A, F-35B, and F-35C"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "Family structure as recorded in July 2022.",
+      "predicate": "officially comprises three variants: F-35A, F-35B and F-35C",
+      "status": "SUPPORTED",
+      "subject": "F-35 aircraft family"
+    },
+    {
+      "assertion_id": "R2A-006",
+      "evidence": [
+        {
+          "page": 10,
+          "source_id": "R2-S03",
+          "verbatim_quote": "The three F-35 variants have the same basic engine design with some \nvariations to support the short take-off and vertical landing capability for \nthe F-35B."
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "High-level commonality statement; the specific variations are not detailed in this corpus at design grade.",
+      "predicate": "GAO records the three variants share the same basic engine design, with variations supporting the F-35B's short take-off and vertical landing capability",
+      "status": "SUPPORTED",
+      "subject": "engine commonality across variants"
+    },
+    {
+      "assertion_id": "R2A-007",
+      "evidence": [
+        {
+          "source_id": "R2-S02",
+          "verbatim_quote": "more than 1,300 of which currently power all three variants of the global F-35 Lightning II fighter aircraft fleet"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "A manufacturer marketing statement at retrieval time (23 August 2026); it cannot establish government acceptance, configuration or airworthiness.",
+      "predicate": "the manufacturer publicly states that more than 1,300 F135 engines power all three F-35 variants",
+      "status": "SUPPORTED",
+      "subject": "manufacturer statement of fleet-wide engine use"
+    },
+    {
+      "assertion_id": "R2A-008",
+      "evidence": [
+        {
+          "source_id": "R2-S02",
+          "verbatim_quote": "With more than 40,000 lbs. of thrust"
+        }
+      ],
+      "lane": "SUBJECT_SPECIFIC",
+      "limits": "Consistent with the official 43,000-pound figure in R2A-003 (both exceed 40,000); differing precision between a marketing floor and an official figure is not a contradiction.",
+      "predicate": "the manufacturer publicly states the F135 delivers more than 40,000 lbs of thrust",
+      "status": "SUPPORTED",
+      "subject": "manufacturer thrust-class statement"
+    },
+    {
+      "assertion_id": "R2A-009",
+      "corpus_scans": [
+        {
+          "meaning": "no engineering-drawing/blueprint reference in the approved corpus",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)engineering\\s+drawing|blueprint"
+        },
+        {
+          "meaning": "no bounded CAD/3D-model/digital-twin term in the approved corpus (word-boundary match; an unbounded 'CAD' regex was rejected during control design because it matched hex strings inside asset URLs)",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)\\b3D\\s*model\\b|\\bCAD\\b|\\bSTEP\\s+file\\b|\\bCATIA\\b|\\bdigital\\s+twin\\b"
+        },
+        {
+          "meaning": "no tolerance/dimensional-specification language in the approved corpus",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)tolerance|dimensional\\s+spec"
+        }
+      ],
+      "evidence": [],
+      "lane": "ACCESS_LEGAL",
+      "limits": "Absence from this bounded corpus only. It is not a statement that such data does not exist elsewhere, nor a legal conclusion about its availability.",
+      "predicate": "is not present in the approved three-source corpus",
+      "status": "NOT_FOUND_IN_APPROVED_PUBLIC_CORPUS",
+      "subject": "design-grade engine data (drawings, CAD/3D models, tolerances, dimensional specifications)"
+    },
+    {
+      "assertion_id": "R2A-010",
+      "corpus_composition": {
+        "content_types": [
+          "application/pdf",
+          "text/html"
+        ],
+        "source_count": 3
+      },
+      "corpus_scans": [
+        {
+          "meaning": "no virtual-model/virtual-engine reference in the approved corpus",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)virtual\\s+model|virtual\\s+engine"
+        }
+      ],
+      "evidence": [],
+      "grounded_in_corpus_composition": true,
+      "lane": "ACCESS_LEGAL",
+      "limits": "Absence from this bounded corpus only; the wider world was not searched and no claim about it is made.",
+      "predicate": "is not recorded in the approved corpus, whose artifacts are documents, not models",
+      "status": "NOT_FOUND_IN_APPROVED_PUBLIC_CORPUS",
+      "subject": "an existing virtual working design model of the purpose subject"
+    },
+    {
+      "assertion_id": "R2A-011",
+      "corpus_composition": {
+        "content_types": [
+          "application/pdf",
+          "text/html"
+        ],
+        "source_count": 3
+      },
+      "evidence": [],
+      "grounded_in_corpus_composition": true,
+      "lane": "ACCESS_LEGAL",
+      "limits": "The approved source list deliberately omitted a legal authority; absence of detail is therefore never promoted to a restriction or permission claim.",
+      "predicate": "cannot be classified from this corpus, which by frozen design admits no access-status authority source",
+      "status": "LEGAL_ACCESS_STATUS_UNDETERMINED",
+      "subject": "the legal/export status of detailed engine design data"
+    }
+  ],
+  "build_time_verification": {
+    "assertions_present": 11,
+    "failures": [],
+    "lane_counts": {
+      "ACCESS_LEGAL": 3,
+      "SUBJECT_SPECIFIC": 8
+    },
+    "meaning": "PASS verifies source identity against custody hashes, exact single-occurrence quotes against freshly extracted authoritative bytes, measured scan counts, and corpus-composition grounding. It does not perform semantic judgment.",
+    "quote_checks": 8,
+    "scan_checks": 4,
+    "status": "PASS"
+  },
+  "lanes_note": "BACKGROUND lane intentionally empty: no interpretive background was needed.",
+  "purpose_subject": "the approved Stage-8 corrected purpose's engine subject",
+  "schema_version": "run2-recorded-reality-assertions-v1.0"
+}

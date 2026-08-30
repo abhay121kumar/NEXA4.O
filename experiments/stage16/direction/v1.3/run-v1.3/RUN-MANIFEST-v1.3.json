@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tests_run": 8,
+  "state_sha256": "8B4E46C728660C441E76810EDDE65B6A0FB46ED19A8DA4F9F476E1F48F2C531C",
+  "stage_verdict": "DEMONSTRATED",
+  "overall_result": "HOLD"
+}

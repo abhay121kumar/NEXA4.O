@@ -1,0 +1,39 @@
+{
+  "schema_version": "stage10-controls-freeze-v1.1",
+  "status": "FROZEN_BEFORE_GAP_RUN",
+  "supersedes": "experiments/stage10/gap/STAGE10-CONTROLS-FREEZE-v1.0.json (invalidated run route)",
+  "freeze_created_at_utc": "2026-08-29T09:05:17.864546Z",
+  "file_count": 3,
+  "files": [
+    {
+      "path": "experiments/stage10/gap/v1.1/gap_engine_v11.py",
+      "bytes": 8516,
+      "sha256": "D974324D394BF37CCF134818A5AB47F73358ED277F43383DA6D2D270D88CF668"
+    },
+    {
+      "path": "experiments/stage10/gap/v1.1/test_gap_engine_v11.py",
+      "bytes": 9289,
+      "sha256": "9CEE374D1D14B8C0F2942D358C564B24856C7715F691DF0710ABBE2B0E5AE7CC"
+    },
+    {
+      "path": "experiments/stage10/gap/v1.1/GAP-CONTRACT-v1.1.json",
+      "bytes": 6635,
+      "sha256": "1EBB4EF7348BB8666E715F235B02BDA5F0F4C05C040A44BEC20A36A154CDA049"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "D9C9D355F1360D18AD75078FD78AF891ACE24E72CB099FA95ADA389B17B709CA",
+  "detection_power": {
+    "suite": "test_gap_engine_v11.py",
+    "tests_run": 20,
+    "tests_passed": 20,
+    "fault_injection": {
+      "faults_injected": 3,
+      "faults_detected_by_named_red_test": 3,
+      "suite_import_crashes": 0,
+      "note": "F1 absence-to-established (6 red incl. the designed GapError refusal), F2 resolution-kind collapse (4 red), F3 legacy-status acceptance (1 red); mutations applied to scratchpad copies only"
+    }
+  },
+  "stage10_run_authorized": false,
+  "note": "This freeze creates the corrected Stage-10 route required by AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23 and RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29. Executing the gap run requires a separate owner authorization."
+}

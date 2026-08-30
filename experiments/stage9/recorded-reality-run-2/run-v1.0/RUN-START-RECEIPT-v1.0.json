@@ -1,0 +1,10 @@
+{
+  "freeze_manifest": {
+    "freeze_created_at_utc": "2026-08-23T17:59:41.986773Z",
+    "path": "experiments/stage9/recorded-reality-run-2/RUN2-CONTROLS-FREEZE-v1.0.json",
+    "sha256": "2F98360B9FBD5D0A840DF8808D350D3135F66C814C598D040E22E8328733221C"
+  },
+  "run_started_at_utc": "2026-08-23T17:59:42.005010Z",
+  "schema_version": "run2-run-start-receipt-v1.0",
+  "status": "RUN_STARTED_AFTER_FROZEN_CONTROLS"
+}

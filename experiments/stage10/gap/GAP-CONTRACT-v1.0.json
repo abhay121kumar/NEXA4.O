@@ -1,0 +1,82 @@
+{
+  "bounded_question": "Given the approved Stage-8 purpose and only the promoted recorded-reality inputs, does a meaningful gap exist per declared dimension between what the owner wants true and what is sufficiently established as already true \u2014 with every result traced, evidence-bounded, and free to conclude that nothing needs changing?",
+  "dimensions": [
+    {
+      "dimension_id": "D1",
+      "gap_if_absent": [
+        "R2A-010"
+      ],
+      "gap_reason": "no such model is recorded in any admitted evidence, and the owner's own 243-file research scope contains no model artifact",
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "purpose_element": "purpose_state.desired_reality: a virtual computer-based full working design model of the purpose subject exists and can be viewed",
+      "title": "desired deliverable exists and can be viewed"
+    },
+    {
+      "dimension_id": "D2",
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "purpose_element": "clarification 001 unresolved item: intended engine identity, version, configuration",
+      "satisfied_if_supported": [
+        "R2A-001",
+        "R2A-004",
+        "R2A-005",
+        "R2A-006"
+      ],
+      "title": "purpose subject identity resolvable from public record"
+    },
+    {
+      "dimension_id": "D3",
+      "gap_if_absent": [
+        "R2A-009"
+      ],
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "purpose_element": "clarification 001: full working includes physics simulation and manufacturability, which require design-grade data",
+      "title": "design-grade data available for a full working model",
+      "undetermined_if_undetermined": [
+        "R2A-011"
+      ],
+      "undetermined_reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: absent from the approved corpus and its legal/access status is undetermined by frozen design"
+    },
+    {
+      "capability_claims": [
+        "P5-A",
+        "P5-B",
+        "P5-C",
+        "P5-E"
+      ],
+      "dimension_id": "D4",
+      "kind": "CAPABILITY_VS_REQUIRED_BEHAVIOUR",
+      "purpose_element": "clarification 002: Point 5 is NEXA product behaviour (inspect, ask, modify, assess, explain effects)",
+      "title": "NEXA Point-5 distinctive behaviours"
+    }
+  ],
+  "inputs": {
+    "capability_reality_v06": {
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    },
+    "owner_clarification_001": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-001.json",
+      "sha256": "BEA3B91A547A1A965834E2B0CECE64026CD21A3BBABBB894481F5C8D2BC42FDD"
+    },
+    "product_test_case_split_002": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-002.json",
+      "sha256": "DF6D4FF2A267B5B22C623A3695EEA3B7CBFFA52393D7B6670AB55FEAD2EB3262"
+    },
+    "purpose_state": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+      "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"
+    },
+    "run2_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+      "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+    },
+    "stage9_promotion_manifest": {
+      "path": "experiments/stage9/recorded-reality/STAGE-9-PROMOTION-MANIFEST-v1.0.json",
+      "sha256": "824DA32AE9597D9591DD73FF65307D2E34D4546AF4D1C2D36B0AAB38944326FA"
+    }
+  },
+  "p5d_note": "P5-D (post-modification percentage) is already independently accepted as NOT_BUILT_IN_DECLARED_SCOPE in the promoted Stage 9 record; it is a standing capability gap and is not recomputed here.",
+  "points_1_to_4_note": "Per owner clarification 002, points 1-4 are acceptance expectations of the desired deliverable, not separate reality dimensions; they inherit D1's result because a property gap cannot be computed for an artifact whose existence is not recorded.",
+  "schema_version": "stage10-gap-contract-v1.0",
+  "status": "FROZEN_BEFORE_GAP_RUN"
+}

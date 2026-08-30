@@ -1,0 +1,37 @@
+{
+  "schema_version": "stage16-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T11:27:03.612478Z",
+  "authorization": "owner standing rule v2 (automatic sequential execution with stage boundaries)",
+  "controls_freeze_file_sha256": "BC1F0F60E154FCFF4C3542527ED4C3D354D6C45D356AB504708F843A468AAE58",
+  "controls_freeze_aggregate_sha256": "3029A77ACCD91807B0BB3EABF9210E7882DD2EB8D7868B5CC5F54D6DC1517B8D",
+  "frozen_controls_verified": 5,
+  "contract_inputs_verified": 4,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 15 tests in 0.002s",
+    "status": "OK"
+  },
+  "inputs": {
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "evidence_state": {
+      "path": "experiments/stage14/evidence/v1.0/run-v1.0/EVIDENCE-STATE-v1.0.json",
+      "bytes": 42858,
+      "sha256": "AAED4AC8137B959A07AADF1778F0BDD60821A33A2DEC28319C2137676EDBF966"
+    },
+    "authority_state": {
+      "path": "experiments/stage15/authority/v1.0/run-v1.0/AUTHORITY-STATE-v1.0.json",
+      "bytes": 8779,
+      "sha256": "93F850368DD0CA27FDBB0D6A2476A1B23CEB62A93A3123D238545FA424DC43B5"
+    },
+    "consequence_state": {
+      "path": "experiments/stage13/consequence/v1.0/run-v1.0/CONSEQUENCE-STATE-v1.0.json",
+      "bytes": 24951,
+      "sha256": "890F3D20958980D771454087532A0A9D80D8CF6D2567C16C1455F129C361A2EB"
+    }
+  }
+}

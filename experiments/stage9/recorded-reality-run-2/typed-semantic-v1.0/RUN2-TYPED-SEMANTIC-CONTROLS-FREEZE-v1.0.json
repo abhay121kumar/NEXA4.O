@@ -1,0 +1,38 @@
+{
+  "schema_version": "run2-typed-semantic-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_MACHINE_EVALUATION",
+  "freeze_time_utc": "2026-08-29T06:51:48.0695305Z",
+  "purpose": "Bind the domain-erased typed assertion contract, sample extraction specification, machine evaluator, adversarial tests, retained candidate, custody records and source bytes before the Run-2 machine-only semantic evaluation.",
+  "decision_boundary": {
+    "deterministic": "MACHINE",
+    "formalizable": "MACHINE",
+    "genuinely_non_formalizable": "HUMAN",
+    "human_session_authorized": false
+  },
+  "frozen_rules": [
+    "The universal schema, transformation rules and semantic engine must remain domain-erased.",
+    "The sample extraction specification must not contain an authored predicate, generated predicate, typed predicate or expected answer.",
+    "Source-literal records may report only values captured from one uniquely located complete context span.",
+    "Finite zero-hit scans establish only the exact scan result and never semantic or wider-world absence.",
+    "Absence of a required authority role from a closed source-role inventory yields an undetermined status, never permission, prohibition or restriction.",
+    "A residual exists only when the frozen machine rules cannot generate or validate the assertion without adding an unfrozen semantic judgment.",
+    "No v1.2 human semantic session may be released during this checkpoint."
+  ],
+  "files": [
+    {"path":"docs/research/purpose-to-reality/RUN2-SEMANTIC-GATE-FORMALIZABILITY-AUDIT-v0.1.md","bytes":8136,"sha256":"CD1C20F6E00F3CD0CB6CE69CFA91CDAAEE6F6A30675805B0F7AB2DBD92E1D945"},
+    {"path":"docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md","bytes":2476,"sha256":"8B063A4BBB5220294FF6B32FBE834FFAA0D7E098F95549C88F7C83F79A6BF980"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/TYPED-ASSERTION-SCHEMA-v1.0.json","bytes":4838,"sha256":"E605BD3A1F319496B222D0EEB242E317512CA91BDB05AA1F7E57FA010D3123B0"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/TRANSFORMATION-RULES-v1.0.json","bytes":2156,"sha256":"51A94C8B42510D70EBAA16A951CA64761DD557F5DF58978BBF3583B31D060E6B"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/RUN2-TYPED-EXTRACTION-SPEC-v1.0.json","bytes":9626,"sha256":"E374CDF6676A1E9FD74B8BFB4CB7C7C9AA73ED32AC9C6ADE638B4C3F88E82A38"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/typed_semantic_engine_v10.py","bytes":20063,"sha256":"60AB79F4F61E9A35534BB8DEDA247432DC16E2E102AE74E342060354ADDD4EDD"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/build_run2_typed_semantic_v10.py","bytes":4576,"sha256":"EF669491E3CAC56F1BB5FEDB42B07EDD42C110A23058B1B5FA9A7AF4C929DEAA"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/test_typed_semantic_v10.py","bytes":5554,"sha256":"1C619EFD36FE3435F55F716EAA4683454EA4FA1672B331A7287A7E4807B2119C"},
+    {"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/verify_run2_typed_semantic_v10.py","bytes":3078,"sha256":"8AC3A6AFB9DFC3D603085F16AEA5DD8226C5B866056809F39EE4246CFAFA009A"},
+    {"path":"experiments/stage9/recorded-reality-run-2/run-v1.1/RUN2-SEMANTIC-CORRECTION-CANDIDATE-v1.1.json","bytes":12261,"sha256":"4D80C81DD2EC4B5035DCE6E2F448D922563ACDEF9EDD0F712CFB5B586A81CB94"},
+    {"path":"evidence/stage-9/recorded-reality-run-2/RUN2-CORPUS-FREEZE-MANIFEST-v1.0.json","bytes":2544,"sha256":"C9526FB544E4A03911634657C9B745EB8E6C80C59481C96568B34CBF8E9E3887"},
+    {"path":"evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json","bytes":5090,"sha256":"58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"},
+    {"path":"evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf","bytes":851622,"sha256":"9C9D75230B48A8E2C8C8DD5161DF4195B82206A93C29E93A7EAFC6C2E7572413"},
+    {"path":"evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html","bytes":125304,"sha256":"13AF770E2A0CD4B6EFC468FE1F4686C0F5A256B6FF963156A358B46CCFD9FBA2"},
+    {"path":"evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf","bytes":3450539,"sha256":"086A9E691556289714560447CCD3B99506E32BB099B33859F39360E7D882AB50"}
+  ]
+}

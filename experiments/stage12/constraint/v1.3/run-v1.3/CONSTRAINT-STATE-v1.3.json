@@ -1,0 +1,145 @@
+{
+  "schema_version": "stage12-constraint-state-v1.3",
+  "stage_verdict": "UNDERDETERMINED",
+  "constraints": [
+    {
+      "constraint_id": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "METHOD_NOT_IDENTIFIED",
+      "proof": {
+        "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+        "source_non_claim": "METHOD_IDENTIFIED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D1-EVIDENCE_RESOLUTION_REQUIRED-R2A-010",
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "PRESERVE_UNDETERMINED_STATUS",
+      "proof": {
+        "assertion_id": "R2A-010",
+        "observed_verdict": "UNDETERMINED_SEMANTIC_PRESENCE",
+        "rule": "UNDETERMINED_INPUT_CANNOT_SUPPORT_DETERMINATE_ROUTE"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "METHOD_NOT_IDENTIFIED",
+      "proof": {
+        "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+        "source_non_claim": "METHOD_IDENTIFIED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D2b-EVIDENCE_RESOLUTION_REQUIRED-MISSING-BASIS",
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "MISSING_BASIS",
+      "proof": {
+        "antecedent_trace_sha256": "B8E85B67565CDF071C96DEA814810403B1942AC7A1F4F4BE4C8742CA2548EF59",
+        "rule": "EMPTY_PROMOTED_BASIS_REMAINS_UNDERDETERMINED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-METHOD",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "METHOD_NOT_IDENTIFIED",
+      "proof": {
+        "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+        "source_non_claim": "METHOD_IDENTIFIED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-009",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "PRESERVE_UNDETERMINED_STATUS",
+      "proof": {
+        "assertion_id": "R2A-009",
+        "observed_verdict": "UNDETERMINED_SEMANTIC_PRESENCE",
+        "rule": "UNDETERMINED_INPUT_CANNOT_SUPPORT_DETERMINATE_ROUTE"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D3-EVIDENCE_RESOLUTION_REQUIRED-R2A-011",
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "type": "PRESERVE_UNDETERMINED_STATUS",
+      "proof": {
+        "assertion_id": "R2A-011",
+        "observed_verdict": "LEGAL_ACCESS_STATUS_UNDETERMINED",
+        "rule": "UNDETERMINED_INPUT_CANNOT_SUPPORT_DETERMINATE_ROUTE"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-METHOD",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "type": "METHOD_NOT_IDENTIFIED",
+      "proof": {
+        "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+        "source_non_claim": "METHOD_IDENTIFIED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-A",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "type": "CAPABILITY_UNDEMONSTRATED",
+      "proof": {
+        "claim": "P5-A",
+        "evidenced": 1,
+        "required": 3,
+        "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-B",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "type": "CAPABILITY_UNDEMONSTRATED",
+      "proof": {
+        "claim": "P5-B",
+        "evidenced": 1,
+        "required": 3,
+        "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-C",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "type": "CAPABILITY_UNDEMONSTRATED",
+      "proof": {
+        "claim": "P5-C",
+        "evidenced": 1,
+        "required": 5,
+        "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+      }
+    },
+    {
+      "constraint_id": "C12-P11-D4-GAP_CLOSURE_WORK_REQUIRED-P5-E",
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "type": "CAPABILITY_UNDEMONSTRATED",
+      "proof": {
+        "claim": "P5-E",
+        "evidenced": 2,
+        "required": 5,
+        "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+      }
+    }
+  ],
+  "constraint_count": 12,
+  "quantitative_relations": [],
+  "residual_codes": [
+    "NO_PURPOSE_BOUND_FORMULA",
+    "NO_PROMOTED_PHYSICS_OR_COMPATIBILITY_RULE"
+  ],
+  "source_state_hashes": {
+    "possibility": "5057ECEC0A42B4FDDC19D7EA6405459283FD62EA436F12A45AB52260F3E9E902",
+    "reality": "10392A653CACA1D829B6CC5A0EA18A08DD348A78769A358124E219984A4AAAF7"
+  },
+  "non_claims": [
+    "NO_GOVERNANCE_HASH_AS_SEMANTIC_PROVENANCE",
+    "NO_INVENTED_MATHEMATICS_OR_PHYSICS"
+  ],
+  "generated_at_utc": "2026-08-29T17:30:01.774025+00:00",
+  "controls_freeze_sha256": "4929BFDE6EC6F33CEF403308D981FA10152C7EDFAB237D2B5FE4412618B0D53B",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

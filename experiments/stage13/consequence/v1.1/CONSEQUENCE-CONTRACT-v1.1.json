@@ -1,0 +1,12 @@
+{
+  "schema_version":"stage13-consequence-contract-v1.1",
+  "status":"FROZEN_BY_STAGE13_CONTROLS_MANIFEST",
+  "question":"Which consequences are logically entailed by promoted typed constraints and named relations?",
+  "inputs":{
+    "possibility":{"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+    "constraint":{"path":"experiments/stage12/constraint/v1.1/run-v1.1/CONSTRAINT-STATE-v1.1.json","sha256":"FDCC5F980E8DE2F6B2CAAFE589E9E5A6C7CA741BD6A013B904EB9779EB81DB51"},
+    "gap":{"path":"experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json","sha256":"C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"}
+  },
+  "permitted_rules":["UNDETERMINED_STATUS_ENTAILS_NONDETERMINATE_ROUTE","MISSING_BASIS_ENTAILS_UNSUPPORTED_ROUTE","UNDEMONSTRATED_CAPABILITY_ENTAILS_UNESTABLISHED_RESULT","NO_METHOD_ENTAILS_NO_ACTIONABLE_METHOD"],
+  "forbidden":["authored consequence prose","contract implication templates","surprise labels without cross-dimension proof","world-complete impact claims"]
+}

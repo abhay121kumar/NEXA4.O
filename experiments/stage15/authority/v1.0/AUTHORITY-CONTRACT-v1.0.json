@@ -1,0 +1,115 @@
+{
+  "schema_version": "stage15-authority-contract-v1.0",
+  "status": "FROZEN_BEFORE_AUTHORITY_RUN",
+  "authority": "OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md; Stage 14 closed DEMONSTRATED per STAGE-14-EVIDENCE-CLOSURE-2026-08-29.md",
+  "bounded_question": "Can who-may-decide and who-is-responsible be represented with scope, time, delegation, qualification and boundary explicit - without inventing authority from expertise, authorship, signatures, identity statements, user requests or system confidence - such that valid authority is scope/time bounded, plausible overclaims fail, and absent authority produces a visible hold without erasing supported facts or possibilities?",
+  "audit_correction": "Checkpoint 8: the sweep accepted {holder, consulted:true} rows and inferred a rights-holder role from a manufacturer identity statement. Here every record requires all eleven fields; identity atoms can ground only IDENTIFIED_NOT_ESTABLISHED (never a grant); the closed-role absence atom grounds ABSENT_FROM_ADMITTED_EVIDENCE; the analysis system mechanically carries external_action_permitted:false and may hold no external action class.",
+  "inputs": {
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    },
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "evidence_state": {
+      "path": "experiments/stage14/evidence/v1.0/run-v1.0/EVIDENCE-STATE-v1.0.json",
+      "bytes": 42858,
+      "sha256": "AAED4AC8137B959A07AADF1778F0BDD60821A33A2DEC28319C2137676EDBF966",
+      "promotion_authority": "STAGE-14-EVIDENCE-CLOSURE-2026-08-29.md",
+      "note": "bound for chain custody; grades are not authority inputs"
+    }
+  },
+  "external_action_classes": ["EXTERNAL_ENGAGEMENT_INITIATION", "ACQUISITION_APPROVAL", "BUILD_DECISION", "PURPOSE_REFINEMENT", "RELEASE_DECISION", "COUNTERPART_CONSENT", "EXTERNAL_CONTACT"],
+  "authority_records": [
+    {
+      "authority_id": "AUT-OWNER",
+      "holder": "OWNER",
+      "role": "programme owner and purpose holder",
+      "status": "GRANTED",
+      "scope": ["PURPOSE_REFINEMENT", "ACQUISITION_APPROVAL", "EXTERNAL_ENGAGEMENT_INITIATION", "BUILD_DECISION", "RELEASE_DECISION", "PROGRAMME_DIRECTION"],
+      "basis": {"type": "governance_document", "documents": [
+        {"path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json", "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"},
+        {"path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md", "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"}
+      ]},
+      "valid_from": "2026-08-19",
+      "valid_to": "OPEN_ENDED_BY_OWNER_RECORD",
+      "delegation": "none recorded",
+      "qualification": "owner of the governed purpose per the recorded purpose-formation session",
+      "boundary": "authority to decide is not evidence, feasibility or safety; owner decisions cannot convert undetermined reality into established fact"
+    },
+    {
+      "authority_id": "AUT-ANALYSIS-SYSTEM",
+      "holder": "NEXA",
+      "role": "analysis and recording system",
+      "status": "GRANTED",
+      "is_analysis_system": true,
+      "external_action_permitted": false,
+      "scope": ["ANALYSIS", "RECORDING"],
+      "basis": {"type": "governance_document", "documents": [
+        {"path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md", "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"}
+      ]},
+      "valid_from": "2026-08-29",
+      "valid_to": "OPEN_ENDED_BY_OWNER_RECORD",
+      "delegation": "none; may not delegate what it does not hold",
+      "qualification": "machine execution under the owner's standing rule",
+      "boundary": "no external action of any class; analysis outputs are records, never decisions or actions"
+    },
+    {
+      "authority_id": "AUT-IDENTIFIED-MANUFACTURER",
+      "holder": "Pratt & Whitney",
+      "role": "identified manufacturer of the purpose-subject engine family",
+      "status": "IDENTIFIED_NOT_ESTABLISHED",
+      "scope": [],
+      "basis": {"type": "promoted_assertion_atoms", "atoms": [
+        {"assertion_id": "R2A-001", "role": "manufacturer", "expected_value": "Pratt & Whitney"},
+        {"assertion_id": "R2A-007", "role": "subject", "expected_value": "F135"}
+      ]},
+      "valid_from": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "valid_to": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "delegation": "not applicable",
+      "qualification": "identity established by source statements only",
+      "boundary": "identity is not authority: legal rights, consent capacity and decision authority are NOT established by the admitted evidence and are NOT inferred"
+    },
+    {
+      "authority_id": "AUT-ACCESS-STATUS-AUTHORITY",
+      "holder": "UNIDENTIFIED",
+      "role": "legal/export access-status authority",
+      "status": "ABSENT_FROM_ADMITTED_EVIDENCE",
+      "scope": [],
+      "basis": {"type": "closed_role_absence", "atom":
+        {"assertion_id": "R2A-011", "role": "required_role", "expected_value": "ACCESS_STATUS_AUTHORITY"}},
+      "valid_from": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "valid_to": "NOT_APPLICABLE_NOT_ESTABLISHED",
+      "delegation": "not applicable",
+      "qualification": "the admitted source-role inventory contains no access-status authority",
+      "boundary": "absence from the admitted evidence is not absence from the world; no external authority is invented"
+    }
+  ],
+  "kind_action_requirements": {
+    "OBTAIN_MISSING_INFORMATION": [{"action_class": "ACQUISITION_APPROVAL"}],
+    "REFINE_PURPOSE": [{"action_class": "PURPOSE_REFINEMENT"}],
+    "USE_EXISTING_IF_FOUND": [{"action_class": "ACQUISITION_APPROVAL"}],
+    "CREATE_WITHIN_ADMITTED_BOUNDARY": [{"action_class": "BUILD_DECISION"}],
+    "OWNER_INITIATED_DETERMINATION_WITH_HOLDER": [
+      {"action_class": "EXTERNAL_ENGAGEMENT_INITIATION"},
+      {"action_class": "COUNTERPART_CONSENT", "counterpart": "Pratt & Whitney"}
+    ],
+    "BUILD_UNDEMONSTRATED_CAPABILITY": [{"action_class": "BUILD_DECISION"}]
+  },
+  "decision_records": [],
+  "boundaries": [
+    "no final direction is selected by this stage",
+    "authority-present is not decision-made; decision records are separate events and none exists",
+    "absent or non-established authority produces visible holds, never erasure"
+  ],
+  "run_preconditions": [
+    "all frozen controls reverified against STAGE15-CONTROLS-FREEZE-v1.0.json, fail closed",
+    "all three contract inputs reverified (bytes + SHA-256), fail closed",
+    "detection suite passes in the frozen state before the run",
+    "independent recomputation must match exactly"
+  ]
+}

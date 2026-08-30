@@ -1,0 +1,25 @@
+{
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "F37DE03162A7C3411265967401E6213C74ACE87687477FCB222F4BF83F7A7C13",
+  "file_count": 3,
+  "files": [
+    {
+      "bytes": 5530,
+      "path": "experiments/stage10/gap/gap_engine_v10.py",
+      "sha256": "D90A05563EBEC706270DEC7F11BA51F45EBDF73ED90A632E22377AA37F1B33CA"
+    },
+    {
+      "bytes": 3691,
+      "path": "experiments/stage10/gap/test_gap_engine_v10.py",
+      "sha256": "92B9696AEAD0D4FB6204904D87AFC8A95E27D526AFD6E2B905A9409C59AFC3FD"
+    },
+    {
+      "bytes": 4156,
+      "path": "experiments/stage10/gap/GAP-CONTRACT-v1.0.json",
+      "sha256": "910FF232789C21C1AAA283B90663F72CB2C6A0B547FBA7A3FE7BBEE170AA94D5"
+    }
+  ],
+  "freeze_created_at_utc": "2026-08-23T18:03:15.449195Z",
+  "schema_version": "stage10-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_GAP_RUN"
+}

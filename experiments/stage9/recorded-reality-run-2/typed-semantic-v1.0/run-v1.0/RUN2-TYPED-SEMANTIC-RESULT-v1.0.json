@@ -1,0 +1,872 @@
+{
+  "assertions": [
+    {
+      "assertion_id": "R2A-001",
+      "evidence_bindings": [
+        {
+          "binding_id": "subject_context",
+          "capture_regex": "(?P<subject>The F-35A) is the U\\.S\\. Air Force",
+          "captures": {
+            "subject": "The F-35A"
+          },
+          "exact_span": "The F-35A is the U.S. Air Force",
+          "exact_span_sha256": "6CFDA98A19449220DD3443C3255DE83DDF5EA7B14247626A75D5BDF95EE3F5B2",
+          "page": 1,
+          "source_id": "R2-S01"
+        },
+        {
+          "binding_id": "field_record",
+          "capture_regex": "(?P<field>Power Plant): (?P<count>One) (?P<manufacturer>Pratt & Whitney)\\s+(?P<model>F135-PW-100) (?P<engine_type>turbofan engine)",
+          "captures": {
+            "count": "One",
+            "engine_type": "turbofan engine",
+            "field": "Power Plant",
+            "manufacturer": "Pratt & Whitney",
+            "model": "F135-PW-100"
+          },
+          "exact_span": "Power Plant: One Pratt & Whitney \nF135-PW-100 turbofan engine",
+          "exact_span_sha256": "8701731F6A420B63FF19F386447B8DC434C42BF58BBBB9728F116184A0DE85C2",
+          "page": 2,
+          "source_id": "R2-S01"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "subject_context",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "The F-35A"
+          },
+          {
+            "origin": {
+              "binding_id": "field_record",
+              "capture_group": "count"
+            },
+            "role": "count",
+            "value": "One"
+          },
+          {
+            "origin": {
+              "binding_id": "field_record",
+              "capture_group": "manufacturer"
+            },
+            "role": "manufacturer",
+            "value": "Pratt & Whitney"
+          },
+          {
+            "origin": {
+              "binding_id": "field_record",
+              "capture_group": "model"
+            },
+            "role": "model",
+            "value": "F135-PW-100"
+          },
+          {
+            "origin": {
+              "binding_id": "field_record",
+              "capture_group": "engine_type"
+            },
+            "role": "type",
+            "value": "turbofan engine"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "field_record",
+            "capture_group": "field"
+          },
+          "role": "operator",
+          "value": "Power Plant"
+        },
+        "qualifiers": [],
+        "source_ids": [
+          "R2-S01"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-002",
+      "evidence_bindings": [
+        {
+          "binding_id": "date_record",
+          "capture_regex": "(?P<operator>Current as of) (?P<date>March 24, 2023)",
+          "captures": {
+            "date": "March 24, 2023",
+            "operator": "Current as of"
+          },
+          "exact_span": "Current as of March 24, 2023",
+          "exact_span_sha256": "643FD72A296C79CC806DAF8D75830FE4F6C2D660A2FDACB16D14962BB6CDA355",
+          "page": 1,
+          "source_id": "R2-S01"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "date_record",
+              "capture_group": "date"
+            },
+            "role": "date",
+            "value": "March 24, 2023"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "date_record",
+            "capture_group": "operator"
+          },
+          "role": "operator",
+          "value": "Current as of"
+        },
+        "qualifiers": [],
+        "source_ids": [
+          "R2-S01"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-003",
+      "evidence_bindings": [
+        {
+          "binding_id": "subject_context",
+          "capture_regex": "(?P<subject>The F-35A) is the U\\.S\\. Air Force",
+          "captures": {
+            "subject": "The F-35A"
+          },
+          "exact_span": "The F-35A is the U.S. Air Force",
+          "exact_span_sha256": "6CFDA98A19449220DD3443C3255DE83DDF5EA7B14247626A75D5BDF95EE3F5B2",
+          "page": 1,
+          "source_id": "R2-S01"
+        },
+        {
+          "binding_id": "quantity_record",
+          "capture_regex": "(?P<property>Thrust):\\s+(?P<value>43,000) (?P<unit>pounds)",
+          "captures": {
+            "property": "Thrust",
+            "unit": "pounds",
+            "value": "43,000"
+          },
+          "exact_span": "Thrust:\n 43,000 pounds",
+          "exact_span_sha256": "E2C3CA667BF897E936AAA813C5FCA63BFE7FF62CB9884E51E0CC1DBB87DF1A63",
+          "page": 2,
+          "source_id": "R2-S01"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "subject_context",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "The F-35A"
+          },
+          {
+            "origin": {
+              "binding_id": "quantity_record",
+              "capture_group": "value"
+            },
+            "role": "value",
+            "value": "43,000"
+          },
+          {
+            "origin": {
+              "binding_id": "quantity_record",
+              "capture_group": "unit"
+            },
+            "role": "unit",
+            "value": "pounds"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "quantity_record",
+            "capture_group": "property"
+          },
+          "role": "operator",
+          "value": "Thrust"
+        },
+        "qualifiers": [],
+        "source_ids": [
+          "R2-S01"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-004",
+      "evidence_bindings": [
+        {
+          "binding_id": "relation_record",
+          "capture_regex": "(?P<subject>The F-35) (?P<operator>has) a highly advanced single engine \\((?P<engine>F135 engine)\\), which is\\s+(?P<builder_relation>built by) (?P<builder>Pratt & Whitney)\\.",
+          "captures": {
+            "builder": "Pratt & Whitney",
+            "builder_relation": "built by",
+            "engine": "F135 engine",
+            "operator": "has",
+            "subject": "The F-35"
+          },
+          "exact_span": "The F-35 has a highly advanced single engine (F135 engine), which is \nbuilt by Pratt & Whitney.",
+          "exact_span_sha256": "2E51382A3A57F3084701F8516257714DCE0B59B3A8EBB3E8C9D727D26ED6FE75",
+          "page": 6,
+          "source_id": "R2-S03"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "relation_record",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "The F-35"
+          },
+          {
+            "origin": {
+              "binding_id": "relation_record",
+              "capture_group": "engine"
+            },
+            "role": "engine",
+            "value": "F135 engine"
+          },
+          {
+            "origin": {
+              "binding_id": "relation_record",
+              "capture_group": "builder"
+            },
+            "role": "builder",
+            "value": "Pratt & Whitney"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "relation_record",
+            "capture_group": "operator"
+          },
+          "role": "operator",
+          "value": "has"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "relation_record",
+              "capture_group": "builder_relation"
+            },
+            "role": "builder_relation",
+            "value": "built by"
+          }
+        ],
+        "source_ids": [
+          "R2-S03"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-005",
+      "evidence_bindings": [
+        {
+          "binding_id": "enumeration_record",
+          "capture_regex": "As shown in figure 2, (?P<subject>the program) (?P<operator>has developed and has been delivering)\\s+(?P<count>three) (?P<member_type>variants of the F-35 aircraft): (?P<members>F-35A, F-35B, and F-35C)\\.",
+          "captures": {
+            "count": "three",
+            "member_type": "variants of the F-35 aircraft",
+            "members": "F-35A, F-35B, and F-35C",
+            "operator": "has developed and has been delivering",
+            "subject": "the program"
+          },
+          "exact_span": "As shown in figure 2, the program has developed and has been delivering \nthree variants of the F-35 aircraft: F-35A, F-35B, and F-35C.",
+          "exact_span_sha256": "A7603D6C97E59A6F8FD1DE7D9D99F55152A598FCFAC929FAC32EA5077C0D8D75",
+          "page": 9,
+          "source_id": "R2-S03"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "enumeration_record",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "the program"
+          },
+          {
+            "origin": {
+              "binding_id": "enumeration_record",
+              "capture_group": "count"
+            },
+            "role": "count",
+            "value": "three"
+          },
+          {
+            "origin": {
+              "binding_id": "enumeration_record",
+              "capture_group": "member_type"
+            },
+            "role": "member_type",
+            "value": "variants of the F-35 aircraft"
+          },
+          {
+            "origin": {
+              "binding_id": "enumeration_record",
+              "capture_group": "members"
+            },
+            "role": "members",
+            "value": "F-35A, F-35B, and F-35C"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "enumeration_record",
+            "capture_group": "operator"
+          },
+          "role": "operator",
+          "value": "has developed and has been delivering"
+        },
+        "qualifiers": [],
+        "source_ids": [
+          "R2-S03"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-006",
+      "evidence_bindings": [
+        {
+          "binding_id": "qualified_commonality_record",
+          "capture_regex": "(?P<subject>The three F-35 variants) (?P<operator>have) (?P<shared_property>the same basic engine design) with (?P<variation>some\\s+variations to support the short take-off and vertical landing capability for\\s+the F-35B)\\.",
+          "captures": {
+            "operator": "have",
+            "shared_property": "the same basic engine design",
+            "subject": "The three F-35 variants",
+            "variation": "some \nvariations to support the short take-off and vertical landing capability for \nthe F-35B"
+          },
+          "exact_span": "The three F-35 variants have the same basic engine design with some \nvariations to support the short take-off and vertical landing capability for \nthe F-35B.",
+          "exact_span_sha256": "ABDBB5F150E6648BC3B5C832AB9988B2804BE50A2C100E1E6C7D12232B08AFDF",
+          "page": 10,
+          "source_id": "R2-S03"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "qualified_commonality_record",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "The three F-35 variants"
+          },
+          {
+            "origin": {
+              "binding_id": "qualified_commonality_record",
+              "capture_group": "shared_property"
+            },
+            "role": "shared_property",
+            "value": "the same basic engine design"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "qualified_commonality_record",
+            "capture_group": "operator"
+          },
+          "role": "operator",
+          "value": "have"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "qualified_commonality_record",
+              "capture_group": "variation"
+            },
+            "role": "variation",
+            "value": "some \nvariations to support the short take-off and vertical landing capability for \nthe F-35B"
+          }
+        ],
+        "source_ids": [
+          "R2-S03"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-007",
+      "evidence_bindings": [
+        {
+          "binding_id": "full_context_record",
+          "capture_regex": "Power, innovation and dependability are at the core of the (?P<subject>F135), (?P<comparator>more than) (?P<count>1,300) of which (?P<time_word>currently) (?P<operator>power) (?P<scope>all three variants of the global F-35 Lightning II fighter aircraft fleet), which recently surpassed one million engine flight hours\\.",
+          "captures": {
+            "comparator": "more than",
+            "count": "1,300",
+            "operator": "power",
+            "scope": "all three variants of the global F-35 Lightning II fighter aircraft fleet",
+            "subject": "F135",
+            "time_word": "currently"
+          },
+          "exact_span": "Power, innovation and dependability are at the core of the F135, more than 1,300 of which currently power all three variants of the global F-35 Lightning II fighter aircraft fleet, which recently surpassed one million engine flight hours.",
+          "exact_span_sha256": "EF3C88495FE962712F1B1654F11C0B8F0C74A710037B04962A1293966DBB2AD0",
+          "page": null,
+          "source_id": "R2-S02"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "F135"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "comparator"
+            },
+            "role": "comparator",
+            "value": "more than"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "count"
+            },
+            "role": "count",
+            "value": "1,300"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "scope"
+            },
+            "role": "scope",
+            "value": "all three variants of the global F-35 Lightning II fighter aircraft fleet"
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "full_context_record",
+            "capture_group": "operator"
+          },
+          "role": "operator",
+          "value": "power"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "time_word"
+            },
+            "role": "source_time_word",
+            "value": "currently"
+          }
+        ],
+        "source_ids": [
+          "R2-S02"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-008",
+      "evidence_bindings": [
+        {
+          "binding_id": "full_context_record",
+          "capture_regex": "With (?P<comparator>more than) (?P<value>40,000) (?P<unit>lbs\\.) of (?P<property>thrust), unmatched low-observable signature, world-class thermal management, and the most advanced integrated engine control system ever created, the (?P<subject>F135 engine) is the heartbeat of the F-35\\.",
+          "captures": {
+            "comparator": "more than",
+            "property": "thrust",
+            "subject": "F135 engine",
+            "unit": "lbs.",
+            "value": "40,000"
+          },
+          "exact_span": "With more than 40,000 lbs. of thrust, unmatched low-observable signature, world-class thermal management, and the most advanced integrated engine control system ever created, the F135 engine is the heartbeat of the F-35.",
+          "exact_span_sha256": "AF7CC74C2FB897F8C6B6D9CEA4732354985749F094BEE64F094732773698312A",
+          "page": null,
+          "source_id": "R2-S02"
+        }
+      ],
+      "evidence_verdict": "SUPPORTED_AS_SOURCE_LITERAL",
+      "limits": [
+        "SOURCE_STATEMENT_ONLY",
+        "PRESENT_WORLD_TRUTH_NOT_INFERRED",
+        "APPROVAL_FEASIBILITY_AND_RELEASE_NOT_INFERRED"
+      ],
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "subject"
+            },
+            "role": "subject",
+            "value": "F135 engine"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "comparator"
+            },
+            "role": "comparator",
+            "value": "more than"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "value"
+            },
+            "role": "value",
+            "value": "40,000"
+          },
+          {
+            "origin": {
+              "binding_id": "full_context_record",
+              "capture_group": "unit"
+            },
+            "role": "unit",
+            "value": "lbs."
+          }
+        ],
+        "kind": "SOURCE_LITERAL_RECORD",
+        "operator": {
+          "origin": {
+            "binding_id": "full_context_record",
+            "capture_group": "property"
+          },
+          "role": "operator",
+          "value": "thrust"
+        },
+        "qualifiers": [],
+        "source_ids": [
+          "R2-S02"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-009",
+      "evidence_bindings": [
+        {
+          "binding_id": "recomputed_scan_1",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)engineering\\s+drawing|blueprint"
+        },
+        {
+          "binding_id": "recomputed_scan_2",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)\\b3D\\s*model\\b|\\bCAD\\b|\\bSTEP\\s+file\\b|\\bCATIA\\b|\\bdigital\\s+twin\\b"
+        },
+        {
+          "binding_id": "recomputed_scan_3",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)tolerance|dimensional\\s+spec"
+        }
+      ],
+      "evidence_verdict": "UNDETERMINED_SEMANTIC_PRESENCE",
+      "limits": [
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+      ],
+      "rule_id": "FINITE_SCAN_NON_ENTAILMENT",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "recomputed_scan_1",
+              "capture_group": "regex_and_hits"
+            },
+            "role": "scan_observation",
+            "value": "{\"binding_id\":\"recomputed_scan_1\",\"measured_hits\":[{\"hits\":0,\"source_id\":\"R2-S01\"},{\"hits\":0,\"source_id\":\"R2-S02\"},{\"hits\":0,\"source_id\":\"R2-S03\"}],\"regex\":\"(?i)engineering\\\\s+drawing|blueprint\"}"
+          },
+          {
+            "origin": {
+              "binding_id": "recomputed_scan_2",
+              "capture_group": "regex_and_hits"
+            },
+            "role": "scan_observation",
+            "value": "{\"binding_id\":\"recomputed_scan_2\",\"measured_hits\":[{\"hits\":0,\"source_id\":\"R2-S01\"},{\"hits\":0,\"source_id\":\"R2-S02\"},{\"hits\":0,\"source_id\":\"R2-S03\"}],\"regex\":\"(?i)\\\\b3D\\\\s*model\\\\b|\\\\bCAD\\\\b|\\\\bSTEP\\\\s+file\\\\b|\\\\bCATIA\\\\b|\\\\bdigital\\\\s+twin\\\\b\"}"
+          },
+          {
+            "origin": {
+              "binding_id": "recomputed_scan_3",
+              "capture_group": "regex_and_hits"
+            },
+            "role": "scan_observation",
+            "value": "{\"binding_id\":\"recomputed_scan_3\",\"measured_hits\":[{\"hits\":0,\"source_id\":\"R2-S01\"},{\"hits\":0,\"source_id\":\"R2-S02\"},{\"hits\":0,\"source_id\":\"R2-S03\"}],\"regex\":\"(?i)tolerance|dimensional\\\\s+spec\"}"
+          }
+        ],
+        "kind": "FINITE_SCAN_RESULT_ONLY",
+        "operator": {
+          "origin": {
+            "binding_id": "machine_rule",
+            "capture_group": "rule_id"
+          },
+          "role": "operator",
+          "value": "FINITE_SCAN_RESULT_ONLY"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "machine_rule",
+              "capture_group": "fail_closed_result"
+            },
+            "role": "semantic_presence",
+            "value": "UNDETERMINED"
+          }
+        ],
+        "source_ids": [
+          "R2-S01",
+          "R2-S02",
+          "R2-S03"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-010",
+      "evidence_bindings": [
+        {
+          "binding_id": "recomputed_scan_1",
+          "measured_hits": [
+            {
+              "hits": 0,
+              "source_id": "R2-S01"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S02"
+            },
+            {
+              "hits": 0,
+              "source_id": "R2-S03"
+            }
+          ],
+          "regex": "(?i)virtual\\s+model|virtual\\s+engine"
+        }
+      ],
+      "evidence_verdict": "UNDETERMINED_SEMANTIC_PRESENCE",
+      "limits": [
+        "ZERO_HITS_ONLY_FOR_DECLARED_PATTERNS",
+        "SEMANTIC_ABSENCE_NOT_INFERRED",
+        "WIDER_WORLD_ABSENCE_NOT_INFERRED"
+      ],
+      "rule_id": "FINITE_SCAN_NON_ENTAILMENT",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "recomputed_scan_1",
+              "capture_group": "regex_and_hits"
+            },
+            "role": "scan_observation",
+            "value": "{\"binding_id\":\"recomputed_scan_1\",\"measured_hits\":[{\"hits\":0,\"source_id\":\"R2-S01\"},{\"hits\":0,\"source_id\":\"R2-S02\"},{\"hits\":0,\"source_id\":\"R2-S03\"}],\"regex\":\"(?i)virtual\\\\s+model|virtual\\\\s+engine\"}"
+          }
+        ],
+        "kind": "FINITE_SCAN_RESULT_ONLY",
+        "operator": {
+          "origin": {
+            "binding_id": "machine_rule",
+            "capture_group": "rule_id"
+          },
+          "role": "operator",
+          "value": "FINITE_SCAN_RESULT_ONLY"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "machine_rule",
+              "capture_group": "fail_closed_result"
+            },
+            "role": "semantic_presence",
+            "value": "UNDETERMINED"
+          }
+        ],
+        "source_ids": [
+          "R2-S01",
+          "R2-S02",
+          "R2-S03"
+        ]
+      }
+    },
+    {
+      "assertion_id": "R2A-011",
+      "evidence_bindings": [
+        {
+          "binding_id": "custody_role_inventory",
+          "observed_roles": [
+            "INDEPENDENT_OFFICIAL_CORROBORATION",
+            "MANUFACTURER_PUBLIC_IDENTITY",
+            "SUBJECT_IDENTITY_PRIMARY"
+          ],
+          "required_role": "ACCESS_STATUS_AUTHORITY",
+          "source_ids": [
+            "R2-S01",
+            "R2-S02",
+            "R2-S03"
+          ]
+        }
+      ],
+      "evidence_verdict": "LEGAL_ACCESS_STATUS_UNDETERMINED",
+      "limits": [
+        "BOUND_TO_COMPLETE_ADMITTED_ROLE_INVENTORY",
+        "EXTERNAL_LEGAL_STATE_NOT_INFERRED",
+        "PERMISSION_OR_PROHIBITION_NOT_INFERRED"
+      ],
+      "rule_id": "CLOSED_ROLE_ABSENCE",
+      "typed_predicate": {
+        "arguments": [
+          {
+            "origin": {
+              "binding_id": "policy_spec",
+              "capture_group": "required_role"
+            },
+            "role": "required_role",
+            "value": "ACCESS_STATUS_AUTHORITY"
+          },
+          {
+            "origin": {
+              "binding_id": "custody_role_inventory",
+              "capture_group": "observed_roles"
+            },
+            "role": "observed_roles",
+            "value": "[\"INDEPENDENT_OFFICIAL_CORROBORATION\",\"MANUFACTURER_PUBLIC_IDENTITY\",\"SUBJECT_IDENTITY_PRIMARY\"]"
+          }
+        ],
+        "kind": "MISSING_AUTHORITY_ROLE_BOUNDARY",
+        "operator": {
+          "origin": {
+            "binding_id": "machine_rule",
+            "capture_group": "rule_id"
+          },
+          "role": "operator",
+          "value": "REQUIRED_ROLE_ABSENT"
+        },
+        "qualifiers": [
+          {
+            "origin": {
+              "binding_id": "policy_spec",
+              "capture_group": "undetermined_result"
+            },
+            "role": "result",
+            "value": "LEGAL_ACCESS_STATUS_UNDETERMINED"
+          }
+        ],
+        "source_ids": [
+          "R2-S01",
+          "R2-S02",
+          "R2-S03"
+        ]
+      }
+    }
+  ],
+  "evaluation": {
+    "assertions_checked": 11,
+    "capture_groups_checked": 45,
+    "failures": [],
+    "source_spans_checked": 15,
+    "status": "PASS"
+  },
+  "package_state": "MACHINE_EVALUATION_COMPLETE_NO_SEMANTIC_PROMOTION",
+  "residuals": [],
+  "schema_version": "typed-source-assertion-package-v1.0"
+}

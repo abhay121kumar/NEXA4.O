@@ -1,0 +1,196 @@
+{
+  "schema_version": "typed-source-extraction-spec-v1.0",
+  "assertions": [
+    {
+      "assertion_id": "R2A-001",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "subject_context",
+          "source_id": "R2-S01",
+          "page": 1,
+          "exact_span": "The F-35A is the U.S. Air Force",
+          "capture_regex": "(?P<subject>The F-35A) is the U\\.S\\. Air Force"
+        },
+        {
+          "binding_id": "field_record",
+          "source_id": "R2-S01",
+          "page": 2,
+          "exact_span": "Power Plant: One Pratt & Whitney \nF135-PW-100 turbofan engine",
+          "capture_regex": "(?P<field>Power Plant): (?P<count>One) (?P<manufacturer>Pratt & Whitney)\\s+(?P<model>F135-PW-100) (?P<engine_type>turbofan engine)"
+        }
+      ],
+      "operator_origin": {"binding_id": "field_record", "capture_group": "field"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "subject_context", "capture_group": "subject"},
+        {"role": "count", "binding_id": "field_record", "capture_group": "count"},
+        {"role": "manufacturer", "binding_id": "field_record", "capture_group": "manufacturer"},
+        {"role": "model", "binding_id": "field_record", "capture_group": "model"},
+        {"role": "type", "binding_id": "field_record", "capture_group": "engine_type"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-002",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "date_record",
+          "source_id": "R2-S01",
+          "page": 1,
+          "exact_span": "Current as of March 24, 2023",
+          "capture_regex": "(?P<operator>Current as of) (?P<date>March 24, 2023)"
+        }
+      ],
+      "operator_origin": {"binding_id": "date_record", "capture_group": "operator"},
+      "argument_origins": [
+        {"role": "date", "binding_id": "date_record", "capture_group": "date"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-003",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "subject_context",
+          "source_id": "R2-S01",
+          "page": 1,
+          "exact_span": "The F-35A is the U.S. Air Force",
+          "capture_regex": "(?P<subject>The F-35A) is the U\\.S\\. Air Force"
+        },
+        {
+          "binding_id": "quantity_record",
+          "source_id": "R2-S01",
+          "page": 2,
+          "exact_span": "Thrust:\n 43,000 pounds",
+          "capture_regex": "(?P<property>Thrust):\\s+(?P<value>43,000) (?P<unit>pounds)"
+        }
+      ],
+      "operator_origin": {"binding_id": "quantity_record", "capture_group": "property"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "subject_context", "capture_group": "subject"},
+        {"role": "value", "binding_id": "quantity_record", "capture_group": "value"},
+        {"role": "unit", "binding_id": "quantity_record", "capture_group": "unit"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-004",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "relation_record",
+          "source_id": "R2-S03",
+          "page": 6,
+          "exact_span": "The F-35 has a highly advanced single engine (F135 engine), which is \nbuilt by Pratt & Whitney.",
+          "capture_regex": "(?P<subject>The F-35) (?P<operator>has) a highly advanced single engine \\((?P<engine>F135 engine)\\), which is\\s+(?P<builder_relation>built by) (?P<builder>Pratt & Whitney)\\."
+        }
+      ],
+      "operator_origin": {"binding_id": "relation_record", "capture_group": "operator"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "relation_record", "capture_group": "subject"},
+        {"role": "engine", "binding_id": "relation_record", "capture_group": "engine"},
+        {"role": "builder", "binding_id": "relation_record", "capture_group": "builder"}
+      ],
+      "qualifier_origins": [
+        {"role": "builder_relation", "binding_id": "relation_record", "capture_group": "builder_relation"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-005",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "enumeration_record",
+          "source_id": "R2-S03",
+          "page": 9,
+          "exact_span": "As shown in figure 2, the program has developed and has been delivering \nthree variants of the F-35 aircraft: F-35A, F-35B, and F-35C.",
+          "capture_regex": "As shown in figure 2, (?P<subject>the program) (?P<operator>has developed and has been delivering)\\s+(?P<count>three) (?P<member_type>variants of the F-35 aircraft): (?P<members>F-35A, F-35B, and F-35C)\\."
+        }
+      ],
+      "operator_origin": {"binding_id": "enumeration_record", "capture_group": "operator"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "enumeration_record", "capture_group": "subject"},
+        {"role": "count", "binding_id": "enumeration_record", "capture_group": "count"},
+        {"role": "member_type", "binding_id": "enumeration_record", "capture_group": "member_type"},
+        {"role": "members", "binding_id": "enumeration_record", "capture_group": "members"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-006",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "qualified_commonality_record",
+          "source_id": "R2-S03",
+          "page": 10,
+          "exact_span": "The three F-35 variants have the same basic engine design with some \nvariations to support the short take-off and vertical landing capability for \nthe F-35B.",
+          "capture_regex": "(?P<subject>The three F-35 variants) (?P<operator>have) (?P<shared_property>the same basic engine design) with (?P<variation>some\\s+variations to support the short take-off and vertical landing capability for\\s+the F-35B)\\."
+        }
+      ],
+      "operator_origin": {"binding_id": "qualified_commonality_record", "capture_group": "operator"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "qualified_commonality_record", "capture_group": "subject"},
+        {"role": "shared_property", "binding_id": "qualified_commonality_record", "capture_group": "shared_property"}
+      ],
+      "qualifier_origins": [
+        {"role": "variation", "binding_id": "qualified_commonality_record", "capture_group": "variation"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-007",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "full_context_record",
+          "source_id": "R2-S02",
+          "exact_span": "Power, innovation and dependability are at the core of the F135, more than 1,300 of which currently power all three variants of the global F-35 Lightning II fighter aircraft fleet, which recently surpassed one million engine flight hours.",
+          "capture_regex": "Power, innovation and dependability are at the core of the (?P<subject>F135), (?P<comparator>more than) (?P<count>1,300) of which (?P<time_word>currently) (?P<operator>power) (?P<scope>all three variants of the global F-35 Lightning II fighter aircraft fleet), which recently surpassed one million engine flight hours\\."
+        }
+      ],
+      "operator_origin": {"binding_id": "full_context_record", "capture_group": "operator"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "full_context_record", "capture_group": "subject"},
+        {"role": "comparator", "binding_id": "full_context_record", "capture_group": "comparator"},
+        {"role": "count", "binding_id": "full_context_record", "capture_group": "count"},
+        {"role": "scope", "binding_id": "full_context_record", "capture_group": "scope"}
+      ],
+      "qualifier_origins": [
+        {"role": "source_time_word", "binding_id": "full_context_record", "capture_group": "time_word"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-008",
+      "rule_id": "SOURCE_LITERAL_CAPTURE",
+      "bindings": [
+        {
+          "binding_id": "full_context_record",
+          "source_id": "R2-S02",
+          "exact_span": "With more than 40,000 lbs. of thrust, unmatched low-observable signature, world-class thermal management, and the most advanced integrated engine control system ever created, the F135 engine is the heartbeat of the F-35.",
+          "capture_regex": "With (?P<comparator>more than) (?P<value>40,000) (?P<unit>lbs\\.) of (?P<property>thrust), unmatched low-observable signature, world-class thermal management, and the most advanced integrated engine control system ever created, the (?P<subject>F135 engine) is the heartbeat of the F-35\\."
+        }
+      ],
+      "operator_origin": {"binding_id": "full_context_record", "capture_group": "property"},
+      "argument_origins": [
+        {"role": "subject", "binding_id": "full_context_record", "capture_group": "subject"},
+        {"role": "comparator", "binding_id": "full_context_record", "capture_group": "comparator"},
+        {"role": "value", "binding_id": "full_context_record", "capture_group": "value"},
+        {"role": "unit", "binding_id": "full_context_record", "capture_group": "unit"}
+      ]
+    },
+    {
+      "assertion_id": "R2A-009",
+      "rule_id": "FINITE_SCAN_NON_ENTAILMENT",
+      "source_assertion_id": "R2A-009"
+    },
+    {
+      "assertion_id": "R2A-010",
+      "rule_id": "FINITE_SCAN_NON_ENTAILMENT",
+      "source_assertion_id": "R2A-010"
+    },
+    {
+      "assertion_id": "R2A-011",
+      "rule_id": "CLOSED_ROLE_ABSENCE",
+      "required_role": "ACCESS_STATUS_AUTHORITY",
+      "undetermined_result": "LEGAL_ACCESS_STATUS_UNDETERMINED"
+    }
+  ]
+}

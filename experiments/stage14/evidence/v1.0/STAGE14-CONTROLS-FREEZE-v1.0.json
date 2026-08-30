@@ -1,0 +1,53 @@
+{
+  "schema_version": "stage14-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_EVIDENCE_RUN",
+  "freeze_created_at_utc": "2026-08-29T11:16:52.800115Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage14/evidence/v1.0/evidence_engine_v10.py",
+      "bytes": 12634,
+      "sha256": "33E973D05F3890E229BC389EA9B06A55495E298260EEAA28E92A07E883C84CC1"
+    },
+    {
+      "path": "experiments/stage14/evidence/v1.0/verify_evidence_v10.py",
+      "bytes": 4857,
+      "sha256": "E44A14D33626DE3633287567E173C89A563C1F949DA5EC1C1E92DEEB7D6F4B71"
+    },
+    {
+      "path": "experiments/stage14/evidence/v1.0/test_evidence_engine_v10.py",
+      "bytes": 9823,
+      "sha256": "D0499A96DAF98E0A6FA109938D9C64F1E4AE882DB1BE54BC70EB66FBBFCB791D"
+    },
+    {
+      "path": "experiments/stage14/evidence/v1.0/EVIDENCE-CONTRACT-v1.0.json",
+      "bytes": 3309,
+      "sha256": "3CA7602D871C502A71AA5691C81AA66CBCEB5E855D2FDE893B592EFDDCFB2E2A"
+    },
+    {
+      "path": "experiments/stage14/evidence/v1.0/run_stage14_v10.py",
+      "bytes": 6677,
+      "sha256": "8D7232A9859BA14976C26EAA1FD9B2541E71B0F878EC56EAB3C2E6C422FB9CB6"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "ADD46596E572F4A076724FA34BAC81C6B09A09817BC444A65CCDA25CA43D6491",
+  "detection_power": {
+    "suite": "test_evidence_engine_v10.py",
+    "tests_run": 15,
+    "tests_passed": 15,
+    "fault_injection": {
+      "faults_injected": 4,
+      "faults_detected_by_named_red_test": 4,
+      "crashes": 0,
+      "faults": [
+        "F1 self-selected basis accepted (2 red)",
+        "F2 undetermined ignored in aggregation (2 red incl. over-certainty guard firing)",
+        "F3 contradiction blind (1 red)",
+        "F4 hollow verifier (2 red)"
+      ],
+      "note": "mutations on scratchpad copies only"
+    }
+  },
+  "stage14_run_authorized": "per OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md"
+}

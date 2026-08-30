@@ -1,0 +1,53 @@
+{
+  "schema_version": "stage16-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_DIRECTION_RUN",
+  "freeze_created_at_utc": "2026-08-29T11:27:03.354703Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage16/direction/v1.0/direction_engine_v10.py",
+      "bytes": 7787,
+      "sha256": "6CCAE8D44F8D089BF82C78AD1056D68180B3FE44120B81E7CCB0AE9001D0FB32"
+    },
+    {
+      "path": "experiments/stage16/direction/v1.0/verify_direction_v10.py",
+      "bytes": 3494,
+      "sha256": "3C5A4B4BA6E03FCA54CDBC52FAE91D4299C2AFF5EA92BD28C5DB266D9968D650"
+    },
+    {
+      "path": "experiments/stage16/direction/v1.0/test_direction_engine_v10.py",
+      "bytes": 8284,
+      "sha256": "5A573EFE4841A90BA1D13044466E61E2C2D143DA683F7D6E220752D2AFC8C661"
+    },
+    {
+      "path": "experiments/stage16/direction/v1.0/DIRECTION-CONTRACT-v1.0.json",
+      "bytes": 3101,
+      "sha256": "AC03C0A811367B2C96928DA60A669599E8EC96524FE6E8D0A5C68B4805081011"
+    },
+    {
+      "path": "experiments/stage16/direction/v1.0/run_stage16_v10.py",
+      "bytes": 6765,
+      "sha256": "FA3D706F4CE69A60D0402C39E4481CC38F90C4E440AC558551E58C1245213476"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "3029A77ACCD91807B0BB3EABF9210E7882DD2EB8D7868B5CC5F54D6DC1517B8D",
+  "detection_power": {
+    "suite": "test_direction_engine_v10.py",
+    "tests_run": 15,
+    "tests_passed": 15,
+    "fault_injection": {
+      "faults_injected": 4,
+      "faults_detected_by_named_red_test": 4,
+      "crashes": 0,
+      "faults": [
+        "F1 authority not read (3 red incl. the two named authority-sensitivity tests)",
+        "F2 evidence gate dropped (2 red)",
+        "F3 context counted as proceed (10 red incl. the named context test, mostly via the engine failing closed)",
+        "F4 hollow verifier (2 red)"
+      ],
+      "note": "mutations on scratchpad copies at correct depth"
+    }
+  },
+  "stage16_run_authorized": "per OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md"
+}

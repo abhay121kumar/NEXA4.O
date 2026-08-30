@@ -1,0 +1,40 @@
+{
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "655D4FAB08F5961CDFC24045289B679AA012272B910A061EDF01133F5338133E",
+  "file_count": 6,
+  "files": [
+    {
+      "bytes": 7416,
+      "path": "experiments/stage11-16/chain_engine_v10.py",
+      "sha256": "9FDCCF57CD732015F0295F071FDF153FC235BC4E71340029705A2EF8DD4F2580"
+    },
+    {
+      "bytes": 4752,
+      "path": "experiments/stage11-16/test_chain_engine_v10.py",
+      "sha256": "B4546713E0C294D7BB3A6BAF63DDA95AFB069A1702FA6C1AE9655DA7FC7032C1"
+    },
+    {
+      "bytes": 12888,
+      "path": "experiments/stage11-16/build_chain_v10.py",
+      "sha256": "FE07FA6C548488EC850E2DCFD4FCCA52317E080F336DF47CCC5B292899FD7C8A"
+    },
+    {
+      "bytes": 3396,
+      "path": "experiments/stage10/gap/run-v1.0/GAP-STATE-v1.0.json",
+      "sha256": "62EF6C73F062DD32673085425153F726489345B05F95CB2F374C1445DE3600E5"
+    },
+    {
+      "bytes": 9604,
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+      "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+    },
+    {
+      "bytes": 5745,
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    }
+  ],
+  "freeze_created_at_utc": "2026-08-23T18:06:55.671537Z",
+  "schema_version": "stage11-16-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_CHAIN_RUN"
+}

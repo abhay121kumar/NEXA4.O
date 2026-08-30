@@ -1,0 +1,231 @@
+{
+  "schema_version": "ir-replay-result-v1.0",
+  "completed_utc": "2026-08-29T11:29:10.431738Z",
+  "checks_run": 55,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "IR-A hash purpose_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash typed_reality",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash capability",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash gap_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash register",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash constraint_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash consequence_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash evidence_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash authority_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A hash direction_state",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A verbatim expression preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-A gap state recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B possibility register recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B constraint state recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B consequence state recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EVIDENCE-BOUNDARY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-EXISTENCE-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY--CON-LEGAL-STATUS-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EVIDENCE-BOUNDARY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-EXISTENCE-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D1-USE_EXISTING_IF_FOUND--CON-NO-NEW-ACQUISITION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D2b-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D2b-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-EXISTENCE-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-LEGAL-STATUS-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-OBTAIN_MISSING_INFORMATION--CON-NO-NEW-ACQUISITION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-LEGAL-STATUS-UNDETERMINED",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER--CON-NO-NEW-ACQUISITION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D3-REFINE_PURPOSE--CON-PURPOSE-REMAINS-OWNER",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-CAPABILITY-BOUNDARY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B trace resolves CSQ-POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY--CON-EVIDENCE-BOUNDARY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B open dimension addressed D1",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B open dimension addressed D2b",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B open dimension addressed D3",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-B open dimension addressed D4",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C evidence grades recompute identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C authority coverage recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C direction recomputes identically",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D1-OBTAIN_MISSING_INFORMATION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D1-REFINE_PURPOSE",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D1-USE_EXISTING_IF_FOUND",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D2b-OBTAIN_MISSING_INFORMATION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D2b-REFINE_PURPOSE",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D3-OBTAIN_MISSING_INFORMATION",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D3-REFINE_PURPOSE",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C gates named POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY",
+      "result": "PASS"
+    },
+    {
+      "name": "IR-C authority sensitivity (copy)",
+      "result": "PASS"
+    }
+  ],
+  "honesty_boundary": "a replay demonstrates internal consistency and reproducibility of the corrected chain, not semantic correctness; semantic correctness rests on each corrected stage's engine, detection-power record and independent recomputation",
+  "stage17_authorized": false,
+  "final_gate_reached": true
+}

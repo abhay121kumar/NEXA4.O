@@ -1,0 +1,19 @@
+{
+  "schema_version": "stage14-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:16:53.037550Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "sha256": "3F269FC64275DC1D4B3CE47B2D68C8BD13733F3B702D7CA627E719FB05B8DA7D"
+  },
+  "evidence_state": {
+    "path": "experiments/stage14/evidence/v1.0/run-v1.0/EVIDENCE-STATE-v1.0.json",
+    "bytes": 42858,
+    "sha256": "AAED4AC8137B959A07AADF1778F0BDD60821A33A2DEC28319C2137676EDBF966"
+  },
+  "grade_counts": {
+    "UNDETERMINED_DEPENDENT": 9,
+    "ESTABLISHED_BASIS": 2
+  },
+  "stage14_closed": false,
+  "downstream_authorized": false
+}

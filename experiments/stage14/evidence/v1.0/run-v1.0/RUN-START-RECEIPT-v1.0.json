@@ -1,0 +1,47 @@
+{
+  "schema_version": "stage14-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T11:16:53.015034Z",
+  "authorization": "owner standing rule v2 (automatic sequential execution with stage boundaries)",
+  "controls_freeze_file_sha256": "FC1B69B85ACBB87CDD9C14ABB9EB60FB79B3CACFE0DBAA9525319611B2A35120",
+  "controls_freeze_aggregate_sha256": "ADD46596E572F4A076724FA34BAC81C6B09A09817BC444A65CCDA25CA43D6491",
+  "frozen_controls_verified": 5,
+  "contract_inputs_verified": 6,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 15 tests in 0.002s",
+    "status": "OK"
+  },
+  "inputs": {
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    },
+    "gap_state_v11": {
+      "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+      "bytes": 4969,
+      "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"
+    },
+    "constraint_state": {
+      "path": "experiments/stage12/constraint/v1.0/run-v1.0/CONSTRAINT-STATE-v1.0.json",
+      "bytes": 8187,
+      "sha256": "59A6824E934ED14D9C8C618A852F5D7224EF13628F9F5A3A11E7F308C9B71042"
+    },
+    "consequence_state": {
+      "path": "experiments/stage13/consequence/v1.0/run-v1.0/CONSEQUENCE-STATE-v1.0.json",
+      "bytes": 24951,
+      "sha256": "890F3D20958980D771454087532A0A9D80D8CF6D2567C16C1455F129C361A2EB"
+    },
+    "capability_reality_v06": {
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "bytes": 5745,
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    }
+  }
+}

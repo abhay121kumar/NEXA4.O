@@ -1,0 +1,9 @@
+import hashlib,json,subprocess,sys
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[2]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest().upper()
+def main():
+ files=['experiments/audits/corrected-chain-final-semantic-audit-v1.3/audit_corrected_chain_v13.py','experiments/audits/corrected-chain-final-semantic-audit-v1.3/run_frozen_audit_v13.py','experiments/stage11/possibility/v1.3/run-v1.3/POSSIBILITY-STATE-v1.3.json','experiments/stage12/constraint/v1.3/run-v1.3/CONSTRAINT-STATE-v1.3.json','experiments/stage13/consequence/v1.3/run-v1.3/CONSEQUENCE-STATE-v1.3.json','experiments/stage14/evidence/v1.3/run-v1.3/EVIDENCE-STATE-v1.3.json','experiments/stage15/authority/v1.3/run-v1.3/AUTHORITY-STATE-v1.3.json','experiments/stage16/direction/v1.3/run-v1.3/DIRECTION-STATE-v1.3.json','experiments/ir/v1.3/run-v1.3/IR-RESULT-v1.3.json','experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json','experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json','docs/research/purpose-to-reality/SEQUENTIAL-RESEARCH-MAP-v0.1.md',*[f'experiments/stage{n}/{d}/v1.3/verify_{d}_v13.py' for n,d in [(11,'possibility'),(12,'constraint'),(13,'consequence'),(14,'evidence'),(15,'authority'),(16,'direction')]],'experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/RUN2-TYPED-SEMANTIC-CONTROLS-FREEZE-v1.0.json']
+ freeze={'schema_version':'final-semantic-audit-controls-freeze-v1.3','status':'FROZEN_BEFORE_OFFICIAL_AUDIT','files':[{'path':p,'bytes':(R/p).stat().st_size,'sha256':sha(R/p)} for p in files]};(H/'AUDIT-CONTROLS-FREEZE-v1.3.json').write_text(json.dumps(freeze,separators=(',',':'))+'\n')
+ q=subprocess.run([sys.executable,'-B',str(H/'run_frozen_audit_v13.py')]);raise SystemExit(q.returncode)
+if __name__=='__main__':main()

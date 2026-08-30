@@ -1,0 +1,62 @@
+{
+  "constraints": [
+    {
+      "constraint_id": "CON-01",
+      "kind": "EVIDENCE_BOUNDARY",
+      "provenance": [
+        "R2A-009"
+      ],
+      "statement": "No design-grade data (drawings, CAD/3D models, tolerances) exists in the approved corpus; any fidelity beyond public record is unsupported."
+    },
+    {
+      "constraint_id": "CON-02",
+      "kind": "LEGAL_UNDETERMINED",
+      "provenance": [
+        "R2A-011"
+      ],
+      "statement": "The legal/export status of detailed engine data is undetermined; no acquisition or external engagement may presume it."
+    },
+    {
+      "constraint_id": "CON-03",
+      "kind": "PROGRAMME_RULE",
+      "provenance": [
+        "RULE:owner-approved Run-2 admission discipline"
+      ],
+      "statement": "No new evidence acquisition or internet research without explicit owner approval of an exact source list."
+    },
+    {
+      "constraint_id": "CON-04",
+      "kind": "CAPABILITY_BOUNDARY",
+      "provenance": [
+        "P5-A",
+        "P5-B",
+        "P5-C",
+        "P5-E"
+      ],
+      "statement": "Point-5 distinctive behaviours are undemonstrated (P5-A 1/3, P5-B 1/3, P5-C 1/5, P5-E 2/5); product claims must stay token-bounded."
+    },
+    {
+      "constraint_id": "CON-05",
+      "kind": "QUANTITATIVE_RECORD",
+      "provenance": [
+        "R2A-003",
+        "R2A-008"
+      ],
+      "recorded_relation": {
+        "left": 43000,
+        "op": ">=",
+        "right": 40000
+      },
+      "statement": "The only quantitative engine content permitted is the recorded figures: official 43,000 lb thrust and manufacturer 'more than 40,000 lbs'; their consistency (43,000 >= 40,000) is verified; no derivation, simulation or physics programme is performed."
+    },
+    {
+      "constraint_id": "CON-06",
+      "kind": "AUTHORITY_BOUNDARY",
+      "provenance": [
+        "RULE:vision guardrail - decision and release require sufficient basis; owner sweep direction excludes external action"
+      ],
+      "statement": "No external action, contact, procurement or release authority exists inside the programme; such actions are owner-only."
+    }
+  ],
+  "schema_version": "stage12-constraints-v1.0"
+}

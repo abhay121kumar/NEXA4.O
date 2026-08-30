@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tests_run": 8,
+  "state_sha256": "FDCC5F980E8DE2F6B2CAAFE589E9E5A6C7CA741BD6A013B904EB9779EB81DB51",
+  "stage_verdict": "UNDERDETERMINED",
+  "next_stage_authorized": true
+}

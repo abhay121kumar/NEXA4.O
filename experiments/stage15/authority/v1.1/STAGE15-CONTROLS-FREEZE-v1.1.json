@@ -1,0 +1,10 @@
+{"schema_version":"stage15-controls-freeze-v1.1","status":"FROZEN_BEFORE_RUN","pre_freeze_test_history":{"first_negative_injection":"INVALID_NO_SOURCE_MUTATION","corrected_suite":"8/8 PASS"},"files":[
+{"path":"experiments/stage15/authority/v1.1/AUTHORITY-CONTRACT-v1.1.json","bytes":1026,"sha256":"43952193AECCF7552CCA30F75FA7DAED9951578E3B535958C1635AA62CE5102D"},
+{"path":"experiments/stage15/authority/v1.1/authority_engine_v11.py","bytes":2256,"sha256":"80A9CE741E5C8634443C1F0CD8AC7DCD065C74FD273E8B6F060DE9F32738DFBD"},
+{"path":"experiments/stage15/authority/v1.1/verify_authority_v11.py","bytes":2092,"sha256":"72539ABC28BEFEBFAD13136AADBB71E7371ED8EF9A1D6673E7A67EA2F53BECBA"},
+{"path":"experiments/stage15/authority/v1.1/test_authority_v11.py","bytes":1978,"sha256":"C99DB3B0EA7209EA49B74ECC46A7E6351BFE7BC8C68E6EEC0B44619F2E385502"},
+{"path":"experiments/stage15/authority/v1.1/run_stage15_v11.py","bytes":1930,"sha256":"1D1FF06073C7BAACE31CD25F361705B986517A6E0123C5361F676B7B62A2F489"},
+{"path":"docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md","bytes":2642,"sha256":"8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"},
+{"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","bytes":5883,"sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+{"path":"experiments/stage14/evidence/v1.1/run-v1.1/EVIDENCE-STATE-v1.1.json","bytes":16508,"sha256":"7DF9BADB27C175C30A799123232A226224C962F3456BCB45E73792AF34E01852"}
+]}

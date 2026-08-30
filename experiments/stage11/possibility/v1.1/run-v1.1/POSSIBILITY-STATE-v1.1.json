@@ -1,0 +1,183 @@
+{
+  "schema_version": "stage11-possibility-state-v1.1",
+  "stage_verdict": "UNDERDETERMINED",
+  "records": [
+    {
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "dimension_id": "D1",
+      "role": "candidate",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "derivation": {
+        "rule": "GAP_UNDETERMINED_ENTAILS_EVIDENCE_RESOLUTION_REQUIRED",
+        "antecedent_outcome": "GAP_UNDETERMINED",
+        "antecedent_trace_sha256": "531ABD97393C6B4621FE863D85C5D0721DE6A6EE2CE8E164DEB62BA16E393B9E",
+        "source_dimension": "D1"
+      },
+      "basis": {
+        "reality_assertions": [
+          "R2A-010"
+        ],
+        "capability_claims": []
+      },
+      "claims_not_made": [
+        "METHOD_IDENTIFIED",
+        "FEASIBLE",
+        "SAFE",
+        "AUTHORIZED",
+        "SELECTED"
+      ]
+    },
+    {
+      "possibility_id": "P11-D2a-CONTEXT_NO_INTERVENTION",
+      "dimension_id": "D2a",
+      "role": "context",
+      "operator": "CONTEXT_NO_INTERVENTION",
+      "derivation": {
+        "rule": "PURPOSE_ALREADY_SATISFIED_ENTAILS_CONTEXT_NO_INTERVENTION",
+        "antecedent_outcome": "PURPOSE_ALREADY_SATISFIED",
+        "antecedent_trace_sha256": "83E2C6453918FAAA36C0DE0E42E9963F84C2E42DE0095207E33D0CC0A43AC7E1",
+        "source_dimension": "D2a"
+      },
+      "basis": {
+        "reality_assertions": [
+          "R2A-001",
+          "R2A-004",
+          "R2A-005",
+          "R2A-006"
+        ],
+        "capability_claims": []
+      },
+      "claims_not_made": [
+        "METHOD_IDENTIFIED",
+        "FEASIBLE",
+        "SAFE",
+        "AUTHORIZED",
+        "SELECTED"
+      ]
+    },
+    {
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "dimension_id": "D2b",
+      "role": "candidate",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "derivation": {
+        "rule": "GAP_UNDETERMINED_ENTAILS_EVIDENCE_RESOLUTION_REQUIRED",
+        "antecedent_outcome": "GAP_UNDETERMINED",
+        "antecedent_trace_sha256": "B8E85B67565CDF071C96DEA814810403B1942AC7A1F4F4BE4C8742CA2548EF59",
+        "source_dimension": "D2b"
+      },
+      "basis": {
+        "reality_assertions": [],
+        "capability_claims": []
+      },
+      "claims_not_made": [
+        "METHOD_IDENTIFIED",
+        "FEASIBLE",
+        "SAFE",
+        "AUTHORIZED",
+        "SELECTED"
+      ]
+    },
+    {
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "dimension_id": "D3",
+      "role": "candidate",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "derivation": {
+        "rule": "GAP_UNDETERMINED_ENTAILS_EVIDENCE_RESOLUTION_REQUIRED",
+        "antecedent_outcome": "GAP_UNDETERMINED",
+        "antecedent_trace_sha256": "20007ADB58D49D8E4C58F3D1065BA1F8590B24E39A13BF1FB4543EC748D698BA",
+        "source_dimension": "D3"
+      },
+      "basis": {
+        "reality_assertions": [
+          "R2A-009",
+          "R2A-011"
+        ],
+        "capability_claims": []
+      },
+      "claims_not_made": [
+        "METHOD_IDENTIFIED",
+        "FEASIBLE",
+        "SAFE",
+        "AUTHORIZED",
+        "SELECTED"
+      ]
+    },
+    {
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "dimension_id": "D4",
+      "role": "candidate",
+      "operator": "GAP_CLOSURE_WORK_REQUIRED",
+      "derivation": {
+        "rule": "GAP_ESTABLISHED_ENTAILS_GAP_CLOSURE_WORK_REQUIRED",
+        "antecedent_outcome": "GAP_ESTABLISHED",
+        "antecedent_trace_sha256": "F07C4624EE82BBB3C6EB2D05ACFD6A5AD237C122D228D2BED50EBB9B0D6EA865",
+        "source_dimension": "D4"
+      },
+      "basis": {
+        "reality_assertions": [],
+        "capability_claims": [
+          {
+            "claim": "P5-A",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-B",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-C",
+            "evidenced": 1,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-E",
+            "evidenced": 2,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          }
+        ]
+      },
+      "claims_not_made": [
+        "METHOD_IDENTIFIED",
+        "FEASIBLE",
+        "SAFE",
+        "AUTHORIZED",
+        "SELECTED"
+      ]
+    }
+  ],
+  "record_count": 5,
+  "coverage": {
+    "no_intervention_context": true,
+    "missing_information_state": true,
+    "established_gap_work_state": true,
+    "evidence_derived_existing_solution": false,
+    "evidence_derived_non_obvious_alternative": false,
+    "evidence_derived_intervention_method": false
+  },
+  "missing_capabilities": [
+    "evidence_derived_existing_solution",
+    "evidence_derived_intervention_method",
+    "evidence_derived_non_obvious_alternative"
+  ],
+  "residual": "The admitted state identifies no evidence-derived real-world means, existing sufficient thing, or non-obvious alternative. Adding such a route would be authored/teleported output.",
+  "boundaries": [
+    "typed logical next-state classes only",
+    "no method, route, feasibility, authority, action or selection inferred",
+    "UNDERDETERMINED is a valid result, not permission to insert templates"
+  ],
+  "generated_at_utc": "2026-08-29T12:06:27.380715+00:00",
+  "controls_freeze_sha256": "AEF45953A88478496CB2C823AC42E8E2A7B6AC5236EFEA06E2CF20F7D43127D2",
+  "input_sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

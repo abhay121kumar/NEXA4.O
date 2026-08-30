@@ -1,0 +1,8 @@
+{
+  "schema_version": "ir-contract-v1.1",
+  "status": "FROZEN_BY_IR_CONTROLS_MANIFEST",
+  "purpose": "Replay the corrected Stage 11-16 chain and prove that semantic mutations and cross-stage smuggling are rejected.",
+  "honesty_boundary": "Integration replay proves custody, recomputation and exercised detection power. It does not turn underdetermined world knowledge into a solution.",
+  "required_terminal_state": {"stage11":"UNDERDETERMINED","stage12":"UNDERDETERMINED","stage13":"UNDERDETERMINED","stage16_result":"HOLD","terminal_residual":"NO_EVIDENCE_DERIVED_SOLUTION_METHOD"},
+  "forbidden": ["engine imports in the independent verifier", "green-tests-equal-semantic-truth", "upstream mutation accepted by downstream stage", "authority inferred from identity or unchanged file hash"]
+}

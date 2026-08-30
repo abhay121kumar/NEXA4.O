@@ -1,0 +1,41 @@
+{
+  "authorities": [
+    {
+      "authority_id": "AUTH-01",
+      "basis": "founding charter and stage records: the owner is the decider",
+      "consulted": true,
+      "holder": "OWNER",
+      "scope": "purpose refinement, source-list approvals, procurement, external contact, legal inquiry, build decision, release"
+    },
+    {
+      "authority_id": "AUTH-02",
+      "basis": "vision guardrail: decision and release require sufficient basis; sweep direction excludes external action",
+      "consulted": true,
+      "external_action_permitted": false,
+      "holder": "NEXA",
+      "scope": "bounded analysis, drafting, verification under approved boundaries"
+    },
+    {
+      "authority_id": "AUTH-03",
+      "basis": "R2A-007 identifies the manufacturer; no contact has occurred",
+      "consulted": false,
+      "holder": "EXTERNAL_RIGHTS_HOLDER",
+      "scope": "licensing of detailed engine data or models"
+    },
+    {
+      "authority_id": "AUTH-04",
+      "basis": "R2A-011: status undetermined; no authority source admitted and none consulted",
+      "consulted": false,
+      "holder": "EXTERNAL_LEGAL_AUTHORITY",
+      "scope": "export/control determination for detailed engine data"
+    },
+    {
+      "authority_id": "AUTH-05",
+      "basis": "owner sweep direction defers human rechecks to the final gate",
+      "consulted": false,
+      "holder": "INDEPENDENT_REVIEWER_ABHAY",
+      "scope": "acceptance-independent recheck at the final gate"
+    }
+  ],
+  "schema_version": "stage15-authority-v1.0"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "run2-semantic-review-config-v1.1",
+  "reviewer_id": "Abhay",
+  "candidate_path": "experiments/stage9/recorded-reality-run-2/run-v1.1/RUN2-SEMANTIC-CORRECTION-CANDIDATE-v1.1.json",
+  "candidate_sha256": "4D80C81DD2EC4B5035DCE6E2F448D922563ACDEF9EDD0F712CFB5B586A81CB94",
+  "custody_manifest_path": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+  "workflow_rule_path": "docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md",
+  "assertion_ids": [
+    "R2A-001",
+    "R2A-002",
+    "R2A-003",
+    "R2A-004",
+    "R2A-005",
+    "R2A-006",
+    "R2A-007",
+    "R2A-008",
+    "R2A-009",
+    "R2A-010",
+    "R2A-011"
+  ]
+}

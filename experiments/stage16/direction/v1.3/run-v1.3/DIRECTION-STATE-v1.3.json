@@ -1,0 +1,143 @@
+{
+  "schema_version": "stage16-direction-state-v1.3",
+  "stage_verdict": "DEMONSTRATED",
+  "overall_result": "HOLD",
+  "routes": [
+    {
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_CANNOT_BE_DETERMINATE"
+      ]
+    },
+    {
+      "possibility_id": "P11-D2a-CONTEXT_NO_INTERVENTION",
+      "state": "NO_INTERVENTION_CONTEXT",
+      "gates": [],
+      "effects": []
+    },
+    {
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_LACKS_BASIS"
+      ]
+    },
+    {
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_CANNOT_BE_DETERMINATE"
+      ]
+    },
+    {
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "CAPABILITY_RESULT_NOT_ESTABLISHED",
+        "NO_INTERVENTION_METHOD_AVAILABLE"
+      ]
+    }
+  ],
+  "information_requests": [
+    {
+      "dimension_id": "D1",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    },
+    {
+      "dimension_id": "D2b",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    },
+    {
+      "dimension_id": "D3",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    }
+  ],
+  "terminal_residual_code": "NO_EVIDENCE_DERIVED_SOLUTION_METHOD",
+  "non_claims": [
+    "NO_RECOMMENDATION_OR_RANKING",
+    "NO_PROGRAMME_GATE_AUTHORITY_AS_ROUTE_AUTHORITY",
+    "NO_DECISION_INFERRED_FROM_AUTHORITY"
+  ],
+  "generated_at_utc": "2026-08-29T17:30:03.299527+00:00",
+  "controls_freeze_sha256": "1092A14C3C0EB77EB4715B191416C11B6D1D3E15C6967FFC35D561F6AC417CDD",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "stage10-run-start-receipt-v1.1",
+  "run_start_utc": "2026-08-29T10:31:14.477312Z",
+  "authorization": "owner authorization of 29 August 2026: AUTHORIZE STAGE 10 EXECUTION (frozen v1.1 route only)",
+  "controls_freeze_path": "experiments/stage10/gap/v1.1/STAGE10-CONTROLS-FREEZE-v1.1.json",
+  "controls_freeze_file_sha256": "78A2D8C047C21CCD59B8E43FAB287261E0A443FC09FEF89F48E3D0D0DABA9941",
+  "controls_freeze_aggregate_sha256": "D9C9D355F1360D18AD75078FD78AF891ACE24E72CB099FA95ADA389B17B709CA",
+  "frozen_controls_verified": 3,
+  "contract_inputs_verified": 6,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 20 tests in 0.001s",
+    "status": "OK"
+  },
+  "runner_sha256": "269C37A78D6A93298183143E049B299D894675B0BD139CE9940CB6DD0A0A0BDF",
+  "inputs": {
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    },
+    "capability_reality_v06": {
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "bytes": 5745,
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    },
+    "purpose_state": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+      "bytes": 3756,
+      "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"
+    },
+    "owner_clarification_001": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-001.json",
+      "bytes": 3216,
+      "sha256": "BEA3B91A547A1A965834E2B0CECE64026CD21A3BBABBB894481F5C8D2BC42FDD"
+    },
+    "product_test_case_split_002": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-002.json",
+      "bytes": 2308,
+      "sha256": "DF6D4FF2A267B5B22C623A3695EEA3B7CBFFA52393D7B6670AB55FEAD2EB3262"
+    },
+    "stage9_promotion_manifest": {
+      "path": "experiments/stage9/recorded-reality/STAGE-9-PROMOTION-MANIFEST-v1.0.json",
+      "bytes": 4018,
+      "sha256": "824DA32AE9597D9591DD73FF65307D2E34D4546AF4D1C2D36B0AAB38944326FA"
+    }
+  }
+}

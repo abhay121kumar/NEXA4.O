@@ -1,0 +1,45 @@
+{
+  "schema_version": "stage16-direction-contract-v1.0",
+  "status": "FROZEN_BEFORE_DIRECTION_RUN",
+  "authority": "OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md; Stage 15 closed DEMONSTRATED per STAGE-15-AUTHORITY-CLOSURE-2026-08-29.md",
+  "bounded_question": "Can what-should-happen-next - or exactly why it cannot proceed - be determined from the governed state alone, without collapsing a possibility into a decision or a decision into an action, such that the selection is reproducible, alternatives and trade-offs stay visible, and removal of required evidence or authority changes the result to HOLD?",
+  "audit_correction": "Checkpoint 9: the sweep's determine_direction never read the authority register (empty authority produced identical results) and its HOLD was driven by developer-typed booleans. Here the route state is a pure function of the promoted evidence grades, authority coverage and derived consequences; there is no free input; authority alterations provably change the result; every gate is named and typed.",
+  "inputs": {
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "evidence_state": {
+      "path": "experiments/stage14/evidence/v1.0/run-v1.0/EVIDENCE-STATE-v1.0.json",
+      "bytes": 42858,
+      "sha256": "AAED4AC8137B959A07AADF1778F0BDD60821A33A2DEC28319C2137676EDBF966",
+      "promotion_authority": "STAGE-14-EVIDENCE-CLOSURE-2026-08-29.md"
+    },
+    "authority_state": {
+      "path": "experiments/stage15/authority/v1.0/run-v1.0/AUTHORITY-STATE-v1.0.json",
+      "bytes": 8779,
+      "sha256": "93F850368DD0CA27FDBB0D6A2476A1B23CEB62A93A3123D238545FA424DC43B5",
+      "promotion_authority": "STAGE-15-AUTHORITY-CLOSURE-2026-08-29.md"
+    },
+    "consequence_state": {
+      "path": "experiments/stage13/consequence/v1.0/run-v1.0/CONSEQUENCE-STATE-v1.0.json",
+      "bytes": 24951,
+      "sha256": "890F3D20958980D771454087532A0A9D80D8CF6D2567C16C1455F129C361A2EB",
+      "promotion_authority": "STAGE-13-CONSEQUENCE-CLOSURE-2026-08-29.md"
+    }
+  },
+  "proceed_rule": "a route proceeds only when its evidence grade is ESTABLISHED_BASIS and every required action class carries AUTHORITY_PRESENT_DECISION_RECORDED; otherwise the route holds with named gates",
+  "boundaries": [
+    "no real-world execution; a direction is not an action and no route becomes true",
+    "a possibility never collapses into a decision, nor a decision into an action",
+    "the nothing-needs-changing context is preserved as context, never a proceed candidate",
+    "information requests derive from undetermined claims of information routes, never authored"
+  ],
+  "run_preconditions": [
+    "all frozen controls reverified against STAGE16-CONTROLS-FREEZE-v1.0.json, fail closed",
+    "all four contract inputs reverified (bytes + SHA-256), fail closed",
+    "detection suite passes in the frozen state before the run",
+    "independent recomputation must match exactly"
+  ]
+}

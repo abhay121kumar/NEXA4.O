@@ -1,0 +1,147 @@
+{
+  "schema_version": "stage16-direction-state-v1.1",
+  "stage_verdict": "DEMONSTRATED",
+  "overall_result": "HOLD",
+  "routes": [
+    {
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_CANNOT_BE_DETERMINATE"
+      ]
+    },
+    {
+      "possibility_id": "P11-D2a-CONTEXT_NO_INTERVENTION",
+      "state": "NO_INTERVENTION_CONTEXT",
+      "gates": [],
+      "effects": []
+    },
+    {
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_LACKS_BASIS"
+      ]
+    },
+    {
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "NO_INTERVENTION_METHOD_AVAILABLE",
+        "ROUTE_CANNOT_BE_DETERMINATE",
+        "ROUTE_CANNOT_BE_DETERMINATE"
+      ]
+    },
+    {
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "state": "HOLD",
+      "gates": [
+        {
+          "type": "EVIDENCE_UNDETERMINED",
+          "observed": "UNDETERMINED"
+        },
+        {
+          "type": "METHOD_NOT_IDENTIFIED",
+          "observed": "NOT_IDENTIFIED"
+        },
+        {
+          "type": "AUTHORITY_NOT_EVALUABLE",
+          "observed": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED"
+        },
+        {
+          "type": "DECISION_NOT_RECORDED",
+          "observed": "NO_DECISION_RECORDED"
+        }
+      ],
+      "effects": [
+        "CAPABILITY_RESULT_NOT_ESTABLISHED",
+        "CAPABILITY_RESULT_NOT_ESTABLISHED",
+        "CAPABILITY_RESULT_NOT_ESTABLISHED",
+        "CAPABILITY_RESULT_NOT_ESTABLISHED",
+        "NO_INTERVENTION_METHOD_AVAILABLE"
+      ]
+    }
+  ],
+  "information_requests": [
+    {
+      "dimension_id": "D1",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    },
+    {
+      "dimension_id": "D2b",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    },
+    {
+      "dimension_id": "D3",
+      "type": "RESOLVE_PROMOTED_UNDETERMINED_STATE"
+    }
+  ],
+  "terminal_residual": "NO_EVIDENCE_DERIVED_SOLUTION_METHOD",
+  "boundaries": [
+    "no recommendation or ranking",
+    "HOLD is computed from proof states",
+    "final-gate ownership does not satisfy route authority or decision"
+  ],
+  "generated_at_utc": "2026-08-29T12:17:54.707568+00:00",
+  "controls_freeze_sha256": "CB72586982A4AA53925666843B643BB867F8F40091EEFBBE1F2772778F4716E1",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "stage15-authority-state-v1.3",
+  "stage_verdict": "DEMONSTRATED",
+  "authority_records": [
+    {
+      "authority_id": "A15-PROGRAMME-TERMINAL-GATE",
+      "holder_role": "OWNER",
+      "role": "PROGRAMME_TERMINAL_DECISION_HOLDER",
+      "status": "DECISION_REQUIRED_NOT_YET_RECORDED",
+      "scope": [
+        "POST_IR_C_PROGRAMME_CHOICE"
+      ],
+      "time_boundary": "AFTER_IR_C_RESULT_RECORDED",
+      "derivation": {
+        "quote": "The current foundation programme stops after `IR-C` has run and its result is recorded\u00e2\u20ac\u201dwhether it passes, fails or remains underdetermined. The owner then makes one explicit decision: build the bounded product slice, perform one named revision, defer, or stop.",
+        "quote_sha256": "9EA63F8E7D4F2B5A118A57E708469840C8AB9CE13060192DE52825FA17A0393C",
+        "captured_options": [
+          "BUILD_BOUNDED_PRODUCT_SLICE",
+          "ONE_NAMED_REVISION",
+          "DEFER",
+          "STOP"
+        ],
+        "rule": "EXACT_POST_IR_C_OWNER_DECISION"
+      }
+    },
+    {
+      "authority_id": "A15-P2R10-SEPARATE-AUTHORIZATION",
+      "holder_role": "NOT_ESTABLISHED",
+      "role": "P2R10_AUTHORIZER_NOT_ESTABLISHED",
+      "status": "REQUIRED_NOT_GRANTED",
+      "scope": [],
+      "time_boundary": "NOT_APPLICABLE",
+      "derivation": {
+        "quote": "P2R-10 requires separate authorization because acting on reality introduces a new safety and responsibility boundary.",
+        "quote_sha256": "D1BE2D28CC99F59F6D03C52CF1E2138D43E4DB4C6A302C6CACAD5B2E2A83A82E",
+        "captured_boundary": [
+          "SAFETY",
+          "RESPONSIBILITY"
+        ],
+        "rule": "EXACT_P2R10_SEPARATE_AUTHORIZATION_REQUIRED"
+      }
+    }
+  ],
+  "record_count": 2,
+  "per_possibility_coverage": [
+    {
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "operator": "GAP_CLOSURE_WORK_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    }
+  ],
+  "non_claims": [
+    "IDENTITY_IS_NOT_AUTHORITY",
+    "PROGRAMME_GATE_AUTHORITY_IS_NOT_ROUTE_ACTION_AUTHORITY",
+    "NO_P2R10_AUTHORIZATION_GRANTED"
+  ],
+  "generated_at_utc": "2026-08-29T17:30:02.920347+00:00",
+  "controls_freeze_sha256": "430F2B6B7599A2CF2C171EB01C979C9D394FC36D3506232D0A0581ECAF431DBC",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

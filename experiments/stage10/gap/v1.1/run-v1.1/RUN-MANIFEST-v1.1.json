@@ -1,0 +1,21 @@
+{
+  "schema_version": "stage10-run-manifest-v1.1",
+  "completed_utc": "2026-08-29T10:31:14.507236Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "path": "experiments/stage10/gap/v1.1/run-v1.1/RUN-START-RECEIPT-v1.1.json",
+    "sha256": "86ABECF99BF7BC7CB764A40B32D3FF20302D08789754B894A47EA90889E33FB4"
+  },
+  "gap_state": {
+    "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+    "bytes": 4969,
+    "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"
+  },
+  "outcome_counts": {
+    "GAP_UNDETERMINED": 3,
+    "PURPOSE_ALREADY_SATISFIED": 1,
+    "GAP_ESTABLISHED": 1
+  },
+  "stage10_closed": false,
+  "downstream_authorized": false
+}

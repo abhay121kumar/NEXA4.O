@@ -1,0 +1,107 @@
+{
+  "possibilities": [
+    {
+      "addresses_gap_dimensions": [
+        "D2"
+      ],
+      "basis_assertions": [
+        "R2A-001",
+        "R2A-004",
+        "R2A-005"
+      ],
+      "description": "Dimension D2 is already satisfied: the purpose subject's engine identity (F135 family; F135-PW-100 for the A-variant) is established by record. Nothing needs changing there.",
+      "possibility_id": "POS-00",
+      "solve_class": "NO_CHANGE",
+      "status": "PROPOSED",
+      "title": "No action on subject identity"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D1"
+      ],
+      "basis_assertions": [
+        "R2A-010",
+        "R2A-011"
+      ],
+      "description": "An existing virtual engine model may exist outside the admitted corpus; locating or licensing one would close D1 without new creation. Existence and terms are unknown, and the legal status of detailed data is undetermined.",
+      "possibility_id": "POS-01",
+      "solve_class": "BUY_OR_LICENSE",
+      "status": "PROPOSED",
+      "title": "Locate or license an existing model"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D1",
+        "D3"
+      ],
+      "basis_assertions": [
+        "R2A-007",
+        "R2A-011"
+      ],
+      "description": "Engage the manufacturer or rights holder for licensed data or a licensed model. External contact and legal determination are owner-only actions.",
+      "possibility_id": "POS-02",
+      "solve_class": "COMMISSION",
+      "status": "PROPOSED",
+      "title": "Owner-initiated rights-holder engagement"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D1"
+      ],
+      "basis_assertions": [
+        "R2A-001",
+        "R2A-003",
+        "R2A-005",
+        "R2A-006",
+        "R2A-008",
+        "R2A-009"
+      ],
+      "description": "Build a variant-faithful model bounded to lawful public record: recorded identity, published thrust figures and family structure, with internals explicitly labeled generic. Cannot reach design-grade physics or manufacturability without data the corpus lacks.",
+      "possibility_id": "POS-03",
+      "solve_class": "CREATE_BOUNDED",
+      "status": "PROPOSED",
+      "title": "Build a public-boundary model"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D1"
+      ],
+      "basis_assertions": [
+        "R2A-010"
+      ],
+      "description": "A generic (non-subject-specific) turbofan model would demonstrate visual completeness and motion but abandons the subject named by the purpose; it requires an explicit purpose change.",
+      "possibility_id": "POS-04",
+      "solve_class": "CREATE_GENERIC",
+      "status": "PROPOSED",
+      "title": "Build a generic educational turbofan model"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D3"
+      ],
+      "basis_assertions": [
+        "R2A-009",
+        "R2A-011"
+      ],
+      "description": "The owner refines the unresolved 'full working' scope to what lawful public evidence supports, converting D3's undetermined dependency into an explicit bounded target.",
+      "possibility_id": "POS-05",
+      "solve_class": "REFINE_PURPOSE",
+      "status": "PROPOSED",
+      "title": "Owner refines the meaning of full working"
+    },
+    {
+      "addresses_gap_dimensions": [
+        "D4"
+      ],
+      "basis_assertions": [
+        "R2A-010"
+      ],
+      "description": "Build NEXA's inspect/ask/modify/assess/explain behaviours (D4) on the existing research foundations; independent of engine-data availability.",
+      "possibility_id": "POS-06",
+      "solve_class": "CREATE_PRODUCT_CAPABILITY",
+      "status": "PROPOSED",
+      "title": "Build the Point-5 distinctive behaviours"
+    }
+  ],
+  "schema_version": "stage11-possibilities-v1.0"
+}

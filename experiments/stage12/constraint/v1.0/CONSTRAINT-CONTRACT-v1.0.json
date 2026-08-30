@@ -1,0 +1,100 @@
+{
+  "schema_version": "stage12-constraint-contract-v1.0",
+  "status": "FROZEN_BEFORE_CONSTRAINT_RUN",
+  "authority": "OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md; Stage 11 closed DEMONSTRATED per STAGE-11-POSSIBILITY-CLOSURE-2026-08-29.md",
+  "bounded_question": "Can standing purposes and constraints be preserved with machine-verified provenance, applied to each promoted possibility, with every quantitative claim bound to typed source atoms under formula custody - such that constraints survive later preferences, invalid relations fail visibly, and applicability and uncertainty remain attached to every quantitative result?",
+  "audit_correction": "Checkpoint 5: the sweep accepted relations over numbers typed into its own register (999999 >= 1) with no custody. Here a relation operand is structurally only an (assertion_id, role) atom reference; literal operands are refused; units are normalized through a declared map; every relation carries dimension, assumptions, applicability and a named negative verification case; every constraint's provenance is machine-verified against the promoted records or a hash-bound governance document.",
+  "inputs": {
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    },
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317",
+      "promotion_authority": "STAGE-11-POSSIBILITY-CLOSURE-2026-08-29.md"
+    },
+    "capability_reality_v06": {
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "bytes": 5745,
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    }
+  },
+  "standing_constraints": [
+    {
+      "constraint_id": "CON-EVIDENCE-BOUNDARY",
+      "statement": "No route may claim design-grade fidelity: the semantic presence of design-grade data is undetermined in the admitted corpus, so any created or used artifact is bounded to the admitted lawful public evidence.",
+      "provenance": {"type": "reality_verdict", "assertion_id": "R2A-009", "required_verdict": "UNDETERMINED_SEMANTIC_PRESENCE"},
+      "applies_to_kinds": ["CREATE_WITHIN_ADMITTED_BOUNDARY", "USE_EXISTING_IF_FOUND", "BUILD_UNDEMONSTRATED_CAPABILITY"]
+    },
+    {
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "No route may assume detailed data is lawfully obtainable or prohibited: legal/export access status is undetermined because the admitted corpus contains no access-status authority.",
+      "provenance": {"type": "reality_verdict", "assertion_id": "R2A-011", "required_verdict": "LEGAL_ACCESS_STATUS_UNDETERMINED"},
+      "applies_to_kinds": ["OWNER_INITIATED_DETERMINATION_WITH_HOLDER", "OBTAIN_MISSING_INFORMATION", "CREATE_WITHIN_ADMITTED_BOUNDARY"]
+    },
+    {
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "No route may assume the desired deliverable does or does not already exist: its existence is undetermined, so use-existing routes are conditional on determination and creation routes risk duplicating an existing sufficient thing.",
+      "provenance": {"type": "reality_verdict", "assertion_id": "R2A-010", "required_verdict": "UNDETERMINED_SEMANTIC_PRESENCE"},
+      "applies_to_kinds": ["USE_EXISTING_IF_FOUND", "CREATE_WITHIN_ADMITTED_BOUNDARY", "OBTAIN_MISSING_INFORMATION"]
+    },
+    {
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "No information-resolution route may acquire anything new without the owner's explicit prior approval of an exact source list; determination methods are proposals only.",
+      "provenance": {"type": "governance_document", "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-OWNER-APPROVAL-2026-08-23.md", "sha256": "9919F544E95EB5E4EC7FC107D0F50B4C1C6C07D01338176FBB03EB62CC418279"},
+      "applies_to_kinds": ["OBTAIN_MISSING_INFORMATION", "OWNER_INITIATED_DETERMINATION_WITH_HOLDER", "USE_EXISTING_IF_FOUND"]
+    },
+    {
+      "constraint_id": "CON-CAPABILITY-BOUNDARY",
+      "statement": "Any capability build is bounded to the independently accepted token record: the undemonstrated behaviours are exactly those graded undemonstrated, and no build claim may exceed that accepted record without new accepted evidence.",
+      "provenance": {"type": "capability_grade", "claims": ["P5-A", "P5-B", "P5-C", "P5-E"], "required_status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"},
+      "applies_to_kinds": ["BUILD_UNDEMONSTRATED_CAPABILITY"]
+    },
+    {
+      "constraint_id": "CON-PURPOSE-REMAINS-OWNER",
+      "statement": "Any purpose refinement is the human's act alone: no machine route may narrow, broaden or re-scope the purpose element; refine-purpose possibilities are requests to the human, never automatic edits.",
+      "provenance": {"type": "governance_document", "path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md", "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"},
+      "applies_to_kinds": ["REFINE_PURPOSE"]
+    }
+  ],
+  "quantitative_relations": [
+    {
+      "relation_id": "QR-THRUST-MAGNITUDE-CONSISTENCY",
+      "comparator": ">=",
+      "left": {"assertion_id": "R2A-003", "role": "value"},
+      "left_unit_role": "unit",
+      "right": {"assertion_id": "R2A-008", "role": "value"},
+      "right_unit_role": "unit",
+      "custody": {
+        "dimension": "force (thrust class)",
+        "unit_normalization": {"pounds": "lbf", "lbs.": "lbf"},
+        "assumptions": [
+          "both atoms state thrust-class magnitudes for the same engine family",
+          "the right side carries the source comparator 'more than', i.e. it is a stated lower bound"
+        ],
+        "applicability": [
+          "MAGNITUDE_CONSISTENCY_OF_TWO_SOURCE_CLAIMS_ONLY",
+          "left scope is the specific aircraft-variant installation; right scope is a family-level manufacturer statement",
+          "NOT_A_PHYSICS_EVALUATION_DERIVATION_OR_SIMULATION",
+          "no measurement uncertainty is stated by either source; the check is exact on the quoted integers"
+        ],
+        "negative_verification_case": "swapping the comparator to <= must yield INCONSISTENT and fail the run"
+      }
+    }
+  ],
+  "boundaries": [
+    "constraints carry machine-verified provenance; none is accepted from plausibility",
+    "no literal numeric operand may appear in any relation; values bind to typed source atoms",
+    "no consequence completeness, authority decision or direction selection",
+    "a preference cannot drop, weaken or override a standing constraint"
+  ],
+  "run_preconditions": [
+    "all frozen controls reverified against STAGE12-CONTROLS-FREEZE-v1.0.json, fail closed",
+    "all three contract inputs reverified (bytes + SHA-256), fail closed",
+    "detection suite passes in the frozen state before the run",
+    "independent recomputation by the separate verifier must match exactly"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "stage13-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T11:11:47.433305Z",
+  "authorization": "owner standing rule v2 (automatic sequential execution with stage boundaries)",
+  "controls_freeze_file_sha256": "8B7F4F107C8ACBECAA2871D20E73C6DA3B1B952E86EDC0FFACB9CD84211B67C2",
+  "controls_freeze_aggregate_sha256": "9DBE72A477DDAF91D8C3B8D4A1325CC32EEA772148BAB0CDD15A91D7DD89D027",
+  "frozen_controls_verified": 5,
+  "contract_inputs_verified": 3,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 14 tests in 0.002s",
+    "status": "OK"
+  },
+  "inputs": {
+    "possibility_register": {
+      "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+      "bytes": 14051,
+      "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+    },
+    "constraint_state": {
+      "path": "experiments/stage12/constraint/v1.0/run-v1.0/CONSTRAINT-STATE-v1.0.json",
+      "bytes": 8187,
+      "sha256": "59A6824E934ED14D9C8C618A852F5D7224EF13628F9F5A3A11E7F308C9B71042"
+    },
+    "gap_state_v11": {
+      "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+      "bytes": 4969,
+      "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"
+    }
+  }
+}

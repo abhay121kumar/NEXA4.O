@@ -1,0 +1,53 @@
+{
+  "schema_version": "ir-result-v1.2",
+  "completed_utc": "2026-08-29T17:24:53.637938+00:00",
+  "status": "PASS",
+  "independent_checks": [
+    {
+      "name": "Stage11 complete semantic recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "Stage12 complete semantic recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "Stage13 complete semantic recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "Stage14 complete semantic recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "Stage15 exact authority recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "Stage16 complete semantic recomputation",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "terminal HOLD",
+      "result": "PASS",
+      "failures": []
+    },
+    {
+      "name": "terminal residual exact",
+      "result": "PASS",
+      "failures": []
+    }
+  ],
+  "cross_stage_tests": 8,
+  "terminal_state": {
+    "result": "HOLD",
+    "residual": "NO_EVIDENCE_DERIVED_SOLUTION_METHOD"
+  },
+  "non_claim": "INTEGRATION_PASS_DOES_NOT_PROVE_A_SOLUTION_EXISTS"
+}

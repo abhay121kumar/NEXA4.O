@@ -1,0 +1,92 @@
+{
+  "contract_sha256": "910FF232789C21C1AAA283B90663F72CB2C6A0B547FBA7A3FE7BBEE170AA94D5",
+  "controls_freeze_sha256": "E403660E632D2919C26D9B4E9ED979BD7CF4C9AB2C815D65EBE1906B446B6DAA",
+  "outcome_counts": {
+    "GAP_ESTABLISHED": 2,
+    "GAP_UNDETERMINED": 1,
+    "PURPOSE_ALREADY_SATISFIED": 1
+  },
+  "results": {
+    "D1": {
+      "outcome": "GAP_ESTABLISHED",
+      "purpose_element": "purpose_state.desired_reality: a virtual computer-based full working design model of the purpose subject exists and can be viewed",
+      "reason": "no such model is recorded in any admitted evidence, and the owner's own 243-file research scope contains no model artifact",
+      "scope": "within the admitted evidence boundary only",
+      "title": "desired deliverable exists and can be viewed",
+      "trace": {
+        "capability_claims": [],
+        "reality_assertions": [
+          "R2A-010"
+        ]
+      }
+    },
+    "D2": {
+      "outcome": "PURPOSE_ALREADY_SATISFIED",
+      "purpose_element": "clarification 001 unresolved item: intended engine identity, version, configuration",
+      "reason": "desired condition is supported by recorded reality",
+      "title": "purpose subject identity resolvable from public record",
+      "trace": {
+        "capability_claims": [],
+        "reality_assertions": [
+          "R2A-001",
+          "R2A-004",
+          "R2A-005",
+          "R2A-006"
+        ]
+      }
+    },
+    "D3": {
+      "outcome": "GAP_UNDETERMINED",
+      "purpose_element": "clarification 001: full working includes physics simulation and manufacturability, which require design-grade data",
+      "reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: absent from the approved corpus and its legal/access status is undetermined by frozen design",
+      "title": "design-grade data available for a full working model",
+      "trace": {
+        "capability_claims": [],
+        "reality_assertions": [
+          "R2A-009",
+          "R2A-011"
+        ]
+      }
+    },
+    "D4": {
+      "outcome": "GAP_ESTABLISHED",
+      "purpose_element": "clarification 002: Point 5 is NEXA product behaviour (inspect, ask, modify, assess, explain effects)",
+      "reason": "distinctive behaviours undemonstrated: P5-A, P5-B, P5-C, P5-E",
+      "scope": "against the independently accepted capability record",
+      "title": "NEXA Point-5 distinctive behaviours",
+      "trace": {
+        "capability_claims": [
+          {
+            "claim": "P5-A",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-B",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-C",
+            "evidenced": 1,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-E",
+            "evidenced": 2,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          }
+        ],
+        "reality_assertions": []
+      }
+    }
+  },
+  "run_started_at_utc": "2026-08-23T18:03:15.456293Z",
+  "schema_version": "stage10-gap-state-v1.0",
+  "stage11_authorized_by": "owner sweep direction 2026-08-23",
+  "status": "GAP_RUN_COMPLETE_INDEPENDENT_RECHECK_DEFERRED_TO_FINAL_GATE"
+}

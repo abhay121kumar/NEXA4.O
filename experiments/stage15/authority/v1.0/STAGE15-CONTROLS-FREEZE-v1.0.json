@@ -1,0 +1,54 @@
+{
+  "schema_version": "stage15-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_AUTHORITY_RUN",
+  "freeze_created_at_utc": "2026-08-29T11:22:59.562456Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage15/authority/v1.0/authority_engine_v10.py",
+      "bytes": 11394,
+      "sha256": "A48D7BDA02A3260A7745E5747FBAEB05CA21A8A456DB1D4DDE6EA1560F706C14"
+    },
+    {
+      "path": "experiments/stage15/authority/v1.0/verify_authority_v10.py",
+      "bytes": 5092,
+      "sha256": "3B692E8C35A949860803FF9BAAC14010D77367F2207D8FD636E34CDA26F9ABD2"
+    },
+    {
+      "path": "experiments/stage15/authority/v1.0/test_authority_engine_v10.py",
+      "bytes": 12000,
+      "sha256": "B8CE64B1D6E508DA0F852538EAC66354473776CFB071122AFF80CDBB9DB2EA46"
+    },
+    {
+      "path": "experiments/stage15/authority/v1.0/AUTHORITY-CONTRACT-v1.0.json",
+      "bytes": 7078,
+      "sha256": "8C152A89EED229B3F92EC846C97C880A73E929CEE1266896792DEF84EF27E37D"
+    },
+    {
+      "path": "experiments/stage15/authority/v1.0/run_stage15_v10.py",
+      "bytes": 6509,
+      "sha256": "0B863752934846FD038D9CADBAA15A1787552FDCCEE51B792E7CCF6CDED8C36C"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "317ECF10B7FD7AB7C6A562A365ED41121F1F659FB07F007397DF2ADBCFDB961A",
+  "detection_power": {
+    "suite": "test_authority_engine_v10.py",
+    "tests_run": 20,
+    "tests_passed": 20,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "faults": [
+        "F1 incomplete rows accepted (3 red)",
+        "F2 identity grants authority (1 red)",
+        "F3 system external class allowed (1 red)",
+        "F4 validity window ignored (2 red)",
+        "F5 hollow verifier (1 red)"
+      ],
+      "note": "a first fault-injection attempt was INVALID (flat scratch copy broke repo-root resolution, every test errored identically); it was discarded and rerun at correct directory depth with a clean-copy green control"
+    }
+  },
+  "stage15_run_authorized": "per OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md"
+}

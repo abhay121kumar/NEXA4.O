@@ -1,0 +1,12 @@
+{
+  "schema_version": "stage11-controls-freeze-v1.1",
+  "status": "FROZEN_BEFORE_RUN",
+  "files": [
+    {"path":"experiments/stage11/possibility/v1.1/POSSIBILITY-CONTRACT-v1.1.json","bytes":1191,"sha256":"149308B2D0FC8A32357A4ABE627A954BC040FC9B6E3BFB52ADD9E9405CCDB4CC"},
+    {"path":"experiments/stage11/possibility/v1.1/possibility_engine_v11.py","bytes":3801,"sha256":"E22FFF3BFE1BB7D382EC34A02D6BCCF97399DBCA1EE4B85C54E6642AAB4B3734"},
+    {"path":"experiments/stage11/possibility/v1.1/verify_possibility_v11.py","bytes":2693,"sha256":"6C57B6859A2F84ADFB77D7413F463E3FCC26808083517A77BE0BBB9415B4B052"},
+    {"path":"experiments/stage11/possibility/v1.1/test_possibility_v11.py","bytes":2444,"sha256":"009BE680AD5136D87E39A40C013AAE4215A21CBEACCCE1896EEAF86F90A07297"},
+    {"path":"experiments/stage11/possibility/v1.1/run_stage11_v11.py","bytes":2358,"sha256":"B915F22BF06082831843A6E8D8F48587BFD82BFA433681E9E267B0042E7595B0"},
+    {"path":"experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json","bytes":4969,"sha256":"C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"}
+  ]
+}

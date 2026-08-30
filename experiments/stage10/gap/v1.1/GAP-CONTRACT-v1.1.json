@@ -1,0 +1,98 @@
+{
+  "schema_version": "stage10-gap-contract-v1.1",
+  "status": "FROZEN_BEFORE_GAP_RUN",
+  "supersedes": "experiments/stage10/gap/GAP-CONTRACT-v1.0.json (INVALIDATED by AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23)",
+  "audit_corrections": {
+    "correction_1": "No recorded-reality dimension can produce GAP_ESTABLISHED. Bounded non-find and undetermined reality map only to GAP_UNDETERMINED(reason). The v1.0 gap_if_absent field is forbidden and refused by the engine.",
+    "correction_2": "Engine-family identity (D2a, DESIRED_CONDITION_VS_RECORDED_REALITY) and variant/version/configuration identity (D2b, PURPOSE_ELEMENT_RESOLUTION) are separate dimensions with independently computed outcomes."
+  },
+  "bounded_question": "Given the approved Stage-8 purpose and only the promoted Run-2 typed recorded-reality result plus the independently accepted capability record, does a meaningful gap exist per declared dimension between what the owner wants true and what is sufficiently established as already true - with every result traced, evidence-bounded, undetermined reality never converted into an established gap, and the engine free to conclude that nothing needs changing?",
+  "reality_verdict_vocabulary": {
+    "supported": "SUPPORTED_AS_SOURCE_LITERAL",
+    "undetermined": [
+      "UNDETERMINED_SEMANTIC_PRESENCE",
+      "LEGAL_ACCESS_STATUS_UNDETERMINED"
+    ],
+    "note": "Any other verdict value is fail-closed UNRECOGNIZED_STATUS and yields GAP_UNDETERMINED; the superseded RUN2-ASSERTIONS-v1.0.json vocabulary is deliberately not accepted."
+  },
+  "dimensions": [
+    {
+      "dimension_id": "D1",
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "title": "desired deliverable exists and can be viewed",
+      "purpose_element": "purpose_state.desired_reality: a virtual computer-based full working design model of the purpose subject exists and can be viewed",
+      "undetermined_if_undetermined": ["R2A-010"],
+      "undetermined_reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus"
+    },
+    {
+      "dimension_id": "D2a",
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "title": "purpose-subject engine-family identity resolvable from public record",
+      "purpose_element": "clarification 001: which engine powers the named aircraft (family level)",
+      "satisfied_if_supported": ["R2A-001", "R2A-004", "R2A-005", "R2A-006"]
+    },
+    {
+      "dimension_id": "D2b",
+      "kind": "PURPOSE_ELEMENT_RESOLUTION",
+      "title": "purpose-subject variant, version and configuration identity",
+      "purpose_element": "clarification 001 unresolved item: intended engine version and configuration; the purpose expression names the aircraft family only, and GAO records three aircraft variants sharing the same basic engine design",
+      "resolution_assertions": [],
+      "unresolved_reason": "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution"
+    },
+    {
+      "dimension_id": "D3",
+      "kind": "DESIRED_CONDITION_VS_RECORDED_REALITY",
+      "title": "design-grade data available for a full working model",
+      "purpose_element": "clarification 001: full working includes physics simulation and manufacturability, which require design-grade data",
+      "undetermined_if_undetermined": ["R2A-009", "R2A-011"],
+      "undetermined_reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design"
+    },
+    {
+      "dimension_id": "D4",
+      "kind": "CAPABILITY_VS_REQUIRED_BEHAVIOUR",
+      "title": "NEXA Point-5 distinctive behaviours",
+      "purpose_element": "clarification 002: Point 5 is NEXA product behaviour (inspect, ask, modify, assess, explain effects)",
+      "capability_claims": ["P5-A", "P5-B", "P5-C", "P5-E"]
+    }
+  ],
+  "p5d_note": "P5-D (post-modification percentage) is already independently accepted as NOT_BUILT_IN_DECLARED_SCOPE in the promoted Stage 9 record; it is a standing capability gap and is not recomputed here.",
+  "points_1_to_4_note": "Per owner clarification 002, points 1-4 are acceptance expectations of the desired deliverable, not separate reality dimensions; they inherit D1's result, and because D1 is undetermined they remain undetermined - a property expectation cannot be evaluated against an artifact whose existence is undetermined.",
+  "inputs": {
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69",
+      "promotion_authority": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29.md (owner decision A)"
+    },
+    "capability_reality_v06": {
+      "path": "experiments/stage9/recorded-reality/run-v0.6/LANE-B-TOKEN-PRESENTATION-v0.6.json",
+      "bytes": 5745,
+      "sha256": "C7DF6080CEE67198E01A56E21C5DE55F4EA22A551135A4C2AE2DF4F660312439"
+    },
+    "purpose_state": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-purpose-state.json",
+      "bytes": 3756,
+      "sha256": "FFCEF90B397006FFD33B919B927769151349D19E23966391565BDB72FC50979B"
+    },
+    "owner_clarification_001": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-001.json",
+      "bytes": 3216,
+      "sha256": "BEA3B91A547A1A965834E2B0CECE64026CD21A3BBABBB894481F5C8D2BC42FDD"
+    },
+    "product_test_case_split_002": {
+      "path": "experiments/stage8/purpose-formation/runs/S8-PF-20260819-001-owner-clarification-002.json",
+      "bytes": 2308,
+      "sha256": "DF6D4FF2A267B5B22C623A3695EEA3B7CBFFA52393D7B6670AB55FEAD2EB3262"
+    },
+    "stage9_promotion_manifest": {
+      "path": "experiments/stage9/recorded-reality/STAGE-9-PROMOTION-MANIFEST-v1.0.json",
+      "bytes": 4018,
+      "sha256": "824DA32AE9597D9591DD73FF65307D2E34D4546AF4D1C2D36B0AAB38944326FA"
+    }
+  },
+  "run_preconditions": [
+    "all input hashes reverified at run start with a run-start receipt binding the controls-freeze hash",
+    "detection suite passes in the frozen state before the run",
+    "a separate owner authorization to execute the Stage-10 run; this contract freeze alone does not authorize execution"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "stage10-gap-state-v1.1",
+  "generated_at_utc": "2026-08-29T10:31:14.483007Z",
+  "contract_sha256": "1EBB4EF7348BB8666E715F235B02BDA5F0F4C05C040A44BEC20A36A154CDA049",
+  "engine_sha256": "D974324D394BF37CCF134818A5AB47F73358ED277F43383DA6D2D270D88CF668",
+  "controls_freeze_file_sha256": "78A2D8C047C21CCD59B8E43FAB287261E0A443FC09FEF89F48E3D0D0DABA9941",
+  "controls_freeze_aggregate_sha256": "D9C9D355F1360D18AD75078FD78AF891ACE24E72CB099FA95ADA389B17B709CA",
+  "run_start_receipt_sha256": "86ABECF99BF7BC7CB764A40B32D3FF20302D08789754B894A47EA90889E33FB4",
+  "promoted_reality_input": {
+    "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+    "bytes": 28017,
+    "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+  },
+  "results": {
+    "D1": {
+      "title": "desired deliverable exists and can be viewed",
+      "purpose_element": "purpose_state.desired_reality: a virtual computer-based full working design model of the purpose subject exists and can be viewed",
+      "outcome": "GAP_UNDETERMINED",
+      "reason": "DESIRED_DELIVERABLE_EXISTENCE_UNDETERMINED: a phrase scan and corpus MIME inventory cannot establish existence or non-existence of a virtual working model, inside or outside the corpus",
+      "trace": {
+        "reality_assertions": [
+          "R2A-010"
+        ],
+        "capability_claims": []
+      }
+    },
+    "D2a": {
+      "title": "purpose-subject engine-family identity resolvable from public record",
+      "purpose_element": "clarification 001: which engine powers the named aircraft (family level)",
+      "outcome": "PURPOSE_ALREADY_SATISFIED",
+      "reason": "desired condition is supported by recorded reality",
+      "trace": {
+        "reality_assertions": [
+          "R2A-001",
+          "R2A-004",
+          "R2A-005",
+          "R2A-006"
+        ],
+        "capability_claims": []
+      }
+    },
+    "D2b": {
+      "title": "purpose-subject variant, version and configuration identity",
+      "purpose_element": "clarification 001 unresolved item: intended engine version and configuration; the purpose expression names the aircraft family only, and GAO records three aircraft variants sharing the same basic engine design",
+      "outcome": "GAP_UNDETERMINED",
+      "reason": "PURPOSE_VARIANT_VERSION_CONFIGURATION_UNRESOLVED: no admitted assertion resolves a specific variant/version/configuration, and the purpose itself leaves it open; family-level support (D2a) is not variant-level resolution",
+      "trace": {
+        "reality_assertions": [],
+        "capability_claims": []
+      }
+    },
+    "D3": {
+      "title": "design-grade data available for a full working model",
+      "purpose_element": "clarification 001: full working includes physics simulation and manufacturability, which require design-grade data",
+      "outcome": "GAP_UNDETERMINED",
+      "reason": "DESIGN_GRADE_DATA_AVAILABILITY_UNDETERMINED: semantic presence is undetermined by finite zero-hit scans and legal/access status is undetermined by frozen source-role design",
+      "trace": {
+        "reality_assertions": [
+          "R2A-009",
+          "R2A-011"
+        ],
+        "capability_claims": []
+      }
+    },
+    "D4": {
+      "title": "NEXA Point-5 distinctive behaviours",
+      "purpose_element": "clarification 002: Point 5 is NEXA product behaviour (inspect, ask, modify, assess, explain effects)",
+      "outcome": "GAP_ESTABLISHED",
+      "reason": "distinctive behaviours undemonstrated: P5-A, P5-B, P5-C, P5-E",
+      "scope": "against the independently accepted capability record",
+      "trace": {
+        "reality_assertions": [],
+        "capability_claims": [
+          {
+            "claim": "P5-A",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-B",
+            "evidenced": 1,
+            "required": 3,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-C",
+            "evidenced": 1,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          },
+          {
+            "claim": "P5-E",
+            "evidenced": 2,
+            "required": 5,
+            "status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+          }
+        ]
+      }
+    }
+  },
+  "outcome_counts": {
+    "GAP_UNDETERMINED": 3,
+    "PURPOSE_ALREADY_SATISFIED": 1,
+    "GAP_ESTABLISHED": 1
+  },
+  "boundaries": [
+    "every result is bounded to the frozen contract mapping and admitted inputs",
+    "no reality dimension may or did produce GAP_ESTABLISHED",
+    "R2A-009, R2A-010 and R2A-011 remain undetermined states, not absence claims",
+    "no downstream stage is started by this run"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "boundary": "This is the accountable next-direction result, not a decision; the decision is the owner's at the programme's hard stop.",
+  "direction": "HOLD",
+  "hold_is_accountable": true,
+  "no_change_context": [
+    "POS-00"
+  ],
+  "owner_choices": {
+    "POS-01": [
+      "OWNER_DECISION:CQ-01",
+      "EXTERNAL_AUTHORITY:CQ-01",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-02": [
+      "OWNER_DECISION:CQ-02",
+      "EXTERNAL_AUTHORITY:CQ-02",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-03": [
+      "OWNER_DECISION:CQ-03"
+    ],
+    "POS-04": [
+      "OWNER_DECISION:CQ-04"
+    ],
+    "POS-05": [
+      "OWNER_DECISION:CQ-05",
+      "EVIDENCE_UNDETERMINED"
+    ],
+    "POS-06": [
+      "OWNER_DECISION:CQ-06"
+    ]
+  },
+  "reason": "every gap-closing route requires an owner decision, an external authority, or rests on undetermined evidence; a no-change route is context, not a direction",
+  "schema_version": "stage16-direction-v1.0"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "stage11-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T11:01:06.332364Z",
+  "authorization": "owner standing machine-execution rule of 29 August 2026 plus the owner's go for this single stage",
+  "controls_freeze_path": "experiments/stage11/possibility/v1.0/STAGE11-CONTROLS-FREEZE-v1.0.json",
+  "controls_freeze_file_sha256": "AA23995CDAA7FF1B1E6BD7EDD15E6EF965AA3A002A18567FD228FBA40971D6F3",
+  "controls_freeze_aggregate_sha256": "2DC05C89DDCDD598D6730157290DE3CE98C80C088235F2C53480C6AFAA1D723A",
+  "frozen_controls_verified": 5,
+  "contract_inputs_verified": 2,
+  "verification_failures": 0,
+  "detection_suite": {
+    "return_code": 0,
+    "summary": "Ran 19 tests in 0.004s",
+    "status": "OK"
+  },
+  "inputs": {
+    "gap_state_v11": {
+      "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+      "bytes": 4969,
+      "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"
+    },
+    "run2_typed_reality": {
+      "path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+      "bytes": 28017,
+      "sha256": "2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "stage11-possibility-contract-v1.1",
+  "status": "FROZEN_BY_STAGE11_CONTROLS_MANIFEST",
+  "question": "What possibility information follows from the promoted gap state without inserting an authored route, method or claim?",
+  "input": {
+    "path": "experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json",
+    "bytes": 4969,
+    "sha256": "C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"
+  },
+  "permitted_operators": [
+    "CONTEXT_NO_INTERVENTION",
+    "EVIDENCE_RESOLUTION_REQUIRED",
+    "GAP_CLOSURE_WORK_REQUIRED"
+  ],
+  "operator_entailment": {
+    "PURPOSE_ALREADY_SATISFIED": "CONTEXT_NO_INTERVENTION",
+    "GAP_UNDETERMINED": "EVIDENCE_RESOLUTION_REQUIRED",
+    "GAP_ESTABLISHED": "GAP_CLOSURE_WORK_REQUIRED"
+  },
+  "forbidden": [
+    "contract-authored output instances",
+    "contract-authored statement templates",
+    "route methods not present in the promoted input",
+    "ranking, feasibility, safety, authority, action or selection claims",
+    "free-prose semantic fields"
+  ],
+  "closure_rule": "DEMONSTRATED only if required possibility coverage is evidence-derived; otherwise UNDERDETERMINED with exact missing capabilities"
+}

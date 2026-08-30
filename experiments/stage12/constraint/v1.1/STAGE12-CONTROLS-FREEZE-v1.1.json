@@ -1,0 +1,9 @@
+{"schema_version":"stage12-controls-freeze-v1.1","status":"FROZEN_BEFORE_RUN","files":[
+{"path":"experiments/stage12/constraint/v1.1/CONSTRAINT-CONTRACT-v1.1.json","bytes":1098,"sha256":"8DDE836AE77E38D6325E14360EA0DB1E69E725CEBE1F8635B1D75817742366B7"},
+{"path":"experiments/stage12/constraint/v1.1/constraint_engine_v11.py","bytes":2552,"sha256":"4137F00B092C520A9BDD117064B3E265871AEEAB7EF2FEC7AC553A3AEF04238C"},
+{"path":"experiments/stage12/constraint/v1.1/verify_constraint_v11.py","bytes":2241,"sha256":"2CC3AEBFFC56F8CC65789703B61D2070E9213E32DE09CD4649A46F9A2ED1182E"},
+{"path":"experiments/stage12/constraint/v1.1/test_constraint_v11.py","bytes":1923,"sha256":"080759D141538F1FD2922977727E777DCB57214A8E01C21DD27B19F99C246603"},
+{"path":"experiments/stage12/constraint/v1.1/run_stage12_v11.py","bytes":1905,"sha256":"4D1C04091CD39E13EA6D68961A7739E2ED87E5DF2513AF5CC7853FB0E47F9315"},
+{"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","bytes":5883,"sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+{"path":"experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json","bytes":28017,"sha256":"2A469586D7398D7D8641C24DD4B02815BD5F4491638BB07A9598AFBA02CABD69"}
+]}

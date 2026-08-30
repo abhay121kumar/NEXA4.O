@@ -1,0 +1,13 @@
+{
+  "schema_version":"stage14-evidence-contract-v1.1",
+  "status":"FROZEN_BY_STAGE14_CONTROLS_MANIFEST",
+  "question":"What evidence verdict follows for each typed possibility when every upstream proof obligation is evaluated without self-selected evidence?",
+  "inputs":{
+    "possibility":{"path":"experiments/stage11/possibility/v1.1/run-v1.1/POSSIBILITY-STATE-v1.1.json","sha256":"7B21C6EAE285B12F590CD200ACEDC08151909FAA3F7D80991BB1DD4390DBC36B"},
+    "constraint":{"path":"experiments/stage12/constraint/v1.1/run-v1.1/CONSTRAINT-STATE-v1.1.json","sha256":"FDCC5F980E8DE2F6B2CAAFE589E9E5A6C7CA741BD6A013B904EB9779EB81DB51"},
+    "consequence":{"path":"experiments/stage13/consequence/v1.1/run-v1.1/CONSEQUENCE-STATE-v1.1.json","sha256":"5C74B9005309A2BB8B216C6AC40BE27D6AF03A2EAAEB0CCD217976E9195D124E"},
+    "gap":{"path":"experiments/stage10/gap/v1.1/run-v1.1/GAP-STATE-v1.1.json","sha256":"C4C82FEB9D43A59DDDC6247225930145AEBA8C4B44098941EDFD73464EC6AA14"}
+  },
+  "grades":["ESTABLISHED_CONTEXT_ONLY","UNDETERMINED"],
+  "forbidden":["self-selected evidence","free-prose material claims","route feasibility from gap evidence","dropping an upstream constraint or consequence"]
+}

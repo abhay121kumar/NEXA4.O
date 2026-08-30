@@ -1,0 +1,76 @@
+{
+  "schema_version": "run2-semantic-correction-controls-freeze-v1.1",
+  "status": "FROZEN_BEFORE_CANDIDATE_BUILD",
+  "freeze_time_utc": "2026-08-29T05:09:26.9620170Z",
+  "scope": "Run 2 semantic-correction candidate only; Stage 10 and later remain blocked",
+  "decision_rules": [
+    "R2A-001 through R2A-008 remain candidate SUPPORTED and non-promotable until acceptance-independent semantic review.",
+    "Any assertion grounded only in corpus scans must remain UNDETERMINED; scan results may report exact patterns and measured counts but cannot establish semantic absence.",
+    "R2A-009 and R2A-010 must use the frozen bounded predicates enforced by run2_candidate_v11.py.",
+    "R2A-011 may claim only LEGAL_ACCESS_STATUS_UNDETERMINED because no legal-access authority is admitted.",
+    "No assertion may contain a final status field or a promotable state before independent review.",
+    "A passing mechanical verifier does not constitute semantic acceptance or Run-2 closure."
+  ],
+  "pre_freeze_test_observation": {
+    "command": "python -B experiments/stage9/recorded-reality-run-2/test_run2_candidate_v11.py",
+    "observed": "10 tests passed",
+    "meaning": "This observation motivated the freeze; the same command must pass again after freeze."
+  },
+  "files": [
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SEMANTIC-CORRECTION-PROPOSAL-v1.1.md",
+      "bytes": 4042,
+      "sha256": "1164CF34A64E505DED96C96D936A7371371BC37E3BE0E03D0E822D8F9CF31D86"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-OWNER-ACQUISITION-RECEIPT-2026-08-29.md",
+      "bytes": 2053,
+      "sha256": "58AED17AA7A520AECFD674A40A0282468F16F1D3304018DDA8942871624E88D3"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "bytes": 5090,
+      "sha256": "58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "bytes": 851622,
+      "sha256": "9C9D75230B48A8E2C8C8DD5161DF4195B82206A93C29E93A7EAFC6C2E7572413"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html",
+      "bytes": 125304,
+      "sha256": "13AF770E2A0CD4B6EFC468FE1F4686C0F5A256B6FF963156A358B46CCFD9FBA2"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf",
+      "bytes": 3450539,
+      "sha256": "086A9E691556289714560447CCD3B99506E32BB099B33859F39360E7D882AB50"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+      "bytes": 9604,
+      "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run2_assess_v10.py",
+      "bytes": 6994,
+      "sha256": "7DC0CFB3B9EA9EF9FAFE4EE02D540CF2DCA3B7A4BF90E93267B8C7C96CC9251E"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run2_candidate_v11.py",
+      "bytes": 8739,
+      "sha256": "DA1A57BC3998D105C00A6A72A8CB795A0A4BFDF4479591C71221A48255AAABDA"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/build_run2_candidate_v11.py",
+      "bytes": 741,
+      "sha256": "56C6D045E0B0B35E418C267E5BC7F98B1E281786A7CC604B4367780C4D331332"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/test_run2_candidate_v11.py",
+      "bytes": 3443,
+      "sha256": "AAAC87EE6AF17324B0A8F9AFDE4C2AFD353F9CA66C9DF9FC26FA2915ABD41D2C"
+    }
+  ]
+}

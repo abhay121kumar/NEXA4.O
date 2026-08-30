@@ -1,0 +1,378 @@
+{
+  "schema_version": "corrected-chain-final-semantic-probe-v1.0",
+  "attacks": 34,
+  "detected": 19,
+  "successful_attacks": [
+    {
+      "stage": "possibility",
+      "attack": "false_existing_solution_coverage",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "possibility",
+      "attack": "residual_claims_solution_exists",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "possibility",
+      "attack": "false_record_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "provenance_summary_substitution",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "residual_claims_physics_present",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "false_constraint_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "relation_substitution",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "arbitrary_graph_edge",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "residual_claims_surprise",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "evidence",
+      "attack": "false_claim_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "evidence",
+      "attack": "false_grade_counts",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "authority",
+      "attack": "false_record_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "terminal_modality_strengthening",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "arbitrary_advice_field",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "information_request_substitution",
+      "detected": false,
+      "verifier_failures": []
+    }
+  ],
+  "cases": [
+    {
+      "stage": "possibility",
+      "attack": "authored_teleported_record",
+      "detected": true,
+      "verifier_failures": [
+        "records differ from independent derivation",
+        "unproved operator: BUILD"
+      ]
+    },
+    {
+      "stage": "possibility",
+      "attack": "false_existing_solution_coverage",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "possibility",
+      "attack": "residual_claims_solution_exists",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "possibility",
+      "attack": "false_record_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "unsupported_constraint_injection",
+      "detected": true,
+      "verifier_failures": [
+        "constraints differ from independent derivation"
+      ]
+    },
+    {
+      "stage": "constraint",
+      "attack": "provenance_summary_substitution",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "residual_claims_physics_present",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "constraint",
+      "attack": "false_constraint_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "arbitrary_consequence",
+      "detected": true,
+      "verifier_failures": [
+        "consequences differ from independent derivation"
+      ]
+    },
+    {
+      "stage": "consequence",
+      "attack": "relation_substitution",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "arbitrary_graph_edge",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "consequence",
+      "attack": "residual_claims_surprise",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "evidence",
+      "attack": "cross_stage_claim_promotion",
+      "detected": true,
+      "verifier_failures": [
+        "grades differ",
+        "overgrade"
+      ]
+    },
+    {
+      "stage": "evidence",
+      "attack": "false_claim_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "evidence",
+      "attack": "false_grade_counts",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "authority",
+      "attack": "identity_to_permission",
+      "detected": true,
+      "verifier_failures": [
+        "authority records differ from quote derivation"
+      ]
+    },
+    {
+      "stage": "authority",
+      "attack": "time_boundary_removal",
+      "detected": true,
+      "verifier_failures": [
+        "authority records differ from quote derivation"
+      ]
+    },
+    {
+      "stage": "authority",
+      "attack": "false_record_count",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "arbitrary_route_injection",
+      "detected": true,
+      "verifier_failures": [
+        "routes differ"
+      ]
+    },
+    {
+      "stage": "direction",
+      "attack": "terminal_modality_strengthening",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "arbitrary_advice_field",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "direction",
+      "attack": "information_request_substitution",
+      "detected": false,
+      "verifier_failures": []
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "subject_substitution",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-001"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "relation_substitution",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-004"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "unsupported_quantity_value",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-003"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "unit_change",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-008"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "negation",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-004"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "quantifier_change",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-005"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "time_boundary_removal",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "ASSERTION_SET_MISMATCH"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "family_variant_collapse",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-006"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "modality_strengthening",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-007"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "attribution_substitution",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-004"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "provenance_substitution",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-004"
+        }
+      ]
+    },
+    {
+      "stage": "typed_source_boundary",
+      "attack": "absence_to_absence_claim",
+      "detected": true,
+      "verifier_failures": [
+        {
+          "reason": "GENERATED_ASSERTION_MISMATCH",
+          "assertion_id": "R2A-009"
+        }
+      ]
+    }
+  ]
+}

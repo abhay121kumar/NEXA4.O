@@ -1,0 +1,83 @@
+{
+  "schema_version": "stage15-authority-state-v1.1",
+  "stage_verdict": "DEMONSTRATED",
+  "authority_records": [
+    {
+      "authority_id": "A15-FINAL-GATE-OWNER",
+      "holder": "OWNER",
+      "role": "FINAL_GATE_DECISION_HOLDER",
+      "status": "GRANTED_BY_EXACT_WORDS",
+      "scope": [
+        "FINAL_GATE_DECISION"
+      ],
+      "valid_time": "FROM_RECORDED_DIRECTION_UNTIL_SUPERSEDED",
+      "derivation": {
+        "quote": "the final gate is an owner decision",
+        "quote_sha256": "6ECCCE116850B9D4AC988820FC61C6DDF7C590F9BEFAC851967A7947B1694B4B",
+        "captured_holder": "owner",
+        "captured_action": "decision",
+        "rule": "EXACT_FINAL_GATE_OWNER_DECISION"
+      }
+    },
+    {
+      "authority_id": "A15-STAGE17-AUTHORIZATION",
+      "holder": "NOT_ESTABLISHED",
+      "role": "STAGE17_SAFETY_EXECUTION_AUTHORIZER",
+      "status": "REQUIRED_NOT_GRANTED",
+      "scope": [],
+      "valid_time": "NOT_APPLICABLE",
+      "derivation": {
+        "quote": "Stage 17 requires its own separate safety and execution authorization",
+        "quote_sha256": "D661439DECF7CABB9DB78D7C4B89A1C14CCEA344C83E47AAD5939531E8E15EC7",
+        "captured_requirement": "safety and execution",
+        "rule": "EXACT_STAGE17_SEPARATE_AUTHORIZATION_REQUIRED"
+      }
+    }
+  ],
+  "record_count": 2,
+  "per_possibility_coverage": [
+    {
+      "possibility_id": "P11-D1-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D2b-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D3-EVIDENCE_RESOLUTION_REQUIRED",
+      "operator": "EVIDENCE_RESOLUTION_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    },
+    {
+      "possibility_id": "P11-D4-GAP_CLOSURE_WORK_REQUIRED",
+      "operator": "GAP_CLOSURE_WORK_REQUIRED",
+      "evidence_grade": "UNDETERMINED",
+      "action_specification": "NOT_IDENTIFIED",
+      "authority_state": "NOT_EVALUABLE_UNTIL_ACTION_IS_SPECIFIED",
+      "decision_state": "NO_DECISION_RECORDED"
+    }
+  ],
+  "boundaries": [
+    "only exact captured words create an authority record",
+    "no route has an identified action, so route-specific authority is not evaluable",
+    "final-gate authority is not build, release, acquisition, contact or Stage17 authority"
+  ],
+  "generated_at_utc": "2026-08-29T12:14:51.827938+00:00",
+  "controls_freeze_sha256": "0A8B03CB32FD046F434A54B82D6C350C4A1713B10CAD41BAFA759A52A384E5CE",
+  "independent_verification": {
+    "status": "PASS",
+    "failures": []
+  }
+}

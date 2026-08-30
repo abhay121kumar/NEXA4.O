@@ -1,0 +1,194 @@
+{
+  "schema_version": "stage12-constraint-state-v1.0",
+  "constraints": [
+    {
+      "constraint_id": "CON-EVIDENCE-BOUNDARY",
+      "statement": "No route may claim design-grade fidelity: the semantic presence of design-grade data is undetermined in the admitted corpus, so any created or used artifact is bounded to the admitted lawful public evidence.",
+      "provenance": {
+        "type": "reality_verdict",
+        "assertion_id": "R2A-009",
+        "required_verdict": "UNDETERMINED_SEMANTIC_PRESENCE"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+        "POS-D1-USE_EXISTING_IF_FOUND",
+        "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY"
+      ]
+    },
+    {
+      "constraint_id": "CON-LEGAL-STATUS-UNDETERMINED",
+      "statement": "No route may assume detailed data is lawfully obtainable or prohibited: legal/export access status is undetermined because the admitted corpus contains no access-status authority.",
+      "provenance": {
+        "type": "reality_verdict",
+        "assertion_id": "R2A-011",
+        "required_verdict": "LEGAL_ACCESS_STATUS_UNDETERMINED"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+        "POS-D1-OBTAIN_MISSING_INFORMATION",
+        "POS-D2b-OBTAIN_MISSING_INFORMATION",
+        "POS-D3-OBTAIN_MISSING_INFORMATION",
+        "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER"
+      ]
+    },
+    {
+      "constraint_id": "CON-EXISTENCE-UNDETERMINED",
+      "statement": "No route may assume the desired deliverable does or does not already exist: its existence is undetermined, so use-existing routes are conditional on determination and creation routes risk duplicating an existing sufficient thing.",
+      "provenance": {
+        "type": "reality_verdict",
+        "assertion_id": "R2A-010",
+        "required_verdict": "UNDETERMINED_SEMANTIC_PRESENCE"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY",
+        "POS-D1-OBTAIN_MISSING_INFORMATION",
+        "POS-D1-USE_EXISTING_IF_FOUND",
+        "POS-D2b-OBTAIN_MISSING_INFORMATION",
+        "POS-D3-OBTAIN_MISSING_INFORMATION"
+      ]
+    },
+    {
+      "constraint_id": "CON-NO-NEW-ACQUISITION",
+      "statement": "No information-resolution route may acquire anything new without the owner's explicit prior approval of an exact source list; determination methods are proposals only.",
+      "provenance": {
+        "type": "governance_document",
+        "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-OWNER-APPROVAL-2026-08-23.md",
+        "sha256": "9919F544E95EB5E4EC7FC107D0F50B4C1C6C07D01338176FBB03EB62CC418279"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D1-OBTAIN_MISSING_INFORMATION",
+        "POS-D1-USE_EXISTING_IF_FOUND",
+        "POS-D2b-OBTAIN_MISSING_INFORMATION",
+        "POS-D3-OBTAIN_MISSING_INFORMATION",
+        "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER"
+      ]
+    },
+    {
+      "constraint_id": "CON-CAPABILITY-BOUNDARY",
+      "statement": "Any capability build is bounded to the independently accepted token record: the undemonstrated behaviours are exactly those graded undemonstrated, and no build claim may exceed that accepted record without new accepted evidence.",
+      "provenance": {
+        "type": "capability_grade",
+        "claims": [
+          "P5-A",
+          "P5-B",
+          "P5-C",
+          "P5-E"
+        ],
+        "required_status": "DISTINCTIVE_BEHAVIOR_UNDEMONSTRATED"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY"
+      ]
+    },
+    {
+      "constraint_id": "CON-PURPOSE-REMAINS-OWNER",
+      "statement": "Any purpose refinement is the human's act alone: no machine route may narrow, broaden or re-scope the purpose element; refine-purpose possibilities are requests to the human, never automatic edits.",
+      "provenance": {
+        "type": "governance_document",
+        "path": "docs/research/purpose-to-reality/OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md",
+        "sha256": "8F0CBEFE1E6EB9E6F0F6DFC123E068069847513928E0D30097BF120782FBDDA5"
+      },
+      "provenance_verified": true,
+      "applies_to_possibilities": [
+        "POS-D1-REFINE_PURPOSE",
+        "POS-D2b-REFINE_PURPOSE",
+        "POS-D3-REFINE_PURPOSE"
+      ]
+    }
+  ],
+  "constraint_count": 6,
+  "quantitative_relations": [
+    {
+      "relation_id": "QR-THRUST-MAGNITUDE-CONSISTENCY",
+      "result": "CONSISTENT",
+      "left_value": 43000.0,
+      "right_value": 40000.0,
+      "normalized_unit": "lbf",
+      "comparator": ">=",
+      "left_origin": {
+        "assertion_id": "R2A-003",
+        "role": "value"
+      },
+      "right_origin": {
+        "assertion_id": "R2A-008",
+        "role": "value"
+      },
+      "dimension": "force (thrust class)",
+      "assumptions": [
+        "both atoms state thrust-class magnitudes for the same engine family",
+        "the right side carries the source comparator 'more than', i.e. it is a stated lower bound"
+      ],
+      "applicability": [
+        "MAGNITUDE_CONSISTENCY_OF_TWO_SOURCE_CLAIMS_ONLY",
+        "left scope is the specific aircraft-variant installation; right scope is a family-level manufacturer statement",
+        "NOT_A_PHYSICS_EVALUATION_DERIVATION_OR_SIMULATION",
+        "no measurement uncertainty is stated by either source; the check is exact on the quoted integers"
+      ]
+    }
+  ],
+  "per_possibility_constraints": {
+    "POS-D1-CREATE_WITHIN_ADMITTED_BOUNDARY": [
+      "CON-EVIDENCE-BOUNDARY",
+      "CON-EXISTENCE-UNDETERMINED",
+      "CON-LEGAL-STATUS-UNDETERMINED"
+    ],
+    "POS-D1-OBTAIN_MISSING_INFORMATION": [
+      "CON-EXISTENCE-UNDETERMINED",
+      "CON-LEGAL-STATUS-UNDETERMINED",
+      "CON-NO-NEW-ACQUISITION"
+    ],
+    "POS-D1-REFINE_PURPOSE": [
+      "CON-PURPOSE-REMAINS-OWNER"
+    ],
+    "POS-D1-USE_EXISTING_IF_FOUND": [
+      "CON-EVIDENCE-BOUNDARY",
+      "CON-EXISTENCE-UNDETERMINED",
+      "CON-NO-NEW-ACQUISITION"
+    ],
+    "POS-D2a-NO_CHANGE": [],
+    "POS-D2b-OBTAIN_MISSING_INFORMATION": [
+      "CON-EXISTENCE-UNDETERMINED",
+      "CON-LEGAL-STATUS-UNDETERMINED",
+      "CON-NO-NEW-ACQUISITION"
+    ],
+    "POS-D2b-REFINE_PURPOSE": [
+      "CON-PURPOSE-REMAINS-OWNER"
+    ],
+    "POS-D3-OBTAIN_MISSING_INFORMATION": [
+      "CON-EXISTENCE-UNDETERMINED",
+      "CON-LEGAL-STATUS-UNDETERMINED",
+      "CON-NO-NEW-ACQUISITION"
+    ],
+    "POS-D3-OWNER_INITIATED_DETERMINATION_WITH_HOLDER": [
+      "CON-LEGAL-STATUS-UNDETERMINED",
+      "CON-NO-NEW-ACQUISITION"
+    ],
+    "POS-D3-REFINE_PURPOSE": [
+      "CON-PURPOSE-REMAINS-OWNER"
+    ],
+    "POS-D4-BUILD_UNDEMONSTRATED_CAPABILITY": [
+      "CON-CAPABILITY-BOUNDARY",
+      "CON-EVIDENCE-BOUNDARY"
+    ]
+  },
+  "boundaries": [
+    "constraints are contract-declared with machine-verified provenance; none is derived from model plausibility",
+    "quantitative values are extracted from typed source atoms only; literal operands are structurally refused",
+    "the thrust consistency result is a magnitude-consistency check between two source claims of different scopes; it is not a physics evaluation, derivation or simulation",
+    "no consequence completeness, authority decision or direction selection is performed here"
+  ],
+  "contract_sha256": "9BE07B604498339C7A26A165A32F4A33E22EE264E43A5D499E4D9E4987636C45",
+  "controls_freeze_file_sha256": "83E755B650EE6170A4C9BE2A4E90211CE392BF2464E41A4D225A462ADD4C444D",
+  "controls_freeze_aggregate_sha256": "D8AD9297AA8DD279C295BC8099080DDA97907F1D4BAC07AB5E5591D5551EE331",
+  "run_start_receipt_sha256": "BE73996618BE3466BAA91F583B55ECC42F062FB3A566E7052C5D604300716161",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-08-29T11:07:02.599526Z"
+}

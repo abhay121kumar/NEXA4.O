@@ -1,0 +1,85 @@
+{
+  "schema_version": "run2-semantic-review-controls-freeze-v1.1",
+  "status": "FROZEN_BEFORE_REVIEW_SESSION",
+  "freeze_time_utc": "2026-08-29T06:25:47.5845531Z",
+  "scope": "Automated deterministic preflight plus Abhay's Run-2 semantic judgments only",
+  "human_gate": "Predicate-to-evidence meaning and combined boundary judgment cannot be self-approved by the candidate producer.",
+  "mechanical_gate": "Paths, bytes, hashes, JSON structure, custody, source identity, quotes, scans and promotion blocking are automatic and fail-closed.",
+  "files": [
+    {
+      "path": "docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md",
+      "bytes": 2476,
+      "sha256": "8B063A4BBB5220294FF6B32FBE834FFAA0D7E098F95549C88F7C83F79A6BF980"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ABHAY-SEMANTIC-RECHECK-BRIEF-v1.2.md",
+      "bytes": 3125,
+      "sha256": "F90BADAF39BE6F11536F1B7BFD69C5EF830E7E795B76D4D956D119D6FB8F3510"
+    },
+    {
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-OWNER-ACQUISITION-RECEIPT-2026-08-29.md",
+      "bytes": 2053,
+      "sha256": "58AED17AA7A520AECFD674A40A0282468F16F1D3304018DDA8942871624E88D3"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/RUN2-SEMANTIC-REVIEW-CONFIG-v1.1.json",
+      "bytes": 717,
+      "sha256": "EAF9B3A1FB0DAAB36C9F042E71452ED4A9AE8CD44A058405F24884E4FBA6700D"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/RUN2-SEMANTIC-CORRECTION-CONTROLS-FREEZE-v1.1.json",
+      "bytes": 3741,
+      "sha256": "55760C1E86560E75BE8C1E5132F1B13F51A3CFAA6D5777F6C59EAB7C5DBBD805"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.1/RUN2-SEMANTIC-CORRECTION-CANDIDATE-v1.1.json",
+      "bytes": 12261,
+      "sha256": "4D80C81DD2EC4B5035DCE6E2F448D922563ACDEF9EDD0F712CFB5B586A81CB94"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run-v1.0/RUN2-ASSERTIONS-v1.0.json",
+      "bytes": 9604,
+      "sha256": "ED177693E7A4EC2D63511E0A75F645B90C30A996F5FE62F00CEC8E6137F382A2"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run2_assess_v10.py",
+      "bytes": 6994,
+      "sha256": "7DC0CFB3B9EA9EF9FAFE4EE02D540CF2DCA3B7A4BF90E93267B8C7C96CC9251E"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run2_candidate_v11.py",
+      "bytes": 8739,
+      "sha256": "DA1A57BC3998D105C00A6A72A8CB795A0A4BFDF4479591C71221A48255AAABDA"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/run2_semantic_review_cli_v11.py",
+      "bytes": 14788,
+      "sha256": "A8A0974C65D9D1155FB7228949FB756B97490B6BD2D5AB2149EA761FF0A10832"
+    },
+    {
+      "path": "experiments/stage9/recorded-reality-run-2/test_run2_semantic_review_cli_v11.py",
+      "bytes": 2582,
+      "sha256": "1E5F33DEE3B62EF7A853166DC994B474057FDC57D7126371CBD0CC0FE9DD357B"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "bytes": 5090,
+      "sha256": "58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "bytes": 851622,
+      "sha256": "9C9D75230B48A8E2C8C8DD5161DF4195B82206A93C29E93A7EAFC6C2E7572413"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html",
+      "bytes": 125304,
+      "sha256": "13AF770E2A0CD4B6EFC468FE1F4686C0F5A256B6FF963156A358B46CCFD9FBA2"
+    },
+    {
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf",
+      "bytes": 3450539,
+      "sha256": "086A9E691556289714560447CCD3B99506E32BB099B33859F39360E7D882AB50"
+    }
+  ]
+}

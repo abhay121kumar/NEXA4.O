@@ -1,0 +1,17 @@
+{
+  "schema_version": "stage16-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:27:03.641883Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "sha256": "CBE2DDB5667D5A80681C4CA541BF97EA7E3D0B3D157D9D4CFF3A016A5E12C508"
+  },
+  "direction_state": {
+    "path": "experiments/stage16/direction/v1.0/run-v1.0/DIRECTION-STATE-v1.0.json",
+    "bytes": 13291,
+    "sha256": "C3F02DC055A035A984F9FD9825D12FF6C93FC3F2041AF1A215DD25A804730303"
+  },
+  "result": "HOLD",
+  "route_count": 10,
+  "stage16_closed": false,
+  "downstream_authorized": false
+}

@@ -1,7 +1,19 @@
 # P2R-03 — purpose-to-reality gap determination
 
 **Proposed stage:** 10
-**Status:** ELIGIBLE — Stage 9 closed `DEMONSTRATED` 2026-08-20 — NOT STARTED;
+**Status:** CLOSED — `DEMONSTRATED` — 29 August 2026, owner decision A. Closure
+record `STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md`; run record
+`STAGE-10-GAP-RUN-v1.1-RESULT-2026-08-29.md`. The corrected v1.1 route
+(`experiments/stage10/gap/v1.1/`, freeze aggregate `D9C9D355…B709CA`) satisfied
+both audit corrections: bounded non-find/undetermined → `GAP_UNDETERMINED` only,
+and family identity (D2a) separated from variant/version/configuration identity
+(D2b). Outcomes: D2a `PURPOSE_ALREADY_SATISFIED`; D1/D2b/D3 `GAP_UNDETERMINED`;
+D4 `GAP_ESTABLISHED` against the independently accepted capability record.
+Promotable artifact: `GAP-STATE-v1.1.json` (SHA-256 `C4C82FEB…6AA14`). The
+23 August sweep result remains INVALIDATED history. See
+`AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23.md`. Historical status preserved below.
+
+**Superseded status line:** ELIGIBLE — Stage 9 closed `DEMONSTRATED` 2026-08-20 — NOT STARTED;
 requires an approved bounded question and a separate owner instruction.
 **Binding input constraint:** `STAGE-9-PROMOTION-SCOPE-v0.1.md` — the gap subject is
 the approved Stage-8 human purpose; matching recorded reality for that subject is

@@ -1,0 +1,55 @@
+{
+  "schema_version": "stage11-controls-freeze-v1.0",
+  "status": "FROZEN_BEFORE_POSSIBILITY_RUN",
+  "freeze_created_at_utc": "2026-08-29T10:48:00.349868Z",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "experiments/stage11/possibility/v1.0/possibility_engine_v10.py",
+      "bytes": 11000,
+      "sha256": "7937693C9B68CD1E000F2C8FFB588ED1258CF56994F6FBBB44DBF34D9B54F3E9"
+    },
+    {
+      "path": "experiments/stage11/possibility/v1.0/verify_possibility_v10.py",
+      "bytes": 5007,
+      "sha256": "E3C1B56B3850B0DDA1A02CB4F9773AA6456BA6B4EE77102C58825037F4F1ABD6"
+    },
+    {
+      "path": "experiments/stage11/possibility/v1.0/test_possibility_engine_v10.py",
+      "bytes": 10875,
+      "sha256": "E1224B2A4441977474A6D4F3273F32DB295842864D33A8C3F807E21BEEE84EDB"
+    },
+    {
+      "path": "experiments/stage11/possibility/v1.0/POSSIBILITY-CONTRACT-v1.0.json",
+      "bytes": 5927,
+      "sha256": "33A36D36655DE38FD6FFC121290DCC58BB14B55CFB09177867047064F57F047A"
+    },
+    {
+      "path": "experiments/stage11/possibility/v1.0/run_stage11_v10.py",
+      "bytes": 7055,
+      "sha256": "FCEB1B8719724EF86EA2F0EEBC2C55A60F90E1615F8803A1A7EC121F36890DE0"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "2DC05C89DDCDD598D6730157290DE3CE98C80C088235F2C53480C6AFAA1D723A",
+  "detection_power": {
+    "suite": "test_possibility_engine_v10.py",
+    "tests_run": 19,
+    "tests_passed": 19,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "faults": [
+        "F1 consistency check skipped (4 red)",
+        "F2 ranking fields accepted (2 red)",
+        "F3 required coverage unenforced (1 red)",
+        "F4 hollow independent verifier (3 red)",
+        "F5 satisfied-dimension candidates allowed (1 red)"
+      ],
+      "note": "mutations applied to scratchpad copies only; frozen files untouched"
+    }
+  },
+  "stage11_run_authorized": false,
+  "note": "Prepared under OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-2026-08-29.md after Stage-10 closure. Executing the Stage-11 run happens in its own later run, alone, with a hard stop at its closure."
+}

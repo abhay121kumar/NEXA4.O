@@ -1,5 +1,10 @@
 # NEXA current status and remaining purpose-to-reality plan
 
+> **SUPERSEDED LATER ON 23 AUGUST 2026:** This record predates the later acquired
+> source bytes and the invalidated autonomous sweep. Use
+> `AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23.md` for the current state. The body
+> below remains as the state at the first acquisition stop.
+
 **Status date:** 23 August 2026  
 **Current hard stop:** `BLOCKED_EXACT_SOURCE_ACQUISITION(R2-S01_ACCESS_DENIED)`  
 **Stage 10:** eligible after Stage 9 closure, but not started or authorized  
@@ -176,4 +181,3 @@ Coding is not postponed until all questions in the world are solved:
 
 This prevents both traps: years of unbounded research without integration, and early
 product architecture built from untested assumptions.
-

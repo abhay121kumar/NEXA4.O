@@ -1,0 +1,23 @@
+{
+  "schema_version": "stage11-run-manifest-v1.0",
+  "completed_utc": "2026-08-29T11:01:06.360672Z",
+  "status": "RUN_COMPLETE",
+  "run_start_receipt": {
+    "path": "experiments/stage11/possibility/v1.0/run-v1.0/RUN-START-RECEIPT-v1.0.json",
+    "sha256": "402B7F859CF5CE19490749DC30EF00BC75A1521C440D6925CFC702C629B710D2"
+  },
+  "possibility_register": {
+    "path": "experiments/stage11/possibility/v1.0/run-v1.0/POSSIBILITY-REGISTER-v1.0.json",
+    "bytes": 14051,
+    "sha256": "17785931C2B46A29DC213DFC65D94E6A474716A1F0893A9419D648035552F317"
+  },
+  "possibility_count": 11,
+  "coverage_achieved": [
+    "existing_thing",
+    "missing_information",
+    "no_change",
+    "non_obvious_alternative"
+  ],
+  "stage11_closed": false,
+  "downstream_authorized": false
+}

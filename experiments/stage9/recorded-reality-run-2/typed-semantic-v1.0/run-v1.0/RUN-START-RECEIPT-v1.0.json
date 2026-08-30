@@ -1,0 +1,10 @@
+{
+  "schema_version": "run2-typed-semantic-run-start-receipt-v1.0",
+  "run_start_utc": "2026-08-29T06:54:12.2650998Z",
+  "controls_freeze_path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/RUN2-TYPED-SEMANTIC-CONTROLS-FREEZE-v1.0.json",
+  "controls_freeze_sha256": "9DE5D9CC202970D73C9B792E78FBF22EDF1610FFBFC477E9AB8C523121D649B6",
+  "frozen_files_verified": 15,
+  "freeze_verification_failures": 0,
+  "output_path": "experiments/stage9/recorded-reality-run-2/typed-semantic-v1.0/run-v1.0/RUN2-TYPED-SEMANTIC-RESULT-v1.0.json",
+  "human_session_released": false
+}

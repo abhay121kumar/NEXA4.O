@@ -1,0 +1,59 @@
+{
+  "aggregate_recipe": {
+    "aggregate": "SHA-256 of concatenated line bytes",
+    "algorithm": "SHA-256",
+    "file_order": "files array order",
+    "line_encoding": "UTF-8",
+    "line_format": "path + NUL + decimal byte length + NUL + uppercase SHA-256 + LF"
+  },
+  "aggregate_sha256": "1B9F65228081D0171BAE61DF2DC77AD8977BABBFFE7D887B79742FE7D718707A",
+  "assessment_started_before_freeze": false,
+  "file_count": 8,
+  "files": [
+    {
+      "bytes": 851622,
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "sha256": "9C9D75230B48A8E2C8C8DD5161DF4195B82206A93C29E93A7EAFC6C2E7572413"
+    },
+    {
+      "bytes": 125304,
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html",
+      "sha256": "13AF770E2A0CD4B6EFC468FE1F4686C0F5A256B6FF963156A358B46CCFD9FBA2"
+    },
+    {
+      "bytes": 3450539,
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf",
+      "sha256": "086A9E691556289714560447CCD3B99506E32BB099B33859F39360E7D882AB50"
+    },
+    {
+      "bytes": 5090,
+      "path": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "sha256": "58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"
+    },
+    {
+      "bytes": 7456,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-PROPOSAL-v0.1.md",
+      "sha256": "93CF7B46A6DD306850234CE5891E516CD45548FD11BA785EFA507A90B5C5D64B"
+    },
+    {
+      "bytes": 1239,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-RETRY-AUTHORIZATION-2026-08-23.md",
+      "sha256": "844EA0B81D621195A8CEAB4BB6B145235A2306830C1B634813EA6862D5F3AA09"
+    },
+    {
+      "bytes": 2770,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-RETRY-STOP-2026-08-23.md",
+      "sha256": "17287CA056F91F42D32F4BA889196125DB9E1138D129B02292C1894B6BEBA2AD"
+    },
+    {
+      "bytes": 7545,
+      "path": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ENGINE-DOMAIN-QUESTION-v0.1.md",
+      "sha256": "2AEC2243D34CB9EA1A647F28241362245E98E3FFDAAC1A96D71598D690E8939A"
+    }
+  ],
+  "freeze_created_at_utc": "2026-08-23T17:50:01.886541Z",
+  "schema_version": "recorded-reality-run2-corpus-freeze-v1.0",
+  "stage10_authorized": false,
+  "status": "ADMITTED_CORPUS_FROZEN_BEFORE_ASSESSMENT",
+  "total_bytes": 4451565
+}
