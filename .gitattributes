@@ -1,0 +1,2 @@
+﻿# stool track: hash-frozen artifacts - bytes must never be rewritten by EOL conversion
+stool/** -text
