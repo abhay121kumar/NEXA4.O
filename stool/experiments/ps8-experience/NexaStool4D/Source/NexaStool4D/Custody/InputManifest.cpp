@@ -2,14 +2,27 @@
 
 #include "Custody/ManifestPin.h"
 #include "Custody/NexaSha256.h"
+#include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+
+#if PLATFORM_WINDOWS
+#include "Windows/AllowWindowsPlatformTypes.h"
+#include <windows.h>
+#include "Windows/HideWindowsPlatformTypes.h"
+#endif
 
 namespace NexaCustody
 {
 
 namespace
 {
+	// the one aggregate recipe this implementation supports; a manifest
+	// declaring anything else is refused (guard against silent recipe drift)
+	const TCHAR* SupportedAggregateRecipe =
+		TEXT("per file: path NUL bytes NUL sha256; entries joined by LF "
+		     "with trailing LF; aggregate = SHA256 of that text");
+
 	bool ReadFileOnce(const FString& AbsolutePath, TArray<uint8>& OutBytes,
 	                  FString& OutError)
 	{
@@ -20,6 +33,75 @@ namespace
 			return false;
 		}
 		return true;
+	}
+
+	bool IsUppercaseHex64(const FString& Text)
+	{
+		if (Text.Len() != 64)
+		{
+			return false;
+		}
+		for (const TCHAR C : Text)
+		{
+			const bool bDigit = (C >= TEXT('0') && C <= TEXT('9'));
+			const bool bUpper = (C >= TEXT('A') && C <= TEXT('F'));
+			if (!bDigit && !bUpper)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	// Resolves the OS-FINAL path (junctions/symlinks/reparse points
+	// followed) so location custody holds even when a link's textual path
+	// sits under the root. Fails closed when resolution is unavailable.
+	bool GetOsFinalPath(const FString& InPath, bool bDirectory,
+	                    FString& OutFinal, FString& OutError)
+	{
+#if PLATFORM_WINDOWS
+		const DWORD Flags = bDirectory ? FILE_FLAG_BACKUP_SEMANTICS
+		                               : FILE_ATTRIBUTE_NORMAL;
+		const HANDLE Handle = CreateFileW(
+			*InPath, 0 /* query metadata only */,
+			FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+			nullptr, OPEN_EXISTING, Flags, nullptr);
+		if (Handle == INVALID_HANDLE_VALUE)
+		{
+			OutError = FString::Printf(
+				TEXT("custody refusal: cannot resolve final path of '%s' "
+				     "(GetLastError=%u)"),
+				*InPath, uint32(GetLastError()));
+			return false;
+		}
+		WCHAR Buffer[4096];
+		const DWORD Length = GetFinalPathNameByHandleW(
+			Handle, Buffer, UE_ARRAY_COUNT(Buffer),
+			FILE_NAME_NORMALIZED | VOLUME_NAME_DOS);
+		CloseHandle(Handle);
+		if (Length == 0 || Length >= UE_ARRAY_COUNT(Buffer))
+		{
+			OutError = FString::Printf(
+				TEXT("custody refusal: final-path resolution failed for "
+				     "'%s'"), *InPath);
+			return false;
+		}
+		FString Final(Buffer);
+		if (Final.StartsWith(TEXT("\\\\?\\UNC\\")))
+		{
+			OutError = FString::Printf(
+				TEXT("custody refusal: '%s' resolves to a network (UNC) "
+				     "location"), *InPath);
+			return false;
+		}
+		Final.RemoveFromStart(TEXT("\\\\?\\"));
+		Final.ReplaceInline(TEXT("\\"), TEXT("/"));
+		OutFinal = Final;
+		return true;
+#else
+		OutFinal = FPaths::ConvertRelativePathToFull(InPath);
+		return true;
+#endif
 	}
 }
 
@@ -39,6 +121,13 @@ bool FInputManifest::IsPathShapeSafe(const FString& RelativePath)
 TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
                                                       FString& OutError)
 {
+	return LoadWithExpectedSha(RootDir, ManifestPinSha256, OutError);
+}
+
+TSharedPtr<FInputManifest> FInputManifest::LoadWithExpectedSha(
+	const FString& RootDir, const FString& ExpectedManifestSha,
+	FString& OutError)
+{
 	const FString ManifestPath = FPaths::ConvertRelativePathToFull(
 		FPaths::Combine(RootDir, ManifestRelativePath));
 
@@ -49,13 +138,13 @@ TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
 		return nullptr;
 	}
 	const FString ActualSha = Sha256Hex(Bytes);
-	if (ActualSha != ManifestPinSha256)
+	if (ActualSha != ExpectedManifestSha)
 	{
 		OutError = FString::Printf(
 			TEXT("custody refusal: manifest hash %s does not match the "
 			     "compiled pin %s — the evidence package is not the one "
 			     "this build was frozen against"),
-			*ActualSha, ManifestPinSha256);
+			*ActualSha, *ExpectedManifestSha);
 		return nullptr;
 	}
 
@@ -79,6 +168,15 @@ TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
 		return nullptr;
 	}
 
+	FString Recipe;
+	if (!Json->TryGetString(TEXT("aggregate_recipe"), Recipe)
+		|| Recipe != SupportedAggregateRecipe)
+	{
+		OutError = TEXT("custody refusal: unsupported or missing "
+		                "aggregate_recipe declaration");
+		return nullptr;
+	}
+
 	const FNexaJsonValue* Files = Json->Find(TEXT("files"));
 	if (!Files || Files->Type != ENexaJsonType::Array
 		|| Files->Array.Num() == 0)
@@ -88,12 +186,22 @@ TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
 	}
 
 	TSharedPtr<FInputManifest> Manifest = MakeShared<FInputManifest>();
-	Manifest->Root = FPaths::ConvertRelativePathToFull(RootDir);
 	Manifest->ManifestSha = ActualSha;
 
-	// entries + aggregate recomputation per the frozen recipe:
-	// per file: path NUL bytes NUL sha256; entries joined by LF with
-	// trailing LF; aggregate = SHA256 of that text.
+	// location custody anchor: the OS-final root, with trailing separator
+	FString FinalRoot;
+	if (!GetOsFinalPath(FPaths::ConvertRelativePathToFull(RootDir),
+	                    /*bDirectory*/ true, FinalRoot, OutError))
+	{
+		return nullptr;
+	}
+	if (!FinalRoot.EndsWith(TEXT("/")))
+	{
+		FinalRoot += TEXT("/");
+	}
+	Manifest->Root = FinalRoot;
+
+	// entries + aggregate recomputation per the frozen recipe
 	TArray<uint8> AggregateText;
 	for (const TSharedPtr<FNexaJsonValue>& Entry : Files->Array)
 	{
@@ -108,7 +216,25 @@ TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
 			OutError = TEXT("custody refusal: malformed manifest entry");
 			return nullptr;
 		}
+		// bytes: finite non-negative integer (parser guarantees finite)
+		if (BytesNumber < 0.0
+			|| BytesNumber != FMath::FloorToDouble(BytesNumber)
+			|| BytesNumber > 9007199254740992.0 /* 2^53 */)
+		{
+			OutError = FString::Printf(
+				TEXT("custody refusal: entry '%s' declares a non-integer "
+				     "or negative byte count"), *Record.Path);
+			return nullptr;
+		}
 		Record.Bytes = int64(BytesNumber);
+		if (!IsUppercaseHex64(Record.Sha256))
+		{
+			OutError = FString::Printf(
+				TEXT("custody refusal: entry '%s' declares a malformed "
+				     "sha256 (must be exactly 64 uppercase hex characters)"),
+				*Record.Path);
+			return nullptr;
+		}
 		if (!IsPathShapeSafe(Record.Path))
 		{
 			OutError = FString::Printf(
@@ -144,13 +270,16 @@ TSharedPtr<FInputManifest> FInputManifest::LoadPinned(const FString& RootDir,
 		Manifest->PathIndex.Add(Record.Path, Manifest->Entries.Num());
 		Manifest->Entries.Add(MoveTemp(Record));
 	}
-	// the recipe joins entries by LF and ends with a trailing LF, which the
-	// per-entry '\n' above already produces
 
 	FString DeclaredAggregate;
 	if (!Json->TryGetString(TEXT("aggregate_sha256"), DeclaredAggregate))
 	{
 		OutError = TEXT("custody refusal: manifest aggregate_sha256 missing");
+		return nullptr;
+	}
+	if (!IsUppercaseHex64(DeclaredAggregate))
+	{
+		OutError = TEXT("custody refusal: malformed aggregate_sha256");
 		return nullptr;
 	}
 	Manifest->Aggregate = Sha256Hex(AggregateText);
@@ -169,9 +298,11 @@ bool FInputManifest::LoadArtifact(const FString& RelativePath,
                                   FVerifiedArtifact& OutArtifact,
                                   FString& OutError) const
 {
-	// ALLOWLIST rule: only manifest-listed paths may ever be opened; a
-	// request for any undeclared path is refused; unrelated files under the
-	// root are ignored (no directory scan).
+	// fail-closed output: a refusal can never leave prior verified data
+	OutArtifact = FVerifiedArtifact();
+	OutError.Reset();
+
+	// ALLOWLIST rule: only manifest-listed paths may ever be opened
 	const int32* Index = PathIndex.Find(RelativePath);
 	if (!Index)
 	{
@@ -182,20 +313,28 @@ bool FInputManifest::LoadArtifact(const FString& RelativePath,
 	}
 	const FArtifactRecord& Record = Entries[*Index];
 
-	// canonical containment under the declared root
-	const FString Absolute = FPaths::ConvertRelativePathToFull(
+	// LOCATION custody: the OS-final path (reparse points followed) must
+	// remain under the OS-final root — a junction/symlink escaping the root
+	// is refused even when its target bytes are hash-identical
+	const FString Lexical = FPaths::ConvertRelativePathToFull(
 		FPaths::Combine(Root, Record.Path));
-	if (!Absolute.StartsWith(Root))
+	FString FinalPath;
+	if (!GetOsFinalPath(Lexical, /*bDirectory*/ false, FinalPath, OutError))
+	{
+		return false;
+	}
+	if (!FinalPath.StartsWith(Root, ESearchCase::IgnoreCase))
 	{
 		OutError = FString::Printf(
-			TEXT("custody refusal: '%s' escapes the declared root"),
-			*Record.Path);
+			TEXT("custody refusal: '%s' resolves to '%s', outside the "
+			     "declared root '%s' (reparse/symlink escape)"),
+			*Record.Path, *FinalPath, *Root);
 		return false;
 	}
 
 	// single buffer: size and hash verified over the SAME bytes parsed
 	TArray<uint8> Bytes;
-	if (!ReadFileOnce(Absolute, Bytes, OutError))
+	if (!ReadFileOnce(FinalPath, Bytes, OutError))
 	{
 		return false;
 	}
@@ -225,10 +364,13 @@ bool FInputManifest::LoadArtifact(const FString& RelativePath,
 		return false;
 	}
 
-	OutArtifact.Path = Record.Path;
-	OutArtifact.Sha256 = ActualSha;
-	OutArtifact.Bytes = Record.Bytes;
-	OutArtifact.Json = Json;
+	// populate ONLY now, after every check succeeded
+	FVerifiedArtifact Verified;
+	Verified.Path = Record.Path;
+	Verified.Sha256 = ActualSha;
+	Verified.Bytes = Record.Bytes;
+	Verified.Json = Json;
+	OutArtifact = MoveTemp(Verified);
 	return true;
 }
 

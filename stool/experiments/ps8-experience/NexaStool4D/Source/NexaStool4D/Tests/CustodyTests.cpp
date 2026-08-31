@@ -38,6 +38,59 @@ namespace
 		EAutomationTestFlags::EditorContext
 		| EAutomationTestFlags::CommandletContext
 		| EAutomationTestFlags::ProductFilter;
+
+	// Copies the real, valid evidence package (manifest + all artifacts)
+	// into ScratchRoot so tests can attack a byte-identical package.
+	bool BuildScratchPackage(const FString& ScratchRoot, FString& OutError)
+	{
+		TArray<uint8> ManifestBytes;
+		if (!FFileHelper::LoadFileToArray(
+			ManifestBytes,
+			*FPaths::Combine(DeclaredRootDir(),
+			                 NexaCustody::ManifestRelativePath)))
+		{
+			OutError = TEXT("cannot read real manifest");
+			return false;
+		}
+		const FString ManifestCopy =
+			FPaths::Combine(ScratchRoot, NexaCustody::ManifestRelativePath);
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(ManifestCopy),
+		                                  true);
+		if (!FFileHelper::SaveArrayToFile(ManifestBytes, *ManifestCopy))
+		{
+			OutError = TEXT("cannot write manifest copy");
+			return false;
+		}
+		const TSharedPtr<NexaCustody::FInputManifest> Real =
+			NexaCustody::FInputManifest::LoadPinned(DeclaredRootDir(),
+			                                        OutError);
+		if (!Real.IsValid())
+		{
+			return false;
+		}
+		for (const NexaCustody::FArtifactRecord& Record : Real->Records())
+		{
+			TArray<uint8> Bytes;
+			if (!FFileHelper::LoadFileToArray(
+				Bytes, *FPaths::Combine(DeclaredRootDir(), Record.Path)))
+			{
+				OutError = FString::Printf(TEXT("cannot read %s"),
+				                           *Record.Path);
+				return false;
+			}
+			const FString Destination =
+				FPaths::Combine(ScratchRoot, Record.Path);
+			IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination),
+			                                  true);
+			if (!FFileHelper::SaveArrayToFile(Bytes, *Destination))
+			{
+				OutError = FString::Printf(TEXT("cannot write %s"),
+				                           *Record.Path);
+				return false;
+			}
+		}
+		return true;
+	}
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaCustodyCompiledPinTest,
@@ -283,6 +336,199 @@ bool FNexaCustodyTamperRefusalsTest::RunTest(const FString& Parameters)
 	            Scratch->LoadArtifact(Victim.Path, Artifact, LoadError));
 	UTEST_TRUE(TEXT("hash-mismatch error is named"),
 	           LoadError.Contains(TEXT("hashes to")));
+
+	IFileManager::Get().DeleteDirectory(*ScratchRoot, false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaCustodyOutputClearingTest,
+	"NexaStool4D.Custody.OutputClearingOnRefusal", CustodyTestFlags)
+bool FNexaCustodyOutputClearingTest::RunTest(const FString& Parameters)
+{
+	// L0 review defect 2: a refusal must never leave previously verified
+	// data in the caller's output object.
+	FString Error;
+	const TSharedPtr<NexaCustody::FInputManifest> Manifest =
+		NexaCustody::FInputManifest::LoadPinned(DeclaredRootDir(), Error);
+	UTEST_TRUE(TEXT("pinned manifest loads"), Manifest.IsValid());
+
+	NexaCustody::FVerifiedArtifact Artifact;
+	FString LoadError;
+	UTEST_TRUE(TEXT("first load succeeds"),
+	           Manifest->LoadArtifact(Manifest->Records()[0].Path,
+	                                  Artifact, LoadError));
+	UTEST_TRUE(TEXT("first load populated"), Artifact.Json.IsValid());
+
+	// reuse the SAME output object for a refused load
+	UTEST_FALSE(TEXT("undeclared path refused"),
+	            Manifest->LoadArtifact(
+	                TEXT("ps8-experience/PS8-MANIFEST-PIN-v1.1.json"),
+	                Artifact, LoadError));
+	UTEST_TRUE(TEXT("path cleared"), Artifact.Path.IsEmpty());
+	UTEST_TRUE(TEXT("hash cleared"), Artifact.Sha256.IsEmpty());
+	UTEST_EQUAL(TEXT("bytes cleared"), Artifact.Bytes, int64(0));
+	UTEST_FALSE(TEXT("JSON cleared"), Artifact.Json.IsValid());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaCustodyJunctionEscapeTest,
+	"NexaStool4D.Custody.JunctionEscapeRefusal", CustodyTestFlags)
+bool FNexaCustodyJunctionEscapeTest::RunTest(const FString& Parameters)
+{
+	// L0 review defect 1: a junction under the root resolving OUTSIDE it
+	// must be refused even when the target file is byte-identical (content
+	// custody alone would pass; location custody must refuse).
+	const FString ScratchRoot = FPaths::ConvertRelativePathToFull(
+		FPaths::Combine(FPaths::ProjectSavedDir(),
+		                TEXT("CustodyJunction/root")));
+	const FString OutsideDir = FPaths::ConvertRelativePathToFull(
+		FPaths::Combine(FPaths::ProjectSavedDir(),
+		                TEXT("CustodyJunction/outside")));
+	IFileManager::Get().DeleteDirectory(
+		*FPaths::GetPath(ScratchRoot), false, true);
+
+	FString Error;
+	UTEST_TRUE(FString::Printf(TEXT("scratch package builds (%s)"), *Error),
+	           BuildScratchPackage(ScratchRoot, Error));
+	const TSharedPtr<NexaCustody::FInputManifest> Scratch =
+		NexaCustody::FInputManifest::LoadPinned(ScratchRoot, Error);
+	UTEST_TRUE(FString::Printf(TEXT("scratch package loads (%s)"), *Error),
+	           Scratch.IsValid());
+
+	// pick the artifact under ps1-contract/ and relocate its whole
+	// directory outside the root, byte-identical
+	const NexaCustody::FArtifactRecord* Victim = nullptr;
+	for (const NexaCustody::FArtifactRecord& Record : Scratch->Records())
+	{
+		if (Record.Path.StartsWith(TEXT("ps1-contract/")))
+		{
+			Victim = &Record;
+			break;
+		}
+	}
+	UTEST_NOT_NULL(TEXT("contract artifact present"), Victim);
+
+	const FString InsideDir =
+		FPaths::Combine(ScratchRoot, TEXT("ps1-contract"));
+	const FString FileName = FPaths::GetCleanFilename(Victim->Path);
+	TArray<uint8> Bytes;
+	UTEST_TRUE(TEXT("victim readable"),
+	           FFileHelper::LoadFileToArray(
+	               Bytes, *FPaths::Combine(InsideDir, FileName)));
+	IFileManager::Get().MakeDirectory(*OutsideDir, true);
+	UTEST_TRUE(TEXT("byte-identical outside copy written"),
+	           FFileHelper::SaveArrayToFile(
+	               Bytes, *FPaths::Combine(OutsideDir, FileName)));
+	UTEST_TRUE(TEXT("inside directory removed"),
+	           IFileManager::Get().DeleteDirectory(*InsideDir, false, true));
+
+	// real NTFS junction: root/ps1-contract -> outside (no admin needed)
+	int32 ReturnCode = -1;
+	FString StdOut, StdErr;
+	const FString Args = FString::Printf(
+		TEXT("/c mklink /J \"%s\" \"%s\""),
+		*InsideDir.Replace(TEXT("/"), TEXT("\\")),
+		*OutsideDir.Replace(TEXT("/"), TEXT("\\")));
+	FPlatformProcess::ExecProcess(TEXT("cmd.exe"), *Args, &ReturnCode,
+	                              &StdOut, &StdErr);
+	UTEST_EQUAL(FString::Printf(TEXT("junction created (%s%s)"),
+	                            *StdOut, *StdErr), ReturnCode, 0);
+
+	// content custody would PASS here (bytes identical); location custody
+	// must refuse
+	NexaCustody::FVerifiedArtifact Artifact;
+	FString LoadError;
+	UTEST_FALSE(TEXT("junction escape refused"),
+	            Scratch->LoadArtifact(Victim->Path, Artifact, LoadError));
+	UTEST_TRUE(FString::Printf(TEXT("escape error is named (%s)"),
+	                           *LoadError),
+	           LoadError.Contains(TEXT("outside the declared root")));
+	UTEST_FALSE(TEXT("no data leaked on refusal"), Artifact.Json.IsValid());
+
+	IFileManager::Get().DeleteDirectory(
+		*FPaths::GetPath(ScratchRoot), false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaCustodySchemaRefusalsTest,
+	"NexaStool4D.Custody.ManifestSchemaRefusals", CustodyTestFlags)
+bool FNexaCustodySchemaRefusalsTest::RunTest(const FString& Parameters)
+{
+	// L0 review: exact numeric/hash/recipe validation, proven through the
+	// LoadWithExpectedSha test seam (forged manifests cannot pass the
+	// production pin, which is the point of the pin).
+	const FString ScratchRoot = FPaths::ConvertRelativePathToFull(
+		FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("CustodySchema")));
+
+	const FString GoodRecipe =
+		TEXT("per file: path NUL bytes NUL sha256; entries joined by LF "
+		     "with trailing LF; aggregate = SHA256 of that text");
+	const FString Sha64 = FString::ChrN(64, TEXT('A'));
+
+	struct FCase
+	{
+		const TCHAR* Name;
+		FString Body;
+		const TCHAR* ExpectedFragment;
+	};
+	const FString Head = FString::Printf(
+		TEXT("{\"schema_version\": \"%s\", \"aggregate_recipe\": \"%s\", "),
+		NexaCustody::ManifestSchemaVersion, *GoodRecipe);
+	TArray<FCase> Cases;
+	Cases.Add({TEXT("fractional bytes"),
+		Head + FString::Printf(
+			TEXT("\"files\": [{\"path\": \"a.json\", \"sha256\": \"%s\", "
+			     "\"bytes\": 10.5}], \"aggregate_sha256\": \"%s\"}"),
+			*Sha64, *Sha64),
+		TEXT("non-integer or negative byte count")});
+	Cases.Add({TEXT("negative bytes"),
+		Head + FString::Printf(
+			TEXT("\"files\": [{\"path\": \"a.json\", \"sha256\": \"%s\", "
+			     "\"bytes\": -3}], \"aggregate_sha256\": \"%s\"}"),
+			*Sha64, *Sha64),
+		TEXT("non-integer or negative byte count")});
+	Cases.Add({TEXT("malformed sha256 (63 chars)"),
+		Head + FString::Printf(
+			TEXT("\"files\": [{\"path\": \"a.json\", \"sha256\": \"%s\", "
+			     "\"bytes\": 3}], \"aggregate_sha256\": \"%s\"}"),
+			*FString::ChrN(63, TEXT('A')), *Sha64),
+		TEXT("malformed sha256")});
+	Cases.Add({TEXT("malformed sha256 (lowercase/non-hex)"),
+		Head + FString::Printf(
+			TEXT("\"files\": [{\"path\": \"a.json\", \"sha256\": \"%s\", "
+			     "\"bytes\": 3}], \"aggregate_sha256\": \"%s\"}"),
+			*FString::ChrN(64, TEXT('z')), *Sha64),
+		TEXT("malformed sha256")});
+	Cases.Add({TEXT("unsupported recipe"),
+		FString::Printf(
+			TEXT("{\"schema_version\": \"%s\", \"aggregate_recipe\": "
+			     "\"some other recipe\", \"files\": [{\"path\": \"a.json\", "
+			     "\"sha256\": \"%s\", \"bytes\": 3}], "
+			     "\"aggregate_sha256\": \"%s\"}"),
+			NexaCustody::ManifestSchemaVersion, *Sha64, *Sha64),
+		TEXT("unsupported or missing aggregate_recipe")});
+
+	for (const FCase& Case : Cases)
+	{
+		const FString ManifestPath = FPaths::Combine(
+			ScratchRoot, NexaCustody::ManifestRelativePath);
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(ManifestPath),
+		                                  true);
+		const FTCHARToUTF8 Utf8(*Case.Body);
+		TArray<uint8> Bytes;
+		Bytes.Append(reinterpret_cast<const uint8*>(Utf8.Get()),
+		             Utf8.Length());
+		UTEST_TRUE(TEXT("forged manifest written"),
+		           FFileHelper::SaveArrayToFile(Bytes, *ManifestPath));
+		const FString ForgedSha = NexaCustody::Sha256Hex(Bytes);
+		FString Error;
+		UTEST_FALSE(FString::Printf(TEXT("refused: %s"), Case.Name),
+		            NexaCustody::FInputManifest::LoadWithExpectedSha(
+		                ScratchRoot, ForgedSha, Error).IsValid());
+		UTEST_TRUE(FString::Printf(TEXT("named refusal for %s (%s)"),
+		                           Case.Name, *Error),
+		           Error.Contains(Case.ExpectedFragment));
+	}
 
 	IFileManager::Get().DeleteDirectory(*ScratchRoot, false, true);
 	return true;
