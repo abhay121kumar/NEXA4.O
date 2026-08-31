@@ -158,9 +158,10 @@ TSharedPtr<FInputManifest> FInputManifest::LoadWithExpectedSha(
 		return nullptr;
 	}
 
+	// FString's == is case-insensitive in UE; custody vocabulary is exact
 	FString Schema;
 	if (!Json->TryGetString(TEXT("schema_version"), Schema)
-		|| Schema != ManifestSchemaVersion)
+		|| !Schema.Equals(ManifestSchemaVersion, ESearchCase::CaseSensitive))
 	{
 		OutError = FString::Printf(
 			TEXT("custody refusal: manifest schema '%s' is not '%s'"),
@@ -170,7 +171,8 @@ TSharedPtr<FInputManifest> FInputManifest::LoadWithExpectedSha(
 
 	FString Recipe;
 	if (!Json->TryGetString(TEXT("aggregate_recipe"), Recipe)
-		|| Recipe != SupportedAggregateRecipe)
+		|| !Recipe.Equals(SupportedAggregateRecipe,
+		                  ESearchCase::CaseSensitive))
 	{
 		OutError = TEXT("custody refusal: unsupported or missing "
 		                "aggregate_recipe declaration");
