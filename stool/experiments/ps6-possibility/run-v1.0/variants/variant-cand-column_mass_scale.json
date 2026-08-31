@@ -1,0 +1,241 @@
+{
+ "schema_version": "ps001-article-definition-v1.0",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.0+cand-column_mass_scale",
+ "date": "2026-08-30",
+ "authority": "PS1 frozen proof contract D93583CD85A34AEB8D889D05D8A8438B89E170E6EA66AAF7C400A1E7DE16C3F6; owned benchmark - inspired by the comprehensible product class, copied from nothing",
+ "conventions": {
+  "coordinates": "right-handed; origin at base-centre on the floor plane; z up; lean direction is the +x unit vector in the floor plane",
+  "units_declared_in": "m, kg, kg/m^3, N; all values below are SI already",
+  "gravity": {
+   "value": 9.80665,
+   "unit": "m/s^2",
+   "status": "SOURCED",
+   "provenance": "standard gravity constant, per PS1 contract conventions"
+  }
+ },
+ "materials": {
+  "steel": {
+   "density": {
+    "value": 7850.0,
+    "unit": "kg/m^3",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION",
+    "provenance": "declared benchmark material property for this owned article"
+   }
+  },
+  "plywood": {
+   "density": {
+    "value": 700.0,
+    "unit": "kg/m^3",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION",
+    "provenance": "declared benchmark material property for this owned article"
+   }
+  },
+  "column_variant": {
+   "density": {
+    "value": 12100.928850596913,
+    "unit": "kg/m^3",
+    "status": "DERIVED",
+    "provenance": "steel density scaled by the candidate column_mass_scale",
+    "formula_id": "F-MASS",
+    "operand_ids": [
+     "materials.steel.density",
+     "column_mass_scale"
+    ]
+   }
+  }
+ },
+ "components": {
+  "base": {
+   "shape": "cylinder",
+   "material": "steel",
+   "radius": {
+    "value": 0.2,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.02,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.0,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "rests on the floor plane"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  "column": {
+   "shape": "cylinder",
+   "material": "column_variant",
+   "radius": {
+    "value": 0.03,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.63,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.02,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "stacked on the base top face"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  "seat": {
+   "shape": "cylinder",
+   "material": "plywood",
+   "radius": {
+    "value": 0.175,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.03,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.65,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "stacked on the column top"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  }
+ },
+ "declared_stack_check": {
+  "seat_top_z": {
+   "value": 0.68,
+   "unit": "m",
+   "status": "DERIVED",
+   "provenance": "base.height + column.height + seat.height"
+  }
+ },
+ "support_boundary": {
+  "shape": "circle",
+  "radius": {
+   "value": 0.2,
+   "unit": "m",
+   "status": "DERIVED",
+   "provenance": "equal to the base rim; the base disc is the entire floor contact"
+  }
+ },
+ "user_load_proxy": {
+  "person_mass": {
+   "value": 75.0,
+   "unit": "kg",
+   "status": "DECLARED_BENCHMARK_ASSUMPTION",
+   "provenance": "bounded proxy only; no claim about any real user"
+  },
+  "friction_coefficient_mu": {
+   "value": null,
+   "unit": "dimensionless",
+   "status": "MISSING",
+   "provenance": "deliberately not declared: the floor pairing is unknown; per PS1 this can only yield INFORMATION_REQUEST for the sliding sub-question"
+  }
+ },
+ "scenarios": [
+  {
+   "scenario_id": "S1-CENTRED-LIGHT-REACH",
+   "description": "person seated near centre, light sideways reach",
+   "person_offset_x": {
+    "value": 0.1,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "person_height_z": {
+    "value": 0.68,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "point mass carried at the seat top plane"
+   },
+   "horizontal_force": {
+    "value": 60.0,
+    "unit": "N",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "force_height_z": {
+    "value": 0.68,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "applied at the seat top plane"
+   },
+   "lean_direction": {
+    "value": [
+     1.0,
+     0.0
+    ],
+    "unit": "unit-vector",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  {
+   "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+   "description": "person shifted to the seat edge, strong sideways push",
+   "person_offset_x": {
+    "value": 0.17,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "person_height_z": {
+    "value": 0.68,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "point mass carried at the seat top plane"
+   },
+   "horizontal_force": {
+    "value": 150.0,
+    "unit": "N",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "force_height_z": {
+    "value": 0.68,
+    "unit": "m",
+    "status": "DERIVED",
+    "provenance": "applied at the seat top plane"
+   },
+   "lean_direction": {
+    "value": [
+     1.0,
+     0.0
+    ],
+    "unit": "unit-vector",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  }
+ ],
+ "non_functional_visual_elements": [],
+ "boundaries": [
+  "these values were declared BEFORE any verdict was computed; no value may be tuned afterward to manufacture an outcome - a change is a new article version",
+  "no claim about any real stool, person, or floor",
+  "mass properties and verdicts are NOT stated here; PS4/PS5 must derive them"
+ ]
+}

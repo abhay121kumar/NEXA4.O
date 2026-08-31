@@ -1,0 +1,23 @@
+{
+ "schema_version": "ps001-article-state-v1.1",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.1+probe-seat_height_m",
+ "definition_path": "variant-probe-seat_height_m.json",
+ "definition_sha256": "122111E24F9342A4BF21B9942EDEFBBEAC0D72A44950977E16D6CB698B0185C3",
+ "validated": {
+  "components": 3,
+  "scenarios": 2,
+  "missing_decisive_values": [
+   "user_load_proxy.friction_coefficient_mu"
+  ]
+ },
+ "missing_decisive_values": [
+  "user_load_proxy.friction_coefficient_mu"
+ ],
+ "state_disposition": "COMPLETE_WITH_DECLARED_MISSING",
+ "boundaries": [
+  "typed state only; this benchmark is an authored model \u2014 physics is a deterministic oracle inside its declared assumptions, not real-world ground truth",
+  "mass properties and verdicts are not established here (PS4/PS5)",
+  "a MISSING decisive value can only produce INFORMATION_REQUEST or HOLD downstream, never a default"
+ ]
+}

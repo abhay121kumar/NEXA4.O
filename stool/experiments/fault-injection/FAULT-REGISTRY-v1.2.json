@@ -1,0 +1,56 @@
+{
+ "schema_version": "ps001-fault-registry-v1.2",
+ "date": "2026-08-31",
+ "rule": "each case names the guard it disables (claim); the driver must record >=1 named red test per case in the run receipt; crashes and no-op mutations never count",
+ "cases": [
+  {
+   "id": "F1-semantic-recompute-off",
+   "claim": "article engine v1.2 recomputes every DERIVED value through its formula",
+   "file": "ps2-article/article_engine_v12.py",
+   "old": "    if abs(recomputed - declared) > max(ABS_TOL,",
+   "new": "    if False and abs(recomputed - declared) > max(ABS_TOL,"
+  },
+  {
+   "id": "F2-operand-resolution-off",
+   "claim": "article engine v1.2 refuses operands that do not resolve in the definition (the reviewer's forgery class)",
+   "file": "ps2-article/article_engine_v12.py",
+   "old": "        if not isinstance(node, dict) or part not in node:\n            raise ArticleError(\n                f\"derivation custody violation: operand '{dotted}' on {name} \"\n                f\"does not resolve in the definition\")",
+   "new": "        if not isinstance(node, dict) or part not in node:\n            return {\"value\": 1.0, \"unit\": \"m\", \"status\": \"SOURCED\"}"
+  },
+  {
+   "id": "F3-aggregate-formula-guard-off",
+   "claim": "article engine v1.2 refuses aggregate/verdict formulas in a definition context",
+   "file": "ps2-article/article_engine_v12.py",
+   "old": "    if fid not in _DEFINITION_EVALUATORS:",
+   "new": "    if False:"
+  },
+  {
+   "id": "F4-contract-pin-off",
+   "claim": "article engine v1.2 refuses a contract whose bytes differ from the pinned hash",
+   "file": "ps2-article/article_engine_v12.py",
+   "old": "    if sha256_file(contract_path) != expected_sha:",
+   "new": "    if False:"
+  },
+  {
+   "id": "F5-baseless-hold-reintroduced",
+   "claim": "PS6 v1.2 emits HOLD only when no realizable candidate exists (PS1 basis)",
+   "file": "ps6-possibility/possibility_engine_v12.py",
+   "old": "        candidates.extend(realizable_found)\n        if not realizable_found:",
+   "new": "        candidates.extend(realizable_found)\n        if len(realizable_found) == 1:\n            holds.append({\"type\": \"HOLD\", \"scenario_id\": scenario_id, \"reason\": \"ONLY_ONE_REALIZABLE_CANDIDATE_WITHIN_DECLARED_BOUNDS\"})\n        if not realizable_found:"
+  },
+  {
+   "id": "F6-hold-basis-check-off",
+   "claim": "PS6 verifier v1.2 flags scenario HOLDs without contract basis",
+   "file": "ps6-possibility/verify_possibility_v12.py",
+   "old": "        if hold.get(\"reason\") not in allowed_hold_reasons:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F7-realizable-check-off",
+   "claim": "PS7 verifier v1.2 flags proposals from non-realizable variables",
+   "file": "ps7-proposal/verify_proposal_v12.py",
+   "old": "        if variable not in REALIZABLE_VARIABLES:",
+   "new": "        if False:"
+  }
+ ]
+}

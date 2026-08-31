@@ -1,0 +1,7 @@
+{
+ "schema_version": "ps8-manifest-pin-v1.0",
+ "date": "2026-08-31",
+ "manifest_file": "ps8-experience/PS8-INPUT-MANIFEST-v1.1.json",
+ "manifest_sha256": "3E83870C5DF2EC662F332865BD0B2D7E75DF3E3541C3C6D90CCFC47819DC4A14",
+ "rule": "this value is the compile-time constant for the PS8 custody layer; changing the manifest requires a new pin, a new build and a new freeze"
+}

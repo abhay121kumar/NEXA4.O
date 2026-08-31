@@ -1,0 +1,99 @@
+{
+ "schema_version": "ps001-controls-freeze-v1.4",
+ "checkpoint": "PS2-PS7 chain, fourth review pass",
+ "date": "2026-08-31",
+ "recipe": "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+ "supersession": "supersedes CHAIN-CONTROLS-FREEZE-v1.3.json: fault driver v1.4 (mixed-crash-sound classifier: total error_count must be 0; skip_count must be 0; output logs hashed). Result-producing chain code and inputs unchanged from v1.3 \u2014 no numerical re-execution required; run-v1.3 artifacts remain authoritative.",
+ "files": [
+  {
+   "path": "ps1-contract/PS001-PROOF-CONTRACT-v1.1.json",
+   "sha256": "CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC",
+   "bytes": 16204
+  },
+  {
+   "path": "ps2-article/PS2-ARTICLE-DEFINITION-v1.3.json",
+   "sha256": "6CDC61FF647816379A733CAD010E34E2F25C360F8BD5FCD0521EBE6310F3715F",
+   "bytes": 7810
+  },
+  {
+   "path": "ps2-article/article_engine_v13.py",
+   "sha256": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "bytes": 20162
+  },
+  {
+   "path": "ps2-article/test_ps2_article_v13.py",
+   "sha256": "B46596BA75008EB4D663FA1C33D9054CC60FD1B4DD238D8525D0301A30EA51BD",
+   "bytes": 12006
+  },
+  {
+   "path": "ps4-math/math_kernel_v10.py",
+   "sha256": "CCCB3EF44ED560750A6B647E956DDB09786C3150621062F760B352E1DD273596",
+   "bytes": 7038
+  },
+  {
+   "path": "ps4-math/verify_math_v10.py",
+   "sha256": "B8E27B95D1B53D7651D4E3423378D563FF4A45E6730B3CA40CBDC0DEB3FE4D9D",
+   "bytes": 3782
+  },
+  {
+   "path": "ps5-physics/physics_kernel_v10.py",
+   "sha256": "DFAFBA67538717428EBD0BF9205C69D58EECF6C4AA9961E310D9529F1546D718",
+   "bytes": 9385
+  },
+  {
+   "path": "ps5-physics/verify_physics_v10.py",
+   "sha256": "E3A2FCC86BFF3613F6CBDC160851421F5B508DB71069F3200AC84012D7A85F25",
+   "bytes": 4681
+  },
+  {
+   "path": "ps6-possibility/possibility_engine_v13.py",
+   "sha256": "D7EE277F01498B01F1CC00864AAE75560EFF3FA7D20F110E1A0986FCAC3E6809",
+   "bytes": 15928
+  },
+  {
+   "path": "ps6-possibility/verify_possibility_v13.py",
+   "sha256": "DA3E03879B5D4D2372029BE85D559D544DBBC932E59A91AFA3D98733103C31C4",
+   "bytes": 12837
+  },
+  {
+   "path": "ps6-possibility/test_ps6_possibility_v13.py",
+   "sha256": "915D6B21CC0C5E38CB1340E18AC999419340AF3822C303D3B0A891194F50B804",
+   "bytes": 11632
+  },
+  {
+   "path": "ps7-proposal/proposal_engine_v13.py",
+   "sha256": "BE60857BD63410FB3F448F47DB4816C029DCDAFCCA2A5227B83F03D5C642B7BC",
+   "bytes": 10920
+  },
+  {
+   "path": "ps7-proposal/verify_proposal_v13.py",
+   "sha256": "237509739018820508DF732549515A459DAA5C143986B2C6B6FFF4035961D531",
+   "bytes": 9562
+  },
+  {
+   "path": "ps7-proposal/test_ps7_proposal_v13.py",
+   "sha256": "B7C4279D8D87AADBBC22FFF475FBA0AE292DCE09D832F07863D925909504041D",
+   "bytes": 9879
+  },
+  {
+   "path": "fault-injection/FAULT-REGISTRY-v1.3.json",
+   "sha256": "FB9FDD457E295EFBE7FF8009CDB23DB9CEB819CACE9DBC540AC28A526B996636",
+   "bytes": 4740
+  },
+  {
+   "path": "fault-injection/fault_driver_v14.py",
+   "sha256": "54EB28B7DC5C570212AB6EC27E416345DC2F8C78E1D9552B8DCE773AEF29C87F",
+   "bytes": 7893
+  },
+  {
+   "path": "fault-injection/FAULT-RUN-RECEIPT-v1.4.json",
+   "sha256": "0AC7678A63644F1902160073B706A7864AAFE95860B9FA1A406CE84D3CD4AFB4",
+   "bytes": 13163
+  }
+ ],
+ "aggregate_sha256": "6D5E09CBF3A86D2E41D86EE1EF4A60488534F921B2A5C227842A1C2CF27469E3",
+ "detection_record": {
+  "tests": "PS2 28/28, PS6 21/21, PS7 15/15 (clean control 64)",
+  "fault_injection": "fault-injection/FAULT-RUN-RECEIPT-v1.4.json (8/8 under the exact classifier contract)"
+ }
+}

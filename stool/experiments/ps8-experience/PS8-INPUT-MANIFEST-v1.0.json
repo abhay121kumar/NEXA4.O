@@ -1,0 +1,49 @@
+{
+ "schema_version": "ps8-input-manifest-v1.0",
+ "date": "2026-08-31",
+ "rule": "PS8 loads EXACTLY these artifacts; it verifies each file's sha256 before showing anything and refuses (red banner, no scene) on any mismatch; this aggregate is the PS8 input-package identity",
+ "controls_freeze_aggregate": "780C3EE08C282F1707AAE73C12A1D3F7AB5ABF262E79B79229CE7B8DEC74E007",
+ "files": [
+  {
+   "path": "ps1-contract/PS001-PROOF-CONTRACT-v1.1.json",
+   "sha256": "CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC",
+   "bytes": 16204
+  },
+  {
+   "path": "ps2-article/PS2-ARTICLE-DEFINITION-v1.2.json",
+   "sha256": "FC24DD6C9E8F328A026CCEF60AB69B9C99A45BBA53188594ABEC599A3D312EDC",
+   "bytes": 6931
+  },
+  {
+   "path": "ps2-article/run-v1.2/ARTICLE-STATE-v1.2.json",
+   "sha256": "1188B669C71DD2D5EC81363CEDE3E801129427804478A8648CCF62FDD08BC9DE",
+   "bytes": 997
+  },
+  {
+   "path": "ps4-math/run-v1.2/MASS-PROPERTIES-v1.2.json",
+   "sha256": "6045BECA5877DB841BAAE8328AF474B8755DD634CD1BC752E9467045E10948BD",
+   "bytes": 3575
+  },
+  {
+   "path": "ps5-physics/run-v1.2/STABILITY-STATE-v1.2.json",
+   "sha256": "B113633CD51B8697D2DFD0A510A66380BAA7357C7BA8E27F4D11502F99A31E1B",
+   "bytes": 6125
+  },
+  {
+   "path": "ps6-possibility/run-v1.2/POSSIBILITY-STATE-v1.2.json",
+   "sha256": "0109877332A03A83A7617023856279E1F4B625C4F13C4CA4017AC92935B2C421",
+   "bytes": 4188
+  },
+  {
+   "path": "ps7-proposal/run-v1.2/PROPOSAL-STATE-v1.2.json",
+   "sha256": "AF4268675B9660B8473909D05D110EF7312B7CDCA3B35F55900BBB24EA904CEB",
+   "bytes": 5107
+  },
+  {
+   "path": "ps7-proposal/run-v1.2/PS001-DEFINITION-1.3-proposal-1.json",
+   "sha256": "55AEBA450093294762805AF4F7015FC21515E844070BC51BA37205C23BB03E77",
+   "bytes": 7867
+  }
+ ],
+ "aggregate_sha256": "D394DE8D45122B4A5687359F421DD7C99EBC7C400E53526F98A2DF75ADD3629F"
+}

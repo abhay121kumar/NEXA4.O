@@ -1,0 +1,83 @@
+{
+ "schema_version": "ps001-fault-run-receipt-v1.2",
+ "utc": "2026-08-31T06:26:54.782461+00:00",
+ "registry": "FAULT-REGISTRY-v1.2.json",
+ "suites": [
+  "ps2-article/test_ps2_article_v12.py",
+  "ps6-possibility/test_ps6_possibility_v12.py",
+  "ps7-proposal/test_ps7_proposal_v12.py"
+ ],
+ "scratch_root": "D:\\.tmp\\v12-faults",
+ "clean_control": {
+  "green": true,
+  "tests_run": 56
+ },
+ "cases": [
+  {
+   "id": "F1-semantic-recompute-off",
+   "claim": "article engine v1.2 recomputes every DERIVED value through its formula",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_custody_with_wrong_recomputed_value_is_refused"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F2-operand-resolution-off",
+   "claim": "article engine v1.2 refuses operands that do not resolve in the definition (the reviewer's forgery class)",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_resolvable_formula_with_invented_operands_is_refused"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F3-aggregate-formula-guard-off",
+   "claim": "article engine v1.2 refuses aggregate/verdict formulas in a definition context",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_aggregate_formula_in_definition_is_refused",
+    "test_reviewer_forgery_fcom_with_invented_operands_is_refused"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F4-contract-pin-off",
+   "claim": "article engine v1.2 refuses a contract whose bytes differ from the pinned hash",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_tampered_contract_is_refused"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F5-baseless-hold-reintroduced",
+   "claim": "PS6 v1.2 emits HOLD only when no realizable candidate exists (PS1 basis)",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_positive_control_independent_verifier_agrees",
+    "test_positive_control_no_hold_when_candidate_sufficient"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F6-hold-basis-check-off",
+   "claim": "PS6 verifier v1.2 flags scenario HOLDs without contract basis",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_baseless_hold_is_caught_by_verifier"
+   ],
+   "tests_run": 56
+  },
+  {
+   "id": "F7-realizable-check-off",
+   "claim": "PS7 verifier v1.2 flags proposals from non-realizable variables",
+   "outcome": "DETECTED",
+   "red_tests": [
+    "test_abstract_proposal_in_result_is_caught_by_verifier"
+   ],
+   "tests_run": 56
+  }
+ ],
+ "all_detected": true
+}

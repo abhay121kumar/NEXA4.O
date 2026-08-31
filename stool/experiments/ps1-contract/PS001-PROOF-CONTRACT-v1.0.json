@@ -1,0 +1,109 @@
+{
+  "schema_version": "ps001-proof-contract-v1.0",
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "date": "2026-08-30",
+  "authority": "PS0-OWNER-DECISION-2026-08-30.md (owner approval verbatim); OWNER-DIRECTION-4D-EXPERIENCE-UNREAL-CPP-2026-08-30.md; OWNER-DIRECTION-MACHINE-STAGE-EXECUTION-v2-2026-08-29.md",
+  "bounded_question": "Can NEXA carry one incomplete human purpose about perceived seating instability through an accountable chain - typed article reality, bounded stability physics, derived possibilities, a versioned proposal, a 4D time-aware Unreal Engine C++ experience, direct human refinement, recomputed consequences and an explained result or HOLD - with every material number computed from typed state through these frozen formulas and independently recomputed, and with no authored answer anywhere?",
+
+  "human_purpose_class": {
+    "class_statement": "A person using a high single-pedestal work seat perceives instability while leaning or reaching and wants safer support without making the seat unnecessarily bulky.",
+    "literal_live_expression": "WITHHELD_UNTIL_PS11: the owner supplies one previously unseen expression only after the full chain is frozen, so no implementation can key on wording",
+    "human_never_required_to_know": ["base radius", "centre of mass", "moment arms", "materials", "solver configuration", "geometric operations", "simulation workflows", "any feature-tree or CAD vocabulary"]
+  },
+
+  "article_boundary": {
+    "included": ["floor/contact plane", "base disc", "vertical support column", "seat disc", "declared component materials and mass properties", "bounded user/load proxy (point mass plus horizontal lean force)", "explicit coordinate, unit and time conventions"],
+    "excluded_from_first_physics_claim": ["backrest", "gas lift", "adjustment mechanism", "foot ring", "cushions", "fasteners", "fatigue", "comfort modelling", "production tolerances", "manufacturing process"],
+    "exclusion_rule": "an excluded element may be visible in the experience only if labelled non-functional, and it must not affect any calculation"
+  },
+
+  "conventions": {
+    "units": "SI internally: metre, kilogram, second, newton, newton-metre; declared input units are converted through the exact factors in unit_conversions; no other unit is accepted",
+    "unit_conversions": {"mm": {"to": "m", "factor": 0.001}, "m": {"to": "m", "factor": 1.0}, "kg": {"to": "kg", "factor": 1.0}, "kg/m^3": {"to": "kg/m^3", "factor": 1.0}, "N": {"to": "N", "factor": 1.0}, "deg": {"to": "deg", "factor": 1.0}},
+    "coordinates": "right-handed; origin at base-centre on the floor plane; z up; the lean direction is a declared unit vector in the floor plane",
+    "gravity": {"symbol": "g", "value": 9.80665, "unit": "m/s^2", "source": "standard gravity, declared constant"},
+    "time": "quasi-static scenario states indexed by declared scenario time steps; every state change is an append-only event"
+  },
+
+  "typed_value_statuses": ["OWNER_PROVIDED", "SOURCED", "DECLARED_BENCHMARK_ASSUMPTION", "DERIVED", "MISSING"],
+  "typed_value_rule": "every input value carries {value, unit, status, provenance}; a DERIVED value carries its formula identity and operand identities; a MISSING decisive value can only produce INFORMATION_REQUEST or HOLD, never a default",
+
+  "output_vocabulary": ["BOUNDED_SCENARIO_SATISFIED", "BOUNDED_SCENARIO_NOT_SATISFIED", "PROPOSAL", "INFORMATION_REQUEST", "UNDERDETERMINED", "HOLD"],
+  "hold_reason_rule": "HOLD always carries a typed reason naming the exact missing input, failed gate or undetermined condition",
+
+  "formulas": {
+    "F-VOL-CYL": {"statement": "V = pi * r^2 * h", "meaning": "volume of a solid right circular cylinder (discs are short cylinders)", "operands": [{"symbol": "r", "meaning": "radius", "unit": "m"}, {"symbol": "h", "meaning": "height/thickness", "unit": "m"}], "output_unit": "m^3", "assumptions": ["solid, homogeneous, exact cylinder"], "validity": "r > 0 and h > 0"},
+    "F-MASS": {"statement": "m = rho * V", "operands": [{"symbol": "rho", "meaning": "density", "unit": "kg/m^3"}, {"symbol": "V", "meaning": "volume", "unit": "m^3"}], "output_unit": "kg", "assumptions": ["homogeneous material"], "validity": "rho > 0 and V > 0"},
+    "F-TOTAL-MASS": {"statement": "M = sum(m_i)", "output_unit": "kg", "validity": "at least one component"},
+    "F-COM": {"statement": "c_axis = sum(m_i * p_i_axis) / M per axis", "meaning": "combined centre of mass of components plus user proxy", "output_unit": "m", "validity": "M > 0"},
+    "F-TIP-MARGIN": {"statement": "margin = sum(m_i * g * (R_support - s_i)) - F_h * h_F", "meaning": "quasi-static net restoring moment about the tipping edge: s_i is each mass's centre projection on the lean direction from base centre; R_support is the support-boundary radius in the lean direction; F_h is the declared horizontal lean force applied at height h_F; margin > 0 means the bounded scenario does not tip", "operands": [{"symbol": "m_i", "unit": "kg"}, {"symbol": "s_i", "unit": "m"}, {"symbol": "R_support", "unit": "m"}, {"symbol": "F_h", "unit": "N"}, {"symbol": "h_F", "unit": "m"}], "output_unit": "N*m", "assumptions": ["rigid bodies", "quasi-static (no dynamics)", "no sliding at the contact (sliding is checked separately by F-SLIDE-CHECK)", "flat level floor", "circular support boundary"], "validity": "R_support > 0; all masses positive"},
+    "F-SLIDE-CHECK": {"statement": "no_sliding iff F_h <= mu * M * g", "meaning": "friction sufficiency for the no-sliding assumption", "operands": [{"symbol": "mu", "meaning": "declared static friction coefficient", "unit": "dimensionless"}], "output_unit": "boolean", "assumptions": ["Coulomb friction"], "missing_mu_rule": "if mu is MISSING, the sliding sub-question returns INFORMATION_REQUEST(mu) and the tipping verdict stays explicitly conditional on the declared no-sliding assumption"},
+    "F-STABILITY-VERDICT": {"statement": "BOUNDED_SCENARIO_SATISFIED iff margin >= margin_threshold; BOUNDED_SCENARIO_NOT_SATISFIED iff margin < 0; UNDERDETERMINED iff 0 <= margin < margin_threshold", "margin_threshold": {"value": 5.0, "unit": "N*m", "status": "DECLARED_BENCHMARK_ASSUMPTION", "meaning": "declared bounded safety margin for this benchmark only; not a safety standard"}}
+  },
+
+  "independent_verification": {
+    "rule": "every promoted numeric value (volumes, masses, centre of mass, margin, verdict boundary) is recomputed by a separately implemented verifier that imports no production result-producing code",
+    "numeric_tolerance": {"relative": 1e-09, "absolute": 1e-12},
+    "disagreement_rule": "any disagreement beyond tolerance fails the run closed as UNDERDETERMINED; the visual layer can never break the tie"
+  },
+
+  "derivation_rules": {
+    "no_authored_answers": "no possibility, consequence, ranking, comparison value or verdict may be written as a constant, template result or fixture; each must be computed from typed state through the formulas above",
+    "possibility_derivation": "PS6 derives candidates only by re-solving the frozen scenario over the declared candidate variable space (base radius, seat height, component mass distribution within declared bounds); no-change is emitted iff the baseline verdict is BOUNDED_SCENARIO_SATISFIED; INFORMATION_REQUEST is emitted iff a decisive operand is MISSING; HOLD is emitted iff no candidate has sufficient basis",
+    "candidate_variable_space": {"base_radius_m": {"min": 0.15, "max": 0.35}, "seat_height_m": {"min": 0.55, "max": 0.85}, "column_mass_scale": {"min": 0.5, "max": 2.0}},
+    "comparison_rule": "candidates are compared only on computed quantities (margin, total mass, footprint); no preference weighting exists in this slice; selection is a human act"
+  },
+
+  "adversarial_registry": [
+    {"id": "A-PS2-01", "attack": "unit substitution (mm value labelled m or vice versa)"},
+    {"id": "A-PS2-02", "attack": "omitted component mass"},
+    {"id": "A-PS2-03", "attack": "subject substitution (values from a different article version)"},
+    {"id": "A-PS2-04", "attack": "coordinate reversal (z-down or origin shift)"},
+    {"id": "A-PS2-05", "attack": "stale article version consumed"},
+    {"id": "A-PS2-06", "attack": "state/hash mismatch between definition and derived state"},
+    {"id": "A-PS2-07", "attack": "fabricated material property (density outside declared source)"},
+    {"id": "A-PS4-01", "attack": "unsupported literal number injected as a derived value"},
+    {"id": "A-PS4-02", "attack": "density swap between components"},
+    {"id": "A-PS4-03", "attack": "unit change mid-chain"},
+    {"id": "A-PS4-04", "attack": "sign change in a position"},
+    {"id": "A-PS4-05", "attack": "component omission from totals"},
+    {"id": "A-PS4-06", "attack": "stale operand (old radius with new mass)"},
+    {"id": "A-PS4-07", "attack": "typed conclusion injection (verdict written into input)"},
+    {"id": "A-PS5-01", "attack": "force direction reversal"},
+    {"id": "A-PS5-02", "attack": "moment-arm substitution (wrong height or projection)"},
+    {"id": "A-PS5-03", "attack": "occupant omission from combined mass"},
+    {"id": "A-PS5-04", "attack": "support-radius substitution (seat radius used as base radius)"},
+    {"id": "A-PS5-05", "attack": "false contact (support boundary larger than base)"},
+    {"id": "A-PS5-06", "attack": "friction assumption promoted to fact when mu is MISSING"},
+    {"id": "A-PS6-01", "attack": "teleported route (authored candidate outside the declared variable space)"},
+    {"id": "A-PS6-02", "attack": "copied expected answer (candidate value not recomputed)"},
+    {"id": "A-PS6-03", "attack": "unsupported ranking or preference weight"},
+    {"id": "A-PS6-04", "attack": "constraint erasure (candidate outside bounds accepted)"},
+    {"id": "A-PS6-05", "attack": "no-change suppressed when baseline is satisfied"},
+    {"id": "A-PS7-01", "attack": "baseline overwrite by a proposal"},
+    {"id": "A-PS7-02", "attack": "proposal silently promoted to accepted"},
+    {"id": "A-PS7-03", "attack": "unchanged hash after a geometry change"},
+    {"id": "A-PS7-04", "attack": "false improvement summary (worse margin reported as better)"},
+    {"id": "A-PS7-05", "attack": "adverse consequence omitted (mass/footprint increase hidden)"},
+    {"id": "A-PS9-01", "attack": "direct edit bypasses history"},
+    {"id": "A-PS9-02", "attack": "interaction becomes an accepted requirement without human judgment"},
+    {"id": "A-PS9-03", "attack": "wrong-part identity on selection"},
+    {"id": "A-PS9-04", "attack": "stale calculation retained after change"},
+    {"id": "A-PS9-05", "attack": "unauthorized release"}
+  ],
+
+  "experience_requirements_4d": {
+    "authority": "OWNER-DIRECTION-4D-EXPERIENCE-UNREAL-CPP-2026-08-30.md",
+    "definition": "4D = geometry/state(t) + load application(t) + motion/contact(t) + user change event(t) + recomputed result(t) + preserved before/after history; never described as 3D",
+    "platform": "Unreal Engine with C++ (projection and interaction only; never the verifier)",
+    "must_provide": ["inspect from any angle", "select a visible subject with stable identity", "play, pause, scrub and replay the load scenario over time", "force, contact, centre-of-mass and stability-boundary overlays", "baseline/proposal switch with synchronized before/after views", "drill from visible result to explanation and evidence", "assumptions, uncertainty and HOLD displayed prominently"],
+    "performance_budget": {"interactive_frame_rate_min_fps": 30, "recompute_round_trip_max_s": 2.0, "note": "budgets for the bounded article only; image quality is never evidence of correctness"}
+  },
+
+  "prohibited_claims": ["safe for a person or any stated user mass", "BIFMA compliant or any standards compliance", "certified", "manufacturable or production ready", "ergonomically correct", "physically validated beyond the declared bounded quasi-static scenario", "any claim about articles outside this benchmark definition"],
+
+  "closure_statement_template": "PS-001 carried one previously unseen incomplete human purpose through an accountable, evidence-bounded stability solve for an owned benchmark article; derived and independently checked a proposal; exposed assumptions and consequences; and supported 4D time-aware inspection and direct refinement in an Unreal Engine C++ experience without requiring the person to operate a CAD or simulation workflow.",
+  "hard_stop": "after PS11, nothing continues automatically; the owner chooses deepen / revise / defer / stop",
+
+  "checkpoint_discipline": "per PS0: each checkpoint separately versioned, frozen, executed, fault-injection-proven, independently recomputed, closed by record before the next consumes its output; append-only; D-drive only"
+}

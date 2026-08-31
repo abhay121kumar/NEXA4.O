@@ -1,0 +1,42 @@
+{
+  "schema_version": "ps4-controls-freeze-v1.0",
+  "status": "FROZEN",
+  "freeze_created_at_utc": "2026-08-30T14:34:27.313140Z",
+  "file_count": 3,
+  "files": [
+    {
+      "path": "experiments/ps001/ps4-math/math_kernel_v10.py",
+      "bytes": 7038,
+      "sha256": "CCCB3EF44ED560750A6B647E956DDB09786C3150621062F760B352E1DD273596"
+    },
+    {
+      "path": "experiments/ps001/ps4-math/verify_math_v10.py",
+      "bytes": 3782,
+      "sha256": "B8E27B95D1B53D7651D4E3423378D563FF4A45E6730B3CA40CBDC0DEB3FE4D9D"
+    },
+    {
+      "path": "experiments/ps001/ps4-math/test_ps4_math.py",
+      "bytes": 7659,
+      "sha256": "2F6C79E69B2B7023CB39A979958948F5DF3B539082C5F74668E7B0EFC4F6E687"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "AA7EAF2FC444CBDE6F7B7F87CD27BEA25C105B36F77B3D440C571079F999887A",
+  "inputs_bound": {
+    "definition": "experiments/ps001/ps2-article/PS2-ARTICLE-DEFINITION-v1.0.json",
+    "state": "experiments/ps001/ps2-article/run-v1.0/ARTICLE-STATE-v1.0.json"
+  },
+  "detection_power": {
+    "tests_run": 12,
+    "tests_passed": 12,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "notes": [
+        "one test initially exercised the PS2 guard instead of the kernel guard; corrected to prove the kernel guard independently",
+        "scratch on D:/.tmp only, correct-depth harness with all dependencies copied"
+      ]
+    }
+  }
+}

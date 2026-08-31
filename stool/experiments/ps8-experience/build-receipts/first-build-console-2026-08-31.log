@@ -1,0 +1,31 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" NexaStool4DEditor Win64 Development "-project=D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\NexaStool4D.uproject" -waitmutex -Log=D:\.tmp\ps8-build\UBT-first-build.log
+Log file: D:\.tmp\ps8-build\UBT-first-build.log
+Determining max actions to execute in parallel (10 physical cores, 12 logical cores)
+  Executing up to 10 processes, one per physical core
+  Requested 1.5 GB memory per action, 5.8 GB available: limiting max parallel actions to 3
+UbaServer - Listening on 0.0.0.0:1345
+Building NexaStool4DEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\dekstop application\software\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (E:\VS2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+=================================
+Using Unreal Build Accelerator local executor to run 7 action(s)
+  CPU 10 physical cores, 12 logical cores
+  Memory 15.69 GB physical, 19.91 GB/30.65 GB committed
+  UBA Storage capacity 40 GB
+[1/7] Compile Resource [x64] Default.rc2
+[2/7] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp
+[3/7] Compile [x64] NexaStool4DModule.cpp
+[4/7] Compile [x64] PerModuleInline.gen.cpp
+[5/7] Link [x64] UnrealEditor-NexaStool4D.lib
+[6/7] Link [x64] UnrealEditor-NexaStool4D.dll
+[7/7] WriteMetadata NexaStool4DEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 64.70 seconds
+Output binary: E:\dekstop application\software\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 67.11 seconds
+Trace written to file C:\Users\Lenovo\AppData\Local\UnrealBuildTool\Trace.uba with size 12.1kb

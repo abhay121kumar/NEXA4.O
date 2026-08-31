@@ -1,0 +1,265 @@
+{
+ "schema_version": "ps001-article-definition-v1.2",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.2+probe-seat_height_m",
+ "date": "2026-08-31",
+ "authority": "PS1 frozen proof contract v1.1 CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC",
+ "supersession": "supersedes v1.1: review 2026-08-31 found (a) v1.1 retyped derived relationships as authored declarations, avoiding rather than satisfying the custody rule, and (b) custody checking was syntactic only. v1.2 represents the eight relationship values as DERIVED under the contract v1.1 structural formulas (F-STACK-Z, F-EQ) with resolvable operands that the engine recomputes; base.base_z stays a declared assumption (the floor plane itself). All numeric values are unchanged from v1.0.",
+ "conventions": {
+  "coordinates": "right-handed; origin at base-centre on the floor plane; z up; lean direction is the +x unit vector in the floor plane",
+  "units_declared_in": "m, kg, kg/m^3, N; all values below are SI already",
+  "gravity": {
+   "value": 9.80665,
+   "unit": "m/s^2",
+   "status": "SOURCED",
+   "provenance": "standard gravity constant, per PS1 contract conventions"
+  }
+ },
+ "materials": {
+  "steel": {
+   "density": {
+    "value": 7850.0,
+    "unit": "kg/m^3",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION",
+    "provenance": "declared benchmark material property for this owned article"
+   }
+  },
+  "plywood": {
+   "density": {
+    "value": 700.0,
+    "unit": "kg/m^3",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION",
+    "provenance": "declared benchmark material property for this owned article"
+   }
+  }
+ },
+ "components": {
+  "base": {
+   "shape": "cylinder",
+   "material": "steel",
+   "radius": {
+    "value": 0.2,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.02,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.0,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION",
+    "provenance": "declared assumption: the base rests on the floor plane (the origin datum itself)"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  "column": {
+   "shape": "cylinder",
+   "material": "steel",
+   "radius": {
+    "value": 0.03,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.5,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.02,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-STACK-Z",
+    "operand_ids": {
+     "z_below": "components.base.base_z",
+     "h_below": "components.base.height"
+    },
+    "provenance": "stacked on the base top face; recomputed by the engine"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  "seat": {
+   "shape": "cylinder",
+   "material": "plywood",
+   "radius": {
+    "value": 0.175,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "height": {
+    "value": 0.03,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "base_z": {
+    "value": 0.52,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-STACK-Z",
+    "operand_ids": {
+     "z_below": "components.column.base_z",
+     "h_below": "components.column.height"
+    },
+    "provenance": "stacked on the column top; recomputed by the engine"
+   },
+   "axis_xy": {
+    "value": [
+     0.0,
+     0.0
+    ],
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  }
+ },
+ "declared_stack_check": {
+  "seat_top_z": {
+   "value": 0.55,
+   "unit": "m",
+   "status": "DERIVED",
+   "formula_id": "F-STACK-Z",
+   "operand_ids": {
+    "z_below": "components.seat.base_z",
+    "h_below": "components.seat.height"
+   },
+   "provenance": "seat top plane; recomputed by the engine"
+  }
+ },
+ "support_boundary": {
+  "shape": "circle",
+  "radius": {
+   "value": 0.2,
+   "unit": "m",
+   "status": "DERIVED",
+   "formula_id": "F-EQ",
+   "operand_ids": {
+    "source": "components.base.radius"
+   },
+   "provenance": "declared contact assumption: the base disc is the entire floor contact, so the support boundary VALUE derives as equal to the base rim; recomputed by the engine and checked never to exceed the rim"
+  }
+ },
+ "user_load_proxy": {
+  "person_mass": {
+   "value": 75.0,
+   "unit": "kg",
+   "status": "DECLARED_BENCHMARK_ASSUMPTION",
+   "provenance": "bounded proxy only; no claim about any real user"
+  },
+  "friction_coefficient_mu": {
+   "value": null,
+   "unit": "dimensionless",
+   "status": "MISSING",
+   "provenance": "deliberately not declared: the floor pairing is unknown; per PS1 this can only yield INFORMATION_REQUEST for the sliding sub-question"
+  }
+ },
+ "scenarios": [
+  {
+   "scenario_id": "S1-CENTRED-LIGHT-REACH",
+   "description": "person seated near centre, light sideways reach",
+   "person_offset_x": {
+    "value": 0.1,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "person_height_z": {
+    "value": 0.55,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-EQ",
+    "operand_ids": {
+     "source": "declared_stack_check.seat_top_z"
+    },
+    "provenance": "declared load convention: point mass carried at the seat top plane; value derived from it"
+   },
+   "horizontal_force": {
+    "value": 60.0,
+    "unit": "N",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "force_height_z": {
+    "value": 0.55,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-EQ",
+    "operand_ids": {
+     "source": "declared_stack_check.seat_top_z"
+    },
+    "provenance": "declared load convention: applied at the seat top plane; value derived from it"
+   },
+   "lean_direction": {
+    "value": [
+     1.0,
+     0.0
+    ],
+    "unit": "unit-vector",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  },
+  {
+   "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+   "description": "person shifted to the seat edge, strong sideways push",
+   "person_offset_x": {
+    "value": 0.17,
+    "unit": "m",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "person_height_z": {
+    "value": 0.55,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-EQ",
+    "operand_ids": {
+     "source": "declared_stack_check.seat_top_z"
+    },
+    "provenance": "declared load convention: point mass carried at the seat top plane; value derived from it"
+   },
+   "horizontal_force": {
+    "value": 150.0,
+    "unit": "N",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   },
+   "force_height_z": {
+    "value": 0.55,
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-EQ",
+    "operand_ids": {
+     "source": "declared_stack_check.seat_top_z"
+    },
+    "provenance": "declared load convention: applied at the seat top plane; value derived from it"
+   },
+   "lean_direction": {
+    "value": [
+     1.0,
+     0.0
+    ],
+    "unit": "unit-vector",
+    "status": "DECLARED_BENCHMARK_ASSUMPTION"
+   }
+  }
+ ],
+ "non_functional_visual_elements": [],
+ "boundaries": [
+  "these values were declared BEFORE any verdict was computed; no value may be tuned afterward to manufacture an outcome - a change is a new article version",
+  "no claim about any real stool, person, or floor",
+  "mass properties and verdicts are NOT stated here; PS4/PS5 must derive them",
+  "this benchmark is an authored model: physics supplies a deterministic, independently recomputable oracle INSIDE these declared assumptions; it does not establish real-world ground truth or real-stool safety"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema_version": "ps001-article-state-v1.0",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.0+cand-base_radius_m",
+ "definition_path": "variant-cand-base_radius_m.json",
+ "definition_sha256": "8D31DED249DC28EECB23A4ED14E844D4756634F02BCB47C58030C3125304656B",
+ "validated": {
+  "components": 3,
+  "scenarios": 2,
+  "missing_decisive_values": [
+   "user_load_proxy.friction_coefficient_mu"
+  ]
+ },
+ "missing_decisive_values": [
+  "user_load_proxy.friction_coefficient_mu"
+ ],
+ "state_disposition": "COMPLETE_WITH_DECLARED_MISSING",
+ "boundaries": [
+  "typed state only; nothing here is physical truth about any real article",
+  "mass properties and verdicts are not established here (PS4/PS5)",
+  "a MISSING decisive value can only produce INFORMATION_REQUEST or HOLD downstream, never a default"
+ ]
+}

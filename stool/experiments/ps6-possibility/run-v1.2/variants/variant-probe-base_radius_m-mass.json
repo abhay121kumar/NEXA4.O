@@ -1,0 +1,160 @@
+{
+ "schema_version": "ps001-mass-properties-v1.0",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.2+probe-base_radius_m",
+ "definition_sha256": "1C85BB579F4F203D91F2D32C3EC4105109D04DD46A8C762734DAB665A91320E2",
+ "components": {
+  "base": {
+   "volume": {
+    "value": 0.007696902001294993,
+    "unit": "m^3",
+    "status": "DERIVED",
+    "formula_id": "F-VOL-CYL",
+    "operand_ids": [
+     "base.radius",
+     "base.height"
+    ],
+    "provenance": "pi * r^2 * h over the declared cylinder"
+   },
+   "mass": {
+    "value": 60.4206807101657,
+    "unit": "kg",
+    "status": "DERIVED",
+    "formula_id": "F-MASS",
+    "operand_ids": [
+     "materials.steel.density",
+     "base.volume"
+    ],
+    "provenance": "rho * V with declared density"
+   },
+   "com": {
+    "value": [
+     0.0,
+     0.0,
+     0.01
+    ],
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-COM",
+    "operand_ids": [
+     "base.base_z",
+     "base.height",
+     "base.axis_xy"
+    ],
+    "provenance": "cylinder centroid: axis position, half-height above base_z"
+   }
+  },
+  "column": {
+   "volume": {
+    "value": 0.0017812830345854127,
+    "unit": "m^3",
+    "status": "DERIVED",
+    "formula_id": "F-VOL-CYL",
+    "operand_ids": [
+     "column.radius",
+     "column.height"
+    ],
+    "provenance": "pi * r^2 * h over the declared cylinder"
+   },
+   "mass": {
+    "value": 13.98307182149549,
+    "unit": "kg",
+    "status": "DERIVED",
+    "formula_id": "F-MASS",
+    "operand_ids": [
+     "materials.steel.density",
+     "column.volume"
+    ],
+    "provenance": "rho * V with declared density"
+   },
+   "com": {
+    "value": [
+     0.0,
+     0.0,
+     0.335
+    ],
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-COM",
+    "operand_ids": [
+     "column.base_z",
+     "column.height",
+     "column.axis_xy"
+    ],
+    "provenance": "cylinder centroid: axis position, half-height above base_z"
+   }
+  },
+  "seat": {
+   "volume": {
+    "value": 0.0028863382504856223,
+    "unit": "m^3",
+    "status": "DERIVED",
+    "formula_id": "F-VOL-CYL",
+    "operand_ids": [
+     "seat.radius",
+     "seat.height"
+    ],
+    "provenance": "pi * r^2 * h over the declared cylinder"
+   },
+   "mass": {
+    "value": 2.0204367753399355,
+    "unit": "kg",
+    "status": "DERIVED",
+    "formula_id": "F-MASS",
+    "operand_ids": [
+     "materials.plywood.density",
+     "seat.volume"
+    ],
+    "provenance": "rho * V with declared density"
+   },
+   "com": {
+    "value": [
+     0.0,
+     0.0,
+     0.665
+    ],
+    "unit": "m",
+    "status": "DERIVED",
+    "formula_id": "F-COM",
+    "operand_ids": [
+     "seat.base_z",
+     "seat.height",
+     "seat.axis_xy"
+    ],
+    "provenance": "cylinder centroid: axis position, half-height above base_z"
+   }
+  }
+ },
+ "total_mass": {
+  "value": 76.42418930700111,
+  "unit": "kg",
+  "status": "DERIVED",
+  "formula_id": "F-TOTAL-MASS",
+  "operand_ids": [
+   "base.mass",
+   "column.mass",
+   "seat.mass"
+  ],
+  "provenance": "sum of component masses"
+ },
+ "assembly_com": {
+  "value": [
+   0.0,
+   0.0,
+   0.08678046025796891
+  ],
+  "unit": "m",
+  "status": "DERIVED",
+  "formula_id": "F-COM",
+  "operand_ids": [
+   "base.mass",
+   "column.mass",
+   "seat.mass",
+   "base.com",
+   "column.com",
+   "seat.com"
+  ],
+  "provenance": "mass-weighted mean of component centroids (article only, no person)"
+ },
+ "result_sha256": "382E0A1D273DED7ACBD319481FCF3389E73A12AC0431E6311D46B64D4B5ECE95"
+}

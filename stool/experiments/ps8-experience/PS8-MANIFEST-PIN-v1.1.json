@@ -1,0 +1,8 @@
+{
+ "schema_version": "ps8-manifest-pin-v1.1",
+ "date": "2026-08-31",
+ "status": "PIN CANDIDATE PREPARED \u2014 COMPILED TRUST ANCHOR NOT YET IMPLEMENTED",
+ "manifest_file": "ps8-experience/PS8-INPUT-MANIFEST-v1.2.json",
+ "manifest_sha256": "7E74C47A745C817113001AF140487D2EFE9C0ED9D6F9354A81A1801ADAD7280A",
+ "rule": "this JSON is NOT the trust anchor; the anchor exists only when this value is a compiled constant in the L0 custody layer, proven by the first L0 test and frozen with the PS8 controls. Changing the manifest requires a new pin, a new build and a new freeze."
+}

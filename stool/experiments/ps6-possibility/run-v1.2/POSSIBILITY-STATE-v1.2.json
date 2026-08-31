@@ -1,0 +1,100 @@
+{
+ "schema_version": "ps001-possibility-state-v1.2",
+ "definition_sha256": "FC24DD6C9E8F328A026CCEF60AB69B9C99A45BBA53188594ABEC599A3D312EDC",
+ "stability_sha256": "B113633CD51B8697D2DFD0A510A66380BAA7357C7BA8E27F4D11502F99A31E1B",
+ "no_change": [
+  {
+   "type": "NO_CHANGE",
+   "scenario_id": "S1-CENTRED-LIGHT-REACH",
+   "basis": "computed margin 102.834 N*m >= threshold 5.0",
+   "role": "context"
+  }
+ ],
+ "candidates": [
+  {
+   "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+   "variable": "base_radius_m",
+   "derived_value": 0.2098874896867728,
+   "derivation": "minimum threshold-reaching value along this one variable direction, bisected within the frozen bounds and numerical guard; every step re-solved through the frozen PS2->PS4->PS5 chain; no cross-variable comparison measure exists",
+   "computed_comparison": {
+    "margin_nm": 5.000001000000012,
+    "all_margins_nm": {
+     "S1-CENTRED-LIGHT-REACH": 117.68491350000002,
+     "S2-EDGE-LEAN-STRONG-PUSH": 5.000001000000012
+    },
+    "all_verdicts": {
+     "S1-CENTRED-LIGHT-REACH": "BOUNDED_SCENARIO_SATISFIED",
+     "S2-EDGE-LEAN-STRONG-PUSH": "BOUNDED_SCENARIO_SATISFIED"
+    },
+    "total_mass_kg": 37.73165263992666,
+    "footprint_radius_m": 0.2098874896867728,
+    "seat_top_z_m": 0.68
+   },
+   "variant_definition": "variant-cand-base_radius_m.json",
+   "variant_definition_sha256": "36FB0CEF12FCBBB0A4A0A192D066F3BCCF4492A893673A22B87BED183B534615",
+   "type": "DERIVED_CANDIDATE",
+   "non_claims": [
+    "NOT_A_SELECTION",
+    "NOT_A_SAFETY_CLAIM",
+    "NOT_AN_AUTHORIZATION"
+   ]
+  }
+ ],
+ "abstract_directions": [
+  {
+   "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+   "variable": "column_mass_scale",
+   "derived_value": 1.5415195988021544,
+   "derivation": "minimum threshold-reaching value along this one variable direction, bisected within the frozen bounds and numerical guard; every step re-solved through the frozen PS2->PS4->PS5 chain; no cross-variable comparison measure exists",
+   "computed_comparison": {
+    "margin_nm": 5.000001000000012,
+    "all_margins_nm": {
+     "S1-CENTRED-LIGHT-REACH": 117.6849135,
+     "S2-EDGE-LEAN-STRONG-PUSH": 5.000001000000012
+    },
+    "all_verdicts": {
+     "S1-CENTRED-LIGHT-REACH": "BOUNDED_SCENARIO_SATISFIED",
+     "S2-EDGE-LEAN-STRONG-PUSH": "BOUNDED_SCENARIO_SATISFIED"
+    },
+    "total_mass_kg": 43.30481790417728,
+    "footprint_radius_m": 0.2,
+    "seat_top_z_m": 0.68
+   },
+   "variant_definition": "variant-cand-column_mass_scale.json",
+   "variant_definition_sha256": "D46994AC1151476ED0620640B84BC56430A0E9C66E1D9FF31C2E877AA119954C",
+   "type": "ABSTRACT_DIRECTION",
+   "hold_reason": "PHYSICAL_MEANS_UNSPECIFIED",
+   "non_promotable": true,
+   "non_claims": [
+    "NOT_A_CANDIDATE",
+    "NOT_A_PROPOSAL",
+    "no ballast geometry, material choice or construction establishes this mass change; it is a computed sensitivity direction only"
+   ]
+  }
+ ],
+ "holds": [],
+ "insufficient_within_bounds": [
+  {
+   "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+   "variable": "seat_height_m",
+   "computed_fact": "even at the declared bound 0.55, the recomputed margin stays below the threshold; this single variable cannot close the gap within the declared space"
+  }
+ ],
+ "information_requests": [
+  {
+   "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+   "affects_scenarios": [
+    "S1-CENTRED-LIGHT-REACH",
+    "S2-EDGE-LEAN-STRONG-PUSH"
+   ]
+  }
+ ],
+ "comparison_rule": "computed quantities only (margins, mass, footprint, height); no ranking exists; selection is a human act",
+ "boundaries": [
+  "every value was derived by per-variable search and re-solved through the frozen chain; no value was authored",
+  "candidates are realizable geometry possibilities, not proposals, selections or safety claims",
+  "abstract directions are computed sensitivity results with no declared physical means; they can never become proposals in this slice",
+  "all results hold inside the declared benchmark assumptions only; nothing here is real-world ground truth"
+ ],
+ "result_sha256": "B6B3B6538290291EA36BB21D1A3EB164D1A6DC7EBE5D1621D531EAA50BDC677E"
+}

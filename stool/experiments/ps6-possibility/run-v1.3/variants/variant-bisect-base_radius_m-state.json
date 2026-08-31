@@ -1,0 +1,24 @@
+{
+ "schema_version": "ps001-article-state-v1.3",
+ "article_id": "PS001-STOOL-BENCHMARK",
+ "article_version": "1.3+bisect-base_radius_m",
+ "definition_path": "variant-bisect-base_radius_m.json",
+ "definition_sha256": "B627C74D1F8C70114316C3FDB25AD8A56D4384F50AA7D66B51C1E581CC4BBEFB",
+ "contract_sha256": "CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC",
+ "validated": {
+  "components": 3,
+  "scenarios": 2,
+  "missing_decisive_values": [
+   "user_load_proxy.friction_coefficient_mu"
+  ]
+ },
+ "missing_decisive_values": [
+  "user_load_proxy.friction_coefficient_mu"
+ ],
+ "state_disposition": "COMPLETE_WITH_DECLARED_MISSING",
+ "boundaries": [
+  "typed state only; this benchmark is an authored model \u2014 physics is a deterministic oracle inside its declared assumptions, not real-world ground truth",
+  "mass properties and verdicts are not established here (PS4/PS5)",
+  "a MISSING decisive value can only produce INFORMATION_REQUEST or HOLD downstream, never a default"
+ ]
+}

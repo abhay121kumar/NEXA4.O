@@ -1,0 +1,33 @@
+{
+  "schema_version": "ps3-controls-freeze-v1.0",
+  "status": "FROZEN",
+  "freeze_created_at_utc": "2026-08-30T14:31:21.699634Z",
+  "file_count": 2,
+  "files": [
+    {
+      "path": "experiments/ps001/ps3-core/core_v10.py",
+      "bytes": 8422,
+      "sha256": "88CA03CDA1EF610555D8E2DBE39C90C94C92D0B7116D01D362DA34C7FA1AFEF1"
+    },
+    {
+      "path": "experiments/ps001/ps3-core/test_ps3_core.py",
+      "bytes": 6557,
+      "sha256": "211A559C96C8B1F4166E2730CD9D8A2C4D2BE1B23E78E18FAE5BE276EDAE8350"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "F3904EEEB165ED891F117B2133C947E73AFD7346CADA04F535D8F4063F8C9801",
+  "detection_power": {
+    "tests_run": 14,
+    "tests_passed": 14,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "notes": [
+        "one mutation string was initially a no-op (recorded, remutated, retested red by 2 named tests)",
+        "scratch on D:/.tmp only"
+      ]
+    }
+  }
+}

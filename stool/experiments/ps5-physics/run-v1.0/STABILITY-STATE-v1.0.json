@@ -1,0 +1,189 @@
+{
+  "schema_version": "ps001-stability-state-v1.0",
+  "article_id": "PS001-STOOL-BENCHMARK",
+  "article_version": "1.0",
+  "definition_sha256": "99C1C471C7A9A6836EEF3B693F3D514FC9BE8B08EBFE33B6B2E809E970653C10",
+  "mass_properties_sha256": "9BC8F8604BD0E6A827C48FFFC7E105404F80657C329F902A825104E1B49D53A8",
+  "scenarios": [
+    {
+      "scenario_id": "S1-CENTRED-LIGHT-REACH",
+      "restoring_moment": {
+        "value": 143.6335120092171,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "article.base.mass",
+          "article.column.mass",
+          "article.seat.mass",
+          "person_proxy.mass",
+          "support_boundary.radius",
+          "conventions.gravity"
+        ],
+        "provenance": "sum of m_i*g*(R_support - s_i) over article components and the person proxy"
+      },
+      "overturning_moment": {
+        "value": 40.800000000000004,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "S1-CENTRED-LIGHT-REACH.horizontal_force",
+          "S1-CENTRED-LIGHT-REACH.force_height_z"
+        ],
+        "provenance": "F_h * h_F"
+      },
+      "stability_margin": {
+        "value": 102.83351200921709,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "restoring_moment",
+          "overturning_moment"
+        ],
+        "provenance": "restoring minus overturning; margin > 0 means the bounded scenario does not tip"
+      },
+      "verdict": "BOUNDED_SCENARIO_SATISFIED",
+      "verdict_rule": {
+        "formula_id": "F-STABILITY-VERDICT",
+        "margin_threshold_nm": 5.0
+      },
+      "sliding_check": {
+        "result": "INFORMATION_REQUEST",
+        "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+        "note": "the tipping verdict above is conditional on the declared no-sliding assumption; friction sufficiency cannot be established without mu"
+      },
+      "sensitivities": {
+        "d_margin_d_support_radius": {
+          "value": 1085.9169350460854,
+          "unit": "N*m/m",
+          "status": "DERIVED",
+          "formula_id": "F-TIP-MARGIN",
+          "operand_ids": [
+            "total system mass",
+            "conventions.gravity"
+          ],
+          "provenance": "partial derivative: widening the support boundary adds restoring moment at this rate"
+        },
+        "d_margin_d_horizontal_force": {
+          "value": -0.68,
+          "unit": "N*m/N",
+          "status": "DERIVED",
+          "formula_id": "F-TIP-MARGIN",
+          "operand_ids": [
+            "S1-CENTRED-LIGHT-REACH.force_height_z"
+          ],
+          "provenance": "partial derivative: stronger push reduces the margin at this rate"
+        }
+      },
+      "assumptions": [
+        "rigid bodies; quasi-static; flat level floor",
+        "no sliding at the contact (declared assumption; see sliding_check)",
+        "circular support boundary equal to the base rim",
+        "person modelled as a point mass at the declared offset and height"
+      ]
+    },
+    {
+      "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH",
+      "restoring_moment": {
+        "value": 92.14859950921712,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "article.base.mass",
+          "article.column.mass",
+          "article.seat.mass",
+          "person_proxy.mass",
+          "support_boundary.radius",
+          "conventions.gravity"
+        ],
+        "provenance": "sum of m_i*g*(R_support - s_i) over article components and the person proxy"
+      },
+      "overturning_moment": {
+        "value": 102.00000000000001,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "S2-EDGE-LEAN-STRONG-PUSH.horizontal_force",
+          "S2-EDGE-LEAN-STRONG-PUSH.force_height_z"
+        ],
+        "provenance": "F_h * h_F"
+      },
+      "stability_margin": {
+        "value": -9.851400490782893,
+        "unit": "N*m",
+        "status": "DERIVED",
+        "formula_id": "F-TIP-MARGIN",
+        "operand_ids": [
+          "restoring_moment",
+          "overturning_moment"
+        ],
+        "provenance": "restoring minus overturning; margin > 0 means the bounded scenario does not tip"
+      },
+      "verdict": "BOUNDED_SCENARIO_NOT_SATISFIED",
+      "verdict_rule": {
+        "formula_id": "F-STABILITY-VERDICT",
+        "margin_threshold_nm": 5.0
+      },
+      "sliding_check": {
+        "result": "INFORMATION_REQUEST",
+        "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+        "note": "the tipping verdict above is conditional on the declared no-sliding assumption; friction sufficiency cannot be established without mu"
+      },
+      "sensitivities": {
+        "d_margin_d_support_radius": {
+          "value": 1085.9169350460854,
+          "unit": "N*m/m",
+          "status": "DERIVED",
+          "formula_id": "F-TIP-MARGIN",
+          "operand_ids": [
+            "total system mass",
+            "conventions.gravity"
+          ],
+          "provenance": "partial derivative: widening the support boundary adds restoring moment at this rate"
+        },
+        "d_margin_d_horizontal_force": {
+          "value": -0.68,
+          "unit": "N*m/N",
+          "status": "DERIVED",
+          "formula_id": "F-TIP-MARGIN",
+          "operand_ids": [
+            "S2-EDGE-LEAN-STRONG-PUSH.force_height_z"
+          ],
+          "provenance": "partial derivative: stronger push reduces the margin at this rate"
+        }
+      },
+      "assumptions": [
+        "rigid bodies; quasi-static; flat level floor",
+        "no sliding at the contact (declared assumption; see sliding_check)",
+        "circular support boundary equal to the base rim",
+        "person modelled as a point mass at the declared offset and height"
+      ]
+    }
+  ],
+  "information_requests": [
+    {
+      "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+      "affects_scenarios": [
+        "S1-CENTRED-LIGHT-REACH",
+        "S2-EDGE-LEAN-STRONG-PUSH"
+      ]
+    }
+  ],
+  "verdict_source": "deterministic kernel plus independent verifier; never a visual or interactive layer",
+  "boundaries": [
+    "bounded quasi-static scenarios only; no dynamics, strength, fatigue, comfort or safety claim",
+    "verdicts are conditional on the stated assumptions; the missing friction coefficient is an open INFORMATION_REQUEST"
+  ],
+  "result_sha256": "7A3835D37FA64D61DEF4353EC489732AA2D8569E0ED120D52C5DDA563D9EAAA7",
+  "independent_recomputation": {
+    "comparison_failures": 0,
+    "status": "PASS",
+    "method": "separate implementation re-deriving masses from the definition with compensated torque sums"
+  },
+  "controls_freeze_aggregate_sha256": "28F90D599AC2590E35D643591AB66BE0886A0D765205C4904D6E5FD61F767440",
+  "generated_at_utc": "2026-08-30T14:39:10.853004Z"
+}

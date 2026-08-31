@@ -1,0 +1,142 @@
+{
+ "schema_version": "ps001-proposal-state-v1.2",
+ "baseline_definition_sha256": "FC24DD6C9E8F328A026CCEF60AB69B9C99A45BBA53188594ABEC599A3D312EDC",
+ "possibility_sha256": "0109877332A03A83A7617023856279E1F4B625C4F13C4CA4017AC92935B2C421",
+ "baseline": {
+  "metrics": {
+   "total_mass_kg": 35.732710461379334,
+   "footprint_radius_m": 0.2,
+   "seat_top_z_m": 0.68,
+   "assembly_com_z_m": 0.17421604614001573
+  },
+  "scenarios": {
+   "S1-CENTRED-LIGHT-REACH": {
+    "margin_nm": 102.83351200921709,
+    "verdict": "BOUNDED_SCENARIO_SATISFIED",
+    "sliding": "INFORMATION_REQUEST"
+   },
+   "S2-EDGE-LEAN-STRONG-PUSH": {
+    "margin_nm": -9.851400490782893,
+    "verdict": "BOUNDED_SCENARIO_NOT_SATISFIED",
+    "sliding": "INFORMATION_REQUEST"
+   }
+  },
+  "information_requests": [
+   {
+    "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+    "affects_scenarios": [
+     "S1-CENTRED-LIGHT-REACH",
+     "S2-EDGE-LEAN-STRONG-PUSH"
+    ]
+   }
+  ]
+ },
+ "proposals": [
+  {
+   "proposal_id": "PS001-PROPOSAL-1",
+   "status": "PROPOSAL",
+   "derived_from_candidate": {
+    "variable": "base_radius_m",
+    "derived_value": 0.2098874896867728,
+    "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH"
+   },
+   "proposal_definition": "PS001-DEFINITION-1.3-proposal-1.json",
+   "proposal_definition_sha256": "55AEBA450093294762805AF4F7015FC21515E844070BC51BA37205C23BB03E77",
+   "baseline_definition_sha256": "FC24DD6C9E8F328A026CCEF60AB69B9C99A45BBA53188594ABEC599A3D312EDC",
+   "before_after": {
+    "margins": {
+     "S1-CENTRED-LIGHT-REACH": {
+      "before_nm": 102.83351200921709,
+      "after_nm": 117.68491350000002,
+      "delta_nm": 14.851401490782933,
+      "verdict_before": "BOUNDED_SCENARIO_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     },
+     "S2-EDGE-LEAN-STRONG-PUSH": {
+      "before_nm": -9.851400490782893,
+      "after_nm": 5.000001000000012,
+      "delta_nm": 14.851401490782905,
+      "verdict_before": "BOUNDED_SCENARIO_NOT_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     }
+    },
+    "metrics_before": {
+     "total_mass_kg": 35.732710461379334,
+     "footprint_radius_m": 0.2,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.17421604614001573
+    },
+    "metrics_after": {
+     "total_mass_kg": 37.73165263992666,
+     "footprint_radius_m": 0.2098874896867728,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.16551623157964854
+    }
+   },
+   "adverse_consequences": [
+    {
+     "metric": "footprint_radius_m",
+     "before": 0.2,
+     "after": 0.2098874896867728,
+     "delta": 0.009887489686772777,
+     "meaning": "larger floor footprint"
+    },
+    {
+     "metric": "total_mass_kg",
+     "before": 35.732710461379334,
+     "after": 37.73165263992666,
+     "delta": 1.998942178547324,
+     "meaning": "heavier article"
+    }
+   ],
+   "adverse_boundary": "adverse enumeration covers ONLY the three declared comparison metrics; strength, floor pressure, cost, ergonomics, manufacturability, transport, joint loading and all other consequences are unmodelled in this slice",
+   "information_requests": [
+    {
+     "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+     "affects_scenarios": [
+      "S1-CENTRED-LIGHT-REACH",
+      "S2-EDGE-LEAN-STRONG-PUSH"
+     ]
+    }
+   ],
+   "non_claims": [
+    "NOT_ACCEPTED",
+    "NOT_A_SAFETY_CLAIM",
+    "NOT_AN_AUTHORIZATION",
+    "acceptance requires a recorded human judgment (PS3 ledger; mediated at PS9)"
+   ]
+  }
+ ],
+ "non_promotable_directions": [
+  {
+   "type": "HOLD",
+   "variable": "column_mass_scale",
+   "derived_value": 1.5415195988021544,
+   "reason": "PHYSICAL_MEANS_UNSPECIFIED",
+   "basis": "computed sensitivity direction from PS6; no physical means (ballast geometry, material, construction) is declared, so no proposal exists for it in this slice",
+   "computed_comparison": {
+    "margin_nm": 5.000001000000012,
+    "all_margins_nm": {
+     "S1-CENTRED-LIGHT-REACH": 117.6849135,
+     "S2-EDGE-LEAN-STRONG-PUSH": 5.000001000000012
+    },
+    "all_verdicts": {
+     "S1-CENTRED-LIGHT-REACH": "BOUNDED_SCENARIO_SATISFIED",
+     "S2-EDGE-LEAN-STRONG-PUSH": "BOUNDED_SCENARIO_SATISFIED"
+    },
+    "total_mass_kg": 43.30481790417728,
+    "footprint_radius_m": 0.2,
+    "seat_top_z_m": 0.68
+   }
+  }
+ ],
+ "boundaries": [
+  "the baseline definition file is untouched; every proposal is a new versioned definition with a different hash and different content",
+  "no proposal is accepted here; PROPOSAL is the only status this checkpoint can emit",
+  "every improvement figure is a computed signed delta; adverse enumeration is mechanical but covers only the three declared metrics \u2014 everything else is unmodelled",
+  "all results hold inside the declared benchmark assumptions only; nothing here is real-world ground truth or a safety claim"
+ ],
+ "result_sha256": "CEF2365AA180544E69CE3B8C8A1BF7E688FBDCF8EDD68F1C0E2FC9BB2E138FE4"
+}

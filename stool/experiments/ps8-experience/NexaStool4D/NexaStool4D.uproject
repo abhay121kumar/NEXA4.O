@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "NEXA PS8: 4D time-aware experience projecting the frozen PS-001 stool artifacts. Projection and interaction only - the verdict source is the frozen PS5 kernel + verifier, never this visual layer.",
+	"Modules": [
+		{
+			"Name": "NexaStool4D",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

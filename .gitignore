@@ -40,3 +40,12 @@ evidence/stage-6/excluded-controls/openbim-schependomlaan/*.ifc
 .tmp/
 .tools/
 .scratch/
+
+# ---- Unreal Engine generated directories (PS8 NexaStool4D) ----
+stool/experiments/ps8-experience/NexaStool4D/Binaries/
+stool/experiments/ps8-experience/NexaStool4D/Intermediate/
+stool/experiments/ps8-experience/NexaStool4D/DerivedDataCache/
+stool/experiments/ps8-experience/NexaStool4D/Saved/
+stool/experiments/ps8-experience/NexaStool4D/.vs/
+stool/experiments/ps8-experience/NexaStool4D/*.sln
+stool/experiments/*/_test_tmp*/

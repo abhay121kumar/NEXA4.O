@@ -1,0 +1,39 @@
+{
+  "schema_version": "ps2-controls-freeze-v1.0",
+  "status": "FROZEN",
+  "freeze_created_at_utc": "2026-08-30T14:28:23.565309Z",
+  "file_count": 3,
+  "files": [
+    {
+      "path": "experiments/ps001/ps2-article/PS2-ARTICLE-DEFINITION-v1.0.json",
+      "bytes": 5067,
+      "sha256": "99C1C471C7A9A6836EEF3B693F3D514FC9BE8B08EBFE33B6B2E809E970653C10"
+    },
+    {
+      "path": "experiments/ps001/ps2-article/article_engine_v10.py",
+      "bytes": 8992,
+      "sha256": "E22ECEE8197AB7129D543D623E11CD7F716FC598F6B5685B6BFE42590D752D90"
+    },
+    {
+      "path": "experiments/ps001/ps2-article/test_ps2_article.py",
+      "bytes": 6211,
+      "sha256": "A103B10D67961573F6CDC3D5E121845B60ACFA6347895B1B70DD2D8CE4242245"
+    }
+  ],
+  "aggregate_recipe": "path+NUL+bytes+NUL+SHA256+LF per file in order; SHA-256 of concatenation",
+  "aggregate_sha256": "265C1ED047F39E54BAA0A6BFAC4B7B664A1EF4043204CD291FAC25674D8404F2",
+  "detection_power": {
+    "tests_run": 17,
+    "tests_passed": 17,
+    "fault_injection": {
+      "faults_injected": 5,
+      "faults_detected_by_named_red_test": 5,
+      "crashes": 0,
+      "notes": [
+        "the validator first refused the authors own benchmark (S2 person proxy beyond the seat rim) - definition corrected pre-freeze from 0.18 m to 0.17 m",
+        "fault F2 initially went undetected, exposing a real suite gap; a uniquely-dependent test was added and the fault retested red",
+        "scratch on D:/.tmp only"
+      ]
+    }
+  }
+}

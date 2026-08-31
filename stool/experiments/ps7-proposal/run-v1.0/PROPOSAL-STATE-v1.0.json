@@ -1,0 +1,185 @@
+{
+ "schema_version": "ps001-proposal-state-v1.0",
+ "baseline_definition_sha256": "99C1C471C7A9A6836EEF3B693F3D514FC9BE8B08EBFE33B6B2E809E970653C10",
+ "possibility_sha256": "C5A96C9B96C264F056640CFA107DCFDC2B3D73EA7589336448F9990734055890",
+ "baseline": {
+  "metrics": {
+   "total_mass_kg": 35.732710461379334,
+   "footprint_radius_m": 0.2,
+   "seat_top_z_m": 0.68,
+   "assembly_com_z_m": 0.17421604614001573
+  },
+  "scenarios": {
+   "S1-CENTRED-LIGHT-REACH": {
+    "margin_nm": 102.83351200921709,
+    "verdict": "BOUNDED_SCENARIO_SATISFIED",
+    "sliding": "INFORMATION_REQUEST"
+   },
+   "S2-EDGE-LEAN-STRONG-PUSH": {
+    "margin_nm": -9.851400490782893,
+    "verdict": "BOUNDED_SCENARIO_NOT_SATISFIED",
+    "sliding": "INFORMATION_REQUEST"
+   }
+  },
+  "information_requests": [
+   {
+    "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+    "affects_scenarios": [
+     "S1-CENTRED-LIGHT-REACH",
+     "S2-EDGE-LEAN-STRONG-PUSH"
+    ]
+   }
+  ]
+ },
+ "proposals": [
+  {
+   "proposal_id": "PS001-PROPOSAL-1",
+   "status": "PROPOSAL",
+   "derived_from_candidate": {
+    "variable": "base_radius_m",
+    "derived_value": 0.2098874896867728,
+    "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH"
+   },
+   "proposal_definition": "PS001-DEFINITION-1.1-proposal-1.json",
+   "proposal_definition_sha256": "BBCD9ACDABD280A5116858400ED50AFBB11C8EB6B7D703D231D6C5D0E5DEB196",
+   "baseline_definition_sha256": "99C1C471C7A9A6836EEF3B693F3D514FC9BE8B08EBFE33B6B2E809E970653C10",
+   "before_after": {
+    "margins": {
+     "S1-CENTRED-LIGHT-REACH": {
+      "before_nm": 102.83351200921709,
+      "after_nm": 117.68491350000002,
+      "delta_nm": 14.851401490782933,
+      "verdict_before": "BOUNDED_SCENARIO_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     },
+     "S2-EDGE-LEAN-STRONG-PUSH": {
+      "before_nm": -9.851400490782893,
+      "after_nm": 5.000001000000012,
+      "delta_nm": 14.851401490782905,
+      "verdict_before": "BOUNDED_SCENARIO_NOT_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     }
+    },
+    "metrics_before": {
+     "total_mass_kg": 35.732710461379334,
+     "footprint_radius_m": 0.2,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.17421604614001573
+    },
+    "metrics_after": {
+     "total_mass_kg": 37.73165263992666,
+     "footprint_radius_m": 0.2098874896867728,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.16551623157964854
+    }
+   },
+   "adverse_consequences": [
+    {
+     "metric": "footprint_radius_m",
+     "before": 0.2,
+     "after": 0.2098874896867728,
+     "delta": 0.009887489686772777,
+     "meaning": "larger floor footprint"
+    },
+    {
+     "metric": "total_mass_kg",
+     "before": 35.732710461379334,
+     "after": 37.73165263992666,
+     "delta": 1.998942178547324,
+     "meaning": "heavier article"
+    }
+   ],
+   "information_requests": [
+    {
+     "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+     "affects_scenarios": [
+      "S1-CENTRED-LIGHT-REACH",
+      "S2-EDGE-LEAN-STRONG-PUSH"
+     ]
+    }
+   ],
+   "non_claims": [
+    "NOT_ACCEPTED",
+    "NOT_A_SAFETY_CLAIM",
+    "NOT_AN_AUTHORIZATION",
+    "acceptance requires a recorded human judgment (PS3 ledger; mediated at PS9)"
+   ]
+  },
+  {
+   "proposal_id": "PS001-PROPOSAL-2",
+   "status": "PROPOSAL",
+   "derived_from_candidate": {
+    "variable": "column_mass_scale",
+    "derived_value": 1.5415195988021544,
+    "scenario_id": "S2-EDGE-LEAN-STRONG-PUSH"
+   },
+   "proposal_definition": "PS001-DEFINITION-1.1-proposal-2.json",
+   "proposal_definition_sha256": "EDEB6B6C89EECE0CCF41E576CC66CD7D9A5E47966CE9334FD235197BE5F38984",
+   "baseline_definition_sha256": "99C1C471C7A9A6836EEF3B693F3D514FC9BE8B08EBFE33B6B2E809E970653C10",
+   "before_after": {
+    "margins": {
+     "S1-CENTRED-LIGHT-REACH": {
+      "before_nm": 102.83351200921709,
+      "after_nm": 117.6849135,
+      "delta_nm": 14.851401490782905,
+      "verdict_before": "BOUNDED_SCENARIO_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     },
+     "S2-EDGE-LEAN-STRONG-PUSH": {
+      "before_nm": -9.851400490782893,
+      "after_nm": 5.000001000000012,
+      "delta_nm": 14.851401490782905,
+      "verdict_before": "BOUNDED_SCENARIO_NOT_SATISFIED",
+      "verdict_after": "BOUNDED_SCENARIO_SATISFIED",
+      "computed_direction": "IMPROVED"
+     }
+    },
+    "metrics_before": {
+     "total_mass_kg": 35.732710461379334,
+     "footprint_radius_m": 0.2,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.17421604614001573
+    },
+    "metrics_after": {
+     "total_mass_kg": 43.30481790417728,
+     "footprint_radius_m": 0.2,
+     "seat_top_z_m": 0.68,
+     "assembly_com_z_m": 0.20233008593114551
+    }
+   },
+   "adverse_consequences": [
+    {
+     "metric": "total_mass_kg",
+     "before": 35.732710461379334,
+     "after": 43.30481790417728,
+     "delta": 7.572107442797943,
+     "meaning": "heavier article"
+    }
+   ],
+   "information_requests": [
+    {
+     "missing_value_name": "user_load_proxy.friction_coefficient_mu",
+     "affects_scenarios": [
+      "S1-CENTRED-LIGHT-REACH",
+      "S2-EDGE-LEAN-STRONG-PUSH"
+     ]
+    }
+   ],
+   "non_claims": [
+    "NOT_ACCEPTED",
+    "NOT_A_SAFETY_CLAIM",
+    "NOT_AN_AUTHORIZATION",
+    "acceptance requires a recorded human judgment (PS3 ledger; mediated at PS9)"
+   ]
+  }
+ ],
+ "boundaries": [
+  "the baseline definition file is untouched; every proposal is a new versioned definition with a different hash",
+  "no proposal is accepted here; PROPOSAL is the only status this checkpoint can emit",
+  "every improvement figure is a computed signed delta, and every adverse consequence is enumerated mechanically"
+ ],
+ "result_sha256": "01721EC53DAFE2A09579B8EE4241B86415CFE02AE5077AED00E64A8CC6F9A3AC"
+}
