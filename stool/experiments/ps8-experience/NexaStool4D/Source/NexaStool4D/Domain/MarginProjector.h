@@ -48,20 +48,26 @@ namespace NexaDomain
 		double ProjectedMarginNm = 0.0;
 		double AnchorMarginNm = 0.0;
 		bool bAgrees = false;
-		// the verdict the experience may show: the anchor's verdict when
-		// agreeing, DISAGREEMENT otherwise
+		// the verdict the experience may show. It is NEVER copied from the
+		// anchor (L1 review defect 1): the check re-derives the verdict from
+		// the projected margin AND from the anchor margin through the frozen
+		// threshold, and requires both to equal the recorded verdict —
+		// anything else is DISAGREEMENT. Identity is enforced inside the
+		// check (scenario id must equal anchor id), and any non-finite
+		// input is DISAGREEMENT.
 		EVerdict DisplayVerdict = EVerdict::Disagreement;
+		FString Note; // named reason when DisplayVerdict is DISAGREEMENT
 	};
 
-	// baseline t=1 against the PS5 anchor
+	// baseline t=1 against the PS5 anchor, under the frozen threshold
 	FProjectionCheck CheckBaselineAtFullLoad(
 		const FArticleRecord& Baseline, const FScenarioRecord& Scenario,
-		const FScenarioAnchor& Anchor);
+		const FScenarioAnchor& Anchor, double ThresholdNm);
 
 	// proposal t=1 against the PS7 before_after anchor
 	FProjectionCheck CheckProposalAtFullLoad(
 		const FProposalRecord& Proposal, const FScenarioRecord& Scenario,
-		const FProposalMarginAnchor& Anchor);
+		const FProposalMarginAnchor& Anchor, double ThresholdNm);
 
 	// runtime-DERIVED threshold clearance (never read from any file):
 	// anchor margin minus the contract threshold

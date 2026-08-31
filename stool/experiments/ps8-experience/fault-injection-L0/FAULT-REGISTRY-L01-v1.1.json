@@ -1,0 +1,78 @@
+{
+ "schema_version": "ps8-l01-fault-registry-v1.1",
+ "date": "2026-08-31",
+ "supersession": "supersedes FAULT-REGISTRY-L0-v1.0.json: adds the L1 semantic-custody guards (sixth review) and per-case test filters/totals; the v1.0 registry, receipt and outputs remain history",
+ "rule": "each case disables one guard; DETECTED iff the mutated build compiles, ALL tests in the case's filter complete (a crash/abort never counts), every expected test reports Result={Fail}, and the source is byte-restored afterward; the finalize step must return an all-Success clean control",
+ "cases": [
+  {
+   "id": "M1-pin-bypass",
+   "claim": "the manifest hash is checked against the compiled pin",
+   "file": "NexaStool4D/Source/NexaStool4D/Custody/InputManifest.cpp",
+   "filter": "NexaStool4D.Custody",
+   "total_tests": 9,
+   "old": "\tif (ActualSha != ExpectedManifestSha)",
+   "new": "\tif (false)",
+   "expected_fail_tests": ["TamperRefusals"]
+  },
+  {
+   "id": "M2-artifact-hash-off",
+   "claim": "every artifact's bytes are hash-verified against the manifest",
+   "file": "NexaStool4D/Source/NexaStool4D/Custody/InputManifest.cpp",
+   "filter": "NexaStool4D.Custody",
+   "total_tests": 9,
+   "old": "\tif (ActualSha != Record.Sha256)",
+   "new": "\tif (false)",
+   "expected_fail_tests": ["TamperRefusals"]
+  },
+  {
+   "id": "M3-allowlist-off",
+   "claim": "only manifest-listed paths can be opened",
+   "file": "NexaStool4D/Source/NexaStool4D/Custody/InputManifest.cpp",
+   "filter": "NexaStool4D.Custody",
+   "total_tests": 9,
+   "old": "\tconst int32* Index = PathIndex.Find(RelativePath);\n\tif (!Index)\n\t{\n\t\tOutError = FString::Printf(\n\t\t\tTEXT(\"custody refusal: '%s' is not on the manifest allowlist\"),\n\t\t\t*RelativePath);\n\t\treturn false;\n\t}",
+   "new": "\tconst int32* Index = PathIndex.Find(RelativePath);\n\tstatic const int32 FallbackIndex = 0;\n\tif (!Index)\n\t{\n\t\tIndex = &FallbackIndex;\n\t}",
+   "expected_fail_tests": ["AllowlistRefusals", "OutputClearingOnRefusal"]
+  },
+  {
+   "id": "M4-duplicate-key-guard-off",
+   "claim": "duplicate JSON object keys are refused at parse time",
+   "file": "NexaStool4D/Source/NexaStool4D/Custody/NexaJson.cpp",
+   "filter": "NexaStool4D.Custody",
+   "total_tests": 9,
+   "old": "\t\t\tif (Seen.Contains(Key->String))",
+   "new": "\t\t\tif (false)",
+   "expected_fail_tests": ["StrictJsonRefusals"]
+  },
+  {
+   "id": "M5-verdict-rederive-off",
+   "claim": "the production check re-derives verdicts from both margins through the frozen threshold (a forged verdict with a correct margin must be DISAGREEMENT)",
+   "file": "NexaStool4D/Source/NexaStool4D/Domain/MarginProjector.cpp",
+   "filter": "NexaStool4D",
+   "total_tests": 17,
+   "old": "\t\tif (FromProjected != RecordedVerdict\n\t\t\t|| FromAnchor != RecordedVerdict)",
+   "new": "\t\tif (false)",
+   "expected_fail_tests": ["ProductionVerdictGate"]
+  },
+  {
+   "id": "M6-candidate-binding-off",
+   "claim": "a proposal must match a retained PS6 candidate (teleported possibility refused)",
+   "file": "NexaStool4D/Source/NexaStool4D/Domain/StoolRecords.cpp",
+   "filter": "NexaStool4D",
+   "total_tests": 17,
+   "old": "\t\tif (!bBoundToCandidate)",
+   "new": "\t\tif (false)",
+   "expected_fail_tests": ["ForgedPackageRefusals"]
+  },
+  {
+   "id": "M7-unit-check-off",
+   "claim": "typed extraction refuses unit substitution",
+   "file": "NexaStool4D/Source/NexaStool4D/Domain/StoolRecords.cpp",
+   "filter": "NexaStool4D",
+   "total_tests": 17,
+   "old": "\t\tif (!Field->TryGetString(TEXT(\"unit\"), Unit)\n\t\t\t|| !ExactString(Unit, ExpectedUnit))",
+   "new": "\t\tif (!Field->TryGetString(TEXT(\"unit\"), Unit))",
+   "expected_fail_tests": ["ForgedPackageRefusals"]
+  }
+ ]
+}

@@ -71,6 +71,12 @@ namespace NexaDomain
 		{
 			OutVerdict = EVerdict::InformationRequest;
 		}
+		else if (Text.Equals(TEXT("DISAGREEMENT"),
+		                     ESearchCase::CaseSensitive))
+		{
+			// sixth canonical display state: full six-value round-trip
+			OutVerdict = EVerdict::Disagreement;
+		}
 		else
 		{
 			return false;
@@ -78,9 +84,16 @@ namespace NexaDomain
 		return true;
 	}
 
-	// F-STABILITY-VERDICT, exactly as frozen in the contract
+	// F-STABILITY-VERDICT, exactly as frozen in the contract.
+	// A non-finite input is a COMPUTATIONAL disagreement, never a physical
+	// verdict (NaN would otherwise fall through both comparisons into
+	// UNDERDETERMINED — L1 review defect 6).
 	inline EVerdict VerdictFromMargin(double MarginNm, double ThresholdNm)
 	{
+		if (!FMath::IsFinite(MarginNm) || !FMath::IsFinite(ThresholdNm))
+		{
+			return EVerdict::Disagreement;
+		}
 		if (MarginNm >= ThresholdNm)
 		{
 			return EVerdict::BoundedScenarioSatisfied;
