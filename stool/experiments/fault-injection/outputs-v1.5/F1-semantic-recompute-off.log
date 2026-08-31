@@ -1,0 +1,45 @@
+test_a01_unit_substitution_is_refused (__main__.PS2ArticleV13Tests.test_a01_unit_substitution_is_refused) ... ok
+test_a03_subject_substitution_is_refused (__main__.PS2ArticleV13Tests.test_a03_subject_substitution_is_refused) ... ok
+test_a07_fabricated_material_is_refused (__main__.PS2ArticleV13Tests.test_a07_fabricated_material_is_refused) ... ok
+test_aggregate_formula_in_definition_is_refused (__main__.PS2ArticleV13Tests.test_aggregate_formula_in_definition_is_refused) ... ok
+test_custody_with_wrong_recomputed_value_is_refused (__main__.PS2ArticleV13Tests.test_custody_with_wrong_recomputed_value_is_refused) ... FAIL
+test_derived_density_via_mass_formula_is_refused (__main__.PS2ArticleV13Tests.test_derived_density_via_mass_formula_is_refused) ... ok
+test_derived_without_custody_is_refused (__main__.PS2ArticleV13Tests.test_derived_without_custody_is_refused) ... ok
+test_duplicate_json_key_is_refused_at_parse (__main__.PS2ArticleV13Tests.test_duplicate_json_key_is_refused_at_parse) ... ok
+test_false_contact_is_refused (__main__.PS2ArticleV13Tests.test_false_contact_is_refused) ... ok
+test_infinity_value_is_refused (__main__.PS2ArticleV13Tests.test_infinity_value_is_refused) ... ok
+test_missing_mu_carrying_value_is_refused (__main__.PS2ArticleV13Tests.test_missing_mu_carrying_value_is_refused) ... ok
+test_missing_operand_value_is_refused (__main__.PS2ArticleV13Tests.test_missing_operand_value_is_refused) ... ok
+test_nan_json_constant_is_refused_at_parse (__main__.PS2ArticleV13Tests.test_nan_json_constant_is_refused_at_parse) ... ok
+test_nan_value_is_refused (__main__.PS2ArticleV13Tests.test_nan_value_is_refused) ... ok
+test_nan_vector_entry_is_refused (__main__.PS2ArticleV13Tests.test_nan_vector_entry_is_refused) ... ok
+test_operand_symbol_mismatch_is_refused (__main__.PS2ArticleV13Tests.test_operand_symbol_mismatch_is_refused) ... ok
+test_operand_unit_mismatch_is_refused (__main__.PS2ArticleV13Tests.test_operand_unit_mismatch_is_refused) ... ok
+test_person_beyond_seat_rim_is_refused (__main__.PS2ArticleV13Tests.test_person_beyond_seat_rim_is_refused) ... ok
+test_positive_control_relationships_are_derived_with_custody (__main__.PS2ArticleV13Tests.test_positive_control_relationships_are_derived_with_custody) ... ok
+test_positive_control_v13_definition_validates (__main__.PS2ArticleV13Tests.test_positive_control_v13_definition_validates) ... ok
+test_relation_substitution_to_seat_rim_is_refused (__main__.PS2ArticleV13Tests.test_relation_substitution_to_seat_rim_is_refused) ... ok
+test_resolvable_formula_with_invented_operands_is_refused (__main__.PS2ArticleV13Tests.test_resolvable_formula_with_invented_operands_is_refused) ... ok
+test_reviewer_forgery_fcom_with_invented_operands_is_refused (__main__.PS2ArticleV13Tests.test_reviewer_forgery_fcom_with_invented_operands_is_refused) ... ok
+test_self_referential_feq_is_refused (__main__.PS2ArticleV13Tests.test_self_referential_feq_is_refused) ... ok
+test_stack_inconsistency_is_refused (__main__.PS2ArticleV13Tests.test_stack_inconsistency_is_refused) ... ok
+test_superseded_v12_schema_is_refused (__main__.PS2ArticleV13Tests.test_superseded_v12_schema_is_refused) ... ok
+test_tampered_contract_is_refused (__main__.PS2ArticleV13Tests.test_tampered_contract_is_refused) ... ok
+test_two_node_cycle_is_refused (__main__.PS2ArticleV13Tests.test_two_node_cycle_is_refused) ... ok
+
+======================================================================
+FAIL: test_custody_with_wrong_recomputed_value_is_refused (__main__.PS2ArticleV13Tests.test_custody_with_wrong_recomputed_value_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\.tmp\v14-faults\F1-semantic-recompute-off\experiments\ps2-article\test_ps2_article_v13.py", line 98, in test_custody_with_wrong_recomputed_value_is_refused
+    self.assertRefused(definition, "custody violation")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\.tmp\v14-faults\F1-semantic-recompute-off\experiments\ps2-article\test_ps2_article_v13.py", line 45, in assertRefused
+    self.assertIn(fragment, str(ctx.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'custody violation' not found in 'column is not stacked on the base top face'
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.063s
+
+FAILED (failures=1)

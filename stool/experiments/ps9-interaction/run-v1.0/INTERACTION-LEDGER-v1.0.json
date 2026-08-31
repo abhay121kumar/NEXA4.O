@@ -1,0 +1,146 @@
+[
+ {
+  "sequence": 1,
+  "previous_event_sha256": null,
+  "record": {
+   "record_id": "session-start-0001",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "interaction session opened against the verified PS8 evidence",
+    "utc": "2026-08-31T11:20:28.066219+00:00",
+    "ps8_freeze_aggregate": "5FAAB9112E37A12B1A3FA3E02CB034D0745C59C1431D5AE20D63F768E36E590F",
+    "ps8_freeze_sha256": "73A3150B444589A63893FE465F82540935660CB38B0443A1411FEC8151232048",
+    "manifest_sha256": "7E74C47A745C817113001AF140487D2EFE9C0ED9D6F9354A81A1801ADAD7280A"
+   }
+  },
+  "event_sha256": "B358CC075961F7DD6FFF271017613D301FFE157BBCA88C0482DF646C47BA54BE"
+ },
+ {
+  "sequence": 2,
+  "previous_event_sha256": "B358CC075961F7DD6FFF271017613D301FFE157BBCA88C0482DF646C47BA54BE",
+  "record": {
+   "record_id": "view-0002",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "subject viewed",
+    "action": "VIEW_SUBJECT",
+    "subject_id": "base"
+   }
+  },
+  "event_sha256": "9727C9BFECAB74EC91509535F6398B466411160E4B6A255D2DF4D8807A3C6244"
+ },
+ {
+  "sequence": 3,
+  "previous_event_sha256": "9727C9BFECAB74EC91509535F6398B466411160E4B6A255D2DF4D8807A3C6244",
+  "record": {
+   "record_id": "view-0003",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "subject viewed",
+    "action": "VIEW_SUBJECT",
+    "subject_id": "seat"
+   }
+  },
+  "event_sha256": "29A605634EA18B22EEF5C663F0995C5BEF9B91C778BA7EAEB9216CB33E839E47"
+ },
+ {
+  "sequence": 4,
+  "previous_event_sha256": "29A605634EA18B22EEF5C663F0995C5BEF9B91C778BA7EAEB9216CB33E839E47",
+  "record": {
+   "record_id": "view-0004",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "subject viewed",
+    "action": "VIEW_SUBJECT",
+    "subject_id": "S2-EDGE-LEAN-STRONG-PUSH"
+   }
+  },
+  "event_sha256": "F37C6CFFE9B78E8DF5500B326FC6152317CB31766D361C31923C78B5A77D4D24"
+ },
+ {
+  "sequence": 5,
+  "previous_event_sha256": "F37C6CFFE9B78E8DF5500B326FC6152317CB31766D361C31923C78B5A77D4D24",
+  "record": {
+   "record_id": "scrub-0005",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "timeline scrubbed",
+    "action": "SCRUB",
+    "t": 0.0
+   }
+  },
+  "event_sha256": "A1529AFDF492E702316DE875BEBC515A44C81DBF8BB823544A1A706D67A0AE8A"
+ },
+ {
+  "sequence": 6,
+  "previous_event_sha256": "A1529AFDF492E702316DE875BEBC515A44C81DBF8BB823544A1A706D67A0AE8A",
+  "record": {
+   "record_id": "scrub-0006",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "timeline scrubbed",
+    "action": "SCRUB",
+    "t": 0.5
+   }
+  },
+  "event_sha256": "2F85B02F926798BA0C8CD9070B308396DD886DED7D5813B3E8373BC40A8A1BF4"
+ },
+ {
+  "sequence": 7,
+  "previous_event_sha256": "2F85B02F926798BA0C8CD9070B308396DD886DED7D5813B3E8373BC40A8A1BF4",
+  "record": {
+   "record_id": "scrub-0007",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "timeline scrubbed",
+    "action": "SCRUB",
+    "t": 1.0
+   }
+  },
+  "event_sha256": "EE8E3514542762FB6B26C7C4930C6A82229897F1A580E0526903B94B03F96C54"
+ },
+ {
+  "sequence": 8,
+  "previous_event_sha256": "EE8E3514542762FB6B26C7C4930C6A82229897F1A580E0526903B94B03F96C54",
+  "record": {
+   "record_id": "switch-0008",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "article view switched",
+    "action": "SWITCH_VIEW",
+    "view": "PS001-PROPOSAL-1"
+   }
+  },
+  "event_sha256": "27C594BBE9AFCDD61267354CAF1EDB0BB664F74BB2DEA7DCB99853BD486AF4A5"
+ },
+ {
+  "sequence": 9,
+  "previous_event_sha256": "27C594BBE9AFCDD61267354CAF1EDB0BB664F74BB2DEA7DCB99853BD486AF4A5",
+  "record": {
+   "record_id": "view-0009",
+   "kind": "ASSERTION",
+   "content": {
+    "statement": "subject viewed",
+    "action": "VIEW_SUBJECT",
+    "subject_id": "PS001-PROPOSAL-1"
+   }
+  },
+  "event_sha256": "5B097229930A030D1397FD1F702B231A78E65B91F22EF49A9F30AC86CA281208"
+ },
+ {
+  "sequence": 10,
+  "previous_event_sha256": "5B097229930A030D1397FD1F702B231A78E65B91F22EF49A9F30AC86CA281208",
+  "record": {
+   "record_id": "acceptance-request-0010",
+   "kind": "PROPOSAL",
+   "content": {
+    "state": "PROPOSED",
+    "frozen_proposal_id": "PS001-PROPOSAL-1",
+    "proposal_state_sha256": "9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1",
+    "definition_sha256": "6CDC61FF647816379A733CAD010E34E2F25C360F8BD5FCD0521EBE6310F3715F",
+    "note": "acceptance requires a recorded human judgment; nothing is accepted by interaction alone"
+   }
+  },
+  "event_sha256": "3B08D3BFF48AE70E9C99A45B6C8D3A81F95947C5C2D5084893259F10A007D038"
+ }
+]

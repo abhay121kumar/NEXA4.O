@@ -1,0 +1,63 @@
+{
+ "schema_version": "ps001-controls-freeze-ps9-v1.0",
+ "checkpoint": "PS9 \u2014 accountable interaction ledger",
+ "date": "2026-08-31",
+ "recipe": "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+ "files": [
+  {
+   "path": "ps3-core/core_v10.py",
+   "sha256": "88CA03CDA1EF610555D8E2DBE39C90C94C92D0B7116D01D362DA34C7FA1AFEF1",
+   "bytes": 8422
+  },
+  {
+   "path": "ps9-interaction/interaction_ledger_v10.py",
+   "sha256": "1C2C9151C8F6124330BA6717517FE1CB91F7A2FA539BD6CF8B2134BB2743579B",
+   "bytes": 9938
+  },
+  {
+   "path": "ps9-interaction/verify_interaction_v10.py",
+   "sha256": "FEAF63DAB6FFDA3EC0B1B310E554B20440E69E3C4CB44D3CED45CE23F7970A09",
+   "bytes": 7126
+  },
+  {
+   "path": "ps9-interaction/test_ps9_interaction.py",
+   "sha256": "05177E5FC9AF5465A1C503F23DE10A7D784A797CA64BC05321FA4442EB028ACA",
+   "bytes": 9614
+  },
+  {
+   "path": "fault-injection/FAULT-REGISTRY-v1.4.json",
+   "sha256": "BD6368311439D6EB12799FA9933B70AC7980DEE2294AF7B80006566E0C4E561D",
+   "bytes": 8134
+  },
+  {
+   "path": "fault-injection/fault_driver_v15.py",
+   "sha256": "62C358A508F3EA551DB57E2ABF2A4A43D80C90981A403554F0B85F2C6A54D6DD",
+   "bytes": 8189
+  },
+  {
+   "path": "fault-injection/FAULT-RUN-RECEIPT-v1.5.json",
+   "sha256": "1C575B6C8CDF90BC73524DE0EF9B0169C2BD474619DCE3AC9EC21B1CA3F2C141",
+   "bytes": 20295
+  },
+  {
+   "path": "ps8-experience/PS8-INPUT-MANIFEST-v1.2.json",
+   "sha256": "7E74C47A745C817113001AF140487D2EFE9C0ED9D6F9354A81A1801ADAD7280A",
+   "bytes": 3298
+  },
+  {
+   "path": "ps8-experience/PS8-MANIFEST-PIN-v1.1.json",
+   "sha256": "CF2B5746E18DFFE37694DCADB15A6E9B27CAEA2909495585464D6E373A6EBFD4",
+   "bytes": 583
+  },
+  {
+   "path": "ps8-experience/PS8-CONTROLS-FREEZE-v1.0.json",
+   "sha256": "73A3150B444589A63893FE465F82540935660CB38B0443A1411FEC8151232048",
+   "bytes": 9982
+  }
+ ],
+ "aggregate_sha256": "F73362940492CE81B3C71B5C54725018E6B3AE154195C8E689BB4E2C3CC6AD73",
+ "detection_record": {
+  "tests": "PS9 12/12 green (attacks A-PS9-01..05 as named tests)",
+  "fault_injection": "fault-injection/FAULT-RUN-RECEIPT-v1.5.json: 15/15 (8 chain + 7 PS9/core guards) detected by named assertion failures; F14's first mutation was a syntax-error crash \u2014 correctly classified as NOT detection, redone validly and detected"
+ }
+}

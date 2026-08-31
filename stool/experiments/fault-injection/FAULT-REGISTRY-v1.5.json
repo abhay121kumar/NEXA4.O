@@ -1,0 +1,235 @@
+{
+ "schema_version": "ps001-fault-registry-v1.5",
+ "date": "2026-08-31",
+ "rule": "each case names its disabled guard (claim), its target suite, and the exact tests that must FAIL BY ASSERTION; a crash (ERROR) or an unexecuted expected test never counts as detection",
+ "cases": [
+  {
+   "id": "F1-semantic-recompute-off",
+   "claim": "article engine v1.3 recomputes every DERIVED value through its formula",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_custody_with_wrong_recomputed_value_is_refused"
+   ],
+   "old": "    if abs(recomputed - declared) > max(ABS_TOL,",
+   "new": "    if False and abs(recomputed - declared) > max(ABS_TOL,"
+  },
+  {
+   "id": "F2-admissible-target-guard-off",
+   "claim": "article engine v1.3 admits DERIVED values only at declared relation targets",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_two_node_cycle_is_refused",
+    "test_resolvable_formula_with_invented_operands_is_refused",
+    "test_aggregate_formula_in_definition_is_refused"
+   ],
+   "old": "    admissible = _admissible_for(name)\n    if admissible is None:\n        raise ArticleError(\n            f\"derivation custody violation: no admissible relation is \"\n            f\"declared for target '{name}' \u2014 a DERIVED value may exist only \"\n            f\"at a declared relation target\")\n    allowed_fid, allowed_operands = admissible",
+   "new": "    admissible = _admissible_for(name)\n    if admissible is None:\n        admissible = (fid, operand_ids)\n    allowed_fid, allowed_operands = admissible"
+  },
+  {
+   "id": "F3-relation-substitution-check-off",
+   "claim": "article engine v1.3 refuses operands differing from the declared relation (also kills self-reference/cycles)",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_self_referential_feq_is_refused",
+    "test_relation_substitution_to_seat_rim_is_refused"
+   ],
+   "old": "    if operand_ids != allowed_operands:",
+   "new": "    if False:"
+  },
+  {
+   "id": "F4-finite-check-off",
+   "claim": "article engine v1.3 refuses NaN/Infinity values",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_nan_value_is_refused",
+    "test_infinity_value_is_refused",
+    "test_nan_vector_entry_is_refused"
+   ],
+   "old": "def _require_finite(value: Any, name: str) -> None:\n    if isinstance(value, bool):",
+   "new": "def _require_finite(value: Any, name: str) -> None:\n    return\n    if isinstance(value, bool):"
+  },
+  {
+   "id": "F5-strict-json-off",
+   "claim": "article engine v1.3 refuses non-finite JSON constants and duplicate keys at parse time",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_nan_json_constant_is_refused_at_parse",
+    "test_duplicate_json_key_is_refused_at_parse"
+   ],
+   "old": "    value = json.loads(path.read_text(encoding=\"utf-8\"),\n                       parse_constant=_refuse_constant,\n                       object_pairs_hook=_refuse_duplicates)",
+   "new": "    value = json.loads(path.read_text(encoding=\"utf-8\"))"
+  },
+  {
+   "id": "F6-contract-pin-off",
+   "claim": "article engine v1.3 refuses a contract whose bytes differ from the pinned hash",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "expected_red_tests": [
+    "test_tampered_contract_is_refused"
+   ],
+   "old": "    if sha256_file(contract_path) != expected_sha:",
+   "new": "    if False:"
+  },
+  {
+   "id": "F7-ps6-hold-basis-check-off",
+   "claim": "PS6 verifier v1.3 flags scenario HOLDs without contract basis",
+   "file": "ps6-possibility/verify_possibility_v13.py",
+   "target_suite": "ps6-possibility/test_ps6_possibility_v13.py",
+   "expected_red_tests": [
+    "test_baseless_hold_is_caught_by_verifier"
+   ],
+   "old": "        if hold.get(\"reason\") not in allowed_hold_reasons:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F8-ps7-realizable-check-off",
+   "claim": "PS7 verifier v1.3 flags proposals from non-realizable variables",
+   "file": "ps7-proposal/verify_proposal_v13.py",
+   "target_suite": "ps7-proposal/test_ps7_proposal_v13.py",
+   "expected_red_tests": [
+    "test_abstract_proposal_in_result_is_caught_by_verifier"
+   ],
+   "old": "        if variable not in REALIZABLE_VARIABLES:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F9-ledger-chain-verify-on-open-off",
+   "claim": "the engine refuses to open a tampered ledger",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_direct_edit_is_caught"
+   ],
+   "old": "            CORE.EventLog.verify_serialized(events)  # A-PS9-01",
+   "new": "            pass  # verification disabled"
+  },
+  {
+   "id": "F10-identity-check-off",
+   "claim": "views/switches/requests accept only frozen identities",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_unknown_subject_is_refused_and_caught"
+   ],
+   "old": "        if subject_id not in known:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F11-scrub-validation-off",
+   "claim": "scrub positions must be finite in [0,1]",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_invalid_scrub_values_are_refused"
+   ],
+   "old": "        if not (isinstance(t, (int, float)) and math.isfinite(t)\n                and 0.0 <= float(t) <= 1.0):",
+   "new": "        if False:"
+  },
+  {
+   "id": "F12-verifier-tamper-check-off",
+   "claim": "the verifier recomputes every event hash",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_direct_edit_is_caught"
+   ],
+   "old": "        if event.get(\"event_sha256\") != expected:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F13-verifier-acceptance-gate-off",
+   "claim": "an ACCEPTED record must trace to a recorded ACCEPT judgment",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_forged_accepted_record_is_caught_by_verifier"
+   ],
+   "old": "            if state == \"ACCEPTED\":",
+   "new": "            if False:"
+  },
+  {
+   "id": "F14-verifier-stale-hash-check-off",
+   "claim": "recorded artifact hashes are re-checked against disk",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_stale_recorded_hash_is_caught"
+   ],
+   "old": "            if \"proposal_state_sha256\" in content \\\n                    and content[\"proposal_state_sha256\"] \\\n                    != _sha_file(root / PROPOSAL_STATE_REL):",
+   "new": "            if False:"
+  },
+  {
+   "id": "F15-core-judgment-gate-off",
+   "claim": "the PS3 core refuses acceptance without a matching judgment",
+   "file": "ps3-core/core_v10.py",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "expected_red_tests": [
+    "test_engine_refuses_acceptance_without_judgment"
+   ],
+   "old": "        judgment = self.find(judgment_id)",
+   "new": "        judgment = {\"kind\": \"HUMAN_JUDGMENT\", \"content\": {\"target_record_id\": proposal_id, \"verdict\": \"ACCEPT\"}}\n        _unused = judgment_id"
+  },
+  {
+   "id": "F16-live-source-resolution-off",
+   "claim": "an explanation node without a live source is a finding (authored values cannot hide behind a correct hash)",
+   "file": "ps10-explanation/verify_explanation_v10.py",
+   "target_suite": "ps10-explanation/test_ps10_explanation.py",
+   "expected_red_tests": [
+    "test_authored_node_without_source_is_caught"
+   ],
+   "old": "            if resolved is None:",
+   "new": "            if False:"
+  },
+  {
+   "id": "F17-verdict-rederive-off",
+   "claim": "every explained verdict re-derives from margin + threshold",
+   "file": "ps10-explanation/verify_explanation_v10.py",
+   "target_suite": "ps10-explanation/test_ps10_explanation.py",
+   "expected_red_tests": [
+    "test_forged_verdict_is_caught"
+   ],
+   "old": "        if trail[\"verdict\"] != expected:",
+   "new": "        if False:"
+  },
+  {
+   "id": "F18-node-sha-check-off",
+   "claim": "every node's source artifact re-hashes to the recorded sha",
+   "file": "ps10-explanation/verify_explanation_v10.py",
+   "target_suite": "ps10-explanation/test_ps10_explanation.py",
+   "expected_red_tests": [
+    "test_stale_source_sha_is_caught"
+   ],
+   "old": "            if node.get(\"source_sha256\") != actual_sha:",
+   "new": "            if False:"
+  },
+  {
+   "id": "F19-hold-omission-check-off",
+   "claim": "an omitted open item (mu request) is a finding",
+   "file": "ps10-explanation/verify_explanation_v10.py",
+   "target_suite": "ps10-explanation/test_ps10_explanation.py",
+   "expected_red_tests": [
+    "test_omitted_hold_items_are_caught"
+   ],
+   "old": "    if not any(t == \"INFORMATION_REQUEST\"\n               and \"friction_coefficient_mu\" in s for t, s in kinds):",
+   "new": "    if False:"
+  },
+  {
+   "id": "F20-engine-open-act-omitted",
+   "claim": "the engine reports the open acceptance act (nothing hidden)",
+   "file": "ps10-explanation/explanation_engine_v10.py",
+   "target_suite": "ps10-explanation/test_ps10_explanation.py",
+   "expected_red_tests": [
+    "test_positive_control_builds_and_verifies",
+    "test_positive_control_open_items_all_present"
+   ],
+   "old": "    holds.append({\"type\": \"OPEN_HUMAN_ACT\",",
+   "new": "    _skipped = ({\"type\": \"OPEN_HUMAN_ACT\","
+  }
+ ],
+ "supersession": "supersedes v1.4: adds the PS10 explanation guards; prior registries/receipts/outputs remain history"
+}

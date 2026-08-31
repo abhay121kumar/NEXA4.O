@@ -1,0 +1,48 @@
+{
+ "schema_version": "ps001-controls-freeze-ps10-v1.0",
+ "checkpoint": "PS10 \u2014 explanation, responsibility and HOLD",
+ "date": "2026-08-31",
+ "recipe": "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+ "files": [
+  {
+   "path": "ps10-explanation/explanation_engine_v10.py",
+   "sha256": "A390C5F6828CD863DD4FAC66AF1309C996114CB556F9E3EAEA6EF76B27430EAA",
+   "bytes": 9964
+  },
+  {
+   "path": "ps10-explanation/verify_explanation_v10.py",
+   "sha256": "981844E5585DCB90285F3B348B53E906A2643A169385E848C96BD0E18FDC1067",
+   "bytes": 6886
+  },
+  {
+   "path": "ps10-explanation/test_ps10_explanation.py",
+   "sha256": "5E5A7337257AD6977B822EF033982F2872CF7A8BA6BE83F0F400984E5D67769C",
+   "bytes": 5156
+  },
+  {
+   "path": "fault-injection/FAULT-REGISTRY-v1.5.json",
+   "sha256": "6A3BAA289A5B54F08FD499AC1D52452AD7D0C923C0764BB201D2C32CBB6FF242",
+   "bytes": 10417
+  },
+  {
+   "path": "fault-injection/fault_driver_v16.py",
+   "sha256": "2183D081365B8993C0D1B0E6F3DDA9C2A7665E7BB342A9FC79864A117A2F7B1A",
+   "bytes": 8245
+  },
+  {
+   "path": "fault-injection/FAULT-RUN-RECEIPT-v1.6.json",
+   "sha256": "598A574A6EF2FFA9F28A96119B890640D455CDD6FB48FEA6E940BFF63A29D439",
+   "bytes": 25729
+  },
+  {
+   "path": "ps9-interaction/run-v1.0/INTERACTION-LEDGER-v1.0.json",
+   "sha256": "56D141A4ACAA3C921742DA37723A5A25FA041B6F6C9611B7814C8A6A2DAA16A8",
+   "bytes": 4569
+  }
+ ],
+ "aggregate_sha256": "E50C808553D49A8ADE2572F43CB810752C4471700E4B7D27012725DD8C13175F",
+ "detection_record": {
+  "tests": "PS10 10/10 green",
+  "fault_injection": "fault-injection/FAULT-RUN-RECEIPT-v1.6.json: 20/20 detected (chain + PS9 + PS10 guards)"
+ }
+}

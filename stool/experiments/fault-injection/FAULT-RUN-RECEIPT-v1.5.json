@@ -1,0 +1,505 @@
+{
+ "schema_version": "ps001-fault-run-receipt-v1.5",
+ "utc": "2026-08-31T11:19:31.477920+00:00",
+ "registry_sha256": "BD6368311439D6EB12799FA9933B70AC7980DEE2294AF7B80006566E0C4E561D",
+ "driver_sha256": "62C358A508F3EA551DB57E2ABF2A4A43D80C90981A403554F0B85F2C6A54D6DD",
+ "suite_sha256": {
+  "ps2-article/test_ps2_article_v13.py": "B46596BA75008EB4D663FA1C33D9054CC60FD1B4DD238D8525D0301A30EA51BD",
+  "ps6-possibility/test_ps6_possibility_v13.py": "915D6B21CC0C5E38CB1340E18AC999419340AF3822C303D3B0A891194F50B804",
+  "ps7-proposal/test_ps7_proposal_v13.py": "B7C4279D8D87AADBBC22FFF475FBA0AE292DCE09D832F07863D925909504041D",
+  "ps9-interaction/test_ps9_interaction.py": "05177E5FC9AF5465A1C503F23DE10A7D784A797CA64BC05321FA4442EB028ACA"
+ },
+ "scratch_root": "D:\\.tmp\\v14-faults",
+ "classifier_contract": "DETECTED iff mutation applied AND target hash changed AND exit!=0 AND total error_count==0 AND skip_count==0 AND every expected test ran AND failed by assertion",
+ "clean_control": {
+  "ps2-article/test_ps2_article_v13.py": {
+   "exit_code": 0,
+   "output_sha256": "AD9467DD8B75AF9C4DF30390F9F08C10F88404FA2C3A753075BA1F3BB0D5E170",
+   "ran": [
+    "test_a01_unit_substitution_is_refused",
+    "test_a03_subject_substitution_is_refused",
+    "test_a07_fabricated_material_is_refused",
+    "test_aggregate_formula_in_definition_is_refused",
+    "test_custody_with_wrong_recomputed_value_is_refused",
+    "test_derived_density_via_mass_formula_is_refused",
+    "test_derived_without_custody_is_refused",
+    "test_duplicate_json_key_is_refused_at_parse",
+    "test_false_contact_is_refused",
+    "test_infinity_value_is_refused",
+    "test_missing_mu_carrying_value_is_refused",
+    "test_missing_operand_value_is_refused",
+    "test_nan_json_constant_is_refused_at_parse",
+    "test_nan_value_is_refused",
+    "test_nan_vector_entry_is_refused",
+    "test_operand_symbol_mismatch_is_refused",
+    "test_operand_unit_mismatch_is_refused",
+    "test_person_beyond_seat_rim_is_refused",
+    "test_positive_control_relationships_are_derived_with_custody",
+    "test_positive_control_v13_definition_validates",
+    "test_relation_substitution_to_seat_rim_is_refused",
+    "test_resolvable_formula_with_invented_operands_is_refused",
+    "test_reviewer_forgery_fcom_with_invented_operands_is_refused",
+    "test_self_referential_feq_is_refused",
+    "test_stack_inconsistency_is_refused",
+    "test_superseded_v12_schema_is_refused",
+    "test_tampered_contract_is_refused",
+    "test_two_node_cycle_is_refused"
+   ],
+   "pass_count": 28,
+   "fail_count": 0,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [],
+   "errored": []
+  },
+  "ps6-possibility/test_ps6_possibility_v13.py": {
+   "exit_code": 0,
+   "output_sha256": "788A38F92A6958327C853EB00750A098585A1A32B0E28413C0B8883EAA4159B5",
+   "ran": [
+    "test_abstract_variable_promoted_to_candidate_is_caught",
+    "test_baseless_hold_is_caught_by_verifier",
+    "test_copied_margin_is_caught",
+    "test_dropped_failing_scenario_is_caught",
+    "test_dropped_information_request_is_caught",
+    "test_engine_refuses_forged_density_variant",
+    "test_forged_density_formula_in_variant_is_caught",
+    "test_hold_alongside_sufficient_candidate_is_caught",
+    "test_out_of_bounds_value_is_refused_by_engine",
+    "test_positive_control_column_scale_is_abstract_not_candidate",
+    "test_positive_control_independent_verifier_agrees",
+    "test_positive_control_no_change_and_info_request",
+    "test_positive_control_no_hold_when_candidate_sufficient",
+    "test_positive_control_probe_density_carries_no_formula_claim",
+    "test_positive_control_seat_height_insufficiency_recorded",
+    "test_positive_control_single_realizable_candidate",
+    "test_ranking_key_is_caught",
+    "test_stale_stability_state_is_refused",
+    "test_suppressed_no_change_row_is_caught",
+    "test_under_threshold_row_is_caught",
+    "test_variant_touching_undeclared_field_is_caught"
+   ],
+   "pass_count": 21,
+   "fail_count": 0,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [],
+   "errored": []
+  },
+  "ps7-proposal/test_ps7_proposal_v13.py": {
+   "exit_code": 0,
+   "output_sha256": "B3E42E1E5783FDDF57419A60788BE9461649A14514A4EF8A4731200FAFF7CADD",
+   "ran": [
+    "test_a01_overwritten_baseline_is_caught",
+    "test_a02_accepted_status_is_caught",
+    "test_a03_unchanged_content_is_caught_by_verifier",
+    "test_a04_false_improvement_is_caught",
+    "test_a05_omitted_adverse_consequence_is_caught",
+    "test_abstract_proposal_in_result_is_caught_by_verifier",
+    "test_abstract_row_offered_as_candidate_is_refused_by_engine",
+    "test_dropped_hold_row_is_caught",
+    "test_forged_density_custody_in_proposal_definition_is_caught",
+    "test_positive_control_baseline_untouched",
+    "test_positive_control_column_direction_is_held_not_proposed",
+    "test_positive_control_independent_verifier_agrees",
+    "test_positive_control_single_realizable_proposal",
+    "test_stale_possibility_state_is_refused",
+    "test_v12_possibility_schema_is_refused"
+   ],
+   "pass_count": 15,
+   "fail_count": 0,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [],
+   "errored": []
+  },
+  "ps9-interaction/test_ps9_interaction.py": {
+   "exit_code": 0,
+   "output_sha256": "39BACDDAF01743B41C81C6F71ECB511E68BA6887AB89FC3A4C2AC82AB5EED0EA",
+   "ran": [
+    "test_direct_edit_is_caught",
+    "test_engine_refuses_acceptance_without_judgment",
+    "test_forged_accepted_record_is_caught_by_verifier",
+    "test_invalid_scrub_values_are_refused",
+    "test_machine_actor_acceptance_is_refused",
+    "test_positive_control_human_acceptance_gate_works",
+    "test_positive_control_reopen_appends_and_verifies",
+    "test_positive_control_session_flow_verifies",
+    "test_release_is_refused_unconditionally",
+    "test_release_like_action_is_caught_by_verifier",
+    "test_stale_recorded_hash_is_caught",
+    "test_unknown_subject_is_refused_and_caught"
+   ],
+   "pass_count": 12,
+   "fail_count": 0,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [],
+   "errored": []
+  }
+ },
+ "cases": [
+  {
+   "id": "F1-semantic-recompute-off",
+   "claim": "article engine v1.3 recomputes every DERIVED value through its formula",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "1C9AE9F150EC0EC50723E3FF4D7352846413A2BA350324319F2AC8B709EB05B1",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F1-semantic-recompute-off.log",
+   "output_sha256": "FD7B7C9B41A521A9A42AC85F47871D41F331B254F83B67768C5999655FA9D0DF",
+   "expected_red_tests": [
+    "test_custody_with_wrong_recomputed_value_is_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 27,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_custody_with_wrong_recomputed_value_is_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F2-admissible-target-guard-off",
+   "claim": "article engine v1.3 admits DERIVED values only at declared relation targets",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "63108DBB58D1D223545013164D2B536CEA878D16F13AD7131E4CF9B52130C01A",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F2-admissible-target-guard-off.log",
+   "output_sha256": "DB50D5F71B1764AA3337A34B69A0D343EC1B14B93D99663B5FB476E6DE44F0D8",
+   "expected_red_tests": [
+    "test_aggregate_formula_in_definition_is_refused",
+    "test_resolvable_formula_with_invented_operands_is_refused",
+    "test_two_node_cycle_is_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 23,
+   "fail_count": 5,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_aggregate_formula_in_definition_is_refused",
+    "test_derived_density_via_mass_formula_is_refused",
+    "test_resolvable_formula_with_invented_operands_is_refused",
+    "test_reviewer_forgery_fcom_with_invented_operands_is_refused",
+    "test_two_node_cycle_is_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F3-relation-substitution-check-off",
+   "claim": "article engine v1.3 refuses operands differing from the declared relation (also kills self-reference/cycles)",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "D24358743EF8DF09BB39D1B1BA7945F4EB43318D73FE6043DF3B7257AD499782",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F3-relation-substitution-check-off.log",
+   "output_sha256": "8E1D6E15A5898350004E5C515C6F5620D58A9EC60926AD00DDBE4F4CBADA5694",
+   "expected_red_tests": [
+    "test_relation_substitution_to_seat_rim_is_refused",
+    "test_self_referential_feq_is_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 23,
+   "fail_count": 5,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_missing_operand_value_is_refused",
+    "test_operand_symbol_mismatch_is_refused",
+    "test_operand_unit_mismatch_is_refused",
+    "test_relation_substitution_to_seat_rim_is_refused",
+    "test_self_referential_feq_is_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F4-finite-check-off",
+   "claim": "article engine v1.3 refuses NaN/Infinity values",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "E9B8FA09FFD1A03C543B737778EE6C2E50037F3BD0BEFE7A2B0E368EC822085A",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F4-finite-check-off.log",
+   "output_sha256": "4A6E2B6DEA4B17D7B233EB26C4DA5A4AB06F25051CA176A08A6AA6F985292D24",
+   "expected_red_tests": [
+    "test_infinity_value_is_refused",
+    "test_nan_value_is_refused",
+    "test_nan_vector_entry_is_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 25,
+   "fail_count": 3,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_infinity_value_is_refused",
+    "test_nan_value_is_refused",
+    "test_nan_vector_entry_is_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F5-strict-json-off",
+   "claim": "article engine v1.3 refuses non-finite JSON constants and duplicate keys at parse time",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "5F35284AD6ED1A0C1CC172A382BD2C96E489141955085ECC54485D81CFA16BF9",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F5-strict-json-off.log",
+   "output_sha256": "DC60E6419B4DF88E255AAC0D2C68D939D7FC09D16A4946EC027A1E59A1848DC2",
+   "expected_red_tests": [
+    "test_duplicate_json_key_is_refused_at_parse",
+    "test_nan_json_constant_is_refused_at_parse"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 26,
+   "fail_count": 2,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_duplicate_json_key_is_refused_at_parse",
+    "test_nan_json_constant_is_refused_at_parse"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F6-contract-pin-off",
+   "claim": "article engine v1.3 refuses a contract whose bytes differ from the pinned hash",
+   "file": "ps2-article/article_engine_v13.py",
+   "target_sha256_before": "E185852D2373E9F33DF0D92B595777267A9BE08657BDAFF0422773FD918E356C",
+   "target_sha256_after": "A355C0D799B4092FE62B351722EB9ED5278041390ADD6E0BCEF914C547EC5289",
+   "target_suite": "ps2-article/test_ps2_article_v13.py",
+   "exit_code": 1,
+   "output_file": "F6-contract-pin-off.log",
+   "output_sha256": "1D1EA0C233F99DA67460D415D8BD519263A751DA4F79E03ECA19885726EC1B8E",
+   "expected_red_tests": [
+    "test_tampered_contract_is_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 27,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_tampered_contract_is_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F7-ps6-hold-basis-check-off",
+   "claim": "PS6 verifier v1.3 flags scenario HOLDs without contract basis",
+   "file": "ps6-possibility/verify_possibility_v13.py",
+   "target_sha256_before": "DA3E03879B5D4D2372029BE85D559D544DBBC932E59A91AFA3D98733103C31C4",
+   "target_sha256_after": "FF4FBABDD61590A0025B650C662E0A3142CB1288C8BA32EC3FE214FD25A956EC",
+   "target_suite": "ps6-possibility/test_ps6_possibility_v13.py",
+   "exit_code": 1,
+   "output_file": "F7-ps6-hold-basis-check-off.log",
+   "output_sha256": "96D7293E2F35290A10637E9547037526C3F97BE8251A8621B1CD9B032355C477",
+   "expected_red_tests": [
+    "test_baseless_hold_is_caught_by_verifier"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 20,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_baseless_hold_is_caught_by_verifier"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F8-ps7-realizable-check-off",
+   "claim": "PS7 verifier v1.3 flags proposals from non-realizable variables",
+   "file": "ps7-proposal/verify_proposal_v13.py",
+   "target_sha256_before": "237509739018820508DF732549515A459DAA5C143986B2C6B6FFF4035961D531",
+   "target_sha256_after": "2B2FF5820178F3B818694771047016721C9F2CE1B8BA4C33E393FECE01C5153D",
+   "target_suite": "ps7-proposal/test_ps7_proposal_v13.py",
+   "exit_code": 1,
+   "output_file": "F8-ps7-realizable-check-off.log",
+   "output_sha256": "DD7B6D0849D8EC7465F683EC898BA68598783E9D227C05D7700171BB20941A56",
+   "expected_red_tests": [
+    "test_abstract_proposal_in_result_is_caught_by_verifier"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 14,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_abstract_proposal_in_result_is_caught_by_verifier"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F9-ledger-chain-verify-on-open-off",
+   "claim": "the engine refuses to open a tampered ledger",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_sha256_before": "1C2C9151C8F6124330BA6717517FE1CB91F7A2FA539BD6CF8B2134BB2743579B",
+   "target_sha256_after": "2CD4163C89CD6A013C715186827D5B623AEA220F0E87F0DD670742CE35E72BBF",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F9-ledger-chain-verify-on-open-off.log",
+   "output_sha256": "5978D997359E6BBDFF2B4F25C8DC099ED37C135CA6E558D8B69F375FEF465DEF",
+   "expected_red_tests": [
+    "test_direct_edit_is_caught"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_direct_edit_is_caught"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F10-identity-check-off",
+   "claim": "views/switches/requests accept only frozen identities",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_sha256_before": "1C2C9151C8F6124330BA6717517FE1CB91F7A2FA539BD6CF8B2134BB2743579B",
+   "target_sha256_after": "771B885D4CD4C59B88B8B0B644D0D5DBBA8AC3485A36AD2A9112098A6D64DA02",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F10-identity-check-off.log",
+   "output_sha256": "0F7E21769F987561D024E29649EE57D69A78595AB99552540241FD4DA0F1FFB3",
+   "expected_red_tests": [
+    "test_unknown_subject_is_refused_and_caught"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_unknown_subject_is_refused_and_caught"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F11-scrub-validation-off",
+   "claim": "scrub positions must be finite in [0,1]",
+   "file": "ps9-interaction/interaction_ledger_v10.py",
+   "target_sha256_before": "1C2C9151C8F6124330BA6717517FE1CB91F7A2FA539BD6CF8B2134BB2743579B",
+   "target_sha256_after": "1A15568582B3A4B5C5BC31AFF838C6BD4DE8B5A439751EFB5FD07846AAC00A0A",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F11-scrub-validation-off.log",
+   "output_sha256": "1CF1ED513B96779C2A98F83E6D2C8C59841470C811905098FF2FD9A79624F881",
+   "expected_red_tests": [
+    "test_invalid_scrub_values_are_refused"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_invalid_scrub_values_are_refused"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F12-verifier-tamper-check-off",
+   "claim": "the verifier recomputes every event hash",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_sha256_before": "FEAF63DAB6FFDA3EC0B1B310E554B20440E69E3C4CB44D3CED45CE23F7970A09",
+   "target_sha256_after": "DD5BF1960CE47687CD3EB62117A08AB94E0591924259D54F3298A2C777983959",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F12-verifier-tamper-check-off.log",
+   "output_sha256": "74C12A546F465488F9224016FF7C5F7537515AD65407CCCCD94FEC7F32F6C939",
+   "expected_red_tests": [
+    "test_direct_edit_is_caught"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_direct_edit_is_caught"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F13-verifier-acceptance-gate-off",
+   "claim": "an ACCEPTED record must trace to a recorded ACCEPT judgment",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_sha256_before": "FEAF63DAB6FFDA3EC0B1B310E554B20440E69E3C4CB44D3CED45CE23F7970A09",
+   "target_sha256_after": "A654A2326D1B9E5F4E52A514A0B6CC1FB35BD01F527932BFFB73C7305CE88D5D",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F13-verifier-acceptance-gate-off.log",
+   "output_sha256": "1261EF4E88BEC39B2D8A4810E62B874BAF53BCCD90989BD3A259844415DF9187",
+   "expected_red_tests": [
+    "test_forged_accepted_record_is_caught_by_verifier"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_forged_accepted_record_is_caught_by_verifier"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F14-verifier-stale-hash-check-off",
+   "claim": "recorded artifact hashes are re-checked against disk",
+   "file": "ps9-interaction/verify_interaction_v10.py",
+   "target_sha256_before": "FEAF63DAB6FFDA3EC0B1B310E554B20440E69E3C4CB44D3CED45CE23F7970A09",
+   "target_sha256_after": "118A1685755C3BBC42808B9643F1A3DEFBAD77484A08A4E22DC7DE7C5477919F",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F14-verifier-stale-hash-check-off.log",
+   "output_sha256": "CBC040AE668C816307102E1CF0BD84294BF4481E4EBF50DEBCA34AF9A1EAA8A0",
+   "expected_red_tests": [
+    "test_stale_recorded_hash_is_caught"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_stale_recorded_hash_is_caught"
+   ],
+   "errored": []
+  },
+  {
+   "id": "F15-core-judgment-gate-off",
+   "claim": "the PS3 core refuses acceptance without a matching judgment",
+   "file": "ps3-core/core_v10.py",
+   "target_sha256_before": "88CA03CDA1EF610555D8E2DBE39C90C94C92D0B7116D01D362DA34C7FA1AFEF1",
+   "target_sha256_after": "314875B98723F0390C872B692817810FD18536BCD01B2F0FFEA647D250A6E49A",
+   "target_suite": "ps9-interaction/test_ps9_interaction.py",
+   "exit_code": 1,
+   "output_file": "F15-core-judgment-gate-off.log",
+   "output_sha256": "08F1B73C18E8F4A3BDA1223769CC5CAD25BCE0988F4401E6D02EE77F7806B6F6",
+   "expected_red_tests": [
+    "test_engine_refuses_acceptance_without_judgment"
+   ],
+   "outcome": "DETECTED",
+   "pass_count": 11,
+   "fail_count": 1,
+   "error_count": 0,
+   "skip_count": 0,
+   "failed": [
+    "test_engine_refuses_acceptance_without_judgment"
+   ],
+   "errored": []
+  }
+ ],
+ "all_detected": true
+}
