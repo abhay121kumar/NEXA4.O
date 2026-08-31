@@ -1,0 +1,34 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" NexaStool4DEditor Win64 Development "-project=D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\NexaStool4D.uproject" -waitmutex -Log=D:\.tmp\ps8-build\UBT-L0-build2.log
+Log file: D:\.tmp\ps8-build\UBT-L0-build2.log
+Determining max actions to execute in parallel (10 physical cores, 12 logical cores)
+  Executing up to 10 processes, one per physical core
+  Requested 1.5 GB memory per action, 2.82 GB available: limiting max parallel actions to 1
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for NexaStool4DEditor (NexaStool4D.Build.cs modified)
+Building NexaStool4DEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\dekstop application\software\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (E:\VS2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+=================================
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 10 physical cores, 12 logical cores
+  Memory 15.69 GB physical, 25.55 GB/30.65 GB committed
+  UBA Storage capacity 40 GB
+[1/9] Compile [x64] CustodyTests.cpp
+[2/9] Compile [x64] InputManifest.cpp
+[3/9] Compile [x64] NexaJson.cpp
+[4/9] Compile [x64] NexaSha256.cpp
+[5/9] Compile [x64] NexaStool4DModule.cpp
+[6/9] Compile [x64] PerModuleInline.gen.cpp
+[7/9] Link [x64] UnrealEditor-NexaStool4D.dll
+[8/9] Link [x64] UnrealEditor-NexaStool4D.lib
+[9/9] WriteMetadata NexaStool4DEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 90.49 seconds
+Output binary: E:\dekstop application\software\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 103.56 seconds
+Trace written to file C:\Users\Lenovo\AppData\Local\UnrealBuildTool\Trace.uba with size 15.7kb
