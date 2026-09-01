@@ -56,6 +56,18 @@ void ANexaStoolPlayerController::LogEvent(const FString& Category,
 void ANexaStoolPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// This is a windowed inspection application, not a first-person game.
+	// Capture only while a mouse button is held and release the pointer when
+	// the drag ends.  Permanent viewport capture made the native Windows
+	// title-bar Close button unreachable even though the cursor was visible.
+	FInputModeGameAndUI WindowedInputMode;
+	WindowedInputMode.SetHideCursorDuringCapture(false);
+	WindowedInputMode.SetLockMouseToViewportBehavior(
+		EMouseLockMode::DoNotLock);
+	SetInputMode(WindowedInputMode);
+	bShowMouseCursor = true;
+
 	if (FParse::Param(FCommandLine::Get(), TEXT("NexaRenderCapture")))
 	{
 		CaptureMode = ENexaCaptureMode::RenderCapture;
