@@ -5,6 +5,8 @@
 namespace NexaInteraction
 {
 
+using namespace NexaDomain;
+
 FHudModel BuildRefusalHud(const FString& Reason)
 {
 	FHudModel Model;
@@ -14,10 +16,38 @@ FHudModel BuildRefusalHud(const FString& Reason)
 	return Model;
 }
 
-FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
-                        bool bProposal, double T)
+namespace
 {
-	using namespace NexaDomain;
+	const FScenarioRecord* FindScenarioById(const FArticleRecord& Article,
+	                                        const FString& Id)
+	{
+		for (const FScenarioRecord& Scenario : Article.Scenarios)
+		{
+			if (Scenario.Id == Id)
+			{
+				return &Scenario;
+			}
+		}
+		return nullptr;
+	}
+
+	const FComponentRecord* FindComponentByName(
+		const FArticleRecord& Article, const FString& Name)
+	{
+		for (const FComponentRecord& Component : Article.Components)
+		{
+			if (Component.Name == Name)
+			{
+				return &Component;
+			}
+		}
+		return nullptr;
+	}
+}
+
+FHudModel BuildHudModel(const FEvidencePackage& Package, bool bProposal,
+                        double T)
+{
 	FHudModel Model;
 	const bool bHasProposal = Package.Proposals.Num() > 0;
 	if (bProposal && !bHasProposal)
@@ -40,9 +70,11 @@ FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 		                  *Proposal->Id, Proposal->DerivedValue)
 		: FString::Printf(TEXT("VIEW: BASELINE article v%s"),
 		                  *Article.ArticleVersion));
-	Model.Lines.Add(FString::Printf(TEXT("scenario time t = %.2f "
-	                                     "(quasi-static progression, not "
-	                                     "dynamics)"), Clamped));
+	Model.Lines.Add(FString::Printf(
+		TEXT("scenario time t = %.2f (quasi-static progression, not "
+		     "dynamics) | drag mouse orbit, A/D/W/S orbit, wheel zoom, "
+		     "F reframe, Space play/pause, R replay, arrows scrub, Tab "
+		     "switch, click select, E explanation"), Clamped));
 
 	for (const FScenarioRecord& Scenario : Article.Scenarios)
 	{
@@ -106,8 +138,6 @@ FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 			}
 			if (!Check.bAgrees)
 			{
-				// never averaged, never hidden: the frozen value shown,
-				// the projected value flagged
 				Model.Lines.Add(FString::Printf(
 					TEXT("  %s — %s | frozen anchor %.9f N*m; projected "
 					     "(flagged) %.9f N*m"),
@@ -117,9 +147,36 @@ FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 		}
 	}
 
+	// SYNCHRONIZED baseline/proposal comparison at the same t
+	if (bHasProposal)
+	{
+		const FProposalRecord& Compare = Package.Proposals[0];
+		// precise naming (eighth review): this is a synchronized NUMERICAL
+		// comparison with a time-preserving geometry switch (Tab), NOT a
+		// side-by-side visual comparison
+		Model.Lines.Add(FString::Printf(
+			TEXT("SYNCHRONIZED NUMERICAL COMPARISON at t = %.2f (same load "
+			     "state, both articles; Tab switches the displayed geometry "
+			     "without losing t — not a side-by-side visual view):"),
+			Clamped));
+		for (const FScenarioRecord& Scenario : Package.Baseline.Scenarios)
+		{
+			const FScenarioRecord* Twin =
+				FindScenarioById(Compare.Article, Scenario.Id);
+			if (Twin)
+			{
+				Model.Lines.Add(FString::Printf(
+					TEXT("  %s: baseline %.3f N*m | %s %.3f N*m"),
+					*Scenario.Id,
+					ComputeMarginAtT(Package.Baseline, Scenario, Clamped),
+					*Compare.Id,
+					ComputeMarginAtT(Compare.Article, *Twin, Clamped)));
+			}
+		}
+	}
+
 	if (bProposal)
 	{
-		// derived at runtime — no clearance field exists anywhere
 		for (const FProposalMarginAnchor& Anchor : Proposal->MarginAnchors)
 		{
 			if (Anchor.VerdictBefore
@@ -143,6 +200,14 @@ FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 				Adverse.Before, Adverse.After, *Adverse.Meaning));
 		}
 	}
+
+	// overlay LEGEND: visual encodings, never evidence
+	Model.Lines.Add(TEXT("LEGEND: colors/materials are presentation "
+	                     "encodings, not physical evidence | green arrow = "
+	                     "S2-EDGE-LEAN-STRONG-PUSH load at the DECLARED "
+	                     "person offset | cyan = ARTICLE-ONLY COM | "
+	                     "magenta = ARTICLE+PERSON COM | yellow ring = "
+	                     "stability boundary"));
 
 	// always-visible honesty block
 	if (Article.bFrictionMissing)
@@ -172,6 +237,136 @@ FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 	                     "a deterministic oracle inside the declared "
 	                     "assumptions, not real-world ground truth"));
 	return Model;
+}
+
+TArray<FString> BuildSubjectPanel(const FEvidencePackage& Package,
+                                  bool bProposal, const FString& SubjectId)
+{
+	TArray<FString> Lines;
+	if (SubjectId.StartsWith(TEXT("presentation_only."),
+	                         ESearchCase::CaseSensitive))
+	{
+		Lines.Add(FString::Printf(
+			TEXT("SELECTED: %s — REFERENCE-INSPIRED PRESENTATION ONLY"),
+			*SubjectId));
+		Lines.Add(TEXT("  no declared dimensions, mass or physics standing; "
+		               "excluded from every stability calculation"));
+		Lines.Add(TEXT("  purpose: improve visual communication while the "
+		               "verified base/column/seat remain the only article "
+		               "evidence"));
+		return Lines;
+	}
+	const FArticleRecord& Article =
+		(bProposal && Package.Proposals.Num() > 0)
+		? Package.Proposals[0].Article : Package.Baseline;
+	const FComponentRecord* Component =
+		FindComponentByName(Article, SubjectId);
+	if (SubjectId == TEXT("floor_contact_plane"))
+	{
+		Lines.Add(TEXT("SELECTED: floor/contact plane — part of the frozen "
+		               "article boundary (flat, level; declared "
+		               "assumption)"));
+		Lines.Add(FString::Printf(
+			TEXT("  source: definition %s…"),
+			*Article.DefinitionSha256.Left(12)));
+		return Lines;
+	}
+	if (!Component)
+	{
+		Lines.Add(FString::Printf(
+			TEXT("SELECTED: '%s' — not a stable identity of the frozen "
+			     "package (selection refused)"), *SubjectId));
+		return Lines;
+	}
+	const double Volume = UE_DOUBLE_PI * Component->Radius
+		* Component->Radius * Component->Height;
+	const double Mass = Component->Density * Volume;
+	Lines.Add(FString::Printf(TEXT("SELECTED: component '%s' (stable "
+	                               "identity)"), *Component->Name));
+	Lines.Add(FString::Printf(
+		TEXT("  declared: radius %.4f m, height %.4f m, base_z %.4f m, "
+		     "material %s (density %.1f kg/m^3)"),
+		Component->Radius, Component->Height, Component->BaseZ,
+		*Component->Material, Component->Density));
+	Lines.Add(FString::Printf(
+		TEXT("  derived: volume = pi*r^2*h = %.9f m^3 [F-VOL-CYL]"),
+		Volume));
+	Lines.Add(FString::Printf(
+		TEXT("  derived: mass = rho*V = %.6f kg [F-MASS]"), Mass));
+	Lines.Add(FString::Printf(
+		TEXT("  source: definition %s… (sha %s…) | masses anchored by "
+		     "MASS-PROPERTIES %s…"),
+		*Article.ArticleVersion, *Article.DefinitionSha256.Left(12),
+		*Package.MassPropertiesSha256.Left(12)));
+	return Lines;
+}
+
+TArray<FString> BuildExplanationPanel(const FEvidencePackage& Package,
+                                      bool bProposal,
+                                      const FString& ScenarioId)
+{
+	TArray<FString> Lines;
+	const FArticleRecord& Article =
+		(bProposal && Package.Proposals.Num() > 0)
+		? Package.Proposals[0].Article : Package.Baseline;
+	const FScenarioRecord* Scenario =
+		FindScenarioById(Article, ScenarioId);
+	if (!Scenario)
+	{
+		Lines.Add(TEXT("EXPLANATION: unknown scenario"));
+		return Lines;
+	}
+	Lines.Add(FString::Printf(
+		TEXT("EXPLANATION — %s on %s (every value recomputed live from "
+		     "the verified records):"), *ScenarioId,
+		bProposal ? TEXT("PROPOSAL") : TEXT("BASELINE")));
+	double Restoring = 0.0;
+	for (const FComponentRecord& Component : Article.Components)
+	{
+		const double Volume = UE_DOUBLE_PI * Component.Radius
+			* Component.Radius * Component.Height;
+		const double Mass = Component.Density * Volume;
+		const double Projection = Component.AxisX * Scenario->DirX
+			+ Component.AxisY * Scenario->DirY;
+		const double Term = Mass * Article.Gravity
+			* (Article.SupportRadius - Projection);
+		Restoring += Term;
+		Lines.Add(FString::Printf(
+			TEXT("  %s: V=pi*r^2*h=%.9f m^3 [F-VOL-CYL] -> m=rho*V=%.6f "
+			     "kg [F-MASS] -> term m*g*(R-s)=%.6f N*m (s=%.4f m, "
+			     "lean-direction projection)"),
+			*Component.Name, Volume, Mass, Term, Projection));
+	}
+	const double PersonTerm = Article.PersonMass * Article.Gravity
+		* (Article.SupportRadius - Scenario->PersonOffset);
+	Restoring += PersonTerm;
+	Lines.Add(FString::Printf(
+		TEXT("  person proxy: m=%.1f kg at declared offset %.2f m -> term "
+		     "m*g*(R-offset)=%.6f N*m"),
+		Article.PersonMass, Scenario->PersonOffset, PersonTerm));
+	const double Overturning =
+		Scenario->HorizontalForce * Scenario->ForceHeight;
+	const double Margin = Restoring - Overturning;
+	Lines.Add(FString::Printf(
+		TEXT("  restoring = sum of terms = %.6f N*m [F-TIP-MARGIN]"),
+		Restoring));
+	Lines.Add(FString::Printf(
+		TEXT("  overturning = F*h = %.1f N * %.2f m = %.6f N*m "
+		     "[F-TIP-MARGIN]"),
+		Scenario->HorizontalForce, Scenario->ForceHeight, Overturning));
+	Lines.Add(FString::Printf(
+		TEXT("  margin = restoring - overturning = %.6f N*m"), Margin));
+	Lines.Add(FString::Printf(
+		TEXT("  verdict = %s [F-STABILITY-VERDICT, threshold %.1f N*m from "
+		     "contract %s…]"),
+		VerdictText(VerdictFromMargin(Margin, Package.MarginThresholdNm)),
+		Package.MarginThresholdNm, *Package.ContractSha256.Left(12)));
+	Lines.Add(FString::Printf(
+		TEXT("  evidence: definition %s… | stability %s… | conditional on "
+		     "the declared no-sliding assumption (mu MISSING)"),
+		*Article.DefinitionSha256.Left(12),
+		*Package.StabilitySha256.Left(12)));
+	return Lines;
 }
 
 } // namespace NexaInteraction

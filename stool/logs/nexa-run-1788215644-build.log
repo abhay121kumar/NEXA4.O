@@ -1,0 +1,90 @@
+Log started at 09/01/2026 04:04:05 (2026-08-31T22:34:05Z)
+Resolved project argument D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\NexaStool4D.uproject to D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\NexaStool4D.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Lenovo\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Lenovo\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\Lenovo\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Intermediate\Build\XmlConfigCache.bin): C:\Users\Lenovo\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Intermediate\Build\XmlConfigCache.bin): D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Intermediate\Build\XmlConfigCache.bin): C:\Users\Lenovo\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Log file: D:\personal project\NEXA-4\stool\logs\nexa-run-1788215644-build.log
+
+Setting temp directory to 'C:\Users\Lenovo\AppData\Local\Temp\UnrealBuildTool\9623fa15'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.19041.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.19041.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.22621.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "E:\dekstop application\software\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" NexaStool4DEditor Win64 Development "-project=D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\NexaStool4D.uproject" -waitmutex "-Log=D:\personal project\NEXA-4\stool\logs\nexa-run-1788215644-build.log"
+Determining max actions to execute in parallel (10 physical cores, 12 logical cores)
+  Executing up to 10 processes, one per physical core
+  Requested 1.5 GB memory per action, 4.71 GB available: limiting max parallel actions to 3
+UbaStorageServer - Database loaded from C:\ProgramData\Epic\UnrealBuildAccelerator\cas\casdb (v32) in <1ms (contained 0 entries estimated to 0b)
+UbaServer - Listening on 0.0.0.0:1345
+Skipping E:\dekstop application\software\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping E:\dekstop application\software\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Building UnrealEditor - NexaStool4DEditor - Win64 - Development
+Generated code is up to date.
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.19 seconds
+Output binary: E:\dekstop application\software\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+UbaStorageServer - Database saved in <1ms (0 file entries, 0 cas entries. deleted 0 dropped cas files)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.331 Main
+   0.012          [  0.012]  +0.061 Apply XmlConfig
+   0.080          [  0.080]  +0.064 AddTelemetry
+   0.163          [  0.163]  +0.167 RegisterPlatforms
+[  0.367]  +0.076 ParseCommandLine
+[  0.491]  +0.127 LoadMakefile
+   0.518          [  0.026]  +0.047 EngineRulesPlugins
+   0.568          [  0.076]  +0.007 EngineRulesFetchDirs
+   0.588          [  0.096]  +0.008 EngineRulesAssembly
+   0.596          [  0.104]  +0.000 ProgramRulesAssembly
+   0.597          [  0.105]  +0.002 ProjectRulesAssembly
+   0.599          [  0.107]  +0.237 CreateTargetRules
+   0.625             0.133          [  0.026]  +0.000 FindPlugins
+   0.635             0.143          [  0.036]  +0.053 MakefileValid
+[  0.619]  +0.264 <unknown>
+[  0.883]  +0.004 CppDependencyCache
+[  0.897]  +0.055 NexaStool4DEditor Win64 Development
+[  0.953]  +0.019 UHTWait
+   0.955          [  0.002]  +0.015 UHTManifest
+   0.971          [  0.018]  +0.021 UHTTimestamps
+[  0.994]  +0.002 CppDependencyCache
+[  0.997]  +0.078 Preparing ActionGraph
+   1.011          [  0.014]  +0.004 LinkActions
+   1.015             0.018          [  0.003]  +0.000 DetectActionGraphCycles
+   1.015          [  0.018]  +0.000 GatherPrerequisiteActions
+   1.017          [  0.020]  +0.000 CppDependencyCacheWait
+   1.017          [  0.020]  +0.049 GatherOutdatedActions
+   1.069          [  0.072]  +0.003 LinkActions
+   1.069             0.072          [  0.000]  +0.000 DetectActionGraphCycles
+   1.074          [  0.076]  +0.000 DeleteOutdatedProducedItems
+   1.074          [  0.077]  +0.000 SaveActionHistory
+   1.075          [  0.078]  +0.000 CreateDirectoriesForProducedItems
+[  1.079]  +0.183 GarbageCollect
+[  1.266]  +0.000 Deploying targets
+[  1.267]  +0.000 DisconnectCache
+[  1.274]  +0.001 SaveCasTable
+[  1.278]  +0.011 Saving caches
+[  1.290]  +0.003 TelemetryService.FlushEvents
+[  1.294]
+
+Result: Succeeded
+Total execution time: 1.29 seconds

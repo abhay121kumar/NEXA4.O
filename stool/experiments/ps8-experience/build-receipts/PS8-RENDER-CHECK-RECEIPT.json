@@ -1,0 +1,26 @@
+{
+ "schema_version": "ps8-render-check-receipt-v1.0",
+ "utc": "2026-08-31T12:12:16.538336+00:00",
+ "screenshot": "PS8-RENDER-CHECK.png",
+ "screenshot_sha256": "08607321FBB32DD37F87ED8650CBA9168D072E335FE4346320DAE128C49901D0",
+ "image_size": [
+  1280,
+  720
+ ],
+ "checks": {
+  "scene_coverage_fraction": 0.514,
+  "scene_coverage_ok": true,
+  "boundary_ring_yellow_pixels": 3400,
+  "boundary_ring_ok": true,
+  "article_com_cyan_pixels": 390,
+  "article_com_ok": true,
+  "combined_com_magenta_pixels": 810,
+  "combined_com_ok": true,
+  "force_arrow_red_pixels": 304,
+  "force_arrow_ok": true,
+  "hud_bright_pixels": 69755,
+  "hud_ok": true
+ },
+ "passed": true,
+ "note": "colors are presentation encodings; this receipt proves visibility and overlay presence only, never physics"
+}

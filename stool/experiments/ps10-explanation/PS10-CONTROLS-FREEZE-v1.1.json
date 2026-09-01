@@ -1,0 +1,39 @@
+{
+ "schema_version": "ps001-controls-freeze-ps10-controls-freeze-v1.1",
+ "checkpoint": "PS10 v1.1 \u2014 complete recomputed derivation graph, live open acts",
+ "date": "2026-08-31",
+ "recipe": "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+ "supersession": "supersedes PS10-CONTROLS-FREEZE-v1.0.json: every formula step is a typed node recomputed from declared leaves (volume, pi, moment terms, projections, restoring, overturning, margin subtraction), every intermediate compared; open acts generated from the live ledger",
+ "files": [
+  {
+   "path": "ps10-explanation/explanation_engine_v11.py",
+   "sha256": "EAD7C8AD7C5527623AB22757487E674C9223E00C055C518651FEF12C589E3FAF",
+   "bytes": 14317
+  },
+  {
+   "path": "ps10-explanation/verify_explanation_v11.py",
+   "sha256": "0E055D7957D985624F77302459B5EFDEDF3495A84C53CFF8488FF5DC4AC43310",
+   "bytes": 10507
+  },
+  {
+   "path": "ps10-explanation/test_ps10_explanation_v11.py",
+   "sha256": "99EF153A91EFE1AAEF7EBE6C7C8AD2A517B05A4886CA5C1134D61FC1CA5C5000",
+   "bytes": 6573
+  },
+  {
+   "path": "ps10-explanation/run-v1.1/EXPLANATION-STATE-v1.1.json",
+   "sha256": "87CBF9682FA38F4CFC625490733442966B5DC5E4B39CA7AD0D503B66996EEE29",
+   "bytes": 41915
+  },
+  {
+   "path": "ps9-interaction/run-v1.0/INTERACTION-LEDGER-v1.0.json",
+   "sha256": "32F7E854F96B308BD31C404318563A9A0BFD95021B13C1BDCA676D5769F291C5",
+   "bytes": 5434
+  }
+ ],
+ "aggregate_sha256": "577BEEAD24057FCDCE07DBB7040CCAA8FD6481DA8545E229F118E34D40D078F0",
+ "detection_record": {
+  "tests": "PS10 v1.1 13/13 green",
+  "fault_injection": "27/27 in FAULT-RUN-RECEIPT-v1.7.json"
+ }
+}

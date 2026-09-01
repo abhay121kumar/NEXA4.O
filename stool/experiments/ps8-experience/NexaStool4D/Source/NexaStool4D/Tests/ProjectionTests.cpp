@@ -181,17 +181,147 @@ bool FNexaProjectionOverlayModelTest::RunTest(const FString& Parameters)
 	UTEST_TRUE(TEXT("boundary ring radius = support radius"),
 	           NexaDomain::AgreesWithinTolerance(
 	               Half.SupportRadiusM, Package.Baseline.SupportRadius));
+	// seventh review: the force is applied AT the declared person offset
+	// along the lean direction, at the declared height
 	UTEST_TRUE(TEXT("force applied at the declared height"),
 	           NexaDomain::AgreesWithinTolerance(
 	               Half.ForceEndM.Z, Edge->ForceHeight));
-	UTEST_TRUE(TEXT("COM height matches the PS4 assembly geometry"),
-	           Half.ComM.Z > 0.0 && Half.ComM.Z < 0.68);
+	UTEST_TRUE(TEXT("force applied at the declared person offset"),
+	           NexaDomain::AgreesWithinTolerance(
+	               Half.ForceEndM.X, Edge->PersonOffset * Edge->DirX));
+	// seventh review: TWO labelled COMs — article-only and article+person
+	UTEST_TRUE(TEXT("article-only COM height plausible"),
+	           Half.ArticleComM.Z > 0.0 && Half.ArticleComM.Z < 0.68);
+	UTEST_TRUE(TEXT("combined COM sits between article COM and the person "
+	                "(higher and offset toward the lean)"),
+	           Half.CombinedComM.Z > Half.ArticleComM.Z
+	           && Half.CombinedComM.X > Half.ArticleComM.X);
+	// combined COM x recomputes exactly: (m_p * offset) / (M + m_p)
+	const double ArticleMass =
+		NexaDomain::ComputeArticleMassKg(Package.Baseline);
+	UTEST_TRUE(TEXT("combined COM x recomputes"),
+	           NexaDomain::AgreesWithinTolerance(
+	               Half.CombinedComM.X,
+	               Package.Baseline.PersonMass * Edge->PersonOffset
+	               / (ArticleMass + Package.Baseline.PersonMass)));
+	// eighth review: arrow length STRICTLY proportional, nothing drawn at
+	// zero load
+	const NexaProjection::FOverlayModel Zero =
+		NexaProjection::BuildOverlayModel(Package.Baseline, *Edge, 0.0);
+	UTEST_EQUAL(TEXT("zero load -> zero applied force"),
+	            Zero.AppliedForceN, 0.0);
+	UTEST_EQUAL(TEXT("zero load -> zero arrow length"),
+	            Zero.ArrowLengthM, 0.0);
+	UTEST_FALSE(TEXT("zero load -> arrow not drawn"),
+	            Zero.bDrawForceArrow);
+	UTEST_TRUE(TEXT("arrow start equals its tip at zero load"),
+	           Zero.ForceStartM.Equals(Zero.ForceEndM, 1e-9));
+	UTEST_TRUE(TEXT("t>0 -> arrow drawn with proportional length"),
+	           Half.bDrawForceArrow
+	           && NexaDomain::AgreesWithinTolerance(
+	               Half.ArrowLengthM,
+	               NexaProjection::ArrowMetresPerNewton
+	               * Half.AppliedForceN));
+	const NexaProjection::FOverlayModel Full =
+		NexaProjection::BuildOverlayModel(Package.Baseline, *Edge, 1.0);
+	UTEST_TRUE(TEXT("arrow length scales with the load"),
+	           NexaDomain::AgreesWithinTolerance(Full.ArrowLengthM,
+	                                             2.0 * Half.ArrowLengthM));
+
 	// non-finite t clamps to a safe zero-load model, never propagates
 	const NexaProjection::FOverlayModel Bad =
 		NexaProjection::BuildOverlayModel(
 			Package.Baseline, *Edge,
 			std::numeric_limits<double>::quiet_NaN());
 	UTEST_EQUAL(TEXT("NaN scrub clamps to t=0"), Bad.T, 0.0);
+	UTEST_FALSE(TEXT("NaN scrub draws no arrow"), Bad.bDrawForceArrow);
+
+	// camera framing inputs derive from the verified bounds
+	const NexaProjection::FArticleBounds Bounds =
+		NexaProjection::ComputeArticleBounds(Package.Baseline);
+	UTEST_TRUE(TEXT("bounds top = seat top"),
+	           NexaDomain::AgreesWithinTolerance(Bounds.TopZM,
+	                                             Package.Baseline.SeatTopZ));
+	UTEST_TRUE(TEXT("bounds radius = base radius"),
+	           NexaDomain::AgreesWithinTolerance(
+	               Bounds.MaxRadiusM, 0.20));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaInteractionPanelsTest,
+	"NexaStool4D.Interaction.SubjectAndExplanationPanels",
+	ProjectionTestFlags)
+bool FNexaInteractionPanelsTest::RunTest(const FString& Parameters)
+{
+	NexaDomain::FEvidencePackage Package;
+	FString Error;
+	UTEST_TRUE(FString::Printf(TEXT("package builds (%s)"), *Error),
+	           BuildVerifiedPackage(Package, Error));
+
+	// subject panel: identity -> geometry -> derived -> formula -> source
+	const TArray<FString> Seat = NexaInteraction::BuildSubjectPanel(
+		Package, false, TEXT("seat"));
+	UTEST_TRUE(TEXT("panel names the stable identity"),
+	           AnyLineContains(Seat, TEXT("component 'seat'")));
+	UTEST_TRUE(TEXT("panel carries the volume formula"),
+	           AnyLineContains(Seat, TEXT("F-VOL-CYL")));
+	UTEST_TRUE(TEXT("panel carries the mass formula"),
+	           AnyLineContains(Seat, TEXT("F-MASS")));
+	UTEST_TRUE(TEXT("panel cites the source artifact hash"),
+	           AnyLineContains(Seat, TEXT("sha")));
+	const TArray<FString> Unknown = NexaInteraction::BuildSubjectPanel(
+		Package, false, TEXT("floating_widget"));
+	UTEST_TRUE(TEXT("unknown selection is refused, not invented"),
+	           AnyLineContains(Unknown, TEXT("selection refused")));
+	const TArray<FString> Presentation = NexaInteraction::BuildSubjectPanel(
+		Package, false, TEXT("presentation_only.upholstered_backrest"));
+	UTEST_TRUE(TEXT("reference shell is explicitly presentation-only"),
+	           AnyLineContains(Presentation,
+	                           TEXT("PRESENTATION ONLY")));
+	UTEST_TRUE(TEXT("reference shell cannot acquire physics standing"),
+	           AnyLineContains(Presentation,
+	                           TEXT("excluded from every stability calculation")));
+	UTEST_FALSE(TEXT("reference shell cannot inherit a formula claim"),
+	            AnyLineContains(Presentation, TEXT("F-MASS")));
+
+	// explanation panel: the COMPLETE chain, live-recomputed
+	const TArray<FString> Explanation =
+		NexaInteraction::BuildExplanationPanel(
+			Package, false, TEXT("S2-EDGE-LEAN-STRONG-PUSH"));
+	for (const TCHAR* Needle :
+	     { TEXT("V=pi*r^2*h"), TEXT("m=rho*V"), TEXT("m*g*(R-s)"),
+	       TEXT("person proxy"), TEXT("restoring = sum of terms"),
+	       TEXT("overturning = F*h"),
+	       TEXT("margin = restoring - overturning"),
+	       TEXT("F-STABILITY-VERDICT"), TEXT("no-sliding") })
+	{
+		UTEST_TRUE(FString::Printf(TEXT("explanation contains %s"), Needle),
+		           AnyLineContains(Explanation, Needle));
+	}
+	// the recomputed margin in the explanation equals the frozen anchor
+	UTEST_TRUE(TEXT("explanation margin matches the frozen S2 value"),
+	           AnyLineContains(Explanation, TEXT("-9.851400")));
+	UTEST_TRUE(TEXT("explanation verdict is canonical"),
+	           AnyLineContains(Explanation,
+	                           TEXT("BOUNDED_SCENARIO_NOT_SATISFIED")));
+
+	// HUD gains the legend and the synchronized comparison
+	const NexaInteraction::FHudModel Hud =
+		NexaInteraction::BuildHudModel(Package, false, 0.5);
+	UTEST_TRUE(TEXT("legend labels the article-only COM"),
+	           AnyLineContains(Hud.Lines, TEXT("ARTICLE-ONLY COM")));
+	UTEST_TRUE(TEXT("legend labels the combined COM"),
+	           AnyLineContains(Hud.Lines, TEXT("ARTICLE+PERSON COM")));
+	UTEST_TRUE(TEXT("legend says encodings are not evidence"),
+	           AnyLineContains(Hud.Lines, TEXT("not physical evidence")));
+	UTEST_TRUE(TEXT("legend names the arrow's scenario and offset"),
+	           AnyLineContains(Hud.Lines, TEXT("DECLARED person offset")));
+	UTEST_TRUE(TEXT("synchronized NUMERICAL comparison, precisely named"),
+	           AnyLineContains(Hud.Lines,
+	                           TEXT("SYNCHRONIZED NUMERICAL COMPARISON")));
+	UTEST_TRUE(TEXT("comparison disclaims being side-by-side visual"),
+	           AnyLineContains(Hud.Lines,
+	                           TEXT("not a side-by-side visual view")));
 	return true;
 }
 

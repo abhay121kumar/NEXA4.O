@@ -1,0 +1,33 @@
+test_deleted_operand_is_a_finding_not_a_crash (__main__.PS10V12Tests.test_deleted_operand_is_a_finding_not_a_crash) ... ok
+test_dropped_proposal_trail_is_caught (__main__.PS10V12Tests.test_dropped_proposal_trail_is_caught) ... FAIL
+test_extra_operand_is_caught (__main__.PS10V12Tests.test_extra_operand_is_caught) ... ok
+test_forged_intermediate_is_caught_in_every_scope (__main__.PS10V12Tests.test_forged_intermediate_is_caught_in_every_scope) ... ok
+test_forged_pi_is_caught (__main__.PS10V12Tests.test_forged_pi_is_caught) ... ok
+test_leaf_unit_mismatch_against_source_is_caught (__main__.PS10V12Tests.test_leaf_unit_mismatch_against_source_is_caught) ... ok
+test_live_open_act_rules_still_hold (__main__.PS10V12Tests.test_live_open_act_rules_still_hold) ... ok
+test_malformed_trail_is_a_finding_not_a_crash (__main__.PS10V12Tests.test_malformed_trail_is_a_finding_not_a_crash) ... ok
+test_missing_node_by_name_is_caught (__main__.PS10V12Tests.test_missing_node_by_name_is_caught) ... ok
+test_non_object_node_is_a_finding_not_a_crash (__main__.PS10V12Tests.test_non_object_node_is_a_finding_not_a_crash) ... ok
+test_operand_unit_substitution_is_caught (__main__.PS10V12Tests.test_operand_unit_substitution_is_caught) ... ok
+test_positive_control_builds_and_verifies (__main__.PS10V12Tests.test_positive_control_builds_and_verifies) ... ok
+test_positive_control_every_node_has_a_unit (__main__.PS10V12Tests.test_positive_control_every_node_has_a_unit) ... ok
+test_positive_control_four_trails (__main__.PS10V12Tests.test_positive_control_four_trails) ... ok
+test_positive_control_proposal_trail_explains_the_after_state (__main__.PS10V12Tests.test_positive_control_proposal_trail_explains_the_after_state) ... ok
+test_proposal_margin_detached_from_anchor_is_caught (__main__.PS10V12Tests.test_proposal_margin_detached_from_anchor_is_caught) ... ok
+test_unit_substitution_on_margin_is_caught (__main__.PS10V12Tests.test_unit_substitution_on_margin_is_caught) ... ok
+
+======================================================================
+FAIL: test_dropped_proposal_trail_is_caught (__main__.PS10V12Tests.test_dropped_proposal_trail_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\.tmp\v14-faults\F34-four-trail-requirement-off\experiments\ps10-explanation\test_ps10_explanation_v12.py", line 182, in test_dropped_proposal_trail_is_caught
+    self.assertTrue(any("no trail explains PS001-PROPOSAL-1" in d
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        for d in diffs))
+                        ^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.077s
+
+FAILED (failures=1)

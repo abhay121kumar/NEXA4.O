@@ -1,0 +1,60 @@
+{
+ "schema_version": "ps001-controls-freeze-ps9-controls-freeze-v1.2",
+ "checkpoint": "PS9 v1.2 \u2014 atomic ingest, real-session route, dual definition hashes",
+ "date": "2026-08-31",
+ "recipe": "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+ "supersession": "supersedes PS9-CONTROLS-FREEZE-v1.1.json per the eighth review: ingest is atomic (validate all, persist once) and demands every material interaction class; a decision request binds BOTH the baseline and the exact proposal definition hashes; the real session lives in its own ledger route instead of being mixed with synthetic API-demonstration events",
+ "files": [
+  {
+   "path": "ps3-core/core_v10.py",
+   "sha256": "88CA03CDA1EF610555D8E2DBE39C90C94C92D0B7116D01D362DA34C7FA1AFEF1",
+   "bytes": 8422
+  },
+  {
+   "path": "ps9-interaction/interaction_ledger_v12.py",
+   "sha256": "71F23490CBDB272CA06CEECAD6251E3D284F6DDD363927E696B6CBDC2731E74E",
+   "bytes": 16617
+  },
+  {
+   "path": "ps9-interaction/verify_interaction_v12.py",
+   "sha256": "505373E9F70C01E249F31AE48FB500852504736EA0ACD7FEFC436B4E374197B8",
+   "bytes": 13069
+  },
+  {
+   "path": "ps9-interaction/test_ps9_interaction_v12.py",
+   "sha256": "D5DF226014FDFD57F2E15E5DBD0286820D940A475BF5CAD3EF6B91326F691D6A",
+   "bytes": 10776
+  },
+  {
+   "path": "ps9-interaction/run-v1.1/REAL-SESSION-LEDGER-v1.1.json",
+   "sha256": "966FDD8B7E196DD08268C49AB3FAB47B8DBBC585B03703218A9CDF6D360FBBB8",
+   "bytes": 8050
+  },
+  {
+   "path": "ps9-interaction/run-v1.0/LEDGER-SUPERSESSION-NOTE.md",
+   "sha256": "D05E49F9CFC4527C4F01BFC0A29E754820FC1AA2A75B43B5D5823127ECB2575F",
+   "bytes": 917
+  },
+  {
+   "path": "fault-injection/FAULT-REGISTRY-v1.7.json",
+   "sha256": "1C509823C4428F20D50B0711BB8BAF156FC3FBCBAA27CACA061FFC1EBF56D4AC",
+   "bytes": 18422
+  },
+  {
+   "path": "fault-injection/fault_driver_v18.py",
+   "sha256": "CBC7E77F8DE9DF624720942B6AF50AEC993DFBA15E302CA2649AC2FBF1E8E51D",
+   "bytes": 8626
+  },
+  {
+   "path": "fault-injection/FAULT-RUN-RECEIPT-v1.8.json",
+   "sha256": "C8F1FB0B3E2EC8AA952668BCA5383D13ABE4921AC1A5458CEAB7CFEBB17684A0",
+   "bytes": 42955
+  }
+ ],
+ "aggregate_sha256": "8E07E98A7019427082F48E537C9C293A14BE9EE493FBAA162FA9CA59455F3CED",
+ "detection_record": {
+  "tests": "PS9 v1.2 12/12 green",
+  "fault_injection": "34/34 mutations detected in FAULT-RUN-RECEIPT-v1.8.json, plus structural claim S1 (atomicity) proven behaviourally with a retained probe",
+  "real_session": "run-v1.1/REAL-SESSION-LEDGER-v1.1.json holds 15 events captured from the running application (every material interaction class) plus the acceptance request; run-v1.0 superseded as real-session evidence by its note"
+ }
+}

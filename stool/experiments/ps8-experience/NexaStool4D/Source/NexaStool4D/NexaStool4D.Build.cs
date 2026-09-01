@@ -16,7 +16,13 @@ public class NexaStool4D : ModuleRules
 			"Engine",
 			"InputCore",
 			"Json",
-			"JsonUtilities"
+			"JsonUtilities",
+			"ProceduralMeshComponent",
+			// diagnostics run log: RHI + RenderCore give the real GPU and
+			// thread timing samples; HTTP drives the network probes
+			"RHI",
+			"RenderCore",
+			"HTTP"
 		});
 	}
 }

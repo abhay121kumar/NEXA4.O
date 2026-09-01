@@ -1,0 +1,23 @@
+{
+ "schema_version": "ps8-render-regions-v1.0",
+ "viewport": [1280, 720],
+ "timeline_t": 1.000,
+ "applied_force_n": 150.000,
+ "arrow_length_m": 0.300000,
+ "draw_force_arrow": true,
+ "projected_boxes": {
+  "base": [642.0, 486.4, 903.7, 708.9],
+  "column": [663.1, 268.5, 920.9, 671.2],
+  "seat": [648.3, 66.1, 1000.1, 317.1],
+  "article": [642.0, 66.1, 1000.1, 708.9]
+ },
+ "points": {
+  "base": {"projected": true, "x": 771.3, "y": 574.4},
+  "column": {"projected": true, "x": 785.2, "y": 440.9},
+  "seat": {"projected": true, "x": 802.7, "y": 272.9},
+  "arrow_start": {"projected": true, "x": 882.9, "y": 258.3},
+  "arrow_end": {"projected": true, "x": 724.3, "y": 246.8},
+  "article_com": {"projected": true, "x": 778.0, "y": 510.3},
+  "combined_com": {"projected": true, "x": 741.8, "y": 341.2}
+ }
+}

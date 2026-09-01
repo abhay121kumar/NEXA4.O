@@ -1,0 +1,402 @@
+{
+  "schema_version": "f35-track-relocation-map-v1.0",
+  "date": "2026-08-30",
+  "authority": "owner instruction of 30 August 2026: put every F-35-related pdf/.md into one separate folder so nothing mixes",
+  "rule": "bytes are verified identical before/after (per-file SHA-256); frozen manifests and receipts that record pre-relocation paths remain valid history - this map is the authoritative pointer from old path to new path (Stage-7 held-out relocation precedent)",
+  "note": "experiment code trees (experiments/stage9-16, experiments/ir, experiments/audits) stay in place: they are stage-labelled machinery bound into freeze manifests, and the new stool track will live in its own separate PS directories",
+  "file_count": 56,
+  "moves": [
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/AUTOMATIC-SEQUENCE-INDEPENDENT-SEMANTIC-AUDIT-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/AUTOMATIC-SEQUENCE-INDEPENDENT-SEMANTIC-AUDIT-2026-08-29.md",
+      "bytes": 6110,
+      "sha256": "66A2FD7657F6A50BC1813C7561CD2A63C9B8095211B943C4E8A8DB68F7DCF958"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/AUTONOMOUS-SWEEP-INDEPENDENT-AUDIT-2026-08-23.md",
+      "bytes": 10303,
+      "sha256": "13ADEB83005FAD68E136978752E2909843164B47DA249EBACE2EBABD82910E35"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/FINAL-GATE-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/FINAL-GATE-2026-08-23.md",
+      "bytes": 4255,
+      "sha256": "117D9FB90D2A4F0491DF33A88235B3BC3A90C7C066F1478C6EC95D177232CEF0"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/FINAL-GATE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/FINAL-GATE-2026-08-29.md",
+      "bytes": 4471,
+      "sha256": "9580D8540E6C83D4B0DB5C84434F98770EC5CF7B0BFD1B24EE2F86142022C4FD"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/FINAL-GATE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/FINAL-GATE-v1.1-2026-08-29.md",
+      "bytes": 3461,
+      "sha256": "AB9E99D051C7DEEF02BE35D2DD0FC16EA742E1FD5040B0AC0122A669781A49A0"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/FINAL-GATE-v1.3-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/FINAL-GATE-v1.3-2026-08-29.md",
+      "bytes": 1498,
+      "sha256": "A9743DAAD32C203EC08F08603C0F63383E0FBD8514EDFD59E42736B4CD3BA404"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/IR-REPLAY-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/IR-REPLAY-CLOSURE-2026-08-29.md",
+      "bytes": 2785,
+      "sha256": "DF0D4434ED682176B302FACEF0784427B65AE56871EEB00838C41B49A5E4100A"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/OWNER-DIRECTION-AUTONOMOUS-SWEEP-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/OWNER-DIRECTION-AUTONOMOUS-SWEEP-2026-08-23.md",
+      "bytes": 2556,
+      "sha256": "D2BE5513817B9304A35B0FC0AA8DCC66CD8F168D1B8BE28782AFC6F7A3BB1BE0"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ABHAY-SEMANTIC-RECHECK-BRIEF-v1.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-ABHAY-SEMANTIC-RECHECK-BRIEF-v1.1.md",
+      "bytes": 3861,
+      "sha256": "16D4D9E55172DBB8CD2C22F29593FC93E6CCC93DD458AE453B4D03747291D8EC"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ABHAY-SEMANTIC-RECHECK-BRIEF-v1.2.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-ABHAY-SEMANTIC-RECHECK-BRIEF-v1.2.md",
+      "bytes": 3125,
+      "sha256": "F90BADAF39BE6F11536F1B7BFD69C5EF830E7E795B76D4D956D119D6FB8F3510"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ACQUISITION-CONTROL-v0.1.json",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-ACQUISITION-CONTROL-v0.1.json",
+      "bytes": 2144,
+      "sha256": "5256D4BF5EAFD4B7A25BE32898D52A4A27E60172C2CDB7CDCE955938B5D37645"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-CLOSURE-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-CLOSURE-2026-08-23.md",
+      "bytes": 3168,
+      "sha256": "2F64062781834C3984B5B3717CD6FDFECBC0A7E4263359799BAA4EFC67BB6A37"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-CLOSURE-PROMOTION-2026-08-29.md",
+      "bytes": 6930,
+      "sha256": "F415B3E215CCEA4D84653BE46BED1087C1E1AE65AB98AECB49F29EFB827B5399"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-ENGINE-DOMAIN-QUESTION-v0.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-ENGINE-DOMAIN-QUESTION-v0.1.md",
+      "bytes": 7545,
+      "sha256": "2AEC2243D34CB9EA1A647F28241362245E98E3FFDAAC1A96D71598D690E8939A"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-OWNER-ACQUISITION-RECEIPT-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-OWNER-ACQUISITION-RECEIPT-2026-08-29.md",
+      "bytes": 2053,
+      "sha256": "58AED17AA7A520AECFD674A40A0282468F16F1D3304018DDA8942871624E88D3"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-OWNER-APPROVAL-2026-08-22.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-OWNER-APPROVAL-2026-08-22.md",
+      "bytes": 1295,
+      "sha256": "3067B383088E2507D73D1F36FE82DE4F984AB3B24BDA1854AB54608E372CCD93"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-PRE-ACQUISITION-FREEZE-v0.1.json",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-PRE-ACQUISITION-FREEZE-v0.1.json",
+      "bytes": 2113,
+      "sha256": "A556F1F72DFEF76629A0BB25C4ECD6FCA43551C689D45D05BF90FD742080128C"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-RETRY-AUTHORIZATION-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-RETRY-AUTHORIZATION-2026-08-23.md",
+      "bytes": 1239,
+      "sha256": "844EA0B81D621195A8CEAB4BB6B145235A2306830C1B634813EA6862D5F3AA09"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-RETRY-STOP-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-RETRY-STOP-2026-08-23.md",
+      "bytes": 2770,
+      "sha256": "17287CA056F91F42D32F4BA889196125DB9E1138D129B02292C1894B6BEBA2AD"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SEMANTIC-CORRECTION-PROPOSAL-v1.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SEMANTIC-CORRECTION-PROPOSAL-v1.1.md",
+      "bytes": 4042,
+      "sha256": "1164CF34A64E505DED96C96D936A7371371BC37E3BE0E03D0E822D8F9CF31D86"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-ACQUISITION-STOP-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-ACQUISITION-STOP-2026-08-23.md",
+      "bytes": 2877,
+      "sha256": "629F123431E80920F4EEA9FE756FFB29684CEE007FFFEB4D7CD53D8E544AA74D"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-FREEZE-v0.1.json",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-FREEZE-v0.1.json",
+      "bytes": 1892,
+      "sha256": "E8681FB5C682E00FDC4FA93F6B11529D9323B7A64F89B760A134369D8FCA6206"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-PLAN-v0.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-PLAN-v0.1.md",
+      "bytes": 4936,
+      "sha256": "C219FBD4C57517122DB64F045F353596A77489BCD4AEF168559E27C47E77E0A0"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-RESULT-v0.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-DISCOVERY-RESULT-v0.1.md",
+      "bytes": 2752,
+      "sha256": "D9DC54BB4350DFAD515441C97E7F25A83C8871E7D9292506DD0FCC2408B865B4"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-OWNER-APPROVAL-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-LIST-OWNER-APPROVAL-2026-08-23.md",
+      "bytes": 1453,
+      "sha256": "9919F544E95EB5E4EC7FC107D0F50B4C1C6C07D01338176FBB03EB62CC418279"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RECORDED-REALITY-RUN-2-SOURCE-LIST-PROPOSAL-v0.1.md",
+      "to": "docs/research/f35-engine-track/RECORDED-REALITY-RUN-2-SOURCE-LIST-PROPOSAL-v0.1.md",
+      "bytes": 7456,
+      "sha256": "93CF7B46A6DD306850234CE5891E516CD45548FD11BA785EFA507A90B5C5D64B"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RUN2-SEMANTIC-GATE-FORMALIZABILITY-AUDIT-v0.1.md",
+      "to": "docs/research/f35-engine-track/RUN2-SEMANTIC-GATE-FORMALIZABILITY-AUDIT-v0.1.md",
+      "bytes": 8136,
+      "sha256": "CD1C20F6E00F3CD0CB6CE69CFA91CDAAEE6F6A30675805B0F7AB2DBD92E1D945"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RUN2-SEMANTIC-REVIEW-AUTOMATION-READINESS-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/RUN2-SEMANTIC-REVIEW-AUTOMATION-READINESS-2026-08-29.md",
+      "bytes": 3843,
+      "sha256": "E798A9556135AB48FF5D3FF90E940D39C4B077009B3794698F71EE714DAC04DF"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/RUN2-TYPED-SEMANTIC-MACHINE-CHECKPOINT-RESULT-v1.0.md",
+      "to": "docs/research/f35-engine-track/RUN2-TYPED-SEMANTIC-MACHINE-CHECKPOINT-RESULT-v1.0.md",
+      "bytes": 3636,
+      "sha256": "900D657514007E20928AA8CE841E5A695C2BA6FD70CD9792DC3F62879129B103"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-10-GAP-CLOSURE-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/STAGE-10-GAP-CLOSURE-2026-08-23.md",
+      "bytes": 2718,
+      "sha256": "69E3982AC177A3567B24B55360932555A1045A064EFB8C6587596EDA9885E5D4"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-10-GAP-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 3343,
+      "sha256": "C3636354A7430F19E32132B0FD03D29D0BABEED9DED4D78F7175D94BB506D8CE"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-10-GAP-RUN-v1.1-RESULT-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-10-GAP-RUN-v1.1-RESULT-2026-08-29.md",
+      "bytes": 6429,
+      "sha256": "0DBE293FBEFB562FCBF809D2E568A751FEA6C15AD189B05BC0C44FD49386EBC8"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-11-POSSIBILITY-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-11-POSSIBILITY-CLOSURE-2026-08-29.md",
+      "bytes": 3695,
+      "sha256": "BBD7B7514F43A42349B7B627EDDC131B2D040805E8D188B1FDC6069538E3115D"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-11-POSSIBILITY-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-11-POSSIBILITY-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 1106,
+      "sha256": "2253C7DDDD07FCD8AE46CBD85DF3F075E83F5A24B1EF41683A633A7E49BDF2EB"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-12-CONSTRAINT-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-12-CONSTRAINT-CLOSURE-2026-08-29.md",
+      "bytes": 3673,
+      "sha256": "C03E50DD4EE3AB5E7D80163E85CE512383BF3456958695F7B74B8E4BEF10174D"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-12-CONSTRAINT-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-12-CONSTRAINT-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 756,
+      "sha256": "09C67B42FFCF57076C5DAF80A84C6FBAA6F8B23BDE736EEA5CA55E878D4807A6"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-13-CONSEQUENCE-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-13-CONSEQUENCE-CLOSURE-2026-08-29.md",
+      "bytes": 3170,
+      "sha256": "E5DFE90A1704C72FB7917CE805A311E84C31A43E306F808B7876FADB8CA3132D"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-13-CONSEQUENCE-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-13-CONSEQUENCE-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 773,
+      "sha256": "0F50CD17747E3E4FC123A04460D11938226B0557E6D3BA566B58BBAD97A9DB49"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-14-EVIDENCE-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-14-EVIDENCE-CLOSURE-2026-08-29.md",
+      "bytes": 2904,
+      "sha256": "635C3FCFCF21CF592E70FA3E26ADB00EB8689BE1476BEB2929D420E2920F2BAA"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-14-EVIDENCE-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-14-EVIDENCE-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 689,
+      "sha256": "DAB99441C8868EF4DA9F358DBF0797AA28070E335C2623B96E00A9E4BD789196"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-15-AUTHORITY-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-15-AUTHORITY-CLOSURE-2026-08-29.md",
+      "bytes": 3819,
+      "sha256": "B06B9D7A77FF98DFCAECA82F3DB7E7A22CFFCB27D45E4AFCBE23265B79F3435B"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-15-AUTHORITY-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-15-AUTHORITY-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 948,
+      "sha256": "9B2311D331F2E0482F51D0DA3A93C3D2055B94BD4EBA0173C0BEC09503439697"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-16-DIRECTION-CLOSURE-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-16-DIRECTION-CLOSURE-2026-08-29.md",
+      "bytes": 3456,
+      "sha256": "E51CAD0AFDD1A414749BC4BCDBAF48F5F19814EA367BC4A532314073430EE379"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGE-16-DIRECTION-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/STAGE-16-DIRECTION-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 1661,
+      "sha256": "DF092DB6941A25D95AF10B6131CB5952210B0FDCB7708AD200EF2179D68021C6"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/STAGES-11-16-AND-IR-CLOSURE-2026-08-23.md",
+      "to": "docs/research/f35-engine-track/STAGES-11-16-AND-IR-CLOSURE-2026-08-23.md",
+      "bytes": 5613,
+      "sha256": "D76364B6EF5A09B6C09F1724DA0D656E4F0FA6F1603A62F1EC20A2F8243BC2C4"
+    },
+    {
+      "kind": "evidence",
+      "from": "evidence/stage-9/recorded-reality-run-2/RUN2-CORPUS-FREEZE-MANIFEST-v1.0.json",
+      "to": "evidence/f35-engine-track/recorded-reality-run-2/RUN2-CORPUS-FREEZE-MANIFEST-v1.0.json",
+      "bytes": 2544,
+      "sha256": "C9526FB544E4A03911634657C9B745EB8E6C80C59481C96568B34CBF8E9E3887"
+    },
+    {
+      "kind": "evidence",
+      "from": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "to": "evidence/f35-engine-track/recorded-reality-run-2/source-custody/approved-sources/R2-S01-AIR-COMBAT-COMMAND-F35-LIGHTNING-II-MAR-2023.pdf",
+      "bytes": 851622,
+      "sha256": "9C9D75230B48A8E2C8C8DD5161DF4195B82206A93C29E93A7EAFC6C2E7572413"
+    },
+    {
+      "kind": "evidence",
+      "from": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html",
+      "to": "evidence/f35-engine-track/recorded-reality-run-2/source-custody/approved-sources/R2-S02-RTX-PRATT-WHITNEY-F135-PAGE.html",
+      "bytes": 125304,
+      "sha256": "13AF770E2A0CD4B6EFC468FE1F4686C0F5A256B6FF963156A358B46CCFD9FBA2"
+    },
+    {
+      "kind": "evidence",
+      "from": "evidence/stage-9/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf",
+      "to": "evidence/f35-engine-track/recorded-reality-run-2/source-custody/approved-sources/R2-S03-GAO-22-104678-F35-ENGINE-SUSTAINMENT.pdf",
+      "bytes": 3450539,
+      "sha256": "086A9E691556289714560447CCD3B99506E32BB099B33859F39360E7D882AB50"
+    },
+    {
+      "kind": "evidence",
+      "from": "evidence/stage-9/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "to": "evidence/f35-engine-track/recorded-reality-run-2/source-custody/RUN2-CUSTODY-MANIFEST-v1.0.json",
+      "bytes": 5090,
+      "sha256": "58E2974203133BAD4C3612D0D154E4FCF55D3AFF7DF2AD0E3BEDE0FF114E8EC0"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/CORRECTED-SEQUENCE-STATUS-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/CORRECTED-SEQUENCE-STATUS-v1.1-2026-08-29.md",
+      "bytes": 628,
+      "sha256": "87055A10A1EEB60DFF4E8A472C74F34EC7CFE998CFE7790DC0F1073B55538E61"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/CORRECTED-SEQUENCE-STATUS-v1.3-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/CORRECTED-SEQUENCE-STATUS-v1.3-2026-08-29.md",
+      "bytes": 756,
+      "sha256": "ECB83BC5ACB6C8FD11F3BD607E97BA4DF42C4DE17AA3DEBCAB74561A5EAD2A3F"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/CORRECTED-SEQUENCE-VERIFICATION-RESULT-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/CORRECTED-SEQUENCE-VERIFICATION-RESULT-v1.1-2026-08-29.md",
+      "bytes": 1358,
+      "sha256": "D840611CA2A4928454C82D21E8EC1D6B3A1A836C73713EFB0A1AF3EC42AB5414"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/CORRECTED-CHAIN-v1.1-v1.2-INVALIDATION-RECORD-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/CORRECTED-CHAIN-v1.1-v1.2-INVALIDATION-RECORD-2026-08-29.md",
+      "bytes": 521,
+      "sha256": "5D7E6704ACAA227D32AF354FBE6B418BA6BF8C034A0DACAA3C3050F1BFFF3D06"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/FINAL-INDEPENDENT-SEMANTIC-AUDIT-REPORT-v1.3-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/FINAL-INDEPENDENT-SEMANTIC-AUDIT-REPORT-v1.3-2026-08-29.md",
+      "bytes": 7639,
+      "sha256": "B4F4CC60B157B5503E896884B3C84585DEC3B604929377055DAFEF86AAD143A9"
+    },
+    {
+      "kind": "doc",
+      "from": "docs/research/purpose-to-reality/IR-A-B-C-CLOSURE-v1.1-2026-08-29.md",
+      "to": "docs/research/f35-engine-track/IR-A-B-C-CLOSURE-v1.1-2026-08-29.md",
+      "bytes": 1295,
+      "sha256": "AE490EE58539157AD48580F432961D788BF0C9A0249CB2708121424ED3FF99CA"
+    }
+  ]
+}

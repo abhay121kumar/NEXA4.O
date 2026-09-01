@@ -1,0 +1,84 @@
+{
+ "schema_version": "ps8-render-check-receipt-v1.1",
+ "utc": "2026-08-31T22:34:47.315572+00:00",
+ "method": "frame differencing of application-captured frames (per-component hide/show) plus predicted screen regions \u2014 no color heuristics for geometry",
+ "frames": {
+  "all": {
+   "file": "PS8-RENDER-ALL.png",
+   "sha256": "D7DF59DC1882FAD37E913C73A519F6DFE4A13D23604CDF5AE1B9D5CBE07AF5D1"
+  },
+  "no_base": {
+   "file": "PS8-RENDER-NO-BASE.png",
+   "sha256": "3E596CC08CF70A389703877F74DC815FD79856F53F364E0CE4D9724F66400CBF"
+  },
+  "no_column": {
+   "file": "PS8-RENDER-NO-COLUMN.png",
+   "sha256": "CBD00BC30B94D4DA593E50742106D683893DCEC7E3673640F45239D0C8C4026F"
+  },
+  "no_seat": {
+   "file": "PS8-RENDER-NO-SEAT.png",
+   "sha256": "12D88701D62AE7985C9FB7BED077A05B415FA952AF13FE27C279F55D43C839C6"
+  },
+  "no_stool": {
+   "file": "PS8-RENDER-NO-STOOL.png",
+   "sha256": "CC18D8F319C1F2344098617611751BBF13335C358873F83E0C0E17CF16FF87D9"
+  },
+  "t0": {
+   "file": "PS8-RENDER-T0.png",
+   "sha256": "C4B3BC836F80C6D5F2914053B27E546CE8DC3D4CA1A2C4053D8BA27BD8389B87"
+  }
+ },
+ "region_receipt_sha256": "7BC223FCD746FB4B0486E1F518A0356A391525AD70B5644DB72952FEA743C886",
+ "image_size": [
+  1280,
+  720
+ ],
+ "thresholds": {
+  "diff_threshold": 18,
+  "min_component_pixels": 150,
+  "min_stool_coverage": 0.02,
+  "region_tolerance_px": 90
+ },
+ "checks": {
+  "component_pixels": {
+   "base": 14033,
+   "column": 15977,
+   "seat": 37453
+  },
+  "all_components_visible": true,
+  "stool_only_pixels": 68012,
+  "stool_only_coverage_fraction": 0.0738,
+  "stool_coverage_ok": true,
+  "diff_bounding_box_in_article_box": [
+   681,
+   97,
+   963,
+   659
+  ],
+  "projected_article_box": [
+   642.0,
+   66.1,
+   1000.1,
+   708.9
+  ],
+  "stool_not_clipped": true,
+  "arrow_pixels_in_predicted_region": 1594,
+  "arrow_pixels_whole_frame": 1604,
+  "arrow_localised_ok": true,
+  "arrow_pixels_at_t0_in_region": 0,
+  "arrow_pixels_at_t0_whole_frame": 0,
+  "no_arrow_at_zero_load_ok": true,
+  "boundary_ring_pixels": 2361,
+  "boundary_ring_ok": true,
+  "article_com_pixels": 1250,
+  "article_com_ok": true,
+  "combined_com_pixels": 1240,
+  "combined_com_ok": true,
+  "hud_bright_pixels": 247582,
+  "hud_ok": true,
+  "region_receipt_force_n": 150.0,
+  "region_receipt_draw_arrow": true
+ },
+ "passed": true,
+ "note": "colors are presentation encodings; this receipt proves geometry visibility, overlay localisation and the zero-load arrow rule only \u2014 never physics"
+}

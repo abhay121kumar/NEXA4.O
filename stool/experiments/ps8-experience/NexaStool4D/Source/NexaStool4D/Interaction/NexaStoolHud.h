@@ -17,4 +17,12 @@ class ANexaStoolHud : public AHUD
 
 public:
 	virtual void DrawHUD() override;
+
+private:
+	// word-wrapping needs font measurement, which is game-thread work; it
+	// is cached and recomputed only when the model or the viewport changes
+	TArray<FString> WrappedCache;
+	int32 CachedRevision = -1;
+	int32 CachedWidth = -1;
+	bool bCachedBanner = false;
 };

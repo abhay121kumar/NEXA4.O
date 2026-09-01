@@ -5,6 +5,13 @@
 // debug overlays consume these descriptors verbatim; nothing else may
 // invent a position, radius or force. All values in metres/newtons; the
 // actor layer converts to Unreal units (x100) at the last moment.
+//
+// v1.1 (seventh review): article bounds for derived camera framing; the
+// force arrow is applied at the scenario's DECLARED person offset along the
+// lean direction (not the article centre); TWO labelled centre-of-mass
+// points — ARTICLE-ONLY and ARTICLE+PERSON — because the stability
+// calculation includes the 75 kg person proxy and an unlabelled marker
+// would misread as the combined system.
 
 #pragma once
 
@@ -25,18 +32,34 @@ namespace NexaProjection
 	TArray<FComponentDescriptor> BuildComponentDescriptors(
 		const NexaDomain::FArticleRecord& Article);
 
-	// the four fixed overlays, per design v1.1 Rev A: force arrow, COM
-	// marker, stability-boundary ring, margin value (drawn by the HUD)
+	// full article bounds, for camera framing derived from the verified
+	// geometry instead of fixed numbers
+	struct FArticleBounds
+	{
+		double MaxRadiusM = 0.0;
+		double TopZM = 0.0;
+	};
+
+	FArticleBounds ComputeArticleBounds(
+		const NexaDomain::FArticleRecord& Article);
+
+	// visual scale of the force arrow: strictly proportional to the load,
+	// no minimum length (eighth review)
+	inline constexpr double ArrowMetresPerNewton = 0.002; // 2 mm per N
+
 	struct FOverlayModel
 	{
-		FString ScenarioId;
-		double T = 0.0;                 // clamped scrub position
-		double SupportRadiusM = 0.0;    // boundary ring
-		FVector ComM = FVector::ZeroVector;   // article centre of mass
+		FString ScenarioId;   // the scenario the overlays follow
+		double T = 0.0;
+		double SupportRadiusM = 0.0;          // boundary ring
+		FVector ArticleComM = FVector::ZeroVector;   // ARTICLE-ONLY COM
+		FVector CombinedComM = FVector::ZeroVector;  // ARTICLE+PERSON COM
 		FVector ForceStartM = FVector::ZeroVector;
-		FVector ForceEndM = FVector::ZeroVector;
-		double AppliedForceN = 0.0;     // t * F_h
-		double MarginNm = 0.0;          // ComputeMarginAtT(article, s, t)
+		FVector ForceEndM = FVector::ZeroVector;     // at the person offset
+		double AppliedForceN = 0.0;
+		double ArrowLengthM = 0.0;   // == ArrowMetresPerNewton * force
+		bool bDrawForceArrow = false; // false at zero load
+		double MarginNm = 0.0;
 	};
 
 	FOverlayModel BuildOverlayModel(

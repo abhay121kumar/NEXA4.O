@@ -1,18 +1,19 @@
-// L3 Interaction — the pure HUD model (no UObject, headless-testable).
+// L3 Interaction — the pure HUD model (no UObject, headless-testable). v1.1
 //
 // Every string the screen shows is composed HERE, from the verified
 // package, through the canonical verdict map — the drawing layer renders
-// these lines verbatim and can add nothing. Duties (plan v0.2 Rev A):
-//   - live margin(t) per scenario; at full load, the PRODUCTION agreement
-//     check's verdict (or DISAGREEMENT with the frozen value shown);
-//   - runtime-DERIVED threshold clearance, labelled as the numerical
-//     guard it is — "Not robustness. Not safety. Not certification.";
-//   - PS5 partial sensitivity, labelled "with masses held constant";
-//   - "µ MISSING — sliding sufficiency remains undetermined
-//     (INFORMATION_REQUEST)" always visible;
-//   - the column-mass HOLD always visible;
-//   - proposal adverse consequences; verdict source = artifact SHAs;
-//   - the authored-model boundary line always visible.
+// these lines verbatim and can add nothing.
+//
+// v1.1 (seventh review) additions:
+//   - overlay LEGEND: colors are presentation encodings, never evidence;
+//     the arrow follows the named scenario at the DECLARED person offset;
+//     cyan = ARTICLE-ONLY COM, magenta = ARTICLE+PERSON COM;
+//   - SYNCHRONIZED baseline/proposal comparison at the same t;
+//   - subject panel (click selection): identity -> geometry -> derived
+//     values -> formula -> source artifact and hash;
+//   - explanation drill-down: the COMPLETE formula chain (volume -> mass ->
+//     moment terms -> restoring -> overturning -> margin -> threshold ->
+//     verdict), every value recomputed live from the verified records.
 
 #pragma once
 
@@ -28,12 +29,18 @@ namespace NexaInteraction
 		TArray<FString> Lines;
 	};
 
-	// the red custody banner: refusal reason, no scene
 	FHudModel BuildRefusalHud(const FString& Reason);
 
-	// the verified experience HUD for one article view at scrub position T.
-	// bProposal selects proposal[0]; pure function: same inputs -> same
-	// lines (the loop rule's one-evaluation-per-state guarantee).
 	FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
 	                        bool bProposal, double T);
+
+	// click-selection drill: stable identity -> values -> formula -> source
+	TArray<FString> BuildSubjectPanel(
+		const NexaDomain::FEvidencePackage& Package, bool bProposal,
+		const FString& SubjectId);
+
+	// full-chain explanation for the overlay scenario of the current view
+	TArray<FString> BuildExplanationPanel(
+		const NexaDomain::FEvidencePackage& Package, bool bProposal,
+		const FString& ScenarioId);
 }

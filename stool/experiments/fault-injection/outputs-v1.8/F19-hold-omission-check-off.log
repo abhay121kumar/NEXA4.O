@@ -1,0 +1,24 @@
+test_authored_node_without_source_is_caught (__main__.PS10ExplanationTests.test_authored_node_without_source_is_caught) ... ok
+test_forged_node_value_is_caught (__main__.PS10ExplanationTests.test_forged_node_value_is_caught) ... ok
+test_forged_verdict_is_caught (__main__.PS10ExplanationTests.test_forged_verdict_is_caught) ... ok
+test_missing_conditionality_is_caught (__main__.PS10ExplanationTests.test_missing_conditionality_is_caught) ... ok
+test_omitted_hold_items_are_caught (__main__.PS10ExplanationTests.test_omitted_hold_items_are_caught) ... FAIL
+test_omitted_pending_responsibility_is_caught (__main__.PS10ExplanationTests.test_omitted_pending_responsibility_is_caught) ... ok
+test_positive_control_builds_and_verifies (__main__.PS10ExplanationTests.test_positive_control_builds_and_verifies) ... ok
+test_positive_control_every_node_carries_source_and_class (__main__.PS10ExplanationTests.test_positive_control_every_node_carries_source_and_class) ... ok
+test_positive_control_open_items_all_present (__main__.PS10ExplanationTests.test_positive_control_open_items_all_present) ... ok
+test_stale_source_sha_is_caught (__main__.PS10ExplanationTests.test_stale_source_sha_is_caught) ... ok
+
+======================================================================
+FAIL: test_omitted_hold_items_are_caught (__main__.PS10ExplanationTests.test_omitted_hold_items_are_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\.tmp\v14-faults\F19-hold-omission-check-off\experiments\ps10-explanation\test_ps10_explanation.py", line 112, in test_omitted_hold_items_are_caught
+    self.assertTrue(any("mu INFORMATION_REQUEST" in d for d in diffs))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.040s
+
+FAILED (failures=1)

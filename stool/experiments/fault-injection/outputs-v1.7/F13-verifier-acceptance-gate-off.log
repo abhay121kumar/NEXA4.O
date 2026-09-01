@@ -1,0 +1,26 @@
+test_direct_edit_is_caught (__main__.PS9InteractionTests.test_direct_edit_is_caught) ... ok
+test_engine_refuses_acceptance_without_judgment (__main__.PS9InteractionTests.test_engine_refuses_acceptance_without_judgment) ... ok
+test_forged_accepted_record_is_caught_by_verifier (__main__.PS9InteractionTests.test_forged_accepted_record_is_caught_by_verifier) ... FAIL
+test_invalid_scrub_values_are_refused (__main__.PS9InteractionTests.test_invalid_scrub_values_are_refused) ... ok
+test_machine_actor_acceptance_is_refused (__main__.PS9InteractionTests.test_machine_actor_acceptance_is_refused) ... ok
+test_positive_control_human_acceptance_gate_works (__main__.PS9InteractionTests.test_positive_control_human_acceptance_gate_works) ... ok
+test_positive_control_reopen_appends_and_verifies (__main__.PS9InteractionTests.test_positive_control_reopen_appends_and_verifies) ... ok
+test_positive_control_session_flow_verifies (__main__.PS9InteractionTests.test_positive_control_session_flow_verifies) ... ok
+test_release_is_refused_unconditionally (__main__.PS9InteractionTests.test_release_is_refused_unconditionally) ... ok
+test_release_like_action_is_caught_by_verifier (__main__.PS9InteractionTests.test_release_like_action_is_caught_by_verifier) ... ok
+test_stale_recorded_hash_is_caught (__main__.PS9InteractionTests.test_stale_recorded_hash_is_caught) ... ok
+test_unknown_subject_is_refused_and_caught (__main__.PS9InteractionTests.test_unknown_subject_is_refused_and_caught) ... ok
+
+======================================================================
+FAIL: test_forged_accepted_record_is_caught_by_verifier (__main__.PS9InteractionTests.test_forged_accepted_record_is_caught_by_verifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\.tmp\v14-faults\F13-verifier-acceptance-gate-off\experiments\ps9-interaction\test_ps9_interaction.py", line 136, in test_forged_accepted_record_is_caught_by_verifier
+    self.assertTrue(any("without a recorded ACCEPT" in d for d in diffs))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.205s
+
+FAILED (failures=1)

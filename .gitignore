@@ -49,3 +49,16 @@ stool/experiments/ps8-experience/NexaStool4D/Saved/
 stool/experiments/ps8-experience/NexaStool4D/.vs/
 stool/experiments/ps8-experience/NexaStool4D/*.sln
 stool/experiments/*/_test_tmp*/
+
+# ---- Unreal Engine Zen DDC / run cache (generated, never commit) ----
+stool/.run-tmp/
+**/DerivedDataCache/
+*.udd
+*.ucas
+*.utoc
+*.uidx
+*.ucas_root
+*.pdb
+
+# ---- browser profile + UI-check scratch ----
+/tmp/

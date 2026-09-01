@@ -22,6 +22,21 @@ TArray<FComponentDescriptor> BuildComponentDescriptors(
 	return Descriptors;
 }
 
+FArticleBounds ComputeArticleBounds(
+	const NexaDomain::FArticleRecord& Article)
+{
+	FArticleBounds Bounds;
+	for (const NexaDomain::FComponentRecord& Component : Article.Components)
+	{
+		Bounds.MaxRadiusM = FMath::Max(Bounds.MaxRadiusM, Component.Radius);
+		Bounds.TopZM = FMath::Max(Bounds.TopZM,
+		                          Component.BaseZ + Component.Height);
+	}
+	Bounds.MaxRadiusM = FMath::Max(Bounds.MaxRadiusM,
+	                               Article.SupportRadius);
+	return Bounds;
+}
+
 FOverlayModel BuildOverlayModel(const NexaDomain::FArticleRecord& Article,
                                 const NexaDomain::FScenarioRecord& Scenario,
                                 double T)
@@ -31,8 +46,7 @@ FOverlayModel BuildOverlayModel(const NexaDomain::FArticleRecord& Article,
 	Overlay.T = FMath::IsFinite(T) ? FMath::Clamp(T, 0.0, 1.0) : 0.0;
 	Overlay.SupportRadiusM = Article.SupportRadius;
 
-	// article centre of mass from the verified records (F-COM over the
-	// component cylinders; axes are on the column axis so x=y=0 here)
+	// ARTICLE-ONLY centre of mass (F-COM over the component cylinders)
 	double TotalMass = 0.0;
 	double MomentX = 0.0, MomentY = 0.0, MomentZ = 0.0;
 	for (const NexaDomain::FComponentRecord& Component : Article.Components)
@@ -46,15 +60,37 @@ FOverlayModel BuildOverlayModel(const NexaDomain::FArticleRecord& Article,
 	}
 	if (TotalMass > 0.0)
 	{
-		Overlay.ComM = FVector(MomentX / TotalMass, MomentY / TotalMass,
-		                       MomentZ / TotalMass);
+		Overlay.ArticleComM = FVector(MomentX / TotalMass,
+		                              MomentY / TotalMass,
+		                              MomentZ / TotalMass);
 	}
 
-	// force arrow: applied at the declared force height, along the lean
-	// direction, with a length proportional to the applied load
+	// ARTICLE+PERSON combined COM: the person proxy sits at the DECLARED
+	// offset along the lean direction, at the seat-top plane
+	const FVector PersonM(Scenario.PersonOffset * Scenario.DirX,
+	                      Scenario.PersonOffset * Scenario.DirY,
+	                      Article.SeatTopZ);
+	const double Combined = TotalMass + Article.PersonMass;
+	if (Combined > 0.0)
+	{
+		Overlay.CombinedComM =
+			(Overlay.ArticleComM * TotalMass
+			 + PersonM * Article.PersonMass) / Combined;
+	}
+
+	// force arrow: applied AT the person offset along the lean direction,
+	// at the declared force height. Length is STRICTLY proportional to the
+	// applied load (eighth review: a minimum length made a nonzero arrow
+	// appear at zero load, contradicting "length encodes applied load").
+	// At zero load the arrow has zero length and must not be drawn.
 	Overlay.AppliedForceN = Overlay.T * Scenario.HorizontalForce;
-	const double ArrowLengthM = 0.002 * Overlay.AppliedForceN; // 2 mm per N
-	const FVector Tip(0.0, 0.0, Scenario.ForceHeight);
+	const double ArrowLengthM =
+		ArrowMetresPerNewton * Overlay.AppliedForceN;
+	Overlay.ArrowLengthM = ArrowLengthM;
+	Overlay.bDrawForceArrow = ArrowLengthM > 0.0;
+	const FVector Tip(Scenario.PersonOffset * Scenario.DirX,
+	                  Scenario.PersonOffset * Scenario.DirY,
+	                  Scenario.ForceHeight);
 	const FVector Direction(Scenario.DirX, Scenario.DirY, 0.0);
 	Overlay.ForceEndM = Tip;
 	Overlay.ForceStartM = Tip - Direction * ArrowLengthM;
