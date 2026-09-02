@@ -45,8 +45,37 @@ namespace
 	}
 }
 
+TArray<FString> BuildHudHeaderLines(const FEvidencePackage& Package,
+                                    bool bProposal, double T)
+{
+	TArray<FString> Lines;
+	const bool bHasProposal = Package.Proposals.Num() > 0;
+	const FProposalRecord* Proposal =
+		(bProposal && bHasProposal) ? &Package.Proposals[0] : nullptr;
+	const FArticleRecord& Article =
+		Proposal ? Proposal->Article : Package.Baseline;
+	const double Clamped =
+		FMath::IsFinite(T) ? FMath::Clamp(T, 0.0, 1.0) : 0.0;
+
+	Lines.Add(TEXT("NEXA PS8 — 4D stool experience (authored "
+	               "benchmark projection)"));
+	Lines.Add(Proposal
+		? FString::Printf(TEXT("VIEW: %s (base radius %.6f m) — status "
+		                       "PROPOSAL, not accepted; acceptance is a "
+		                       "recorded human judgment (PS9)"),
+		                  *Proposal->Id, Proposal->DerivedValue)
+		: FString::Printf(TEXT("VIEW: BASELINE article v%s"),
+		                  *Article.ArticleVersion));
+	Lines.Add(FString::Printf(
+		TEXT("scenario time t = %.2f | drag mouse orbit, A/D/W/S orbit, "
+		     "wheel zoom, F reframe, Space play/pause, R replay, arrows "
+		     "scrub, Tab switch, click select, E explanation | P person, "
+		     "O activity, H hide person, G hide rose"), Clamped));
+	return Lines;
+}
+
 FHudModel BuildHudModel(const FEvidencePackage& Package, bool bProposal,
-                        double T)
+                        double T, bool bIncludeHeader)
 {
 	FHudModel Model;
 	const bool bHasProposal = Package.Proposals.Num() > 0;
@@ -61,20 +90,10 @@ FHudModel BuildHudModel(const FEvidencePackage& Package, bool bProposal,
 	const double Clamped =
 		FMath::IsFinite(T) ? FMath::Clamp(T, 0.0, 1.0) : 0.0;
 
-	Model.Lines.Add(TEXT("NEXA PS8 — 4D stool experience (authored "
-	                     "benchmark projection)"));
-	Model.Lines.Add(bProposal
-		? FString::Printf(TEXT("VIEW: %s (base radius %.6f m) — status "
-		                       "PROPOSAL, not accepted; acceptance is a "
-		                       "recorded human judgment (PS9)"),
-		                  *Proposal->Id, Proposal->DerivedValue)
-		: FString::Printf(TEXT("VIEW: BASELINE article v%s"),
-		                  *Article.ArticleVersion));
-	Model.Lines.Add(FString::Printf(
-		TEXT("scenario time t = %.2f (quasi-static progression, not "
-		     "dynamics) | drag mouse orbit, A/D/W/S orbit, wheel zoom, "
-		     "F reframe, Space play/pause, R replay, arrows scrub, Tab "
-		     "switch, click select, E explanation"), Clamped));
+	if (bIncludeHeader)
+	{
+		Model.Lines.Append(BuildHudHeaderLines(Package, bProposal, T));
+	}
 
 	for (const FScenarioRecord& Scenario : Article.Scenarios)
 	{
@@ -366,6 +385,165 @@ TArray<FString> BuildExplanationPanel(const FEvidencePackage& Package,
 		     "the declared no-sliding assumption (mu MISSING)"),
 		*Article.DefinitionSha256.Left(12),
 		*Package.StabilitySha256.Left(12)));
+	return Lines;
+}
+
+TArray<FString> BuildOccupantPanel(
+	const FNexaOccupantSnapshot& Snapshot,
+	const NexaOccupant::FWorkContext& Context,
+	const NexaOccupant::FAnthropometryDataset& Dataset,
+	const NexaMotion::FSweepResult& Sweep)
+{
+	TArray<FString> Lines;
+
+	// ---- the person -------------------------------------------------
+	if (!Snapshot.bOccupantAvailable)
+	{
+		Lines.Add(TEXT("NOBODY IS SITTING ON IT"));
+		Lines.Add(FString::Printf(TEXT("  %s"),
+		                          *Snapshot.UnavailableReason));
+		Lines.Add(TEXT("  Nothing below can be said without a person: the"));
+		Lines.Add(TEXT("  load cases are DERIVED from who sits here, not"));
+		Lines.Add(TEXT("  typed in. No person, no load cases."));
+		return Lines;
+	}
+
+	Lines.Add(FString::Printf(TEXT("WHO IS SITTING: %s"),
+	                          *Snapshot.Person.HumanLabel));
+	Lines.Add(FString::Printf(
+		TEXT("  %.0f cm tall, %.0f kg  -  %s"),
+		Snapshot.Body.StatureM * 100.0, Snapshot.Body.WeightKg,
+		NexaOccupant::PostureHumanText(Snapshot.Posture.Posture)));
+	Lines.Add(FString::Printf(TEXT("  body dimensions: %s"),
+	                          *Dataset.DatasetId));
+	Lines.Add(FString::Printf(TEXT("  %s"), *Dataset.PopulationCaveat));
+	Lines.Add(TEXT(""));
+
+	// ---- what that means, in words ----------------------------------
+	Lines.Add(TEXT("WHAT THAT MEANS FOR HER"));
+	for (const FString& Line : Snapshot.Fit.HumanLines)
+	{
+		Lines.Add(FString::Printf(TEXT("  %s"), *Line));
+	}
+	if (Snapshot.Pressure.bComputed)
+	{
+		Lines.Add(FString::Printf(
+			TEXT("  Seat pressure under her: %.1f kPa average over "
+			     "%.0f cm2."),
+			Snapshot.Pressure.MeanPressureKPa,
+			Snapshot.Pressure.ContactAreaM2 * 10000.0));
+		Lines.Add(TEXT("  (no comfort judgement is made from this number)"));
+	}
+	else if (Snapshot.Pressure.Limitations.Num() > 0)
+	{
+		Lines.Add(FString::Printf(TEXT("  %s"),
+		                          *Snapshot.Pressure.Limitations[0]));
+	}
+	Lines.Add(TEXT(""));
+
+	// ---- which activity decides each part ---------------------------
+	Lines.Add(TEXT("WHICH ACTIVITY DECIDES EACH PART"));
+	for (const NexaLoadCases::FGoverningResult& Result : Snapshot.Governing)
+	{
+		if (!Result.bResolved)
+		{
+			Lines.Add(FString::Printf(
+				TEXT("  %s: nothing decides it yet"), *Result.ComponentName));
+			continue;
+		}
+		Lines.Add(FString::Printf(TEXT("  %s  <-  %s"),
+		                          *Result.ComponentName,
+		                          *Result.GoverningHumanText));
+		Lines.Add(FString::Printf(
+			TEXT("     %s; %.0f%% worse than the next activity"),
+			*Result.DemandMeaning, Result.MarginOverRunnerUpPct));
+	}
+	Lines.Add(FString::Printf(
+		TEXT("  (%d activities worked out, %d left as open questions)"),
+		Snapshot.DerivedCaseCount, Snapshot.RefusedCaseCount));
+	Lines.Add(TEXT(""));
+
+	// ---- where it is weakest ----------------------------------------
+	Lines.Add(TEXT("WHERE IT IS WEAKEST"));
+	if (!Snapshot.Field.bComputed)
+	{
+		Lines.Add(FString::Printf(TEXT("  %s"),
+		                          *Snapshot.Field.RefusalReason));
+	}
+	else
+	{
+		for (const FString& Line : Snapshot.Field.HumanLines)
+		{
+			Lines.Add(FString::Printf(TEXT("  %s"), *Line));
+		}
+		// This panel does NOT follow the scrub bar. It answers the worst
+		// case, at the full declared push, for whoever is currently sitting
+		// there - which is why scrubbing the load does not change it. Said
+		// plainly, because a number that looks live but is not is worse
+		// than one that is honestly static.
+		Lines.Add(TEXT("  (worst case at FULL declared load - this does not "
+		               "follow the scrub bar)"));
+	}
+	Lines.Add(TEXT(""));
+
+	// ---- across the whole height range ------------------------------
+	Lines.Add(TEXT("ACROSS THE WHOLE HEIGHT RANGE"));
+	if (!Sweep.bComputed)
+	{
+		Lines.Add(FString::Printf(TEXT("  %s"), *Sweep.RefusalReason));
+	}
+	else
+	{
+		for (const FString& Line : Sweep.HumanLines)
+		{
+			Lines.Add(FString::Printf(TEXT("  %s"), *Line));
+		}
+		for (const NexaMotion::FPassBand& Band : Sweep.PassBands)
+		{
+			Lines.Add(FString::Printf(TEXT("  %s"), *Band.HumanLine));
+		}
+		for (const NexaMotion::FTravelConflict& Conflict : Sweep.Conflicts)
+		{
+			Lines.Add(FString::Printf(TEXT("  %s"), *Conflict.HumanLine));
+		}
+	}
+	Lines.Add(TEXT(""));
+
+	// ---- what is DECLARED rather than verified ----------------------
+	Lines.Add(TEXT("DECLARED, NOT VERIFIED"));
+	if (Context.bDeclared)
+	{
+		Lines.Add(FString::Printf(
+			TEXT("  bench %.0f mm high, work %.0f mm away"),
+			Context.BenchHeightM * 1000.0,
+			Context.WorkDistanceM * 1000.0));
+	}
+	else
+	{
+		Lines.Add(TEXT("  nothing about the workstation has been declared"));
+	}
+	if (Context.bFootringDeclared)
+	{
+		Lines.Add(FString::Printf(
+			TEXT("  footring %.0f mm high, %.0f mm radius (dashed on screen)"),
+			Context.FootringHeightM * 1000.0,
+			Context.FootringRadiusM * 1000.0));
+	}
+	Lines.Add(TEXT(""));
+
+	// ---- the open questions -----------------------------------------
+	TArray<FString> Open;
+	Open.Append(Snapshot.Fit.OpenQuestions);
+	Open.Append(Snapshot.Field.OpenQuestions);
+	Open.Append(Sweep.OpenQuestions);
+	if (Open.Num() > 0)
+	{
+		Lines.Add(TEXT("STILL UNANSWERED"));
+		for (const FString& Line : Open)
+		{
+			Lines.Add(FString::Printf(TEXT("  - %s"), *Line));
+		}
+	}
 	return Lines;
 }
 

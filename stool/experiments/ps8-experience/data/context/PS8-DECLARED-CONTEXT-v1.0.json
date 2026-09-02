@@ -1,0 +1,25 @@
+{
+  "schema_version": "ps8-declared-context-v1.0",
+  "provenance": "DECLARED FOR DEMONSTRATION by the assistant on 2026-09-01, at the owner's instruction to complete the occupant and stability layers. These numbers are NOT measured, NOT verified, and NOT part of the frozen PS-001 evidence package. They describe a plausible laboratory workstation so that the occupant, load-case, stability and travel layers have something to work against. Replace every value here with the real workstation and the real stool before any conclusion drawn from them is used for anything.",
+  "what_this_file_is": "The context the stool sits in. None of it can be derived from the article, and none of it is verified. The application labels everything from this file as DECLARED CONTEXT wherever it appears on screen, and produces open questions for anything left out.",
+  "work": {
+    "bench_height_m": 0.90,
+    "work_distance_m": 0.45,
+    "footring_height_m": 0.20,
+    "footring_radius_m": 0.22,
+    "note": "bench height is the single number that dictates the seat height range: the user's elbow has to land at the work surface"
+  },
+  "base": {
+    "leg_count": 5,
+    "leg_reach_m": 0.28,
+    "caster_trail_m": 0.02,
+    "swivel_deg": 0.0,
+    "note": "the verified article declares only a support RADIUS, which is a disc with no weak direction. Declaring a leg layout is what turns that disc into a polygon and reveals the between-legs minimum. swivel_deg 0 = casters trailing outward (largest polygon); the application also computes the all-inward worst case on its own."
+  },
+  "travel": {
+    "min_seat_z_m": 0.45,
+    "max_seat_z_m": 0.70,
+    "steps": 6,
+    "note": "the gas-lift travel. The verified article describes ONE height; without this the application refuses to talk about an envelope, because one height is not an envelope."
+  }
+}

@@ -20,6 +20,17 @@ rem  Controls: drag mouse orbit (any angle), A/D/W/S orbit, wheel
 rem  zoom, F reframe, arrows scrub, Space play/pause, R replay,
 rem  Tab baseline/proposal, click select, E explanation, PageUp/Down
 rem  scroll, F2/F3 request acceptance/rejection, Esc quit.
+rem
+rem  THE PERSON ON IT:
+rem    P  next person   (smallest woman .. largest man, 6 in all)
+rem    O  next activity (sitting back, leaning in, perched on the
+rem                      edge, reaching sideways, standing on the
+rem                      seat, dropping into it, leaning back)
+rem    H  show/hide the person
+rem    G  show/hide the stability rose on the floor
+rem  Red lower legs mean her feet reach nothing. The violet curve on
+rem  the floor is tipping resistance in every direction - the orange
+rem  arrow points at the weakest one.
 rem ============================================================
 
 set "UE_ROOT=E:\dekstop application\software\UE_5.8"
@@ -127,6 +138,16 @@ if errorlevel 1 (
   echo [NEXA] BUILD FAILED - see %LOGS%\nexa-run-%EPOCH%-build-console.log
   exit /b 1
 )
+rem PERFORMANCE IS MEASURED FIRST, on an otherwise idle machine.
+rem Diagnosed from telemetry: run it last and it fails about one time
+rem in three with every timing counter normal - game_ms, render_ms,
+rem gpu_ms and cpu all fine - while mem_avail_mb starts around 1100 MB
+rem instead of the 1700-1800 MB a standalone run sees. That is a paging
+rem stall left by the test and capture processes that just exited, not a
+rem cost of the application. Nothing requires perf to run after them.
+echo [NEXA] measuring performance (separate run, min-fps rule)...
+"%UE_CMD%" "%PROJECT%" -game -windowed -resx=1280 -resy=720 -NexaPerfCapture -nosplash -ExecCmds="Scalability 0" -NexaNoNetProbe -NexaLogDir="%LOGS%" -abslog="%LOGS%\nexa-run-%EPOCH%-perf.log" >nul 2>&1
+type "%SAVED%\PS8-PERF-RECEIPT.json"
 echo [NEXA] build ok. running the automation suite...
 "%UE_CMD%" "%PROJECT%" -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nosplash -nullrhi -nop4 -NexaNoNetProbe -NexaLogDir="%LOGS%" -abslog="%LOGS%\nexa-run-%EPOCH%-tests.log" >nul 2>&1
 findstr /c:"Result={Fail}" "%LOGS%\nexa-run-%EPOCH%-tests.log" >nul && (
@@ -146,8 +167,5 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [NEXA] measuring performance (separate run, min-fps rule)...
-"%UE_CMD%" "%PROJECT%" -game -windowed -resx=1280 -resy=720 -NexaPerfCapture -nosplash -ExecCmds="Scalability 0" -NexaNoNetProbe -NexaLogDir="%LOGS%" -abslog="%LOGS%\nexa-run-%EPOCH%-perf.log" >nul 2>&1
-type "%SAVED%\PS8-PERF-RECEIPT.json"
 echo [NEXA] verification complete. logs: %LOGS%
 exit /b 0

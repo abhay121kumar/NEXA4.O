@@ -19,6 +19,9 @@
 
 #include "CoreMinimal.h"
 #include "Domain/StoolRecords.h"
+#include "Motion/TravelSweep.h"
+#include "Occupant/OccupantPosture.h"
+#include "Occupant/OccupantSnapshot.h"
 
 namespace NexaInteraction
 {
@@ -31,8 +34,18 @@ namespace NexaInteraction
 
 	FHudModel BuildRefusalHud(const FString& Reason);
 
+	// The three identity/controls lines that belong at the very top of the
+	// screen. Split out so the controller can put them above the plain
+	// language panel and the technical evidence block below it.
+	TArray<FString> BuildHudHeaderLines(
+		const NexaDomain::FEvidencePackage& Package, bool bProposal,
+		double T);
+
+	// bIncludeHeader=false omits the three header lines, for when the
+	// caller has already placed them itself.
 	FHudModel BuildHudModel(const NexaDomain::FEvidencePackage& Package,
-	                        bool bProposal, double T);
+	                        bool bProposal, double T,
+	                        bool bIncludeHeader = true);
 
 	// click-selection drill: stable identity -> values -> formula -> source
 	TArray<FString> BuildSubjectPanel(
@@ -43,4 +56,14 @@ namespace NexaInteraction
 	TArray<FString> BuildExplanationPanel(
 		const NexaDomain::FEvidencePackage& Package, bool bProposal,
 		const FString& ScenarioId);
+
+	// L4-L7 panel. Deliberately written in plain language: the person using
+	// this is not an engineer, so the screen says "her feet are 41 mm short"
+	// and never "load case PERCH_FRONT_EDGE/female-p5". The identifiers go
+	// to the run log, not to the screen.
+	TArray<FString> BuildOccupantPanel(
+		const FNexaOccupantSnapshot& Snapshot,
+		const NexaOccupant::FWorkContext& Context,
+		const NexaOccupant::FAnthropometryDataset& Dataset,
+		const NexaMotion::FSweepResult& Sweep);
 }

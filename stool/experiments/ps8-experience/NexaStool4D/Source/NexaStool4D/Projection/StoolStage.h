@@ -25,7 +25,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Occupant/OccupantPosture.h"
 #include "Projection/SceneDescriptors.h"
+#include "Stability/StabilityField.h"
 
 #include "StoolStage.generated.h"
 
@@ -44,6 +46,25 @@ public:
 	// builds floor plane + lights once (presentation only)
 	void BuildEnvironment(double FloorHalfExtentM);
 
+	// Resizes the floor after the camera has been refitted. Once the view
+	// pulls back to fit a person, a floor sized for the stool alone ends
+	// inside the frame and the black beyond it is visible. Presentation
+	// only: the floor cancels out of the render check, which differences
+	// frames that all contain it.
+	void SetFloorHalfExtent(double FloorHalfExtentM);
+
+	// Hides the floor plane while the camera is underneath it.
+	//
+	// The floor is a single-sided plane, so from below you used to look
+	// straight through it into void. The first attempt at fixing that
+	// clamped the orbit so the camera could never go below the floor - which
+	// removed the any-angle rotation the owner had explicitly asked for, to
+	// solve a cosmetic problem. Wrong trade. The right one: keep every
+	// angle, and take the floor out of the way when the viewer is beneath
+	// it, so the article is actually visible from underneath. The backdrop
+	// ring extends well below zero, so there is still no void down there.
+	void SetFloorHidden(bool bHide);
+
 	// (re)builds the stool meshes from verified descriptors — called once
 	// per ARTICLE, never per scrub
 	void BuildFromDescriptors(
@@ -51,6 +72,42 @@ public:
 
 	// draws the fixed overlay set for this frame from the overlay model
 	void DrawOverlays(const NexaProjection::FOverlayModel& Overlay) const;
+
+	// L4: the occupant as real MESH geometry, not debug lines.
+	//
+	// Every segment ENDPOINT is a joint the solver placed from measured body
+	// dimensions. Segment THICKNESS is presentation only - like the colours,
+	// it is a visual encoding and never evidence - and it is scaled from her
+	// measured breadths so it grows with the person.
+	//
+	// OBJECT POOL: the piece set is fixed and created once. A posture change
+	// re-places the existing components; it never allocates. The pool also
+	// survives BuildFromDescriptors (a Tab article switch), because that
+	// destroys only the stool arrays.
+	//
+	// bReachWithLeftArm picks which arm reaches the work; the other hangs.
+	// Two arms both reaching forward read as a scarecrow, not a person.
+	void UpdateOccupant(const NexaOccupant::FSeatedPosture& Posture,
+	                    const NexaOccupant::FBodyDimensions& Body,
+	                    bool bReachWithLeftArm);
+
+	// Hidden whenever there is no occupant to show, and ALWAYS in the
+	// machine capture modes: a lit mesh's on-screen colour changes with the
+	// lighting, so it cannot be guaranteed disjoint from the render check's
+	// reserved evidence colour bands the way an unlit debug line can.
+	void SetOccupantHidden(bool bHide);
+
+	bool HasOccupantMeshes() const { return OccupantMeshes.Num() > 0; }
+
+	// L6: the stability rose on the floor - support polygon plus the margin
+	// as a function of push direction, with the weakest direction called
+	// out. This is the picture that cannot exist in a 3D viewer.
+	void DrawStabilityRose(
+		const NexaStability::FStabilityField& Field) const;
+
+	// L4: the declared footring, drawn as declared context (dashed, not
+	// solid) so it never reads as part of the verified article
+	void DrawDeclaredFootring(double HeightM, double RadiusM) const;
 
 	// maps a clicked component back to its stable record identity
 	FString SubjectIdForComponent(const UPrimitiveComponent* Component) const;
@@ -91,6 +148,20 @@ private:
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMeshComponent>> StudioMeshes;
 
+	// The occupant lives in its OWN array, deliberately. Every stool-facing
+	// operation - SetComponentHidden, SetStoolComponentsHidden, the
+	// component bounds lookups the render check uses, and the rebuild in
+	// BuildFromDescriptors - walks ComponentMeshes and PresentationMeshes
+	// only. Keeping the body out of both means the occupant cannot disturb
+	// the render check's component segmentation or the click selection.
+	UPROPERTY()
+	TArray<TObjectPtr<UStaticMeshComponent>> OccupantMeshes;
+
+	UPROPERTY()
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> OccupantMaterials;
+
+	void EnsureOccupantMeshes();
+
 	UPROPERTY()
 	TObjectPtr<UStaticMeshComponent> FloorMesh;
 
@@ -101,6 +172,11 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<class UPointLightComponent> FillLight;
+
+	// lights the backdrop ring from inside on every bearing, so no wall
+	// renders black and reads as void
+	UPROPERTY()
+	TObjectPtr<class UPointLightComponent> BackdropLight;
 
 	int32 BuildCount = 0;
 

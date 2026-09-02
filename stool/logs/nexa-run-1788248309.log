@@ -1,0 +1,37 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788248309.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788248309
+  local time      : 2026.09.01-13.08.29
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : D3D12
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 40 of ours, left 4 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -windowed -resx=1280 -resy=720 -NexaRenderCapture -nosplash -ExecCmds="Scalability 0" -NexaNoNetProbe -NexaLogDir="D:\personal project\NEXA-4\stool\logs" -abslog="D:\personal project\NEXA-4\stool\logs\pal-render.log" -unattended -nocrashreports -game
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-01T07:38:29.199Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-01T07:38:29.199Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-01T07:38:29.200Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-01T07:38:29.200Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-01T07:38:29.869Z |       0.000 | startup     | capture mode=1; verifying the frozen evidence package
+2026-09-01T07:38:29.889Z |       0.000 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #1
+2026-09-01T07:38:29.889Z |       0.000 | interaction | SESSION_START session_kind=OWNER_SESSION stability_sha256=8848CA014620D89A54533747A7BBBA528805D05C29D990F165B1B1025C02BDAF proposal_state_sha256=9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1 mass_properties_sha256=B823A9CB357B328CFCBBE91AE46A5C820621D6E3813BA4BB597B02DE8B8283F3 contract_sha256=CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC
+2026-09-01T07:38:29.890Z |       0.000 | CUSTODY     | VERIFIED — contract CDBB6696FC98… stability 8848CA014620… proposals=1; framing target_z=50.3 uu distance=89.8 uu
+2026-09-01T07:38:31.428Z |       1.008 | telemetry   | fps_avg= 74.43 fps_worst= 17.76 frame_ms= 13.44 game_ms=  6.38 render_ms= 12.83 rhi_ms=  5.20 gpu_ms= 10.83 cpu_process_pct= 36.5 mem_used_mb= 2398.9 mem_avail_mb=  2155.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T07:38:32.437Z |       2.015 | telemetry   | fps_avg= 78.45 fps_worst= 49.68 frame_ms= 12.75 game_ms=  6.28 render_ms= 10.75 rhi_ms=  3.87 gpu_ms=  8.64 cpu_process_pct= 29.8 mem_used_mb= 2401.5 mem_avail_mb=  2145.6 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T07:38:33.187Z |       2.753 | interaction | VIEW_SUBJECT subject_id=floor_contact_plane
+2026-09-01T07:38:33.449Z |       3.026 | telemetry   | fps_avg= 85.05 fps_worst= 31.19 frame_ms= 11.76 game_ms=  7.19 render_ms= 12.55 rhi_ms=  3.61 gpu_ms=  8.80 cpu_process_pct= 26.5 mem_used_mb= 2404.0 mem_avail_mb=  2142.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T07:38:34.457Z |       4.037 | telemetry   | fps_avg= 26.70 fps_worst=  1.40 frame_ms= 37.45 game_ms=  5.80 render_ms= 13.22 rhi_ms=  3.62 gpu_ms=  9.74 cpu_process_pct= 37.3 mem_used_mb= 2465.4 mem_avail_mb=  2083.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T07:38:34.791Z |       4.360 | interaction | VIEW_SUBJECT subject_id=floor_contact_plane
+2026-09-01T07:38:35.463Z |       5.042 | telemetry   | fps_avg= 73.62 fps_worst=  8.12 frame_ms= 13.58 game_ms=  4.82 render_ms=  8.49 rhi_ms=  3.62 gpu_ms=  7.52 cpu_process_pct= 26.1 mem_used_mb= 2473.3 mem_avail_mb=  2077.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T07:38:36.264Z |       5.809 | session     | run log closing after 5.8 s

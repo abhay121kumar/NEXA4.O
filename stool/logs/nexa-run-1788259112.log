@@ -1,0 +1,73 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788259112.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788259112
+  local time      : 2026.09.01-16.08.32
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : D3D12
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 88 of ours, left 9 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -windowed -resx=1280 -resy=720 -NexaOrbitCapture -nosplash -ExecCmds="Scalability 2" -NexaNoNetProbe -NexaLogDir="D:\personal project\NEXA-4\stool\logs" -abslog="D:\personal project\NEXA-4\stool\logs\orbit.log" -unattended -nocrashreports -game
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-01T10:38:32.078Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-01T10:38:32.078Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-01T10:38:32.078Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-01T10:38:32.079Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-01T10:38:32.079Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-01T10:38:32.080Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-01T10:38:32.080Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-01T10:38:32.082Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-01T10:38:32.082Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-01T10:38:32.731Z |       0.000 | startup     | capture mode=4; verifying the frozen evidence package
+2026-09-01T10:38:32.752Z |       0.000 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #1
+2026-09-01T10:38:32.753Z |       0.000 | interaction | SESSION_START session_kind=OWNER_SESSION stability_sha256=8848CA014620D89A54533747A7BBBA528805D05C29D990F165B1B1025C02BDAF proposal_state_sha256=9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1 mass_properties_sha256=B823A9CB357B328CFCBBE91AE46A5C820621D6E3813BA4BB597B02DE8B8283F3 contract_sha256=CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC
+2026-09-01T10:38:32.753Z |       0.000 | CUSTODY     | VERIFIED — contract CDBB6696FC98… stability 8848CA014620… proposals=1; framing target_z=50.3 uu distance=89.8 uu
+2026-09-01T10:38:32.776Z |       0.000 | framing     | fitted to stool + occupant: top 1.503 m, radius 0.774 m -> target_z 75.1 uu, distance 204.4 uu
+2026-09-01T10:38:33.754Z |       0.339 | orbit       | pose 1/24: yaw 0, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:34.940Z |       1.542 | telemetry   | fps_avg= 16.86 fps_worst=  1.08 frame_ms= 59.31 game_ms=  7.97 render_ms=  4.15 rhi_ms=  1.24 gpu_ms= 17.03 cpu_process_pct= 32.6 mem_used_mb= 2513.0 mem_avail_mb=  1291.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:35.178Z |       1.744 | orbit       | pose 2/24: yaw 30, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:35.858Z |       2.442 | orbit       | pose 3/24: yaw 60, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:35.962Z |       2.563 | telemetry   | fps_avg= 39.16 fps_worst=  5.16 frame_ms= 25.54 game_ms=  7.33 render_ms= 21.76 rhi_ms=  3.67 gpu_ms= 17.14 cpu_process_pct= 26.7 mem_used_mb= 2521.5 mem_avail_mb=  1278.2 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:36.458Z |       3.041 | orbit       | pose 4/24: yaw 90, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:36.975Z |       3.575 | telemetry   | fps_avg= 35.58 fps_worst=  5.03 frame_ms= 28.10 game_ms=  8.56 render_ms= 29.63 rhi_ms=  5.87 gpu_ms= 33.10 cpu_process_pct= 18.3 mem_used_mb= 2525.3 mem_avail_mb=  1272.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:37.120Z |       3.701 | orbit       | pose 5/24: yaw 120, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:37.657Z |       4.238 | orbit       | pose 6/24: yaw 150, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:38.008Z |       4.609 | telemetry   | fps_avg= 42.55 fps_worst=  6.07 frame_ms= 23.50 game_ms=  5.52 render_ms=  1.73 rhi_ms=  0.77 gpu_ms= 12.13 cpu_process_pct= 13.3 mem_used_mb= 2527.5 mem_avail_mb=  1266.2 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:38.164Z |       4.750 | orbit       | pose 7/24: yaw 180, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:38.658Z |       5.243 | orbit       | pose 8/24: yaw 210, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:39.010Z |       5.610 | telemetry   | fps_avg= 49.98 fps_worst=  6.36 frame_ms= 20.01 game_ms=  3.36 render_ms=  4.72 rhi_ms=  2.90 gpu_ms= 12.06 cpu_process_pct= 13.7 mem_used_mb= 2499.6 mem_avail_mb=  1294.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:39.164Z |       5.750 | orbit       | pose 9/24: yaw 240, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:39.713Z |       6.298 | orbit       | pose 10/24: yaw 270, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:40.149Z |       6.751 | telemetry   | fps_avg= 40.29 fps_worst=  5.18 frame_ms= 24.82 game_ms= 12.14 render_ms=  1.68 rhi_ms=  0.73 gpu_ms= 13.66 cpu_process_pct= 19.0 mem_used_mb= 2470.9 mem_avail_mb=  1316.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:40.284Z |       6.873 | orbit       | pose 11/24: yaw 300, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:40.854Z |       7.440 | orbit       | pose 12/24: yaw 330, pitch -32.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:41.215Z |       7.817 | telemetry   | fps_avg= 45.02 fps_worst=  4.49 frame_ms= 22.21 game_ms=  8.38 render_ms=  1.43 rhi_ms=  0.55 gpu_ms= 12.00 cpu_process_pct= 23.0 mem_used_mb= 2473.6 mem_avail_mb=  1310.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:41.356Z |       7.941 | orbit       | pose 13/24: yaw 0, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:41.884Z |       8.470 | orbit       | pose 14/24: yaw 30, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:42.245Z |       8.847 | telemetry   | fps_avg= 46.62 fps_worst=  5.25 frame_ms= 21.45 game_ms=  9.12 render_ms=  1.37 rhi_ms=  0.94 gpu_ms= 12.73 cpu_process_pct= 22.6 mem_used_mb= 2476.1 mem_avail_mb=  1318.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:42.394Z |       8.977 | orbit       | pose 15/24: yaw 60, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:42.924Z |       9.508 | orbit       | pose 16/24: yaw 90, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:43.267Z |       9.869 | telemetry   | fps_avg= 46.97 fps_worst=  5.68 frame_ms= 21.29 game_ms=  6.60 render_ms=  1.76 rhi_ms=  0.76 gpu_ms= 12.16 cpu_process_pct= 17.7 mem_used_mb= 2474.4 mem_avail_mb=  1312.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:43.405Z |       9.994 | orbit       | pose 17/24: yaw 120, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:43.866Z |      10.451 | orbit       | pose 18/24: yaw 150, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:44.277Z |      10.878 | telemetry   | fps_avg= 55.49 fps_worst=  7.11 frame_ms= 18.02 game_ms=  6.09 render_ms= 16.67 rhi_ms=  3.55 gpu_ms= 13.39 cpu_process_pct= 60.5 mem_used_mb= 2477.3 mem_avail_mb=  1313.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:44.318Z |      10.906 | orbit       | pose 19/24: yaw 180, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:44.737Z |      11.323 | orbit       | pose 20/24: yaw 210, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:45.147Z |      11.737 | orbit       | pose 21/24: yaw 240, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:45.279Z |      11.880 | telemetry   | fps_avg= 59.92 fps_worst=  7.27 frame_ms= 16.69 game_ms=  5.72 render_ms= 15.49 rhi_ms=  3.68 gpu_ms= 11.73 cpu_process_pct= 35.9 mem_used_mb= 2479.2 mem_avail_mb=  1317.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:45.582Z |      12.168 | orbit       | pose 22/24: yaw 270, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:46.013Z |      12.599 | orbit       | pose 23/24: yaw 300, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:46.354Z |      12.955 | telemetry   | fps_avg= 48.36 fps_worst=  6.69 frame_ms= 20.68 game_ms=  5.07 render_ms=  1.36 rhi_ms=  0.71 gpu_ms= 11.33 cpu_process_pct= 29.6 mem_used_mb= 2481.3 mem_avail_mb=  1313.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:46.492Z |      13.080 | orbit       | pose 24/24: yaw 330, pitch -8.0 (limit 18.0), distance 204.4 uu
+2026-09-01T10:38:47.357Z |      13.958 | telemetry   | fps_avg= 50.84 fps_worst=  6.35 frame_ms= 19.67 game_ms=  3.03 render_ms=  8.09 rhi_ms=  3.31 gpu_ms= 12.29 cpu_process_pct= 38.4 mem_used_mb= 2484.7 mem_avail_mb=  1324.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:38:47.538Z |      14.070 | session     | run log closing after 14.1 s

@@ -260,3 +260,28 @@ on the folder guard and only ever matches `nexa-run-<digits>[-allowlisted
 suffix].log|.json`. Windows PowerShell 5.1 `Get-Date -UFormat %s` counts from
 LOCAL time — use `[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()` or the
 launcher's stamp drifts from the application's by the timezone offset.
+
+**Occupant layer / 4D meaning (1 Sep 2026).** Owner rejected the earlier
+visualization as "same like 3D toy tool". Agreed definition: 4D = state x
+scenario x time x accountability, all four live. Agreed build order:
+(1) occupant, (2) load cases DERIVED from the occupant, (3) 360-degree
+stability rose, (4) motion across the travel, (5) the design's own timeline
+with staleness. Owner rules set this session: anthropometry "(c) then (a)" -
+solver refuses without a sourced dataset, then load a citable one; and
+"show the pressure, refuse to score the comfort". Data = ANSUR II 2012
+public release, percentiles recomputed here from raw rows, cross-checked
+between two independently hosted copies. NEVER author a body dimension in
+C++. Screen speaks plain language; identifiers/hashes go to the log only.
+
+**Two traps to remember.** (1) render_check_v11.py finds evidence BY COLOUR
+(green arrow, yellow ring, cyan/magenta COM) - any new overlay colour must
+be disjoint from those four predicates or it corrupts the measurement;
+guarded by NexaStool4D.Projection.OverlayPaletteIsDisjoint. (2) Machine
+capture modes must SNAP the camera, never ease it - otherwise stool coverage
+in the render check depends on frame rate (it swung 6.3% -> 0.7% purely
+because new work slowed early frames).
+
+**Intel iGPU driver crash (1 Sep 2026):** intermittent
+EXCEPTION_ACCESS_VIOLATION in dxilconv.dll during the Bloom pass, no project
+frames in the callstack. Mitigated by disabling bloom in DefaultEngine.ini.
+Not our bug; not fixed, only avoided.

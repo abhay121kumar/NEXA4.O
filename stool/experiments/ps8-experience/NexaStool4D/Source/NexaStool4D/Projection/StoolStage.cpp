@@ -1,5 +1,7 @@
 #include "Projection/StoolStage.h"
 
+#include "Projection/OverlayPalette.h"
+
 #include "Components/DirectionalLightComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -16,6 +18,8 @@ namespace
 	constexpr double CylinderBaseRadiusUu = 50.0;
 	constexpr double CylinderBaseHeightUu = 100.0;
 	constexpr double PlaneBaseHalfExtentUu = 50.0;
+	// /Engine/BasicShapes/Sphere is 100 uu across, so radius 50 at scale 1
+	constexpr double SphereBaseRadiusUu = 50.0;
 	const FLinearColor UpholsteryOrange(1.0f, 0.12f, 0.008f);
 	const FLinearColor UpholsteryShadow(0.42f, 0.018f, 0.002f);
 	const FLinearColor Chrome(0.48f, 0.55f, 0.64f);
@@ -173,13 +177,72 @@ void ANexaStoolStage::BuildEnvironment(double FloorHalfExtentM)
 		FillLight->SetAttenuationRadius(
 			FMath::Max(400.0, FloorHalfExtentM * MetresToUu * 2.0));
 		FillLight->SetLightColor(FLinearColor(0.72f, 0.78f, 0.95f));
-		FillLight->SetRelativeLocation(FVector(-160.0, -120.0, 150.0));
+		// OPPOSITE the key, which is the whole point of a fill.
+		//
+		// The key light's rotation (-45, 40, 0) means its rays travel toward
+		// yaw 40, so it lights the faces pointing back toward yaw 220 - the
+		// -X/-Y side. The fill used to sit at (-160, -120, 150), on that SAME
+		// side, so the +X/+Y faces received nothing from either light. The
+		// 360-degree capture showed the result plainly: for roughly half the
+		// orbit the occupant rendered as a black silhouette and the red
+		// dangling-legs signal - the most important thing on screen - lost
+		// its colour. Moved across to actually fill the key's shadow side.
+		FillLight->SetRelativeLocation(FVector(170.0, 140.0, 160.0));
 		// a shadowless fill is standard product-visualisation practice and
 		// removes an entire per-frame shadow pass over every shell piece —
 		// the key light still grounds the article (owner feedback: the
 		// interactive minimum frame rate must hold)
 		FillLight->SetCastShadows(false);
 		FillLight->RegisterComponent();
+	}
+
+	// A light that reaches the backdrop on EVERY side.
+	//
+	// The scene has one directional key light. A vertical wall whose normal
+	// points away from it receives nothing and renders pure black, which is
+	// why the first backdrop ring left roughly half the orbit looking like
+	// void even though the geometry was there. A 360-degree capture measured
+	// it: 18 of 25 frames, up to 48% of the frame.
+	//
+	// A high, wide, shadowless POINT light fixes it from the inside without
+	// adding a second directional light - two of those compete for forward
+	// shading and print a warning across the evidence text (eighth review).
+	if (!BackdropLight)
+	{
+		BackdropLight = NewObject<UPointLightComponent>(
+			this, UPointLightComponent::StaticClass(),
+			TEXT("BackdropLight"));
+		BackdropLight->SetupAttachment(Root);
+		BackdropLight->SetMobility(EComponentMobility::Movable);
+		// HIGH above the centre, not beside the subject.
+		//
+		// Point-light falloff is inverse-square, so a lamp 2 m from the
+		// occupant and 15 m from the walls over-exposes her by a factor of
+		// about 56 to light them at all - the first attempt blew the floor
+		// and the body to white. Lifting it to 15 m makes the distance to
+		// the subject and the distance to the walls comparable, so one lamp
+		// can serve both without either being wrong.
+		// Bright enough that no wall reads as void, DARK enough that the
+		// studio stays clearly separated from the article.
+		//
+		// At 1,700,000 the background tone-mapped to near white, and the
+		// render check - which segments the stool by DIFFERENCING frames
+		// with an 18-per-channel threshold - stopped counting the stool's
+		// own light surfaces against it: coverage collapsed from 0.054 to
+		// 0.021, a hair above the 0.02 floor. Over-lighting the set had
+		// blunted the instrument that measures the set.
+		BackdropLight->SetIntensity(520000.0f);
+		// Sized to just reach the ring, not to flood the level. A point
+		// light's cost scales with the screen area its volume covers, and a
+		// 9000-unit radius was paying for space nothing occupies: the perf
+		// run came back min 23.3 fps with a frame under the frozen 30 fps
+		// floor. Distance from this lamp to the far top corner of the ring
+		// is about 1900 units, so 3000 is generous.
+		BackdropLight->SetAttenuationRadius(3000.0f);
+		BackdropLight->SetLightColor(FLinearColor(0.86f, 0.88f, 0.94f));
+		BackdropLight->SetRelativeLocation(FVector(0.0, 0.0, 1200.0));
+		BackdropLight->SetCastShadows(false);
+		BackdropLight->RegisterComponent();
 	}
 
 	// A neutral studio wall gives the model a product-visualization setting
@@ -189,13 +252,74 @@ void ANexaStoolStage::BuildEnvironment(double FloorHalfExtentM)
 	{
 		UStaticMesh* BackdropPlane = LoadObject<UStaticMesh>(
 			nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
-		const FVector ViewDirection(1.0, 1.0, 0.0);
-		AddPiece(this, Root, StudioMeshes, BackdropPlane, TEXT("StudioBackdrop"),
-		         TEXT("presentation_only.studio_backdrop"), TEXT("studio"),
-		         FVector(220.0, 220.0, 105.0), FVector(24.0, 16.0, 1.0),
-		         FRotationMatrix::MakeFromZ(
-			         -ViewDirection.GetSafeNormal()).Rotator(),
-		         StudioGrey, false);
+		// A RING of inward-facing walls, not one wall.
+		//
+		// The previous single plane sat at one bearing and faced the default
+		// 45-degree view. A 360-degree orbit capture showed the consequence
+		// immediately: for more than half the turn the camera looked past
+		// its edge into black void. Eight overlapping segments close the
+		// horizon in every direction.
+		constexpr int32 Segments = 8;
+		constexpr double RingRadiusUu = 1200.0;
+		// Both scales are deliberately generous. MakeFromZ picks an
+		// arbitrary perpendicular for the plane's local X, so which of these
+		// two ends up vertical is not guaranteed - sized so the horizon is
+		// closed either way rather than depending on that detail. The first
+		// ring was 22 tall and left a black wedge above it across half the
+		// orbit.
+		constexpr double SegmentWidthScale = 20.0;
+		constexpr double WallHeightScale = 34.0;
+		constexpr double WallCentreZUu = 700.0;
+		for (int32 Segment = 0; Segment < Segments; ++Segment)
+		{
+			const double AngleRad =
+				2.0 * UE_DOUBLE_PI * double(Segment) / double(Segments);
+			const FVector Outward(FMath::Cos(AngleRad), FMath::Sin(AngleRad),
+			                      0.0);
+			AddPiece(
+				this, Root, StudioMeshes, BackdropPlane,
+				*FString::Printf(TEXT("StudioBackdrop_%d"), Segment),
+				TEXT("presentation_only.studio_backdrop"), TEXT("studio"),
+				Outward * RingRadiusUu + FVector(0.0, 0.0, WallCentreZUu),
+				FVector(SegmentWidthScale, WallHeightScale, 1.0),
+				FRotationMatrix::MakeFromZ(-Outward).Rotator(), StudioGrey,
+				false);
+		}
+
+		// A CEILING closes the last opening.
+		//
+		// With the orbit finally free to go below the floor, looking steeply
+		// upward cleared the top edge of the walls: every one of the twelve
+		// from-below poses showed the same ~14% band of void at the top of
+		// frame. One downward-facing plane above the ring closes it. It sits
+		// high enough that it never enters a normal viewing angle - at the
+		// level pitches it is about 63 degrees up, well outside the frame.
+		constexpr double CeilingZUu = 2350.0;
+		AddPiece(
+			this, Root, StudioMeshes, BackdropPlane, TEXT("StudioCeiling"),
+			TEXT("presentation_only.studio_backdrop"), TEXT("studio"),
+			FVector(0.0, 0.0, CeilingZUu), FVector(30.0, 30.0, 1.0),
+			FRotationMatrix::MakeFromZ(FVector(0.0, 0.0, -1.0)).Rotator(),
+			StudioGrey, false);
+
+		// THE STUDIO MUST NOT CAST SHADOWS.
+		//
+		// AddPiece enables shadow casting by default, so the moment a
+		// ceiling was added above the set it blocked the directional key
+		// light from the entire scene. The render check saw it at once: the
+		// base fell to 825 pixels - the base disc should be the LARGEST
+		// component, not the smallest - and stool coverage halved from 0.055
+		// to 0.022. An enclosure is there to be seen, never to shade what it
+		// encloses. Switching it off also removes eight large planes plus a
+		// ceiling from the shadow pass, which the frame-rate rule cares
+		// about.
+		for (UStaticMeshComponent* Piece : StudioMeshes)
+		{
+			if (Piece)
+			{
+				Piece->SetCastShadow(false);
+			}
+		}
 	}
 }
 
@@ -633,4 +757,386 @@ void ANexaStoolStage::DrawOverlays(
 			FColor::Green, false, -1.0f, EvidenceDepth, 1.6f);
 	}
 	// the margin value itself is the fourth overlay, drawn by the HUD
+}
+
+namespace
+{
+	// The fixed piece set. Stable indices are what make this a pool rather
+	// than a rebuild: a posture change re-places these and allocates nothing.
+	enum class EOccupantPiece : uint8
+	{
+		Torso = 0, Neck, Head, ShoulderBar, HipBar,
+		ReachUpperArm, ReachForearm, RestUpperArm, RestForearm,
+		LeftThigh, LeftShin, LeftFoot,
+		RightThigh, RightShin, RightFoot,
+		LeftGap, RightGap,
+		Count
+	};
+
+	constexpr int32 OccupantPieceCount = int32(EOccupantPiece::Count);
+
+	int32 Index(EOccupantPiece Piece) { return int32(Piece); }
+}
+
+void ANexaStoolStage::EnsureOccupantMeshes()
+{
+	if (OccupantMeshes.Num() == OccupantPieceCount)
+	{
+		return;   // built once; this is the pool
+	}
+	UStaticMesh* Cylinder = LoadObject<UStaticMesh>(
+		nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	UStaticMesh* Sphere = LoadObject<UStaticMesh>(
+		nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	if (!Cylinder || !Sphere)
+	{
+		return;   // no fabricated fallback geometry
+	}
+	OccupantMeshes.Reset();
+	OccupantMaterials.Reset();
+	for (int32 Piece = 0; Piece < OccupantPieceCount; ++Piece)
+	{
+		const bool bIsHead = (Piece == Index(EOccupantPiece::Head));
+		UStaticMeshComponent* Component = NewObject<UStaticMeshComponent>(
+			this, UStaticMeshComponent::StaticClass(),
+			*FString::Printf(TEXT("Occupant_Piece_%02d"), Piece));
+		Component->SetStaticMesh(bIsHead ? Sphere : Cylinder);
+		Component->SetupAttachment(Root);
+		// tags that match NO stool component name, so the render check's
+		// per-component hiding and the click selection can never pick these
+		Component->ComponentTags.Add(TEXT("occupant"));
+		Component->ComponentTags.Add(TEXT("occupant_presentation"));
+		// never clickable: selection must keep resolving to stool records
+		Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		// no shadows: seventeen extra shadow casters on this machine's
+		// integrated GPU is a real risk to the frozen MINIMUM frame-rate
+		// rule, and a shadow adds nothing this application has to prove
+		Component->SetCastShadow(false);
+		UMaterialInstanceDynamic* Material = TintedMaterial(
+			this, FLinearColor(NexaProjection::OccupantBodyColor));
+		if (Material)
+		{
+			Component->SetMaterial(0, Material);
+		}
+		Component->RegisterComponent();
+		OccupantMeshes.Add(Component);
+		OccupantMaterials.Add(Material);
+	}
+}
+
+void ANexaStoolStage::SetFloorHalfExtent(double FloorHalfExtentM)
+{
+	if (!FloorMesh || !(FloorHalfExtentM > 0.0))
+	{
+		return;
+	}
+	const double Scale = FloorHalfExtentM * MetresToUu / PlaneBaseHalfExtentUu;
+	FloorMesh->SetRelativeScale3D(FVector(Scale, Scale, 1.0));
+}
+
+void ANexaStoolStage::SetFloorHidden(bool bHide)
+{
+	if (FloorMesh && FloorMesh->bHiddenInGame != bHide)
+	{
+		FloorMesh->SetHiddenInGame(bHide);
+	}
+}
+
+void ANexaStoolStage::SetOccupantHidden(bool bHide)
+{
+	for (UStaticMeshComponent* Component : OccupantMeshes)
+	{
+		if (Component)
+		{
+			Component->SetHiddenInGame(bHide);
+		}
+	}
+}
+
+void ANexaStoolStage::UpdateOccupant(
+	const NexaOccupant::FSeatedPosture& Posture,
+	const NexaOccupant::FBodyDimensions& Body, bool bReachWithLeftArm)
+{
+	if (!Posture.bSolved || !Body.bResolved)
+	{
+		SetOccupantHidden(true);
+		return;
+	}
+	EnsureOccupantMeshes();
+	if (OccupantMeshes.Num() != OccupantPieceCount)
+	{
+		return;
+	}
+
+	// ---- presentation thicknesses ------------------------------------
+	// Scaled from her MEASURED breadths so a larger person is drawn larger,
+	// but the factors themselves are a visual choice, exactly like the
+	// colours. Nothing downstream consumes them.
+	const double ShoulderUu = Body.BiacromialBreadthM * MetresToUu;
+	const double HipUu = Body.HipBreadthSittingM * MetresToUu;
+	const double TorsoRadiusUu = ShoulderUu * 0.30;
+	const double ArmRadiusUu = ShoulderUu * 0.075;
+	const double ThighRadiusUu = HipUu * 0.13;
+	const double ShinRadiusUu = HipUu * 0.10;
+	const double HeadRadiusUu =
+		FMath::Max(6.0, Body.HeadToShoulderDropM() * MetresToUu * 0.42);
+
+	auto Place = [this](EOccupantPiece Piece, const FVector& StartM,
+	                    const FVector& EndM, double RadiusUu)
+	{
+		UStaticMeshComponent* Component = OccupantMeshes[Index(Piece)];
+		if (!Component)
+		{
+			return;
+		}
+		const FVector StartUu = StartM * MetresToUu;
+		const FVector EndUu = EndM * MetresToUu;
+		const FVector Delta = EndUu - StartUu;
+		const double Length = FMath::Max(1.0, Delta.Length());
+		Component->SetHiddenInGame(false);
+		Component->SetRelativeLocation((StartUu + EndUu) * 0.5);
+		Component->SetRelativeScale3D(FVector(
+			RadiusUu / CylinderBaseRadiusUu, RadiusUu / CylinderBaseRadiusUu,
+			Length / CylinderBaseHeightUu));
+		Component->SetRelativeRotation(
+			FRotationMatrix::MakeFromZ(Delta.GetSafeNormal()).Rotator());
+	};
+	auto PlaceBall = [this](EOccupantPiece Piece, const FVector& CentreM,
+	                        double RadiusUu)
+	{
+		UStaticMeshComponent* Component = OccupantMeshes[Index(Piece)];
+		if (!Component)
+		{
+			return;
+		}
+		Component->SetHiddenInGame(false);
+		Component->SetRelativeLocation(CentreM * MetresToUu);
+		Component->SetRelativeScale3D(
+			FVector(RadiusUu / SphereBaseRadiusUu));
+		Component->SetRelativeRotation(FRotator::ZeroRotator);
+	};
+	auto Hide = [this](EOccupantPiece Piece)
+	{
+		if (UStaticMeshComponent* Component = OccupantMeshes[Index(Piece)])
+		{
+			Component->SetHiddenInGame(true);
+		}
+	};
+
+	// ---- torso, neck, head ------------------------------------------
+	// the neck runs from the shoulder line to just below the head centre,
+	// so the head sits on the body instead of floating above it
+	const FVector NeckTopM = Posture.HeadM
+		- (Posture.HeadM - Posture.ShoulderM).GetSafeNormal()
+			* (HeadRadiusUu / MetresToUu) * 0.6;
+	Place(EOccupantPiece::Torso, Posture.HipM, Posture.ShoulderM,
+	      TorsoRadiusUu);
+	Place(EOccupantPiece::Neck, Posture.ShoulderM, NeckTopM,
+	      TorsoRadiusUu * 0.34);
+	PlaceBall(EOccupantPiece::Head, Posture.HeadM, HeadRadiusUu);
+
+	// The lateral axis is world X: the occupant faces -Y (see the facing
+	// note in the posture solver), so offsetting along Y would splay the
+	// body along its own facing direction instead of across it.
+	const FVector LateralShoulder(Body.BiacromialBreadthM * 0.5, 0.0, 0.0);
+	const FVector LateralHip(Body.HipBreadthSittingM * 0.5, 0.0, 0.0);
+	Place(EOccupantPiece::ShoulderBar, Posture.ShoulderM - LateralShoulder,
+	      Posture.ShoulderM + LateralShoulder, ArmRadiusUu * 1.5);
+	Place(EOccupantPiece::HipBar, Posture.HipM - LateralHip,
+	      Posture.HipM + LateralHip, ThighRadiusUu * 0.9);
+
+	// ---- arms: one reaches the work, the other hangs -----------------
+	const double ReachSide = bReachWithLeftArm ? -1.0 : 1.0;
+	const FVector ReachShoulder =
+		Posture.ShoulderM + LateralShoulder * ReachSide;
+	const FVector RestShoulder =
+		Posture.ShoulderM - LateralShoulder * ReachSide;
+	const FVector ReachOffset = ReachShoulder - Posture.ShoulderM;
+	Place(EOccupantPiece::ReachUpperArm, ReachShoulder,
+	      Posture.ElbowM + ReachOffset, ArmRadiusUu);
+	Place(EOccupantPiece::ReachForearm, Posture.ElbowM + ReachOffset,
+	      Posture.HandM + ReachOffset, ArmRadiusUu * 0.85);
+	// the resting arm hangs straight down from the shoulder: upper arm to
+	// her measured elbow height, then the forearm below it
+	const FVector RestElbow(RestShoulder.X, RestShoulder.Y,
+	                        Posture.ElbowM.Z);
+	const FVector RestHand(RestElbow.X, RestElbow.Y,
+	                       RestElbow.Z - Body.ForearmHandLengthM * 0.75);
+	Place(EOccupantPiece::RestUpperArm, RestShoulder, RestElbow, ArmRadiusUu);
+	Place(EOccupantPiece::RestForearm, RestElbow, RestHand,
+	      ArmRadiusUu * 0.85);
+
+	// ---- legs -------------------------------------------------------
+	const FColor LegColor = Posture.bFeetTakeLoad
+		? NexaProjection::OccupantBodyColor
+		: NexaProjection::OccupantUnsupportedColor;
+	const EOccupantPiece Thighs[] = { EOccupantPiece::LeftThigh,
+	                                  EOccupantPiece::RightThigh };
+	const EOccupantPiece Shins[] = { EOccupantPiece::LeftShin,
+	                                 EOccupantPiece::RightShin };
+	const EOccupantPiece Feet[] = { EOccupantPiece::LeftFoot,
+	                                EOccupantPiece::RightFoot };
+	const EOccupantPiece Gaps[] = { EOccupantPiece::LeftGap,
+	                                EOccupantPiece::RightGap };
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		const double Sign = (Side == 0) ? -1.0 : 1.0;
+		const FVector Offset(Sign * Body.HipBreadthSittingM * 0.28, 0.0, 0.0);
+		Place(Thighs[Side], Posture.HipM + Offset, Posture.KneeM + Offset,
+		      ThighRadiusUu);
+		Place(Shins[Side], Posture.KneeM + Offset, Posture.AnkleM + Offset,
+		      ShinRadiusUu);
+		Place(Feet[Side], Posture.AnkleM + Offset, Posture.FootM + Offset,
+		      ShinRadiusUu * 0.8);
+		// The single most legible failure this layer shows: when her feet
+		// reach nothing, a thin rod drops from each foot to the floor,
+		// measuring the gap she cannot close.
+		if (Posture.bFeetTakeLoad)
+		{
+			Hide(Gaps[Side]);
+		}
+		else
+		{
+			const FVector Foot = Posture.FootM + Offset;
+			Place(Gaps[Side], Foot, FVector(Foot.X, Foot.Y, 0.0),
+			      ShinRadiusUu * 0.22);
+		}
+	}
+
+	// ---- colours ----------------------------------------------------
+	auto Tint = [this](EOccupantPiece Piece, const FColor& Color)
+	{
+		if (UMaterialInstanceDynamic* Material =
+			    OccupantMaterials[Index(Piece)])
+		{
+			Material->SetVectorParameterValue(TEXT("Color"),
+			                                  FLinearColor(Color));
+		}
+	};
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		Tint(Shins[Side], LegColor);
+		Tint(Feet[Side], LegColor);
+		Tint(Gaps[Side], NexaProjection::OccupantUnsupportedColor);
+	}
+}
+
+void ANexaStoolStage::DrawStabilityRose(
+	const NexaStability::FStabilityField& Field) const
+{
+	UWorld* World = GetWorld();
+	if (!World || !Field.bComputed || Field.Samples.Num() == 0)
+	{
+		return;
+	}
+	constexpr uint8 Depth = SDPG_Foreground;
+	const double RoseZUu = 2.0;
+
+	// 1. the support polygon (only when a leg layout has been DECLARED)
+	if (Field.SupportPolygonM.Num() >= 3)
+	{
+		const int32 Count = Field.SupportPolygonM.Num();
+		for (int32 Index = 0; Index < Count; ++Index)
+		{
+			const FVector2D A = Field.SupportPolygonM[Index];
+			const FVector2D B = Field.SupportPolygonM[(Index + 1) % Count];
+			DrawDebugLine(World,
+			              FVector(A.X * MetresToUu, A.Y * MetresToUu, RoseZUu),
+			              FVector(B.X * MetresToUu, B.Y * MetresToUu, RoseZUu),
+			              NexaProjection::SupportPolygonColor, false, -1.0f,
+			              Depth, 2.0f);
+			// the caster contact itself
+			DrawDebugSphere(World,
+			                FVector(A.X * MetresToUu, A.Y * MetresToUu,
+			                        RoseZUu),
+			                4.0f, 8, NexaProjection::SupportPolygonColor,
+			                false, -1.0f, Depth, 1.4f);
+		}
+	}
+
+	// 2. the rose: margin as a function of direction, scaled so the largest
+	// margin reaches the support boundary. The SHAPE is what matters - a
+	// circle means no weak direction, a lobed curve shows exactly where the
+	// stool is weakest.
+	const double MaxMargin = FMath::Max(1e-6, Field.MaxMarginNm);
+	auto RosePoint = [&](const NexaStability::FDirectionSample& Sample)
+	{
+		const double Rad = Sample.DirectionDeg * UE_DOUBLE_PI / 180.0;
+		const double Scaled =
+			FMath::Max(0.0, Sample.MarginNm / MaxMargin)
+			* Sample.SupportDistanceM;
+		return FVector(FMath::Cos(Rad) * Scaled * MetresToUu,
+		               FMath::Sin(Rad) * Scaled * MetresToUu, RoseZUu + 0.5);
+	};
+	const int32 SampleCount = Field.Samples.Num();
+	// DRAW every fourth sample; the field itself keeps all 360.
+	//
+	// Every debug line is re-submitted to the GPU each frame, and 360 of
+	// them cost real milliseconds: the perf run caught GPU time tripling to
+	// 27 ms on a spike, dropping 38 frames under the frozen 30 fps floor. At
+	// 90 segments the curve is visually identical at this scale. The
+	// MEASUREMENT is untouched - the minimum direction and its margin still
+	// come from the full 360-sample field.
+	constexpr int32 DrawStride = 4;
+	for (int32 Index = 0; Index < SampleCount; Index += DrawStride)
+	{
+		const NexaStability::FDirectionSample& A = Field.Samples[Index];
+		const NexaStability::FDirectionSample& B =
+			Field.Samples[(Index + DrawStride) % SampleCount];
+		// negative margin is drawn red: this direction goes over
+		const FColor Color = (A.MarginNm < 0.0)
+			? NexaProjection::RoseNegativeColor
+			: (A.bBetweenLegs ? NexaProjection::RoseBetweenLegsColor
+			                  : NexaProjection::RoseNormalColor);
+		DrawDebugLine(World, RosePoint(A), RosePoint(B), Color, false, -1.0f,
+		              Depth, 1.6f);
+	}
+
+	// 3. the weakest direction, called out with a spoke
+	const int32 MinIndex =
+		FMath::Clamp(int32(Field.MinDirectionDeg), 0, SampleCount - 1);
+	const NexaStability::FDirectionSample& MinSample =
+		Field.Samples[MinIndex];
+	const double MinRad = Field.MinDirectionDeg * UE_DOUBLE_PI / 180.0;
+	DrawDebugDirectionalArrow(
+		World, FVector(0.0, 0.0, RoseZUu + 1.0),
+		FVector(FMath::Cos(MinRad) * MinSample.SupportDistanceM * MetresToUu,
+		        FMath::Sin(MinRad) * MinSample.SupportDistanceM * MetresToUu,
+		        RoseZUu + 1.0),
+		12.0f, NexaProjection::WeakestDirectionColor, false, -1.0f, Depth,
+		2.4f);
+}
+
+void ANexaStoolStage::DrawDeclaredFootring(double HeightM,
+                                           double RadiusM) const
+{
+	UWorld* World = GetWorld();
+	if (!World || !(RadiusM > 0.0))
+	{
+		return;
+	}
+	// DASHED, not solid: this is declared context, not verified geometry,
+	// and it must not read as part of the article.
+	// fewer, longer dashes: still unmistakably a dashed circle, at half
+	// the per-frame line submissions
+	constexpr int32 Dashes = 12;
+	for (int32 Index = 0; Index < Dashes; ++Index)
+	{
+		if (Index % 2 != 0)
+		{
+			continue;
+		}
+		const double A = (Index / double(Dashes)) * 2.0 * UE_DOUBLE_PI;
+		const double B = ((Index + 1) / double(Dashes)) * 2.0 * UE_DOUBLE_PI;
+		DrawDebugLine(
+			World,
+			FVector(FMath::Cos(A) * RadiusM * MetresToUu,
+			        FMath::Sin(A) * RadiusM * MetresToUu,
+			        HeightM * MetresToUu),
+			FVector(FMath::Cos(B) * RadiusM * MetresToUu,
+			        FMath::Sin(B) * RadiusM * MetresToUu,
+			        HeightM * MetresToUu),
+			NexaProjection::DeclaredContextColor, false, -1.0f,
+			SDPG_Foreground, 1.4f);
+	}
 }

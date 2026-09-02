@@ -1,0 +1,487 @@
+{
+  "citation": "Gordon, C.C., Blackwell, C.L., Bradtmiller, B., Parham, J.L., Barrientos, P., Paquette, S.P., Corner, B.D., Carson, J.M., Venezia, J.C., Rockwell, B.M., Mucher, M., Kristensen, S. (2014). 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. Natick/TR-15/007. U.S. Army Natick Soldier Research, Development and Engineering Center. Approved for public release; distribution unlimited.",
+  "cross_check": {
+    "copies": [
+      {
+        "female_sha256": "ED7E800AA97A4D42F8286B988BE2FE1883A2E789588169DB959864B707D1757A",
+        "host": "raw.githubusercontent.com/senihberkay/US-Army-ANSUR-II",
+        "label": "A",
+        "male_sha256": "0547AEA0170E5293DE519389981135E75803F02E6D40C77ACE740DECC0CAAC64"
+      },
+      {
+        "female_sha256": "4854F4888146C81690B374D07D044008798AE4A21552AFB90823EBD64E04B99F",
+        "host": "raw.githubusercontent.com/hkair/anthropometric-stats",
+        "label": "B",
+        "male_sha256": "E468EB5787B8BA6C716A86378CF476BA9BD8C57E09493F0FC65B1B8F33E48DB8"
+      }
+    ],
+    "method": "percentiles computed independently from two independently hosted copies of the public release; every emitted value had to match exactly",
+    "result": "AGREE"
+  },
+  "dataset_id": "ANSUR-II-2012-PUBLIC",
+  "measures": {
+    "female": {
+      "acromial_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.242,
+          "p50": 1.332,
+          "p95": 1.434
+        },
+        "purpose": "standing floor-to-shoulder; with stature it gives the head-top-to-shoulder drop, which is the same seated, so the seated shoulder height is derived rather than assumed",
+        "sample_size": 1986,
+        "source_column": "acromialheight",
+        "unit": "m"
+      },
+      "biacromial_breadth": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.335,
+          "p50": 0.365,
+          "p95": 0.396
+        },
+        "purpose": "shoulder width",
+        "sample_size": 1986,
+        "source_column": "biacromialbreadth",
+        "unit": "m"
+      },
+      "buttock_knee_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.541,
+          "p50": 0.589,
+          "p95": 0.646
+        },
+        "purpose": "seated buttock to front of knee: how far the knee projects past the seat front edge",
+        "sample_size": 1986,
+        "source_column": "buttockkneelength",
+        "unit": "m"
+      },
+      "buttock_popliteal_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.441,
+          "p50": 0.483,
+          "p95": 0.535
+        },
+        "purpose": "seated thigh length: seat depth and thigh clearance at the seat front edge",
+        "sample_size": 1986,
+        "source_column": "buttockpopliteallength",
+        "unit": "m"
+      },
+      "elbow_rest_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.189,
+          "p50": 0.233,
+          "p95": 0.276
+        },
+        "purpose": "seat surface to elbow: decides whether the elbow lands at the bench height",
+        "sample_size": 1986,
+        "source_column": "elbowrestheight",
+        "unit": "m"
+      },
+      "eye_height_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.698,
+          "p50": 0.748,
+          "p95": 0.799
+        },
+        "purpose": "seat surface to eye: sight line to the work",
+        "sample_size": 1986,
+        "source_column": "eyeheightsitting",
+        "unit": "m"
+      },
+      "foot_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.226,
+          "p50": 0.246,
+          "p95": 0.268
+        },
+        "purpose": "foot length: how far the foot projects forward of the ankle, so the drawn foot is a measurement and not a guessed stub",
+        "sample_size": 1986,
+        "source_column": "footlength",
+        "unit": "m"
+      },
+      "forearm_hand_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.404,
+          "p50": 0.438,
+          "p95": 0.48
+        },
+        "purpose": "forearm plus hand: forward reach chain",
+        "sample_size": 1986,
+        "source_column": "forearmhandlength",
+        "unit": "m"
+      },
+      "hip_breadth_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.348,
+          "p50": 0.397,
+          "p95": 0.456
+        },
+        "purpose": "seated hip width: seat width and pressure area",
+        "sample_size": 1986,
+        "source_column": "hipbreadthsitting",
+        "unit": "m"
+      },
+      "knee_height_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.469,
+          "p50": 0.51,
+          "p95": 0.557
+        },
+        "purpose": "floor to top of knee when seated: clearance under a bench",
+        "sample_size": 1986,
+        "source_column": "kneeheightsitting",
+        "unit": "m"
+      },
+      "lateral_malleolus_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.054,
+          "p50": 0.063,
+          "p95": 0.071
+        },
+        "purpose": "ankle joint height above the floor: the bottom of the lower-leg segment",
+        "sample_size": 1986,
+        "source_column": "lateralmalleolusheight",
+        "unit": "m"
+      },
+      "overhead_reach_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.207,
+          "p50": 1.309,
+          "p95": 1.413
+        },
+        "purpose": "seated overhead reach: how high can be reached WITHOUT standing on the seat",
+        "sample_size": 1986,
+        "source_column": "overheadfingertipreachsitting",
+        "unit": "m"
+      },
+      "popliteal_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.35,
+          "p50": 0.387,
+          "p95": 0.428
+        },
+        "purpose": "underside of knee to floor when seated: decides whether the feet reach the floor or the footring",
+        "sample_size": 1986,
+        "source_column": "poplitealheight",
+        "unit": "m"
+      },
+      "shoulder_elbow_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.307,
+          "p50": 0.334,
+          "p95": 0.363
+        },
+        "purpose": "upper arm: forward reach chain",
+        "sample_size": 1986,
+        "source_column": "shoulderelbowlength",
+        "unit": "m"
+      },
+      "sitting_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.803,
+          "p50": 0.857,
+          "p95": 0.912
+        },
+        "purpose": "seated height, eye/head clearance",
+        "sample_size": 1986,
+        "source_column": "sittingheight",
+        "unit": "m"
+      },
+      "stature": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.525,
+          "p50": 1.626,
+          "p95": 1.74
+        },
+        "purpose": "overall height; sets the whole segment scale",
+        "sample_size": 1986,
+        "source_column": "stature",
+        "unit": "m"
+      },
+      "thigh_clearance": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.145,
+          "p50": 0.167,
+          "p95": 0.191
+        },
+        "purpose": "seated thigh thickness: clearance under a bench",
+        "sample_size": 1986,
+        "source_column": "thighclearance",
+        "unit": "m"
+      },
+      "thumb_tip_reach": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.674,
+          "p50": 0.742,
+          "p95": 0.816
+        },
+        "purpose": "measured functional forward reach, shoulder to thumb tip: whether the work can be reached at all",
+        "sample_size": 1986,
+        "source_column": "thumbtipreach",
+        "unit": "m"
+      },
+      "weight_kg": {
+        "conversion": "tenth_kg_to_kg",
+        "percentiles": {
+          "p5": 51.3,
+          "p50": 66.8,
+          "p95": 87.1
+        },
+        "purpose": "body mass: the load the stool actually carries",
+        "sample_size": 1986,
+        "source_column": "weightkg",
+        "unit": "kg"
+      }
+    },
+    "male": {
+      "acromial_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.339,
+          "p50": 1.439,
+          "p95": 1.546
+        },
+        "purpose": "standing floor-to-shoulder; with stature it gives the head-top-to-shoulder drop, which is the same seated, so the seated shoulder height is derived rather than assumed",
+        "sample_size": 4082,
+        "source_column": "acromialheight",
+        "unit": "m"
+      },
+      "biacromial_breadth": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.384,
+          "p50": 0.415,
+          "p95": 0.447
+        },
+        "purpose": "shoulder width",
+        "sample_size": 4082,
+        "source_column": "biacromialbreadth",
+        "unit": "m"
+      },
+      "buttock_knee_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.569,
+          "p50": 0.617,
+          "p95": 0.669
+        },
+        "purpose": "seated buttock to front of knee: how far the knee projects past the seat front edge",
+        "sample_size": 4082,
+        "source_column": "buttockkneelength",
+        "unit": "m"
+      },
+      "buttock_popliteal_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.459,
+          "p50": 0.502,
+          "p95": 0.548
+        },
+        "purpose": "seated thigh length: seat depth and thigh clearance at the seat front edge",
+        "sample_size": 4082,
+        "source_column": "buttockpopliteallength",
+        "unit": "m"
+      },
+      "elbow_rest_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.197,
+          "p50": 0.246,
+          "p95": 0.291
+        },
+        "purpose": "seat surface to elbow: decides whether the elbow lands at the bench height",
+        "sample_size": 4082,
+        "source_column": "elbowrestheight",
+        "unit": "m"
+      },
+      "eye_height_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.75,
+          "p50": 0.804,
+          "p95": 0.86
+        },
+        "purpose": "seat surface to eye: sight line to the work",
+        "sample_size": 4082,
+        "source_column": "eyeheightsitting",
+        "unit": "m"
+      },
+      "foot_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.25,
+          "p50": 0.271,
+          "p95": 0.293
+        },
+        "purpose": "foot length: how far the foot projects forward of the ankle, so the drawn foot is a measurement and not a guessed stub",
+        "sample_size": 4082,
+        "source_column": "footlength",
+        "unit": "m"
+      },
+      "forearm_hand_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.444,
+          "p50": 0.48,
+          "p95": 0.52
+        },
+        "purpose": "forearm plus hand: forward reach chain",
+        "sample_size": 4082,
+        "source_column": "forearmhandlength",
+        "unit": "m"
+      },
+      "hip_breadth_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.333,
+          "p50": 0.378,
+          "p95": 0.431
+        },
+        "purpose": "seated hip width: seat width and pressure area",
+        "sample_size": 4082,
+        "source_column": "hipbreadthsitting",
+        "unit": "m"
+      },
+      "knee_height_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.509,
+          "p50": 0.553,
+          "p95": 0.602
+        },
+        "purpose": "floor to top of knee when seated: clearance under a bench",
+        "sample_size": 4082,
+        "source_column": "kneeheightsitting",
+        "unit": "m"
+      },
+      "lateral_malleolus_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.064,
+          "p50": 0.073,
+          "p95": 0.083
+        },
+        "purpose": "ankle joint height above the floor: the bottom of the lower-leg segment",
+        "sample_size": 4082,
+        "source_column": "lateralmalleolusheight",
+        "unit": "m"
+      },
+      "overhead_reach_sitting": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.316,
+          "p50": 1.426,
+          "p95": 1.54
+        },
+        "purpose": "seated overhead reach: how high can be reached WITHOUT standing on the seat",
+        "sample_size": 4082,
+        "source_column": "overheadfingertipreachsitting",
+        "unit": "m"
+      },
+      "popliteal_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.39,
+          "p50": 0.43,
+          "p95": 0.471
+        },
+        "purpose": "underside of knee to floor when seated: decides whether the feet reach the floor or the footring",
+        "sample_size": 4082,
+        "source_column": "poplitealheight",
+        "unit": "m"
+      },
+      "shoulder_elbow_length": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.334,
+          "p50": 0.363,
+          "p95": 0.394
+        },
+        "purpose": "upper arm: forward reach chain",
+        "sample_size": 4082,
+        "source_column": "shoulderelbowlength",
+        "unit": "m"
+      },
+      "sitting_height": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.86,
+          "p50": 0.918,
+          "p95": 0.977
+        },
+        "purpose": "seated height, eye/head clearance",
+        "sample_size": 4082,
+        "source_column": "sittingheight",
+        "unit": "m"
+      },
+      "stature": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 1.648,
+          "p50": 1.755,
+          "p95": 1.87
+        },
+        "purpose": "overall height; sets the whole segment scale",
+        "sample_size": 4082,
+        "source_column": "stature",
+        "unit": "m"
+      },
+      "thigh_clearance": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.157,
+          "p50": 0.18,
+          "p95": 0.207
+        },
+        "purpose": "seated thigh thickness: clearance under a bench",
+        "sample_size": 4082,
+        "source_column": "thighclearance",
+        "unit": "m"
+      },
+      "thumb_tip_reach": {
+        "conversion": "mm_to_m",
+        "percentiles": {
+          "p5": 0.742,
+          "p50": 0.811,
+          "p95": 0.886
+        },
+        "purpose": "measured functional forward reach, shoulder to thumb tip: whether the work can be reached at all",
+        "sample_size": 4082,
+        "source_column": "thumbtipreach",
+        "unit": "m"
+      },
+      "weight_kg": {
+        "conversion": "tenth_kg_to_kg",
+        "percentiles": {
+          "p5": 64.4,
+          "p50": 84.6,
+          "p95": 110.7
+        },
+        "purpose": "body mass: the load the stool actually carries",
+        "sample_size": 4082,
+        "source_column": "weightkg",
+        "unit": "kg"
+      }
+    }
+  },
+  "percentile_method": "nearest-rank, no interpolation: every emitted value is an actual measurement of an actual subject",
+  "population_caveat": "This is a survey of U.S. Army personnel in 2012. It is NOT a general civilian population. Any conclusion drawn for a civilian workplace inherits this limitation, and the application must state it rather than hide it.",
+  "schema_version": "ps8-anthropometry-v1.0"
+}

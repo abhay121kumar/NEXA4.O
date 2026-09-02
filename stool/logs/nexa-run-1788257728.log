@@ -1,0 +1,53 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788257728.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788257728
+  local time      : 2026.09.01-15.45.28
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : D3D12
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 73 of ours, left 7 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -windowed -resx=1280 -resy=720 -NexaPerfCapture -nosplash -ExecCmds="Scalability 0" -NexaNoNetProbe -NexaLogDir="D:\personal project\NEXA-4\stool\logs" -abslog="D:\personal project\NEXA-4\stool\logs\nexa-run-1788257666-perf.log" -game
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-01T10:15:29.003Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-01T10:15:29.003Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-01T10:15:29.004Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-01T10:15:29.004Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-01T10:15:29.005Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-01T10:15:29.005Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-01T10:15:29.006Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-01T10:15:29.627Z |       0.000 | startup     | capture mode=2; verifying the frozen evidence package
+2026-09-01T10:15:29.646Z |       0.000 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #1
+2026-09-01T10:15:29.647Z |       0.000 | interaction | SESSION_START session_kind=OWNER_SESSION stability_sha256=8848CA014620D89A54533747A7BBBA528805D05C29D990F165B1B1025C02BDAF proposal_state_sha256=9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1 mass_properties_sha256=B823A9CB357B328CFCBBE91AE46A5C820621D6E3813BA4BB597B02DE8B8283F3 contract_sha256=CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC
+2026-09-01T10:15:29.648Z |       0.000 | CUSTODY     | VERIFIED — contract CDBB6696FC98… stability 8848CA014620… proposals=1; framing target_z=50.3 uu distance=89.8 uu
+2026-09-01T10:15:29.680Z |       0.000 | framing     | fitted to stool + occupant: top 1.503 m, radius 0.774 m -> target_z 111.2 uu, distance 204.4 uu
+2026-09-01T10:15:31.177Z |       1.007 | telemetry   | fps_avg= 73.52 fps_worst= 11.87 frame_ms= 13.60 game_ms=  5.33 render_ms= 13.03 rhi_ms=  4.31 gpu_ms=  9.10 cpu_process_pct= 29.9 mem_used_mb= 2390.7 mem_avail_mb=  1395.9 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:32.189Z |       2.017 | telemetry   | fps_avg= 81.18 fps_worst= 56.35 frame_ms= 12.32 game_ms=  5.92 render_ms= 11.06 rhi_ms=  3.68 gpu_ms=  8.68 cpu_process_pct= 33.7 mem_used_mb= 2393.8 mem_avail_mb=  1406.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:33.192Z |       3.021 | telemetry   | fps_avg= 86.63 fps_worst= 60.32 frame_ms= 11.54 game_ms=  6.84 render_ms= 11.58 rhi_ms=  3.73 gpu_ms=  8.97 cpu_process_pct= 29.5 mem_used_mb= 2395.6 mem_avail_mb=  1405.9 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:34.194Z |       4.024 | telemetry   | fps_avg= 90.68 fps_worst= 63.18 frame_ms= 11.03 game_ms=  7.09 render_ms= 15.36 rhi_ms=  4.33 gpu_ms=  9.26 cpu_process_pct= 33.8 mem_used_mb= 2398.0 mem_avail_mb=  1411.2 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:35.196Z |       5.025 | telemetry   | fps_avg= 81.93 fps_worst= 57.65 frame_ms= 12.21 game_ms=  6.81 render_ms= 12.22 rhi_ms=  4.19 gpu_ms=  9.34 cpu_process_pct= 20.1 mem_used_mb= 2400.2 mem_avail_mb=  1416.0 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:36.203Z |       6.034 | telemetry   | fps_avg= 87.23 fps_worst= 60.69 frame_ms= 11.46 game_ms=  6.21 render_ms= 12.39 rhi_ms=  4.02 gpu_ms=  9.87 cpu_process_pct= 35.9 mem_used_mb= 2355.3 mem_avail_mb=  1454.9 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:37.213Z |       7.041 | telemetry   | fps_avg= 90.37 fps_worst= 63.86 frame_ms= 11.07 game_ms=  6.11 render_ms= 10.36 rhi_ms=  4.39 gpu_ms=  9.27 cpu_process_pct= 26.8 mem_used_mb= 2325.9 mem_avail_mb=  1476.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:38.222Z |       8.051 | telemetry   | fps_avg= 89.15 fps_worst= 63.44 frame_ms= 11.22 game_ms=  5.68 render_ms= 11.01 rhi_ms=  5.00 gpu_ms=  8.74 cpu_process_pct= 42.4 mem_used_mb= 2327.7 mem_avail_mb=  1470.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:39.221Z |       9.051 | telemetry   | fps_avg= 90.95 fps_worst= 63.68 frame_ms= 11.00 game_ms=  6.71 render_ms= 13.72 rhi_ms=  4.50 gpu_ms=  8.91 cpu_process_pct= 25.9 mem_used_mb= 2329.3 mem_avail_mb=  1484.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:40.226Z |      10.055 | telemetry   | fps_avg= 87.70 fps_worst= 61.36 frame_ms= 11.40 game_ms=  6.54 render_ms= 12.02 rhi_ms=  5.34 gpu_ms=  8.89 cpu_process_pct= 49.9 mem_used_mb= 2331.5 mem_avail_mb=  1485.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:41.233Z |      11.063 | telemetry   | fps_avg= 89.25 fps_worst= 57.67 frame_ms= 11.20 game_ms=  6.17 render_ms= 12.11 rhi_ms=  4.30 gpu_ms=  9.01 cpu_process_pct= 24.4 mem_used_mb= 2333.3 mem_avail_mb=  1464.6 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:42.235Z |      12.065 | telemetry   | fps_avg= 88.84 fps_worst= 60.81 frame_ms= 11.26 game_ms=  6.71 render_ms= 14.20 rhi_ms=  3.56 gpu_ms=  8.80 cpu_process_pct= 29.8 mem_used_mb= 2334.9 mem_avail_mb=  1449.0 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:43.242Z |      13.070 | telemetry   | fps_avg= 92.49 fps_worst= 61.97 frame_ms= 10.81 game_ms=  6.32 render_ms= 10.53 rhi_ms=  4.02 gpu_ms=  8.76 cpu_process_pct= 34.7 mem_used_mb= 2337.2 mem_avail_mb=  1448.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:44.250Z |      14.078 | telemetry   | fps_avg= 91.27 fps_worst= 61.52 frame_ms= 10.96 game_ms=  6.08 render_ms=  9.36 rhi_ms=  3.89 gpu_ms=  8.29 cpu_process_pct= 38.9 mem_used_mb= 2338.9 mem_avail_mb=  1444.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:45.254Z |      15.082 | telemetry   | fps_avg= 88.65 fps_worst= 61.27 frame_ms= 11.28 game_ms=  7.13 render_ms= 10.91 rhi_ms=  4.63 gpu_ms=  9.30 cpu_process_pct= 41.2 mem_used_mb= 2337.4 mem_avail_mb=  1442.6 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:46.264Z |      16.093 | telemetry   | fps_avg= 93.99 fps_worst= 66.76 frame_ms= 10.64 game_ms=  6.48 render_ms= 12.42 rhi_ms=  4.70 gpu_ms=  8.49 cpu_process_pct= 41.6 mem_used_mb= 2339.1 mem_avail_mb=  1440.6 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:47.269Z |      17.097 | telemetry   | fps_avg= 89.68 fps_worst= 64.00 frame_ms= 11.15 game_ms=  6.89 render_ms=  9.65 rhi_ms=  3.45 gpu_ms=  8.52 cpu_process_pct= 42.3 mem_used_mb= 2341.2 mem_avail_mb=  1468.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:48.274Z |      18.102 | telemetry   | fps_avg= 87.53 fps_worst= 57.89 frame_ms= 11.43 game_ms=  5.86 render_ms=  9.13 rhi_ms=  4.20 gpu_ms=  9.45 cpu_process_pct= 27.8 mem_used_mb= 2343.6 mem_avail_mb=  1471.3 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:49.277Z |      19.104 | telemetry   | fps_avg= 90.78 fps_worst= 62.38 frame_ms= 11.02 game_ms=  5.78 render_ms=  9.23 rhi_ms=  4.26 gpu_ms=  8.68 cpu_process_pct= 31.4 mem_used_mb= 2345.3 mem_avail_mb=  1471.1 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-01T10:15:50.200Z |      19.992 | session     | run log closing after 20.0 s
