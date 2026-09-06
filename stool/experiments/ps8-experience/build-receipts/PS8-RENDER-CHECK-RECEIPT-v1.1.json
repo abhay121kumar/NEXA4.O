@@ -1,31 +1,31 @@
 {
  "schema_version": "ps8-render-check-receipt-v1.1",
- "utc": "2026-09-01T12:25:40.293625+00:00",
+ "utc": "2026-09-05T10:12:28.016841+00:00",
  "method": "frame differencing of application-captured frames (per-component hide/show) plus predicted screen regions \u2014 no color heuristics for geometry",
  "frames": {
   "all": {
    "file": "PS8-RENDER-ALL.png",
-   "sha256": "B510CDBCFA94E6DD4EB5158B6355490683A21FBB77A3E77ED71D6F92A92C5E71"
+   "sha256": "7A0D0C8373DF4BB718960CF923B0E9826B7E03D09D1DEBFB0A199BF3CFDC3E4B"
   },
   "no_base": {
    "file": "PS8-RENDER-NO-BASE.png",
-   "sha256": "2D1F6F9EEA11F2233CEEF739FA9BE37558464C3CAA3CAF6605405F07581D2424"
+   "sha256": "9D47A360A3666BFF02BE14C13F82347ED3EC7F7A35580E9C3B59915BEBF9BC42"
   },
   "no_column": {
    "file": "PS8-RENDER-NO-COLUMN.png",
-   "sha256": "19EE4884D6C63BFBBA505680EEAAE5E5745CD5C6BC68652BF4CBC3B42683B05A"
+   "sha256": "E666239E548D3678D41A6FE24939A4ABAF36377756F4E86216E8D22692EFCC6F"
   },
   "no_seat": {
    "file": "PS8-RENDER-NO-SEAT.png",
-   "sha256": "ECA1C7CD6A7233F101BF8CAA894E5996D8AE13A8CE1CFA827E89C359D0923082"
+   "sha256": "F8F04369EDC6C230F0FD6B61974EC68BFD4BC5B97DF2AD61376BFFD56BF1E845"
   },
   "no_stool": {
    "file": "PS8-RENDER-NO-STOOL.png",
-   "sha256": "7E360C132D5074F6E2660CA2C5E2BD3A8F15767AEFCF793C6E0827A543CDF000"
+   "sha256": "260E488FF43C7BCA72CEFF54B2709557BFAE36F46531F1FC12CD4478A6A0FA14"
   },
   "t0": {
    "file": "PS8-RENDER-T0.png",
-   "sha256": "66A7DCEC06C69A1F167479A3B5AE8722996691CF2603C68215A8B80290E625A5"
+   "sha256": "5030F964EB09E4705B514933D5F4621C9E489447F2BF0DFF844704B53D98B6A3"
   }
  },
  "region_receipt_sha256": "7BC223FCD746FB4B0486E1F518A0356A391525AD70B5644DB72952FEA743C886",
@@ -41,18 +41,18 @@
  },
  "checks": {
   "component_pixels": {
-   "base": 751,
-   "column": 13250,
-   "seat": 37324
+   "base": 752,
+   "column": 12035,
+   "seat": 16363
   },
   "all_components_visible": true,
-  "stool_only_pixels": 51083,
-  "stool_only_coverage_fraction": 0.05543,
+  "stool_only_pixels": 28914,
+  "stool_only_coverage_fraction": 0.03137,
   "stool_coverage_ok": true,
   "diff_bounding_box_in_article_box": [
    682,
-   97,
-   963,
+   125,
+   868,
    658
   ],
   "projected_article_box": [
@@ -62,8 +62,8 @@
    708.9
   ],
   "stool_not_clipped": true,
-  "arrow_pixels_in_predicted_region": 1596,
-  "arrow_pixels_whole_frame": 1606,
+  "arrow_pixels_in_predicted_region": 865,
+  "arrow_pixels_whole_frame": 865,
   "arrow_localised_ok": true,
   "arrow_pixels_at_t0_in_region": 0,
   "arrow_pixels_at_t0_whole_frame": 0,
@@ -74,7 +74,7 @@
   "article_com_ok": true,
   "combined_com_pixels": 1208,
   "combined_com_ok": true,
-  "hud_bright_pixels": 243359,
+  "hud_bright_pixels": 146066,
   "hud_ok": true,
   "region_receipt_force_n": 150.0,
   "region_receipt_draw_arrow": true

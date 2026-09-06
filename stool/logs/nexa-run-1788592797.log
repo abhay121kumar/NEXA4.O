@@ -1,0 +1,71 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788592797.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788592797
+  local time      : 2026.09.05-12.49.57
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : D3D12
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 79 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -NexaUiShots -windowed -resx=1280 -resy=720 -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\r2-uishots.log" -game
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T07:19:57.192Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T07:19:57.192Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T07:19:57.192Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T07:19:57.193Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T07:19:57.193Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T07:19:57.193Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T07:19:57.193Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T07:19:57.195Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T07:19:57.195Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T07:19:57.196Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T07:19:57.196Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T07:19:57.197Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T07:19:57.197Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T07:19:57.198Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T07:19:57.198Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T07:19:57.199Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T07:19:57.199Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T07:19:57.200Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T07:19:57.200Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T07:19:57.201Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T07:19:57.201Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T07:19:57.202Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T07:19:57.202Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T07:19:57.204Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T07:19:57.204Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T07:19:57.204Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T07:19:57.205Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T07:19:57.205Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T07:19:57.205Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T07:19:57.206Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T07:19:57.207Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T07:19:57.207Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T07:19:57.208Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T07:19:57.208Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T07:19:57.208Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T07:19:57.209Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T07:19:57.209Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T07:19:57.613Z |       0.000 | startup     | capture mode=5; verifying the frozen evidence package
+2026-09-05T07:19:57.628Z |       0.000 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #1
+2026-09-05T07:19:57.629Z |       0.000 | interaction | SESSION_START session_kind=OWNER_SESSION stability_sha256=8848CA014620D89A54533747A7BBBA528805D05C29D990F165B1B1025C02BDAF proposal_state_sha256=9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1 mass_properties_sha256=B823A9CB357B328CFCBBE91AE46A5C820621D6E3813BA4BB597B02DE8B8283F3 contract_sha256=CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC
+2026-09-05T07:19:57.630Z |       0.000 | CUSTODY     | VERIFIED — contract CDBB6696FC98… stability 8848CA014620… proposals=1; framing target_z=50.3 uu distance=89.8 uu
+2026-09-05T07:19:57.653Z |       0.000 | framing     | fitted to stool + occupant: top 1.503 m, radius 0.571 m -> aim (0.0, -37.1, 75.1) uu, distance 203.3 uu
+2026-09-05T07:19:58.996Z |       1.012 | telemetry   | fps_avg= 75.10 fps_worst= 17.32 frame_ms= 13.32 game_ms=  7.57 render_ms= 12.27 rhi_ms=  4.66 gpu_ms= 10.41 cpu_process_pct= 28.9 mem_used_mb= 2401.0 mem_avail_mb=  2850.3 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:00.007Z |       2.022 | telemetry   | fps_avg= 84.13 fps_worst= 43.43 frame_ms= 11.89 game_ms=  6.45 render_ms= 10.67 rhi_ms=  4.07 gpu_ms=  9.34 cpu_process_pct= 32.9 mem_used_mb= 2404.5 mem_avail_mb=  2851.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:01.013Z |       3.028 | telemetry   | fps_avg= 87.46 fps_worst= 73.24 frame_ms= 11.43 game_ms=  5.64 render_ms= 10.98 rhi_ms=  3.68 gpu_ms=  8.56 cpu_process_pct= 33.2 mem_used_mb= 2407.2 mem_avail_mb=  2865.3 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:02.023Z |       4.038 | telemetry   | fps_avg= 88.12 fps_worst= 72.05 frame_ms= 11.35 game_ms=  6.96 render_ms= 12.55 rhi_ms=  4.47 gpu_ms=  9.71 cpu_process_pct= 25.8 mem_used_mb= 2409.7 mem_avail_mb=  2855.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:03.031Z |       5.047 | telemetry   | fps_avg= 39.65 fps_worst=  1.71 frame_ms= 25.22 game_ms=  6.83 render_ms=  9.50 rhi_ms=  3.67 gpu_ms=  9.25 cpu_process_pct= 31.1 mem_used_mb= 2478.7 mem_avail_mb=  2797.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:04.042Z |       6.058 | telemetry   | fps_avg= 83.11 fps_worst= 10.14 frame_ms= 12.03 game_ms=  6.20 render_ms= 12.91 rhi_ms=  3.92 gpu_ms=  9.40 cpu_process_pct= 38.6 mem_used_mb= 2433.1 mem_avail_mb=  2830.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:05.047Z |       7.063 | telemetry   | fps_avg= 81.63 fps_worst=  9.64 frame_ms= 12.25 game_ms=  6.34 render_ms=  9.91 rhi_ms=  3.92 gpu_ms=  8.81 cpu_process_pct= 27.7 mem_used_mb= 2407.1 mem_avail_mb=  2871.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-05T07:20:05.471Z |       7.453 | session     | run log closing after 7.5 s

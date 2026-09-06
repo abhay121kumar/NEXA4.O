@@ -108,8 +108,22 @@ public:
 	// L4: the declared footring, drawn as declared context (dashed, not
 	// solid) so it never reads as part of the verified article
 	void DrawDeclaredFootring(double HeightM, double RadiusM) const;
+	// the verified proposal's footring position, drawn in the PROPOSED
+	// colour so the human can inspect the change in the scene BEFORE
+	// accepting it - and see what was accepted afterwards
+	void DrawProposedFootring(double HeightM, double RadiusM) const;
 
 	// maps a clicked component back to its stable record identity
+	// CHECKPOINT R2: the world bounds of whatever carries this subject
+	// id, so a stroke can be measured against how much of the THING it
+	// enclosed rather than only against how much of itself it filled.
+	bool WorldBoundsForSubject(const FString& SubjectId,
+	                           FBox& OutBounds) const;
+
+	// CHECKPOINT R2: outline whatever carries this subject id, so the
+	// human can SEE which thing NEXA resolved their stroke to.
+	void DrawSubjectHighlight(const FString& SubjectId) const;
+
 	FString SubjectIdForComponent(const UPrimitiveComponent* Component) const;
 
 	int32 GetBuildCount() const { return BuildCount; }

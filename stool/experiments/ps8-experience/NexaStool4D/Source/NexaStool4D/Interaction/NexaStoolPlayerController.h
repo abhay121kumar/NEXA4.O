@@ -29,6 +29,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Interaction/NexaViewPresets.h"
+#include "Nexa/Core/NexaSpatialReference.h"
 #include "GameFramework/PlayerController.h"
 #include "Interaction/HudModel.h"
 #include "Occupant/NexaOccupantSubsystem.h"
@@ -50,6 +52,11 @@ enum class ENexaCaptureMode : uint8
 	// of trusted. Built because "it looks fine" from one angle kept being
 	// wrong from another.
 	OrbitCapture,
+	// -NexaUiShots: cycles the frozen UI acceptance resolutions (1280x720,
+	// 1600x900, 1920x1080), captures one screenshot of the product surface
+	// at each, then exits. Screenshots are evidence FOR the owner review,
+	// never a substitute for it.
+	UiShots,
 };
 
 UCLASS()
@@ -76,6 +83,61 @@ public:
 	// (that re-measurement was costing ~20 ms of game thread)
 	int32 GetHudRevision() const { return HudRevision; }
 
+	// ---- the product surface (owner correction 2) --------------------
+	// True when this session shows the Slate conversation panel and hides
+	// the legacy debug text by default. Capture modes keep the legacy HUD
+	// EXACTLY as frozen, so the render checks stay bit-comparable.
+	bool UsesProductSurface() const
+	{
+		return CaptureMode == ENexaCaptureMode::None
+			|| CaptureMode == ENexaCaptureMode::QualifySession
+			|| CaptureMode == ENexaCaptureMode::UiShots;
+	}
+	bool IsDebugPanelShown() const { return bShowDebugPanel; }
+
+	// visible camera recovery: a user must never be stranded at a bad angle
+	// ---- CHECKPOINT R2: the spatial pen ------------------------------
+	// The human draws around something they cannot name; NEXA works out
+	// what they meant, says so, and asks when it cannot tell. A stroke
+	// is a REFERENCE - it forms no purpose, requests no authority and
+	// dispatches nothing.
+	void OnSelectReleased();
+	void TogglePenMode();
+	void ClearPenStroke();
+	bool IsPenMode() const { return bPenMode; }
+	bool IsPenDrawing() const { return bPenDrawing; }
+	// the live stroke, and the last committed one, in normalised screen
+	// coordinates - the HUD draws them, the record keeps them
+	const TArray<NexaCore::FStrokePoint>& LivePenPoints() const
+	{
+		return PenPoints;
+	}
+	bool HasCommittedStroke() const { return bHasCommittedStroke; }
+	const NexaCore::FStrokeRecord& CommittedStroke() const
+	{
+		return LastStroke;
+	}
+	// false once the camera has moved away from the view the stroke was
+	// drawn in - said out loud rather than letting the drawing quietly
+	// sit over a different part of the scene
+	bool CommittedStrokeMatchesThisView() const;
+	// which subject is highlighted right now, if any
+	const FString& HighlightedSubject() const { return HighlightSubject; }
+	// the view as it is at this instant, for stroke records
+	NexaCore::FViewSnapshot ViewSnapshotNow() const;
+
+	// the pose the view is currently heading to, and where it started -
+	// public so a test can assert what a preset did without standing up
+	// a world (the presets themselves are pure rules in NexaViewPresets.h)
+	NexaView::FViewPose CurrentViewPose() const;
+	NexaView::FViewPose HomeViewPose() const;
+	void AdoptViewPose(const NexaView::FViewPose& Pose);
+
+	void CameraPresetHome();
+	void CameraPresetTop();
+	void CameraPresetSide();
+	void CameraPresetFit();
+
 private:
 	void OnOrbitYaw(float Value);
 	void OnOrbitPitch(float Value);
@@ -99,6 +161,22 @@ private:
 	void OnCyclePosture();
 	void OnToggleOccupant();
 	void OnToggleRose();
+
+	// CP2 conversation controls. The camera keys are deliberately suspended
+	// while the panel is open (the viewport client swallows them), so a
+	// letter typed into a sentence can never also orbit the view.
+	void OnTalkToNexa();
+	void OnNexaAccept();
+	void OnNexaUnresolved();
+	// CP5/CP6: one pair of keys for the loop's open question. PROCEED (F7)
+	// grants the authority / accepts the verified result / orders the
+	// correction; DECLINE (F8) refuses or rejects it. The subsystem routes
+	// by the loop stage, so a key can never act on a stage it cannot see.
+	void OnNexaProceed();
+	void OnNexaDecline();
+	// F9: the legacy evidence dump, hidden by default on the product
+	// surface, still one key away for anyone who wants the raw lines
+	void OnToggleDebugPanel();
 	void DrawOccupantLayer() const;
 
 	// Frames the camera on everything CURRENTLY VISIBLE, not on the article
@@ -149,6 +227,10 @@ private:
 
 	void TickRenderCapture(float DeltaTime);
 	void TickPerfCapture(float DeltaTime);
+	// where the transcript stood before the owner's replayed sentence,
+	// so the drill logs only NEXA's reply to it
+	int32 OwnerSentenceMark = 0;
+
 	void TickQualifySession(float DeltaTime);
 	void TickOrbitCapture(float DeltaTime);
 	void RequestFrame(const FString& FileName);
@@ -204,6 +286,38 @@ private:
 	double CameraTargetYUu = 0.0;
 	double CameraTargetZUu = 40.0;
 	// desired pose that input writes to, and the home pose F returns to
+	// ---- R2 pen state ------------------------------------------------
+	bool bPenMode = false;
+	bool bPenDrawing = false;
+	TArray<NexaCore::FStrokePoint> PenPoints;
+	NexaCore::FStrokeRecord LastStroke;
+	bool bHasCommittedStroke = false;
+	FString HighlightSubject;
+
+	// the drill's way of drawing: circle a point whose position is known
+	bool DrillCircleWorldPoint(const FVector& WorldM,
+	                           double RadiusFraction,
+	                           const FString& Label);
+	bool DrillCircleScreenPoint(const NexaCore::FStrokePoint& Centre,
+	                            double RadiusFraction,
+	                            const FString& Label);
+	void BeginPenStroke();
+	void ExtendPenStroke();
+	void CommitPenStroke();
+	// samples the stroke: traces the geometry under it and tests the
+	// analytical overlays' own anchor points against it
+	void TallySubjectsUnderStroke(
+		const TArray<NexaCore::FStrokePoint>& Points,
+		NexaCore::EStrokeKind Kind,
+		TArray<NexaCore::FSubjectTally>& OutTallies,
+		int32& OutSamples, int32& OutMisses) const;
+	// projects a world point to normalised screen coordinates
+	bool WorldToNormalised(const FVector& WorldUu,
+	                       NexaCore::FStrokePoint& OutPoint) const;
+	bool NormalisedToWorldRay(const NexaCore::FStrokePoint& Point,
+	                          FVector& OutOrigin,
+	                          FVector& OutDirection) const;
+
 	double DesiredYawDeg = 45.0;
 	double DesiredPitchDeg = -18.0;
 	double DesiredDistanceUu = 260.0;
@@ -214,10 +328,22 @@ private:
 	bool bDisagreementActive = false;
 	int32 HudScrollLines = 0;
 	int32 HudRevision = 0;
+	bool bShowDebugPanel = false;   // legacy dump, off by default
+	// capability F.2: refresh the projection when an accepted proposal
+	// changes the effective context, so the occupant re-solve is visible
+	bool bLastOverrideSeen = false;
+	double LastOverrideValueSeen = 0.0;
+	int32 UiShotStep = 0;           // -NexaUiShots driver state
+	// builds and attaches the Slate panel + camera toolbar
+	void CreateProductSurface();
+	void TickUiShots(float DeltaTime);
 	FString SessionLogPath;
 
 	ENexaCaptureMode CaptureMode = ENexaCaptureMode::None;
 	int32 CaptureStep = 0;
+	// qualify-session only: bounded wait for the executor task to leave
+	// flight before the driver reads the outcome
+	int32 QualifyWaitSteps = 0;
 	int32 StepFrames = 0;
 
 	double PerfElapsed = 0.0;

@@ -40,6 +40,10 @@ namespace NexaProjection
 	inline const FColor SupportPolygonColor = FColor(170, 170, 200);
 	inline const FColor WeakestDirectionColor = FColor(255, 100, 60);
 	inline const FColor DeclaredContextColor = FColor(180, 180, 200);
+	// a VERIFIED-BUT-NOT-YET-BASELINE change shown in the scene (owner
+	// correction 5: the proposal must be inspectable before acceptance).
+	// Salmon: fails all four render-check predicates by construction.
+	inline const FColor ProposedChangeColor = FColor(255, 175, 145);
 
 	// The render check's four predicates, reproduced EXACTLY so the guard
 	// test measures what the instrument measures. If render_check_v11.py

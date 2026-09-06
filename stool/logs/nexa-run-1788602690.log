@@ -1,0 +1,543 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 88 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.106Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.107Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.107Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.109Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.109Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.110Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.110Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.111Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.111Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.112Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.112Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.113Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.113Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.114Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.115Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.115Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.116Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.117Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.117Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.118Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.118Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.119Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.119Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.120Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.121Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.121Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.121Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.123Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.124Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.124Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.125Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.126Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.126Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.127Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.127Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.128Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.128Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.129Z |       0.000 | nexa-state  | -> ENexaOperationState::Received (previous state held 0.00 s)
+2026-09-05T10:04:50.130Z |       0.000 | nexa-state  | -> ENexaOperationState::Understanding (previous state held 0.00 s)
+2026-09-05T10:04:50.140Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.01 s)
+2026-09-05T10:04:50.140Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.297Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.298Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.298Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.299Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.299Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.300Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.300Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.301Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.301Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.302Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.303Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.303Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.304Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.304Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.305Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.305Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.306Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.306Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.307Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.308Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.308Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.309Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.309Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.310Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.310Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.311Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.311Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.313Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.313Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.314Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.314Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.315Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.315Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.316Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.316Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.317Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.317Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.326Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.334Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.388Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.389Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.389Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.390Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.391Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.391Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.392Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.392Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.392Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.393Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.394Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.394Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.395Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.396Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.396Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.397Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.398Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.399Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.399Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.400Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.400Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.401Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.401Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.402Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.402Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.403Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.403Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.404Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.405Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.405Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.406Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.406Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.407Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.407Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.408Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.409Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.409Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.419Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.423Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.476Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.476Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.477Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.477Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.478Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.478Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.479Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.479Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.480Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.481Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.481Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.482Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.483Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.483Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.484Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.484Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.485Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.485Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.486Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.487Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.487Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.488Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.489Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.489Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.490Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.490Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.491Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.491Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.492Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.493Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.493Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.494Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.494Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.495Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.495Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.496Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.496Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.506Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.512Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.583Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.584Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.585Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.586Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.586Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.588Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.588Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.589Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.590Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.591Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.591Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.592Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.592Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.594Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.594Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.595Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.595Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.596Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.597Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.597Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.598Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.598Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.598Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.600Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.601Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.601Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.602Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.603Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.603Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.604Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.605Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.605Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.606Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.607Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.607Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.608Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.609Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.619Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.622Z |       0.000 | nexa-state  | -> ENexaOperationState::Ready (previous state held 0.00 s)
+2026-09-05T10:04:50.623Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.699Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.700Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.700Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.701Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.702Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.703Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.704Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.704Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.705Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.705Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.706Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.707Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.707Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.708Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.708Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.709Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.709Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.710Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.710Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.711Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.711Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.712Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.713Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.713Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.715Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.715Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.716Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.716Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.717Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.717Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.718Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.718Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.719Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.719Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.720Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.720Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.721Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.730Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.735Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.784Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.784Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.785Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.786Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.786Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.786Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.788Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.788Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.789Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.789Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.790Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.791Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.791Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.792Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.792Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.792Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.793Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.794Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.794Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.794Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.795Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.795Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.796Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.797Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.797Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.798Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.798Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.799Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.800Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.800Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.801Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.801Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.801Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.803Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.803Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.804Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.804Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.812Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.817Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.871Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.872Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.872Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.873Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.873Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.874Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.875Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.875Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.876Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.876Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.878Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.878Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.879Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.879Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.880Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.880Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.881Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.882Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.882Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.882Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.883Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.883Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.884Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.884Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.884Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.886Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.887Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.887Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.888Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.888Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.889Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.889Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.890Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.891Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.891Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.892Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.892Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.902Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.905Z |       0.000 | session     | run log closing after 0.0 s
+=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788602690.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788602690
+  local time      : 2026.09.05-15.34.50
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : Null
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 0, kept 89 of ours, left 37 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -ExecCmds="Automation RunTests NexaStool4D; Quit" -unattended -nullrhi -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\d123-run1.log"
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-05T10:04:50.958Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-05T10:04:50.960Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-05T10:04:50.960Z |       0.000 | retention   | left untouched (not our log): c-drive-snapshot-before.json
+2026-09-05T10:04:50.960Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-05T10:04:50.961Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-05T10:04:50.962Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-05T10:04:50.962Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-05T10:04:50.962Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-05T10:04:50.963Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-05T10:04:50.964Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-05T10:04:50.964Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-05T10:04:50.965Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-05T10:04:50.965Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-05T10:04:50.966Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-05T10:04:50.966Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-05T10:04:50.967Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-05T10:04:50.967Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-05T10:04:50.968Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-05T10:04:50.968Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-05T10:04:50.969Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-05T10:04:50.970Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-05T10:04:50.970Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-05T10:04:50.971Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-05T10:04:50.971Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-05T10:04:50.973Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-05T10:04:50.973Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-05T10:04:50.973Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-05T10:04:50.975Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-05T10:04:50.975Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-05T10:04:50.976Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-05T10:04:50.976Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-05T10:04:50.977Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-05T10:04:50.977Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-05T10:04:50.978Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-05T10:04:50.978Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-05T10:04:50.979Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-05T10:04:50.979Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-05T10:04:50.988Z |       0.000 | nexa-state  | -> ENexaOperationState::WaitingForClarification (previous state held 0.00 s)
+2026-09-05T10:04:50.992Z |       0.000 | session     | run log closing after 0.0 s

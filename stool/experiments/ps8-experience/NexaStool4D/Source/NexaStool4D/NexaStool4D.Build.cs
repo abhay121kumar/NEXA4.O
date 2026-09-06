@@ -22,7 +22,12 @@ public class NexaStool4D : ModuleRules
 			// thread timing samples; HTTP drives the network probes
 			"RHI",
 			"RenderCore",
-			"HTTP"
+			"HTTP",
+			// the conversation panel is a real Slate surface (owner
+			// correction 2): buttons, a persistent input box, drawers -
+			// not UCanvas debug text
+			"Slate",
+			"SlateCore"
 		});
 	}
 }

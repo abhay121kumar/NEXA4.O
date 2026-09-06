@@ -14,6 +14,23 @@
 		{
 			"Name": "ProceduralMeshComponent",
 			"Enabled": true
+		},
+		{
+			"Name": "GameplayDebugger",
+			"Enabled": false
+		},
+		{
+			"//": "CHECKPOINT R0, the drive boundary. Launching the engine made its Epic Online Services host write session logs into ProgramData on the C: drive, measured 2026-09-05. This application has no online feature of any kind - no accounts, no matchmaking, no voice, no telemetry to Epic - so these plugins are disabled rather than left running and writing. Whatever still appears under ProgramData afterwards belongs to Epic's own installed Windows services, which run on their own schedule with or without NEXA.",
+			"Name": "OnlineSubsystemEOS",
+			"Enabled": false
+		},
+		{
+			"Name": "EOSShared",
+			"Enabled": false
+		},
+		{
+			"Name": "EOSVoiceChat",
+			"Enabled": false
 		}
 	]
 }

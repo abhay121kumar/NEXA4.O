@@ -121,6 +121,16 @@ namespace NexaOccupant
 	// A declared footring only helps if it sits at or above where the foot
 	// would otherwise hang. Exposed so the fit evaluation and the posture
 	// solver cannot disagree about it.
+	// Physical contact tolerance for support questions. A footring 0.1 mm
+	// below where a sole hangs supports it exactly as well as one at the
+	// same height: soles are not points and neither manufacture nor
+	// measurement resolves below this. Without a stated tolerance the gate
+	// is an exact floating-point >= - and a derived requirement that sits
+	// exactly ON that boundary fails it after one round trip through
+	// decimal text (a live run proved it: required 0.330000000000000071,
+	// proposed 0.33 parsed as 0.329999999999999960, physically identical).
+	inline constexpr double KContactToleranceM = 0.0005;
+
 	bool FootringSupports(const FWorkContext& Context, double HangingFootZ);
 
 	// Solves one posture. Refuses (bSolved=false + reason) when the body is

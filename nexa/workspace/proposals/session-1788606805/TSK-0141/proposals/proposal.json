@@ -1,0 +1,8 @@
+{
+ "task_id": "TSK-0141",
+ "field": "EV-FOOTRING-HEIGHT",
+ "source_evidence": "EV-REQUIRED-SETTING",
+ "proposed_value": 0.350000000,
+ "unit": "m",
+ "provider": "mock-deterministic-v1"
+}

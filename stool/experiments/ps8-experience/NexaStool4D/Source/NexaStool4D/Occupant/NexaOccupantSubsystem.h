@@ -47,6 +47,24 @@ public:
 	}
 	const FString& GetDatasetError() const { return DatasetError; }
 	const NexaOccupant::FWorkContext& GetContext() const { return Context; }
+
+	// ---- the EFFECTIVE context: declared record + accepted proposals ----
+	// The declared context is a RECORD and is never mutated. An accepted
+	// proposal (capability F.2) overrides a value here instead, and every
+	// computation - posture, fit, assessments, catalogues, sweep - reads
+	// THIS one. Per-session: a fresh session starts from the declared
+	// record, with the proposal-state files as the history.
+	const NexaOccupant::FWorkContext& GetEffectiveContext() const
+	{
+		return EffectiveContext;
+	}
+	// the one adjustable this domain declares
+	void SetFootringProposalOverride(double HeightM);
+	void ClearFootringProposalOverride();
+	bool HasFootringProposalOverride() const
+	{
+		return bFootringOverride;
+	}
 	const NexaStability::FCasterLayout& GetCasterLayout() const
 	{
 		return CasterLayout;
@@ -80,6 +98,11 @@ private:
 	FString DatasetError;
 
 	NexaOccupant::FWorkContext Context;
+	NexaOccupant::FWorkContext EffectiveContext;
+	bool bFootringOverride = false;
+	double FootringOverrideM = 0.0;
+	// declared + overrides -> EffectiveContext; sweeps invalidated
+	void RebuildEffectiveContext();
 	NexaStability::FCasterLayout CasterLayout;
 	NexaMotion::FTravelRange Travel;
 

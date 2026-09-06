@@ -1,0 +1,8 @@
+{
+ "task_id": "TSK-0046",
+ "field": "EV-FOOTRING-HEIGHT",
+ "source_evidence": "EV-REQUIRED-SETTING",
+ "proposed_value": 0.33,
+ "unit": "m",
+ "provider": "local-process-python-v1"
+}

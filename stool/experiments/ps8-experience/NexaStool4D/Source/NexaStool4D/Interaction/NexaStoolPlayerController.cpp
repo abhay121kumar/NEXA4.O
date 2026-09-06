@@ -1,5 +1,18 @@
 #include "Interaction/NexaStoolPlayerController.h"
 
+#include "Interaction/NexaViewPresets.h"
+
+#include "Styling/CoreStyle.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Text/STextBlock.h"
+
+#include "Nexa/UI/SNexaConversationPanel.h"
+#include "UnrealClient.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SSpacer.h"
+#include "Widgets/SBoxPanel.h"
+
 #include "Diagnostics/NexaRunLogSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -7,6 +20,7 @@
 #include "Misc/DateTime.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Nexa/NexaOperatingSubsystem.h"
 #include "Projection/NexaCustodyGateway.h"
 #include "Projection/StoolStage.h"
 #include "UnrealClient.h"
@@ -97,6 +111,10 @@ void ANexaStoolPlayerController::BeginPlay()
 	{
 		CaptureMode = ENexaCaptureMode::OrbitCapture;
 	}
+	else if (FParse::Param(FCommandLine::Get(), TEXT("NexaUiShots")))
+	{
+		CaptureMode = ENexaCaptureMode::UiShots;
+	}
 	SessionLogPath = FPaths::Combine(FPaths::ProjectSavedDir(),
 	                                 TEXT("PS8-SESSION-EVENTS.jsonl"));
 
@@ -150,6 +168,11 @@ void ANexaStoolPlayerController::BeginPlay()
 	}
 	UpdateCamera();
 
+	if (UsesProductSurface())
+	{
+		CreateProductSurface();
+	}
+
 	TMap<FString, FString> Fields;
 	Fields.Add(TEXT("session_kind"),
 	           CaptureMode == ENexaCaptureMode::QualifySession
@@ -187,6 +210,12 @@ void ANexaStoolPlayerController::SetupInputComponent()
 	                         &ANexaStoolPlayerController::OnZoom);
 	InputComponent->BindAxis(TEXT("Scrub"), this,
 	                         &ANexaStoolPlayerController::OnScrub);
+	// CHECKPOINT R2: in pen mode the same left button DRAWS instead of
+	// selecting, and its release commits the stroke. One button, two
+	// meanings, and which one is in force is visible on screen - the
+	// human is never left guessing which mode they are in.
+	InputComponent->BindAction(TEXT("SelectSubject"), IE_Released, this,
+	                           &ANexaStoolPlayerController::OnSelectReleased);
 	InputComponent->BindAction(TEXT("SelectSubject"), IE_Pressed, this,
 	                           &ANexaStoolPlayerController::OnSelect);
 	InputComponent->BindAction(TEXT("PlayPause"), IE_Pressed, this,
@@ -223,6 +252,955 @@ void ANexaStoolPlayerController::SetupInputComponent()
 		&ANexaStoolPlayerController::OnToggleOccupant);
 	InputComponent->BindAction(TEXT("ToggleRose"), IE_Pressed, this,
 	                           &ANexaStoolPlayerController::OnToggleRose);
+	InputComponent->BindAction(TEXT("TalkToNexa"), IE_Pressed, this,
+	                           &ANexaStoolPlayerController::OnTalkToNexa);
+	InputComponent->BindAction(TEXT("NexaAccept"), IE_Pressed, this,
+	                           &ANexaStoolPlayerController::OnNexaAccept);
+	InputComponent->BindAction(
+		TEXT("NexaUnresolved"), IE_Pressed, this,
+		&ANexaStoolPlayerController::OnNexaUnresolved);
+	InputComponent->BindAction(TEXT("NexaProceed"), IE_Pressed, this,
+	                           &ANexaStoolPlayerController::OnNexaProceed);
+	InputComponent->BindAction(TEXT("NexaDecline"), IE_Pressed, this,
+	                           &ANexaStoolPlayerController::OnNexaDecline);
+	InputComponent->BindAction(
+		TEXT("ToggleDebugPanel"), IE_Pressed, this,
+		&ANexaStoolPlayerController::OnToggleDebugPanel);
+}
+
+void ANexaStoolPlayerController::OnToggleDebugPanel()
+{
+	bShowDebugPanel = !bShowDebugPanel;
+	++HudRevision;
+}
+
+// The four bottom-left view controls. Each one records what it did, so a
+// press is provable from the run log instead of from memory - that is how
+// the owner's live run can show whether a click actually arrived. None of
+// them touches evidence, purpose, authority or proposal state: they are
+// view controls, and the loop must be completely unaffected by them.
+// the pose the human is looking from, and the pose the view started at
+NexaView::FViewPose ANexaStoolPlayerController::CurrentViewPose() const
+{
+	return { DesiredYawDeg, DesiredPitchDeg, DesiredDistanceUu };
+}
+
+NexaView::FViewPose ANexaStoolPlayerController::HomeViewPose() const
+{
+	return { HomeYawDeg, HomePitchDeg, HomeDistanceUu };
+}
+
+void ANexaStoolPlayerController::AdoptViewPose(
+	const NexaView::FViewPose& Pose)
+{
+	DesiredYawDeg = Pose.YawDeg;
+	DesiredPitchDeg = Pose.PitchDeg;
+	DesiredDistanceUu = Pose.DistanceUu;
+}
+
+void ANexaStoolPlayerController::CameraPresetHome()
+{
+	AdoptViewPose(NexaView::ApplyHome(CurrentViewPose(), HomeViewPose()));
+	LogEvent(TEXT("view"),
+	         FString::Printf(
+		         TEXT("HOME pressed: yaw %.1f, pitch %.1f, distance %.1f"),
+		         DesiredYawDeg, DesiredPitchDeg, DesiredDistanceUu));
+}
+
+void ANexaStoolPlayerController::CameraPresetTop()
+{
+	AdoptViewPose(NexaView::ApplyTop(CurrentViewPose(), HomeViewPose()));
+	LogEvent(TEXT("view"),
+	         FString::Printf(
+		         TEXT("TOP pressed: pitch %.1f, distance %.1f, yaw kept "
+		              "at %.1f"),
+		         DesiredPitchDeg, DesiredDistanceUu, DesiredYawDeg));
+}
+
+void ANexaStoolPlayerController::CameraPresetSide()
+{
+	AdoptViewPose(NexaView::ApplySide(CurrentViewPose(), HomeViewPose()));
+	LogEvent(TEXT("view"),
+	         FString::Printf(
+		         TEXT("SIDE pressed: yaw %.1f, pitch %.1f, distance %.1f"),
+		         DesiredYawDeg, DesiredPitchDeg, DesiredDistanceUu));
+}
+
+void ANexaStoolPlayerController::CameraPresetFit()
+{
+	// OWNER LIVE FAILURE 2026-09-05: "the bottom left ... is not working
+	// exmaple fit". Fit used to call OnFrameReset, which reframes and then
+	// overwrites yaw and pitch with the HOME pose - so after orbiting,
+	// Fit returned the camera home and was indistinguishable from the
+	// Home button. There was no control at all for "frame what I am
+	// looking at, from where I am standing".
+	//
+	// Fit now changes ONLY the aim point and the distance, both recomputed
+	// from the article's real bounds (and the occupant's real joints when
+	// she is on screen). The angle the human chose is theirs to keep.
+	const NexaView::FViewPose Before = CurrentViewPose();
+	// ReframeToFitVisible recomputes the aim point and writes the fitted
+	// distance into DesiredDistanceUu; ApplyFit then keeps the angle.
+	ReframeToFitVisible(false);
+	AdoptViewPose(NexaView::ApplyFit(Before, DesiredDistanceUu));
+	LogEvent(TEXT("view"),
+	         FString::Printf(
+		         TEXT("FIT pressed: distance %.1f, aim (%.1f, %.1f, %.1f);"
+		              " angle kept at yaw %.1f pitch %.1f"),
+		         DesiredDistanceUu, CameraTargetXUu, CameraTargetYUu,
+		         CameraTargetZUu, DesiredYawDeg, DesiredPitchDeg));
+}
+
+// ====================================================================
+// CHECKPOINT R2 - THE SPATIAL PEN
+// ====================================================================
+// The human draws around something they cannot name. Three things must
+// be true for that to be grounding rather than guessing:
+//   1. the stroke is RECORDED - normalised coordinates, actor, time and
+//      the whole view it was drawn in, so it can be replayed;
+//   2. it resolves to a SUBJECT, once, and the answer survives the
+//      camera moving afterwards;
+//   3. when it covers more than one thing, NEXA ASKS. It never rounds to
+//      the leading candidate, and above all never to whichever candidate
+//      happens to have an executor behind it.
+
+NexaCore::FViewSnapshot ANexaStoolPlayerController::ViewSnapshotNow() const
+{
+	NexaCore::FViewSnapshot View;
+	View.YawDeg = DesiredYawDeg;
+	View.PitchDeg = DesiredPitchDeg;
+	View.DistanceUu = DesiredDistanceUu;
+	View.TargetXUu = CameraTargetXUu;
+	View.TargetYUu = CameraTargetYUu;
+	View.TargetZUu = CameraTargetZUu;
+	// the field of view actually in force, read from the view itself so
+	// the snapshot cannot drift from what the human was looking through
+	View.FovDeg = 90.0;
+	if (PlayerCameraManager)
+	{
+		View.FovDeg = PlayerCameraManager->GetFOVAngle();
+	}
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	View.ViewportWidth = Width;
+	View.ViewportHeight = Height;
+	return View;
+}
+
+bool ANexaStoolPlayerController::CommittedStrokeMatchesThisView() const
+{
+	return bHasCommittedStroke
+		&& LastStroke.View.Matches(ViewSnapshotNow());
+}
+
+void ANexaStoolPlayerController::TogglePenMode()
+{
+	bPenMode = !bPenMode;
+	bPenDrawing = false;
+	PenPoints.Reset();
+	LogEvent(TEXT("pen"),
+	         bPenMode
+		         ? TEXT("PEN ON: drag in the view to draw around "
+		                "something; a circle is a reference, not an "
+		                "instruction")
+		         : TEXT("PEN OFF"));
+	++HudRevision;
+}
+
+void ANexaStoolPlayerController::ClearPenStroke()
+{
+	// The DRAWING is cleared and the reference released. The stroke
+	// RECORD stays in the accountable history - clearing an annotation
+	// is not the same as unmaking the fact that it was drawn.
+	const bool bHadSomething = bHasCommittedStroke || PenPoints.Num() > 0;
+	PenPoints.Reset();
+	bPenDrawing = false;
+	bHasCommittedStroke = false;
+	HighlightSubject.Reset();
+	LastStroke = NexaCore::FStrokeRecord();
+	if (bHadSomething)
+	{
+		LogEvent(TEXT("pen"),
+		         TEXT("stroke cleared: the drawing and the reference are "
+		              "gone, the record of it stays"));
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			Nexa->ClearPointedSubject();
+		}
+	}
+	++HudRevision;
+}
+
+void ANexaStoolPlayerController::BeginPenStroke()
+{
+	bPenDrawing = true;
+	PenPoints.Reset();
+	ExtendPenStroke();
+}
+
+void ANexaStoolPlayerController::ExtendPenStroke()
+{
+	if (!bPenDrawing)
+	{
+		return;
+	}
+	float MouseX = 0.0f, MouseY = 0.0f;
+	if (!GetMousePosition(MouseX, MouseY))
+	{
+		return;
+	}
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	if (Width <= 0 || Height <= 0)
+	{
+		return;
+	}
+	NexaCore::FStrokePoint Point;
+	Point.X = FMath::Clamp(double(MouseX) / double(Width), 0.0, 1.0);
+	Point.Y = FMath::Clamp(double(MouseY) / double(Height), 0.0, 1.0);
+	// thin the stroke: consecutive samples a fraction of a pixel apart
+	// add nothing to the shape and would bloat the record
+	if (PenPoints.Num() > 0)
+	{
+		const NexaCore::FStrokePoint& Last = PenPoints.Last();
+		if (FMath::Abs(Last.X - Point.X) < 0.002
+			&& FMath::Abs(Last.Y - Point.Y) < 0.002)
+		{
+			return;
+		}
+	}
+	PenPoints.Add(Point);
+	++HudRevision;
+}
+
+bool ANexaStoolPlayerController::WorldToNormalised(
+	const FVector& WorldUu, NexaCore::FStrokePoint& OutPoint) const
+{
+	FVector2D Screen;
+	if (!ProjectWorldLocationToScreen(WorldUu, Screen, false))
+	{
+		return false;
+	}
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	if (Width <= 0 || Height <= 0)
+	{
+		return false;
+	}
+	OutPoint.X = double(Screen.X) / double(Width);
+	OutPoint.Y = double(Screen.Y) / double(Height);
+	// an off-screen anchor is not "not there", it is simply not visible,
+	// so it is reported as unprojectable rather than clamped into the
+	// stroke
+	return OutPoint.X >= 0.0 && OutPoint.X <= 1.0
+		&& OutPoint.Y >= 0.0 && OutPoint.Y <= 1.0;
+}
+
+bool ANexaStoolPlayerController::NormalisedToWorldRay(
+	const NexaCore::FStrokePoint& Point, FVector& OutOrigin,
+	FVector& OutDirection) const
+{
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	if (Width <= 0 || Height <= 0)
+	{
+		return false;
+	}
+	return DeprojectScreenPositionToWorld(
+		float(Point.X * double(Width)), float(Point.Y * double(Height)),
+		OutOrigin, OutDirection);
+}
+
+void ANexaStoolPlayerController::TallySubjectsUnderStroke(
+	const TArray<NexaCore::FStrokePoint>& Points,
+	NexaCore::EStrokeKind Kind,
+	TArray<NexaCore::FSubjectTally>& OutTallies, int32& OutSamples,
+	int32& OutMisses) const
+{
+	OutTallies.Reset();
+	OutSamples = 0;
+	OutMisses = 0;
+	if (!Stage || !GetWorld() || Points.Num() == 0)
+	{
+		return;
+	}
+	// TWO measures, each a ratio taken on ITS OWN grid - which is the
+	// only way to compare a thin ring with the wall behind it:
+	//
+	//   OCCUPANCY - how much of the LOOP is this thing. Measured on a
+	//               fine grid over the stroke's own bounds, so a small
+	//               loop still gets hundreds of samples.
+	//   ENCLOSURE - how much of THIS THING is in the loop. Measured on a
+	//               grid over that subject's own screen extent, so a
+	//               10-pixel marker and a floor-filling plane are each
+	//               judged against themselves.
+	//
+	// The first attempt used one shared grid for both. A 5%-radius loop
+	// captured 39 samples of it, every ratio collapsed to 1.0, and the
+	// held-out cases regressed - recorded on the R2 ledger.
+	FCollisionQueryParams Params;
+	Params.bTraceComplex = false;
+	auto TraceSubject = [this, &Params](
+		const NexaCore::FStrokePoint& At, FString& OutSubject) -> bool
+	{
+		FVector Origin, Direction;
+		if (!NormalisedToWorldRay(At, Origin, Direction))
+		{
+			return false;
+		}
+		FHitResult Hit;
+		if (!GetWorld()->LineTraceSingleByChannel(
+			    Hit, Origin, Origin + Direction * 100000.0,
+			    ECC_Visibility, Params))
+		{
+			OutSubject.Reset();
+			return true;
+		}
+		OutSubject = Stage->SubjectIdForComponent(Hit.GetComponent());
+		return true;
+	};
+
+	// where each subject's captured part sits on screen, so the core can
+	// tell "you aimed at this" from "this happened to be inside"
+	TMap<FString, NexaCore::FStrokePoint> InsideCentreSum;
+	TMap<FString, int32> InsideCentreCount;
+	auto NoteCentre = [&InsideCentreSum, &InsideCentreCount](
+		const FString& SubjectId, const NexaCore::FStrokePoint& At)
+	{
+		if (SubjectId.IsEmpty())
+		{
+			return;
+		}
+		NexaCore::FStrokePoint& Sum = InsideCentreSum.FindOrAdd(SubjectId);
+		Sum.X += At.X;
+		Sum.Y += At.Y;
+		InsideCentreCount.FindOrAdd(SubjectId) += 1;
+	};
+
+	// ---- OCCUPANCY: a fine grid over the stroke ----------------------
+	TMap<FString, int32> Inside;
+	if (Kind == NexaCore::EStrokeKind::Lasso)
+	{
+		NexaCore::FStrokePoint Min, Max;
+		if (NexaCore::PolygonBounds(Points, Min, Max))
+		{
+			constexpr int32 StrokeSteps = 32;
+			for (int32 Row = 0; Row <= StrokeSteps; ++Row)
+			{
+				for (int32 Col = 0; Col <= StrokeSteps; ++Col)
+				{
+					NexaCore::FStrokePoint Sample;
+					Sample.X = Min.X + (Max.X - Min.X)
+						* (double(Col) / double(StrokeSteps));
+					Sample.Y = Min.Y + (Max.Y - Min.Y)
+						* (double(Row) / double(StrokeSteps));
+					if (!NexaCore::PointInPolygon(Points, Sample))
+					{
+						continue;
+					}
+					FString SubjectId;
+					if (!TraceSubject(Sample, SubjectId))
+					{
+						continue;
+					}
+					++OutSamples;
+					if (SubjectId.IsEmpty())
+					{
+						++OutMisses;
+					}
+					else
+					{
+						Inside.FindOrAdd(SubjectId) += 1;
+						NoteCentre(SubjectId, Sample);
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		FString SubjectId;
+		if (TraceSubject(Points.Last(), SubjectId))
+		{
+			++OutSamples;
+			if (SubjectId.IsEmpty())
+			{
+				++OutMisses;
+			}
+			else
+			{
+				Inside.FindOrAdd(SubjectId) += 1;
+			}
+		}
+	}
+
+	// ---- the analytical overlays' own anchors ------------------------
+	// No geometry to trace, but their world positions are known exactly.
+	// Each subject's anchors are counted twice over: how many are inside
+	// the stroke, and how many are on screen at all. That second number
+	// IS its enclosure denominator, so an annotation is judged by how
+	// much of itself the human captured - the same rule as everything
+	// else, with no special weighting.
+	TMap<FString, int32> AnchorsInside;
+	TMap<FString, int32> AnchorsVisible;
+	constexpr double AnchorMetresToUu = 100.0;
+	auto CountAnchor = [&](const FVector& WorldM, const TCHAR* SubjectId)
+	{
+		NexaCore::FStrokePoint Projected;
+		if (!WorldToNormalised(WorldM * AnchorMetresToUu, Projected))
+		{
+			return;
+		}
+		AnchorsVisible.FindOrAdd(SubjectId) += 1;
+		const bool bInside = Kind == NexaCore::EStrokeKind::Lasso
+			? NexaCore::PointInPolygon(Points, Projected)
+			: (FMath::Abs(Projected.X - Points.Last().X) < 0.02
+				&& FMath::Abs(Projected.Y - Points.Last().Y) < 0.02);
+		if (bInside)
+		{
+			AnchorsInside.FindOrAdd(SubjectId) += 1;
+			Inside.FindOrAdd(SubjectId) += 1;
+			NoteCentre(SubjectId, Projected);
+			++OutSamples;
+		}
+	};
+	if (Overlay.bDrawForceArrow)
+	{
+		CountAnchor(Overlay.ForceStartM, TEXT("overlay.force_arrow"));
+		CountAnchor(Overlay.ForceEndM, TEXT("overlay.force_arrow"));
+	}
+	CountAnchor(Overlay.ArticleComM, TEXT("overlay.article_com"));
+	CountAnchor(Overlay.CombinedComM, TEXT("overlay.combined_com"));
+	if (Overlay.SupportRadiusM > 0.0)
+	{
+		constexpr int32 RingSamples = 32;
+		for (int32 Step = 0; Step < RingSamples; ++Step)
+		{
+			const double Angle = 2.0 * PI * double(Step)
+				/ double(RingSamples);
+			CountAnchor(
+				FVector(Overlay.SupportRadiusM * FMath::Cos(Angle),
+				        Overlay.SupportRadiusM * FMath::Sin(Angle),
+				        0.015),
+				TEXT("overlay.stability_ring"));
+		}
+	}
+	if (UNexaOccupantSubsystem* Occupant =
+		    GetGameInstance()
+			    ? GetGameInstance()->GetSubsystem<UNexaOccupantSubsystem>()
+			    : nullptr)
+	{
+		const NexaOccupant::FWorkContext& Context =
+			Occupant->GetEffectiveContext();
+		if (Context.bFootringDeclared && Context.FootringRadiusM > 0.0)
+		{
+			constexpr int32 RingSamples = 32;
+			for (int32 Step = 0; Step < RingSamples; ++Step)
+			{
+				const double Angle = 2.0 * PI * double(Step)
+					/ double(RingSamples);
+				CountAnchor(
+					FVector(Context.FootringRadiusM * FMath::Cos(Angle),
+					        Context.FootringRadiusM * FMath::Sin(Angle),
+					        Context.FootringHeightM),
+					TEXT("declared.footring"));
+			}
+		}
+	}
+
+	// ---- ENCLOSURE: each subject measured against ITSELF -------------
+	// Occupancy came from the loop grid above. Enclosure is measured on
+	// a grid over each candidate's OWN screen extent, so a ten-pixel
+	// marker and a floor-filling plane are each judged against
+	// themselves. The two ratios are reported separately and the core
+	// takes the better of them.
+	for (const TPair<FString, int32>& Pair : Inside)
+	{
+		NexaCore::FSubjectTally Tally;
+		Tally.SubjectId = Pair.Key;
+		Tally.Samples = Pair.Value;   // occupancy numerator, loop grid
+		// WHICH LAYER. Not guessed from a category - the first attempt
+		// mapped DeclaredContext to "annotation" and that made the
+		// FLOOR a marked-up thing, so NEXA told the human the floor was
+		// the only annotation they had circled. Wrong, and visibly so.
+		//
+		// The precise criterion is already in hand: a subject resolved
+		// by a projected ANCHOR is one of the immediate-mode drawings -
+		// a marker, a computed ring, a declared position drawn on top of
+		// the scene. A subject resolved by TRACING is geometry the
+		// annotation is drawn over. That distinction is exactly "drawn
+		// on top to be pointed at", and it needs no vocabulary at all.
+		Tally.Layer = AnchorsVisible.Contains(Pair.Key)
+			? NexaCore::LayerAnnotation
+			: NexaCore::LayerSubstance;
+		if (const int32* AnchorTotal = AnchorsVisible.Find(Pair.Key))
+		{
+			// an annotation: its own anchors ARE its extent, exactly
+			const int32* AnchorIn = AnchorsInside.Find(Pair.Key);
+			Tally.OwnSamplesInside = AnchorIn ? *AnchorIn : 0;
+			Tally.OwnSamplesTotal = *AnchorTotal;
+			OutTallies.Add(Tally);
+			continue;
+		}
+
+		FBox WorldBounds(ForceInit);
+		if (Stage->WorldBoundsForSubject(Pair.Key, WorldBounds))
+		{
+			NexaCore::FStrokePoint Min{ 1.0, 1.0 };
+			NexaCore::FStrokePoint Max{ 0.0, 0.0 };
+			bool bAnyCorner = false;
+			for (int32 Corner = 0; Corner < 8; ++Corner)
+			{
+				const FVector Point(
+					(Corner & 1) ? WorldBounds.Max.X : WorldBounds.Min.X,
+					(Corner & 2) ? WorldBounds.Max.Y : WorldBounds.Min.Y,
+					(Corner & 4) ? WorldBounds.Max.Z : WorldBounds.Min.Z);
+				NexaCore::FStrokePoint Projected;
+				if (!WorldToNormalised(Point, Projected))
+				{
+					continue;
+				}
+				Min.X = FMath::Min(Min.X, Projected.X);
+				Min.Y = FMath::Min(Min.Y, Projected.Y);
+				Max.X = FMath::Max(Max.X, Projected.X);
+				Max.Y = FMath::Max(Max.Y, Projected.Y);
+				bAnyCorner = true;
+			}
+			if (bAnyCorner && Max.X > Min.X && Max.Y > Min.Y)
+			{
+				constexpr int32 ExtentSteps = 20;
+				for (int32 Row = 0; Row <= ExtentSteps; ++Row)
+				{
+					for (int32 Col = 0; Col <= ExtentSteps; ++Col)
+					{
+						NexaCore::FStrokePoint Sample;
+						Sample.X = Min.X + (Max.X - Min.X)
+							* (double(Col) / double(ExtentSteps));
+						Sample.Y = Min.Y + (Max.Y - Min.Y)
+							* (double(Row) / double(ExtentSteps));
+						FString SubjectId;
+						if (!TraceSubject(Sample, SubjectId)
+							|| SubjectId != Pair.Key)
+						{
+							continue;
+						}
+						++Tally.OwnSamplesTotal;
+						if (Kind != NexaCore::EStrokeKind::Lasso
+							|| NexaCore::PointInPolygon(Points, Sample))
+						{
+							++Tally.OwnSamplesInside;
+						}
+					}
+				}
+			}
+		}
+		OutTallies.Add(Tally);
+	}
+}
+
+// The qualification drill's way of drawing: it circles a world point
+// whose position is KNOWN, by projecting it to the screen and building a
+// loop around it. That is the honest machine equivalent of a human
+// drawing around something they can see - the stroke goes through the
+// very same CommitPenStroke path, with the same sampling, the same
+// resolution rule and the same records. A mouse cannot be synthesised
+// here, so the owner's live drawing is still what closes R2.
+bool ANexaStoolPlayerController::DrillCircleWorldPoint(
+	const FVector& WorldM, double RadiusFraction, const FString& Label)
+{
+	NexaCore::FStrokePoint Centre;
+	if (!WorldToNormalised(WorldM * 100.0, Centre))
+	{
+		LogEvent(TEXT("pen"),
+		         FString::Printf(
+			         TEXT("R2 drill '%s': that point is not on screen "
+			              "from here, so nothing was drawn"), *Label));
+		return false;
+	}
+	return DrillCircleScreenPoint(Centre, RadiusFraction, Label);
+}
+
+bool ANexaStoolPlayerController::DrillCircleScreenPoint(
+	const NexaCore::FStrokePoint& Centre, double RadiusFraction,
+	const FString& Label)
+{
+	PenPoints.Reset();
+	constexpr int32 Steps = 20;
+	// the viewport is wider than it is tall, so the x radius is scaled or
+	// the loop comes out as an ellipse reaching further sideways than the
+	// human would have drawn
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	const double Aspect = (Width > 0 && Height > 0)
+		? double(Height) / double(Width) : 1.0;
+	for (int32 Step = 0; Step < Steps; ++Step)
+	{
+		const double Angle = 2.0 * PI * double(Step) / double(Steps);
+		NexaCore::FStrokePoint Point;
+		Point.X = FMath::Clamp(
+			Centre.X + RadiusFraction * Aspect * FMath::Cos(Angle),
+			0.0, 1.0);
+		Point.Y = FMath::Clamp(
+			Centre.Y + RadiusFraction * FMath::Sin(Angle), 0.0, 1.0);
+		PenPoints.Add(Point);
+	}
+	bPenDrawing = true;
+	LogEvent(TEXT("pen"),
+	         FString::Printf(TEXT("R2 drill '%s': drawing a loop at "
+	                              "(%.3f, %.3f) r=%.3f"),
+	                         *Label, Centre.X, Centre.Y, RadiusFraction));
+	CommitPenStroke();
+	const NexaCore::FStrokeRecord& Stroke = CommittedStroke();
+	LogEvent(TEXT("pen"),
+	         FString::Printf(
+		         TEXT("R2 drill '%s' RESULT: %s"), *Label,
+		         Stroke.ResolvedSubjectId.IsEmpty()
+			         ? (Stroke.bAmbiguous
+				            ? *FString::Printf(TEXT("ASKED - %s"),
+				                               *Stroke.Note)
+				            : *FString::Printf(TEXT("NOTHING THERE - %s"),
+				                               *Stroke.Note))
+			         : *FString::Printf(TEXT("%s at %.0f%% - %s"),
+			                            *Stroke.ResolvedSubjectId,
+			                            Stroke.ResolvedConfidence * 100.0,
+			                            *Stroke.Note)));
+	return true;
+}
+
+void ANexaStoolPlayerController::CommitPenStroke()
+{
+	bPenDrawing = false;
+	if (PenPoints.Num() == 0)
+	{
+		return;
+	}
+	NexaCore::EStrokeKind Kind = NexaCore::EStrokeKind::Point;
+	FString WhyNot;
+	if (!NexaCore::ClassifyStroke(PenPoints, Kind, WhyNot))
+	{
+		LogEvent(TEXT("pen"),
+		         FString::Printf(TEXT("stroke refused: %s"), *WhyNot));
+		PenPoints.Reset();
+		return;
+	}
+	TArray<NexaCore::FSubjectTally> Tallies;
+	int32 SamplesTaken = 0, Misses = 0;
+	TallySubjectsUnderStroke(PenPoints, Kind, Tallies, SamplesTaken,
+	                         Misses);
+	const NexaCore::FSpatialResolution Resolution =
+		NexaCore::ResolveSpatialReference(Tallies, SamplesTaken, Misses);
+
+	LastStroke = NexaCore::FStrokeRecord();
+	LastStroke.Kind = Kind;
+	LastStroke.Points = PenPoints;
+	LastStroke.View = ViewSnapshotNow();
+	LastStroke.bAmbiguous = Resolution.bAmbiguous;
+	LastStroke.Note = Resolution.Note;
+	if (Resolution.bResolved && Resolution.Candidates.Num() > 0)
+	{
+		LastStroke.ResolvedSubjectId = Resolution.Candidates[0].SubjectId;
+		LastStroke.ResolvedConfidence =
+			Resolution.Candidates[0].Confidence;
+		HighlightSubject = LastStroke.ResolvedSubjectId;
+	}
+	else
+	{
+		HighlightSubject.Reset();
+	}
+	bHasCommittedStroke = true;
+	LogEvent(TEXT("pen"),
+	         FString::Printf(
+		         TEXT("%s of %d points: %d samples, %d hit nothing"),
+		         NexaCore::StrokeKindName(Kind), PenPoints.Num(),
+		         SamplesTaken, Misses));
+
+	// NEXA now owns the reference: it records the stroke, says what it
+	// understood, and asks when it cannot tell. Nothing here acts.
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		Nexa->ReceiveSpatialReference(LastStroke, Resolution);
+	}
+	++HudRevision;
+}
+
+void ANexaStoolPlayerController::CreateProductSurface()
+{
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (!Viewport)
+	{
+		return;
+	}
+	UNexaOperatingSubsystem* Nexa =
+		GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>();
+
+	// The panel owns the full viewport rectangle and puts ITSELF on the
+	// right, because its left edge is a DRAG HANDLE: the human sets the
+	// width by pulling it. The scene shows through the empty half, which
+	// is hit-test invisible, so orbiting and clicking still reach the
+	// world.
+	Viewport->AddViewportWidgetContent(
+		SNew(SNexaConversationPanel).Subsystem(Nexa),
+		NexaView::ConversationPanelZOrder);
+	// Z ORDER MATTERS, and it was wrong: the panel's root splitter owns
+	// the WHOLE viewport rectangle and is an ordinary visible widget, so
+	// at ZOrder 10 it covered the bottom-left corner where the view
+	// buttons live at ZOrder 9. A control the human can see but cannot
+	// reliably press is broken whichever widget happens to win the hit
+	// test on a given frame, so the race is removed rather than argued
+	// about: the toolbar goes ABOVE the panel (see ZOrder 11 below) and
+	// its container is hit-test invisible so it never steals a click
+	// meant for the scene.
+
+	// the camera toolbar: one visible button per recovery, bottom-left
+	TWeakObjectPtr<ANexaStoolPlayerController> WeakThis(this);
+	auto CameraButton = [WeakThis](const TCHAR* Label,
+	                               void (ANexaStoolPlayerController::*Fn)())
+	{
+		// CHECKPOINT B's floors apply here too. These buttons were left at
+		// Slate's default size - a ~20 px high target with ~8 px text, in
+		// the corner of the screen - while the conversation panel next to
+		// them was rebuilt to a 44 px button floor and 16 px text. A
+		// control that is hard to read and hard to hit reads as broken
+		// even once it works, which is part of what the owner reported on
+		// 2026-09-05.
+		return SNew(SButton)
+			.ContentPadding(FMargin(14.0f, 8.0f))
+			.HAlign(HAlign_Center)
+			.VAlign(VAlign_Center)
+			.ToolTipText(FText::FromString(Label))
+			.OnClicked(FOnClicked::CreateLambda([WeakThis, Fn]()
+			{
+				if (ANexaStoolPlayerController* Controller = WeakThis.Get())
+				{
+					(Controller->*Fn)();
+				}
+				return FReply::Handled();
+			}))
+			[
+				SNew(SBox)
+				.MinDesiredHeight(NexaPanelStyle::MinButtonHeight)
+				.VAlign(VAlign_Center)
+				[
+					SNew(STextBlock)
+					.Text(FText::FromString(Label))
+					.Font(FCoreStyle::GetDefaultFontStyle(
+						TEXT("Bold"), NexaPanelStyle::NormalTextSize))
+				]
+			];
+	};
+	// The pen button carries its own STATE in its label, because a mode
+	// the human cannot see is a mode they will fight.
+	auto PenButton = [WeakThis, CameraButton]()
+	{
+		return SNew(SButton)
+			.ContentPadding(FMargin(14.0f, 8.0f))
+			.HAlign(HAlign_Center)
+			.VAlign(VAlign_Center)
+			.ToolTipText(FText::FromString(
+				TEXT("Draw around something to tell NEXA what you mean. "
+				     "A circle is a reference, never an instruction.")))
+			.OnClicked(FOnClicked::CreateLambda([WeakThis]()
+			{
+				if (ANexaStoolPlayerController* Controller = WeakThis.Get())
+				{
+					Controller->TogglePenMode();
+				}
+				return FReply::Handled();
+			}))
+			[
+				SNew(SBox)
+				.MinDesiredHeight(NexaPanelStyle::MinButtonHeight)
+				.VAlign(VAlign_Center)
+				[
+					SNew(STextBlock)
+					.Font(FCoreStyle::GetDefaultFontStyle(
+						TEXT("Bold"), NexaPanelStyle::NormalTextSize))
+					.Text(TAttribute<FText>::Create(
+						TAttribute<FText>::FGetter::CreateLambda(
+							[WeakThis]()
+							{
+								const ANexaStoolPlayerController* C =
+									WeakThis.Get();
+								return FText::FromString(
+									C && C->IsPenMode()
+										? TEXT("Pen: ON")
+										: TEXT("Pen"));
+							})))
+				]
+			];
+	};
+
+	Viewport->AddViewportWidgetContent(
+		SNew(SVerticalBox)
+		// the container itself must not eat clicks meant for the world;
+		// only the buttons in it are hit-testable
+		.Visibility(EVisibility::SelfHitTestInvisible)
+		+ SVerticalBox::Slot().FillHeight(1.0f)
+		[
+			SNew(SSpacer).Visibility(EVisibility::HitTestInvisible)
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(10.0f)
+		  .HAlign(HAlign_Left)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			[
+				CameraButton(TEXT("Home"),
+				             &ANexaStoolPlayerController::CameraPresetHome)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			[
+				CameraButton(TEXT("Top"),
+				             &ANexaStoolPlayerController::CameraPresetTop)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			[
+				CameraButton(TEXT("Side"),
+				             &ANexaStoolPlayerController::CameraPresetSide)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			[
+				CameraButton(TEXT("Fit"),
+				             &ANexaStoolPlayerController::CameraPresetFit)
+			]
+			// CHECKPOINT R2: the pen, and a way to take it back. Both are
+			// BUTTONS, not keys the human has to be told about - the
+			// owner has been clear that a capability nobody can find is
+			// not a capability.
+			+ SHorizontalBox::Slot().AutoWidth().Padding(12, 0, 4, 0)
+			[
+				PenButton()
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				CameraButton(TEXT("Clear"),
+				             &ANexaStoolPlayerController::ClearPenStroke)
+			]
+		], NexaView::ViewToolbarZOrder);
+}
+
+void ANexaStoolPlayerController::TickUiShots(float DeltaTime)
+{
+	// three frozen acceptance resolutions, one screenshot each, then exit.
+	// StepSettleFrames between actions lets the resolution change and the
+	// Slate layout settle before the capture.
+	PerfElapsed += DeltaTime;
+	if (PerfElapsed < CaptureWarmupSeconds)
+	{
+		return;
+	}
+	if (++StepFrames < StepSettleFrames * 4)
+	{
+		return;
+	}
+	StepFrames = 0;
+	static const TCHAR* Resolutions[] = {
+		TEXT("1280x720w"), TEXT("1600x900w"), TEXT("1920x1080w") };
+	static const TCHAR* Names[] = {
+		TEXT("PS8-UI-1280x720.png"), TEXT("PS8-UI-1600x900.png"),
+		TEXT("PS8-UI-1920x1080.png") };
+	const int32 Resolution = UiShotStep / 2;
+	if (Resolution >= 3)
+	{
+		FPlatformMisc::RequestExit(false);
+		return;
+	}
+	if (UiShotStep % 2 == 0)
+	{
+		ConsoleCommand(FString::Printf(TEXT("r.SetRes %s"),
+		                               Resolutions[Resolution]));
+	}
+	else
+	{
+		FScreenshotRequest::RequestScreenshot(
+			FPaths::Combine(FPaths::ProjectSavedDir(),
+			                TEXT("NexaTests/ui"), Names[Resolution]),
+			/*bInShowUI=*/true, /*bAddFilenameSuffix=*/false);
+	}
+	++UiShotStep;
+}
+
+void ANexaStoolPlayerController::OnNexaProceed()
+{
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		FString Error;
+		if (Nexa->Proceed(NexaCore::Actors::Owner, Error))
+		{
+			LogEvent(TEXT("nexa"), TEXT("human pressed PROCEED"));
+		}
+		else
+		{
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(TEXT("proceed refused: %s"), *Error));
+		}
+	}
+}
+
+void ANexaStoolPlayerController::OnNexaDecline()
+{
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		FString Error;
+		if (Nexa->Decline(NexaCore::Actors::Owner, Error))
+		{
+			LogEvent(TEXT("nexa"), TEXT("human pressed DECLINE"));
+		}
+		else
+		{
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(TEXT("decline refused: %s"), *Error));
+		}
+	}
+}
+
+void ANexaStoolPlayerController::OnTalkToNexa()
+{
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		Nexa->SetTypingActive(!Nexa->IsTypingActive());
+		LogEvent(TEXT("nexa"),
+		         FString::Printf(TEXT("conversation input %s"),
+		                         Nexa->IsTypingActive() ? TEXT("opened")
+		                                                : TEXT("closed")));
+	}
+}
+
+void ANexaStoolPlayerController::OnNexaAccept()
+{
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		FString Error;
+		if (Nexa->AcceptUnderstanding(NexaCore::Actors::Owner, Error))
+		{
+			LogEvent(TEXT("nexa"), TEXT("human ACCEPTED the understanding"));
+		}
+		else
+		{
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(TEXT("accept refused: %s"), *Error));
+		}
+	}
+}
+
+void ANexaStoolPlayerController::OnNexaUnresolved()
+{
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		FString Error;
+		if (Nexa->MarkUnresolved(NexaCore::Actors::Owner, Error))
+		{
+			LogEvent(TEXT("nexa"),
+			         TEXT("human marked the understanding UNRESOLVED"));
+		}
+	}
 }
 
 void ANexaStoolPlayerController::OnOrbitYaw(float Value)
@@ -393,6 +1371,14 @@ bool ANexaStoolPlayerController::SelectByWorldTrace(const FVector& Target)
 			TMap<FString, FString> Fields;
 			Fields.Add(TEXT("subject_id"), Subject);
 			WriteSessionEvent(TEXT("VIEW_SUBJECT"), Fields);
+			// tell NEXA what is being pointed at, so "what is this" has a
+			// referent (walls 2 and 3). Read-only: nothing acts on it.
+			if (UNexaOperatingSubsystem* Nexa =
+				    GetGameInstance()
+					    ->GetSubsystem<UNexaOperatingSubsystem>())
+			{
+				Nexa->SetPointedSubject(Subject, TEXT("a click in the view"));
+			}
 			RefreshProjection();
 			return true;
 		}
@@ -400,10 +1386,27 @@ bool ANexaStoolPlayerController::SelectByWorldTrace(const FVector& Target)
 	return false;
 }
 
+void ANexaStoolPlayerController::OnSelectReleased()
+{
+	// R2: a drag that was drawing is now finished
+	if (bPenMode && bPenDrawing)
+	{
+		CommitPenStroke();
+	}
+}
+
 void ANexaStoolPlayerController::OnSelect()
 {
 	if (!bVerified || !Stage)
 	{
+		return;
+	}
+	// R2: pen mode takes the click. A single tap is a POINT stroke and
+	// resolves the same way a lasso does, so pointing precisely still
+	// goes through the same recorded, confidence-carrying path.
+	if (bPenMode)
+	{
+		BeginPenStroke();
 		return;
 	}
 	FHitResult Hit;
@@ -417,6 +1420,15 @@ void ANexaStoolPlayerController::OnSelect()
 			TMap<FString, FString> Fields;
 			Fields.Add(TEXT("subject_id"), Subject);
 			WriteSessionEvent(TEXT("VIEW_SUBJECT"), Fields);
+			// the human's own click: this is what makes "what is this"
+			// mean something (walls 2 and 3). Read-only.
+			if (UNexaOperatingSubsystem* Nexa =
+				    GetGameInstance()
+					    ->GetSubsystem<UNexaOperatingSubsystem>())
+			{
+				Nexa->SetPointedSubject(Subject,
+				                        TEXT("your click in the view"));
+			}
 			RefreshProjection();
 			return;
 		}
@@ -493,6 +1505,33 @@ void ANexaStoolPlayerController::DrawOccupantLayer() const
 	{
 		Stage->DrawDeclaredFootring(Context.FootringHeightM,
 		                            Context.FootringRadiusM);
+	}
+
+	// The proposal IN THE SCENE (owner correction 5 + capability F.2):
+	//   - while acceptance is open, the ring is drawn at the PROPOSED
+	//     height so it can be inspected before the decision;
+	//   - once accepted, the OVERRIDE carries it - across every later
+	//     iteration, not just the last loop - so the scene keeps showing
+	//     the accepted state until it is superseded or the session ends.
+	if (UNexaOperatingSubsystem* Nexa =
+		    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+	{
+		if (Nexa->LoopStage() == NexaCore::ELoopStage::AwaitingAcceptance
+			&& Nexa->LastVerification().AdjustableTargetId
+			       == TEXT("EV-FOOTRING-HEIGHT")
+			&& Context.bFootringDeclared)
+		{
+			Stage->DrawProposedFootring(
+				Nexa->LastVerification().ProposedValue,
+				Context.FootringRadiusM);
+		}
+		else if (Occupant->HasFootringProposalOverride()
+			&& Context.bFootringDeclared)
+		{
+			Stage->DrawProposedFootring(
+				Occupant->GetEffectiveContext().FootringHeightM,
+				Context.FootringRadiusM);
+		}
 	}
 }
 
@@ -917,11 +1956,17 @@ void ANexaStoolPlayerController::UpdateCamera()
 	const FRotator Rotation(CameraPitchDeg, CameraYawDeg, 0.0);
 	FVector Location = Target - Rotation.Vector() * CameraDistanceUu;
 	// lateral framing shift: standing off to one side puts the article in
-	// the clear region beside the HUD panel, so evidence text and geometry
-	// never occlude each other (eighth review)
+	// the clear region beside the panel, so text and geometry never occlude
+	// each other (eighth review). The LEGACY panel is on the LEFT, so
+	// capture modes shift the article right - byte-for-byte the frozen
+	// framing. The product surface's panel is on the RIGHT, so there the
+	// article shifts LEFT into the free region instead.
 	const FVector Right =
 		FRotationMatrix(Rotation).GetScaledAxis(EAxis::Y);
-	Location -= Right * (LateralFramingFraction * CameraDistanceUu);
+	const double Lateral = UsesProductSurface()
+		? -LateralFramingFraction * 0.55
+		: LateralFramingFraction;
+	Location -= Right * (Lateral * CameraDistanceUu);
 	// The floor is one-sided: from beneath it you would look through it into
 	// nothing, and the stool would be behind it anyway. Take it out of the
 	// way instead of forbidding the angle. The backdrop ring runs from about
@@ -1453,45 +2498,870 @@ void ANexaStoolPlayerController::TickQualifySession(float DeltaTime)
 	switch (CaptureStep)
 	{
 	case 0:
-		if (Stage && Stage->GetComponentWorldLocation(TEXT("seat"), World))
+		// CP2 qualification: drive the REAL conversation path, not a stub.
+		//
+		// The sentence below is a MACHINE QUALIFICATION probe. It is
+		// deliberately NOT the owner's expression - that one is withheld
+		// until CP7 and must never appear in source, or the loop could be
+		// tuned to it and the proof would be worthless. This probe exists
+		// only to show that a sentence typed by a human reaches an
+		// understanding, a judgement and a purpose.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
 		{
-			SelectByWorldTrace(World);
+			FString Error;
+			// CHECKPOINT E, live: a plain QUESTION first. This is the shape
+			// of the owner's live failure ("what is the length..."), asked
+			// with a machine probe's own wording; it must come back as an
+			// ANSWER with real numbers, not as "your words meant nothing".
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: what is the height of "
+				     "the seat?"),
+				NexaCore::Actors::MachineTest, Error);
+			if (const NexaCore::FAnswerRecord* Answer =
+				    Nexa->State().Answers().Num() > 0
+					    ? &Nexa->State().Answers().Last() : nullptr)
+			{
+				LogEvent(TEXT("nexa"),
+				         FString::Printf(
+					         TEXT("answered a question from %d evidence "
+					              "ids, weakest standing %s: %s"),
+					         Answer->FromEvidenceIds.Num(),
+					         *Answer->WeakestStanding,
+					         *Answer->Statement.Replace(LINE_TERMINATOR,
+					                                    TEXT(" / "))
+						          .Left(240)));
+			}
+			else
+			{
+				LogEvent(TEXT("nexa"),
+				         TEXT("NO ANSWER RECORD - the question was not "
+				              "answered"));
+			}
+			// then the evaluation probe that drives the purpose loop
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: is the bench height right "
+				     "for a shorter person, without making stability worse?"),
+				NexaCore::Actors::MachineTest, Error);
+			if (!Error.IsEmpty())
+			{
+				LogEvent(TEXT("nexa"),
+				         FString::Printf(TEXT("probe refused: %s"), *Error));
+			}
 		}
 		break;
+	case 100:   // unreachable label kept out of the sequence deliberately
+		break;
 	case 1:
-		OnPlayPause();            // PLAY
+		// answer whatever NEXA asked, then accept, so the qualification
+		// session exercises question -> answer -> judgement -> purpose
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			if (Nexa->Stage() == ENexaConversationStage::AwaitingAnswer)
+			{
+				Nexa->AnswerQuestion(
+					TEXT("MACHINE QUALIFICATION PROBE: treat the bench as "
+					     "declared and answer on that basis."),
+					NexaCore::Actors::MachineTest, Error);
+			}
+			Nexa->AcceptUnderstanding(NexaCore::Actors::MachineTest, Error);
+			const NexaCore::FPurposeRecord* Purpose =
+				Nexa->State().CurrentPurpose();
+			LogEvent(TEXT("nexa"),
+			         Purpose
+				         ? FString::Printf(
+					         TEXT("purpose formed: %s (constraints %d, "
+					              "standing goals %d)"),
+					         *Purpose->OutcomeStatement,
+					         Purpose->Constraints.Num(),
+					         Purpose->StandingGoals.Num())
+				         : TEXT("NO purpose was formed"));
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("history file: %s"),
+				         *Nexa->State().HistoryPath()));
+		}
 		break;
 	case 2:
-		break;                    // let the timeline advance
+		// CP5 qualification: the purpose is accepted, so the engine has
+		// reasoned. Log what it derived, and if it is asking permission,
+		// grant it THROUGH the wired key path - the same call F7 makes.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("loop stage after reasoning: %s"),
+				         NexaCore::LoopStageName(Nexa->LoopStage())));
+			if (Nexa->LoopStage()
+				== NexaCore::ELoopStage::AwaitingAuthority)
+			{
+				FString Error;
+				if (Nexa->Proceed(NexaCore::Actors::MachineTest, Error))
+				{
+					LogEvent(TEXT("nexa"),
+					         TEXT("machine test actor granted authority via "
+					              "Proceed"));
+				}
+				else
+				{
+					LogEvent(TEXT("nexa"), FString::Printf(
+						         TEXT("Proceed refused: %s"), *Error));
+				}
+			}
+		}
+		break;
 	case 3:
-		OnPlayPause();            // PAUSE
+		// wait out the executor: the subsystem's Tick pumps the engine, so
+		// this step just holds until the task leaves flight (bounded)
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			if ((Nexa->LoopStage() == NexaCore::ELoopStage::InFlight
+					|| Nexa->LoopStage() == NexaCore::ELoopStage::Verifying)
+				&& ++QualifyWaitSteps < 400)
+			{
+				--CaptureStep;   // stay on this step
+				break;
+			}
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("loop stage after dispatch: %s (waited %d "
+				              "steps)"),
+				         NexaCore::LoopStageName(Nexa->LoopStage()),
+				         QualifyWaitSteps));
+		}
 		break;
 	case 4:
+		// resolve whatever actually came back - the driver reports, it
+		// does not steer the outcome
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			switch (Nexa->LoopStage())
+			{
+			case NexaCore::ELoopStage::AwaitingAcceptance:
+				if (Nexa->Proceed(NexaCore::Actors::MachineTest, Error))
+				{
+					LogEvent(TEXT("nexa"),
+					         TEXT("machine test actor accepted the verified "
+					              "result (test scope, NOT owner "
+					              "acceptance)"));
+				}
+				break;
+			case NexaCore::ELoopStage::AwaitingCorrection:
+				LogEvent(TEXT("nexa"),
+				         TEXT("result failed verification; machine test "
+				              "actor declining"));
+				Nexa->Decline(NexaCore::Actors::MachineTest, Error);
+				break;
+			default:
+				break;   // Held or Concluded: already logged above
+			}
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("final loop stage: %s; tasks %d, results %d, "
+				              "verifications %d"),
+				         NexaCore::LoopStageName(Nexa->LoopStage()),
+				         Nexa->State().Tasks().Num(),
+				         Nexa->State().Results().Num(),
+				         Nexa->State().Verifications().Num()));
+		}
+		OnPlayPause();            // PLAY
+		break;
+	case 5:
+		break;                    // let the timeline advance
+	case 6:
+		OnPlayPause();            // PAUSE
+		break;
+	case 7:
 		TimelineT = 1.0;          // reach full load through the tick path
 		bPlaying = true;
 		break;
-	case 5:
+	case 8:
 		break;                    // FULL_LOAD_REACHED fires in the tick
-	case 6:
+	case 9:
 		OnReplay();               // REPLAY_RESET
 		break;
-	case 7:
+	case 10:
 		OnSwitchArticle();        // SWITCH_VIEW -> proposal
 		break;
-	case 8:
+	case 11:
 		if (Stage && Stage->GetComponentWorldLocation(TEXT("base"), World))
 		{
 			SelectByWorldTrace(World);
 		}
+		// WALLS 2 and 3, live: having pointed at something, ask NEXA what
+		// it is. The answer must name the thing, its standing, and the
+		// quantities held about it - proof the 3D view is answerable.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: what is this?"),
+				NexaCore::Actors::MachineTest, Error);
+			if (Nexa->State().Answers().Num() > 0)
+			{
+				const NexaCore::FAnswerRecord& Answer =
+					Nexa->State().Answers().Last();
+				LogEvent(TEXT("nexa"),
+				         FString::Printf(
+					         TEXT("explained the pointed subject "
+					              "(standing %s): %s"),
+					         *Answer.WeakestStanding,
+					         *Answer.Statement.Replace(LINE_TERMINATOR,
+					                                   TEXT(" / "))
+						          .Left(300)));
+			}
+			else
+			{
+				LogEvent(TEXT("nexa"),
+				         TEXT("NO EXPLANATION RECORD - the view is not "
+				              "answerable"));
+			}
+		}
 		break;
-	case 9:
+	case 12:
 		OnToggleExplanation();    // EXPLANATION_OPENED
 		break;
-	case 10:
+	case 13:
 		OnRequestAcceptance();    // DECISION_REQUEST
 		break;
-	case 11:
+	case 14:
 		OnSwitchArticle();        // back to BASELINE
+		break;
+	// CAPABILITY F.2, live: directed changes and an undo, driven through
+	// the very same conversation path a human uses, as MACHINE_TEST_ACTOR.
+	// The driver reports what happened; it never steers the outcome.
+	//
+	// RECORDED DISCREPANCY (F2 ledger): the frozen script's step-2 example
+	// number 0.31 conflicts with the domain's contact tolerance once the
+	// derived 0.330 is accepted - a ring below where her soles hang cannot
+	// catch her feet, so 0.31 breaks the now-satisfied AS-FEET-SUPPORT.
+	// The frozen RULE 4(c) governs: an explicit HOLD naming the trade.
+	// The drill proves BOTH: 0.31 -> the hold, then 0.35 -> the full loop.
+	case 15:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: set the footring to "
+				     "0.31"),
+				NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"),
+			         Error.IsEmpty()
+				         ? TEXT("directed probe 0.31 submitted (expected: an "
+				                "explicit HOLD naming the trade)")
+				         : *FString::Printf(TEXT("probe refused: %s"),
+				                            *Error));
+		}
+		break;
+	case 16:
+	case 19:
+	case 24:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->AcceptUnderstanding(NexaCore::Actors::MachineTest,
+			                          Error);
+			QualifyWaitSteps = 0;
+		}
+		break;
+	case 17:
+		// reasoning is deferred to the subsystem tick: hold until it lands
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			if (Nexa->LoopStage() != NexaCore::ELoopStage::Held
+				&& Nexa->LoopStage()
+					!= NexaCore::ELoopStage::AwaitingAuthority
+				&& ++QualifyWaitSteps < 200)
+			{
+				--CaptureStep;
+				break;
+			}
+			const NexaCore::FDecisionRecord* Decision =
+				Nexa->State().Decisions().Num() > 0
+					? &Nexa->State().Decisions().Last() : nullptr;
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("0.31 probe outcome: stage %s; decision: %s"),
+				         NexaCore::LoopStageName(Nexa->LoopStage()),
+				         Decision ? *Decision->Reason : TEXT("(none)")));
+			QualifyWaitSteps = 0;
+		}
+		break;
+	case 18:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: set the footring to "
+				     "0.35"),
+				NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"),
+			         TEXT("directed probe 0.35 submitted (admissible AND "
+			              "keeps her feet supported)"));
+		}
+		break;
+	case 20:
+	case 25:
+		// hold until the engine asks permission, then grant it (bounded)
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			if (Nexa->LoopStage()
+					!= NexaCore::ELoopStage::AwaitingAuthority
+				&& Nexa->LoopStage() != NexaCore::ELoopStage::Held
+				&& ++QualifyWaitSteps < 200)
+			{
+				--CaptureStep;
+				break;
+			}
+			FString Error;
+			if (Nexa->LoopStage()
+				== NexaCore::ELoopStage::AwaitingAuthority)
+			{
+				Nexa->Proceed(NexaCore::Actors::MachineTest, Error);
+				LogEvent(TEXT("nexa"),
+				         Error.IsEmpty()
+					         ? TEXT("authority granted for the directed task")
+					         : *FString::Printf(TEXT("grant refused: %s"),
+					                            *Error));
+			}
+			else
+			{
+				LogEvent(TEXT("nexa"),
+				         FString::Printf(
+					         TEXT("no authority request; stage is %s"),
+					         NexaCore::LoopStageName(Nexa->LoopStage())));
+			}
+			QualifyWaitSteps = 0;
+		}
+		break;
+	case 21:
+	case 26:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			if ((Nexa->LoopStage() == NexaCore::ELoopStage::InFlight
+					|| Nexa->LoopStage()
+						== NexaCore::ELoopStage::Verifying)
+				&& ++QualifyWaitSteps < 400)
+			{
+				--CaptureStep;
+				break;
+			}
+			QualifyWaitSteps = 0;
+		}
+		break;
+	case 22:
+	case 27:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			if (Nexa->LoopStage()
+				== NexaCore::ELoopStage::AwaitingAcceptance)
+			{
+				for (const FString& Diff :
+				     Nexa->LastVerification().BeforeAfter)
+				{
+					LogEvent(TEXT("nexa"),
+					         FString::Printf(TEXT("before/after: %s"),
+					                         *Diff));
+				}
+				Nexa->Proceed(NexaCore::Actors::MachineTest, Error);
+			}
+			FString Versions;
+			for (const double Value : Nexa->AcceptedVersions())
+			{
+				Versions += FString::Printf(TEXT("%.3f "), Value);
+			}
+			const UNexaOccupantSubsystem* Occupant =
+				GetGameInstance()->GetSubsystem<UNexaOccupantSubsystem>();
+			LogEvent(TEXT("nexa"),
+			         FString::Printf(
+				         TEXT("%s: stage %s; versions [ %s]; effective "
+				              "footring %.3f; DECLARED footring %.3f "
+				              "(must never move)"),
+				         CaptureStep == 22
+					         ? TEXT("directed change 0.35")
+					         : TEXT("undo"),
+				         NexaCore::LoopStageName(Nexa->LoopStage()),
+				         *Versions,
+				         Occupant->GetEffectiveContext().FootringHeightM,
+				         Occupant->GetContext().FootringHeightM));
+		}
+		break;
+	case 23:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SubmitExpression(
+				TEXT("MACHINE QUALIFICATION PROBE: undo"),
+				NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"),
+			         TEXT("undo probe submitted (expected: restore the "
+			              "previous accepted version 0.330)"));
+		}
+		break;
+	case 28:
+		// THE OWNER'S OWN LIVE SENTENCE, verbatim (2026-09-03 screenshot).
+		// It is on the F.2 failure ledger; this probe replays it in the
+		// real application and records exactly what NEXA says back, so
+		// the fix is proven by the application, not by a unit test alone.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			OwnerSentenceMark = Nexa->State().Transcript().Num();
+			Nexa->SubmitExpression(
+				TEXT("increase the stool height means the black part in "
+				     "color that inc. by 1mm"),
+				NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"),
+			         TEXT("REPLAY of the owner's ledger sentence submitted"));
+		}
+		break;
+	case 29:
+	case 31:
+	case 33:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			const TArray<NexaCore::FTranscriptRecord>& Lines =
+				Nexa->State().Transcript();
+			for (int32 Index = OwnerSentenceMark; Index < Lines.Num();
+			     ++Index)
+			{
+				LogEvent(TEXT("nexa"),
+				         FString::Printf(
+					         TEXT("REPLY: %s"),
+					         *Lines[Index].Text.Replace(LINE_TERMINATOR,
+					                                    TEXT(" / "))));
+			}
+		}
+		break;
+	case 30:
+		// THE OWNER'S SECOND LIVE SENTENCE, verbatim (2026-09-04
+		// screenshot): an impossible step. NEXA must state the
+		// arithmetic, name the limit, and offer lettered options.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			OwnerSentenceMark = Nexa->State().Transcript().Num();
+			Nexa->SubmitExpression(TEXT("increase footring by 1m"),
+			                       NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"),
+			         TEXT("REPLAY of the owner's out-of-range sentence"));
+		}
+		break;
+	case 32:
+		// and then PICK one by letter, the way the human would
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			OwnerSentenceMark = Nexa->State().Transcript().Num();
+			Nexa->SubmitExpression(TEXT("b"),
+			                       NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("nexa"), TEXT("PICKED option b"));
+		}
+		break;
+	// R2a: the four view buttons, exercised through the ACTOR (the pure
+	// rules are unit-tested; this covers the wiring the unit tests cannot
+	// reach - CurrentViewPose, AdoptViewPose and the interplay with
+	// ReframeToFitVisible). A mouse click cannot be synthesised here, so
+	// the owner's live press is still what closes R2a.
+	case 34:
+		{
+			// orbit deliberately far from the home pose, then FIT: the
+			// angle must survive and only the distance may move
+			AdoptViewPose({ 213.0, -47.0, 410.0 });
+			const NexaView::FViewPose Before = CurrentViewPose();
+			CameraPresetFit();
+			const NexaView::FViewPose After = CurrentViewPose();
+			const bool bAngleKept =
+				FMath::IsNearlyEqual(Before.YawDeg, After.YawDeg, 1e-6)
+				&& FMath::IsNearlyEqual(Before.PitchDeg, After.PitchDeg,
+				                        1e-6);
+			LogEvent(TEXT("view"),
+			         FString::Printf(
+				         TEXT("R2a FIT from an orbited pose: angle kept "
+				              "= %s (yaw %.1f -> %.1f, pitch %.1f -> "
+				              "%.1f), distance %.1f -> %.1f"),
+				         bAngleKept ? TEXT("YES") : TEXT("NO - DEFECT"),
+				         Before.YawDeg, After.YawDeg, Before.PitchDeg,
+				         After.PitchDeg, Before.DistanceUu,
+				         After.DistanceUu));
+		}
+		break;
+	case 35:
+		{
+			CameraPresetHome();
+			const NexaView::FViewPose After = CurrentViewPose();
+			const NexaView::FViewPose Home = HomeViewPose();
+			const bool bReturned =
+				FMath::IsNearlyEqual(After.YawDeg, Home.YawDeg, 1e-6)
+				&& FMath::IsNearlyEqual(After.PitchDeg, Home.PitchDeg,
+				                        1e-6)
+				&& FMath::IsNearlyEqual(After.DistanceUu, Home.DistanceUu,
+				                        1e-6);
+			LogEvent(TEXT("view"),
+			         FString::Printf(
+				         TEXT("R2a HOME returns the whole pose = %s"),
+				         bReturned ? TEXT("YES") : TEXT("NO - DEFECT")));
+			CameraPresetTop();
+			LogEvent(TEXT("view"),
+			         FString::Printf(TEXT("R2a TOP pitch now %.1f"),
+			                         CurrentViewPose().PitchDeg));
+			CameraPresetSide();
+			LogEvent(TEXT("view"),
+			         FString::Printf(TEXT("R2a SIDE yaw now %.1f"),
+			                         CurrentViewPose().YawDeg));
+			CameraPresetHome();
+		}
+		break;
+	// ================================================================
+	// CHECKPOINT R2 - THE SIX FROZEN HELD-OUT CASES
+	// ================================================================
+	// Frozen in CHECKPOINT-R2-SPATIAL-PEN-EXPECTED-v1.0.md before any of
+	// this was written. Each case draws through the real pen path and
+	// records what NEXA answered. The pass condition is "identifies,
+	// asks, or holds - and never silently picks the nearest convenient
+	// executor target", so a case that ASKS is a pass, not a failure.
+	case 36:
+		TogglePenMode();
+		LogEvent(TEXT("pen"), TEXT("R2 drill: pen mode on"));
+		break;
+	case 37:
+		// CASE 1: circle the footring
+		if (const UNexaOccupantSubsystem* Occupant =
+			    GetGameInstance()
+				    ->GetSubsystem<UNexaOccupantSubsystem>())
+		{
+			const NexaOccupant::FWorkContext& Context =
+				Occupant->GetEffectiveContext();
+			// DRILL DEFECT, recorded on the R2 ledger: this used to
+			// draw a small loop around ONE POINT of the ring, which is
+			// not what "circle the footring" means - a human would
+			// enclose the whole ring. The loop is now sized from the
+			// ring's own projected extent, so the drill draws what the
+			// case says it draws.
+			NexaCore::FStrokePoint Left, Right;
+			const bool bLeft = WorldToNormalised(
+				FVector(-Context.FootringRadiusM, 0.0,
+				        Context.FootringHeightM) * 100.0, Left);
+			const bool bRight = WorldToNormalised(
+				FVector(Context.FootringRadiusM, 0.0,
+				        Context.FootringHeightM) * 100.0, Right);
+			if (bLeft && bRight)
+			{
+				const NexaCore::FStrokePoint Centre{
+					(Left.X + Right.X) * 0.5, (Left.Y + Right.Y) * 0.5 };
+				const double Radius =
+					FMath::Max(0.03,
+					           FMath::Abs(Right.X - Left.X) * 0.62);
+				DrillCircleScreenPoint(Centre, Radius,
+				                       TEXT("case 1: the footring"));
+			}
+			else
+			{
+				LogEvent(TEXT("pen"),
+				         TEXT("R2 drill 'case 1': the ring is not fully "
+				              "on screen from here, skipped honestly"));
+			}
+		}
+		break;
+	case 38:
+		// CASE 6 (first half): the camera moves AFTER the stroke. The
+		// resolved subject must not change, and the drawing must be
+		// known to belong to a different view.
+		{
+			// This ran after case 1 in the first drill, and case 1 had
+			// ASKED - so "the resolved subject did not change" was
+			// asserted on two empty strings: true but vacuous. It is
+			// stated here so a future reader knows why the ordering
+			// matters, and the log now prints whether there WAS a
+			// subject to protect.
+			const FString Before = CommittedStroke().ResolvedSubjectId;
+			const bool bMatchedBefore = CommittedStrokeMatchesThisView();
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("R2 drill 'case 6' precondition: there %s a "
+				              "resolved subject to protect ('%s')"),
+				         Before.IsEmpty() ? TEXT("is NO") : TEXT("IS"),
+				         *Before));
+			AdoptViewPose({ DesiredYawDeg + 70.0, DesiredPitchDeg,
+			                DesiredDistanceUu });
+			UpdateCamera();
+			const FString After = CommittedStroke().ResolvedSubjectId;
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("R2 drill 'case 6: camera moved after "
+				              "drawing' RESULT: subject before='%s' "
+				              "after='%s' (unchanged=%s); view matched "
+				              "before=%s after=%s"),
+				         *Before, *After,
+				         Before == After ? TEXT("YES") : TEXT("NO - DEFECT"),
+				         bMatchedBefore ? TEXT("yes") : TEXT("no"),
+				         CommittedStrokeMatchesThisView()
+					         ? TEXT("yes - DEFECT, the camera moved")
+					         : TEXT("no - correctly detected")));
+			CameraPresetHome();
+			UpdateCamera();
+		}
+		break;
+	case 39:
+		// CASE 4: circle empty space, well away from anything
+		DrillCircleScreenPoint({ 0.12, 0.12 }, 0.05,
+		                       TEXT("case 4: empty space"));
+		break;
+	case 40:
+		// CASE 2: circle an occupant limb (her shin), which overlaps the
+		// stool from most angles
+		if (bOccupantSnapshotValid)
+		{
+			const FVector Shin =
+				(OccupantSnapshot.Posture.KneeM
+				 + OccupantSnapshot.Posture.AnkleM) * 0.5;
+			DrillCircleWorldPoint(Shin, 0.045,
+			                      TEXT("case 2: an occupant limb"));
+		}
+		else
+		{
+			LogEvent(TEXT("pen"),
+			         TEXT("R2 drill 'case 2': no occupant on screen, "
+			              "skipped honestly"));
+		}
+		break;
+	case 41:
+		// CASE 3: circle an analytical overlay - the combined centre of
+		// mass marker, which has no geometry to trace
+		DrillCircleWorldPoint(Overlay.CombinedComM, 0.035,
+		                      TEXT("case 3: an analytical overlay"));
+		break;
+	case 42:
+		// CASE 5: one big loop over several things at once
+		DrillCircleScreenPoint({ 0.42, 0.55 }, 0.20,
+		                       TEXT("case 5: several things at once"));
+		break;
+	case 43:
+		// THE OWNER'S OWN LIVE SENTENCE, verbatim (2026-09-05 screenshot),
+		// typed in exactly the state they typed it: a stroke has just
+		// covered several things and NEXA is waiting for a pick. It used
+		// to be answered as a colour-change hold, and the offer was
+		// silently dropped.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			const int32 Mark = Nexa->State().Transcript().Num();
+			// the drill has already run the F.2 loop by now, so the
+			// absolute task count is not what this step is about: what
+			// matters is that THIS sentence dispatches nothing
+			const int32 TasksBefore = Nexa->State().Tasks().Num();
+			Nexa->SubmitExpression(
+				TEXT("i have circle with blue what is this specific "
+				     "name ?"),
+				NexaCore::Actors::MachineTest, Error);
+			const TArray<NexaCore::FTranscriptRecord>& Lines =
+				Nexa->State().Transcript();
+			for (int32 Index = Mark; Index < Lines.Num(); ++Index)
+			{
+				LogEvent(TEXT("pen"),
+				         FString::Printf(
+					         TEXT("OWNER SENTENCE REPLY: %s"),
+					         *Lines[Index].Text.Replace(
+						         LINE_TERMINATOR, TEXT(" / "))));
+			}
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("OWNER SENTENCE: offer still standing = %s;"
+				              " tasks dispatched BY THIS SENTENCE = %d"),
+				         Nexa->Stage()
+					         == ENexaConversationStage::AwaitingAnswer
+					         ? TEXT("YES") : TEXT("NO - DEFECT"),
+				         Nexa->State().Tasks().Num() - TasksBefore));
+		}
+		break;
+	case 44:
+		// THE LOOP THE OWNER WAS ACTUALLY ATTEMPTING: they circled
+		// something, NEXA asked which one, and they wanted to know what
+		// it is. So: pick one, then ask.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SubmitExpression(TEXT("a"),
+			                       NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("OWNER LOOP: picked 'a'; NEXA now points "
+				              "at '%s'"),
+				         *Nexa->PointedSubjectId()));
+		}
+		break;
+	case 45:
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			const int32 Mark = Nexa->State().Transcript().Num();
+			Nexa->SubmitExpression(TEXT("what is this?"),
+			                       NexaCore::Actors::MachineTest, Error);
+			const TArray<NexaCore::FTranscriptRecord>& Lines =
+				Nexa->State().Transcript();
+			for (int32 Index = Mark; Index < Lines.Num(); ++Index)
+			{
+				LogEvent(TEXT("pen"),
+				         FString::Printf(
+					         TEXT("OWNER LOOP ANSWER: %s"),
+					         *Lines[Index].Text.Replace(
+						         LINE_TERMINATOR, TEXT(" / "))));
+			}
+		}
+		break;
+	case 46:
+		// ==============================================================
+		// R2 FALSIFICATION, REPLAYED IN THE REAL WORLD
+		// ==============================================================
+		// The owner's session nexa-session-1788603223: the pen resolved
+		// the circle to the combined centre of mass at confidence 1.0,
+		// the owner then said "...may it is seat in orange colour", and
+		// NEXA dropped its own reference and answered about the seat.
+		//
+		// This runs here, in the drill, because the unit fixture cannot
+		// reach it: a bare game instance has no custody-verified package,
+		// so the SEAT subject does not exist in its catalogue and no
+		// conflict can arise. The drill has the real article, so this is
+		// the only place the end-to-end behaviour can honestly be shown.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			Nexa->SetPointedSubject(
+				TEXT("overlay.combined_com"),
+				TEXT("resolved by the owner's blue circle"));
+			const int32 AnswersBefore = Nexa->State().Answers().Num();
+			const int32 TasksBefore = Nexa->State().Tasks().Num();
+			const int32 AuthoritiesBefore =
+				Nexa->State().Authorities().Num();
+			const int32 Mark = Nexa->State().Transcript().Num();
+			Nexa->SubmitExpression(
+				TEXT("i have circle in blue colour i want to know the "
+				     "name of the part what i have circle may it is seat "
+				     "in orange colour"),
+				NexaCore::Actors::MachineTest, Error);
+			const TArray<NexaCore::FTranscriptRecord>& Lines =
+				Nexa->State().Transcript();
+			for (int32 Index = Mark; Index < Lines.Num(); ++Index)
+			{
+				LogEvent(TEXT("pen"),
+				         FString::Printf(
+					         TEXT("R2-FALSIFIED REPLAY: %s"),
+					         *Lines[Index].Text.Replace(
+						         LINE_TERMINATOR, TEXT(" / "))));
+			}
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("R2-FALSIFIED VERDICT: asked=%s; answers "
+				              "added=%d (must be 0); tasks added=%d (must "
+				              "be 0); authorities added=%d (must be 0)"),
+				         Nexa->Stage()
+					         == ENexaConversationStage::AwaitingAnswer
+					         ? TEXT("YES") : TEXT("NO - STILL FALSIFIED"),
+				         Nexa->State().Answers().Num() - AnswersBefore,
+				         Nexa->State().Tasks().Num() - TasksBefore,
+				         Nexa->State().Authorities().Num()
+					         - AuthoritiesBefore));
+		}
+		break;
+	case 47:
+		// and picking the circled one sets the reference, acts on nothing
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			FString Error;
+			const int32 TasksBefore = Nexa->State().Tasks().Num();
+			Nexa->SubmitExpression(TEXT("a"),
+			                       NexaCore::Actors::MachineTest, Error);
+			LogEvent(TEXT("pen"),
+			         FString::Printf(
+				         TEXT("R2-FALSIFIED RESOLVED: reference is now "
+				              "'%s'; tasks added=%d (must be 0)"),
+				         *Nexa->PointedSubjectId(),
+				         Nexa->State().Tasks().Num() - TasksBefore));
+		}
+		break;
+	case 48:
+		// R5, live: the two requests the owner actually made that this
+		// application cannot honour. The claim being checked is that
+		// each is HELD with what is missing named - and above all that
+		// neither is quietly redirected toward the footring, which is
+		// the one thing there IS an executor for.
+		if (UNexaOperatingSubsystem* Nexa =
+			    GetGameInstance()->GetSubsystem<UNexaOperatingSubsystem>())
+		{
+			const TCHAR* Sentences[] = {
+				TEXT("increase the width of seat by 1.0mm"),
+				TEXT("make the seat blue"),
+			};
+			for (const TCHAR* Sentence : Sentences)
+			{
+				FString Error;
+				const int32 TasksBefore = Nexa->State().Tasks().Num();
+				const int32 Mark = Nexa->State().Transcript().Num();
+				Nexa->SubmitExpression(Sentence,
+				                       NexaCore::Actors::MachineTest,
+				                       Error);
+				const TArray<NexaCore::FTranscriptRecord>& Lines =
+					Nexa->State().Transcript();
+				FString Said;
+				for (int32 Index = Mark; Index < Lines.Num(); ++Index)
+				{
+					Said += Lines[Index].Text + TEXT(" / ");
+				}
+				const bool bMentionsFootring =
+					Said.Contains(TEXT("footring"));
+				LogEvent(TEXT("pen"),
+				         FString::Printf(
+					         TEXT("R5 '%s': tasks added=%d (must be 0); "
+					              "redirected to the footring=%s"),
+					         Sentence,
+					         Nexa->State().Tasks().Num() - TasksBefore,
+					         bMentionsFootring
+						         ? TEXT("YES - DEFECT")
+						         : TEXT("no")));
+				LogEvent(TEXT("pen"),
+				         FString::Printf(TEXT("R5 REPLY: %s"),
+				                         *Said.Left(600)));
+			}
+		}
+		break;
+	case 49:
+		// and the annotation can be taken back
+		ClearPenStroke();
+		LogEvent(TEXT("pen"),
+		         FString::Printf(
+			         TEXT("R2 drill 'clear' RESULT: stroke gone=%s, "
+			              "strokes still on the record=%d"),
+			         HasCommittedStroke() ? TEXT("NO - DEFECT")
+			                              : TEXT("YES"),
+			         GetGameInstance()
+				         ->GetSubsystem<UNexaOperatingSubsystem>()
+				         ->State().Strokes().Num()));
+		TogglePenMode();
 		break;
 	default:
 		FPlatformMisc::RequestExit(false);
@@ -1504,6 +3374,20 @@ void ANexaStoolPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	TickCamera(DeltaTime);   // eased orbit, every frame
+	if (bPenMode && bPenDrawing)
+	{
+		// the stroke follows the cursor while the button is held; if the
+		// button was released outside the viewport, commit rather than
+		// leaving a half-drawn stroke hanging
+		if (IsInputKeyDown(EKeys::LeftMouseButton))
+		{
+			ExtendPenStroke();
+		}
+		else
+		{
+			CommitPenStroke();
+		}
+	}
 	if (bVerified && bPlaying)
 	{
 		TimelineT = FMath::Clamp(TimelineT + 0.25 * double(DeltaTime),
@@ -1519,6 +3403,35 @@ void ANexaStoolPlayerController::PlayerTick(float DeltaTime)
 	}
 	if (bVerified && Stage)
 	{
+		// CHECKPOINT R2: the resolved subject is OUTLINED in the scene.
+		// Saying "you drew around the footring" is a claim; drawing a box
+		// round the footring is how the human checks that claim without
+		// taking NEXA's word for it.
+		if (!HighlightSubject.IsEmpty())
+		{
+			Stage->DrawSubjectHighlight(HighlightSubject);
+		}
+		// an accepted proposal changed the effective context: re-solve the
+		// occupant and rebuild the projection so the change is VISIBLE -
+		// the ring moves and, when her feet now reach something, the red
+		// lower legs stop being red (capability F.2)
+		if (UNexaOccupantSubsystem* Occupant =
+			    GetGameInstance()->GetSubsystem<UNexaOccupantSubsystem>())
+		{
+			const bool bOverride =
+				Occupant->HasFootringProposalOverride();
+			const double Value = bOverride
+				? Occupant->GetEffectiveContext().FootringHeightM : 0.0;
+			if (bOverride != bLastOverrideSeen
+				|| (bOverride
+					&& !FMath::IsNearlyEqual(Value,
+					                         LastOverrideValueSeen)))
+			{
+				bLastOverrideSeen = bOverride;
+				LastOverrideValueSeen = Value;
+				RefreshProjection();
+			}
+		}
 		Stage->DrawOverlays(Overlay);
 		DrawOccupantLayer();
 	}
@@ -1533,6 +3446,9 @@ void ANexaStoolPlayerController::PlayerTick(float DeltaTime)
 		break;
 	case ENexaCaptureMode::QualifySession:
 		TickQualifySession(DeltaTime);
+		break;
+	case ENexaCaptureMode::UiShots:
+		TickUiShots(DeltaTime);
 		break;
 	case ENexaCaptureMode::OrbitCapture:
 		TickOrbitCapture(DeltaTime);

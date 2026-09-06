@@ -706,6 +706,85 @@ void ANexaStoolStage::BuildPresentationShell(
 	       FVector(0.0, 0.0, ArcZUu), LastPoint, 0.75, Chrome);
 }
 
+bool ANexaStoolStage::WorldBoundsForSubject(const FString& SubjectId,
+                                            FBox& OutBounds) const
+{
+	// The union of the visible geometry carrying this subject id. Used to
+	// work out how much OF THAT THING a stroke enclosed - which cannot be
+	// answered by counting samples inside the stroke alone.
+	bool bFound = false;
+	FBox Combined(ForceInit);
+	for (const UActorComponent* Component : GetComponents())
+	{
+		const UPrimitiveComponent* Primitive =
+			Cast<const UPrimitiveComponent>(Component);
+		if (!Primitive || Primitive->ComponentTags.Num() == 0
+			|| !Primitive->IsVisible())
+		{
+			continue;
+		}
+		if (Primitive->ComponentTags[0].ToString() != SubjectId)
+		{
+			continue;
+		}
+		Combined += Primitive->Bounds.GetBox();
+		bFound = true;
+	}
+	if (bFound)
+	{
+		OutBounds = Combined;
+	}
+	return bFound;
+}
+
+void ANexaStoolStage::DrawSubjectHighlight(const FString& SubjectId) const
+{
+	// CHECKPOINT R2. NEXA saying "you drew around the footring" is a
+	// claim about its own reading. Drawing a box around the footring is
+	// how the human checks that claim instead of taking NEXA's word for
+	// it - and if the box lands on the wrong thing, they can see the
+	// mistake immediately and correct it.
+	//
+	// Every candidate source is drawn the same way: the world bounds of
+	// whatever carries that subject id. Nothing is invented - if no
+	// component and no declared drawing carries the id, nothing is
+	// drawn, which is itself honest.
+	UWorld* World = GetWorld();
+	if (!World || SubjectId.IsEmpty())
+	{
+		return;
+	}
+	const FColor HighlightColour(60, 220, 255);
+	constexpr float Thickness = 2.0f;
+	bool bDrewSomething = false;
+	FBox Combined(ForceInit);
+	for (const UActorComponent* Component : GetComponents())
+	{
+		const UPrimitiveComponent* Primitive =
+			Cast<const UPrimitiveComponent>(Component);
+		if (!Primitive || Primitive->ComponentTags.Num() == 0)
+		{
+			continue;
+		}
+		if (Primitive->ComponentTags[0].ToString() != SubjectId)
+		{
+			continue;
+		}
+		if (!Primitive->IsVisible())
+		{
+			continue;
+		}
+		Combined += Primitive->Bounds.GetBox();
+		bDrewSomething = true;
+	}
+	if (bDrewSomething)
+	{
+		DrawDebugBox(World, Combined.GetCenter(), Combined.GetExtent(),
+		             HighlightColour, false, -1.0f, SDPG_Foreground,
+		             Thickness);
+	}
+}
+
 FString ANexaStoolStage::SubjectIdForComponent(
 	const UPrimitiveComponent* Component) const
 {
@@ -776,6 +855,32 @@ namespace
 	constexpr int32 OccupantPieceCount = int32(EOccupantPiece::Count);
 
 	int32 Index(EOccupantPiece Piece) { return int32(Piece); }
+
+	// Which catalogued SUBJECT each piece belongs to. The three ids are
+	// the subject catalogue's own - occupant, occupant.legs and
+	// occupant.arms - so a limb the human circles resolves to something
+	// NEXA already holds evidence about, rather than to a mesh name.
+	FString OccupantSubjectIdForPiece(EOccupantPiece Piece)
+	{
+		switch (Piece)
+		{
+		case EOccupantPiece::LeftShin:
+		case EOccupantPiece::RightShin:
+		case EOccupantPiece::LeftFoot:
+		case EOccupantPiece::RightFoot:
+			// the lower legs and feet: the part that is drawn RED when
+			// her feet reach nothing, which is the whole point of the
+			// footring conversation
+			return TEXT("occupant.legs");
+		case EOccupantPiece::ReachUpperArm:
+		case EOccupantPiece::ReachForearm:
+		case EOccupantPiece::RestUpperArm:
+		case EOccupantPiece::RestForearm:
+			return TEXT("occupant.arms");
+		default:
+			return TEXT("occupant");
+		}
+	}
 }
 
 void ANexaStoolStage::EnsureOccupantMeshes()
@@ -802,12 +907,31 @@ void ANexaStoolStage::EnsureOccupantMeshes()
 			*FString::Printf(TEXT("Occupant_Piece_%02d"), Piece));
 		Component->SetStaticMesh(bIsHead ? Sphere : Cylinder);
 		Component->SetupAttachment(Root);
-		// tags that match NO stool component name, so the render check's
-		// per-component hiding and the click selection can never pick these
+		// CHECKPOINT R2. These pieces used to carry only the tag
+		// "occupant" and NO collision, with the note "never clickable:
+		// selection must keep resolving to stool records". That was the
+		// honest limitation F.1 recorded - and it is exactly what made
+		// the owner's held-out case 2 (circle a limb overlapping the
+		// stool) impossible to answer. A person you cannot point at is
+		// not a person the system can reason about with you.
+		//
+		// So each piece now carries the SUBJECT ID it belongs to as its
+		// first tag - which is what SubjectIdForComponent reads - and
+		// answers Visibility traces. The ids are the catalogue's own
+		// (occupant, occupant.legs, occupant.arms), so a resolved limb
+		// lands on a subject NEXA already holds evidence for.
+		//
+		// The render check's per-component hiding works off the STOOL
+		// component names, and none of these ids collide with one, so
+		// that measurement is unaffected.
+		Component->ComponentTags.Add(FName(
+			*OccupantSubjectIdForPiece(EOccupantPiece(Piece))));
 		Component->ComponentTags.Add(TEXT("occupant"));
 		Component->ComponentTags.Add(TEXT("occupant_presentation"));
-		// never clickable: selection must keep resolving to stool records
-		Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Component->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		Component->SetCollisionResponseToAllChannels(ECR_Ignore);
+		Component->SetCollisionResponseToChannel(ECC_Visibility,
+		                                         ECR_Block);
 		// no shadows: seventeen extra shadow casters on this machine's
 		// integrated GPU is a real risk to the frozen MINIMUM frame-rate
 		// rule, and a shadow adds nothing this application has to prove
@@ -1105,6 +1229,39 @@ void ANexaStoolStage::DrawStabilityRose(
 		        RoseZUu + 1.0),
 		12.0f, NexaProjection::WeakestDirectionColor, false, -1.0f, Depth,
 		2.4f);
+}
+
+void ANexaStoolStage::DrawProposedFootring(double HeightM,
+                                           double RadiusM) const
+{
+	UWorld* World = GetWorld();
+	if (!World || !(RadiusM > 0.0))
+	{
+		return;
+	}
+	// dashed like the declared ring (it is still not verified geometry),
+	// but in the PROPOSED colour and phase-shifted so the two rings stay
+	// tellable apart when they overlap
+	constexpr int32 Dashes = 12;
+	for (int32 Index = 0; Index < Dashes; ++Index)
+	{
+		if (Index % 2 == 0)
+		{
+			continue;   // opposite phase to the declared ring
+		}
+		const double A = (Index / double(Dashes)) * 2.0 * UE_DOUBLE_PI;
+		const double B = ((Index + 1) / double(Dashes)) * 2.0 * UE_DOUBLE_PI;
+		DrawDebugLine(
+			World,
+			FVector(FMath::Cos(A) * RadiusM * MetresToUu,
+			        FMath::Sin(A) * RadiusM * MetresToUu,
+			        HeightM * MetresToUu),
+			FVector(FMath::Cos(B) * RadiusM * MetresToUu,
+			        FMath::Sin(B) * RadiusM * MetresToUu,
+			        HeightM * MetresToUu),
+			NexaProjection::ProposedChangeColor, false, -1.0f,
+			SDPG_Foreground, 2.2f);
+	}
 }
 
 void ANexaStoolStage::DrawDeclaredFootring(double HeightM,

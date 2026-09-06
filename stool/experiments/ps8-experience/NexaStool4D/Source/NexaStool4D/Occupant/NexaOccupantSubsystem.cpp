@@ -17,6 +17,7 @@ void UNexaOccupantSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		Dataset = NexaOccupant::FAnthropometryDataset();
 	}
 	LoadDeclaredContext();
+	RebuildEffectiveContext();
 }
 
 void UNexaOccupantSubsystem::Deinitialize()
@@ -144,6 +145,32 @@ void UNexaOccupantSubsystem::CyclePosture(int32 Delta)
 	CurrentPosture = Postures[Index];
 }
 
+void UNexaOccupantSubsystem::RebuildEffectiveContext()
+{
+	EffectiveContext = Context;
+	if (bFootringOverride)
+	{
+		EffectiveContext.FootringHeightM = FootringOverrideM;
+	}
+	// any cached sweep was computed against the previous effective
+	// context; it is stale by definition
+	InvalidateSweep();
+}
+
+void UNexaOccupantSubsystem::SetFootringProposalOverride(double HeightM)
+{
+	bFootringOverride = true;
+	FootringOverrideM = HeightM;
+	RebuildEffectiveContext();
+}
+
+void UNexaOccupantSubsystem::ClearFootringProposalOverride()
+{
+	bFootringOverride = false;
+	FootringOverrideM = 0.0;
+	RebuildEffectiveContext();
+}
+
 FNexaOccupantSnapshot UNexaOccupantSubsystem::Evaluate(
 	const NexaDomain::FArticleRecord& Article) const
 {
@@ -189,20 +216,20 @@ FNexaOccupantSnapshot UNexaOccupantSubsystem::Evaluate(
 	}
 
 	Snapshot.Posture = NexaOccupant::SolvePosture(
-		CurrentPosture, Snapshot.Body, Seat, Context);
+		CurrentPosture, Snapshot.Body, Seat, EffectiveContext);
 	if (!Snapshot.Posture.bSolved)
 	{
 		Snapshot.UnavailableReason = Snapshot.Posture.RefusalReason;
 		return Snapshot;
 	}
 	Snapshot.Fit = NexaOccupant::EvaluateFit(Snapshot.Posture, Snapshot.Body,
-	                                         Seat, Context);
+	                                         Seat, EffectiveContext);
 	Snapshot.Pressure = NexaOccupant::ComputeSeatPressure(
 		Snapshot.Posture, Snapshot.Body, Seat, Article.Gravity);
 
 	TArray<FString> Refusals;
 	Snapshot.LoadCases = NexaLoadCases::BuildAllLoadCases(
-		Dataset, Seat, Context, Article, Refusals);
+		Dataset, Seat, EffectiveContext, Article, Refusals);
 	for (const NexaLoadCases::FDerivedLoadCase& Case : Snapshot.LoadCases)
 	{
 		if (Case.Standing == NexaLoadCases::EStanding::Derived)
@@ -256,7 +283,8 @@ const NexaMotion::FSweepResult& UNexaOccupantSubsystem::GetSweep(
 {
 	if (!bSweepValid)
 	{
-		CachedSweep = NexaMotion::SweepTravel(Article, Dataset, Context,
+		CachedSweep = NexaMotion::SweepTravel(Article, Dataset,
+		                                      EffectiveContext,
 		                                      Travel, CasterLayout);
 		bSweepValid = true;
 	}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "nexa-loop-contract-v1.1",
+  "status": "DRAFT - UNAPPROVED. This file is NOT frozen and NOT hashed. It becomes the governing contract only after Nandha reads it and explicitly approves it; until then v1.0 remains the last frozen contract and this draft binds nothing.",
+  "supersession": "supersedes NEXA-LOOP-CONTRACT-v1.0.json (sha256 88BDE005408513A272ED5F4F81774BB37FDE9FF59D79E87596A0FA9911C21C68) upon owner approval. v1.0 omitted owner gates, usability criteria, relevance, containment, actor integrity and proposal-state visibility; the 2026-09-02 owner audit reopened CP0-CP6 over those omissions.",
+  "carried_forward_from_v1_0": "everything in v1.0 remains in force: allowed inputs, the record kinds, executor permissions, the six route kinds, the six hold conditions, output TYPES only, metrics, adversarial tests A1-A10, prohibited claims, hard stop after CP7.",
+  "added_requirements": {
+    "owner_gates": [
+      "no checkpoint closes without the owner's explicit approval; green tests alone close nothing",
+      "each checkpoint requires code evidence, adversarial evidence, live application evidence, a human-readable result, and owner review where specified",
+      "a contract version binds only after the owner has seen it and approved it; freezing and hashing happen AFTER that approval, never before"
+    ],
+    "actor_integrity": [
+      "three canonical actors: OWNER_NANDHA (only from the owner's direct interaction), MACHINE_TEST_ACTOR (in-app qualification driver), AUTOMATION_FIXTURE (unit tests)",
+      "a machine-driven session can never record the owner as an actor; the session kind enforces this in code, not by convention",
+      "machine rehearsal may exercise state transitions but can never grant owner authority, accept an understanding for the owner, accept a proposal for the owner, or count as owner-observed evidence"
+    ],
+    "purpose_relevance": [
+      "every purpose records which evidence the human's own words (goal and constraints) actually matched",
+      "reasoning examines ONLY assessments concerning that evidence; each examined question states which of the human's words selected it",
+      "a purpose that connects to nothing produces a clarification question and an exact HOLD - never a widened reading",
+      "the same world state with materially different purposes must produce different reasoning; no repair is privileged for being the only configured adjustable"
+    ],
+    "usable_interface": [
+      "a real conversation surface: persistent history with clear YOU/NEXA lines, an always-visible multiline input box with a Send button and placeholder text; typing requires no mode key",
+      "a visible button for every human decision, shown only when that decision is open: accept/correct understanding, cannot-tell, grant/refuse bounded action, accept/reject verified proposal, request correction; keyboard shortcuts optional, never required",
+      "before authority: a visible preview of what NEXA intends, why, where it may write, which executor runs, and how the result will be verified",
+      "errors appear in the conversation surface, not only in logs",
+      "evidence and provenance live in a collapsible drawer, closed by default; no permanent internal dump as the primary experience; no surface may contradict another about the same world",
+      "visible camera recovery buttons (home/top/side/fit); panels never cover the article",
+      "responsive and readable at 1280x720, 1600x900 and 1920x1080, with automated screenshots at all three as evidence FOR - never instead of - the owner's review",
+      "the checkpoint fails if the owner cannot immediately answer: where do I type, what did NEXA understand, what is it asking me to decide, what will change, why, how do I reject it, how do I get back to a readable view"
+    ],
+    "executor_containment": [
+      "executors perform no filesystem writes: they return candidate content (path + bytes); NEXA validates every path against the task's allowed paths BEFORE anything exists, and only NEXA's broker writes approved candidates",
+      "an out-of-scope attack passes only when the forbidden file NEVER exists - detection after a write is a failure of the boundary, not a defence of it",
+      "the broker re-validates independently of the evaluator and writes nothing from a batch containing any hostile path",
+      "process executors run with a NEXA-enforced timeout and are terminated past it; OS-level sandboxing (write allowlist, network off, memory/time bounds) remains an open item the owner decides before any network-connected executor is used"
+    ],
+    "verification_independence": [
+      "verification includes a recomputation whose CODE PATH is disjoint from the production assessment model (shared frozen inputs and formulas allowed; shared calculation code forbidden, enforced by a source scan)",
+      "production and independent derivations must agree with each other AND with the proposal; any disagreement rejects, whichever side is wrong",
+      "verification checks task identity, target field, unit, value, scope, claim integrity, stale premises, and before/after consequences over ALL assessments",
+      "acceptance creates a versioned proposal state file written by the broker and read back before the loop concludes; the accepted change is visible in the scene for inspection before and after acceptance",
+      "mandatory attack set: wrong number; correct number wrong unit; correct number wrong target; stale decision; missing evidence; hidden extra change; purpose drift; a repair that worsens another finding; a result with no independent derivation available"
+    ],
+    "interpretation_honesty": [
+      "the deterministic word-matcher is labelled STRUCTURAL_FALLBACK in every reading it produces and is never presented as language understanding",
+      "interpreters receive the raw expression, the conversation history, the current purpose, standing constraints and the evidence catalogue, and return assumptions, ambiguities, material questions, a standing (confident/tentative/refused) and an explicit refusal when interpretation would be a guess",
+      "a model-backed interpreter or executor (Codex/Claude) requires the owner's explicit authorisation of credentials and network use; neither is assumed available or permitted"
+    ],
+    "cp7_preconditions": [
+      "CP7 remains BLOCKED until: corrected CP0-CP6 evidence exists; the owner approves this contract; the owner confirms the interface is understandable in a walkthrough; the held-out expression has never appeared in source or fixtures; a fresh owner-controlled session is ready",
+      "in CP7 the owner - never automation - types the expression, judges the understanding, grants or refuses authority, and accepts or rejects the proposal"
+    ]
+  },
+  "approval": {
+    "presented_to_owner": "2026-09-02",
+    "owner_decision": "PENDING",
+    "note": "on approval: freeze this content as NEXA-LOOP-CONTRACT-v1.1.json, record its sha256 in a pin file, and append the approval to the correction record; on rejection: revise per the owner's words and re-present."
+  }
+}

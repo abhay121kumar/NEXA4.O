@@ -41,6 +41,7 @@ const TArray<TPair<FString, FColor>>& NonReservedOverlayColors()
 		Colors.Add({ TEXT("SupportPolygon"), SupportPolygonColor });
 		Colors.Add({ TEXT("WeakestDirection"), WeakestDirectionColor });
 		Colors.Add({ TEXT("DeclaredContext"), DeclaredContextColor });
+		Colors.Add({ TEXT("ProposedChange"), ProposedChangeColor });
 	}
 	return Colors;
 }

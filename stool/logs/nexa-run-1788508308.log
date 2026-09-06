@@ -1,0 +1,143 @@
+﻿=================================================
+NEXA PS-001 run log
+  file            : D:/personal project/NEXA-4/stool/logs/nexa-run-1788508308.log
+  folder          : D:/personal project/NEXA-4/stool/logs
+  epoch (UTC)     : 1788508308
+  local time      : 2026.09.04-13.21.48
+  engine          : 5.8.2-56702186+++UE5+Release-5.8
+  project dir     : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/
+  saved dir       : D:/personal project/NEXA-4/stool/experiments/ps8-experience/NexaStool4D/Saved/
+  os              : 10.0.26200.1.256.64bit
+  cpu             : 13th Gen Intel(R) Core(TM) i7-1355U (10 cores, 12 logical)
+  gpu             : Intel(R) UHD Graphics
+  rhi             : D3D12
+  physical memory : 15.7 GB total
+  retention       : retention applied: deleted 1, kept 102 of ours, left 36 foreign files untouched, 0 failures (window 48 h)
+  network probe   : latency off, throughput off
+  command line    : -NexaQualifySession -windowed -resx=1280 -resy=720 -NexaNoNetProbe -nosplash -abslog="D:\personal project\NEXA-4\stool\experiments\ps8-experience\NexaStool4D\Saved\NexaTests\logs\f2-drill5.log" -game
+-------------------------------------------------
+telemetry columns: fps_avg fps_worst frame_ms game_ms render_ms rhi_ms gpu_ms cpu_process_pct mem_used_mb mem_avail_mb net_latency_ms net_kbps
+note: thread/GPU millisecond counters are lock-free samples published by their own threads and may be one frame stale; cpu_process_pct is THIS PROCESS, not the whole machine; net_* come from explicit probes, not from a continuous speed measurement
+=================================================
+2026-09-04T07:51:48.782Z |       0.000 | retention   | deleted expired log nexa-run-1788335459.log
+2026-09-04T07:51:48.782Z |       0.000 | retention   | left untouched (not our log): aim-render.log
+2026-09-04T07:51:48.783Z |       0.000 | retention   | left untouched (not our log): anat-render.log
+2026-09-04T07:51:48.783Z |       0.000 | retention   | left untouched (not our log): face-render.log
+2026-09-04T07:51:48.784Z |       0.000 | retention   | left untouched (not our log): mesh-render.log
+2026-09-04T07:51:48.784Z |       0.000 | retention   | left untouched (not our log): orbit.log
+2026-09-04T07:51:48.785Z |       0.000 | retention   | left untouched (not our log): orbit2.log
+2026-09-04T07:51:48.785Z |       0.000 | retention   | left untouched (not our log): orbit3.log
+2026-09-04T07:51:48.786Z |       0.000 | retention   | left untouched (not our log): orbit4.log
+2026-09-04T07:51:48.786Z |       0.000 | retention   | left untouched (not our log): orbit5.log
+2026-09-04T07:51:48.786Z |       0.000 | retention   | left untouched (not our log): orbit6.log
+2026-09-04T07:51:48.787Z |       0.000 | retention   | left untouched (not our log): pal-render.log
+2026-09-04T07:51:48.788Z |       0.000 | retention   | left untouched (not our log): perf1.log
+2026-09-04T07:51:48.788Z |       0.000 | retention   | left untouched (not our log): perf2.log
+2026-09-04T07:51:48.788Z |       0.000 | retention   | left untouched (not our log): perfF1.log
+2026-09-04T07:51:48.789Z |       0.000 | retention   | left untouched (not our log): perfF2.log
+2026-09-04T07:51:48.789Z |       0.000 | retention   | left untouched (not our log): perfF3.log
+2026-09-04T07:51:48.790Z |       0.000 | retention   | left untouched (not our log): perfF4.log
+2026-09-04T07:51:48.790Z |       0.000 | retention   | left untouched (not our log): perfG1.log
+2026-09-04T07:51:48.791Z |       0.000 | retention   | left untouched (not our log): perfG2.log
+2026-09-04T07:51:48.791Z |       0.000 | retention   | left untouched (not our log): perfG3.log
+2026-09-04T07:51:48.791Z |       0.000 | retention   | left untouched (not our log): perfG4.log
+2026-09-04T07:51:48.793Z |       0.000 | retention   | left untouched (not our log): perfH1.log
+2026-09-04T07:51:48.793Z |       0.000 | retention   | left untouched (not our log): perfH2.log
+2026-09-04T07:51:48.794Z |       0.000 | retention   | left untouched (not our log): perfH3.log
+2026-09-04T07:51:48.795Z |       0.000 | retention   | left untouched (not our log): perfH4.log
+2026-09-04T07:51:48.795Z |       0.000 | retention   | left untouched (not our log): perfJ1.log
+2026-09-04T07:51:48.796Z |       0.000 | retention   | left untouched (not our log): perfJ2.log
+2026-09-04T07:51:48.796Z |       0.000 | retention   | left untouched (not our log): perfJ3.log
+2026-09-04T07:51:48.797Z |       0.000 | retention   | left untouched (not our log): perfJ4.log
+2026-09-04T07:51:48.798Z |       0.000 | retention   | left untouched (not our log): perfJ5.log
+2026-09-04T07:51:48.798Z |       0.000 | retention   | left untouched (not our log): perfT1.log
+2026-09-04T07:51:48.799Z |       0.000 | retention   | left untouched (not our log): perfT2.log
+2026-09-04T07:51:48.799Z |       0.000 | retention   | left untouched (not our log): perfT3.log
+2026-09-04T07:51:48.800Z |       0.000 | retention   | left untouched (not our log): rec-render.log
+2026-09-04T07:51:48.800Z |       0.000 | retention   | left untouched (not our log): retry-render.log
+2026-09-04T07:51:48.801Z |       0.000 | retention   | left untouched (not our log): snap-render.log
+2026-09-04T07:51:49.492Z |       0.000 | startup     | capture mode=3; verifying the frozen evidence package
+2026-09-04T07:51:49.514Z |       0.000 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #1
+2026-09-04T07:51:49.518Z |       0.000 | interaction | SESSION_START session_kind=MACHINE_QUALIFICATION stability_sha256=8848CA014620D89A54533747A7BBBA528805D05C29D990F165B1B1025C02BDAF proposal_state_sha256=9C317AE1E24136376AF0A7E5B13545CAA64A8712B187C053783AB0811BA21AC1 mass_properties_sha256=B823A9CB357B328CFCBBE91AE46A5C820621D6E3813BA4BB597B02DE8B8283F3 contract_sha256=CDBB6696FC986325E953474B7447F15E8F7832AD3F6B0DDAB8D9D6CCE28D5ACC
+2026-09-04T07:51:49.519Z |       0.000 | CUSTODY     | VERIFIED — contract CDBB6696FC98… stability 8848CA014620… proposals=1; framing target_z=50.3 uu distance=89.8 uu
+2026-09-04T07:51:49.555Z |       0.000 | framing     | fitted to stool + occupant: top 1.503 m, radius 0.571 m -> aim (0.0, -37.1, 75.1) uu, distance 203.3 uu
+2026-09-04T07:51:51.076Z |       1.011 | telemetry   | fps_avg= 48.49 fps_worst= 10.69 frame_ms= 20.62 game_ms=  6.10 render_ms= 16.65 rhi_ms=  4.77 gpu_ms= 15.46 cpu_process_pct= 24.5 mem_used_mb= 2466.9 mem_avail_mb=  2762.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:52.094Z |       2.029 | telemetry   | fps_avg= 53.03 fps_worst= 43.98 frame_ms= 18.86 game_ms=  6.66 render_ms= 19.70 rhi_ms=  6.87 gpu_ms= 17.57 cpu_process_pct= 26.1 mem_used_mb= 2471.1 mem_avail_mb=  2766.9 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:53.108Z |       3.044 | telemetry   | fps_avg= 56.17 fps_worst= 43.35 frame_ms= 17.80 game_ms=  5.41 render_ms= 17.32 rhi_ms=  3.38 gpu_ms= 15.49 cpu_process_pct= 30.6 mem_used_mb= 2474.0 mem_avail_mb=  2768.0 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:53.272Z |       3.180 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.00 s)
+2026-09-04T07:51:53.273Z |       3.180 | nexa        | answered a question from 1 evidence ids, weakest standing VERIFIED:   seat height: 0.680 m (verified - custody-verified article v1.3, hash 6CDC61FF6478...)
+2026-09-04T07:51:53.493Z |       3.391 | nexa-state  | -> ENexaOperationState::Reasoning (previous state held 0.22 s)
+2026-09-04T07:51:53.494Z |       3.391 | nexa        | purpose formed: You want a judgement on whether bench height is adequate, not a change. You also asked me to protect this: "without making stability worse?". (constraints 1, standing goals 1)
+2026-09-04T07:51:53.495Z |       3.391 | nexa        | history file: D:/personal project/NEXA-4/nexa/workspace/history/nexa-session-1788508308.jsonl
+2026-09-04T07:51:53.523Z |       3.410 | nexa-state  | -> ENexaOperationState::WaitingForAuthority (previous state held 0.03 s)
+2026-09-04T07:51:53.705Z |       3.622 | nexa        | loop stage after reasoning: AWAITING_AUTHORITY
+2026-09-04T07:51:53.773Z |       3.622 | nexa        | machine test actor granted authority via Proceed
+2026-09-04T07:51:53.775Z |       3.622 | nexa-state  | -> ENexaOperationState::Executing (previous state held 0.25 s)
+2026-09-04T07:51:54.007Z |       3.924 | nexa-state  | -> ENexaOperationState::Verifying (previous state held 0.23 s)
+2026-09-04T07:51:54.034Z |       3.941 | nexa-state  | -> ENexaOperationState::WaitingForAcceptance (previous state held 0.03 s)
+2026-09-04T07:51:54.115Z |       4.050 | telemetry   | fps_avg= 52.68 fps_worst= 13.01 frame_ms= 18.98 game_ms=  5.87 render_ms= 16.96 rhi_ms=  3.90 gpu_ms= 15.27 cpu_process_pct= 55.4 mem_used_mb= 2478.4 mem_avail_mb=  2745.7 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:54.190Z |       4.107 | nexa        | loop stage after dispatch: AWAITING_ACCEPTANCE (waited 1 steps)
+2026-09-04T07:51:54.434Z |       4.337 | nexa        | machine test actor accepted the verified result (test scope, NOT owner acceptance)
+2026-09-04T07:51:54.436Z |       4.337 | nexa        | final loop stage: CONCLUDED; tasks 1, results 1, verifications 1
+2026-09-04T07:51:54.438Z |       4.337 | interaction | PLAY t=0.0
+2026-09-04T07:51:54.440Z |       4.337 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.41 s)
+2026-09-04T07:51:54.859Z |       4.775 | interaction | PAUSE t=0.108912
+2026-09-04T07:51:55.098Z |       5.015 | interaction | FULL_LOAD_REACHED t=1.0
+2026-09-04T07:51:55.119Z |       5.054 | telemetry   | fps_avg= 53.78 fps_worst= 35.81 frame_ms= 18.59 game_ms= 11.27 render_ms= 19.70 rhi_ms=  5.04 gpu_ms= 16.98 cpu_process_pct= 39.9 mem_used_mb= 2480.4 mem_avail_mb=  2743.5 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:55.511Z |       5.424 | interaction | REPLAY_RESET t=0.0
+2026-09-04T07:51:55.718Z |       5.638 | interaction | SWITCH_VIEW view=PS001-PROPOSAL-1
+2026-09-04T07:51:55.750Z |       5.638 | scene       | geometry built for PROPOSAL (article v1.4-proposal-1): 3 verified components, build #2
+2026-09-04T07:51:55.959Z |       5.877 | interaction | VIEW_SUBJECT subject_id=column
+2026-09-04T07:51:55.974Z |       5.877 | nexa        | explained the pointed subject (standing IDENTITY_ONLY): the column - the upright between the base and the seat; it carries the load down to the base.
+  Standing: VERIFIED - its shape and size come from the custody-verified record, and the calculations use it.
+  I hold no measurement of my own for this one, so I will not quote a number for it.
+  Where thi
+2026-09-04T07:51:56.122Z |       6.057 | telemetry   | fps_avg= 54.84 fps_worst= 14.24 frame_ms= 18.23 game_ms=  5.63 render_ms= 20.12 rhi_ms=  3.95 gpu_ms= 15.86 cpu_process_pct= 33.7 mem_used_mb= 2447.3 mem_avail_mb=  2784.2 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:56.174Z |       6.091 | interaction | EXPLANATION_OPENED scenario_id=S2-EDGE-LEAN-STRONG-PUSH
+2026-09-04T07:51:56.397Z |       6.315 | interaction | DECISION_REQUEST proposal_id=PS001-PROPOSAL-1 intent=ACCEPTANCE_REQUEST
+2026-09-04T07:51:56.611Z |       6.529 | interaction | SWITCH_VIEW view=BASELINE
+2026-09-04T07:51:56.642Z |       6.529 | scene       | geometry built for BASELINE (article v1.3): 3 verified components, build #3
+2026-09-04T07:51:56.829Z |       6.738 | nexa        | directed probe 0.31 submitted (expected: an explicit HOLD naming the trade)
+2026-09-04T07:51:57.038Z |       6.949 | nexa-state  | -> ENexaOperationState::Reasoning (previous state held 2.60 s)
+2026-09-04T07:51:57.040Z |       6.949 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.00 s)
+2026-09-04T07:51:57.070Z |       6.967 | nexa-state  | -> ENexaOperationState::Held (previous state held 0.03 s)
+2026-09-04T07:51:57.139Z |       7.074 | telemetry   | fps_avg= 56.05 fps_worst= 24.33 frame_ms= 17.84 game_ms=  6.14 render_ms= 17.30 rhi_ms=  3.30 gpu_ms= 14.85 cpu_process_pct= 23.6 mem_used_mb= 2407.2 mem_avail_mb=  2817.8 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:57.243Z |       7.163 | nexa        | 0.31 probe outcome: stage HELD; decision: D8-refused: at 0.310 m, 'AS-FEET-SUPPORT' would become unsatisfied: her feet hang unsupported (floor 330 mm away; the footring is 20 mm too low)
+2026-09-04T07:51:57.467Z |       7.373 | nexa        | directed probe 0.35 submitted (admissible AND keeps her feet supported)
+2026-09-04T07:51:57.683Z |       7.592 | nexa-state  | -> ENexaOperationState::Reasoning (previous state held 0.61 s)
+2026-09-04T07:51:57.685Z |       7.592 | nexa-state  | -> ENexaOperationState::Held (previous state held 0.00 s)
+2026-09-04T07:51:57.720Z |       7.609 | nexa-state  | -> ENexaOperationState::WaitingForAuthority (previous state held 0.04 s)
+2026-09-04T07:51:57.951Z |       7.816 | nexa        | authority granted for the directed task
+2026-09-04T07:51:57.952Z |       7.816 | nexa-state  | -> ENexaOperationState::Executing (previous state held 0.23 s)
+2026-09-04T07:51:58.144Z |       8.078 | telemetry   | fps_avg= 53.76 fps_worst= 15.36 frame_ms= 18.60 game_ms=  7.50 render_ms= 20.11 rhi_ms=  4.65 gpu_ms= 17.72 cpu_process_pct= 19.0 mem_used_mb= 2409.4 mem_avail_mb=  2828.0 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:58.199Z |       8.113 | nexa-state  | -> ENexaOperationState::Verifying (previous state held 0.25 s)
+2026-09-04T07:51:58.237Z |       8.132 | nexa-state  | -> ENexaOperationState::WaitingForAcceptance (previous state held 0.04 s)
+2026-09-04T07:51:58.566Z |       8.485 | nexa        | before/after: [UNCHANGED] does the stool keep its frozen stability margin above the contract threshold?: worst frozen margin -9.851 N.m against threshold 5.0 N.m (scenario S2-EDGE-LEAN-STRONG-PUSH); the frozen anchors do not depend on the footring  ->  worst frozen margin -9.851 N.m against threshold 5.0 N.m (scenario S2-EDGE-LEAN-STRONG-PUSH); the frozen anchors do not depend on the footring
+2026-09-04T07:51:58.568Z |       8.485 | nexa        | before/after: [UNCHANGED] are the smallest user's feet supported when seated?: her feet do not reach the floor but the footring catches them  ->  her feet do not reach the floor but the footring catches them
+2026-09-04T07:51:58.569Z |       8.485 | nexa        | before/after: [UNCHANGED] does the smallest user's elbow land at the bench?: her elbow sits -31 mm relative to the bench (within 25 mm counts as level)  ->  her elbow sits -31 mm relative to the bench (within 25 mm counts as level)
+2026-09-04T07:51:58.591Z |       8.485 | nexa        | directed change 0.35: stage CONCLUDED; versions [ 0.330 0.350 ]; effective footring 0.350; DECLARED footring 0.200 (must never move)
+2026-09-04T07:51:58.592Z |       8.485 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.35 s)
+2026-09-04T07:51:58.785Z |       8.693 | nexa        | undo probe submitted (expected: restore the previous accepted version 0.330)
+2026-09-04T07:51:59.003Z |       8.912 | nexa-state  | -> ENexaOperationState::Reasoning (previous state held 0.41 s)
+2026-09-04T07:51:59.005Z |       8.912 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.00 s)
+2026-09-04T07:51:59.041Z |       8.930 | nexa-state  | -> ENexaOperationState::WaitingForAuthority (previous state held 0.04 s)
+2026-09-04T07:51:59.148Z |       9.083 | telemetry   | fps_avg= 55.76 fps_worst= 18.89 frame_ms= 17.93 game_ms=  5.53 render_ms= 17.94 rhi_ms=  3.56 gpu_ms= 15.20 cpu_process_pct= 78.9 mem_used_mb= 2412.4 mem_avail_mb=  2827.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:51:59.274Z |       9.139 | nexa        | authority granted for the directed task
+2026-09-04T07:51:59.276Z |       9.139 | nexa-state  | -> ENexaOperationState::Executing (previous state held 0.23 s)
+2026-09-04T07:51:59.523Z |       9.440 | nexa-state  | -> ENexaOperationState::Verifying (previous state held 0.25 s)
+2026-09-04T07:51:59.561Z |       9.457 | nexa-state  | -> ENexaOperationState::WaitingForAcceptance (previous state held 0.04 s)
+2026-09-04T07:51:59.923Z |       9.841 | nexa        | before/after: [UNCHANGED] does the stool keep its frozen stability margin above the contract threshold?: worst frozen margin -9.851 N.m against threshold 5.0 N.m (scenario S2-EDGE-LEAN-STRONG-PUSH); the frozen anchors do not depend on the footring  ->  worst frozen margin -9.851 N.m against threshold 5.0 N.m (scenario S2-EDGE-LEAN-STRONG-PUSH); the frozen anchors do not depend on the footring
+2026-09-04T07:51:59.925Z |       9.841 | nexa        | before/after: [UNCHANGED] are the smallest user's feet supported when seated?: her feet do not reach the floor but the footring catches them  ->  her feet do not reach the floor but the footring catches them
+2026-09-04T07:51:59.926Z |       9.841 | nexa        | before/after: [UNCHANGED] does the smallest user's elbow land at the bench?: her elbow sits -31 mm relative to the bench (within 25 mm counts as level)  ->  her elbow sits -31 mm relative to the bench (within 25 mm counts as level)
+2026-09-04T07:51:59.950Z |       9.841 | nexa        | undo: stage CONCLUDED; versions [ 0.330 0.350 0.330 ]; effective footring 0.330; DECLARED footring 0.200 (must never move)
+2026-09-04T07:51:59.951Z |       9.841 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.39 s)
+2026-09-04T07:52:00.156Z |      10.062 | nexa-state  | -> ENexaOperationState::Held (previous state held 0.21 s)
+2026-09-04T07:52:00.158Z |      10.062 | nexa        | REPLAY of the owner's ledger sentence submitted
+2026-09-04T07:52:00.160Z |      10.062 | nexa-state  | -> ENexaOperationState::Completed (previous state held 0.00 s)
+2026-09-04T07:52:00.175Z |      10.110 | telemetry   | fps_avg= 51.58 fps_worst= 15.38 frame_ms= 19.39 game_ms= 24.97 render_ms= 21.01 rhi_ms=  5.61 gpu_ms= 16.80 cpu_process_pct= 37.5 mem_used_mb= 2412.0 mem_avail_mb=  2824.4 net_latency_ms=   -1.0 net_kbps=     -1.0
+2026-09-04T07:52:00.364Z |      10.280 | nexa        | REPLY: increase the stool height means the black part in color that inc. by 1mm
+2026-09-04T07:52:00.366Z |      10.280 | nexa        | REPLY: What I think you want: You want to change something I cannot adjust: seat height is not an adjustable quantity here. You also asked me to protect this: "without making stability worse?".
+2026-09-04T07:52:00.367Z |      10.280 | nexa        | REPLY: I am assuming: I read your words with STRUCTURAL_FALLBACK-v2 - word matching against what I can look up (one work stool and its workstation - 8 verified quantities, 3 declared, 2 I know I am missing), not language understanding.
+2026-09-04T07:52:00.368Z |      10.280 | nexa        | REPLY: I am assuming: still in force from earlier: from your own words [EXP-0011]: "without making stability worse?"
+2026-09-04T07:52:00.370Z |      10.280 | nexa        | REPLY: I cannot do that: seat height is not an adjustable quantity here. I will not pretend otherwise. What I CAN change here: footring height (now 0.330 m, between 0.050 and 0.580).
+2026-09-04T07:52:00.613Z |      10.489 | session     | run log closing after 10.5 s

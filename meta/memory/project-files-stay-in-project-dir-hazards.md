@@ -35,7 +35,18 @@ never `Get-Content -Raw` a large file to the console.
 `Remove-Item` on C: is blocked by the sandbox ("path is protected from removal"). The
 **Bash tool with `rm -f` works** — use `/c/Users/...` paths.
 
-## The real fix (owner decision, not applied)
+## The real fix — APPLIED 2026-09-06 (verification pending)
+
+Owner directed on 2026-09-06: "Move Claude's configurable files to D:". Done:
+`C:\Users\Lenovo\.claude` copied to `D:\claude-config` (1,874 files, 254.5 MB, 0
+failed; settings.json + .credentials.json present) and user-scope env
+`CLAUDE_CONFIG_DIR=D:\claude-config` set. Takes effect after VS Code restart. Old C:
+store left in place until a new session is verified writing under D:. Path is outside
+the repo on purpose (credentials, other projects' transcripts). D: had 4.9 GB free.
+Owner also ruled: Unreal's unavoidable system/profile files on C: are explicitly
+allowed; only unavoidable OS/tool temporaries remain exceptions. Original notes follow.
+
+### Original fix description (2026-08-08)
 
 Official docs — https://code.claude.com/docs/en/sessions.md — verified 2026-08-08, states:
 "The location, retention, and write behavior are configurable:

@@ -171,15 +171,22 @@ FSeatedPosture SolvePosture(EPosture Posture, const FBodyDimensions& Body,
 			0.05, Body.PoplitealHeightM - Body.AnkleHeightM);
 		const double AnkleZIfHanging =
 			Seat.SeatTopZM - LowerLegM;
+		// The height at which her soles hang, computed as ONE expression:
+		// seat minus knee-to-floor. The assessment provider derives the
+		// required footring height with this exact formula, so the check
+		// here must use the identical expression - the ankle-relative
+		// derivation is the same algebra but NOT the same floating-point
+		// value, and a footring set exactly at the derived height failed
+		// support by one bit until the two were unified.
+		const double SoleHangZ = Seat.SeatTopZM - Body.PoplitealHeightM;
 
-		if (AnkleZIfHanging <= Body.AnkleHeightM)
+		if (SoleHangZ <= 0.0)
 		{
 			// the lower leg is long enough to stand on the floor
 			Result.AnkleM = FVector(KneeX, 0.0, Body.AnkleHeightM);
 			Result.bFeetTakeLoad = true;
 		}
-		else if (FootringSupports(Context,
-		                          AnkleZIfHanging - Body.AnkleHeightM))
+		else if (FootringSupports(Context, SoleHangZ))
 		{
 			Result.AnkleM = FVector(
 				FMath::Max(KneeX, Context.FootringRadiusM), 0.0,
@@ -299,10 +306,10 @@ FSeatedPosture SolvePosture(EPosture Posture, const FBodyDimensions& Body,
 
 bool FootringSupports(const FWorkContext& Context, double HangingFootZ)
 {
-	// the footring only helps if it sits at or above where the foot would
-	// otherwise hang, and below the seat
+	// the footring only helps if it sits at (within the stated physical
+	// contact tolerance) or above where the foot would otherwise hang
 	return Context.bFootringDeclared
-		&& Context.FootringHeightM >= HangingFootZ
+		&& Context.FootringHeightM >= HangingFootZ - KContactToleranceM
 		&& Context.FootringRadiusM > 0.0;
 }
 
