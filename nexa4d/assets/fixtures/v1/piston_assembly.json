@@ -1,0 +1,1185 @@
+{
+ "behaviours": [
+  {
+   "enabled": true,
+   "id": 5,
+   "params": {
+    "rate_deg_per_s": 720.0
+   },
+   "state_var": "angle_deg",
+   "target": 3,
+   "type": "Rotate"
+  },
+  {
+   "enabled": true,
+   "id": 8,
+   "params": {
+    "amplitude": 0.045,
+    "period_s": 0.5,
+    "phase_s": 0.0
+   },
+   "state_var": "stroke_m",
+   "target": 6,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 14,
+   "params": {
+    "amplitude": 0.005,
+    "period_s": 1.0,
+    "phase_s": 0.0
+   },
+   "state_var": "lift_m",
+   "target": 13,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 17,
+   "params": {
+    "amplitude": 0.045,
+    "period_s": 0.5,
+    "phase_s": 0.25
+   },
+   "state_var": "stroke_m",
+   "target": 15,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 23,
+   "params": {
+    "amplitude": 0.005,
+    "period_s": 1.0,
+    "phase_s": 0.25
+   },
+   "state_var": "lift_m",
+   "target": 22,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 26,
+   "params": {
+    "amplitude": 0.045,
+    "period_s": 0.5,
+    "phase_s": 0.125
+   },
+   "state_var": "stroke_m",
+   "target": 24,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 32,
+   "params": {
+    "amplitude": 0.005,
+    "period_s": 1.0,
+    "phase_s": 0.125
+   },
+   "state_var": "lift_m",
+   "target": 31,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 35,
+   "params": {
+    "amplitude": 0.045,
+    "period_s": 0.5,
+    "phase_s": 0.375
+   },
+   "state_var": "stroke_m",
+   "target": 33,
+   "type": "Oscillate"
+  },
+  {
+   "enabled": true,
+   "id": 41,
+   "params": {
+    "amplitude": 0.005,
+    "period_s": 1.0,
+    "phase_s": 0.375
+   },
+   "state_var": "lift_m",
+   "target": 40,
+   "type": "Oscillate"
+  }
+ ],
+ "entities": [
+  {
+   "category": "machine",
+   "children": [
+    2,
+    3,
+    6,
+    9,
+    15,
+    18,
+    24,
+    27,
+    33,
+    36
+   ],
+   "geometry": {
+    "dims": {},
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "None"
+   },
+   "id": 1,
+   "material": {
+    "b": 0.8,
+    "density_kg_m3": 0.0,
+    "g": 0.8,
+    "metallic": 0.0,
+    "name": "",
+    "r": 0.8,
+    "roughness": 0.5
+   },
+   "name": "engine_assembly",
+   "parent": 0,
+   "state": {
+    "rpm": {
+     "t": "double",
+     "v": 120.0
+    }
+   },
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [
+    13,
+    22,
+    31,
+    40
+   ],
+   "geometry": {
+    "dims": {
+     "x": 0.5,
+     "y": 0.3,
+     "z": 0.35
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 2,
+   "material": {
+    "b": 0.37,
+    "density_kg_m3": 7200.0,
+    "g": 0.35,
+    "metallic": 0.0,
+    "name": "cast_iron",
+    "r": 0.35,
+    "roughness": 0.5
+   },
+   "name": "block",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.5,
+     "radius": 0.03
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 90.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 3,
+   "material": {
+    "b": 0.52,
+    "density_kg_m3": 7850.0,
+    "g": 0.5,
+    "metallic": 0.0,
+    "name": "forged_steel",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "crankshaft",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.06,
+     "radius": 0.04
+    },
+    "local": {
+     "position": {
+      "x": -0.18,
+      "y": 0.0,
+      "z": 0.2
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 6,
+   "material": {
+    "b": 0.78,
+    "density_kg_m3": 2700.0,
+    "g": 0.75,
+    "metallic": 0.0,
+    "name": "aluminium",
+    "r": 0.75,
+    "roughness": 0.5
+   },
+   "name": "piston_1",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.01
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 9,
+   "material": {
+    "b": 0.52,
+    "density_kg_m3": 7850.0,
+    "g": 0.5,
+    "metallic": 0.0,
+    "name": "forged_steel",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "connecting_rod_1",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.09,
+     "radius": 0.008
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 13,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "valve_1",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.06,
+     "radius": 0.04
+    },
+    "local": {
+     "position": {
+      "x": -0.06,
+      "y": 0.0,
+      "z": 0.2
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 15,
+   "material": {
+    "b": 0.78,
+    "density_kg_m3": 2700.0,
+    "g": 0.75,
+    "metallic": 0.0,
+    "name": "aluminium",
+    "r": 0.75,
+    "roughness": 0.5
+   },
+   "name": "piston_2",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.01
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 18,
+   "material": {
+    "b": 0.52,
+    "density_kg_m3": 7850.0,
+    "g": 0.5,
+    "metallic": 0.0,
+    "name": "forged_steel",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "connecting_rod_2",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.09,
+     "radius": 0.008
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 22,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "valve_2",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.06,
+     "radius": 0.04
+    },
+    "local": {
+     "position": {
+      "x": 0.06,
+      "y": 0.0,
+      "z": 0.2
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 24,
+   "material": {
+    "b": 0.78,
+    "density_kg_m3": 2700.0,
+    "g": 0.75,
+    "metallic": 0.0,
+    "name": "aluminium",
+    "r": 0.75,
+    "roughness": 0.5
+   },
+   "name": "piston_3",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.01
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 27,
+   "material": {
+    "b": 0.52,
+    "density_kg_m3": 7850.0,
+    "g": 0.5,
+    "metallic": 0.0,
+    "name": "forged_steel",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "connecting_rod_3",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.09,
+     "radius": 0.008
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 31,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "valve_3",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.06,
+     "radius": 0.04
+    },
+    "local": {
+     "position": {
+      "x": 0.18,
+      "y": 0.0,
+      "z": 0.2
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 33,
+   "material": {
+    "b": 0.78,
+    "density_kg_m3": 2700.0,
+    "g": 0.75,
+    "metallic": 0.0,
+    "name": "aluminium",
+    "r": 0.75,
+    "roughness": 0.5
+   },
+   "name": "piston_4",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.01
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 36,
+   "material": {
+    "b": 0.52,
+    "density_kg_m3": 7850.0,
+    "g": 0.5,
+    "metallic": 0.0,
+    "name": "forged_steel",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "connecting_rod_4",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "machine.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.09,
+     "radius": 0.008
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 40,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "valve_4",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  }
+ ],
+ "format": "nexa-world-v1",
+ "name": "sample-C",
+ "next_id": 42,
+ "relations": [
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 4,
+   "to": 2,
+   "type": "Inside"
+  },
+  {
+   "attrs": {},
+   "from": 6,
+   "id": 7,
+   "to": 2,
+   "type": "Inside"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 10,
+   "to": 9,
+   "type": "Drives"
+  },
+  {
+   "attrs": {
+    "joint": "wrist_pin"
+   },
+   "from": 9,
+   "id": 11,
+   "to": 6,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "big_end"
+   },
+   "from": 9,
+   "id": 12,
+   "to": 3,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 15,
+   "id": 16,
+   "to": 2,
+   "type": "Inside"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 19,
+   "to": 18,
+   "type": "Drives"
+  },
+  {
+   "attrs": {
+    "joint": "wrist_pin"
+   },
+   "from": 18,
+   "id": 20,
+   "to": 15,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "big_end"
+   },
+   "from": 18,
+   "id": 21,
+   "to": 3,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 24,
+   "id": 25,
+   "to": 2,
+   "type": "Inside"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 28,
+   "to": 27,
+   "type": "Drives"
+  },
+  {
+   "attrs": {
+    "joint": "wrist_pin"
+   },
+   "from": 27,
+   "id": 29,
+   "to": 24,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "big_end"
+   },
+   "from": 27,
+   "id": 30,
+   "to": 3,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 33,
+   "id": 34,
+   "to": 2,
+   "type": "Inside"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 37,
+   "to": 36,
+   "type": "Drives"
+  },
+  {
+   "attrs": {
+    "joint": "wrist_pin"
+   },
+   "from": 36,
+   "id": 38,
+   "to": 33,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "big_end"
+   },
+   "from": 36,
+   "id": 39,
+   "to": 3,
+   "type": "ArticulatesAt"
+  }
+ ],
+ "timeline": {
+  "duration_s": 6.0,
+  "keys": [
+   {
+    "t": 3.0,
+    "target": 1,
+    "value": {
+     "t": "double",
+     "v": 240.0
+    },
+    "var": "rpm"
+   }
+  ]
+ }
+}

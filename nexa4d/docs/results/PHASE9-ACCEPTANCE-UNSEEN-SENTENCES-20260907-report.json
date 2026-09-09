@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "change": "raise it by 5 cm",
+      "change_applied": true,
+      "change_reply": "The height of stool: 0.6 to 0.65.",
+      "id": "oak-four-legs",
+      "made": true,
+      "make": "Could you build me a little oak stool with four legs, around 60 centimetres tall?",
+      "outcome": "made and changed as asked",
+      "parts": 7,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "change": "make the seat wider",
+      "change_applied": true,
+      "change_reply": "The width of seat: 0.16 to 0.192.",
+      "id": "bar-stool",
+      "made": true,
+      "make": "I need a bar stool about 75 cm high.",
+      "outcome": "made and changed as asked",
+      "parts": 6,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "change": "make the legs thicker",
+      "change_applied": true,
+      "change_reply": "The thickness of leg 1: 0.018 to 0.0216.",
+      "id": "low-square-steel",
+      "made": true,
+      "make": "Please make a steel stool 30 cm tall with a square seat.",
+      "outcome": "made and changed as asked",
+      "parts": 5,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "change": "make it 50 cm tall",
+      "change_applied": true,
+      "change_reply": "The height of stool: 0.45 to 0.5.",
+      "id": "plain",
+      "made": true,
+      "make": "a wooden stool",
+      "outcome": "made and changed as asked",
+      "parts": 6,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "change": "remove the foot ring",
+      "change_applied": true,
+      "change_reply": "Removing foot ring and everything inside it.",
+      "id": "five-legs-mm",
+      "made": true,
+      "make": "Design a five-legged pine stool 500 mm high with a seat 35 cm across.",
+      "outcome": "made and changed as asked",
+      "parts": 7,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "change": "make it shorter",
+      "change_applied": true,
+      "change_reply": "The height of stool: 1.1 to 0.88.",
+      "id": "too-tall",
+      "made": true,
+      "make": "Make me a stool three metres high.",
+      "outcome": "made and changed as asked",
+      "parts": 6,
+      "problems": [],
+      "refusal": ""
+    },
+    {
+      "id": "chair-unsupported",
+      "made": false,
+      "make": "Make me a wooden chair with a high back.",
+      "outcome": "unsupported, refused honestly",
+      "problems": [],
+      "refusal": "nothing here knows how to make a chair yet"
+    },
+    {
+      "id": "table-unsupported",
+      "made": false,
+      "make": "Build a round dining table for six people.",
+      "outcome": "unsupported, refused honestly",
+      "problems": [],
+      "refusal": "nothing here knows how to make a dining table yet"
+    },
+    {
+      "id": "nonsense",
+      "made": false,
+      "make": "Frobnicate the blorp.",
+      "outcome": "unsupported, refused honestly",
+      "problems": [],
+      "refusal": "nothing here knows how to make a frobnicate blorp yet"
+    }
+  ],
+  "prompt_file": "D:/personal project/NEXA-4/nexa4d/tests/prompts/ACCEPTANCE-PROMPTS-v1.json",
+  "schema": "nexa.acceptance-report.v1",
+  "summary": {
+    "changed_right": 6,
+    "made_right": 6,
+    "refused_honestly": 3,
+    "supported_cases": 6,
+    "unsupported_cases": 3,
+    "wrong": 0
+  }
+}

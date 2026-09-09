@@ -1,0 +1,395 @@
+{
+    "run_utc":  "2026-09-06T16:06:04.4115285Z",
+    "rule":  "MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29",
+    "checks_only":  true,
+    "git":  {
+                "branch":  "updated_vision",
+                "head":  "5ed296de40fc25bd6678b893f9424ea821333a1f",
+                "head_tree":  "b6adfd8d573f59a64c2c400c4cddf4f47099c483",
+                "head_subject":  "better ui of stool but still work is pending",
+                "parent":  "f7c60cdda69f366a1b6bf989e8ebb7ab47cd860b",
+                "porcelain_lines":  7,
+                "porcelain":  [
+                                  " M .claude/memory/nexa-cp-loop-conventions.md",
+                                  " M meta/memory/project-files-stay-in-project-dir-hazards.md",
+                                  "?? nexa/contract/NEXA-LOOP-CONTRACT-v1.1.json",
+                                  "?? nexa/contract/NEXA-LOOP-CONTRACT-v1.1.sha256",
+                                  "?? nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json",
+                                  "?? nexa/tools/",
+                                  "?? stool/experiments/ps8-experience/PS8-FREEZE-SUPERSESSION-v1.2-PROPOSED-UNAPPROVED.json"
+                              ],
+                "tracked_files":  2814,
+                "frozen_source_commit_full":  "f7c60cdda69f366a1b6bf989e8ebb7ab47cd860b",
+                "tree_clean":  false,
+                "parent_is_frozen_source":  true
+            },
+    "contract":  {
+                     "v1_0_file_sha256":  "88BDE005408513A272ED5F4F81774BB37FDE9FF59D79E87596A0FA9911C21C68",
+                     "v1_0_pin":  "88BDE005408513A272ED5F4F81774BB37FDE9FF59D79E87596A0FA9911C21C68",
+                     "v1_0_matches_pin":  true,
+                     "v1_1_file":  "nexa/contract/NEXA-LOOP-CONTRACT-v1.1.json",
+                     "v1_1_sha256":  "6AEA1775EF40B26533F6F53881B2F06BA4E1703D3DD430BDBB2AF6F27B29C2D1",
+                     "v1_1_pin_written":  "6AEA1775EF40B26533F6F53881B2F06BA4E1703D3DD430BDBB2AF6F27B29C2D1",
+                     "v1_1_pin_matches":  true,
+                     "v1_1_owner_decision":  "APPROVED",
+                     "draft_left_unchanged_sha256":  "182F329F8E07BF7CAA45F7E77B844F8C118C76E353BD99D0C1CF8EA322421FBD",
+                     "draft_vs_frozen_added_requirements_identical":  true,
+                     "draft_vs_frozen_carried_forward_identical":  true,
+                     "draft_vs_frozen_supersession_identical":  true,
+                     "v1_1_tracked_at_head":  false
+                 },
+    "freeze":  {
+                   "manifest":  "stool/experiments/ps8-experience/PS8-RECLASSIFICATION-FREEZE-v1.0.json",
+                   "manifest_sha256":  "AA52E56F161656718D42B2D59A72D206FB86F5242CC31BADCACB9E73C6ACEF83",
+                   "recipe":  "per file: path NUL bytes NUL sha256; entries joined by LF with trailing LF; aggregate = SHA256 of that text",
+                   "file_count":  83,
+                   "checked":  83,
+                   "missing":  0,
+                   "mismatched":  16,
+                   "unchanged":  67,
+                   "stored_aggregate":  "9AFC91707E817E5202C9E367904D0DB8C1399F76289E7B90B052F31C32CCDE9C",
+                   "aggregate_recomputed_from_manifest_entries":  "9AFC91707E817E5202C9E367904D0DB8C1399F76289E7B90B052F31C32CCDE9C",
+                   "manifest_self_reproduces":  true,
+                   "aggregate_of_current_tree":  "A0956A312F76FBD67AC7C4D0DD962074BBCA6530FB3D9A67A98B148348FCB110",
+                   "all_mismatched_recoverable":  true,
+                   "mismatched_files":  [
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Config/DefaultEngine.ini",
+                                                "frozen_sha256_v1_0":  "A715714B128015F13AC3A1C1C07A9C577AD0948EF7365D70191B92A8496CA8A6",
+                                                "frozen_bytes":  2670,
+                                                "current_sha256":  "C61BFF931A7E8B302630591DA9DA9AAC4ABFBBFB7D82FA41FB10CD4A7CC0A322",
+                                                "current_bytes":  4126,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "A715714B128015F13AC3A1C1C07A9C577AD0948EF7365D70191B92A8496CA8A6",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Config/DefaultInput.ini",
+                                                "frozen_sha256_v1_0":  "D91446558095815EF7F015BC5D83EB120F4AB4EB227FEBDCDE18B3629473371B",
+                                                "frozen_bytes":  11635,
+                                                "current_sha256":  "355A4040DF3200BFF734E3EFF6AF6608D29CA187A72A9C4DF9680CED2633A194",
+                                                "current_bytes":  12113,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "D91446558095815EF7F015BC5D83EB120F4AB4EB227FEBDCDE18B3629473371B",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/NexaStool4D.uproject",
+                                                "frozen_sha256_v1_0":  "80D5A3826C2A26F99494769FD66855BA4179965E7C4D6C533686EE26D5E840E4",
+                                                "frozen_bytes":  469,
+                                                "current_sha256":  "0806A4D4C2913BC6F89BBCC5715F4FD9849F8E8FB8B6F6EFC5DE3F50BF5ED26C",
+                                                "current_bytes":  1216,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "80D5A3826C2A26F99494769FD66855BA4179965E7C4D6C533686EE26D5E840E4",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Interaction/NexaStoolHud.cpp",
+                                                "frozen_sha256_v1_0":  "65B07D81B10229D2F0A786051C9D8879180FCABCF81A75797A1B481F6C129B85",
+                                                "frozen_bytes":  4757,
+                                                "current_sha256":  "00FE6E5D52C39103A1FD0C0C6CE0A674C75BBD655D726C590C8A05EFD186CB39",
+                                                "current_bytes":  13485,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "65B07D81B10229D2F0A786051C9D8879180FCABCF81A75797A1B481F6C129B85",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Interaction/NexaStoolHud.h",
+                                                "frozen_sha256_v1_0":  "FF47A43766F44D1379F3623C75F6E3A5E08999CAB5BC18FFC4442E7A7E782260",
+                                                "frozen_bytes":  740,
+                                                "current_sha256":  "677214DD43578B2F4AF5F46C8838DB3CA31A2F1AEFB06258C6495E0BC21F10F7",
+                                                "current_bytes":  1545,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "FF47A43766F44D1379F3623C75F6E3A5E08999CAB5BC18FFC4442E7A7E782260",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Interaction/NexaStoolPlayerController.cpp",
+                                                "frozen_sha256_v1_0":  "7FC6755CAC6DA0B810A1BD6E5A8769249D255974553B324AE75FF688E00F060A",
+                                                "frozen_bytes":  53497,
+                                                "current_sha256":  "20F5ED8193D81EB31A5341F1E415D4876588388B86E829B9D53A5EA11666E185",
+                                                "current_bytes":  118425,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "7FC6755CAC6DA0B810A1BD6E5A8769249D255974553B324AE75FF688E00F060A",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Interaction/NexaStoolPlayerController.h",
+                                                "frozen_sha256_v1_0":  "1D048FD3046FB1DDC025CA07D12E755615F558E695E82AA25D83E8792FCDC2A8",
+                                                "frozen_bytes":  9370,
+                                                "current_sha256":  "8E96622E2033770BBCD34C61BFC895FD7812625991C06B7274377F0CFC2F7AF9",
+                                                "current_bytes":  14760,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "1D048FD3046FB1DDC025CA07D12E755615F558E695E82AA25D83E8792FCDC2A8",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/NexaStool4D.Build.cs",
+                                                "frozen_sha256_v1_0":  "3F4B5B1BE638F3DA37B82C3FB8915A30360F2D117E596D0567A55D6F5B90D1EC",
+                                                "frozen_bytes":  650,
+                                                "current_sha256":  "5F7743AF61D8F66C77048B0BF56F027E2ACC0B920DA9FD3DB071D2C72D7D6EBE",
+                                                "current_bytes":  831,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "3F4B5B1BE638F3DA37B82C3FB8915A30360F2D117E596D0567A55D6F5B90D1EC",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Occupant/NexaOccupantSubsystem.cpp",
+                                                "frozen_sha256_v1_0":  "1036996E96C6B23BE5193FEE3DFB469D1DFED30E92FC3BF913FD34FE347F1073",
+                                                "frozen_bytes":  8025,
+                                                "current_sha256":  "BFFC232C1D0B502C6B1E4E56BF6D4C7E5DA21D3925E1D4ACBDCDAAF830E36345",
+                                                "current_bytes":  8739,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "1036996E96C6B23BE5193FEE3DFB469D1DFED30E92FC3BF913FD34FE347F1073",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Occupant/NexaOccupantSubsystem.h",
+                                                "frozen_sha256_v1_0":  "2CB133474CD94DEBB1B7AB0D84B11CE8539CFBD672FBF1D1181888C885F087EF",
+                                                "frozen_bytes":  3550,
+                                                "current_sha256":  "DA25A501FC6107151A6237859630594233F738D8DC7FD9025495FC432DE9A193",
+                                                "current_bytes":  4387,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "2CB133474CD94DEBB1B7AB0D84B11CE8539CFBD672FBF1D1181888C885F087EF",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Occupant/OccupantPosture.cpp",
+                                                "frozen_sha256_v1_0":  "97625A1A805C9FD027B30848132777607E1D4DC741FB9AA2BA59A8048559070C",
+                                                "frozen_bytes":  18442,
+                                                "current_sha256":  "488F7F645836B3935C46FEF760BCDCD8497D4AC26CB800A2731DAD6FAAA7A242",
+                                                "current_bytes":  19457,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "97625A1A805C9FD027B30848132777607E1D4DC741FB9AA2BA59A8048559070C",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Occupant/OccupantPosture.h",
+                                                "frozen_sha256_v1_0":  "4CB3E89C23E61F4F44FA4FE9DD230634FC54975F763D4394F89714A71CF2052F",
+                                                "frozen_bytes":  5112,
+                                                "current_sha256":  "139C7D4B1A203C88BD1033D5FF718F975B991EA94C755285227DD0967A63ACAB",
+                                                "current_bytes":  5732,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "4CB3E89C23E61F4F44FA4FE9DD230634FC54975F763D4394F89714A71CF2052F",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Projection/OverlayPalette.cpp",
+                                                "frozen_sha256_v1_0":  "3DC99AFDBC6EC2DF4F8D825DE341ADA8FF06DA1A9B900F7C15CAFDC0BF169410",
+                                                "frozen_bytes":  1443,
+                                                "current_sha256":  "A4DD81E0EA2C2F86766DDF61EF0F38865468889A625049947DB8C7C149EBCDE1",
+                                                "current_bytes":  1506,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "3DC99AFDBC6EC2DF4F8D825DE341ADA8FF06DA1A9B900F7C15CAFDC0BF169410",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Projection/OverlayPalette.h",
+                                                "frozen_sha256_v1_0":  "5B8C4ECD8C939ADF4A0A892F1B4E6F0667228FCD110EFDD3E6161D55B1C0DE30",
+                                                "frozen_bytes":  2661,
+                                                "current_sha256":  "BE8A2FE2A57498FBF9A0C27602EC55DFD92E8EB2E08972856C2747671B00A064",
+                                                "current_bytes":  2935,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "5B8C4ECD8C939ADF4A0A892F1B4E6F0667228FCD110EFDD3E6161D55B1C0DE30",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Projection/StoolStage.cpp",
+                                                "frozen_sha256_v1_0":  "601BC070A920BAD37B0DD676E2B3AA1C86CAD1B151000FA540A408A2CE54EC27",
+                                                "frozen_bytes":  45168,
+                                                "current_sha256":  "15C0876A9C9AD29F6224A411C7B9B7867A4ADFA148CCE840E9792A5BAB4DAF28",
+                                                "current_bytes":  49302,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "601BC070A920BAD37B0DD676E2B3AA1C86CAD1B151000FA540A408A2CE54EC27",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            },
+                                            {
+                                                "path":  "ps8-experience/NexaStool4D/Source/NexaStool4D/Projection/StoolStage.h",
+                                                "frozen_sha256_v1_0":  "295C983B72D438714DD5AF4FF6F11B63D90D58532B937B103BE5462006D5DD6B",
+                                                "frozen_bytes":  7907,
+                                                "current_sha256":  "3A830870BA7AB646253718884E4C1974098C726A764CB329F60A2AF4F1977A02",
+                                                "current_bytes":  8483,
+                                                "frozen_bytes_recoverable_from":  "git f7c60cd",
+                                                "recovered_sha256":  "295C983B72D438714DD5AF4FF6F11B63D90D58532B937B103BE5462006D5DD6B",
+                                                "recoverable":  true,
+                                                "current_tracked_at_head":  true
+                                            }
+                                        ],
+                   "missing_files":  [
+
+                                     ]
+               },
+    "deleted_logs":  {
+                         "status_counts_frozen_to_head":  {
+                                                              "A":  110,
+                                                              "D":  239,
+                                                              "R":  15
+                                                          },
+                         "frozen_era_paths_no_longer_at_head":  254,
+                         "recoverable_from_frozen_commit":  254,
+                         "missing_specs":  [
+
+                                           ],
+                         "all_recoverable":  true,
+                         "note":  "R sources are frozen-era paths that git pairs with later logs by content similarity; they are counted as gone and checked for recoverability exactly like D entries."
+                     },
+    "evidence":  [
+                     {
+                         "path":  "nexa/workspace/history/nexa-session-1788603223.jsonl",
+                         "exists":  true,
+                         "bytes":  8728,
+                         "sha256":  "325A1634B9EC99F01513E384DDE0EE0FA1E1B28F24D97EC981F564537AA0865B",
+                         "last_write_utc":  "2026-09-05T10:15:33.6658596Z",
+                         "tracked_at_head":  true
+                     },
+                     {
+                         "path":  "stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/r2falsified-drill.log",
+                         "exists":  true,
+                         "bytes":  244297,
+                         "sha256":  "36AAAA0F1143D2CF9587802FE9C060723AC8EE84BD56E0B0F998F4CD49E2BE57",
+                         "last_write_utc":  "2026-09-05T11:06:07.9317894Z",
+                         "tracked_at_head":  false
+                     },
+                     {
+                         "path":  "stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/r5-run2.log",
+                         "exists":  true,
+                         "bytes":  372966,
+                         "sha256":  "40BBFBE5A8A14B45100A9662A751C52322A3DAF714B0345857A1E51364612FB2",
+                         "last_write_utc":  "2026-09-05T11:14:15.7526576Z",
+                         "tracked_at_head":  false
+                     },
+                     {
+                         "path":  "stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/r0-boundary.log",
+                         "exists":  true,
+                         "bytes":  346898,
+                         "sha256":  "BAE9A7342390EECBCBE1F951E9F9000F97370E9D8F90D396EC9FA58744364CF2",
+                         "last_write_utc":  "2026-09-05T06:09:23.0583270Z",
+                         "tracked_at_head":  false
+                     }
+                 ],
+    "evidence_ignore_rule":  [
+                                 ".gitignore:48:stool/experiments/ps8-experience/NexaStool4D/Saved/\tstool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/r5-run2.log"
+                             ],
+    "test_counts":  {
+                        "r5_run2_found":  [
+                                              "112"
+                                          ],
+                        "r5_run2_success":  112,
+                        "r5_run2_fail":  0,
+                        "r0_boundary_found":  [
+                                                  "88"
+                                              ],
+                        "r0_boundary_success":  88,
+                        "r0_boundary_fail":  0
+                    },
+    "executable":  {
+                       "path":  "stool/experiments/ps8-experience/NexaStool4D/Binaries/Win64/UnrealEditor-NexaStool4D.dll",
+                       "exists":  true,
+                       "bytes":  2240000,
+                       "sha256":  "91BE10FF5DD9E97BD14F9E754EA869A61D6EEC12857D3715FA3CF3A942E0A5F8",
+                       "last_write_utc":  "2026-09-05T11:12:58.2539400Z",
+                       "tracked_at_head":  false
+                   },
+    "governance_files":  [
+                             {
+                                 "path":  "nexa/qualification/R8-HELD-OUT-HUMAN-PROOF-v1.0-DRAFT-UNAPPROVED.json",
+                                 "exists":  true,
+                                 "bytes":  5406,
+                                 "sha256":  "F64F0D2CF32CBA99DC9B80F6E740485E017993083029B411F3E54F13C83D03BB",
+                                 "last_write_utc":  "2026-09-05T10:38:18.8328539Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "stool/nexa-env.cmd",
+                                 "exists":  true,
+                                 "bytes":  2670,
+                                 "sha256":  "1166DBFF1D1FCA66E98CBD3CA1F345C26B0DE4B92EB83994519A4CFA44F87325",
+                                 "last_write_utc":  "2026-09-05T06:07:29.6908229Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "stool/nexa-stool.cmd",
+                                 "exists":  true,
+                                 "bytes":  11373,
+                                 "sha256":  "AE2A02AF183693CE818C97FCD25EAE0BABA2087FD9BBCCC8F9398561D685D778",
+                                 "last_write_utc":  "2026-09-05T06:11:34.3160309Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "stool/experiments/ps8-experience/PS8-FREEZE-SUPERSESSION-v1.1-PROPOSED-UNAPPROVED.json",
+                                 "exists":  true,
+                                 "bytes":  7728,
+                                 "sha256":  "DC3867028842F77C715850B87972073139A704B08560BFB665840286F59106BB",
+                                 "last_write_utc":  "2026-09-05T06:11:55.8892356Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "nexa/docs/CHECKPOINT-R0-TRUTHFUL-GOVERNANCE-RECORD-v1.0.md",
+                                 "exists":  true,
+                                 "bytes":  10857,
+                                 "sha256":  "22EC45034F28ED43603E83440E8F43EEAFC9DCC81B3C1E323B7DEF2F177CFC26",
+                                 "last_write_utc":  "2026-09-05T10:26:23.3198545Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "nexa/docs/R0-R8-CORRECTED-ROADMAP-AND-STATUS-2026-09-05.md",
+                                 "exists":  true,
+                                 "bytes":  13497,
+                                 "sha256":  "3BD8A79C1A114F52799DD808906A95FFD38A8830B18BB3D48020252DA24248B4",
+                                 "last_write_utc":  "2026-09-05T11:15:43.1224839Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "nexa/docs/CP-STATUS-CORRECTION-AND-REOPENING-v1.0.md",
+                                 "exists":  true,
+                                 "bytes":  27300,
+                                 "sha256":  "CD1EB35D12189E7E78F26A26CA14CD51874B2B182867A26A4C8AF567A20D7342",
+                                 "last_write_utc":  "2026-09-05T10:46:00.3245321Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "nexa/docs/CHECKPOINT-R0-GOVERNANCE-PACKAGE-FOR-OWNER-DECISION-v1.0.md",
+                                 "exists":  true,
+                                 "bytes":  17978,
+                                 "sha256":  "4B0082F69C40F1ADB3775E23E4CF795323AB21342F880C72864C3441BC91F72F",
+                                 "last_write_utc":  "2026-09-06T10:11:24.6360879Z",
+                                 "tracked_at_head":  true
+                             },
+                             {
+                                 "path":  "docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md",
+                                 "exists":  true,
+                                 "bytes":  2476,
+                                 "sha256":  "8B063A4BBB5220294FF6B32FBE834FFAA0D7E098F95549C88F7C83F79A6BF980",
+                                 "last_write_utc":  "2026-08-29T06:24:21.8872440Z",
+                                 "tracked_at_head":  true
+                             }
+                         ],
+    "owner_approval_receipt":  {
+                                   "transcript":  "D:\\claude-config\\projects\\d--personal-project-NEXA-4\\7e3fb645-949f-4572-9ed6-d942286b715e.jsonl",
+                                   "exists":  true,
+                                   "sentence_hits_all_lines":  7,
+                                   "owner_authored_lines_tool_echoes_excluded":  1,
+                                   "on_c_drive":  false,
+                                   "note":  "tool results are stored as user-role lines; only lines without tool_result are the owner typing"
+                               },
+    "supersession_v1_2":  {
+                              "path":  "stool/experiments/ps8-experience/PS8-FREEZE-SUPERSESSION-v1.2-PROPOSED-UNAPPROVED.json",
+                              "sha256":  "12543182DD621616C163250DEC4568FFCD8BDA18CA5034685AD0E1F6390A5DA2",
+                              "owner_approved":  false
+                          }
+}

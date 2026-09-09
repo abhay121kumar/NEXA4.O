@@ -294,3 +294,196 @@ effect : after VS Code restart; first new session must be checked to write under
 
 **Verdict unchanged:** `HOLD — GOVERNANCE_NOT_APPROVED` until items 2–4 are decided and
 the owner approves this package.
+
+---
+
+## Mechanical completion, 2026-09-06 (append-only) — under the Mechanical Automation and Genuine Human-Gate Rule
+
+**Owner instruction (verbatim, chat, 2026-09-06):** *"Follow the Mechanical Automation
+and Genuine Human-Gate Rule exactly. For R0, I will make only the decisions that
+genuinely require owner judgment. Do not ask me to perform or certify any
+deterministic/mechanical validation such as hashes, file existence, JSON/schema checks,
+path checks, counts, Git checks, or reproducibility checks. My decision on Contract
+v1.1 is: APPROVE. … After the mechanical work is complete, present me with only the
+remaining genuine owner decision(s), if any. If no genuine owner decision remains,
+state exactly what evidence proves that and leave R0 awaiting my explicit approval."*
+
+**Owner action received:** commit `5ed296de40fc25bd6678b893f9424ea821333a1f`
+("better ui of stool but still work is pending"), parent = the frozen-source commit
+`f7c60cd`. VS Code restarted; `CLAUDE_CONFIG_DIR` verified live.
+
+**Every deterministic check was run by machine** with
+`nexa/tools/r0-mechanical-verification.ps1`; the full result is
+`nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json`. Three defects in the checker
+itself were found and fixed before the final run and are recorded in the script's
+comments: (a) a wrapper function named `Git` shadowed `git.exe` and recursed; (b) the
+stdin pipe to `cat-file --batch-check` prepended an encoding preamble to the first spec,
+so one recoverable file was reported "missing" on two runs; replaced by per-path
+`ls-tree`; (c) the receipt count included the machine's own echoes of the owner's
+sentence; now counts owner-authored lines only.
+
+### Item-by-item result (numbers from the final run)
+
+| Item | Result | Status |
+|---|---|---|
+| 1 Preserve failed sessions and superseded closures | `nexa-session-1788603223.jsonl` tracked at HEAD, sha `325A1634…0865B`. `r2falsified-drill.log` exists, sha `36AAAA0F…2BE57`, **untracked** (see D2). 254 frozen-era `stool/logs` paths (239 D + 15 rename sources) → **254/254 present at `f7c60cd`**. `CLOSURE-SUPERSESSION-RECORD-2026-08-31.md` present. | **MACHINE-COMPLETE** |
+| 2 Contract v1.1 | Owner **APPROVED**. Frozen as `nexa/contract/NEXA-LOOP-CONTRACT-v1.1.json`, sha256 `6AEA1775EF40B26533F6F53881B2F06BA4E1703D3DD430BDBB2AF6F27B29C2D1`, pin file written and re-read equal. Draft left unchanged (sha recorded). `added_requirements`, `carried_forward_from_v1_0`, `supersession` compared field-for-field against the draft: **identical, identical, identical**. v1.0 file still matches its pin. Receipt: owner-authored transcript line count **1** (7 total hits, 6 are machine echoes). | **DONE** (owner decided; machine executed) |
+| 3 Freeze supersession | Recomputed against the committed tree: 83 checked, 0 missing, **16 mismatched, 67 unchanged**, manifest self-reproduces (`9AFC9170…CDE9C`), **16/16 frozen versions recovered from `f7c60cd` with matching sha256**. New proposal `PS8-FREEZE-SUPERSESSION-v1.2-PROPOSED-UNAPPROVED.json` bound to commit `5ed296d` / tree `HEAD^{tree}`, sha `12543182…5A5DA2`, `owner_approved: false`. v1.1 proposal left as history (its hashes were taken from a moving tree). | **PREPARED → owner decision D1** |
+| 4 Source checkpoint | Owner committed `5ed296d`; 2,814 tracked files; parent is the frozen source. Working tree after this mechanical pass: 2 modified memory files + 5 untracked governance artifacts, all produced by this pass; **no source or frozen file modified**. | **DONE by owner; 7 new paths await owner commit (action, not judgment)** |
+| 5 Drive boundary | Decided by owner (above). | **DONE** |
+| 6 Identities together | All previously `NOT COMPUTED` values now computed in the JSON: HEAD, tree, contract hashes and pins, manifest aggregate (stored and current), evidence hashes, executable sha `91BE10FF…0A5F8` written `2026-09-05T11:12:58Z` (**predates the commit; built from the then-uncommitted tree**), R8 draft, boundary files, governance-record hashes. Test counts re-derived in-log: r5-run2 **112 found / 112 Success / 0 Fail**; r0-boundary **88 / 88 / 0**. | **DONE** |
+
+### Pass conditions after the mechanical pass
+
+| Condition | Status |
+|---|---|
+| Owner approves the governance package | **NOT GIVEN** → D3 |
+| Frozen and current files are not confused | **MET**, and now bound to a commit |
+| Recoverable history remains recoverable | **MEASURED**: 16/16 and 254/254 from git. **Exception:** the four run/test logs cited as evidence live under `Saved/`, which `.gitignore:48` ignores; they are hash-identified but not recoverable from git → D2 |
+| No machine-authored record impersonates owner authority | **MET**: v1.1 approval carries the owner's verbatim words plus an independent transcript receipt (1 owner-authored line) |
+| Drive-boundary exceptions are explicit | **MET and DECIDED** |
+
+### Remaining GENUINE owner decisions (authority, not mechanics)
+
+- **D1 — Freeze supersession v1.2:** APPROVE (the 16 listed CP0-frozen files are officially superseded by their versions at commit `5ed296d`; v1.0 manifest stays as history) or REJECT (revert the 16 to their frozen bytes, all recoverable). Machine cannot decide: it changes what "frozen" means.
+- **D2 — Evidence custody:** the evidence logs (`r5-run2.log`, `r0-boundary.log`, `r2falsified-drill.log`) are outside git by the `Saved/` ignore rule. (a) un-ignore `Saved/NexaTests/logs/` and commit them, or (b) accept hash-only identity (recorded) with content outside git. Machine cannot decide: it is a custody policy.
+- **D3 — Approve this package** → R0 closes → R1 opens.
+
+**Owner action reserved by the owner's own rule (not a judgment):** commit the 7 new
+paths listed in the porcelain output of the JSON once D1/D2 are answered, so their
+approval fields can be filled first.
+
+**Machine work queued for R1 preparation, no decision needed:** rebuild from `5ed296d`
+through `stool/nexa-stool.cmd` so the executable the owner walks through is the
+committed source (the present binary predates the commit).
+
+**Verdict:** `HOLD — GOVERNANCE_NOT_APPROVED` — awaiting D1, D2, D3.
+
+### D2 decided, 2026-09-06 (append-only)
+
+**Owner's words (chat, verbatim):** *"yes put the log file inside the gitignore"*
+
+**Reading:** option (b), hash-only custody. The test/drill evidence logs remain outside
+git; their identity is the sha256 set recorded in
+`nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json` (`r5-run2.log`
+`40BBFBE5…12FB2`, `r0-boundary.log` `BAE9A734…4CF2`, `r2falsified-drill.log`
+`36AAAA0F…2BE57`). Content recoverability of those logs from git is **not** claimed.
+
+**Machine execution:** an explicit line
+`stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/` added to
+`.gitignore` directly under the existing `Saved/` rule, with a comment naming this
+decision. The rule was already in effect through `Saved/`; the new line makes it
+visible on its own. Verification by `git check-ignore -v` is recorded in the
+conversation of the same date.
+
+**Remaining:** D1 (supersession v1.2) and D3 (approve this package). Then the owner
+commits the new governance paths (now 8, including `.gitignore`).
+
+### Owner correction of the D1 / D3 / commit wording, 2026-09-06 (append-only; supersedes the wording above where they differ)
+
+The owner reviewed the machine's presentation and corrected it. Owner text adopted
+verbatim as the governing wording:
+
+> **D1 — Decide freeze supersession v1.2.** Approving D1 makes the 16 listed
+> CP0-frozen files' versions at commit `5ed296de40fc25bd6678b893f9424ea821333a1f` the
+> officially accepted successors to their v1.0-frozen versions. The v1.0 manifest and
+> the v1.1 unapproved proposal remain unchanged as history.
+> Reply `APPROVE D1`, `REJECT D1`, or state a required revision.
+> `REJECT D1` rejects this supersession proposal; it does not silently rewrite history.
+> Reverting the 16 files to their v1.0-frozen bytes would be a separate explicitly
+> recorded implementation action. A machine cannot decide D1 because it changes the
+> owner-governed freeze boundary.
+
+> **D3 — Approve the completed R0 governance package.** D3 may be decided after D1 is
+> resolved and its outcome has been entered into the supersession and governance
+> records. D2 is already decided.
+> Reply `APPROVE D3`, `REJECT D3`, or state a required correction.
+> `APPROVE D3` supplies the remaining owner-approval condition. R0 closes only after
+> the machine verifies that all five R0 pass conditions remain met against the final
+> recorded D1/D2/D3 state. If that deterministic verification fails, R0 remains
+> `HOLD — GOVERNANCE_NOT_APPROVED` or receives the exact new failure reason.
+
+> **Owner-controlled source action after D1 and D3:** after the machine records D1 and
+> D3 and regenerates the final mechanical receipt, review the fresh
+> `git status --porcelain` output and commit the exact governance paths listed by that
+> new receipt. Do not rely on the earlier count of seven or call every entry a new
+> path. The machine must first verify that no product source, frozen file, unrelated
+> user work, or unintended artifact has entered the commit set.
+
+**Machine errors the owner corrected, recorded so they are not repeated:**
+
+1. "reject means revert" fused a governance judgment with a destructive implementation
+   consequence. Rejection rejects the proposal; reversion is a separate, explicit,
+   recorded action.
+2. "D3 is the pass condition itself; only it closes R0" overstated one of five
+   conditions. Closure is a machine verification of all five against the final
+   recorded state, after the owner's approval.
+3. "commit the 7 new paths" cited a stale count from an earlier snapshot and
+   mislabelled modified tracked files as new. Commit sets are read from a fresh
+   porcelain manifest produced after the decisions are recorded, and screened by
+   machine for product source, frozen files, unrelated work and unintended artifacts.
+
+**Governing order (owner's):**
+
+```text
+D1 owner decision
+→ machine records and verifies D1
+→ D3 owner decision
+→ machine records D3 and runs final R0 closure verification
+→ fresh porcelain manifest
+→ owner reviews and commits exact governance set
+→ R0 closure receipt tied to that commit
+→ R1 opens
+```
+
+**Machine-readable state and tooling added for this order:**
+`nexa/docs/R0-OWNER-DECISIONS-2026-09-06.json` (decisions, owner words verbatim,
+receipts) and `nexa/tools/r0-closure-verification.ps1` (checks the five conditions
+against that record, screens the commit set, writes
+`nexa/docs/R0-CLOSURE-VERIFICATION-2026-09-06.json`). Its first run, with D1 and D3
+unrecorded, must return HOLD naming exactly those two; that run is its negative
+control and is recorded in the output file.
+
+**Negative control executed 2026-09-06, preserved as
+`nexa/docs/R0-CLOSURE-VERIFICATION-2026-09-06-NEGATIVE-CONTROL.json`:** verdict
+`HOLD — GOVERNANCE_NOT_APPROVED`; reasons exactly "D1 not recorded", "D3 not recorded",
+"condition 1 … D3 is not APPROVE"; conditions 2–5 true; recoverability re-measured
+16/16 frozen files and 254/254 frozen-era logs; fresh porcelain manifest 12 entries,
+all classified governance, 0 screening failures. The checker fails for the intended
+reasons and for no others. Later runs overwrite only the main output file.
+
+---
+
+## Phase 0 product reset — R0 finalised in its honest state, 2026-09-06 (append-only; terminal for the R-series)
+
+**Owner direction (verbatim excerpt, chat, 2026-09-06):** *"claude actually we move away
+from the goal so read this again now we need to work exact in this order so complete
+till phase 1 then only stop. don't make any mistake."* The plan's Phase 0 reads:
+*"Finish the minimum R0 record. Freeze the stool as historical research. Stop
+additional stool features and governance expansion. Write the new generic 4D creation
+contract. Define 'real time,' 'generic,' 'editable,' and '4D' measurably."*
+
+**R0 state at finalisation (no decision inferred):**
+
+| Decision | State |
+|---|---|
+| D1 freeze supersession v1.2 | **NOT DECIDED** by the owner. Proposal stays `owner_approved: false`. |
+| D2 evidence-log custody | DECIDED: hash-only (owner words recorded). |
+| D3 approve the R0 package | **NOT DECIDED** by the owner. |
+| Verdict | `HOLD — GOVERNANCE_NOT_APPROVED` |
+
+This is the minimum truthful R0 record: every mechanical item is measured and
+recorded; the owner-only decisions are shown as undecided rather than assumed. The
+closure verifier and its negative control remain on disk; if the owner ever answers
+D1/D3, the recorded order still applies. Nothing here approves, closes, or reverts.
+
+**Consequence of the reset:** R1–R8 are **not executed**. The stool programme (PS0–PS11,
+checkpoints A–H, R0–R8, loop contracts v1.0 and v1.1) is frozen as historical research
+by `stool/docs/STOOL-HISTORICAL-FREEZE-2026-09-06.md`. No further stool feature or
+governance expansion. Source identity at the freeze: commit
+`5ed296de40fc25bd6678b893f9424ea821333a1f`; the uncommitted governance artifacts listed
+in the negative-control manifest remain for the owner to commit or discard; their
+commit is not a Phase 0 requirement.
+
+**Where work continues:** `nexa4d/` — the generic prompt-to-anything 4D creation
+application, under `nexa4d/contract/NEXA-4D-CREATION-CONTRACT-v0.1-DRAFT-UNAPPROVED.json`.

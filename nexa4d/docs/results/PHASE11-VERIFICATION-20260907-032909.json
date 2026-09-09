@@ -1,0 +1,87 @@
+{
+    "run_utc":  "2026-09-07T03:29:09.3033280Z",
+    "checkpoints":  {
+                        "CP1_autosave_is_atomic_kept_and_on_a_policy":  {
+                                                                            "pass":  true,
+                                                                            "evidence":  "autosaves are written through a temporary file and a rename, pruned to the agreed count, never left half written, immediate on the first call, forceable when it matters, and refused when the interval has not elapsed"
+                                                                        },
+                        "CP2_a_killed_session_is_recovered_and_a_clean_one_is_not":  {
+                                                                                         "pass":  true,
+                                                                                         "evidence":  "a session that never closed is detected from its marker and its work comes back to the same content hash; a properly closed session, an unused directory and a missing autosave each report the truth instead of offering something"
+                                                                                     },
+                        "CP3_provider_outages_do_not_corrupt_projects":  {
+                                                                             "pass":  true,
+                                                                             "evidence":  "a provider going down mid-build left the content hash unchanged and the world valid, the position was written down, building resumed and finished when the provider returned, and the project needed no recovery afterwards"
+                                                                         },
+                        "CP4_old_world_versions_migrate":  {
+                                                               "pass":  true,
+                                                               "evidence":  "the compatibility suite ran 26 checks with 0 failures and 1 detection controls, over stored v1 fixtures loaded and migrated forward"
+                                                           },
+                        "CP5_release_builds_contain_no_development_artifacts":  {
+                                                                                    "pass":  true,
+                                                                                    "evidence":  "staged 25 files with 0 development artifacts, checked against a list of object files, build systems, test sources, logs, part files and autosaves"
+                                                                                },
+                        "CP6_generated_files_stay_under_builds":  {
+                                                                      "pass":  true,
+                                                                      "evidence":  "no generated directory outside builds/, with one named exception: adapters/rendering/unreal/NexaStudio/ {Intermediate, Binaries, Saved, DerivedDataCache}: Unreal requires these beside its own project file; they are git-ignored and confined to the adapter subtree"
+                                                                  },
+                        "CP7_a_clean_installation_opens_and_upgrades_an_old_world":  {
+                                                                                         "pass":  true,
+                                                                                         "evidence":  "a fresh directory was given only the staged material and opened piston_assembly.json: the sample world is nexa-world-v1 and is migrated forward on load, which the compatibility suite proves separately"
+                                                                                     },
+                        "CP8_every_dependency_is_inventoried_with_its_licence":  {
+                                                                                     "pass":  true,
+                                                                                     "evidence":  "3 components inventoried, 1 of them vendored source, 0 missing licences"
+                                                                                 },
+                        "CP9_the_compatibility_matrix_is_measured_and_names_what_is_untested":  {
+                                                                                                    "pass":  true,
+                                                                                                    "evidence":  "one measured configuration carrying 11 phase verdicts, with 4 untested configurations named rather than implied"
+                                                                                                },
+                        "CP10_a_long_session_does_not_drift_or_leak":  {
+                                                                           "pass":  true,
+                                                                           "evidence":  "ran 300 s over 14576 cycles with 43728 undos and 14576 reloads: the world returned to its starting content hash every cycle, every save reloaded identically, it stayed internally consistent, and the working set moved 0.5 MB after the first minute (peak 16.765625 MB, worst tick 5.272 ms)"
+                                                                       },
+                        "CP11_telemetry_is_off_until_it_is_turned_on_and_says_what_it_records":  {
+                                                                                                     "pass":  true,
+                                                                                                     "evidence":  "nothing is counted or written while telemetry is off; once on it records counts and timings only, names exactly what it records, is written locally, carries no content or identity, and forgets what it had when switched off"
+                                                                                                 },
+                        "CP12_a_minimum_installation_still_works_and_says_what_is_missing":  {
+                                                                                                 "pass":  true,
+                                                                                                 "evidence":  "with no model, no providers and no renderer a person can still open, inspect, change and move through a world, and each missing capability is named with the reason"
+                                                                                             },
+                        "CP13_dependency_direction_still_one_way":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "dependency check: files=62 violations=0"
+                                                                    },
+                        "CP14_installer_updater_and_signed_artifacts":  {
+                                                                            "pass":  false,
+                                                                            "hold":  true,
+                                                                            "owner_input_required":  "a code signing certificate and a distribution channel. Nothing here is signed, no installer is built, and no update endpoint exists. The staged release layout and its manifest with per-file SHA-256 hashes are in place so that signing and packaging have something to act on."
+                                                                        }
+                    },
+    "failures":  [
+
+                 ],
+    "holds":  [
+                  "CP14_installer_updater_and_signed_artifacts"
+              ],
+    "suite":  {
+                  "ctest_exit":  0,
+                  "session":  {
+                                  "checks":  26,
+                                  "pass":  26,
+                                  "fail":  0,
+                                  "controls":  9,
+                                  "detection_failures":  0
+                              },
+                  "core_clean":  true
+              },
+    "soak":  {
+                 "ran_seconds":  300.003699,
+                 "cycles":  14576,
+                 "growth_after_warmup_mb":  0.50390625,
+                 "peak_mb":  16.765625,
+                 "worst_tick_ms":  5.272
+             },
+    "verdict":  "PHASE 11 CORE PASS - SIGNING AND PACKAGING HOLD"
+}

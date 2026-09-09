@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "NEXA Projection",
+	"Description": "Unreal projection adapter for the NEXA 4D world kernel. Projects world state into actors and reads input back as validated change sets. The kernel is the source of truth; nothing here owns world state.",
+	"Category": "NEXA",
+	"CreatedBy": "NEXA",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "NexaProjection",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+	]
+}

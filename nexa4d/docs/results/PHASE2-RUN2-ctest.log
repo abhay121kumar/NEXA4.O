@@ -1,0 +1,115 @@
+﻿toolchain: g++.exe (GCC) 16.1.0 | cmake version 4.4.0 | ninja 1.13.2
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+[1/29] Generating CXX dyndep file CMakeFiles/phase1_representation_tests.dir/CXX.dd
+[2/27] Generating CXX dyndep file tests/unit/CMakeFiles/foundation_tests.dir/CXX.dd
+[3/25] Generating CXX dyndep file tests/unit/CMakeFiles/world_tests.dir/CXX.dd
+[4/23] Generating CXX dyndep file tests/unit/CMakeFiles/transactions_tests.dir/CXX.dd
+[5/21] Generating CXX dyndep file tests/performance/CMakeFiles/large_world_tests.dir/CXX.dd
+[6/19] Generating CXX dyndep file tests/compatibility/CMakeFiles/migration_tests.dir/CXX.dd
+[7/17] Generating CXX dyndep file tests/compatibility/CMakeFiles/dump_v1_fixtures.dir/CXX.dd
+[8/15] Scanning "D:/personal project/NEXA-4/nexa4d/tests/performance/kernel_perf_tests.cpp" for CXX dependencies
+[9/15] Scanning "D:/personal project/NEXA-4/nexa4d/tests/unit/runtime_tests.cpp" for CXX dependencies
+[10/15] Generating CXX dyndep file tests/performance/CMakeFiles/kernel_perf_tests.dir/CXX.dd
+[11/15] Generating CXX dyndep file tests/unit/CMakeFiles/runtime_tests.dir/CXX.dd
+[12/15] Building CXX object tests/performance/CMakeFiles/kernel_perf_tests.dir/kernel_perf_tests.cpp.obj
+In file included from D:/personal project/NEXA-4/nexa4d/libs/runtime/include/nexa/runtime/kernel.hpp:21,
+                 from D:/personal project/NEXA-4/nexa4d/tests/performance/kernel_perf_tests.cpp:4:
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp: In member function 'nexa::foundation::Json nexa::transactions::TransactionLog::Touch::beforeFragment() const':
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:247:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  247 |       for (auto& [id, j] : entBefore) f["entities"].push_back(j); for (auto& [id, j] : compBefore) f["components"].push_back(j); for (auto& [id, j] : relBefore) f["relations"].push_back(j);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:247:67: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  247 |       for (auto& [id, j] : entBefore) f["entities"].push_back(j); for (auto& [id, j] : compBefore) f["components"].push_back(j); for (auto& [id, j] : relBefore) f["relations"].push_back(j);
+      |                                                                   ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:248:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  248 |       for (auto& [id, j] : behBefore) f["behaviours"].push_back(j); for (auto& [id, j] : conBefore) f["constraints"].push_back(j); for (auto& [id, j] : depBefore) f["dependencies"].push_back(j);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:248:69: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  248 |       for (auto& [id, j] : behBefore) f["behaviours"].push_back(j); for (auto& [id, j] : conBefore) f["constraints"].push_back(j); for (auto& [id, j] : depBefore) f["dependencies"].push_back(j);
+      |                                                                     ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:249:7: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  249 |       if (timeline) f["timeline"] = *timeline; return f;
+      |       ^~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:249:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  249 |       if (timeline) f["timeline"] = *timeline; return f;
+      |                                                ^~~~~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp: In member function 'nexa::foundation::Json nexa::transactions::TransactionLog::Touch::afterFragment(const nexa::world::World&) const':
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:259:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  259 |       for (auto& [id, j] : entBefore) addE(id); for (auto& [id, j] : compBefore) addC(id); for (auto& [id, j] : relBefore) addR(id); for (auto& [id, j] : behBefore) addB(id); for (auto& [id, j] : conBefore) addK(id); for (auto& [id, j] : depBefore) addD(id);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:259:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  259 |       for (auto& [id, j] : entBefore) addE(id); for (auto& [id, j] : compBefore) addC(id); for (auto& [id, j] : relBefore) addR(id); for (auto& [id, j] : behBefore) addB(id); for (auto& [id, j] : conBefore) addK(id); for (auto& [id, j] : depBefore) addD(id);
+      |                                                 ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:261:7: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  261 |       if (timeline) f["timeline"] = World::timelineToJson(w.timeline()); return f;
+      |       ^~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:261:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  261 |       if (timeline) f["timeline"] = World::timelineToJson(w.timeline()); return f;
+      |                                                                          ^~~~~~
+[13/15] Linking CXX executable tests\performance\kernel_perf_tests.exe
+[14/15] Building CXX object tests/unit/CMakeFiles/runtime_tests.dir/runtime_tests.cpp.obj
+In file included from D:/personal project/NEXA-4/nexa4d/libs/runtime/include/nexa/runtime/kernel.hpp:21,
+                 from D:/personal project/NEXA-4/nexa4d/tests/unit/runtime_tests.cpp:3:
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp: In member function 'nexa::foundation::Json nexa::transactions::TransactionLog::Touch::beforeFragment() const':
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:247:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  247 |       for (auto& [id, j] : entBefore) f["entities"].push_back(j); for (auto& [id, j] : compBefore) f["components"].push_back(j); for (auto& [id, j] : relBefore) f["relations"].push_back(j);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:247:67: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  247 |       for (auto& [id, j] : entBefore) f["entities"].push_back(j); for (auto& [id, j] : compBefore) f["components"].push_back(j); for (auto& [id, j] : relBefore) f["relations"].push_back(j);
+      |                                                                   ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:248:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  248 |       for (auto& [id, j] : behBefore) f["behaviours"].push_back(j); for (auto& [id, j] : conBefore) f["constraints"].push_back(j); for (auto& [id, j] : depBefore) f["dependencies"].push_back(j);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:248:69: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  248 |       for (auto& [id, j] : behBefore) f["behaviours"].push_back(j); for (auto& [id, j] : conBefore) f["constraints"].push_back(j); for (auto& [id, j] : depBefore) f["dependencies"].push_back(j);
+      |                                                                     ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:249:7: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  249 |       if (timeline) f["timeline"] = *timeline; return f;
+      |       ^~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:249:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  249 |       if (timeline) f["timeline"] = *timeline; return f;
+      |                                                ^~~~~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp: In member function 'nexa::foundation::Json nexa::transactions::TransactionLog::Touch::afterFragment(const nexa::world::World&) const':
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:259:7: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  259 |       for (auto& [id, j] : entBefore) addE(id); for (auto& [id, j] : compBefore) addC(id); for (auto& [id, j] : relBefore) addR(id); for (auto& [id, j] : behBefore) addB(id); for (auto& [id, j] : conBefore) addK(id); for (auto& [id, j] : depBefore) addD(id);
+      |       ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:259:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  259 |       for (auto& [id, j] : entBefore) addE(id); for (auto& [id, j] : compBefore) addC(id); for (auto& [id, j] : relBefore) addR(id); for (auto& [id, j] : behBefore) addB(id); for (auto& [id, j] : conBefore) addK(id); for (auto& [id, j] : depBefore) addD(id);
+      |                                                 ^~~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:261:7: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  261 |       if (timeline) f["timeline"] = World::timelineToJson(w.timeline()); return f;
+      |       ^~
+D:/personal project/NEXA-4/nexa4d/libs/transactions/include/nexa/transactions/transaction_log.hpp:261:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  261 |       if (timeline) f["timeline"] = World::timelineToJson(w.timeline()); return f;
+      |                                                                          ^~~~~~
+D:/personal project/NEXA-4/nexa4d/tests/unit/runtime_tests.cpp: In function 'int main(int, char**)':
+D:/personal project/NEXA-4/nexa4d/tests/unit/runtime_tests.cpp:118:84: warning: variable 'overBudget' set but not used [-Wunused-but-set-variable=]
+  118 |     std::vector<double> tickMs; auto start = std::chrono::steady_clock::now(); int overBudget = 0;
+      |                                                                                    ^~~~~~~~~~
+[15/15] Linking CXX executable tests\unit\runtime_tests.exe
+Test project D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+    Start 1: phase1_representation
+1/9 Test #1: phase1_representation ............   Passed    0.08 sec
+    Start 2: unit_foundation
+2/9 Test #2: unit_foundation ..................   Passed    0.01 sec
+    Start 3: unit_world
+3/9 Test #3: unit_world .......................   Passed    0.03 sec
+    Start 4: unit_transactions
+4/9 Test #4: unit_transactions ................   Passed    0.02 sec
+    Start 8: compat_dump_v1_fixtures
+5/9 Test #8: compat_dump_v1_fixtures ..........   Passed    0.02 sec
+    Start 5: unit_runtime
+6/9 Test #5: unit_runtime .....................   Passed    4.42 sec
+    Start 6: perf_large_world
+7/9 Test #6: perf_large_world .................   Passed    7.21 sec
+    Start 7: perf_kernel
+8/9 Test #7: perf_kernel ......................   Passed    0.47 sec
+    Start 9: compat_migration
+9/9 Test #9: compat_migration .................   Passed    0.03 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =  12.44 sec
+OK preset=windows-x64-release

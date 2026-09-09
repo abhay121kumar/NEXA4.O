@@ -1,0 +1,879 @@
+{
+ "behaviours": [
+  {
+   "enabled": true,
+   "id": 15,
+   "params": {
+    "max_deg": 60.0,
+    "min_deg": 0.0,
+    "period_s": 1.2
+   },
+   "state_var": "flex_deg",
+   "target": 13,
+   "type": "Hinge"
+  },
+  {
+   "enabled": true,
+   "id": 22,
+   "params": {
+    "max_deg": 60.0,
+    "min_deg": 0.0,
+    "period_s": 1.2
+   },
+   "state_var": "flex_deg",
+   "target": 20,
+   "type": "Hinge"
+  }
+ ],
+ "entities": [
+  {
+   "category": "anatomy",
+   "children": [
+    2
+   ],
+   "geometry": {
+    "dims": {},
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "None"
+   },
+   "id": 1,
+   "material": {
+    "b": 0.8,
+    "density_kg_m3": 0.0,
+    "g": 0.8,
+    "metallic": 0.0,
+    "name": "",
+    "r": 0.8,
+    "roughness": 0.5
+   },
+   "name": "skeleton",
+   "parent": 0,
+   "state": {
+    "gait_phase": {
+     "t": "int",
+     "v": 0
+    }
+   },
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    3,
+    11,
+    18
+   ],
+   "geometry": {
+    "dims": {
+     "x": 0.28,
+     "y": 0.16,
+     "z": 0.18
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 2,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "pelvis",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    5
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.02
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.15
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 3,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "spine_segment_1",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    7
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.02
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.3
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 5,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "spine_segment_2",
+   "parent": 3,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    9
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.15,
+     "radius": 0.02
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.44999999999999996
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 7,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "spine_segment_3",
+   "parent": 5,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "radius": 0.095
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Sphere"
+   },
+   "id": 9,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "skull",
+   "parent": 7,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    13
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.45,
+     "radius": 0.018
+    },
+    "local": {
+     "position": {
+      "x": -0.1,
+      "y": 0.0,
+      "z": -0.3
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 11,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "femur_left",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    16
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.42,
+     "radius": 0.015
+    },
+    "local": {
+     "position": {
+      "x": -0.1,
+      "y": 0.0,
+      "z": -0.75
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 13,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "tibia_left",
+   "parent": 11,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 0.09,
+     "y": 0.25,
+     "z": 0.05
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 16,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "foot_left",
+   "parent": 13,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    20
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.45,
+     "radius": 0.018
+    },
+    "local": {
+     "position": {
+      "x": 0.1,
+      "y": 0.0,
+      "z": -0.3
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 18,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "femur_right",
+   "parent": 2,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [
+    23
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.42,
+     "radius": 0.015
+    },
+    "local": {
+     "position": {
+      "x": 0.1,
+      "y": 0.0,
+      "z": -0.75
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 20,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "tibia_right",
+   "parent": 18,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "anatomy.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 0.09,
+     "y": 0.25,
+     "z": 0.05
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 23,
+   "material": {
+    "b": 0.82,
+    "density_kg_m3": 1900.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "bone",
+    "r": 0.93,
+    "roughness": 0.5
+   },
+   "name": "foot_right",
+   "parent": 20,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  }
+ ],
+ "format": "nexa-world-v1",
+ "name": "sample-D",
+ "next_id": 25,
+ "relations": [
+  {
+   "attrs": {
+    "joint": "intervertebral"
+   },
+   "from": 3,
+   "id": 4,
+   "to": 2,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "intervertebral"
+   },
+   "from": 5,
+   "id": 6,
+   "to": 3,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "intervertebral"
+   },
+   "from": 7,
+   "id": 8,
+   "to": 5,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "atlanto_occipital"
+   },
+   "from": 9,
+   "id": 10,
+   "to": 7,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "hip"
+   },
+   "from": 11,
+   "id": 12,
+   "to": 2,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "knee"
+   },
+   "from": 13,
+   "id": 14,
+   "to": 11,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 16,
+   "id": 17,
+   "to": 13,
+   "type": "Supports"
+  },
+  {
+   "attrs": {
+    "joint": "hip"
+   },
+   "from": 18,
+   "id": 19,
+   "to": 2,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {
+    "joint": "knee"
+   },
+   "from": 20,
+   "id": 21,
+   "to": 18,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 23,
+   "id": 24,
+   "to": 20,
+   "type": "Supports"
+  }
+ ],
+ "timeline": {
+  "duration_s": 2.4,
+  "keys": [
+   {
+    "t": 0.6,
+    "target": 1,
+    "value": {
+     "t": "int",
+     "v": 1
+    },
+    "var": "gait_phase"
+   }
+  ]
+ }
+}

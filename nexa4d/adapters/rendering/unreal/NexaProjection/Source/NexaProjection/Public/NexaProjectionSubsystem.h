@@ -1,0 +1,145 @@
+// Owns the world kernel for this Unreal world and projects it incrementally into actors.
+// Kernel = truth. Actors = disposable projection. Deltas, not rescans. Refinement is budgeted per tick.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include <memory>
+#include "nexa/interaction/experience.hpp"
+#include "NexaRenderModel.h"
+#include "NexaProjectionSubsystem.generated.h"
+
+class ANexaEntityActor;
+
+UCLASS()
+class NEXAPROJECTION_API UNexaProjectionSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+	virtual void Tick(float DeltaTime) override;
+	virtual bool IsTickable() const override { return true; }
+	virtual TStatId GetStatId() const override { RETURN_QUICK_DECLARE_CYCLE_STAT(UNexaProjectionSubsystem, STATGROUP_Tickables); }
+
+	// world lifecycle
+	bool LoadWorldFile(const FString& Path, FString& OutError);
+	bool SaveWorldFile(const FString& Path, FString& OutError) const;
+	bool HasWorld() const { return Kernel != nullptr; }
+	nexa::runtime::WorldKernel* GetKernel() { return Kernel.get(); }
+	const nexa::runtime::WorldKernel* GetKernel() const { return Kernel.get(); }
+	uint64 ContentHash() const;
+	int32 EntityCount() const;
+
+	// projection
+	void ProjectAll();                 // full projection (coarse), used at load and on renderer restart
+	void RebuildProjection();          // destroy every actor and project again from the kernel: the kernel is untouched
+	void ApplyDeltas();                // incremental, from deltaSince(last generation); additions are queued, not spawned inline
+	int32 SpawnSome(int32 MinCount, double BudgetMs);            // queued additions -> coarse actors: at least MinCount, then until the budget is spent
+	int32 RefineSome(int32 MaxCount, double BudgetMs = 0.0);   // coarse -> final, bounded per call (BudgetMs 0 = count only)
+	int32 PendingSpawns() const { return SpawnQueue.Num(); }
+	int32 PendingRefinements() const { return RefineQueue.Num() - RefineHead; }
+	bool HasPendingProjectionWork() const { return PendingSpawns() > 0 || PendingRefinements() > 0; }
+	void ApplyDynamicState();          // time-driven offsets
+	int32 ActorCount() const { return Actors.Num(); }
+	int32 CoarseCount() const;
+	int32 SpawnedTotal() const { return SpawnedTotalCount; }
+	ANexaEntityActor* ActorFor(uint64 Entity) const;
+	uint64 EntityFor(const AActor* Actor) const;
+	TArray<uint64> ProjectedEntities() const;
+
+	// time
+	void SetTime(double T);
+	double GetTime() const;
+	double GetDuration() const;
+	void Play(); void Pause(); bool IsPlaying() const;
+
+	// ---- Words make things and change them. One box: a sentence is tried as a change to what exists, then as a
+	// request to make something. Creation is progressive: one synthesis stage per tick, so the thing appears coarse
+	// first and refines while the person watches.
+	bool NewWorld(const FString& Name);                       // an empty world to make things in
+	bool Say(const FString& Words, FString& OutReply);          // ordinary words, or a structured instruction
+	bool IsCreating() const { return Creation.IsValid(); }
+	// Read-only progress for the interface: which synthesis stage is being worked on, and how many there are.
+	// -1 when nothing is being created. These report state; they do not drive or alter creation.
+	int32 CreationStagesDone() const;
+	int32 CreationStagesTotal() const;
+	bool CreationJustFinished();                                // true once, the tick after a creation completes
+	void Hide(uint64 Entity);                                   // hide one part (view only)
+
+	// ---- Recovery. What a person is working on is written aside every few seconds, so killing the application
+	// (or losing power) costs at most those few seconds. A clean exit leaves nothing behind to recover.
+	void SetRecoveryFile(const FString& Path);
+	const FString& RecoveryFile() const { return RecoveryPath; }
+	bool HasRecovery() const;
+	bool RecoverIfPresent(FString& OutReply);
+	void ClearRecovery();
+	bool AutosaveNow();                       // used by the periodic save and by the tests
+	void SetAutosaveSeconds(float S) { AutosaveEverySeconds = S; }
+
+	// ---- Phase 10 product experience. All of it is answered by the core (nexa::interaction) and only drawn here.
+	// Explode is a view: offsets are applied to actors and never written into the world.
+	void SetExplode(float Factor);
+	float ExplodeFactor() const { return Explode; }
+	struct FFound { uint64 Entity = 0; FString Name, Kind; double Score = 0.0; };
+	TArray<FFound> Search(const FString& Query, int32 Limit = 20) const;
+	FString Inspect(uint64 Entity, bool bTechnical) const;
+	struct FInventoryRow { FString Kind; int32 Count = 0; uint64 Example = 0; };
+	TArray<FInventoryRow> Inventory() const;
+	FString ProgressLine() const;                    // what is being built, for the progressive indicator
+	// A typed instruction. It needs a language model to interpret ordinary words; with none configured this says so
+	// plainly and changes nothing, rather than pretending to understand. Structured instructions are accepted.
+	bool ApplyInstruction(const FString& Words, FString& OutReply);
+	bool UndoInstruction(FString& OutReply);
+	bool RedoInstruction(FString& OutReply);
+	TArray<FString> HistoryLines() const;
+
+	// selection / isolation
+	void Select(uint64 Entity);
+	uint64 SelectedEntity() const { return SelectedId; }
+	void Isolate(uint64 Entity);
+	void ClearIsolation();
+	bool IsIsolating() const { return IsolatedId != 0; }
+	FString DescribeEntity(uint64 Entity) const;
+
+	// tuning / telemetry
+	double TickBudgetMs = 4.0;          // kernel integration budget per tick
+	int32 MinSpawnPerTick = 100;        // a small interactive edit always lands in the very next frame
+	double SpawnBudgetMs = 6.0;         // then keep spawning queued additions only while this budget lasts
+	int32 RefinePerTick = 200;          // hard cap of refinements per tick ...
+	double RefineBudgetMs = 4.0;        // ... and a time budget for them
+	double LastTickMs = 0.0;
+	double MaxTickMs = 0.0;
+	uint64 LastAppliedGeneration = 0;
+
+private:
+	ANexaEntityActor* Spawn(uint64 Entity);
+	void Enqueue(uint64 Entity);
+	void ClearQueues();
+	void Reconfigure(uint64 Entity);
+	void Remove(uint64 Entity);
+	void RefreshIsolation();
+
+	std::unique_ptr<nexa::runtime::WorldKernel> Kernel;
+	FString RecoveryPath;
+	float AutosaveEverySeconds = 3.f, SinceAutosave = 0.f;
+	uint64 HashAtAutosave = 0;
+	void AutosaveTick(float DeltaSeconds);
+	TMap<uint64, ANexaEntityActor*> Actors;   // actors are owned by the level; this map is the projection index
+	TArray<uint64> SpawnQueue;                // entities added by deltas and not yet projected (FIFO)
+	TSet<uint64> SpawnPending;                // membership index for SpawnQueue
+	TArray<uint64> RefineQueue;
+	int32 RefineHead = 0;                     // FIFO head; the array is compacted when the head passes half
+	uint64 SelectedId = 0;
+	uint64 IsolatedId = 0;
+	int32 SpawnedTotalCount = 0;
+	float Explode = 0.f;
+	nexa::interaction::EditHistory History;
+	struct FCreation;
+	TSharedPtr<FCreation> Creation;
+	bool bCreationFinished = false;
+	TSet<uint64> Hidden;
+	void StepCreation();
+	bool BeginCreation(const FString& Words, FString& OutReply);
+};

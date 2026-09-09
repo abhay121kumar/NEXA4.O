@@ -1,0 +1,32 @@
+{
+  "document": "R0 owner decisions - machine-readable record",
+  "rule": "MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29",
+  "note": "Only the owner's own words create a decision here. The machine enters them verbatim with the date and the receipt location; it never infers or paraphrases a decision. Missing entries mean the decision has not been made.",
+  "decisions": {
+    "D1_freeze_supersession_v1_2": {
+      "question": "Approving D1 makes the 16 listed CP0-frozen files' versions at commit 5ed296de40fc25bd6678b893f9424ea821333a1f the officially accepted successors to their v1.0-frozen versions. The v1.0 manifest and the v1.1 unapproved proposal remain unchanged as history. REJECT D1 rejects this proposal only; reverting the 16 files would be a separate explicitly recorded implementation action.",
+      "proposal_file": "stool/experiments/ps8-experience/PS8-FREEZE-SUPERSESSION-v1.2-PROPOSED-UNAPPROVED.json",
+      "proposal_sha256_at_presentation": "12543182DD621616C163250DEC4568FFCD8BDA18CA5034685AD0E1F6390A5DA2",
+      "decision": null,
+      "owner_words_verbatim": null,
+      "decided_on": null,
+      "receipt_phrase": "D1"
+    },
+    "D2_evidence_log_custody": {
+      "question": "Test/drill evidence logs under Saved/ are git-ignored. (a) un-ignore and commit them, or (b) hash-only custody with content outside git.",
+      "decision": "HASH_ONLY",
+      "owner_words_verbatim": "yes put the log file inside the gitignore",
+      "decided_on": "2026-09-06",
+      "machine_execution": "explicit line added to .gitignore for stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/; git check-ignore confirms all three logs ignored (deciding rule remains .gitignore:48 Saved/ because git stops at an excluded parent directory)",
+      "receipt_phrase": "put the log file inside the gitignore"
+    },
+    "D3_approve_r0_package": {
+      "question": "Approve the completed R0 governance package. May be decided only after D1 is resolved and entered into the supersession and governance records. APPROVE D3 supplies the remaining owner-approval condition; R0 closes only after machine verification that all five pass conditions remain met against the final recorded D1/D2/D3 state.",
+      "package_file": "nexa/docs/CHECKPOINT-R0-GOVERNANCE-PACKAGE-FOR-OWNER-DECISION-v1.0.md",
+      "decision": null,
+      "owner_words_verbatim": null,
+      "decided_on": null,
+      "receipt_phrase": "D3"
+    }
+  }
+}

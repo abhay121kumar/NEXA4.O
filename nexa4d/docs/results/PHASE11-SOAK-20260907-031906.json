@@ -1,0 +1,285 @@
+{
+  "cycles": 14576,
+  "entities_at_end": 2,
+  "entities_at_start": 2,
+  "ran_seconds": 300.003699,
+  "rejected_edits": 0,
+  "reloads": 14576,
+  "requested_seconds": 300.0,
+  "samples": [
+    {
+      "at_s": 0.017491,
+      "content_hash": 13349063513255694379,
+      "cycles": 1,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 5.91796875
+    },
+    {
+      "at_s": 10.026729,
+      "content_hash": 13349063513255694379,
+      "cycles": 499,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 10.91796875
+    },
+    {
+      "at_s": 20.043947,
+      "content_hash": 13349063513255694379,
+      "cycles": 987,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 13.50390625
+    },
+    {
+      "at_s": 30.053763,
+      "content_hash": 13349063513255694379,
+      "cycles": 1474,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 15.578125
+    },
+    {
+      "at_s": 40.057715,
+      "content_hash": 13349063513255694379,
+      "cycles": 1967,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.38671875
+    },
+    {
+      "at_s": 50.070188,
+      "content_hash": 13349063513255694379,
+      "cycles": 2433,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.265625
+    },
+    {
+      "at_s": 60.091026,
+      "content_hash": 13349063513255694379,
+      "cycles": 2914,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.26171875
+    },
+    {
+      "at_s": 70.1082,
+      "content_hash": 13349063513255694379,
+      "cycles": 3410,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.2734375
+    },
+    {
+      "at_s": 80.123115,
+      "content_hash": 13349063513255694379,
+      "cycles": 3899,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.26171875
+    },
+    {
+      "at_s": 90.146138,
+      "content_hash": 13349063513255694379,
+      "cycles": 4399,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.1328125
+    },
+    {
+      "at_s": 100.156173,
+      "content_hash": 13349063513255694379,
+      "cycles": 4891,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.1875
+    },
+    {
+      "at_s": 110.172256,
+      "content_hash": 13349063513255694379,
+      "cycles": 5383,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.13671875
+    },
+    {
+      "at_s": 120.18063,
+      "content_hash": 13349063513255694379,
+      "cycles": 5851,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.1484375
+    },
+    {
+      "at_s": 130.18699,
+      "content_hash": 13349063513255694379,
+      "cycles": 6356,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.3203125
+    },
+    {
+      "at_s": 140.196411,
+      "content_hash": 13349063513255694379,
+      "cycles": 6854,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.2265625
+    },
+    {
+      "at_s": 150.212879,
+      "content_hash": 13349063513255694379,
+      "cycles": 7321,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.328125
+    },
+    {
+      "at_s": 160.213012,
+      "content_hash": 13349063513255694379,
+      "cycles": 7832,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.33203125
+    },
+    {
+      "at_s": 170.218924,
+      "content_hash": 13349063513255694379,
+      "cycles": 8321,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.3203125
+    },
+    {
+      "at_s": 180.22922,
+      "content_hash": 13349063513255694379,
+      "cycles": 8802,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.19140625
+    },
+    {
+      "at_s": 190.250168,
+      "content_hash": 13349063513255694379,
+      "cycles": 9254,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.38671875
+    },
+    {
+      "at_s": 200.259312,
+      "content_hash": 13349063513255694379,
+      "cycles": 9727,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.375
+    },
+    {
+      "at_s": 210.27613,
+      "content_hash": 13349063513255694379,
+      "cycles": 10209,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 15.84765625
+    },
+    {
+      "at_s": 220.293501,
+      "content_hash": 13349063513255694379,
+      "cycles": 10666,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.38671875
+    },
+    {
+      "at_s": 230.300136,
+      "content_hash": 13349063513255694379,
+      "cycles": 11150,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.19921875
+    },
+    {
+      "at_s": 240.303919,
+      "content_hash": 13349063513255694379,
+      "cycles": 11657,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.2265625
+    },
+    {
+      "at_s": 250.316033,
+      "content_hash": 13349063513255694379,
+      "cycles": 12149,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.40234375
+    },
+    {
+      "at_s": 260.318582,
+      "content_hash": 13349063513255694379,
+      "cycles": 12650,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.39453125
+    },
+    {
+      "at_s": 270.337653,
+      "content_hash": 13349063513255694379,
+      "cycles": 13125,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.76171875
+    },
+    {
+      "at_s": 280.355144,
+      "content_hash": 13349063513255694379,
+      "cycles": 13613,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.26953125
+    },
+    {
+      "at_s": 290.378671,
+      "content_hash": 13349063513255694379,
+      "cycles": 14108,
+      "entities": 2,
+      "hash_is_the_starting_hash": true,
+      "working_set_mb": 16.765625
+    }
+  ],
+  "save_and_reload_matched_every_time": true,
+  "saves": 14576,
+  "schema": "nexa.soak-report.v1",
+  "telemetry": {
+    "counters": {
+      "edit": 14576
+    },
+    "enabled": true,
+    "local_only": true,
+    "records": [
+      "How many times each action happened, as numbers.",
+      "How long actions took, as milliseconds.",
+      "Nothing else. Not what you made, not what you typed, not who you are.",
+      "It is written to a file beside the project and is never sent anywhere."
+    ],
+    "schema": "nexa.telemetry.v1",
+    "timings": {
+      "tick": {
+        "mean_ms": 0.0023108253270297213,
+        "samples": 6913066,
+        "total_ms": 15974.888000228048,
+        "worst_ms": 5.272
+      }
+    }
+  },
+  "undos": 43728,
+  "working_set_first_mb": 5.91796875,
+  "working_set_growth_mb": 10.84765625,
+  "working_set_last_mb": 16.765625,
+  "working_set_peak_mb": 16.765625,
+  "world_always_internally_consistent": true,
+  "world_returned_to_itself_every_cycle": true,
+  "worst_reload_ms": 56.925,
+  "worst_tick_ms": 5.272
+}

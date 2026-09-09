@@ -1,0 +1,49 @@
+﻿toolchain: g++.exe (GCC) 16.1.0 | cmake version 4.4.0 | ninja 1.13.2
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+[1/31] Generating CXX dyndep file CMakeFiles/phase1_representation_tests.dir/CXX.dd
+[2/29] Generating CXX dyndep file tests/unit/CMakeFiles/foundation_tests.dir/CXX.dd
+[3/27] Generating CXX dyndep file tests/compatibility/CMakeFiles/dump_v1_fixtures.dir/CXX.dd
+[4/25] Generating CXX dyndep file tests/unit/CMakeFiles/world_tests.dir/CXX.dd
+[5/23] Generating CXX dyndep file tests/compatibility/CMakeFiles/migration_tests.dir/CXX.dd
+[6/21] Scanning "D:/personal project/NEXA-4/nexa4d/tests/unit/runtime_tests.cpp" for CXX dependencies
+[7/21] Scanning "D:/personal project/NEXA-4/nexa4d/tests/performance/large_world_tests.cpp" for CXX dependencies
+[8/21] Scanning "D:/personal project/NEXA-4/nexa4d/tests/performance/kernel_perf_tests.cpp" for CXX dependencies
+[9/21] Scanning "D:/personal project/NEXA-4/nexa4d/tests/unit/transactions_tests.cpp" for CXX dependencies
+[10/21] Generating CXX dyndep file tests/performance/CMakeFiles/large_world_tests.dir/CXX.dd
+[11/21] Generating CXX dyndep file tests/performance/CMakeFiles/kernel_perf_tests.dir/CXX.dd
+[12/21] Generating CXX dyndep file tests/unit/CMakeFiles/transactions_tests.dir/CXX.dd
+[13/21] Generating CXX dyndep file tests/unit/CMakeFiles/runtime_tests.dir/CXX.dd
+[14/21] Building CXX object tests/performance/CMakeFiles/kernel_perf_tests.dir/kernel_perf_tests.cpp.obj
+[15/21] Linking CXX executable tests\performance\kernel_perf_tests.exe
+[16/21] Building CXX object tests/performance/CMakeFiles/large_world_tests.dir/large_world_tests.cpp.obj
+[17/21] Linking CXX executable tests\performance\large_world_tests.exe
+[18/21] Building CXX object tests/unit/CMakeFiles/transactions_tests.dir/transactions_tests.cpp.obj
+[19/21] Linking CXX executable tests\unit\transactions_tests.exe
+[20/21] Building CXX object tests/unit/CMakeFiles/runtime_tests.dir/runtime_tests.cpp.obj
+[21/21] Linking CXX executable tests\unit\runtime_tests.exe
+Test project D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+    Start 1: phase1_representation
+1/9 Test #1: phase1_representation ............   Passed    0.09 sec
+    Start 2: unit_foundation
+2/9 Test #2: unit_foundation ..................   Passed    0.02 sec
+    Start 3: unit_world
+3/9 Test #3: unit_world .......................   Passed    0.04 sec
+    Start 4: unit_transactions
+4/9 Test #4: unit_transactions ................   Passed    0.26 sec
+    Start 8: compat_dump_v1_fixtures
+5/9 Test #8: compat_dump_v1_fixtures ..........   Passed    0.03 sec
+    Start 5: unit_runtime
+6/9 Test #5: unit_runtime .....................   Passed    4.46 sec
+    Start 6: perf_large_world
+7/9 Test #6: perf_large_world .................   Passed    8.17 sec
+    Start 7: perf_kernel
+8/9 Test #7: perf_kernel ......................   Passed    0.50 sec
+    Start 9: compat_migration
+9/9 Test #9: compat_migration .................   Passed    0.04 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =  13.65 sec
+OK preset=windows-x64-release

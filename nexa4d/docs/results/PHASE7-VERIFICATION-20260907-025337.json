@@ -1,0 +1,62 @@
+{
+    "run_utc":  "2026-09-07T02:53:37.0292680Z",
+    "checkpoints":  {
+                        "CP1_the_correct_target_is_selected":  {
+                                                                   "pass":  true,
+                                                                   "evidence":  "an ordinary phrase reaches the right part regardless of articles, case, spacing or underscores; an ambiguous phrase is reported with its candidates instead of guessed; a phrase matching nothing is reported"
+                                                               },
+                        "CP2_a_change_is_proposed_before_it_is_made":  {
+                                                                           "pass":  true,
+                                                                           "evidence":  "the world content hash is unchanged by proposing and by dependency analysis; the proposal is explained in ordinary words; an instruction naming a value that does not exist, or missing a required part, is refused"
+                                                                       },
+                        "CP3_dependent_changes_are_visible":  {
+                                                                  "pass":  true,
+                                                                  "evidence":  "the two dependent values were named with their new numbers before the change was applied, and the count applied matched the count predicted"
+                                                              },
+                        "CP4_unaffected_content_is_semantically_unchanged":  {
+                                                                                 "pass":  true,
+                                                                                 "evidence":  "values and positions outside the change are bit-identical afterwards; removing a part took its subtree and nothing else; isolating changed what is shown without touching the world"
+                                                                             },
+                        "CP5_undo_and_redo_are_reliable":  {
+                                                               "pass":  true,
+                                                               "evidence":  "undo returns the world to the exact content hash it had, redo reapplies exactly, a removal undoes completely, and both stay exact after mixed spoken and generated work"
+                                                           },
+                        "CP6_the_person_can_keep_speaking_while_refinement_runs":  {
+                                                                                       "pass":  true,
+                                                                                       "evidence":  "three instructions were accepted while eight refinement jobs were pending, applied in the order spoken, all took effect, and the refinement still finished with every generated part present"
+                                                                                   },
+                        "CP7_moving_one_thing_relative_to_another_works_by_name":  {
+                                                                                       "pass":  true,
+                                                                                       "evidence":  "a move resolved both the thing and the reference by name and placed it at the requested offset; moving a thing beside itself is refused"
+                                                                                   },
+                        "CP8_the_dropped_job_defect_is_covered_in_the_runtime_suite":  {
+                                                                                           "pass":  true,
+                                                                                           "evidence":  "ticking until no work is pending now integrates all eight jobs (161 entities); pending work reads zero only once everything is integrated"
+                                                                                       },
+                        "CP9_dependency_direction_still_one_way":  {
+                                                                       "pass":  true,
+                                                                       "evidence":  "dependency check: files=59 violations=0"
+                                                                   }
+                    },
+    "failures":  [
+
+                 ],
+    "suite":  {
+                  "ctest_exit":  0,
+                  "interaction":  {
+                                      "checks":  29,
+                                      "pass":  29,
+                                      "fail":  0,
+                                      "controls":  5,
+                                      "detection_failures":  0
+                                  },
+                  "runtime":  {
+                                  "checks":  27,
+                                  "pass":  27,
+                                  "fail":  0,
+                                  "detection_failures":  0
+                              },
+                  "all_pass":  true
+              },
+    "verdict":  "PHASE 7 PASS"
+}

@@ -1,0 +1,88 @@
+{
+    "run_utc":  "2026-09-07T02:52:37.3635666Z",
+    "checkpoints":  {
+                        "CP1_one_pipeline_handles_every_category":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "all 8 categories went prompt to intent to plan to world through one pipeline and one capability provider"
+                                                                    },
+                        "CP2_semantic_part_coverage_is_complete":  {
+                                                                       "pass":  true,
+                                                                       "evidence":  "every requested part exists as its own named thing: 54 of 54"
+                                                                   },
+                        "CP3_a_conversational_edit_works_in_every_category":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "one edit per category applied: 8 of 8, covering changing a number, moving, renaming, removing, isolating and setting a state"
+                                                                              },
+                        "CP4_time_and_behaviour_arrive_where_the_request_asked":  {
+                                                                                      "pass":  true,
+                                                                                      "evidence":  "named states created in 7 categories that asked for them; structured motion created in 3"
+                                                                                  },
+                        "CP5_every_world_is_stable_and_survives_saving":  {
+                                                                              "pass":  true,
+                                                                              "evidence":  "all 8 worlds validate, save, and reload to an identical content hash"
+                                                                          },
+                        "CP6_unsupported_requests_are_refused_without_damage":  {
+                                                                                    "pass":  true,
+                                                                                    "evidence":  "an impossible instruction was refused with a named error in all 8 categories, leaving the content hash unchanged"
+                                                                                },
+                        "CP7_latency_within_the_tightest_tier_limit":  {
+                                                                           "pass":  true,
+                                                                           "evidence":  "worst first preview 0.08 ms against a 2 s limit; worst whole loop 20.999 ms"
+                                                                       },
+                        "CP8_frame_performance_holds_for_every_synthesised_world":  {
+                                                                                        "pass":  true,
+                                                                                        "evidence":  "all 8 synthesised worlds rendered on the minimum profile with 5,000 further parts generated in the background: worst p95 31.036 ms against the 33.3 ms limit; every evidence frame measured and accepted"
+                                                                                    },
+                        "CP9_no_fixture_specific_product_code":  {
+                                                                     "pass":  true,
+                                                                     "evidence":  "searched the code of 54 product source files, comments stripped, for 70 category, subject and part phrases taken from the frozen prompt file: 0 hits. Exempted as ordinary engineering vocabulary: pitch, block."
+                                                                 },
+                        "CP10_the_stool_is_generated_fresh_from_a_prompt":  {
+                                                                                "pass":  true,
+                                                                                "evidence":  "the furniture world was synthesised in this run from its prompt: 5 of 5 requested parts present as entities, plan and all nine synthesis stages clean, and no product source names it (CP9)"
+                                                                            },
+                        "CP11_dependency_direction_still_one_way":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "dependency check: files=59 violations=0"
+                                                                    },
+                        "CP12_intent_accuracy_of_a_real_language_model":  {
+                                                                              "pass":  false,
+                                                                              "hold":  true,
+                                                                              "owner_input_required":  "language model credentials or a local model the owner approves. The frozen file carries the structured intent a model must return, and the run substitutes it, so every measurement here is of the pipeline. No claim is made about a real model reading these prompts."
+                                                                          }
+                    },
+    "failures":  [
+
+                 ],
+    "holds":  [
+                  "CP12_intent_accuracy_of_a_real_language_model"
+              ],
+    "suite":  {
+                  "ctest_exit":  0,
+                  "breadth":  {
+                                  "checks":  9,
+                                  "pass":  9,
+                                  "fail":  0,
+                                  "detection_failures":  0
+                              },
+                  "all_pass":  true
+              },
+    "measurements":  {
+                         "categories":  8,
+                         "intent_accepted":  8,
+                         "planned":  8,
+                         "structurally_complete":  8,
+                         "semantic_part_coverage":  1.0,
+                         "semantic_parts":  "54/54",
+                         "edits_applied":  8,
+                         "time_states_covered":  7,
+                         "motion_covered":  3,
+                         "stable":  8,
+                         "unsupported_requests_recovered":  8,
+                         "worst_first_preview_ms":  0.08,
+                         "worst_case_whole_loop_ms":  20.999,
+                         "frame_ms_p95_worst":  31.036,
+                         "frames_source":  "PHASE9-FRAMES-20260907-024747.json"
+                     },
+    "verdict":  "PHASE 9 CORE PASS - LIVE MODEL HOLD"
+}

@@ -35,7 +35,17 @@ never `Get-Content -Raw` a large file to the console.
 `Remove-Item` on C: is blocked by the sandbox ("path is protected from removal"). The
 **Bash tool with `rm -f` works** — use `/c/Users/...` paths.
 
-## The real fix — APPLIED 2026-09-06 (verification pending)
+## The real fix — APPLIED 2026-09-06 — VERIFIED LIVE after VS Code restart
+
+Verification (2026-09-06, read-only): `D:\claude-config` holds 1,874 files, and the
+active session's transcript `D:\claude-config\projects\d--personal-project-NEXA-4\
+7e3fb645-….jsonl` already contained content produced in that same session (8 hits for
+a filename first seen that turn). The harness writes to D:. Still on C: and NOT moved
+by this variable: the task-output/scratchpad under `%TEMP%\claude\` (tool temporary,
+inside the owner's exception). Old `C:\Users\Lenovo\.claude` remains for the owner to
+delete.
+
+### As recorded when applied (before verification)
 
 Owner directed on 2026-09-06: "Move Claude's configurable files to D:". Done:
 `C:\Users\Lenovo\.claude` copied to `D:\claude-config` (1,874 files, 254.5 MB, 0

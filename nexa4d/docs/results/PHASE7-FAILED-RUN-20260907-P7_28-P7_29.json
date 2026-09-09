@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {"name": "P7_1_an_ordinary_phrase_finds_the_right_part", "pass": true},
+    {"name": "P7_2_case_and_spacing_do_not_matter", "pass": true},
+    {"name": "P7_3_a_phrase_matches_a_name_written_with_an_underscore", "pass": true},
+    {"name": "P7_4_a_proposal_is_produced_for_a_plain_instruction", "pass": true},
+    {"name": "P7_5_proposing_does_not_change_the_world", "pass": true},
+    {"name": "P7_6_the_proposal_is_explained_in_ordinary_words", "pass": true},
+    {"name": "P7_7_dependent_changes_are_visible_before_the_change_is_made", "pass": true},
+    {"name": "P7_8_the_dependent_effects_are_explained", "pass": true},
+    {"name": "P7_9_dependency_analysis_left_the_world_alone", "pass": true},
+    {"name": "P7_10_the_proposal_applies_cleanly", "pass": true},
+    {"name": "P7_11_the_dependent_parts_actually_moved", "pass": true},
+    {"name": "P7_12_what_the_proposal_predicted_is_what_happened", "pass": true},
+    {"name": "P7_13_unaffected_content_is_semantically_unchanged", "pass": true},
+    {"name": "P7_14_undo_restores_the_world_exactly", "pass": true},
+    {"name": "P7_15_redo_reapplies_it_exactly", "pass": true},
+    {"name": "P7_16_undo_after_redo_is_still_exact", "pass": true},
+    {"name": "P7_17_a_move_resolves_both_the_thing_and_the_reference", "pass": true},
+    {"name": "P7_18_the_move_applies", "pass": true},
+    {"name": "P7_19_the_thing_is_beside_the_reference", "pass": true},
+    {"name": "P7_20_removal_names_the_whole_subtree", "pass": true},
+    {"name": "P7_21_removal_applies", "pass": true},
+    {"name": "P7_22_only_the_subtree_went", "pass": true},
+    {"name": "P7_23_removal_undoes_completely", "pass": true},
+    {"name": "P7_24_isolating_is_a_view_instruction_not_a_world_change", "pass": true},
+    {"name": "P7_25_instructions_are_accepted_while_work_is_pending", "pass": true},
+    {"name": "P7_26_every_instruction_was_applied_in_order", "pass": true},
+    {"name": "P7_27_the_instructions_took_effect", "pass": true},
+    {"name": "P7_28_the_background_refinement_still_finished", "pass": false},
+    {"name": "P7_29_undo_still_works_after_all_of_it", "pass": false}
+  ],
+  "detection_controls": [
+    {"name": "F7_1_two_things_of_the_same_kind_are_reported_as_ambiguous", "went_red_as_expected": true},
+    {"name": "F7_2_a_phrase_that_matches_nothing_is_reported", "went_red_as_expected": true},
+    {"name": "F7_3_a_value_that_does_not_exist_is_refused", "went_red_as_expected": true},
+    {"name": "F7_4_an_incomplete_instruction_is_refused", "went_red_as_expected": true},
+    {"name": "F7_5_moving_a_thing_beside_itself_is_refused", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 29, "pass": 27, "fail": 2, "controls": 5, "red_as_expected": 5, "detection_failures": 0}
+}

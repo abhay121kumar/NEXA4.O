@@ -1,0 +1,11 @@
+﻿PASS CP1_the_correct_target_is_selected
+PASS CP2_a_change_is_proposed_before_it_is_made
+PASS CP3_dependent_changes_are_visible
+PASS CP4_unaffected_content_is_semantically_unchanged
+PASS CP5_undo_and_redo_are_reliable
+PASS CP6_the_person_can_keep_speaking_while_refinement_runs
+PASS CP7_moving_one_thing_relative_to_another_works_by_name
+PASS CP8_the_dropped_job_defect_is_covered_in_the_runtime_suite
+PASS CP9_dependency_direction_still_one_way
+VERDICT: PHASE 7 PASS
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE7-VERIFICATION-20260907-022640.json

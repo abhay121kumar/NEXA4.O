@@ -1,0 +1,103 @@
+{
+    "run_utc":  "2026-09-06T16:33:54.5548196Z",
+    "mode":  "closure-check",
+    "decisions":  {
+                      "D1":  null,
+                      "D2":  "HASH_ONLY",
+                      "D3":  null
+                  },
+    "receipts":  {
+                     "D2":  {
+                                "has_verbatim_words":  true,
+                                "owner_authored_transcript_lines":  1
+                            }
+                 },
+    "recoverability":  {
+                           "frozen_files_mismatched":  16,
+                           "frozen_files_recovered":  16,
+                           "frozen_era_logs_gone":  254,
+                           "frozen_era_logs_recoverable":  254,
+                           "evidence_logs_custody":  "hash-only per D2 (not recoverable from git; not claimed)"
+                       },
+    "conditions":  {
+                       "c1_owner_approves_package":  false,
+                       "c2_frozen_vs_current_not_confused":  true,
+                       "c3_history_recoverable":  true,
+                       "c4_no_impersonation":  true,
+                       "c5_drive_exceptions_explicit":  true
+                   },
+    "commit_manifest":  {
+                            "porcelain_entries":  12,
+                            "rows":  [
+                                         {
+                                             "status":  "M",
+                                             "path":  ".claude/memory/nexa-cp-loop-conventions.md",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "M",
+                                             "path":  ".gitignore",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "M",
+                                             "path":  "meta/memory/project-files-stay-in-project-dir-hazards.md",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "M",
+                                             "path":  "nexa/docs/CHECKPOINT-R0-GOVERNANCE-PACKAGE-FOR-OWNER-DECISION-v1.0.md",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "M",
+                                             "path":  "nexa/docs/CP-STATUS-CORRECTION-AND-REOPENING-v1.0.md",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/contract/NEXA-LOOP-CONTRACT-v1.1.json",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/contract/NEXA-LOOP-CONTRACT-v1.1.sha256",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/docs/R0-OWNER-DECISIONS-2026-09-06.json",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/tools/r0-closure-verification.ps1",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "nexa/tools/r0-mechanical-verification.ps1",
+                                             "class":  "governance"
+                                         },
+                                         {
+                                             "status":  "??",
+                                             "path":  "stool/experiments/ps8-experience/PS8-FREEZE-SUPERSESSION-v1.2-PROPOSED-UNAPPROVED.json",
+                                             "class":  "governance"
+                                         }
+                                     ],
+                            "screening_failures":  [
+
+                                                   ]
+                        },
+    "reasons":  [
+                    "D1 not recorded",
+                    "D3 not recorded",
+                    "condition 1 (owner approves the governance package): D3 is not APPROVE"
+                ],
+    "verdict":  "HOLD â€” GOVERNANCE_NOT_APPROVED"
+}

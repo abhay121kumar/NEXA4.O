@@ -1,0 +1,178 @@
+{
+    "run_utc":  "2026-09-08T17:05:00.5913467Z",
+    "steps":  {
+                  "build_exit":  0,
+                  "tests_exit":  0,
+                  "tests":  {
+                                "succeeded":  21,
+                                "failed":  0,
+                                "not_run":  0,
+                                "total":  null,
+                                "report":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\automation\\index.json"
+                            },
+                  "capture1_exit":  0,
+                  "capture2_exit":  0,
+                  "capture1":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/assets/fixtures/v1/piston_assembly.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  103246430479947863,
+                                   "hash_at_autosave":  103246430479947863,
+                                   "hash_at_end":  10920329960281646565,
+                                   "entities_at_end":  5015,
+                                   "actors_at_end":  5014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  91,
+                                   "frame_ms_p50":  31.166,
+                                   "frame_ms_p95":  45.881,
+                                   "frame_ms_max":  362.461,
+                                   "subsystem_tick_ms_p95":  33.585,
+                                   "subsystem_tick_ms_max":  355.176,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "timeline_duration_s":  6.000,
+                                   "recovered":  false,
+                                   "own_surface_material":  true,
+                                   "then_sentence":  "",
+                                   "then_applied":  false,
+                                   "then_reply":  "",
+                                   "shots":  [
+                                                 {
+                                                     "name":  "t0.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89345,
+                                                     "mean_luminance":  0.85001,
+                                                     "dark_fraction":  0.10655,
+                                                     "bright_fraction":  0.76820,
+                                                     "spatial_stddev":  0.28639,
+                                                     "signature":  7211474374406961534,
+                                                     "accepted":  false
+                                                 },
+                                                 {
+                                                     "name":  "t0p10.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89247,
+                                                     "mean_luminance":  0.84858,
+                                                     "dark_fraction":  0.10753,
+                                                     "bright_fraction":  0.76673,
+                                                     "spatial_stddev":  0.28604,
+                                                     "signature":  15037376674373951399,
+                                                     "accepted":  false
+                                                 },
+                                                 {
+                                                     "name":  "tEnd.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89343,
+                                                     "mean_luminance":  0.85000,
+                                                     "dark_fraction":  0.10657,
+                                                     "bright_fraction":  0.76819,
+                                                     "spatial_stddev":  0.28638,
+                                                     "signature":  11191786062997066990,
+                                                     "accepted":  false
+                                                 }
+                                             ]
+                               },
+                  "capture1_screenshots":  [
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  587457
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  583502
+                                               },
+                                               {
+                                                   "file":  "tEnd.png",
+                                                   "bytes":  588059
+                                               },
+                                               {
+                                                   "file":  "ui.png",
+                                                   "bytes":  412372
+                                               }
+                                           ],
+                  "capture2":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  103246430479947863,
+                                   "hash_at_autosave":  103246430479947863,
+                                   "hash_at_end":  7635262881600045677,
+                                   "entities_at_end":  5015,
+                                   "actors_at_end":  5014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  106,
+                                   "frame_ms_p50":  25.633,
+                                   "frame_ms_p95":  40.143,
+                                   "frame_ms_max":  336.896,
+                                   "subsystem_tick_ms_p95":  29.520,
+                                   "subsystem_tick_ms_max":  329.401,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-2/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "timeline_duration_s":  6.000,
+                                   "recovered":  false,
+                                   "own_surface_material":  true,
+                                   "then_sentence":  "",
+                                   "then_applied":  false,
+                                   "then_reply":  "",
+                                   "shots":  [
+                                                 {
+                                                     "name":  "t0.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89345,
+                                                     "mean_luminance":  0.85001,
+                                                     "dark_fraction":  0.10655,
+                                                     "bright_fraction":  0.76821,
+                                                     "spatial_stddev":  0.28639,
+                                                     "signature":  7211474374406961534,
+                                                     "accepted":  false
+                                                 },
+                                                 {
+                                                     "name":  "t0p10.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89248,
+                                                     "mean_luminance":  0.84859,
+                                                     "dark_fraction":  0.10752,
+                                                     "bright_fraction":  0.76673,
+                                                     "spatial_stddev":  0.28604,
+                                                     "signature":  15037376674373951399,
+                                                     "accepted":  false
+                                                 },
+                                                 {
+                                                     "name":  "tEnd.png",
+                                                     "attempts":  30,
+                                                     "non_black_fraction":  0.89343,
+                                                     "mean_luminance":  0.85001,
+                                                     "dark_fraction":  0.10657,
+                                                     "bright_fraction":  0.76819,
+                                                     "spatial_stddev":  0.28638,
+                                                     "signature":  11191786062997066990,
+                                                     "accepted":  false
+                                                 }
+                                             ]
+                               },
+                  "capture2_screenshots":  [
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  587225
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  582870
+                                               },
+                                               {
+                                                   "file":  "tEnd.png",
+                                                   "bytes":  587914
+                                               },
+                                               {
+                                                   "file":  "ui.png",
+                                                   "bytes":  379866
+                                               }
+                                           ]
+              }
+}

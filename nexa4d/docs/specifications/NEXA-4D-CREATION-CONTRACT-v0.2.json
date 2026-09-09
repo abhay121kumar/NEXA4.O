@@ -1,0 +1,101 @@
+{
+  "schema_version": "nexa-4d-creation-contract-v0.2",
+  "status": "PF-0 CORRECTED TECHNICAL CONTRACT. Supersedes v0.1 draft. Technically frozen for development from 2026-09-06 so implementation does not begin against contradictory requirements. Owner approval of product direction remains the owner's; this file is the testable technical form of the owner's roadmap of 2026-09-06 and applies that roadmap's corrections to v0.1.",
+  "supersedes": "nexa4d/contract/NEXA-4D-CREATION-CONTRACT-v0.1-DRAFT-UNAPPROVED.json (kept as history)",
+  "product_statement_verbatim": "NEXA is a generic real-time 4D creation system where an ordinary person describes any physical thing, sees it created immediately, explores every part, changes it conversationally, and observes its behaviour and state through time.",
+  "not_verbatim": "It is not a CAD application, not a 3D generator, and not a governance product. Accountability may later support the product, but it must not consume the main development effort now.",
+
+  "hardware_profiles": {
+    "minimum": {
+      "status": "MEASURED 2026-09-06 on the development machine",
+      "cpu": "13th Gen Intel Core i7-1355U, 10 cores / 12 threads, 1.7 GHz base",
+      "ram_gb": 15.7,
+      "gpu": "Intel UHD Graphics (integrated), 2048 MB, driver 32.0.101.7085",
+      "os": "Windows 11 Pro 10.0.26200",
+      "storage_note": "project drive D:, 7.8 GB free at PF-0"
+    },
+    "recommended": {
+      "status": "NOMINAL - no such machine is available for measurement yet; targets against it are unverified until one is",
+      "cpu": "8+ performance cores desktop class",
+      "ram_gb": 32,
+      "gpu": "discrete, >= 8 GB VRAM"
+    }
+  },
+
+  "workload_tiers": {
+    "T1": { "parts_max": 50,   "first_visible_coarse_result_s": 2,  "example": "a piece of furniture" },
+    "T2": { "parts_max": 500,  "first_visible_coarse_result_s": 5,  "example": "a room or a small mechanism" },
+    "T3": { "parts_max": 5000, "first_visible_coarse_result_s": 10, "example": "a house, a vehicle, an engine" },
+    "T4": { "parts_max": null, "first_visible_coarse_result_s": 10, "note": "progressive: coarse bounding representation within 10 s, refinement continues in background", "example": "a school, a stadium, a full body system" }
+  },
+
+  "definitions": {
+    "real_time": {
+      "requirements": [
+        { "id": "RT-1", "text": "interactive frame time p95 <= 33.3 ms on the minimum profile", "measure": "frame time distribution over a 60 s interactive session on a T2 world", "threshold": "p95 <= 33.3 ms", "profile": "minimum" },
+        { "id": "RT-2", "text": "target frame time p95 <= 16.7 ms on the recommended profile", "measure": "same session on the recommended profile", "threshold": "p95 <= 16.7 ms", "profile": "recommended", "status": "unverifiable until a recommended-profile machine exists" },
+        { "id": "RT-3", "text": "no main-thread stall over 100 ms during background creation", "measure": "max main-thread step duration while a T3 creation job runs in the background", "threshold": "max <= 100 ms" },
+        { "id": "RT-4", "text": "input acknowledgement p95 <= 200 ms", "measure": "time from input event to visible acknowledgement, p95 over the frozen input set", "threshold": "p95 <= 200 ms" },
+        { "id": "RT-5", "text": "first visible coarse result within the workload tier limit", "measure": "time from accepted intent to first coarse projection, per tier", "threshold": "see workload_tiers.first_visible_coarse_result_s" }
+      ]
+    },
+    "generic": {
+      "requirements": [
+        { "id": "GN-1", "text": "one core world representation", "measure": "all producers write the same WorldChangeSet type; a schema check rejects any producer emitting another type", "threshold": "0 producers outside the contract" },
+        { "id": "GN-2", "text": "one creation pipeline", "measure": "intent -> plan -> change-set path is the only path into the kernel; a static check finds no second write path", "threshold": "1 pipeline" },
+        { "id": "GN-3", "text": "domain capability supplied through replaceable providers", "measure": "every category-specific knowledge lives behind a CapabilityDescriptor-registered provider; the core links with zero providers and still builds", "threshold": "core builds with 0 providers" },
+        { "id": "GN-4", "text": "unseen prompts tested after implementation is frozen", "measure": "prompt set hashed and sealed before the run; none of its strings appear in source, fixtures or training records", "threshold": "0 leaks" },
+        { "id": "GN-5", "text": "no category-specific conditional logic inside the core", "measure": "structural safeguard only: forbidden-word scan of core sources plus review that no branch keys on a category value", "threshold": "0 hits; 0 category branches", "note": "the scan does NOT prove generic creation; GN-1..GN-4 and GN-6 do" },
+        { "id": "GN-6", "text": "unsupported requests return a structured limitation instead of fake output", "measure": "for each unsupported prompt in the frozen set, output is a Limitation record naming the missing capability; no world change", "threshold": "100% structured limitations, 0 fake results" }
+      ]
+    },
+    "editable": {
+      "requirements": [
+        { "id": "ED-1", "text": "semantic content outside the declared affected set remains identical", "measure": "canonical serialization of every entity not in the affected set, before and after, with transaction number and timestamps excluded", "threshold": "0 differences" },
+        { "id": "ED-2", "text": "persistent entity ids survive permitted edits", "measure": "id set before minus removed ids equals id set after; no id reuse ever", "threshold": "100%" },
+        { "id": "ED-3", "text": "undo restores canonical world content", "measure": "canonical content after undo equals canonical content before the edit", "threshold": "identical" },
+        { "id": "ED-4", "text": "dependency-driven changes are explicitly reported", "measure": "every entity changed because of a dependency appears in the change-set's dependent list with the dependency that caused it", "threshold": "0 unreported dependent changes" }
+      ]
+    },
+    "four_d": {
+      "requirements": [
+        { "id": "4D-1", "text": "state at time t", "measure": "stateAt(t) is queryable for any t in the timeline", "threshold": "present" },
+        { "id": "4D-2", "text": "events", "measure": "world changes are published as typed events consumers can subscribe to", "threshold": "present" },
+        { "id": "4D-3", "text": "behaviour", "measure": "behaviours change state observably over time (state at two times differs for a behaviour-driven variable)", "threshold": "present and observable" },
+        { "id": "4D-4", "text": "causal/dependency relationships", "measure": "a dependency graph exists; changing a source propagates to dependents and is reported (ED-4)", "threshold": "present" },
+        { "id": "4D-5", "text": "timeline navigation", "measure": "the runtime clock can be set to any t and the projection reflects stateAt(t)", "threshold": "present" },
+        { "id": "4D-6", "text": "editable transformations", "measure": "transformations are first-class, reversible records", "threshold": "present" },
+        { "id": "4D-7", "text": "deterministic playback where applicable", "measure": "replaying the same timeline from the same snapshot yields identical states at identical t", "threshold": "identical" }
+      ],
+      "note": "seven fields being present is insufficient; each requirement above must be observed, not just declared"
+    }
+  },
+
+  "architecture_rules": [
+    "world never imports Unreal",
+    "world never imports GPT, Claude or another model SDK",
+    "rendering never becomes the source of world truth",
+    "model output never directly mutates the world",
+    "every modification enters through a validated WorldChangeSet",
+    "apps compose modules; modules do not depend on apps",
+    "generated files never enter source directories",
+    "dependency direction is one-way: apps -> use cases (intent, planning, creation, interaction) -> world, transactions, constraints, behaviour -> foundation; externals only through adapters"
+  ],
+
+  "contracts": ["IntentDocument", "CreationPlan", "WorldChangeSet", "WorldSnapshot", "WorldEvent", "CapabilityDescriptor"],
+
+  "process_rules": [
+    "tests and expected behaviour are frozen before implementation; a run is executed once; the record is written from that verdict; assertions are never edited after a run",
+    "every reported number comes from a computation that could have produced a different number; detection controls must turn named checks red",
+    "machine performs every deterministic check; the owner makes only authority decisions",
+    "no source or build output outside D:; unavoidable OS/tool temporaries are the only exception; no git commit by the machine",
+    "a missing capability is recorded as an exact HOLD, never polished around"
+  ],
+
+  "evidence_limitations_acknowledged": [
+    "nexa4d/ is untracked until the owner commits; claims of test-first authoring, single execution and no-C-write cannot be independently proven from git history until then",
+    "redirecting TEMP/TMP to D: is protection, not proof that every process wrote only to D:"
+  ],
+
+  "approval": { "owner_decision": "PENDING", "note": "PF-0 asks only whether this contract is technically testable; every requirement above carries measure and threshold fields checked by nexa4d/tools/validation/pf0-verify.ps1" }
+}

@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {"name": "perf.local_edit_under_50ms_on_50k", "pass": true},
+    {"name": "perf.local_edit_affects_one_entity", "pass": true},
+    {"name": "perf.undo_under_50ms_on_50k", "pass": true},
+    {"name": "perf.redo_under_50ms_on_50k", "pass": true},
+    {"name": "perf.add_100_entities_under_50ms", "pass": true},
+    {"name": "perf.remove_and_undo_subtree_under_250ms", "pass": true},
+    {"name": "perf.world_intact_after_undo", "pass": false},
+    {"name": "perf.snapshot_reported", "pass": true},
+    {"name": "perf.dynamic_state_under_5ms_when_no_behaviours", "pass": true}
+  ],
+  "detection_controls": [
+  ],
+  "timings_ms": {
+    "local_edit_ms": 0.131,
+    "undo_ms": 0.039,
+    "redo_ms": 0.008,
+    "add_100_entities_ms": 0.575,
+    "remove_500_subtree_ms": 11.958,
+    "undo_remove_500_ms": 3.517,
+    "snapshot_50k_ms": 41.695,
+    "dynamic_state_ms": 0.015
+  },
+  "summary": {"checks": 9, "pass": 8, "fail": 1, "controls": 0, "red_as_expected": 0, "detection_failures": 0}
+}

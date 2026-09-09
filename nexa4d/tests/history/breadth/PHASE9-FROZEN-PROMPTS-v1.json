@@ -1,0 +1,187 @@
+{
+  "schema": "nexa.breadth-prompts.v1",
+  "frozen_utc": "2026-09-07T02:45:00Z",
+  "note": "Frozen before the breadth run. Eight categories, one prompt each, plus the structured intent a language model is asked to return for it. No product code may name these prompts, these subjects or these categories. Editing this file after a recorded run invalidates that run.",
+  "no_model_credentials": "No language model has been called. The intent below is what the model is required to produce; the run substitutes it so the rest of the pipeline can be measured. Real model accuracy is an owner-input hold.",
+  "cases": [
+    {
+      "category": "furniture",
+      "prompt": "Make me a simple three-legged wooden stool about 45 cm high.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "three-legged wooden stool",
+        "purpose": "give one person somewhere to sit",
+        "scale": "about 45 cm high",
+        "requested_parts": ["seat", "leg one", "leg two", "leg three", "foot ring"],
+        "relationships": ["leg one meets the seat", "leg two meets the seat", "leg three meets the seat", "the foot ring joins leg one and leg two"],
+        "behaviours": [],
+        "temporal_expectations": [],
+        "assumptions": ["softwood unless you say otherwise"],
+        "missing_information": ["timber species", "finish"],
+        "limitations": [],
+        "confidence": 0.86,
+        "motions": [],
+        "states": []
+      },
+      "edit": {"action": "set-number", "target": "seat", "path": "component:geometry.x", "amount": "scale", "number": 1.4}
+    },
+    {
+      "category": "home-building",
+      "prompt": "Design a small two-bedroom single-storey house with a kitchen and a bathroom.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "two-bedroom single-storey house",
+        "purpose": "house a small family on one floor",
+        "scale": "two bedrooms, single storey",
+        "requested_parts": ["living room", "kitchen", "bathroom", "bedroom one", "bedroom two", "hallway", "roof"],
+        "relationships": ["the hallway connects bedroom one and bedroom two", "the kitchen opens onto the living room"],
+        "behaviours": [],
+        "temporal_expectations": ["show it under construction and finished"],
+        "assumptions": ["flat site"],
+        "missing_information": ["site dimensions", "orientation"],
+        "limitations": [],
+        "confidence": 0.8,
+        "motions": [],
+        "states": ["under construction", "finished"]
+      },
+      "edit": {"action": "move", "target": "kitchen", "reference": "living room", "placement": "beside", "distance_m": 3.0}
+    },
+    {
+      "category": "school",
+      "prompt": "Build a small modern school for 300 children.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "small modern school",
+        "purpose": "teach 300 children",
+        "scale": "300 pupils",
+        "requested_parts": ["classroom block", "library", "hall", "staff room", "sanitation block", "playground", "circulation"],
+        "relationships": ["the library is reached from the circulation", "the hall sits beside the classroom block"],
+        "behaviours": ["occupied during school hours"],
+        "temporal_expectations": ["show the school empty and occupied"],
+        "assumptions": ["single site", "no basement"],
+        "missing_information": ["site", "climate", "budget"],
+        "limitations": [],
+        "confidence": 0.78,
+        "motions": [],
+        "states": ["empty", "occupied"]
+      },
+      "edit": {"action": "rename", "target": "library", "text": "learning resource centre"}
+    },
+    {
+      "category": "stadium",
+      "prompt": "Create a stadium that holds twenty thousand people.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "stadium",
+        "purpose": "seat twenty thousand spectators for events",
+        "scale": "20000 seats",
+        "requested_parts": ["pitch", "lower stand", "upper stand", "roof", "concourse", "floodlight mast"],
+        "relationships": ["the concourse serves the lower stand and the upper stand", "the roof covers the upper stand"],
+        "behaviours": [],
+        "temporal_expectations": ["show it empty and full"],
+        "assumptions": ["open air"],
+        "missing_information": ["sport", "site", "seat pitch"],
+        "limitations": [],
+        "confidence": 0.72,
+        "motions": [],
+        "states": ["empty", "full"]
+      },
+      "edit": {"action": "set-number", "target": "roof", "path": "component:geometry.z", "amount": "delta", "number": 0.5}
+    },
+    {
+      "category": "vehicle",
+      "prompt": "Show me a small delivery van with sliding side doors and the wheels turning.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "small delivery van",
+        "purpose": "carry parcels around a city",
+        "scale": "small commercial vehicle",
+        "requested_parts": ["body shell", "cargo bay", "cab", "sliding side door", "front left wheel", "front right wheel", "rear left wheel", "rear right wheel"],
+        "relationships": ["the sliding side door sits in the body shell", "the cab joins the cargo bay"],
+        "behaviours": [],
+        "temporal_expectations": ["show the wheels turning"],
+        "assumptions": ["front-wheel drive"],
+        "missing_information": ["payload", "power source"],
+        "limitations": [],
+        "confidence": 0.75,
+        "motions": [
+          {"part": "front left wheel", "type": "Rotate", "variable": "spin_deg", "params": {"rate_deg_per_s": 540}},
+          {"part": "front right wheel", "type": "Rotate", "variable": "spin_deg", "params": {"rate_deg_per_s": 540}},
+          {"part": "sliding side door", "type": "Hinge", "variable": "open_deg", "params": {"min_deg": 0, "max_deg": 90, "period_s": 4}}
+        ],
+        "states": ["doors shut", "doors open"]
+      },
+      "edit": {"action": "isolate", "target": "cargo bay"}
+    },
+    {
+      "category": "engine-mechanism",
+      "prompt": "Make a four-cylinder engine and show how it behaves at 5000 rpm.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "four-cylinder engine",
+        "purpose": "turn fuel into rotation",
+        "scale": "four cylinders",
+        "requested_parts": ["block", "crankshaft", "piston one", "piston two", "piston three", "piston four", "camshaft", "flywheel"],
+        "relationships": ["the crankshaft drives piston one", "the camshaft is driven by the crankshaft", "the flywheel joins the crankshaft"],
+        "behaviours": [],
+        "temporal_expectations": ["show one full cycle at 5000 rpm"],
+        "assumptions": ["inline four", "four-stroke"],
+        "missing_information": ["displacement", "bore and stroke"],
+        "limitations": [],
+        "confidence": 0.83,
+        "motions": [
+          {"part": "crankshaft", "type": "Rotate", "variable": "angle_deg", "params": {"rate_deg_per_s": 30000}},
+          {"part": "piston one", "type": "Oscillate", "variable": "lift_m", "params": {"amplitude": 0.04, "period_s": 0.024}},
+          {"part": "camshaft", "type": "Rotate", "variable": "angle_deg", "params": {"rate_deg_per_s": 15000}}
+        ],
+        "states": ["idle", "at 5000 rpm"]
+      },
+      "edit": {"action": "set-state", "target": "crankshaft", "key": "angle_deg", "number": 90}
+    },
+    {
+      "category": "aircraft-assembly",
+      "prompt": "Give me an aircraft landing gear assembly that extends and retracts.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "aircraft landing gear assembly",
+        "purpose": "support the aircraft on the ground and fold away in flight",
+        "scale": "single main gear leg",
+        "requested_parts": ["main strut", "shock absorber", "drag brace", "wheel hub", "tyre", "gear door", "actuator"],
+        "relationships": ["the actuator moves the main strut", "the drag brace braces the main strut", "the tyre fits the wheel hub"],
+        "behaviours": [],
+        "temporal_expectations": ["show it extended and retracted"],
+        "assumptions": ["hydraulic actuation"],
+        "missing_information": ["aircraft mass", "certification basis"],
+        "limitations": ["I cannot tell you whether this design is airworthy"],
+        "confidence": 0.7,
+        "motions": [
+          {"part": "main strut", "type": "Hinge", "variable": "retract_deg", "params": {"min_deg": 0, "max_deg": 85, "period_s": 8}},
+          {"part": "gear door", "type": "Hinge", "variable": "open_deg", "params": {"min_deg": 0, "max_deg": 60, "period_s": 8}}
+        ],
+        "states": ["extended", "retracted"]
+      },
+      "edit": {"action": "remove", "target": "gear door"}
+    },
+    {
+      "category": "anatomy",
+      "prompt": "Let me look at the bones of a human hand and hide the soft tissue.",
+      "intent": {
+        "schema": "nexa.intent.v1",
+        "subject": "human hand",
+        "purpose": "let someone study the bones of the hand",
+        "scale": "one adult hand",
+        "requested_parts": ["carpal group", "metacarpal group", "proximal phalanges", "middle phalanges", "distal phalanges", "soft tissue"],
+        "relationships": ["the metacarpal group joins the carpal group", "the proximal phalanges join the metacarpal group"],
+        "behaviours": [],
+        "temporal_expectations": ["show the whole hand and the bones alone"],
+        "assumptions": ["adult right hand", "teaching model, not a specific person"],
+        "missing_information": ["age", "sex"],
+        "limitations": ["this is a teaching model and must not be used for diagnosis"],
+        "confidence": 0.74,
+        "motions": [],
+        "states": ["whole hand", "bones only"]
+      },
+      "edit": {"action": "isolate", "target": "carpal group"}
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {"name": "migrate.stool.json.v1_fixture_present", "pass": true},
+    {"name": "migrate.stool.json.detected_as_v1", "pass": true},
+    {"name": "migrate.stool.json.loads_and_validates", "pass": true},
+    {"name": "migrate.stool.json.information_preserved", "pass": true},
+    {"name": "migrate.stool.json.now_v2_and_round_trips", "pass": true},
+    {"name": "migrate.stool.json.ids_preserved", "pass": true},
+    {"name": "migrate.room.json.v1_fixture_present", "pass": true},
+    {"name": "migrate.room.json.detected_as_v1", "pass": true},
+    {"name": "migrate.room.json.loads_and_validates", "pass": true},
+    {"name": "migrate.room.json.information_preserved", "pass": true},
+    {"name": "migrate.room.json.now_v2_and_round_trips", "pass": true},
+    {"name": "migrate.room.json.ids_preserved", "pass": true},
+    {"name": "migrate.piston_assembly.json.v1_fixture_present", "pass": true},
+    {"name": "migrate.piston_assembly.json.detected_as_v1", "pass": true},
+    {"name": "migrate.piston_assembly.json.loads_and_validates", "pass": true},
+    {"name": "migrate.piston_assembly.json.information_preserved", "pass": true},
+    {"name": "migrate.piston_assembly.json.now_v2_and_round_trips", "pass": true},
+    {"name": "migrate.piston_assembly.json.ids_preserved", "pass": true},
+    {"name": "migrate.skeleton.json.v1_fixture_present", "pass": true},
+    {"name": "migrate.skeleton.json.detected_as_v1", "pass": true},
+    {"name": "migrate.skeleton.json.loads_and_validates", "pass": true},
+    {"name": "migrate.skeleton.json.information_preserved", "pass": true},
+    {"name": "migrate.skeleton.json.now_v2_and_round_trips", "pass": true},
+    {"name": "migrate.skeleton.json.ids_preserved", "pass": true},
+    {"name": "migrate.handwritten_v1_loads", "pass": false},
+    {"name": "migrate.unknown_format_rejected", "pass": true}
+  ],
+  "detection_controls": [
+    {"name": "migrate.control_dropped_field_detected", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 26, "pass": 25, "fail": 1, "controls": 1, "red_as_expected": 1, "detection_failures": 0}
+}

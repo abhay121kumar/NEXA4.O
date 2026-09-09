@@ -432,3 +432,41 @@ provider integrated; R8 prepared, unapproved and not run.
 No newer test count is asserted. The latest 103/103 evidence predates these
 source changes, and Unreal was not launched because its measured residual
 C-drive writes violate the owner's literal boundary.
+
+## Appendix 2026-09-06: contract v1.1 APPROVED by the owner; R0 mechanical pass
+
+- Owner decision (verbatim, chat, 2026-09-06): *"My decision on Contract v1.1 is:
+  APPROVE."* Receipt: one owner-authored line in the harness transcript
+  `D:\claude-config\projects\d--personal-project-NEXA-4\7e3fb645-949f-4572-9ed6-d942286b715e.jsonl`.
+- Executed by machine per the draft's own approval note: frozen as
+  `nexa/contract/NEXA-LOOP-CONTRACT-v1.1.json`, sha256
+  `6AEA1775EF40B26533F6F53881B2F06BA4E1703D3DD430BDBB2AF6F27B29C2D1`, pin
+  `NEXA-LOOP-CONTRACT-v1.1.sha256`; draft left unchanged; `added_requirements`,
+  `carried_forward_from_v1_0` and `supersession` verified identical to the draft.
+  v1.1 is the governing contract from 2026-09-06; v1.0 (`88BDE005…21C68`) is history.
+- Owner also explicitly allowed Unreal's unavoidable engine profile/state files on C:,
+  moved the Claude store to D: (`CLAUDE_CONFIG_DIR`, verified live), and committed
+  `5ed296d` (parent = frozen source `f7c60cd`).
+- R0 mechanical pass complete (`nexa/tools/r0-mechanical-verification.ps1` →
+  `nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json`): 16/16 frozen files and
+  254/254 frozen-era logs recoverable from `f7c60cd`; manifest self-reproduces;
+  supersession v1.2 proposed, bound to `5ed296d`, unapproved. Remaining genuine owner
+  decisions: D1 supersession v1.2, D2 evidence-log custody (`Saved/` is git-ignored),
+  D3 approve the R0 package. R0 stays `HOLD — GOVERNANCE_NOT_APPROVED` until then.
+  Record: `CHECKPOINT-R0-GOVERNANCE-PACKAGE-FOR-OWNER-DECISION-v1.0.md`.
+
+## Appendix 2026-09-06 (Phase 0 product reset — terminal for this record)
+
+The owner redirected the programme: *"we move away from the goal … work exact in this
+order … complete till phase 1 then only stop."* Phase 0 of the new plan: finish the
+minimum R0 record, freeze the stool as historical research, stop stool features and
+governance expansion, write the generic 4D creation contract, define real time /
+generic / editable / 4D measurably.
+
+- R0 finalised in its honest state: D2 decided (hash-only); D1 and D3 **not decided**;
+  verdict `HOLD — GOVERNANCE_NOT_APPROVED`. No decision inferred.
+- R1–R8 not executed. The whole stool programme (PS0–PS11, A–H, R0–R8, loop contracts
+  v1.0/v1.1) is FROZEN AS HISTORICAL RESEARCH:
+  `stool/docs/STOOL-HISTORICAL-FREEZE-2026-09-06.md`, bound to commit `5ed296d`.
+- This record receives no further appendices. Work continues in `nexa4d/` under the
+  generic 4D creation contract (draft, owner approval pending).

@@ -1,0 +1,8 @@
+﻿PASS CP1_one_planner_serves_unrelated_domains
+PASS CP2_provider_selection_is_by_declared_suitability
+PASS CP3_no_category_switch_controls_the_pipeline
+PASS CP4_unsupported_capabilities_are_named_precisely
+PASS CP5_plans_can_be_inspected_and_resumed
+PASS CP6_dependency_direction_still_one_way
+VERDICT: PHASE 5 PASS
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE5-VERIFICATION-20260907-020214.json

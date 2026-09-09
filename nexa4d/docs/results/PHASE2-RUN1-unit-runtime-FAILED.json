@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {"name": "kernel.generation_increments", "pass": true},
+    {"name": "kernel.delta_since_zero_lists_added_then_changed", "pass": true},
+    {"name": "kernel.delta_since_generation_is_incremental", "pass": true},
+    {"name": "kernel.thousands_of_entities_update_incrementally", "pass": true},
+    {"name": "kernel.snapshot_immutable_under_concurrent_writes", "pass": true},
+    {"name": "kernel.only_write_path_is_submit", "pass": true},
+    {"name": "clock.seek_and_dynamic_state", "pass": true},
+    {"name": "clock.keyframe_visible_in_dynamic_state", "pass": true},
+    {"name": "clock.dynamic_state_matches_full_state", "pass": true},
+    {"name": "clock.play_rate_advance", "pass": true},
+    {"name": "clock.clamps_to_duration", "pass": true},
+    {"name": "clock.deterministic_playback", "pass": true},
+    {"name": "kernel.background_job_integrated", "pass": true},
+    {"name": "kernel.events_dispatched_on_tick_thread", "pass": true},
+    {"name": "kernel.RT3_no_main_thread_stall_over_100ms_during_generation", "pass": true},
+    {"name": "kernel.tick_p95_within_interactive_frame_budget_33ms", "pass": true},
+    {"name": "kernel.all_background_chunks_integrated", "pass": true},
+    {"name": "kernel.ticks_sampled", "pass": false},
+    {"name": "kernel.save_load_round_trip_identical", "pass": true},
+    {"name": "kernel.save_is_atomic_no_temp_left", "pass": true},
+    {"name": "kernel.load_requires_full_resync", "pass": true},
+    {"name": "kernel.load_missing_file_is_structured_failure", "pass": true},
+    {"name": "streaming.asset_loaded_via_changeset", "pass": true},
+    {"name": "streaming.missing_asset_structured_failure", "pass": true},
+    {"name": "kernel.undo_redo_emit_deltas_and_restore", "pass": true}
+  ],
+  "detection_controls": [
+    {"name": "kernel.control_consumer_ignoring_deltas_is_stale", "went_red_as_expected": true},
+    {"name": "kernel.control_failing_job_reported_not_applied", "went_red_as_expected": true},
+    {"name": "kernel.control_stall_detector_reports_slow_consumer", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+    "k6_tick_p95_ms": 0.023,
+    "k6_tick_max_ms": 8.459
+  },
+  "summary": {"checks": 25, "pass": 24, "fail": 1, "controls": 3, "red_as_expected": 3, "detection_failures": 0}
+}

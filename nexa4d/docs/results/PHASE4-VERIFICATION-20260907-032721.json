@@ -1,0 +1,41 @@
+{
+    "run_utc":  "2026-09-07T03:27:21.5544258Z",
+    "checkpoints":  {
+                        "CP1_ordinary_language_becomes_typed_intent":  {
+                                                                           "pass":  true,
+                                                                           "evidence":  "purpose, object, scale, parts, relationships, behaviour, time expectations, assumptions and missing information all present; 10 checks, 0 failures"
+                                                                       },
+                        "CP2_paraphrases_compare_by_meaning_not_wording":  {
+                                                                               "pass":  true,
+                                                                               "evidence":  "equivalence ignores order, case, spacing and confidence; a genuinely different request is not equivalent; original wording is still kept"
+                                                                           },
+                        "CP3_invalid_structured_output_cannot_reach_the_world":  {
+                                                                                     "pass":  true,
+                                                                                     "evidence":  "seven injected faults each rejected with a named error: missing subject, out-of-range confidence, empty prompt, provider failure, malformed output, markdown-wrapped output, transport failure"
+                                                                                 },
+                        "CP4_assumptions_are_explained_in_ordinary_words":  {
+                                                                                "pass":  true,
+                                                                                "evidence":  "explanation names subject, purpose, assumptions and gaps, contains no engineering word from the rejected list and no machine punctuation, and says nothing when nothing was understood"
+                                                                            },
+                        "CP5_intent_layer_cannot_touch_the_world":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "the intent library names no change set, no kernel and no transaction type; 4 files scanned"
+                                                                    },
+                        "CP6_dependency_direction_still_one_way":  {
+                                                                       "pass":  true,
+                                                                       "evidence":  "dependency check: files=62 violations=0"
+                                                                   },
+                        "CP7_a_real_language_model_produces_equivalent_intent_for_paraphrases":  {
+                                                                                                     "pass":  false,
+                                                                                                     "hold":  true,
+                                                                                                     "owner_input_required":  "language model credentials or a local model the owner approves. Until then only substituted models are exercised, so no claim is made about real model behaviour."
+                                                                                                 }
+                    },
+    "failures":  [
+
+                 ],
+    "holds":  [
+                  "CP7_a_real_language_model_produces_equivalent_intent_for_paraphrases"
+              ],
+    "verdict":  "PHASE 4 CORE PASS - LIVE MODEL HOLD"
+}

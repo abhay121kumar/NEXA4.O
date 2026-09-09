@@ -1,0 +1,16 @@
+﻿PASS CP1_autosave_is_atomic_kept_and_on_a_policy
+PASS CP2_a_killed_session_is_recovered_and_a_clean_one_is_not
+PASS CP3_provider_outages_do_not_corrupt_projects
+PASS CP4_old_world_versions_migrate
+PASS CP5_release_builds_contain_no_development_artifacts
+PASS CP6_generated_files_stay_under_builds
+PASS CP7_a_clean_installation_opens_and_upgrades_an_old_world
+PASS CP8_every_dependency_is_inventoried_with_its_licence
+PASS CP9_the_compatibility_matrix_is_measured_and_names_what_is_untested
+PASS CP10_a_long_session_does_not_drift_or_leak
+PASS CP11_telemetry_is_off_until_it_is_turned_on_and_says_what_it_records
+PASS CP12_a_minimum_installation_still_works_and_says_what_is_missing
+PASS CP13_dependency_direction_still_one_way
+HOLD CP14_installer_updater_and_signed_artifacts -> a code signing certificate and a distribution channel. Nothing here is signed, no installer is built, and no update endpoint exists. The staged release layout and its manifest with per-file SHA-256 hashes are in place so that signing and packaging have something to act on.
+VERDICT: PHASE 11 CORE PASS - SIGNING AND PACKAGING HOLD
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE11-VERIFICATION-20260907-032526.json

@@ -1,0 +1,43 @@
+toolchain: g++.exe (GCC) 16.1.0 | cmake version 4.4.0 | ninja 1.13.2
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+[1/33] Generating CXX dyndep file CMakeFiles/phase1_representation_tests.dir/CXX.dd
+[2/31] Generating CXX dyndep file tests/unit/CMakeFiles/foundation_tests.dir/CXX.dd
+[3/29] Generating CXX dyndep file tests/unit/CMakeFiles/world_tests.dir/CXX.dd
+[4/27] Generating CXX dyndep file tests/unit/CMakeFiles/transactions_tests.dir/CXX.dd
+[5/25] Generating CXX dyndep file tests/unit/CMakeFiles/runtime_tests.dir/CXX.dd
+[6/23] Generating CXX dyndep file tests/unit/CMakeFiles/intent_tests.dir/CXX.dd
+[7/21] Generating CXX dyndep file tests/unit/CMakeFiles/planning_tests.dir/CXX.dd
+[8/19] Generating CXX dyndep file tests/compatibility/CMakeFiles/dump_v1_fixtures.dir/CXX.dd
+[9/17] Generating CXX dyndep file tests/performance/CMakeFiles/large_world_tests.dir/CXX.dd
+[10/15] Generating CXX dyndep file tests/compatibility/CMakeFiles/migration_tests.dir/CXX.dd
+[11/13] Generating CXX dyndep file tests/performance/CMakeFiles/kernel_perf_tests.dir/CXX.dd
+Test project D:/personal project/NEXA-4/nexa4d/builds/windows-x64/release
+      Start  1: phase1_representation
+ 1/11 Test  #1: phase1_representation ............   Passed    0.06 sec
+      Start  2: unit_foundation
+ 2/11 Test  #2: unit_foundation ..................   Passed    0.01 sec
+      Start  3: unit_world
+ 3/11 Test  #3: unit_world .......................   Passed    0.02 sec
+      Start  4: unit_transactions
+ 4/11 Test  #4: unit_transactions ................   Passed    0.02 sec
+      Start 10: compat_dump_v1_fixtures
+ 5/11 Test #10: compat_dump_v1_fixtures ..........   Passed    0.02 sec
+      Start  5: unit_runtime
+ 6/11 Test  #5: unit_runtime .....................   Passed    4.15 sec
+      Start  6: unit_intent
+ 7/11 Test  #6: unit_intent ......................   Passed    0.02 sec
+      Start  7: unit_planning
+ 8/11 Test  #7: unit_planning ....................   Passed    0.01 sec
+      Start  8: perf_large_world
+ 9/11 Test  #8: perf_large_world .................   Passed    6.53 sec
+      Start  9: perf_kernel
+10/11 Test  #9: perf_kernel ......................   Passed    0.22 sec
+      Start 11: compat_migration
+11/11 Test #11: compat_migration .................   Passed    0.02 sec
+
+100% tests passed out of 11
+
+Total Test time (real) =  11.14 sec
+OK preset=windows-x64-release

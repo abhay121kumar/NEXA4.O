@@ -1,0 +1,70 @@
+{
+    "run_utc":  "2026-09-07T03:27:58.3564653Z",
+    "checkpoints":  {
+                        "CP1_a_piston_assembly_operates_through_time":  {
+                                                                            "pass":  true,
+                                                                            "evidence":  "the crank reads 0, 180 and 360 degrees at 0, 0.25 and 0.5 s, repeats after one second, and the piston lift follows the crank angle through the kernel"
+                                                                        },
+                        "CP2_playback_is_deterministic_and_inspection_is_free_of_effect":  {
+                                                                                               "pass":  true,
+                                                                                               "evidence":  "the world content hash is unchanged by twenty inspections, and the same instants sampled in reverse order return identical numbers"
+                                                                                           },
+                        "CP3_a_building_changes_across_construction_states":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "foundation, frame and finished were authored in one change; the wall reads 0.4, 2.4 and 3.0 m at those states; the same part carries all three; an unknown state returns nothing rather than a guess"
+                                                                              },
+                        "CP4_a_body_system_can_be_inspected_across_defined_states":  {
+                                                                                         "pass":  true,
+                                                                                         "evidence":  "whole body and skeleton only were authored as states; the outer tissue reads visible in one and not in the other; nothing was removed to achieve it"
+                                                                                     },
+                        "CP5_a_modification_changes_future_behaviour":  {
+                                                                            "pass":  true,
+                                                                            "evidence":  "doubling the rotation rate doubled the angle at a future instant while the present instant was unchanged; the change undoes exactly; motion can be disabled without deleting it; a behaviour that does not exist is refused"
+                                                                        },
+                        "CP6_time_is_world_content_recorded_and_reversible":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "keyframes, named states, events and duration go through the transaction path: undone and redone completely, refused when they would cut off placed content, reference a thing that does not exist, or carry no type"
+                                                                              },
+                        "CP7_constraints_are_solved_not_only_checked":  {
+                                                                            "pass":  true,
+                                                                            "evidence":  "a value past its limit is brought to the limit and the adjustment names the limit and the original request; a value inside the limits is untouched; a violation the change never named is reported, not approximated; the world is not touched by solving"
+                                                                        },
+                        "CP8_optional_simulation_adapters_can_only_propose":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "an adapter is handed a read-only world and returns a change set; the change goes through the transaction path and is undoable; with no adapter at all the world still moves"
+                                                                              },
+                        "CP9_the_layers_beneath_still_hold":  {
+                                                                  "pass":  true,
+                                                                  "evidence":  "world suite 24 checks and transaction suite 24 checks still pass, including save and load compatibility, after new operations were added"
+                                                              },
+                        "CP10_dependency_direction_still_one_way":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "dependency check: files=62 violations=0"
+                                                                    }
+                    },
+    "failures":  [
+
+                 ],
+    "suite":  {
+                  "ctest_exit":  0,
+                  "time":  {
+                               "checks":  27,
+                               "pass":  27,
+                               "fail":  0,
+                               "controls":  8,
+                               "detection_failures":  0
+                           },
+                  "world":  {
+                                "checks":  24,
+                                "fail":  0,
+                                "detection_failures":  0
+                            },
+                  "transactions":  {
+                                       "checks":  24,
+                                       "fail":  0,
+                                       "detection_failures":  0
+                                   },
+                  "all_pass":  true
+              },
+    "verdict":  "PHASE 8 PASS"
+}

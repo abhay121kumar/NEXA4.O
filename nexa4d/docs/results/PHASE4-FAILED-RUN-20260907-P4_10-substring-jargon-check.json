@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {"name": "P4_1_ordinary_prompt_becomes_typed_intent", "pass": true},
+    {"name": "P4_2_purpose_scale_parts_relationships_present", "pass": true},
+    {"name": "P4_3_behaviour_time_assumptions_uncertainty_present", "pass": true},
+    {"name": "P4_4_provider_equivalent_paraphrases_have_equal_semantics", "pass": true},
+    {"name": "P4_5_source_wording_is_preserved", "pass": true},
+    {"name": "P4_6_model_adapter_requests_strict_schema", "pass": true},
+    {"name": "P4_7_model_adapter_preserves_user_prompt", "pass": true},
+    {"name": "P4_8_equivalence_ignores_order_case_spacing_and_confidence", "pass": true},
+    {"name": "P4_9_explanation_states_subject_purpose_assumptions_and_gaps", "pass": true},
+    {"name": "P4_10_explanation_uses_no_engineering_terminology", "pass": false}
+  ],
+  "detection_controls": [
+    {"name": "F4_1_missing_subject_rejected", "went_red_as_expected": true},
+    {"name": "F4_2_invalid_confidence_rejected", "went_red_as_expected": true},
+    {"name": "F4_3_empty_prompt_never_reaches_provider", "went_red_as_expected": true},
+    {"name": "F4_4_provider_failure_is_structured", "went_red_as_expected": true},
+    {"name": "F4_5_malformed_provider_output_rejected", "went_red_as_expected": true},
+    {"name": "F4_6_markdown_wrapped_model_output_rejected", "went_red_as_expected": true},
+    {"name": "F4_7_model_transport_failure_is_structured", "went_red_as_expected": true},
+    {"name": "F4_8_a_different_request_is_not_equivalent", "went_red_as_expected": true},
+    {"name": "F4_9_nothing_understood_explains_nothing", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 10, "pass": 9, "fail": 1, "controls": 9, "red_as_expected": 9, "detection_failures": 0}
+}

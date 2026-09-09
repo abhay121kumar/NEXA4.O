@@ -46,6 +46,11 @@ stool/experiments/ps8-experience/NexaStool4D/Binaries/
 stool/experiments/ps8-experience/NexaStool4D/Intermediate/
 stool/experiments/ps8-experience/NexaStool4D/DerivedDataCache/
 stool/experiments/ps8-experience/NexaStool4D/Saved/
+# Owner decision D2, 2026-09-06 ("yes put the log file inside the gitignore"): test/drill
+# evidence logs stay OUT of git; their identity is the sha256 recorded in
+# nexa/docs/R0-MECHANICAL-VERIFICATION-2026-09-06.json (hash-only custody).
+# Explicit line so the rule is visible on its own, not only via Saved/ above.
+stool/experiments/ps8-experience/NexaStool4D/Saved/NexaTests/logs/
 stool/experiments/ps8-experience/NexaStool4D/.vs/
 stool/experiments/ps8-experience/NexaStool4D/*.sln
 stool/experiments/*/_test_tmp*/
@@ -62,3 +67,16 @@ stool/.run-tmp/
 
 # ---- browser profile + UI-check scratch ----
 /tmp/
+
+# ---- nexa4d (generic 4D creation app) build output and compiler temporaries ----
+nexa4d/.build/
+nexa4d/builds/
+# Unreal writes these beside the project and plugin files and cannot be told to put them elsewhere (owner-accepted exception)
+nexa4d/apps/studio/Binaries/
+nexa4d/apps/studio/Intermediate/
+nexa4d/apps/studio/Saved/
+nexa4d/apps/studio/DerivedDataCache/
+nexa4d/apps/studio/.vs/
+nexa4d/apps/studio/*.sln
+nexa4d/adapters/rendering/unreal/NexaProjection/Binaries/
+nexa4d/adapters/rendering/unreal/NexaProjection/Intermediate/

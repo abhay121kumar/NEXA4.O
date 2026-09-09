@@ -1,0 +1,310 @@
+{
+    "run_utc":  "2026-09-07T02:42:48.7565247Z",
+    "world_dir":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds",
+    "runs":  [
+                 {
+                     "category":  "aircraft-assembly",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-aircraft-assembly.json",
+                     "exit":  0,
+                     "frames_measured":  172,
+                     "frame_ms_p50":  15.348,
+                     "frame_ms_p95":  26.755,
+                     "frame_ms_max":  35.095,
+                     "subsystem_tick_ms_max":  21.546,
+                     "entities_at_end":  5007,
+                     "actors_at_end":  5007,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18075,
+                                       "mean_luminance":  0.09181,
+                                       "dark_fraction":  0.81925,
+                                       "bright_fraction":  0.08601,
+                                       "spatial_stddev":  0.24875,
+                                       "signature":  11214756448982493366,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17972,
+                                       "mean_luminance":  0.09175,
+                                       "dark_fraction":  0.82028,
+                                       "bright_fraction":  0.08601,
+                                       "spatial_stddev":  0.24878,
+                                       "signature":  4098809605934876786,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "anatomy",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-anatomy.json",
+                     "exit":  0,
+                     "frames_measured":  169,
+                     "frame_ms_p50":  15.737,
+                     "frame_ms_p95":  26.670,
+                     "frame_ms_max":  35.921,
+                     "subsystem_tick_ms_max":  28.243,
+                     "entities_at_end":  5007,
+                     "actors_at_end":  5007,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18215,
+                                       "mean_luminance":  0.09333,
+                                       "dark_fraction":  0.81785,
+                                       "bright_fraction":  0.08754,
+                                       "spatial_stddev":  0.25311,
+                                       "signature":  6272217769676272676,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18115,
+                                       "mean_luminance":  0.09328,
+                                       "dark_fraction":  0.81885,
+                                       "bright_fraction":  0.08754,
+                                       "spatial_stddev":  0.25313,
+                                       "signature":  4681196015412888049,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "engine-mechanism",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-engine-mechanism.json",
+                     "exit":  0,
+                     "frames_measured":  175,
+                     "frame_ms_p50":  15.346,
+                     "frame_ms_p95":  26.451,
+                     "frame_ms_max":  34.535,
+                     "subsystem_tick_ms_max":  27.382,
+                     "entities_at_end":  5009,
+                     "actors_at_end":  5009,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17941,
+                                       "mean_luminance":  0.09043,
+                                       "dark_fraction":  0.82059,
+                                       "bright_fraction":  0.08463,
+                                       "spatial_stddev":  0.24533,
+                                       "signature":  11681178488808225555,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17844,
+                                       "mean_luminance":  0.09037,
+                                       "dark_fraction":  0.82156,
+                                       "bright_fraction":  0.08463,
+                                       "spatial_stddev":  0.24536,
+                                       "signature":  1589519552856841990,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "furniture",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-furniture.json",
+                     "exit":  0,
+                     "frames_measured":  170,
+                     "frame_ms_p50":  15.766,
+                     "frame_ms_p95":  26.152,
+                     "frame_ms_max":  33.306,
+                     "subsystem_tick_ms_max":  25.611,
+                     "entities_at_end":  5006,
+                     "actors_at_end":  5006,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18367,
+                                       "mean_luminance":  0.09497,
+                                       "dark_fraction":  0.81633,
+                                       "bright_fraction":  0.08918,
+                                       "spatial_stddev":  0.25768,
+                                       "signature":  3485342107430147252,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18265,
+                                       "mean_luminance":  0.09491,
+                                       "dark_fraction":  0.81735,
+                                       "bright_fraction":  0.08918,
+                                       "spatial_stddev":  0.25771,
+                                       "signature":  8386884007994715422,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "home-building",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-home-building.json",
+                     "exit":  0,
+                     "frames_measured":  172,
+                     "frame_ms_p50":  15.703,
+                     "frame_ms_p95":  25.687,
+                     "frame_ms_max":  31.636,
+                     "subsystem_tick_ms_max":  22.988,
+                     "entities_at_end":  5008,
+                     "actors_at_end":  5008,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.14723,
+                                       "mean_luminance":  0.05516,
+                                       "dark_fraction":  0.85277,
+                                       "bright_fraction":  0.04932,
+                                       "spatial_stddev":  0.18608,
+                                       "signature":  1397594836637481940,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.14630,
+                                       "mean_luminance":  0.05511,
+                                       "dark_fraction":  0.85370,
+                                       "bright_fraction":  0.04932,
+                                       "spatial_stddev":  0.18610,
+                                       "signature":  1397594836637481940,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "school",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-school.json",
+                     "exit":  0,
+                     "frames_measured":  177,
+                     "frame_ms_p50":  15.156,
+                     "frame_ms_p95":  25.356,
+                     "frame_ms_max":  32.446,
+                     "subsystem_tick_ms_max":  25.201,
+                     "entities_at_end":  5008,
+                     "actors_at_end":  5008,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18075,
+                                       "mean_luminance":  0.09181,
+                                       "dark_fraction":  0.81925,
+                                       "bright_fraction":  0.08601,
+                                       "spatial_stddev":  0.24875,
+                                       "signature":  11214756448982493366,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17972,
+                                       "mean_luminance":  0.09175,
+                                       "dark_fraction":  0.82028,
+                                       "bright_fraction":  0.08601,
+                                       "spatial_stddev":  0.24878,
+                                       "signature":  4098809605934876786,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "stadium",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-stadium.json",
+                     "exit":  0,
+                     "frames_measured":  169,
+                     "frame_ms_p50":  16.008,
+                     "frame_ms_p95":  26.091,
+                     "frame_ms_max":  35.966,
+                     "subsystem_tick_ms_max":  22.511,
+                     "entities_at_end":  5007,
+                     "actors_at_end":  5007,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18215,
+                                       "mean_luminance":  0.09333,
+                                       "dark_fraction":  0.81785,
+                                       "bright_fraction":  0.08754,
+                                       "spatial_stddev":  0.25311,
+                                       "signature":  6272217769676272676,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.18115,
+                                       "mean_luminance":  0.09328,
+                                       "dark_fraction":  0.81885,
+                                       "bright_fraction":  0.08754,
+                                       "spatial_stddev":  0.25313,
+                                       "signature":  4681196015412888049,
+                                       "accepted":  true
+                                   }
+                               ]
+                 },
+                 {
+                     "category":  "vehicle",
+                     "world":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\breadth-worlds\\breadth-vehicle.json",
+                     "exit":  0,
+                     "frames_measured":  175,
+                     "frame_ms_p50":  15.376,
+                     "frame_ms_p95":  26.367,
+                     "frame_ms_max":  32.760,
+                     "subsystem_tick_ms_max":  24.400,
+                     "entities_at_end":  5009,
+                     "actors_at_end":  5009,
+                     "coarse_at_end":  0,
+                     "load_error":  "",
+                     "shots":  [
+                                   {
+                                       "name":  "t0.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17941,
+                                       "mean_luminance":  0.09043,
+                                       "dark_fraction":  0.82059,
+                                       "bright_fraction":  0.08463,
+                                       "spatial_stddev":  0.24533,
+                                       "signature":  11681178488808225555,
+                                       "accepted":  true
+                                   },
+                                   {
+                                       "name":  "t0p10.png",
+                                       "attempts":  1,
+                                       "non_black_fraction":  0.17844,
+                                       "mean_luminance":  0.09037,
+                                       "dark_fraction":  0.82156,
+                                       "bright_fraction":  0.08463,
+                                       "spatial_stddev":  0.24536,
+                                       "signature":  1589519552856841990,
+                                       "accepted":  true
+                                   }
+                               ]
+                 }
+             ]
+}

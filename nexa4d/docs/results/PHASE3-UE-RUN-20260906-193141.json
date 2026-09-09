@@ -1,0 +1,96 @@
+{
+    "run_utc":  "2026-09-06T19:31:41.8579326Z",
+    "steps":  {
+                  "build_exit":  0,
+                  "tests_exit":  0,
+                  "tests":  {
+                                "succeeded":  8,
+                                "failed":  0,
+                                "not_run":  0,
+                                "total":  null,
+                                "report":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\automation\\index.json"
+                            },
+                  "capture1_exit":  0,
+                  "capture2_exit":  0,
+                  "capture1":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/assets/fixtures/v1/piston_assembly.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  103246430479947863,
+                                   "hash_at_end":  11546227432559458589,
+                                   "entities_at_end":  5015,
+                                   "actors_at_end":  5014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  129,
+                                   "frame_ms_p50":  21.621,
+                                   "frame_ms_p95":  29.149,
+                                   "frame_ms_max":  38.873,
+                                   "subsystem_tick_ms_p95":  22.269,
+                                   "subsystem_tick_ms_max":  34.127,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "screenshots":  [
+                                                       "t0.png",
+                                                       "t0p10.png",
+                                                       "after-generation.png"
+                                                   ]
+                               },
+                  "capture1_screenshots":  [
+                                               {
+                                                   "file":  "after-generation.png",
+                                                   "bytes":  17709
+                                               },
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  17709
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  17709
+                                               }
+                                           ],
+                  "capture2":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  11546227432559458589,
+                                   "hash_at_end":  9061284239548185513,
+                                   "entities_at_end":  10015,
+                                   "actors_at_end":  10014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  81,
+                                   "frame_ms_p50":  37.249,
+                                   "frame_ms_p95":  43.015,
+                                   "frame_ms_max":  52.377,
+                                   "subsystem_tick_ms_p95":  23.962,
+                                   "subsystem_tick_ms_max":  30.784,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-2/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "screenshots":  [
+                                                       "t0.png",
+                                                       "t0p10.png",
+                                                       "after-generation.png"
+                                                   ]
+                               },
+                  "capture2_screenshots":  [
+                                               {
+                                                   "file":  "after-generation.png",
+                                                   "bytes":  107537
+                                               },
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  108338
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  107252
+                                               }
+                                           ]
+              }
+}

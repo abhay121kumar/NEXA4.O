@@ -1,0 +1,666 @@
+#include "NexaProjectionSubsystem.h"
+
+#include "Engine/World.h"
+#include "HAL/PlatformTime.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "NexaEntityActor.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
+#include "nexa/creation/synthesis.hpp"
+#include "nexa/creation/templates/all.hpp"
+#include "nexa/intent/compiler.hpp"
+#include "nexa/intent/interpreter.hpp"
+#include "nexa/interaction/conversation.hpp"
+#include "nexa/interaction/modification.hpp"
+#include "nexa/planning/capability.hpp"
+
+#include <filesystem>
+#include <string>
+
+using nexa::runtime::WorldKernel;
+using nexa::runtime::Delta;
+using nexa::runtime::DeltaEntry;
+
+// Everything a creation in progress needs, kept together so a creation can be dropped or finished as one thing.
+struct UNexaProjectionSubsystem::FCreation
+{
+	struct FSink final : nexa::creation::IWorldSink
+	{
+		WorldKernel* Kernel = nullptr;
+		nexa::foundation::Result<nexa::transactions::AppliedChange> submit(const nexa::transactions::WorldChangeSet& CS) override { return Kernel->submit(CS); }
+	};
+	nexa::planning::CreationPlan Plan;
+	nexa::creation::UserEdits Edits;
+	nexa::creation::SynthesisState State;
+	FSink Sink;
+	std::unique_ptr<nexa::creation::Synthesiser> Synthesiser;
+	FString Explanation;
+};
+
+bool UNexaProjectionSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* W = Cast<UWorld>(Outer);
+	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE);
+}
+
+void UNexaProjectionSubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+}
+
+void UNexaProjectionSubsystem::Deinitialize()
+{
+	Creation.Reset();
+	Actors.Empty();
+	Kernel.reset();
+	Super::Deinitialize();
+}
+
+bool UNexaProjectionSubsystem::NewWorld(const FString& Name)
+{
+	Creation.Reset();
+	Kernel = std::make_unique<WorldKernel>(nexa::world::World(std::string(TCHAR_TO_UTF8(*Name))), 2);
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
+	Actors.Empty(); ClearQueues(); Hidden.Empty(); SelectedId = 0; IsolatedId = 0; LastAppliedGeneration = Kernel->generation();
+	return true;
+}
+
+bool UNexaProjectionSubsystem::LoadWorldFile(const FString& Path, FString& OutError)
+{
+	FString Text;
+	if (!FFileHelper::LoadFileToString(Text, *Path)) { OutError = TEXT("FILE_NOT_FOUND: ") + Path; return false; }
+	try
+	{
+		nexa::world::World W = nexa::world::World::fromString(std::string(TCHAR_TO_UTF8(*Text)));
+		Kernel = std::make_unique<WorldKernel>(std::move(W), 2);
+	}
+	catch (const std::exception& Ex) { OutError = FString::Printf(TEXT("PARSE_ERROR: %s"), UTF8_TO_TCHAR(Ex.what())); Kernel.reset(); return false; }
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
+	Actors.Empty(); ClearQueues(); SelectedId = 0; IsolatedId = 0; LastAppliedGeneration = 0;
+	ProjectAll();
+	return true;
+}
+
+bool UNexaProjectionSubsystem::SaveWorldFile(const FString& Path, FString& OutError) const
+{
+	if (!Kernel) { OutError = TEXT("NO_WORLD"); return false; }
+	auto S = Kernel->save(std::filesystem::path(TCHAR_TO_UTF8(*Path)));
+	if (!S.ok()) { OutError = UTF8_TO_TCHAR((S.error().code + ": " + S.error().detail).c_str()); return false; }
+	return true;
+}
+
+uint64 UNexaProjectionSubsystem::ContentHash() const { return Kernel ? Kernel->view().contentHash() : 0; }
+int32 UNexaProjectionSubsystem::EntityCount() const { return Kernel ? static_cast<int32>(Kernel->view().entities().size()) : 0; }
+
+void UNexaProjectionSubsystem::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	if (!Kernel) return;
+	const double T0 = FPlatformTime::Seconds();
+	Kernel->tick(TickBudgetMs);
+	StepCreation();
+	ApplyDeltas();
+	AutosaveTick(DeltaTime);
+	SpawnSome(MinSpawnPerTick, SpawnBudgetMs);
+	RefineSome(RefinePerTick, RefineBudgetMs);
+	ApplyDynamicState();
+	LastTickMs = (FPlatformTime::Seconds() - T0) * 1000.0;
+	MaxTickMs = FMath::Max(MaxTickMs, LastTickMs);
+}
+
+// ---------------- projection
+
+ANexaEntityActor* UNexaProjectionSubsystem::Spawn(uint64 Entity)
+{
+	UWorld* W = GetWorld(); if (!W || !Kernel) return nullptr;
+	NexaRender::FRenderItem Coarse = NexaRender::BuildCoarse(Kernel->view(), Entity);
+	if (!Coarse.bHasGeometry) return nullptr;
+	FActorSpawnParameters P; P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	ANexaEntityActor* A = W->SpawnActor<ANexaEntityActor>(ANexaEntityActor::StaticClass(), Coarse.Transform, P);
+	if (!A) return nullptr;
+	A->Configure(Coarse, true);
+	Actors.Add(Entity, A);
+	RefineQueue.Add(Entity);
+	SpawnedTotalCount++;
+	return A;
+}
+
+void UNexaProjectionSubsystem::Enqueue(uint64 Entity)
+{
+	if (Actors.Contains(Entity) || SpawnPending.Contains(Entity)) return;
+	SpawnPending.Add(Entity); SpawnQueue.Add(Entity);
+}
+
+void UNexaProjectionSubsystem::ClearQueues()
+{
+	SpawnQueue.Empty(); SpawnPending.Empty(); RefineQueue.Empty(); RefineHead = 0;
+}
+
+int32 UNexaProjectionSubsystem::SpawnSome(int32 MinCount, double BudgetMs)
+{
+	const double T0 = FPlatformTime::Seconds();
+	int32 Done = 0, Head = 0;
+	while (Head < SpawnQueue.Num())
+	{
+		if (Done >= MinCount && (FPlatformTime::Seconds() - T0) * 1000.0 >= BudgetMs) break;
+		const uint64 Entity = SpawnQueue[Head++];
+		SpawnPending.Remove(Entity);
+		if (Kernel && Kernel->view().hasEntity(Entity) && !Actors.Contains(Entity)) Spawn(Entity);
+		Done++;
+	}
+	if (Head > 0) SpawnQueue.RemoveAt(0, Head, EAllowShrinking::No);
+	if (Done > 0) RefreshIsolation();
+	return Done;
+}
+
+void UNexaProjectionSubsystem::Reconfigure(uint64 Entity)
+{
+	if (SpawnPending.Contains(Entity)) return;   // not projected yet: the queued spawn reads the current state
+	ANexaEntityActor** Found = Actors.Find(Entity);
+	if (!Found || !*Found) { Spawn(Entity); return; }
+	NexaRender::FRenderItem Item = NexaRender::BuildItem(Kernel->view(), Entity);
+	if (!Item.bHasGeometry) { Remove(Entity); return; }
+	(*Found)->Configure(Item, false);
+	(*Found)->SetHighlighted(Entity == SelectedId);
+}
+
+void UNexaProjectionSubsystem::Remove(uint64 Entity)
+{
+	ANexaEntityActor** Found = Actors.Find(Entity);
+	if (Found && *Found) (*Found)->Destroy();
+	Actors.Remove(Entity);
+	if (SpawnPending.Remove(Entity) > 0) SpawnQueue.RemoveSingle(Entity);
+	for (int32 I = RefineHead; I < RefineQueue.Num(); ++I) if (RefineQueue[I] == Entity) { RefineQueue.RemoveAt(I); break; }
+	if (SelectedId == Entity) SelectedId = 0;
+	if (IsolatedId == Entity) { IsolatedId = 0; RefreshIsolation(); }
+}
+
+void UNexaProjectionSubsystem::ProjectAll()
+{
+	if (!Kernel) return;
+	for (const auto& Pair : Kernel->view().entities()) if (!Actors.Contains(Pair.first)) Spawn(Pair.first);
+	LastAppliedGeneration = Kernel->generation();
+	RefreshIsolation();
+}
+
+void UNexaProjectionSubsystem::RebuildProjection()
+{
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
+	Actors.Empty(); ClearQueues();
+	ProjectAll();
+	if (SelectedId) Select(SelectedId);
+}
+
+void UNexaProjectionSubsystem::ApplyDeltas()
+{
+	if (!Kernel) return;
+	Delta D = Kernel->deltaSince(LastAppliedGeneration);
+	if (!D.complete) { RebuildProjection(); return; }
+	for (const DeltaEntry& E : D.entries)
+	{
+		switch (E.kind)
+		{
+			case DeltaEntry::Kind::Added: Enqueue(E.id); break;   // spawned by SpawnSome under the per-tick budget
+			case DeltaEntry::Kind::Changed: Reconfigure(E.id); break;
+			case DeltaEntry::Kind::Removed: Remove(E.id); break;
+		}
+	}
+	LastAppliedGeneration = D.to_generation;
+	if (!D.entries.empty()) RefreshIsolation();
+}
+
+int32 UNexaProjectionSubsystem::RefineSome(int32 MaxCount, double BudgetMs)
+{
+	const double T0 = FPlatformTime::Seconds();
+	int32 Done = 0;
+	while (Done < MaxCount && RefineHead < RefineQueue.Num())
+	{
+		if (BudgetMs > 0.0 && Done > 0 && (FPlatformTime::Seconds() - T0) * 1000.0 >= BudgetMs) break;
+		const uint64 Entity = RefineQueue[RefineHead++];
+		ANexaEntityActor** Found = Actors.Find(Entity);
+		if (Found && *Found && Kernel && Kernel->view().hasEntity(Entity))
+		{
+			NexaRender::FRenderItem Item = NexaRender::BuildItem(Kernel->view(), Entity);
+			(*Found)->Configure(Item, false);
+			(*Found)->SetHighlighted(Entity == SelectedId);
+		}
+		Done++;
+	}
+	if (RefineHead >= RefineQueue.Num()) { RefineQueue.Reset(); RefineHead = 0; }
+	else if (RefineHead > 1024 && RefineHead * 2 > RefineQueue.Num()) { RefineQueue.RemoveAt(0, RefineHead, EAllowShrinking::No); RefineHead = 0; }
+	return Done;
+}
+
+void UNexaProjectionSubsystem::ApplyDynamicState()
+{
+	if (!Kernel) return;
+	auto Dyn = Kernel->dynamicStateAt(Kernel->clock().time());
+	for (const auto& [Id, Bag] : Dyn)
+	{
+		ANexaEntityActor** Found = Actors.Find(Id);
+		if (Found && *Found) (*Found)->ApplyDynamic(NexaRender::DynamicOffset(Bag));
+	}
+}
+
+// ---------------- recovery
+
+void UNexaProjectionSubsystem::SetRecoveryFile(const FString& Path)
+{
+	RecoveryPath = Path;
+	SinceAutosave = 0.f;
+	HashAtAutosave = 0;                      // the next save writes whatever is there now
+}
+
+bool UNexaProjectionSubsystem::HasRecovery() const
+{
+	const FString Path = RecoveryPath.IsEmpty() ? FPaths::ProjectSavedDir() / TEXT("Recovery/world.json") : RecoveryPath;
+	return IFileManager::Get().FileExists(*Path);
+}
+
+// Written to a neighbouring file first and then moved into place, so a kill in the middle of a save cannot leave a
+// half-written world where the recovery file should be.
+bool UNexaProjectionSubsystem::AutosaveNow()
+{
+	if (!Kernel || Kernel->view().entities().empty()) return false;
+	if (RecoveryPath.IsEmpty()) RecoveryPath = FPaths::ProjectSavedDir() / TEXT("Recovery/world.json");
+	const FString Part = RecoveryPath + TEXT(".part");
+	FString Error;
+	if (!SaveWorldFile(Part, Error))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("NexaStudio: could not write the recovery file: %s"), *Error);
+		return false;
+	}
+	if (!IFileManager::Get().Move(*RecoveryPath, *Part, true, true))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("NexaStudio: could not put the recovery file in place: %s"), *RecoveryPath);
+		return false;
+	}
+	HashAtAutosave = ContentHash();
+	SinceAutosave = 0.f;
+	return true;
+}
+
+void UNexaProjectionSubsystem::AutosaveTick(float DeltaSeconds)
+{
+	if (AutosaveEverySeconds <= 0.f || !Kernel) return;
+	SinceAutosave += DeltaSeconds;
+	if (SinceAutosave < AutosaveEverySeconds) return;
+	SinceAutosave = 0.f;
+	if (ContentHash() == HashAtAutosave) return;       // nothing has changed since the last one
+	AutosaveNow();
+}
+
+bool UNexaProjectionSubsystem::RecoverIfPresent(FString& OutReply)
+{
+	if (RecoveryPath.IsEmpty()) RecoveryPath = FPaths::ProjectSavedDir() / TEXT("Recovery/world.json");
+	if (!IFileManager::Get().FileExists(*RecoveryPath)) { OutReply = TEXT("There was nothing left unfinished."); return false; }
+	FString Error;
+	if (!LoadWorldFile(RecoveryPath, Error))
+	{
+		OutReply = FString::Printf(TEXT("I found what you were working on but could not read it: %s"), *Error);
+		return false;
+	}
+	HashAtAutosave = ContentHash();
+	OutReply = FString::Printf(TEXT("I brought back what you were working on: %d parts."), EntityCount());
+	History.record("(brought back what was unfinished)", {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+	return true;
+}
+
+void UNexaProjectionSubsystem::ClearRecovery()
+{
+	if (RecoveryPath.IsEmpty()) RecoveryPath = FPaths::ProjectSavedDir() / TEXT("Recovery/world.json");
+	if (IFileManager::Get().FileExists(*RecoveryPath)) IFileManager::Get().Delete(*RecoveryPath, false, true, true);
+	HashAtAutosave = ContentHash();
+}
+
+// ---------------- words
+
+// One synthesis stage per tick: the thing appears as a coarse shape at once and refines while the person watches.
+void UNexaProjectionSubsystem::StepCreation()
+{
+	if (!Creation || !Kernel) return;
+	if (Creation->State.done()) { Creation.Reset(); bCreationFinished = true; return; }
+	const auto Outcome = Creation->Synthesiser->runNext(Creation->State);
+	if (!Outcome.ok)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("NexaStudio: creation stopped at %s: %s"), UTF8_TO_TCHAR(nexa::creation::stageName(Outcome.stage)), UTF8_TO_TCHAR(Outcome.detail.c_str()));
+		Creation.Reset(); bCreationFinished = true;
+	}
+}
+
+bool UNexaProjectionSubsystem::CreationJustFinished()
+{
+	const bool Finished = bCreationFinished;
+	bCreationFinished = false;
+	return Finished;
+}
+
+bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutReply)
+{
+	nexa::intent::Interpreter Interpreter;
+	nexa::intent::IntentCompiler Compiler(Interpreter);
+	auto Compiled = Compiler.compile(std::string(TCHAR_TO_UTF8(*Words)));
+	if (!Compiled.ok)
+	{
+		OutReply = TEXT("I could not tell what to make from that. Say what the thing is, for example: make me a wooden stool.");
+		for (const auto& L : Compiled.document.limitations) { OutReply += TEXT(" "); OutReply += UTF8_TO_TCHAR(L.c_str()); OutReply += TEXT("."); }
+		return false;
+	}
+	nexa::planning::CapabilityRegistry Registry;
+	Registry.add(nexa::creation::standardTemplates());
+	auto Planned = Registry.createPlan(Compiled.document);
+	if (!Planned.ok) { OutReply = UTF8_TO_TCHAR(Planned.detail.c_str()); OutReply += TEXT("."); return false; }
+	// A request to make something makes that something, in a world of its own. Creating into whatever happened to be
+	// loaded put a wooden stool on top of a cast-iron engine block, told the person their stool was a "Machine", and
+	// listed "14 x Machine.part" among its parts. Nobody asking for a stool means "a stool and also the engine".
+	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(TEXT("spoken"));
+	TSharedPtr<FCreation> C = MakeShared<FCreation>();
+	C->Plan = Planned.plan;
+	C->Sink.Kernel = Kernel.get();
+	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
+	FString Reply;
+	for (const auto& L : Compiled.document.explanation()) { Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(" "); }
+	for (const auto& A : C->Plan.assumptions) { Reply += TEXT("I assumed: "); Reply += UTF8_TO_TCHAR(A.c_str()); Reply += TEXT(". "); }
+	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
+	C->Explanation = Reply;
+	Creation = C;
+	StepCreation();   // the first stage lands now, so something is visible in this very frame
+	OutReply = Reply;
+	History.record(TCHAR_TO_UTF8(*Words), {TCHAR_TO_UTF8(*Reply)}, Kernel ? Kernel->generation() : 0, true);
+	return true;
+}
+
+bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
+{
+	const FString Trimmed = Words.TrimStartAndEnd();
+	if (Trimmed.IsEmpty()) { OutReply = TEXT("Say what you would like made or changed."); return false; }
+	if (Trimmed.StartsWith(TEXT("{"))) return ApplyInstruction(Trimmed, OutReply);
+	// first: is this a change to what exists?
+	if (Kernel && !Kernel->view().entities().empty())
+	{
+		nexa::interaction::Conversation Talk(Kernel->view());
+		auto Out = Talk.say(std::string(TCHAR_TO_UTF8(*Trimmed)));
+		if (Out.understood)
+		{
+			FString Reply;
+			for (const auto& L : Out.explanation) { Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(" "); }
+			// a question about what is here: answered, nothing changes
+			if (Out.answer)
+			{
+				OutReply = Reply.IsEmpty() ? TEXT("I have no answer to that.") : Reply;
+				History.record(TCHAR_TO_UTF8(*Trimmed), Out.explanation, 0, false);
+				return true;
+			}
+			// taking a change back, or putting it back: the history here is the application's own
+			if (Out.proposal.ok && Out.proposal.history.present)
+			{
+				FString Done;
+				const bool Ok = Out.proposal.history.redo ? RedoInstruction(Done) : UndoInstruction(Done);
+				RebuildProjection();
+				OutReply = Ok ? (Out.proposal.history.redo ? TEXT("Put back.") : TEXT("Taken back.")) : Done;
+				return Ok;
+			}
+			if (!Out.proposal.ok)
+			{
+				// "Make me a wooden stool" reads as an instruction to change a part called "me a wooden stool", and
+				// with a world already loaded the conversation claims it and fails on the missing target. A sentence
+				// that names something not here is far more likely to be a request to make it, so try that before
+				// refusing. The planner is the judge: if nothing can be made of the sentence, the original problem
+				// stands, and an ordinary failed edit such as "make the seat wider" still reports the missing seat.
+				if (Out.proposal.error_code == "TARGET_NOT_FOUND")
+				{
+					FString CreateReply;
+					if (BeginCreation(Trimmed, CreateReply)) { OutReply = CreateReply; return true; }
+				}
+				OutReply = UTF8_TO_TCHAR(Out.problem.c_str());
+				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+				return false;
+			}
+			if (Out.proposal.view.present)
+			{
+				if (Out.proposal.view.isolate) Isolate(Out.proposal.view.entity);
+				else if (Out.proposal.view.hide) Hide(Out.proposal.view.entity);
+				else ClearIsolation();
+				OutReply = Reply.IsEmpty() ? TEXT("Done.") : Reply;
+				History.record(TCHAR_TO_UTF8(*Trimmed), Out.explanation, 0, false);
+				return true;
+			}
+			auto Applied = Kernel->submit(Out.proposal.changes);
+			if (!Applied.ok())
+			{
+				OutReply = FString::Printf(TEXT("I could not make that change: %s"), UTF8_TO_TCHAR(Applied.error().detail.c_str()));
+				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+				return false;
+			}
+			History.record(TCHAR_TO_UTF8(*Trimmed), Out.explanation, Applied.value().transaction_number, true);
+			OutReply = Reply.IsEmpty() ? TEXT("Done.") : Reply;
+			return true;
+		}
+		// not a change: perhaps a request to make something new
+		FString CreateReply;
+		if (BeginCreation(Trimmed, CreateReply)) { OutReply = CreateReply; return true; }
+		OutReply = UTF8_TO_TCHAR(Out.problem.c_str());
+		if (!OutReply.EndsWith(TEXT("."))) OutReply += TEXT(".");
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		return false;
+	}
+	if (BeginCreation(Trimmed, OutReply)) return true;
+	History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+	return false;
+}
+
+void UNexaProjectionSubsystem::Hide(uint64 Entity) { Hidden.Add(Entity); RefreshIsolation(); }
+
+// ---------------- Phase 10: explode, search, inspection, history, progress
+
+void UNexaProjectionSubsystem::SetExplode(float Factor)
+{
+	Explode = FMath::Max(0.f, Factor);
+	if (!Kernel) return;
+	const auto offsets = nexa::interaction::explodeOffsets(Kernel->view(), Explode);
+	for (auto& Pair : Actors)
+	{
+		if (!Pair.Value) continue;
+		FVector Offset = FVector::ZeroVector;
+		auto found = offsets.find(Pair.Key);
+		if (found != offsets.end())
+			Offset = FVector(found->second.x * NexaRender::kMetresToCm, found->second.y * NexaRender::kMetresToCm, found->second.z * NexaRender::kMetresToCm);
+		Pair.Value->SetExplodeOffset(Offset);
+	}
+}
+
+TArray<UNexaProjectionSubsystem::FFound> UNexaProjectionSubsystem::Search(const FString& Query, int32 Limit) const
+{
+	TArray<FFound> Out;
+	if (!Kernel) return Out;
+	for (const auto& hit : nexa::interaction::search(Kernel->view(), TCHAR_TO_UTF8(*Query), static_cast<std::size_t>(FMath::Max(1, Limit))))
+		Out.Add({hit.entity, UTF8_TO_TCHAR(hit.name.c_str()), UTF8_TO_TCHAR(hit.kind.c_str()), hit.score});
+	return Out;
+}
+
+FString UNexaProjectionSubsystem::Inspect(uint64 Entity, bool bTechnical) const
+{
+	if (!Kernel) return FString();
+	auto report = nexa::interaction::inspect(Kernel->view(), Entity,
+		bTechnical ? nexa::interaction::Detail::Technical : nexa::interaction::Detail::Simple);
+	if (!report.found) return FString();
+	FString Out;
+	for (const auto& line : report.lines) { Out += UTF8_TO_TCHAR(line.c_str()); Out += TEXT("\n"); }
+	return Out;
+}
+
+TArray<UNexaProjectionSubsystem::FInventoryRow> UNexaProjectionSubsystem::Inventory() const
+{
+	TArray<FInventoryRow> Out;
+	if (!Kernel) return Out;
+	for (const auto& entry : nexa::interaction::inventory(Kernel->view()))
+		Out.Add({UTF8_TO_TCHAR(entry.kind.c_str()), static_cast<int32>(entry.count), entry.examples.empty() ? 0 : entry.examples.front()});
+	return Out;
+}
+
+int32 UNexaProjectionSubsystem::CreationStagesDone() const
+{
+	return Creation ? static_cast<int32>(Creation->State.next_stage) : -1;
+}
+
+int32 UNexaProjectionSubsystem::CreationStagesTotal() const
+{
+	return static_cast<int32>(nexa::creation::allStages().size());
+}
+
+FString UNexaProjectionSubsystem::ProgressLine() const
+{
+	if (!Kernel) return TEXT("Say what you would like made.");
+	nexa::interaction::CreationProgress progress;
+	progress.parts_so_far = Kernel->view().entities().size();
+	progress.work_pending = Kernel->pendingJobs() + static_cast<std::size_t>(PendingSpawns() + PendingRefinements());
+	if (Creation)
+	{
+		progress.stages_total = nexa::creation::allStages().size();
+		progress.stages_done = Creation->State.next_stage;
+		progress.stage = progress.stages_done < progress.stages_total ? nexa::creation::stageName(nexa::creation::allStages()[progress.stages_done]) : "detail";
+		return UTF8_TO_TCHAR(progress.line().c_str());
+	}
+	if (progress.work_pending == 0) { progress.finished = true; return UTF8_TO_TCHAR(progress.line().c_str()); }
+	progress.stage = PendingSpawns() > 0 ? "parts" : "detail";
+	progress.stages_total = 9;
+	progress.stages_done = PendingSpawns() > 0 ? 3 : 8;
+	return UTF8_TO_TCHAR(progress.line().c_str());
+}
+
+bool UNexaProjectionSubsystem::ApplyInstruction(const FString& Words, FString& OutReply)
+{
+	if (!Kernel) { OutReply = TEXT("There is nothing loaded to change."); return false; }
+	const FString Trimmed = Words.TrimStartAndEnd();
+	if (Trimmed.IsEmpty()) { OutReply = TEXT("Type what you would like changed."); return false; }
+	if (!Trimmed.StartsWith(TEXT("{"))) return Say(Trimmed, OutReply);
+	nexa::interaction::ModificationRequest request;
+	try {
+		request = nexa::interaction::ModificationRequest::fromJson(nexa::foundation::Json::parse(TCHAR_TO_UTF8(*Trimmed)));
+	} catch (const std::exception& e) {
+		OutReply = FString::Printf(TEXT("I could not read that instruction: %s"), UTF8_TO_TCHAR(e.what()));
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		return false;
+	}
+	nexa::interaction::ModificationEngine engine(Kernel->view());
+	auto proposal = engine.propose(request);
+	FString Reply;
+	for (const auto& line : proposal.explanation) { Reply += UTF8_TO_TCHAR(line.c_str()); Reply += TEXT(" "); }
+	if (!proposal.ok)
+	{
+		OutReply = FString::Printf(TEXT("I did not do that: %s. %s"), UTF8_TO_TCHAR(proposal.error_code.c_str()), UTF8_TO_TCHAR(proposal.detail.c_str()));
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		return false;
+	}
+	if (proposal.view.present)
+	{
+		if (proposal.view.isolate) Isolate(proposal.view.entity); else ClearIsolation();
+		OutReply = Reply.IsEmpty() ? TEXT("Done.") : Reply;
+		History.record(TCHAR_TO_UTF8(*Trimmed), proposal.explanation, 0, false);
+		return true;
+	}
+	auto applied = Kernel->submit(proposal.changes);
+	if (!applied.ok())
+	{
+		OutReply = FString::Printf(TEXT("I could not make that change: %s"), UTF8_TO_TCHAR(applied.error().detail.c_str()));
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		return false;
+	}
+	History.record(TCHAR_TO_UTF8(*Trimmed), proposal.explanation, applied.value().transaction_number, true);
+	OutReply = Reply.IsEmpty() ? TEXT("Done.") : Reply;
+	return true;
+}
+
+bool UNexaProjectionSubsystem::UndoInstruction(FString& OutReply)
+{
+	if (!Kernel || !Kernel->undo()) { OutReply = TEXT("There is nothing to take back."); return false; }
+	History.markUndone();
+	OutReply = TEXT("Taken back.");
+	return true;
+}
+
+bool UNexaProjectionSubsystem::RedoInstruction(FString& OutReply)
+{
+	if (!Kernel || !Kernel->redo()) { OutReply = TEXT("There is nothing to put back."); return false; }
+	History.markRedone();
+	OutReply = TEXT("Put back.");
+	return true;
+}
+
+TArray<FString> UNexaProjectionSubsystem::HistoryLines() const
+{
+	TArray<FString> Out;
+	for (const auto& line : History.asLines()) Out.Add(UTF8_TO_TCHAR(line.c_str()));
+	return Out;
+}
+
+int32 UNexaProjectionSubsystem::CoarseCount() const
+{
+	int32 N = 0; for (const auto& Pair : Actors) if (Pair.Value && Pair.Value->bCoarse) N++; return N;
+}
+
+ANexaEntityActor* UNexaProjectionSubsystem::ActorFor(uint64 Entity) const
+{
+	ANexaEntityActor* const* Found = Actors.Find(Entity); return Found ? *Found : nullptr;
+}
+
+uint64 UNexaProjectionSubsystem::EntityFor(const AActor* Actor) const
+{
+	const ANexaEntityActor* E = Cast<ANexaEntityActor>(Actor); return E ? E->EntityId : 0;
+}
+
+TArray<uint64> UNexaProjectionSubsystem::ProjectedEntities() const
+{
+	TArray<uint64> Out; Actors.GetKeys(Out); return Out;
+}
+
+// ---------------- time
+
+void UNexaProjectionSubsystem::SetTime(double T) { if (Kernel) { Kernel->clock().seek(T); ApplyDynamicState(); } }
+double UNexaProjectionSubsystem::GetTime() const { return Kernel ? Kernel->clock().time() : 0.0; }
+double UNexaProjectionSubsystem::GetDuration() const { return Kernel ? Kernel->clock().duration() : 0.0; }
+void UNexaProjectionSubsystem::Play() { if (Kernel) Kernel->clock().play(); }
+void UNexaProjectionSubsystem::Pause() { if (Kernel) Kernel->clock().pause(); }
+bool UNexaProjectionSubsystem::IsPlaying() const { return Kernel && Kernel->clock().playing(); }
+
+// ---------------- selection / isolation
+
+void UNexaProjectionSubsystem::Select(uint64 Entity)
+{
+	if (SelectedId && SelectedId != Entity) if (ANexaEntityActor* Old = ActorFor(SelectedId)) Old->SetHighlighted(false);
+	SelectedId = Entity;
+	if (ANexaEntityActor* A = ActorFor(Entity)) A->SetHighlighted(true);
+}
+
+void UNexaProjectionSubsystem::Isolate(uint64 Entity) { IsolatedId = Entity; RefreshIsolation(); }
+void UNexaProjectionSubsystem::ClearIsolation() { IsolatedId = 0; Hidden.Empty(); RefreshIsolation(); }
+
+void UNexaProjectionSubsystem::RefreshIsolation()
+{
+	if (!Kernel) return;
+	TSet<uint64> Keep;
+	if (IsolatedId) { Keep.Add(IsolatedId); for (uint64 D : Kernel->view().descendants(IsolatedId)) Keep.Add(D); }
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetIsolationVisible((IsolatedId == 0 || Keep.Contains(Pair.Key)) && !Hidden.Contains(Pair.Key));
+}
+
+FString UNexaProjectionSubsystem::DescribeEntity(uint64 Entity) const
+{
+	if (!Kernel || !Kernel->view().hasEntity(Entity)) return TEXT("");
+	const nexa::world::Entity& E = Kernel->view().entity(Entity);
+	FString S = FString::Printf(TEXT("%s  [%s]  id %llu\n"), UTF8_TO_TCHAR(E.name.c_str()), UTF8_TO_TCHAR(E.category.c_str()), Entity);
+	for (uint64 C : Kernel->view().componentsOf(Entity))
+	{
+		const nexa::world::Component& Comp = Kernel->view().component(C);
+		S += FString::Printf(TEXT("  %s:"), UTF8_TO_TCHAR(Comp.type.c_str()));
+		for (const auto& [K, V] : Comp.props.items())
+		{
+			double N = 0.0;
+			if (nexa::foundation::propertyNumber(V, N)) S += FString::Printf(TEXT(" %s=%.3f"), UTF8_TO_TCHAR(K.c_str()), N);
+			else if (const auto* Str = std::get_if<std::string>(&V)) S += FString::Printf(TEXT(" %s=%s"), UTF8_TO_TCHAR(K.c_str()), UTF8_TO_TCHAR(Str->c_str()));
+		}
+		S += TEXT("\n");
+	}
+	for (const auto& [K, V] : E.state.items()) { double N = 0.0; if (nexa::foundation::propertyNumber(V, N)) S += FString::Printf(TEXT("  state %s=%.3f\n"), UTF8_TO_TCHAR(K.c_str()), N); }
+	return S;
+}

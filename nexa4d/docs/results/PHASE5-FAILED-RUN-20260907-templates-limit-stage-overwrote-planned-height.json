@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {"name": "T5_1_a_stool_is_planned_and_built_from_the_sentence", "pass": false},
+    {"name": "T5_2_it_has_a_seat_three_legs_and_a_foot_ring", "pass": true},
+    {"name": "T5_3_the_seat_top_is_at_the_height_asked_for", "pass": true},
+    {"name": "T5_4_every_leg_stands_on_the_floor_and_meets_the_seat", "pass": true},
+    {"name": "T5_5_the_legs_stand_wider_at_the_bottom_than_at_the_top", "pass": true},
+    {"name": "T5_6_all_legs_are_the_same", "pass": true},
+    {"name": "T5_7_the_legs_are_evenly_spaced", "pass": true},
+    {"name": "T5_8_the_seat_is_wider_than_where_the_legs_meet_it", "pass": true},
+    {"name": "T5_9_the_foot_ring_sits_between_floor_and_seat_and_inside_the_legs_at_that_height", "pass": true},
+    {"name": "T5_10_wooden_becomes_a_wood_material_with_a_colour", "pass": true},
+    {"name": "T5_11_links_say_what_holds_what", "pass": true},
+    {"name": "T5_12_the_plan_says_what_it_assumed_in_plain_words", "pass": true},
+    {"name": "T5_13_dependency_rules_and_a_limit_were_written_into_the_world", "pass": false},
+    {"name": "T5_14_one_height_change_moves_the_seat_and_lengthens_the_legs", "pass": false},
+    {"name": "T5_15_the_change_reported_its_consequences", "pass": false},
+    {"name": "T5_16_four_legs_when_four_are_asked_for", "pass": false},
+    {"name": "T5_17_sixty_centimetres_when_sixty_are_asked_for", "pass": false},
+    {"name": "T5_18_a_square_stool_has_a_square_seat", "pass": false},
+    {"name": "T5_19_steel_when_steel_is_asked_for", "pass": false},
+    {"name": "T5_20_a_paraphrase_builds_the_same_stool", "pass": false},
+    {"name": "T5_21_the_assembly_has_named_states_in_order", "pass": false},
+    {"name": "T5_22_the_seat_starts_lifted_and_ends_in_place", "pass": false},
+    {"name": "T5_23_the_seat_moves_smoothly_between_the_two", "pass": false},
+    {"name": "T5_24_the_legs_start_outside_and_slide_in", "pass": false},
+    {"name": "T5_25_time_never_changes_what_the_stool_is", "pass": true}
+  ],
+  "detection_controls": [
+    {"name": "F5T_1_a_height_no_stool_can_have_is_refused_by_the_limit", "went_red_as_expected": false},
+    {"name": "F5T_2_a_thing_no_template_knows_is_refused_with_its_name", "went_red_as_expected": false},
+    {"name": "F5T_3_an_impossible_size_is_brought_inside_a_sensible_range_and_said", "went_red_as_expected": false},
+    {"name": "F5T_4_a_part_the_template_cannot_make_is_named_as_a_limit_not_dropped_silently", "went_red_as_expected": false}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 25, "pass": 12, "fail": 13, "controls": 4, "red_as_expected": 0, "detection_failures": 4}
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {"name": "A_1_every_supported_sentence_made_the_right_thing", "pass": false},
+    {"name": "A_2_every_change_did_what_was_asked_and_undid_exactly", "pass": false},
+    {"name": "A_3_nothing_was_wrong", "pass": false}
+  ],
+  "detection_controls": [
+    {"name": "F_A_1_every_unsupported_sentence_was_refused_with_the_thing_named", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 3, "pass": 0, "fail": 3, "controls": 1, "red_as_expected": 1, "detection_failures": 0}
+}

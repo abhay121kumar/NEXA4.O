@@ -1,0 +1,62 @@
+{
+    "run_utc":  "2026-09-07T02:53:25.3422794Z",
+    "checkpoints":  {
+                        "CP1_first_preview_within_the_workload_limit":  {
+                                                                            "pass":  true,
+                                                                            "evidence":  "first coarse result in 0.102 ms against the tightest contract limit of 2 s; the preview is one coarse box, not the finished thing"
+                                                                        },
+                        "CP2_refinement_preserves_entity_identity":  {
+                                                                         "pass":  true,
+                                                                         "evidence":  "every plan key kept the id it was given, the part count did not change during refinement, and the coarse shape was replaced in the same component rather than by a new one"
+                                                                     },
+                        "CP3_user_edits_during_generation_are_not_overwritten":  {
+                                                                                     "pass":  true,
+                                                                                     "evidence":  "a value the person changed mid-generation survived; neighbouring values were still refined; the skip was counted; and with the protection removed the same value was overwritten, so the protection is what saved it"
+                                                                                 },
+                        "CP4_a_failed_provider_does_not_destroy_completed_work":  {
+                                                                                      "pass":  true,
+                                                                                      "evidence":  "an injected provider failure left the world content hash unchanged, reported its cause, and did not mark the stage done"
+                                                                                  },
+                        "CP5_synthesis_can_be_resumed":  {
+                                                             "pass":  true,
+                                                             "evidence":  "state written out and read back completed the remaining stages, created nothing twice, and kept the identities already assigned"
+                                                         },
+                        "CP6_all_nine_stages_exist_and_run_in_order":  {
+                                                                           "pass":  true,
+                                                                           "evidence":  "nine stages recorded in order; materials, limits, motion, starting state and links all present at the end; stages with nothing to do were skipped rather than failed"
+                                                                       },
+                        "CP7_the_new_transaction_operation_is_covered":  {
+                                                                             "pass":  true,
+                                                                             "evidence":  "refining a component by type keeps the same component, undoes exactly, and is rejected when the entity has no component of that type"
+                                                                         },
+                        "CP8_dependency_direction_still_one_way":  {
+                                                                       "pass":  true,
+                                                                       "evidence":  "dependency check: files=59 violations=0"
+                                                                   },
+                        "CP9_synthesis_does_not_depend_on_the_runtime":  {
+                                                                             "pass":  true,
+                                                                             "evidence":  "change sets go to a sink; the library names no kernel, no scheduler and no thread across 2 file(s)"
+                                                                         }
+                    },
+    "failures":  [
+
+                 ],
+    "suite":  {
+                  "ctest_exit":  0,
+                  "creation":  {
+                                   "checks":  18,
+                                   "pass":  18,
+                                   "fail":  0,
+                                   "controls":  2,
+                                   "detection_failures":  0
+                               },
+                  "transactions":  {
+                                       "checks":  24,
+                                       "pass":  24,
+                                       "fail":  0,
+                                       "detection_failures":  0
+                                   },
+                  "all_pass":  true
+              },
+    "verdict":  "PHASE 6 PASS"
+}

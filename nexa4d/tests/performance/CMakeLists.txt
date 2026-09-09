@@ -1,0 +1,11 @@
+add_executable(large_world_tests large_world_tests.cpp)
+target_link_libraries(large_world_tests PRIVATE nexa_transactions)
+add_test(NAME perf_large_world COMMAND large_world_tests ${CMAKE_BINARY_DIR}/results/perf-large-world.json 50000)
+set_tests_properties(perf_large_world PROPERTIES TIMEOUT 600)
+find_package(Threads REQUIRED)
+add_executable(kernel_perf_tests kernel_perf_tests.cpp)
+target_link_libraries(kernel_perf_tests PRIVATE nexa_runtime Threads::Threads)
+add_test(NAME perf_kernel COMMAND kernel_perf_tests ${CMAKE_BINARY_DIR}/results/perf-kernel.json 50000)
+set_tests_properties(perf_kernel PROPERTIES TIMEOUT 600)
+
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/results)

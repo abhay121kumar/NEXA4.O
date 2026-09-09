@@ -1,0 +1,31 @@
+{
+    "run_utc":  "2026-09-07T10:41:49.3657645Z",
+    "executable":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\installed\\NexaStudio.exe",
+    "sentence":  "Make me a simple three-legged wooden stool about 45 cm high.",
+    "recovery_file":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\crash-recovery-20260907-104149\\recovery.json",
+    "pid":  22548,
+    "recovery_written":  true,
+    "recovery_bytes":  13714,
+    "processes_found":  2,
+    "kill_attempts":  2,
+    "processes_still_alive":  0,
+    "killed":  true,
+    "recovery_survived_the_kill":  true,
+    "second_run_exit":  0,
+    "second_run_left_nothing_running":  true,
+    "recovered":  true,
+    "entities_after_recovery":  5006,
+    "actors_after_recovery":  5005,
+    "world_after_recovery":  "(brought back) D:/personal project/NEXA-4/nexa4d/builds/ue/crash-recovery-20260907-104149/recovery.json",
+    "shots":  [
+                  "t0.png",
+                  "t0p10.png",
+                  "tEnd.png"
+              ],
+    "parts_before_the_kill":  6,
+    "height_before_the_kill":  0.45,
+    "parts_brought_back":  6,
+    "said_on_starting_again":  "[2026.09.07-10.42.12:679][  0]LogTemp: Display: NexaRecovered: I brought back what you were working on: 6 parts.",
+    "parts_match":  true,
+    "verdict":  "PASS"
+}

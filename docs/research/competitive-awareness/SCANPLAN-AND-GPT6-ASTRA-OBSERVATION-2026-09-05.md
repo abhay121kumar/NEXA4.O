@@ -531,3 +531,164 @@ This note changes no charter, frozen contract, corpus, stage verdict or checkpoi
 approves no component or dependency; claims no novelty, priority, market absence or
 public reaction; and preserves unknowns as `UNVERIFIED`, `UNDERDETERMINED`,
 `NOT TESTED` or `HOLD`. It may inform only a separately preregistered benchmark.
+
+---
+
+## Part 6 - Track4World observation (added 2026-09-07)
+
+### Status and scope
+
+This section records a LinkedIn post and supplied screenshots about Track4World,
+then checks the material claims against the official project page, arXiv record,
+public repository, evaluation guide and licence. It is a `Q11` external-capability
+observation only. It does not amend the charter, approve a dependency, introduce an
+architecture interface or change any R0-R8 verdict.
+
+The evidence classes below must not be collapsed:
+
+- `SCREENSHOT_OBSERVED`: visible in the screenshots supplied by the owner;
+- `AUTHOR_ASSERTED`: stated in the supplied LinkedIn text;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by the authors' project, paper or code;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### What was extracted from the supplied screenshots
+
+The screenshots visibly show labelled demonstrations named:
+
+- `Track4World - First Frame 2D Tracking`, with a dense image-plane grid or point
+  overlay on a monkey video;
+- `Track4World - All Frame 3D Tracking`, with coloured point trajectories in a
+  reconstructed swing scene;
+- `Track4World - Foreground 3D Tracking`, with coloured foreground trajectories in
+  skateboard, indoor exercise, horse-jump, elephant, tennis and vehicle examples.
+
+The demonstrations render source-video insets, reconstructed point-like scene
+geometry and coloured motion traces. Several frames visibly contain white or absent
+rendered regions. That is only a visual observation; these screenshots do not reveal
+whether each absence is caused by occlusion, visibility filtering, reconstruction
+failure, cropping or rendering choice. They also do not establish metric accuracy,
+identity correctness, uncertainty calibration, runtime, generalisation or complete
+scene reconstruction.
+
+### What the author claims, and what primary sources support
+
+The supplied post calls Track4World a feedforward framework for joint 4D
+reconstruction and dense 3D tracking from monocular video. It says the method first
+recovers global video geometry and camera motion, predicts dense scene flow between
+arbitrary frame pairs, and fuses pairwise motion into longer world-centric 3D
+trajectories. It attributes efficiency and access to 2D supervision to a
+`2D-to-3D correlation` mechanism.
+
+The official project and arXiv pages support the central, narrower description:
+Track4World uses a VGGT-style global scene representation, predicts pixel-wise 2D
+and 3D flow between frame pairs, and fuses pairwise flow into world-coordinate
+tracking. The project page describes a `2D-to-3D correlation` mechanism, while the
+arXiv abstract calls it a `3D correlation scheme`; this record preserves that wording
+difference instead of inventing equivalence. The official sources identify the work
+as accepted at ECCV 2026. The LinkedIn-specific poster number, hall and session time
+remain `AUTHOR_ASSERTED` and `NOT_INDEPENDENTLY_VERIFIED` here.
+
+The public repository provides inference demos, checkpoints and evaluation scripts,
+but its own instructions narrow several promotional readings:
+
+- `from any monocular video` is a breadth claim, not a guarantee that every arbitrary
+  video is reconstructed or tracked correctly;
+- `dense` or `all pixels` describes the intended output/query coverage, not verified
+  correctness or calibrated confidence for every pixel;
+- `world-centric` names a coordinate frame or alignment. It does not by itself prove
+  physical truth, semantic identity, causality, completeness or metric scale;
+- the repository documents metric-scale output with the Depth Anything 3 backbone;
+  MoGe and Pi3 are described as relative-scale choices;
+- the world-visualisation instructions optionally use DINO and SAM2 to separate
+  foreground from background more clearly, so a foreground display must not be
+  attributed blindly to Track4World alone;
+- `feedforward` and `efficient` do not establish acceptable latency, memory use or
+  sequence scaling on NEXA's target machine without a frozen benchmark;
+- the public evaluation guide documents benchmark setup and inference evaluation,
+  while an open repository request for training scripts/configuration had no shown
+  maintainer resolution at the time of this review. Full training reproducibility is
+  therefore `UNDERDETERMINED`, not claimed complete;
+- the Track4World licence permits academic use and explicitly excludes commercial
+  and production use. Third-party components also retain their own licences.
+
+### Correct NEXA interpretation
+
+Track4World is potentially useful at the recorded-reality edge. It may one day emit
+candidate observations such as `this image region may have moved`, `these samples may
+share a trajectory`, `this may be camera motion`, or `this may be scene flow`.
+It is not the accountable middle and cannot determine a human's purpose, decide which
+motion matters, establish a gap, grade consequences, assign responsibility, grant
+authority, promote a proposal into accepted state or decide that reality now satisfies
+the purpose.
+
+The phrase `world-centric 4D reconstruction` must therefore not be translated into
+`world model` or `truth`. For NEXA, at least four candidate assertion types would need
+to remain distinct:
+
+1. geometry candidate;
+2. camera-motion candidate;
+3. scene-flow candidate;
+4. trajectory or temporal-continuity candidate.
+
+Pairwise-flow fusion can support a long-term trajectory hypothesis. It does not alone
+prove persistent object identity, causal connection or semantic class. Occlusion,
+drift, disagreement and missing regions must remain visible rather than being averaged
+into confidence or silently promoted.
+
+This strengthens an existing NEXA principle, not a new product direction: perception
+may nominate typed candidates with provenance, but accountable state is created only
+through the applicable evidence, reconciliation and human-authority gates. It also
+supports the interaction lesson that source video, camera-centric/world-centric views,
+points, trajectories and missing regions should be inspectable together. Those are
+future evidence-inspection candidates, not a mandate to copy this visualisation.
+
+### Minimum record if a future evaluation is separately approved
+
+Any future Track4World-like observation trial must preserve at least:
+
+- source-video identity and hash;
+- exact frame/time span, sampling, crop and resolution;
+- camera inputs, assumptions and recovered camera trajectory;
+- model implementation, checkpoint and dependency hashes;
+- geometry backbone and scale status (`metric`, `relative` or `unknown`);
+- coordinate frame, reference frame and frame-pair provenance;
+- distinct geometry, camera-motion, flow and trajectory candidate identifiers;
+- visibility, occlusion, confidence/uncertainty and explicit missing/failure regions;
+- deterministic rerun information and the observed disagreements between runs;
+- the human purpose and the reason each candidate is relevant to it;
+- the independent evidence required before any candidate can be promoted.
+
+Under the mechanical-automation and human-gate rule, machines should check hashes,
+schema validity, finite values, frame coverage, coordinate metadata and repeatability
+automatically. A human gate remains for semantic correspondence, consequence,
+authority and acceptance where no preregistered computable test exists.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not download or integrate Track4World, its weights or its dependencies into NEXA.
+Do not alter the current stool proof to demonstrate monocular reconstruction. The
+current evidence does not establish a required NEXA use case, commercial permission,
+target-hardware suitability, calibrated uncertainty, security acceptability or a
+frozen acceptance test. If a later purpose requires dynamic observation, first write
+and approve a provider-neutral benchmark and licence/security review; only then may a
+candidate implementation be evaluated. This observation alone is not evidence that
+no competitor owns the accountable middle and does not prove any moat or market claim.
+
+### Cross-links
+
+- `docs/research/purpose-to-reality/LEVJEPA-NEXA-APPLICABILITY-LEARNING-2026-09-01.md`
+- `docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md`
+- Part 5 of this record, especially `Binding boundary after correction`
+
+### Primary sources checked
+
+- Project: <https://jiah-cloud.github.io/Track4World.github.io/>
+- Paper record: <https://arxiv.org/abs/2603.02573>
+- Code and usage: <https://github.com/TencentARC/Track4World>
+- Evaluation guide:
+  <https://github.com/TencentARC/Track4World/blob/master/evaluation/eval.md>
+- Licence: <https://github.com/TencentARC/Track4World/blob/master/LICENSE.txt>
+- Training-code availability question:
+  <https://github.com/TencentARC/Track4World/issues/7>

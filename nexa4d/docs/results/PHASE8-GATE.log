@@ -1,0 +1,12 @@
+﻿PASS CP1_a_piston_assembly_operates_through_time
+PASS CP2_playback_is_deterministic_and_inspection_is_free_of_effect
+PASS CP3_a_building_changes_across_construction_states
+PASS CP4_a_body_system_can_be_inspected_across_defined_states
+PASS CP5_a_modification_changes_future_behaviour
+PASS CP6_time_is_world_content_recorded_and_reversible
+PASS CP7_constraints_are_solved_not_only_checked
+PASS CP8_optional_simulation_adapters_can_only_propose
+PASS CP9_the_layers_beneath_still_hold
+PASS CP10_dependency_direction_still_one_way
+VERDICT: PHASE 8 PASS
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE8-VERIFICATION-20260907-023626.json

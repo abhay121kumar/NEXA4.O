@@ -1,0 +1,48 @@
+{
+    "run_utc":  "2026-09-07T03:26:42.5583623Z",
+    "checkpoints":  {
+                        "CP1_four_fixtures_migrate_without_information_loss":  {
+                                                                                   "pass":  true,
+                                                                                   "evidence":  "compat-migration.json information_preserved + ids_preserved x4; control migrate.control_dropped_field_detected red"
+                                                                               },
+                        "CP2_large_synthetic_world_validates_and_serializes":  {
+                                                                                   "pass":  true,
+                                                                                   "evidence":  "perf-large-world.json 50,000 entities; validate 73.497 ms; serialize 1581.61 ms; deserialize 1786.49 ms"
+                                                                               },
+                        "CP3_unknown_future_component_types_preserved":  {
+                                                                             "pass":  true,
+                                                                             "evidence":  "unit-world.json + unit-foundation.json"
+                                                                         },
+                        "CP4_undo_redo_across_dependency_driven_edits":  {
+                                                                             "pass":  true,
+                                                                             "evidence":  "unit-transactions.json; control txn.control_removed_rule_stops_propagation red"
+                                                                         },
+                        "CP5_old_saved_worlds_can_be_migrated":  {
+                                                                     "pass":  true,
+                                                                     "evidence":  "compat-migration.json handwritten v1 document + generated v1 fixtures"
+                                                                 },
+                        "CP6_all_detection_controls_red":  {
+                                                               "pass":  true,
+                                                               "evidence":  "11 controls, all red"
+                                                           },
+                        "CP7_dependency_direction_clean":  {
+                                                               "pass":  true,
+                                                               "evidence":  "dependency check: files=62 violations=0"
+                                                           }
+                    },
+    "failures":  [
+
+                 ],
+    "build_and_ctest_exit":  0,
+    "totals":  {
+                   "checks":  101,
+                   "fail":  0,
+                   "controls":  11
+               },
+    "measured_limitation":  {
+                                "local_edit_ms_on_50k_entities":  0.059,
+                                "undo_ms":  0.02,
+                                "note":  "transaction apply copies and canonically serialises the whole world (snapshot undo) - O(world). Correct for 1A; Phase 2 kernel must use incremental dirty regions and command-inverse undo to meet real-time targets."
+                            },
+    "verdict":  "PHASE 1A PASS"
+}

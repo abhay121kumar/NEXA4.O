@@ -1,0 +1,59 @@
+# Dependency-direction checker (PF-0 rule). Scans every #include in nexa4d source and enforces the
+# one-way edges of docs/architecture/DIRECTORY-AND-DEPENDENCY-CONTRACT.md. Exit 0 = clean.
+# Includes are classified by the path they name: "nexa/<module>/..." -> module; "json.hpp" -> third_party;
+# anything matching Unreal or a model SDK -> forbidden inside libs/.
+param([string]$Root = 'D:\personal project\NEXA-4\nexa4d')
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+$allowed = @{
+  'foundation'   = @('foundation','third_party')
+  'world'        = @('foundation','world')
+  'transactions' = @('foundation','world','constraints','transactions')
+  'constraints'  = @('foundation','world','constraints')
+  'behaviour'    = @('foundation','world','behaviour')
+  'runtime'      = @('foundation','world','transactions','constraints','behaviour','runtime')
+  'evaluation'   = @('foundation','world','runtime','evaluation')
+  'intent'       = @('foundation','world','intent')
+  'planning'     = @('foundation','world','intent','planning')
+  'creation'     = @('foundation','world','transactions','constraints','behaviour','intent','planning','creation')
+  'interaction'  = @('foundation','world','transactions','runtime','intent','planning','creation','interaction')
+}
+$externalForbiddenInLibs = @('Engine/', 'CoreMinimal', 'UObject/', 'Slate', 'Unreal', 'openai', 'anthropic', 'llama', 'pxr/', 'PhysX', 'Jolt', 'bullet')
+
+$violations = @(); $scanned = 0
+$files = Get-ChildItem -LiteralPath (Join-Path $Root 'libs') -Recurse -File -Include *.hpp,*.h,*.cpp -ErrorAction SilentlyContinue
+foreach ($f in $files) {
+  $rel = $f.FullName.Substring($Root.Length + 1) -replace '\\','/'
+  if ($rel -notmatch '^libs/([^/]+)/') { continue }
+  $module = $Matches[1]; $scanned++
+  $lines = Get-Content -LiteralPath $f.FullName
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    $l = $lines[$i]
+    if ($l -notmatch '^\s*#\s*include\s*[<"]([^>"]+)[>"]') { continue }
+    $inc = $Matches[1]
+    foreach ($ext in $externalForbiddenInLibs) { if ($inc -like "*$ext*") { $violations += "$rel`:$($i+1) external include forbidden in libs: $inc" } }
+    $target = $null
+    if ($inc -match '^nexa/([^/]+)/') { $target = $Matches[1] }
+    elseif ($inc -eq 'json.hpp' -or $inc -match '^nlohmann/') { $target = 'third_party' }
+    if ($null -eq $target) { continue }   # standard library
+    if (-not $allowed.ContainsKey($module)) { $violations += "$rel`:$($i+1) unknown module '$module'"; continue }
+    if ($allowed[$module] -notcontains $target) { $violations += "$rel`:$($i+1) $module -> $target not allowed" }
+  }
+}
+# apps and adapters may include libs; adapters may not include other adapters or apps
+$generated = '\\(Intermediate|Binaries|Saved|DerivedDataCache|builds|\.vs)\\'
+$files2 = Get-ChildItem -LiteralPath (Join-Path $Root 'adapters'), (Join-Path $Root 'apps') -Recurse -File -Include *.hpp,*.h,*.cpp -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch $generated }
+foreach ($f in $files2) {
+  $rel = $f.FullName.Substring($Root.Length + 1) -replace '\\','/'; $scanned++
+  $lines = Get-Content -LiteralPath $f.FullName
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    if ($lines[$i] -notmatch '^\s*#\s*include\s*[<"]([^>"]+)[>"]') { continue }
+    $inc = $Matches[1]
+    if ($rel -match '^adapters/' -and $inc -match '^nexa/adapters/') { $violations += "$rel`:$($i+1) adapter includes another adapter: $inc" }
+    if ($inc -match '^nexa/apps/') { $violations += "$rel`:$($i+1) module/adapter includes an app: $inc" }
+  }
+}
+"dependency check: files=$scanned violations=$($violations.Count)"
+$violations | ForEach-Object { "  VIOLATION $_" }
+if ($violations.Count -gt 0) { exit 1 } else { exit 0 }

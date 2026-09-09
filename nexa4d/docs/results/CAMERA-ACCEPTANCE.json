@@ -1,0 +1,18 @@
+{
+  "schema": "nexa.camera-acceptance.v1",
+  "passed": 10,
+  "total": 10,
+  "verdict": "PASS",
+  "tests": [
+    {"test":"control_a_synthetic_click_reaches_the_interface","pass":true,"detail":"explode factor 0.00 -> 0.55 after clicking Explode"},
+    {"test":"plain_drag_orbits_with_no_tool_chosen","pass":true,"detail":"turned 76.8 deg"},
+    {"test":"orbit_horizontal","pass":true,"detail":"turned 76.8 deg"},
+    {"test":"orbit_360_continuous","pass":true,"detail":"swept 576 deg without stopping"},
+    {"test":"orbit_vertical","pass":true,"detail":"tilted 64.0 deg"},
+    {"test":"tilt_passes_over_the_top_with_no_limit","pass":true,"detail":"tilted 576 deg without stopping"},
+    {"test":"zoom_wheel","pass":true,"detail":"distance 97.9 -> 46.1 cm"},
+    {"test":"interface_keeps_its_own_input","pass":true,"detail":"dragging across the command bar turned the camera by 0.000 deg"},
+    {"test":"pan_is_independent_of_orbit","pass":true,"detail":"pivot moved 16.0 cm, turn moved 0.000 deg"},
+    {"test":"orbit_after_selecting","pass":true,"detail":"selected 1, then turned 57.6 deg"}
+  ]
+}

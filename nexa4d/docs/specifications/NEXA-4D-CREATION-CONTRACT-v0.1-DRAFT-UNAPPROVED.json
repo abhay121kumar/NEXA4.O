@@ -1,0 +1,131 @@
+{
+  "schema_version": "nexa-4d-creation-contract-v0.1",
+  "status": "DRAFT - UNAPPROVED. Written by machine on 2026-09-06 from the owner's plan of the same date, which is quoted where marked verbatim. It binds nothing until the owner reads it and explicitly approves it; freezing and hashing happen only after that approval.",
+  "supersedes": "nothing. The stool loop contracts v1.0/v1.1 are frozen history (stool/docs/STOOL-HISTORICAL-FREEZE-2026-09-06.md) and do not govern this work.",
+
+  "core_idea_verbatim": "NEXA is a generic prompt-to-anything 4D creation application. A normal person describes any physical thing, NEXA creates a living, editable version in real time, and the user changes it through ordinary language or direct interaction.",
+  "user_stance_verbatim": "The user does not think like an architect, mechanical engineer, CAD operator, programmer, or simulation specialist. NEXA carries that internal complexity.",
+
+  "critical_technical_decision": {
+    "statement": "NEXA cannot be only a video/world generator. It needs generative intelligence PLUS a persistent editable 4D world.",
+    "test": "A generated whole must contain persistent, individually identifiable, individually editable parts with operating states through time - never only pixels that look like the whole.",
+    "example_verbatim": "Engine: block, crankshaft, pistons, connecting rods, valves, operating states through time. 'Make these pistons larger and show the engine running.'"
+  },
+
+  "functional_requirements_verbatim": [
+    "1. Accept natural language, images, sketches, measurements, or combinations.",
+    "2. Understand the requested physical subject without requiring technical prompting.",
+    "3. Produce a coarse visible result quickly, then progressively improve it.",
+    "4. Create buildings, vehicles, machines, furniture, anatomy and other physical subjects using the same core.",
+    "5. Represent identifiable parts, assemblies and relationships.",
+    "6. Represent time, motion, behaviour and changing state.",
+    "7. Allow selection by clicking, circling, pointing, naming or describing.",
+    "8. Modify selected parts through ordinary language.",
+    "9. Update only affected portions instead of rebuilding everything.",
+    "10. Support undo, redo, alternatives and saved versions.",
+    "11. Explain what exists when the user asks.",
+    "12. Import and reuse existing assets when appropriate.",
+    "13. Generate missing geometry, structure or behaviour.",
+    "14. Remain interactive while generation continues."
+  ],
+
+  "measurable_definitions": {
+    "real_time": {
+      "definition": "Every user-facing latency below is met at the 95th percentile over a frozen prompt-and-edit set, measured by timestamps inside the runtime, on the reference machine named in the Phase 2 record.",
+      "input_acknowledgement_ms": 200,
+      "coarse_visible_proposal_s": { "target": 5, "limit": 10 },
+      "simple_modification_visible_s": 2,
+      "complex_regeneration_first_progressive_result_s": 10,
+      "interaction_fps": { "minimum": 30, "target": 60 },
+      "selection_feedback_ms": 100,
+      "non_blocking": "frame time stays within the FPS minimum while any generation or refinement runs in the background; a frozen frame longer than 1/30 s during generation is a failure."
+    },
+    "generic": {
+      "definition": "One application build and one core code path create subjects across physical categories with no category-specific code in the core.",
+      "categories_required_by_phase_7": ["home", "school", "cricket stadium", "car", "motorcycle", "aircraft engine", "stool", "human skeleton/anatomical system"],
+      "core_source_scan": "NexaWorld, NexaRuntime and NexaIntent core sources contain none of the category words (list frozen per phase) - enforced by an automated scan whose negative control is a file that does contain them.",
+      "unseen_prompt_rule": "test prompts never appear in source, fixtures, or training records; the acceptance rate over the frozen unseen set is fixed before Phase 7 runs and is not changed after seeing results."
+    },
+    "editable": {
+      "definition": "Every part has a persistent identity, can be selected, can be changed by ordinary language, and the change touches only what it must.",
+      "identity_retention": "100% of part ids survive any modification that does not remove the part; ids are never reused.",
+      "selection": "any part selectable by click, circle, pointing, name or description with feedback under selection_feedback_ms.",
+      "locality": "the set of changed parts equals the target plus its declared dependents; anything outside that set is byte-identical before and after.",
+      "reversibility": "undo and redo restore byte-identical world content; at least one alternative version can be kept alongside the current one."
+    },
+    "four_d": {
+      "definition_verbatim": "4D = geometry + semantic parts + relationships + behaviour + state + time + transformation",
+      "test": "all seven layers are present and individually queryable in the world representation; querying state at two different times yields different values for behaviour-driven parts; an animation or generated video alone fails this definition because it has no persistent individually editable parts."
+    }
+  },
+
+  "user_experience_requirements_verbatim": [
+    "one large world viewport",
+    "one prompt/conversation field",
+    "direct selection and manipulation",
+    "a small timeline control",
+    "undo/redo and alternatives",
+    "optional part/details panel",
+    "No permanent governance dashboard. No engineering workflow exposed to the user."
+  ],
+
+  "system_design": {
+    "A_intent_core": "converts human expression into a structured creation objective (subject, purpose, requested state, known requirements, provisional defaults for missing details); does not interrogate the user for every parameter.",
+    "B_universal_4d_world_representation": "the heart: entities, components, spatial relationships, functional relationships, materials, behaviours, constraints, current state, timeline, available transformations. Internal, not CAD, not shown to the user. Its own semantic/behavioural layer; OpenUSD is reference, not the product definition.",
+    "C_creation_planner": "requested whole -> major systems -> assemblies -> parts -> relationships -> appearance -> behaviour -> time-dependent states; chooses internally between composing assets, procedural, neural, primitives, inference from similar objects, provisional representation.",
+    "D_generic_synthesis_engine": "cascade: existing reusable component; parametric/procedural; assembly from primitives; neural geometry/material; learned whole-world generation; hybrid. All write into the same 4D representation.",
+    "E_behaviour_and_time_engine": "movement, articulation, operating cycles, people and traffic, environmental change, assembly/disassembly, deterioration, construction sequence, before/after states.",
+    "F_real_time_runtime": "Unreal initially for rendering, interaction, runtime procedural generation, physics, animation, streaming, LOD. A runtime capability, not NEXA's intelligence.",
+    "G_incremental_modification_engine": "selected subject -> intended transformation -> affected relationships -> local regeneration -> behaviour/state update -> visible result; never regenerates the whole scene unnecessarily.",
+    "H_nexa_world_model": "eventual learned foundation model (decomposition, relationships, editable structures, action-conditioned prediction, temporal consistency, natural modification to world change). Training data enumerated in the plan. Not the first coding step."
+  },
+
+  "development_phases": {
+    "0_product_reset": "finish the minimum R0 record; freeze the stool as historical research; stop stool features and governance expansion; write this contract; define real time, generic, editable, 4D measurably. COMPLETE when those five artifacts exist (this file, stool/docs/STOOL-HISTORICAL-FREEZE-2026-09-06.md, the R0 terminal entry).",
+    "1_universal_4d_representation": "build internal structures for entity, component, assembly, relationship, geometry, material, behaviour, state, timeline, transformation; prove a stool, a room, a piston assembly and a skeleton all inhabit the same representation. COMPLETE when one generic proof function passes all its named checks on all four sample worlds, its fault-injection controls turn red, the core is domain-free by scan, and the record is written after a single run.",
+    "2_real_time_world_kernel": "scene creation, object identity, selection, hierarchy, streaming, incremental updates, timeline, undo/redo, saving/loading; primitive shapes allowed.",
+    "3_prompt_to_world_compiler": "prompt -> intent -> subject decomposition -> world plan -> primitive 4D scene; test unseen prompts across categories.",
+    "4_generic_creation_engine": "procedural, reusable assets, primitive composition, neural geometry, material generation, automatic assembly; the engine chooses the method internally.",
+    "5_real_time_conversational_modification": "click/circle/name -> identify subject -> understand change -> update representation -> regenerate affected parts -> show result. First complete product loop.",
+    "6_behaviour_and_time": "operating states: engine rotating, doors opening, people moving, stadium filling, skeleton articulation, construction/assembly sequences.",
+    "7_generic_breadth_test": "same application and core create: home, school, cricket stadium, car, motorcycle, aircraft engine, stool, human skeleton. Cross-category creation, persistent parts, modification; production-engineering accuracy not required.",
+    "8_nexa_model_training": "start with existing models and deterministic generators; record creation/edit trajectories; then train decomposition, part-relationship, text-to-world-plan, plan-to-structure, action-conditioned prediction, unified world model. Not the first coding step.",
+    "9_premium_product_surface": "simplify, materials and lighting, transitions, hide complexity, latency, progressive detail, calm immediate interaction."
+  },
+
+  "code_order_verbatim": [
+    "1. NexaWorld - Entity, Component, Relation, State, Timeline",
+    "2. NexaRuntime - Scene projection, selection, updates, streaming",
+    "3. NexaCreation - WorldPlan, decomposition, primitive/procedural synthesis",
+    "4. NexaIntent - Prompt interpretation and modification commands",
+    "5. NexaInteraction - Click, circle, point, chat, direct manipulation",
+    "6. NexaBehavior - Motion, operating states, time evolution",
+    "7. NexaGeneration - Asset retrieval and neural generation adapters",
+    "8. NexaLearning - Creation/edit trajectory collection and model training"
+  ],
+
+  "first_implementation_milestone_verbatim": "An unseen ordinary-language prompt creates a persistent, explorable 4D world made of selectable parts, and a second prompt modifies a selected part without source-code changes.",
+
+  "prohibitions": [
+    "no permanent governance dashboard in the product",
+    "no engineering workflow exposed to the user",
+    "no separate hard-coded software per object category",
+    "not only a video/world generator: parts must be persistent and individually editable",
+    "no reuse or extension of the frozen stool code base as the product core",
+    "no claim of real time, generic, editable or 4D except against the measurable definitions above"
+  ],
+
+  "process_rules_carried_forward": [
+    "test before you assert: every reported number comes from a computation that could have produced a different number; positive control, negative control, discriminator; detection-power checks turn named assertions red",
+    "freeze expected behaviour and the test suite before implementation; run once; write the record from the single verdict; never edit an assertion to match output",
+    "machine performs every deterministic check; the owner makes only authority decisions",
+    "everything for this project stays on D:; unavoidable OS/tool temporaries are the only exception",
+    "no domain words in the universal core; enforced by scan with a negative control"
+  ],
+
+  "approval": {
+    "presented_to_owner": "2026-09-06",
+    "owner_decision": "PENDING",
+    "note": "on approval: freeze as NEXA-4D-CREATION-CONTRACT-v0.1.json with a sha256 pin; on revision: owner's words, re-present."
+  }
+}

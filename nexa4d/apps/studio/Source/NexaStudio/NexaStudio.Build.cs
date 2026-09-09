@@ -1,0 +1,35 @@
+using UnrealBuildTool;
+using System.IO;
+
+// NEXA Studio: the user-facing desktop application (roadmap: apps/studio). It composes the core libraries and the
+// projection adapter plugin. Apps compose modules; modules never depend on apps.
+public class NexaStudio : ModuleRules
+{
+	public NexaStudio(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		CppStandard = CppStandardVersion.Cpp20;
+		bEnableExceptions = true;
+		bUseUnity = false;
+		ShadowVariableWarningLevel = WarningLevel.Warning;
+		UndefinedIdentifierWarningLevel = WarningLevel.Warning;
+
+		// ModuleDirectory = nexa4d/apps/studio/Source/NexaStudio -> four levels up = nexa4d
+		string Nexa4dRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "..", ".."));
+		foreach (string lib in new string[] { "foundation", "world", "transactions", "constraints", "behaviour", "runtime", "intent", "planning", "creation", "interaction" })
+		{
+			PublicIncludePaths.Add(Path.Combine(Nexa4dRoot, "libs", lib, "include"));
+		}
+		PublicIncludePaths.Add(Path.Combine(Nexa4dRoot, "third_party"));
+		PublicDefinitions.Add("NEXA4D_ROOT=\"" + Nexa4dRoot.Replace("\\", "/") + "\"");
+
+		PrivateIncludePaths.Add(ModuleDirectory);
+
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core", "CoreUObject", "Engine", "InputCore",
+			"Slate", "SlateCore", "RenderCore", "RHI", "ImageCore", "ImageWrapper",
+			"NexaProjection"
+		});
+	}
+}

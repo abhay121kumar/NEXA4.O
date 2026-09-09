@@ -1,0 +1,66 @@
+{
+    "run_utc":  "2026-09-06T18:33:11.6685435Z",
+    "checkpoints":  {
+                        "CP1_runtime_responsive_during_background_generation":  {
+                                                                                    "pass":  true,
+                                                                                    "evidence":  "tick p95 0.082 ms, max 8.794 ms while 5,000 parts generated in background; control stall detector red"
+                                                                                },
+                        "CP2_thousands_of_entities_update_incrementally":  {
+                                                                               "pass":  true,
+                                                                               "evidence":  "mirror built only from deltas equals authoritative state over 5,000 entities; control: consumer ignoring deltas is stale"
+                                                                           },
+                        "CP3_consumers_cannot_corrupt_authoritative_state":  {
+                                                                                 "pass":  true,
+                                                                                 "evidence":  "const view + immutable snapshots; concurrent reader saw 0 hash changes across 100 writes; write path only via validated change sets"
+                                                                             },
+                        "CP4_performance_measured_on_fixed_hardware_profile":  {
+                                                                                   "pass":  true,
+                                                                                   "evidence":  "profile: 13th Gen Intel(R) Core(TM) i7-1355U; local edit 0.101 ms; undo 0.028 ms; add-100 0.518 ms; remove-500 10.779 ms; snapshot-50k 35.537 ms"
+                                                                               },
+                        "CP5_components_present":  {
+                                                       "pass":  true,
+                                                       "evidence":  "world storage, dirty regions, job scheduler, timeline clock, event dispatcher, background jobs, asset streaming, snapshot publication, transaction application, save/load"
+                                                   },
+                        "CP6_phase1a_suites_still_pass_on_new_transaction_log":  {
+                                                                                     "pass":  true,
+                                                                                     "evidence":  "transactions 19/19, world 24/24, large-world 7/7"
+                                                                                 },
+                        "CP7_detection_controls_red":  {
+                                                           "pass":  true,
+                                                           "evidence":  "3 controls red"
+                                                       },
+                        "CP8_no_compiler_warnings":  {
+                                                         "pass":  true,
+                                                         "evidence":  "warnings=0"
+                                                     },
+                        "CP9_dependency_direction_clean":  {
+                                                               "pass":  true,
+                                                               "evidence":  "dependency check: files=23 violations=0"
+                                                           }
+                    },
+    "failures":  [
+
+                 ],
+    "hardware_profile":  {
+                             "measured_cpu":  "13th Gen Intel(R) Core(TM) i7-1355U",
+                             "measured_ram_gb":  15.7,
+                             "contract_minimum_cpu":  "13th Gen Intel Core i7-1355U, 10 cores / 12 threads, 1.7 GHz base",
+                             "matches_contract_minimum":  true
+                         },
+    "build_and_ctest_exit":  0,
+    "compiler_warnings":  0,
+    "limitation_1a_resolved":  {
+                                   "phase1a_local_edit_ms":  0.078,
+                                   "phase2_local_edit_ms":  0.101,
+                                   "phase1a_undo_ms":  0.022,
+                                   "phase2_undo_ms":  0.028,
+                                   "note":  "perf_large_world still uses the 1A-style measurement through the same TransactionLog; both suites now run the O(touched) log"
+                               },
+    "totals":  {
+                   "runtime_checks":  25,
+                   "runtime_fail":  0,
+                   "perf_checks":  9,
+                   "perf_fail":  0
+               },
+    "verdict":  "PHASE 2 PASS"
+}

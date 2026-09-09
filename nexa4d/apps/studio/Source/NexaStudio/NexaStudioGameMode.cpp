@@ -1,0 +1,907 @@
+#include "NexaStudioGameMode.h"
+
+#include "Camera/CameraComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/StaticMeshActor.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Misc/FileHelper.h"
+#include "Widgets/SWindow.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "Engine/World.h"
+#include "GameFramework/GameUserSettings.h"
+#include "Framework/Application/SlateApplication.h"
+#include "EngineUtils.h"
+#include "ImageUtils.h"
+#include "GenericPlatform/GenericPlatformMisc.h"
+#include "HAL/FileManager.h"
+#include "HAL/PlatformTime.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "NexaCameraPawn.h"
+#include "NexaEntityActor.h"
+#include "NexaPlayerController.h"
+#include "NexaProjectionSubsystem.h"
+#include "UnrealClient.h"
+#include "NexaRenderModel.h"
+#include "ShaderCompiler.h"
+#include "UnrealClient.h"
+
+#include <algorithm>
+
+// The evidence renderer uses a deterministic, non-physical exposure. AutoExposureBias is exposure compensation,
+// not an EV100 command-line value; treating it as EV100 produced clipped white evidence frames.
+// Calibration knobs. Command-line values did not survive FParse in this configuration (a float parse returned 0 with
+// a successful match), so the two numbers that need measuring are read from the environment, with the calibrated
+// values as defaults. Presentation only; neither touches world state.
+static float NexaEnvFloat(const TCHAR* Name, float Default)
+{
+	const FString Text = FPlatformMisc::GetEnvironmentVariable(Name);
+	return Text.IsEmpty() ? Default : FCString::Atof(*Text);
+}
+
+static void NexaExposure(FPostProcessSettings& PP)
+{
+	PP.bOverride_AutoExposureMethod = true; PP.AutoExposureMethod = AEM_Manual;
+	// -2 EV was calibrated by measurement at 3,000 lux: no clipped highlights, mean luminance ~0.08 with the subject
+	// on an empty background, and strong spatial variation. Measured alternatives: 0 clips 7.7 % of pixels, -8 is black.
+	// -4.5 EV with a fill-heavy rig was measured on a wooden stool whose seat had been painted black: the black seat
+	// reads black (64 % of the thing genuinely dark), 4 % of it washed out, and the wood still reads as wood. At -2 EV,
+	// the value calibrated before the surface material existed, the same black seat photographed mid-grey.
+	PP.bOverride_AutoExposureBias = true; PP.AutoExposureBias = NexaEnvFloat(TEXT("NEXA_EXPOSURE_BIAS"), -4.5f);
+	PP.bOverride_AutoExposureApplyPhysicalCameraExposure = true; PP.AutoExposureApplyPhysicalCameraExposure = 0;
+	// Only the three lights of the rig may shade the thing. The engine's default reflection and ambient light put a
+	// flat grey over every upward face, which made a seat painted black photograph as grey plastic.
+	PP.bOverride_ReflectionMethod = true; PP.ReflectionMethod = EReflectionMethod::None;
+	PP.bOverride_DynamicGlobalIlluminationMethod = true; PP.DynamicGlobalIlluminationMethod = EDynamicGlobalIlluminationMethod::None;
+	PP.bOverride_AmbientOcclusionIntensity = true; PP.AmbientOcclusionIntensity = 0.f;
+	// A gentle darkening at the corners. It costs nothing, needs no asset, and is most of the difference between a
+	// flat rectangle of pixels and a photograph of something sitting in a room.
+	PP.bOverride_VignetteIntensity = true; PP.VignetteIntensity = NexaEnvFloat(TEXT("NEXA_VIGNETTE"), 0.0f);
+}
+
+ANexaStudioGameMode::ANexaStudioGameMode()
+{
+	DefaultPawnClass = ANexaCameraPawn::StaticClass();
+	PlayerControllerClass = ANexaPlayerController::StaticClass();
+	HUDClass = nullptr;
+	PrimaryActorTick.bCanEverTick = true;
+}
+
+// The camera acceptance test, driven through the real input path.
+//
+// Synthetic pointer events are handed to Slate exactly as the operating system hands it real ones, so they travel
+// the whole route a person's drag travels: Slate hit-testing, the viewport, mouse capture, the tool the rail has
+// active, and finally the camera. A test that called the camera directly would have passed all along while the
+// product stayed unusable, because the camera was never the broken part.
+void ANexaStudioGameMode::StepCameraTest(float DeltaSeconds)
+{
+	CameraTestSeconds += DeltaSeconds;
+	if (CameraTestSeconds < 3.0f) return;                 // let the world load and the panel appear
+
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	ANexaCameraPawn* Cam = PC ? Cast<ANexaCameraPawn>(PC->GetPawn()) : nullptr;
+	if (!Cam) return;
+
+	FSlateApplication& Slate = FSlateApplication::Get();
+	TSharedPtr<SWindow> Window = (GEngine && GEngine->GameViewport) ? GEngine->GameViewport->GetWindow() : nullptr;
+	if (!Window.IsValid()) return;
+	// The drawing area, not the window: the frame and title bar sit outside it, and aiming from the window's
+	// corner puts every click about thirty pixels low.
+	const FSlateRect Client = Window->GetClientRectInScreen();
+	const FVector2D ClientTopLeft(Client.Left, Client.Top);
+	const FVector2D ClientSize(Client.GetSize());
+	auto Spot = [&](float U, float V) { return ClientTopLeft + ClientSize * FVector2D(U, V); };
+	const FVector2D Middle = Spot(0.42f, 0.45f);
+
+	auto Press = [&](FKey Button, FVector2D At)
+	{
+		Slate.SetCursorPos(At);
+		// Slate decides which widget a press belongs to from where the pointer already is, so the pointer has to
+		// arrive before the button goes down. Without this move a click lands on nothing and a button never fires.
+		FPointerEvent Hover(0, At, At, TSet<FKey>(), EKeys::Invalid, 0.f, FModifierKeysState());
+		Slate.ProcessMouseMoveEvent(Hover);
+		FPointerEvent E(0, At, At, TSet<FKey>(), Button, 0.f, FModifierKeysState());
+		Slate.ProcessMouseButtonDownEvent(Window->GetNativeWindow(), E);
+	};
+	auto MoveTo = [&](FKey Held, FVector2D From, FVector2D To)
+	{
+		TSet<FKey> Down; Down.Add(Held);
+		Slate.SetCursorPos(To);
+		FPointerEvent E(0, To, From, Down, EKeys::Invalid, 0.f, FModifierKeysState());
+		Slate.ProcessMouseMoveEvent(E);
+	};
+	auto Release = [&](FKey Button, FVector2D At)
+	{
+		FPointerEvent E(0, At, At, TSet<FKey>(), Button, 0.f, FModifierKeysState());
+		Slate.ProcessMouseButtonUpEvent(E);
+	};
+	auto Drag = [&](FKey Button, FVector2D Delta, int32 Steps)
+	{
+		FVector2D At = Middle;
+		Press(Button, At);
+		for (int32 i = 0; i < Steps; ++i)
+		{
+			const FVector2D Next = At + Delta / Steps;
+			MoveTo(Button, At, Next);
+			At = Next;
+		}
+		Release(Button, At);
+	};
+	auto Note = [&](const TCHAR* Name, bool bPass, const FString& Detail)
+	{
+		CameraTestLines.Add(FString::Printf(TEXT("{\"test\":\"%s\",\"pass\":%s,\"detail\":\"%s\"}"),
+			Name, bPass ? TEXT("true") : TEXT("false"), *Detail));
+		UE_LOG(LogTemp, Display, TEXT("NexaCameraTest %s: %s - %s"), Name, bPass ? TEXT("PASS") : TEXT("FAIL"), *Detail);
+	};
+
+	// The window must be the active one or Slate discards the input, and then every test below would report a
+	// motionless camera whether the camera worked or not.
+	Window->BringToFront(true);
+	Slate.SetAllUserFocus(Window, EFocusCause::SetDirectly);
+
+	Cam->SetSmoothing(false);      // measure where the camera was told to go, not where the ease has reached
+
+	// The control. Before believing any result about the camera, prove that a synthetic press reaches the interface
+	// at all: click the Explode button and read the explode factor back out of the subsystem. Without this, a test
+	// suite that delivered nothing at all would report the camera as broken and look convincing doing it.
+	UNexaProjectionSubsystem* Sub = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
+	const float ExplodeBefore = Sub ? Sub->ExplodeFactor() : -1.f;
+	{
+		const FVector2D OnExplode = Spot(0.826f, 0.902f);
+		Press(EKeys::LeftMouseButton, OnExplode);
+		Release(EKeys::LeftMouseButton, OnExplode);
+	}
+	const float ExplodeAfter = Sub ? Sub->ExplodeFactor() : -1.f;
+	Note(TEXT("control_a_synthetic_click_reaches_the_interface"), ExplodeAfter > ExplodeBefore,
+		FString::Printf(TEXT("explode factor %.2f -> %.2f after clicking Explode"), ExplodeBefore, ExplodeAfter));
+	if (Sub) { Sub->SetExplode(0.f); }
+
+	const float Yaw0 = Cam->TotalYawDeg;
+
+	// 1 - the gesture a person actually makes: press in the middle of the world with nothing chosen and drag.
+	// This is the test that was missing. The suite used to drag with the right button only, so it passed while a
+	// plain left-drag - the whole interaction - moved nothing, because the default tool was Select and Select
+	// ignored drags. A green suite and an unusable product at the same time.
+	Drag(EKeys::LeftMouseButton, FVector2D(240.f, 0.f), 24);
+	const float PlainDrag = FMath::Abs(Cam->TotalYawDeg - Yaw0);
+	Note(TEXT("plain_drag_orbits_with_no_tool_chosen"), PlainDrag > 5.f,
+		FString::Printf(TEXT("turned %.1f deg"), PlainDrag));
+
+	// 2 - and the right button does it too, for anyone who expects that
+	const float YawRight = Cam->TotalYawDeg;
+	Drag(EKeys::RightMouseButton, FVector2D(240.f, 0.f), 24);
+	Note(TEXT("orbit_horizontal"), FMath::Abs(Cam->TotalYawDeg - YawRight) > 5.f,
+		FString::Printf(TEXT("turned %.1f deg"), FMath::Abs(Cam->TotalYawDeg - YawRight)));
+
+	// 3 - all the way round, and past it: turning must never stop or snap
+	const float YawBefore = Cam->TotalYawDeg;
+	for (int32 i = 0; i < 6; ++i) Drag(EKeys::RightMouseButton, FVector2D(300.f, 0.f), 20);
+	const float FullSweep = FMath::Abs(Cam->TotalYawDeg - YawBefore);
+	Note(TEXT("orbit_360_continuous"), FullSweep > 360.f, FString::Printf(TEXT("swept %.0f deg without stopping"), FullSweep));
+
+	// 4 - tilting works
+	const float PitchBefore = Cam->TotalPitchDeg;
+	Drag(EKeys::RightMouseButton, FVector2D(0.f, -200.f), 20);
+	Note(TEXT("orbit_vertical"), FMath::Abs(Cam->TotalPitchDeg - PitchBefore) > 5.f,
+		FString::Printf(TEXT("tilted %.1f deg"), FMath::Abs(Cam->TotalPitchDeg - PitchBefore)));
+
+	// 5 - over the top and round the back. There is no clamp any more, so a long upward drag must keep going past
+	// the pole and out the other side rather than stopping at some number somebody once chose.
+	const float TiltBefore = Cam->TotalPitchDeg;
+	for (int32 i = 0; i < 6; ++i) Drag(EKeys::RightMouseButton, FVector2D(0.f, -300.f), 20);
+	const float TiltSweep = FMath::Abs(Cam->TotalPitchDeg - TiltBefore);
+	Note(TEXT("tilt_passes_over_the_top_with_no_limit"), TiltSweep > 360.f,
+		FString::Printf(TEXT("tilted %.0f deg without stopping"), TiltSweep));
+
+	// 6 - the wheel zooms
+	const float DistBefore = Cam->WantedDistanceCm;
+	{
+		Slate.SetCursorPos(Middle);
+		FPointerEvent E(0, Middle, Middle, TSet<FKey>(), EKeys::Invalid, 1.f, FModifierKeysState());
+		for (int32 i = 0; i < 5; ++i) Slate.ProcessMouseWheelOrGestureEvent(E, nullptr);
+	}
+	Note(TEXT("zoom_wheel"), !FMath::IsNearlyEqual(Cam->WantedDistanceCm, DistBefore, 0.5f),
+		FString::Printf(TEXT("distance %.1f -> %.1f cm"), DistBefore, Cam->WantedDistanceCm));
+
+	// 7 - the interface still takes its own input: a drag across the command bar must not reach the camera
+	const FVector2D OnTheBar = Spot(0.5f, 0.79f);
+	const float YawAtBar = Cam->TotalYawDeg;
+	{
+		FVector2D At = OnTheBar;
+		Press(EKeys::LeftMouseButton, At);
+		for (int32 i = 0; i < 12; ++i) { const FVector2D N = At + FVector2D(20.f, 0.f); MoveTo(EKeys::LeftMouseButton, At, N); At = N; }
+		Release(EKeys::LeftMouseButton, At);
+	}
+	Note(TEXT("interface_keeps_its_own_input"), FMath::IsNearlyEqual(Cam->TotalYawDeg, YawAtBar, 0.01f),
+		FString::Printf(TEXT("dragging across the command bar turned the camera by %.3f deg"), FMath::Abs(Cam->TotalYawDeg - YawAtBar)));
+
+	// 8 - shift and drag pans, and panning must move the pivot rather than turn the camera
+	const FVector Pivot = Cam->WantedTarget;
+	const float YawAtPan = Cam->TotalYawDeg;
+	{
+		FVector2D Where = Middle;
+		Slate.SetCursorPos(Where);
+		FPointerEvent Hover(0, Where, Where, TSet<FKey>(), EKeys::Invalid, 0.f, FModifierKeysState());
+		Slate.ProcessMouseMoveEvent(Hover);
+		FModifierKeysState Shift(true, false, false, false, false, false, false, false, false);
+		FPointerEvent Down(0, Where, Where, TSet<FKey>(), EKeys::LeftMouseButton, 0.f, Shift);
+		Slate.ProcessMouseButtonDownEvent(Window->GetNativeWindow(), Down);
+		TSet<FKey> Held; Held.Add(EKeys::LeftMouseButton);
+		for (int32 i = 0; i < 16; ++i)
+		{
+			const FVector2D Next = Where + FVector2D(9.f, 4.f);
+			Slate.SetCursorPos(Next);
+			FPointerEvent Move(0, Next, Where, Held, EKeys::Invalid, 0.f, Shift);
+			Slate.ProcessMouseMoveEvent(Move);
+			Where = Next;
+		}
+		FPointerEvent Up(0, Where, Where, TSet<FKey>(), EKeys::LeftMouseButton, 0.f, Shift);
+		Slate.ProcessMouseButtonUpEvent(Up);
+	}
+	Note(TEXT("pan_is_independent_of_orbit"),
+		!Cam->WantedTarget.Equals(Pivot, 0.5f) && FMath::IsNearlyEqual(Cam->TotalYawDeg, YawAtPan, 0.01f),
+		FString::Printf(TEXT("pivot moved %.1f cm, turn moved %.3f deg"),
+			(Cam->WantedTarget - Pivot).Size(), FMath::Abs(Cam->TotalYawDeg - YawAtPan)));
+
+	// 9 - a part can still be picked, and the world still turns afterwards
+	const TArray<uint64> Entities = Sub ? Sub->ProjectedEntities() : TArray<uint64>();
+	if (Sub && Entities.Num()) Sub->Select(Entities.Last());
+	const float YawAfterPick = Cam->TotalYawDeg;
+	Drag(EKeys::RightMouseButton, FVector2D(180.f, 0.f), 18);
+	Note(TEXT("orbit_after_selecting"), FMath::Abs(Cam->TotalYawDeg - YawAfterPick) > 5.f,
+		FString::Printf(TEXT("selected %d, then turned %.1f deg"), Entities.Num() ? 1 : 0, FMath::Abs(Cam->TotalYawDeg - YawAfterPick)));
+
+	Cam->SetSmoothing(true);
+	WriteCameraTest();
+	CameraTestDone = true;
+	FPlatformMisc::RequestExit(false);
+}
+
+void ANexaStudioGameMode::WriteCameraTest()
+{
+	int32 Passed = 0;
+	for (const FString& L : CameraTestLines) if (L.Contains(TEXT("\"pass\":true"))) ++Passed;
+	FString Json = FString::Printf(TEXT("{\n  \"schema\": \"nexa.camera-acceptance.v1\",\n  \"passed\": %d,\n  \"total\": %d,\n  \"verdict\": \"%s\",\n  \"tests\": [\n"),
+		Passed, CameraTestLines.Num(), (Passed == CameraTestLines.Num() && CameraTestLines.Num() > 0) ? TEXT("PASS") : TEXT("FAIL"));
+	for (int32 i = 0; i < CameraTestLines.Num(); ++i) Json += TEXT("    ") + CameraTestLines[i] + (i + 1 < CameraTestLines.Num() ? TEXT(",\n") : TEXT("\n"));
+	Json += TEXT("  ]\n}\n");
+	FFileHelper::SaveStringToFile(Json, *CameraTestPath);
+	UE_LOG(LogTemp, Display, TEXT("NexaCameraTest: %d/%d -> %s"), Passed, CameraTestLines.Num(), *CameraTestPath);
+}
+
+// The room the thing is presented in.
+//
+// A white room, because a person asked to be able to see what they made and a dark one was hard to read. It is six
+// inward-facing planes rather than a floor: a floor works from above and fails the moment you go under it, because
+// a single-sided plane between the eye and the object either hides it or vanishes and leaves black. Hiding the
+// floor when the camera dropped below it left the background dark from underneath, which then made a light
+// interface unreadable there. A closed box has no such angle. Wherever the camera goes it is inside, and every
+// direction it can look is the same quiet white.
+//
+// Every piece is an engine primitive, so nothing new is loaded by path at run time and nothing can be quietly left
+// out of a cook.
+void ANexaStudioGameMode::EnsureEnvironment()
+{
+	UWorld* W = GetWorld();
+	if (!W || Walls.Num() > 0) return;
+
+	if (AExponentialHeightFog* Fog = W->SpawnActor<AExponentialHeightFog>())
+	{
+		Air = Fog;
+		if (UExponentialHeightFogComponent* F = Fog->GetComponent())
+		{
+			// Thick enough that everything past a couple of metres is pure air. The walls are then never seen as
+			// walls - no corner, no seam, no horizon - only an even white that the thing stands in.
+			F->SetFogDensity(NexaEnvFloat(TEXT("NEXA_FOG_DENSITY"), 2.0f));
+			// Exponential height fog thins as it rises, which left the ceiling of the room unfogged and its corner
+			// visible as a hard seam across the top of the picture. A near-zero falloff makes the air the same
+			// everywhere, which is what a white room needs.
+			F->SetFogHeightFalloff(0.f);
+			// The exposure is fixed at -4.5 EV, which divides everything by about 22. A fog colour of 3 lands at 0.14
+			// - mid grey - which is what a white room looked like the first two times. Twenty gets it to white.
+			F->SetFogInscatteringColor(FLinearColor(20.0f, 20.3f, 20.8f));
+			F->SetStartDistance(90.f);
+			F->SetFogMaxOpacity(1.0f);
+			F->MarkRenderStateDirty();
+		}
+	}
+
+	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
+	if (!Plane) return;
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaSurface.M_NexaSurface"));
+	if (!Base) Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+
+	// Six normals, each pointing back at the middle of the room.
+	const FVector Inward[6] = { FVector::UpVector, -FVector::UpVector, FVector::ForwardVector, -FVector::ForwardVector,
+	                            FVector::RightVector, -FVector::RightVector };
+	for (const FVector& Normal : Inward)
+	{
+		AStaticMeshActor* Wall = W->SpawnActor<AStaticMeshActor>();
+		if (!Wall) continue;
+		Wall->SetMobility(EComponentMobility::Movable);
+		UStaticMeshComponent* C = Wall->GetStaticMeshComponent();
+		C->SetStaticMesh(Plane);
+		C->SetCastShadow(false);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);   // never selectable, never blocks a click
+		if (Base)
+		{
+			if (UMaterialInstanceDynamic* M = C->CreateDynamicMaterialInstance(0, Base))
+			{
+				M->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.930f, 0.935f, 0.945f));
+				M->SetScalarParameterValue(TEXT("Roughness"), 1.0f);
+				M->SetScalarParameterValue(TEXT("Metallic"), 0.0f);
+				M->SetScalarParameterValue(TEXT("Specular"), 0.0f);
+			}
+		}
+		Wall->SetActorRotation(FRotationMatrix::MakeFromZ(Normal).Rotator());
+		Walls.Add(Wall);
+		WallNormals.Add(Normal);
+	}
+	GroundPlaced = false;
+}
+
+// The room is sized around the thing in it: big enough that the walls are never close enough to read as walls, and
+// always far enough out that the camera stays inside however far it is pulled back.
+void ANexaStudioGameMode::PlaceGround(const FBox& BoundsCm)
+{
+	if (Walls.Num() == 0 || !BoundsCm.IsValid) return;
+	const FVector Centre = BoundsCm.GetCenter();
+	const float Reach = FMath::Max(BoundsCm.GetExtent().Size(), 25.f);
+	const float Half = FMath::Max(Reach * 60.f, 3000.f);
+	// The air begins just beyond the thing and is opaque almost at once. That is what makes the room white: the
+	// walls are never seen at all, only the light they put into the air, so there is no corner, no seam and no
+	// horizon anywhere - just an even white the thing stands in. Six lit planes always shade differently from one
+	// another, and any two of them meeting is a visible edge; the fix is not to light them better but not to see
+	// them.
+	if (Air)
+	{
+		if (UExponentialHeightFogComponent* F = Air->GetComponent())
+		{
+			F->SetStartDistance(FMath::Max(Reach * 3.2f, 60.f));
+			F->MarkRenderStateDirty();
+		}
+	}
+	for (int32 i = 0; i < Walls.Num(); ++i)
+	{
+		if (!Walls[i]) continue;
+		// All six the same distance out, the floor included. Putting the floor at the foot of the thing read better
+		// from above and then failed completely: dropping the camera below it put the eye outside the room, and the
+		// white went grey. A thing in a white void has no floor to stand on, which is the trade: it can be looked at
+		// from underneath, and from underneath the room is still white.
+		const FVector Normal = WallNormals[i];
+		Walls[i]->SetActorLocation(Centre - Normal * Half);
+		Walls[i]->SetActorScale3D(FVector(Half * 0.03f));      // the engine plane is 100 cm across at scale 1
+	}
+	GroundPlaced = true;
+}
+
+void ANexaStudioGameMode::BeginPlay()
+{
+	Super::BeginPlay();
+	// Engine warnings belong in the log, not printed over the thing a person is looking at.
+	GAreScreenMessagesEnabled = false;
+	// A window, not full screen, and a window that actually fits the screen it is on. Asking for 1600x900 on a
+	// 1280x720 display gave a borderless window the exact size of the desktop: indistinguishable from full screen,
+	// with no title bar and no way out except the task manager. So the size is taken from the desktop work area.
+	if (!FParse::Param(FCommandLine::Get(), TEXT("fullscreen")))
+	{
+		if (UGameUserSettings* Settings = GEngine ? GEngine->GetGameUserSettings() : nullptr)
+		{
+			// GetPreferredWorkArea() answers about the window that happens to be active, and before the game window is
+			// on a monitor that is the engine's 1280x720 default, not the desktop. On a 1920x1080 screen it reported
+			// 1280x672 and the interface was then laid out for a window smaller than the one that appeared. The display
+			// metrics are the real thing: they describe the monitor.
+			int32 WorkW = 1280, WorkH = 720;
+			if (FSlateApplication::IsInitialized())
+			{
+				FDisplayMetrics Metrics;
+				FSlateApplication::Get().GetDisplayMetrics(Metrics);
+				const FPlatformRect& Area = Metrics.PrimaryDisplayWorkAreaRect;
+				WorkW = FMath::Max(640, Area.Right - Area.Left);
+				WorkH = FMath::Max(480, Area.Bottom - Area.Top);
+			}
+			// The window frame and title bar sit outside the drawing area, so the drawing area must be smaller than
+			// the desktop by more than the frame; otherwise the title bar is pushed off the top of the screen and the
+			// close button with it, which is what happened on a 1280x720 display.
+			const int32 RoomW = FMath::Max(800, WorkW - 80);
+			const int32 RoomH = FMath::Max(560, WorkH - 100);
+			FIntPoint Fits(FMath::Min(1600, RoomW), FMath::Min(900, RoomH));
+			// An explicit -resx/-resy is the person telling us what they want; it wins, clamped to what the screen holds.
+			int32 AskedW = 0, AskedH = 0;
+			if (FParse::Value(FCommandLine::Get(), TEXT("resx="), AskedW) && FParse::Value(FCommandLine::Get(), TEXT("resy="), AskedH)
+			    && AskedW > 0 && AskedH > 0)
+			{
+				Fits = FIntPoint(FMath::Min(AskedW, RoomW), FMath::Min(AskedH, RoomH));
+			}
+			if (Settings->GetFullscreenMode() != EWindowMode::Windowed || Settings->GetScreenResolution() != Fits)
+			{
+				Settings->SetFullscreenMode(EWindowMode::Windowed);
+				Settings->SetScreenResolution(Fits);
+				Settings->ApplySettings(false);
+			}
+			UE_LOG(LogTemp, Display, TEXT("NexaWindow: a window of %dx%d on a desktop of %dx%d"), Fits.X, Fits.Y, WorkW, WorkH);
+		}
+	}
+	UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
+	FString Path;
+	if (!FParse::Value(FCommandLine::Get(), TEXT("NexaWorld="), Path)) Path = FString(TEXT(NEXA4D_ROOT)) / TEXT("assets/fixtures/v1/piston_assembly.json");
+	FString Autosave; if (FParse::Value(FCommandLine::Get(), TEXT("NexaLoadAutosave="), Autosave) && !Autosave.IsEmpty()) Path = Autosave;
+	WorldPathUsed = Path;
+	FString RecoveryFile;
+	if (P && FParse::Value(FCommandLine::Get(), TEXT("NexaRecoveryFile="), RecoveryFile) && !RecoveryFile.IsEmpty()) P->SetRecoveryFile(RecoveryFile);
+	float AutosaveSeconds = 0.f;
+	if (P && FParse::Value(FCommandLine::Get(), TEXT("NexaAutosaveSeconds="), AutosaveSeconds) && AutosaveSeconds > 0.f) P->SetAutosaveSeconds(AutosaveSeconds);
+	const bool bRecover = FParse::Param(FCommandLine::Get(), TEXT("NexaRecover"));
+	if (P && bRecover)
+	{
+		FString RecoverReply;
+		bRecovered = P->RecoverIfPresent(RecoverReply);
+		UE_LOG(LogTemp, Display, TEXT("NexaRecovered: %s"), *RecoverReply);
+	}
+	FString Sentence; const bool bSpoken = !bRecovered && FParse::Value(FCommandLine::Get(), TEXT("NexaSay="), Sentence) && !Sentence.IsEmpty();
+	FParse::Value(FCommandLine::Get(), TEXT("NexaThen="), ThenSentence);
+	if (P && bSpoken)
+	{
+		// the product loop: a sentence typed by a person becomes the thing on screen
+		WorldPathUsed = TEXT("(spoken) ") + Sentence;
+		P->NewWorld(TEXT("spoken"));
+		FString Reply;
+		if (!P->Say(Sentence, Reply)) { LoadError = TEXT("NOT_UNDERSTOOD: ") + Reply; UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError); }
+		else UE_LOG(LogTemp, Display, TEXT("NexaSaid: %s -> %s"), *Sentence, *Reply);
+	}
+	else if (P && !bRecovered && !P->LoadWorldFile(Path, LoadError)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError);
+	if (P && bRecovered) WorldPathUsed = TEXT("(brought back) ") + P->RecoveryFile();
+	// The Entry map has no lights. Use one deterministic key light. Multiple directional lights emitted a forward
+	// shading warning into the product viewport and made the evidence dependent on Unreal choosing a winner.
+	const float SpecularScale = NexaEnvFloat(TEXT("NEXA_SPECULAR"), 0.f);
+	// The renderer picks one directional light for forward shading; with three of equal priority it printed a
+	// warning across the viewport. The key light is named as the one to use.
+	int32 Priority = 2;
+	auto AddLight = [this, SpecularScale, &Priority](FRotator Rot, float Lux, FLinearColor Colour, bool bShadows)
+	{
+		if (ADirectionalLight* L = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, Rot))
+		{
+			L->SetMobility(EComponentMobility::Movable);
+			ULightComponent* C = L->GetLightComponent();
+			C->SetIntensity(Lux);
+			C->SetLightColor(Colour);
+			C->SetCastShadows(bShadows);
+			// The engine's basic material is smooth and has no roughness to set, so a light with any specular at all
+			// paints a white sheen over the thing's own colour: a stool painted black rendered mid-grey. The rig is
+			// therefore diffuse only. A wide source angle made it worse, spreading the sheen across whole faces.
+			C->SpecularScale = SpecularScale;
+			if (UDirectionalLightComponent* D = Cast<UDirectionalLightComponent>(C)) { D->ForwardShadingPriority = Priority; Priority = FMath::Max(0, Priority - 1); }
+			C->MarkRenderStateDirty();
+		}
+	};
+	// 100 lux was measured on a wooden stool at -2 EV: 0.0 % of lit pixels clipped and 56 % of them wood-coloured.
+	// 300 and 3000 lux clipped a third of the lit pixels to white at every exposure tried, because faces towards the
+	// key light saturate long before the rest of the object is bright enough to see.
+	const float KeyLux = NexaEnvFloat(TEXT("NEXA_KEY_LUX"), 260.f);
+	UE_LOG(LogTemp, Display, TEXT("NexaLight: key=%.1f lux, exposure bias=%.2f, specular=%.3f"), KeyLux, NexaEnvFloat(TEXT("NEXA_EXPOSURE_BIAS"), -4.5f), NexaEnvFloat(TEXT("NEXA_SPECULAR"), 0.f));
+	if (APlayerController* PC0 = GetWorld()->GetFirstPlayerController())
+		if (AActor* VT0 = PC0->GetViewTarget())
+			if (UCameraComponent* Cam0 = VT0->FindComponentByClass<UCameraComponent>()) NexaExposure(Cam0->PostProcessSettings);
+	// A shadow-casting movable directional light left every surface in shadow in this configuration (virtual shadow
+	// maps are off and entity actors do not cast shadows), so the studio rig is shadowless: key, cool fill, rim.
+	const bool bKeyShadows = NexaEnvFloat(TEXT("NEXA_KEY_SHADOWS"), 0.f) > 0.5f;
+	// Three shadowless lights, and the ratio between them matters as much as their strength: with a key far stronger
+	// than the fill, a face turned towards the key blows out while a face turned away goes black, and the film curve
+	// turns anything overexposed towards white, which is how a stool painted black came out grey.
+	const float FillShare = NexaEnvFloat(TEXT("NEXA_FILL_SHARE"), 0.80f);
+	const float RimShare = NexaEnvFloat(TEXT("NEXA_RIM_SHARE"), 0.50f);
+	AddLight(FRotator(-50.f, 35.f, 0.f), KeyLux, FLinearColor(1.00f, 0.97f, 0.92f), bKeyShadows);
+	AddLight(FRotator(-20.f, -140.f, 0.f), KeyLux * FillShare, FLinearColor(0.75f, 0.82f, 1.00f), false);
+	AddLight(FRotator(35.f, 160.f, 0.f), KeyLux * RimShare, FLinearColor(0.85f, 0.85f, 0.90f), false);
+	// A very dim cool bounce pointing up, so the underside of a thing is dark rather than absent.
+	//
+	// Pitch must be positive here. A directional light with negative pitch shines downwards, and the first version
+	// of this line used -60: the light meant to lift undersides was really a second key aimed at the floor, so
+	// tilting the camera over the top of the object filled the screen with a bright grey field. It read as the
+	// background turning white.
+	AddLight(FRotator(60.f, 20.f, 0.f), KeyLux * NexaEnvFloat(TEXT("NEXA_BOUNCE_SHARE"), 0.30f),
+	         FLinearColor(0.62f, 0.70f, 0.90f), false);
+	EnsureEnvironment();
+	if (P) HashAtLoad = P->ContentHash();
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn());
+		if (Cam && P && P->GetKernel())
+		{
+			const FBox B = NexaRender::WorldBounds(P->GetKernel()->view());
+			Cam->FitTo(B); Cam->PresetHome();
+			PlaceGround(B);
+			UE_LOG(LogTemp, Display, TEXT("NexaFrame: bounds min=%s max=%s | cam=%s dist=%.1f | actors=%d"),
+				*B.Min.ToString(), *B.Max.ToString(), *Cam->GetActorLocation().ToString(), Cam->DistanceCm, P->ActorCount());
+		}
+		else UE_LOG(LogTemp, Warning, TEXT("NexaFrame: no camera pawn to frame (pawn=%s)"), *GetNameSafe(PC->GetPawn()));
+	}
+	else UE_LOG(LogTemp, Warning, TEXT("NexaFrame: no player controller at BeginPlay"));
+	if (NexaEnvFloat(TEXT("NEXA_DUMP_ACTORS"), 0.f) > 0.5f) DumpActors(TEXT("at the start"));
+	bCapture = FParse::Value(FCommandLine::Get(), TEXT("NexaCapture="), CaptureDir) && !CaptureDir.IsEmpty();
+	bUiShot = FParse::Value(FCommandLine::Get(), TEXT("NexaUiShot="), UiShotDir) && !UiShotDir.IsEmpty();
+	bCameraTest = FParse::Value(FCommandLine::Get(), TEXT("NexaCameraTest="), CameraTestPath) && !CameraTestPath.IsEmpty();
+	if (bUiShot) IFileManager::Get().MakeDirectory(*UiShotDir, true);
+	if (bCapture)
+	{
+		IFileManager::Get().MakeDirectory(*CaptureDir, true);
+		StageStart = FPlatformTime::Seconds();
+		EnsureCaptureRig();
+	}
+}
+
+void ANexaStudioGameMode::EndPlay(const EEndPlayReason::Type Reason)
+{
+	Super::EndPlay(Reason);
+}
+
+// What the renderer is actually showing, in its own words: used when a picture and the world disagree.
+void ANexaStudioGameMode::DumpActors(const TCHAR* When)
+{
+	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	if (!P) return;
+	// everything in the level, so a surface that belongs to none of our parts can be named
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+		UE_LOG(LogTemp, Display, TEXT("NexaLevelActor %s %s at=%s"), When, *It->GetClass()->GetName(), *It->GetActorLocation().ToString());
+	int32 N = 0;
+	for (uint64 E : P->ProjectedEntities())
+	{
+		if (N++ >= 24) break;
+		if (const ANexaEntityActor* A = P->ActorFor(E))
+			UE_LOG(LogTemp, Display, TEXT("NexaActor %s %-16s at=%s scale=%s colour=%s"), When, *A->EntityName,
+				*A->GetActorLocation().ToString(), *A->GetActorScale3D().ToString(), *A->DescribeMaterial());
+	}
+}
+
+// Photographs of the interface, taken by the engine itself.
+//
+// The interface is Slate drawn over the viewport, so the scene-capture component used elsewhere in this file cannot
+// see it: that component photographs the 3D scene alone. A screenshot request with the UI included captures the
+// composited frame, which is what a person actually looks at. Doing it in-engine also means no part of the review
+// ever photographs the desktop.
+void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
+{
+	UiShotSeconds += DeltaSeconds;
+	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	if (!P) return;
+
+	auto Shoot = [this](const TCHAR* Name)
+	{
+		FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, FString(Name) + TEXT(".png")), true, false);
+	};
+
+	switch (UiShotStage)
+	{
+	case 0:   // the moment it is actually being made, because that is when the creation card is up
+		if (P->IsCreating() || P->HasPendingProjectionWork()) { Shoot(TEXT("creating")); UiShotStage = 1; }
+		else if (UiShotSeconds > 6.0f) { Shoot(TEXT("creating")); UiShotStage = 1; }
+		break;
+	case 1:   // finished, nothing selected: the resting state
+		if (UiShotSeconds > 12.0f && !P->IsCreating() && !P->HasPendingProjectionWork()) { Shoot(TEXT("resting")); UiShotStage = 2; }
+		break;
+	case 2:   // a part chosen, so the contextual card has something to say
+		if (UiShotSeconds > 15.0f)
+		{
+			const TArray<uint64> Entities = P->ProjectedEntities();
+			if (Entities.Num() > 1) P->Select(Entities.Last());
+			else if (Entities.Num() == 1) P->Select(Entities[0]);
+			UiShotStage = 3;
+		}
+		break;
+	case 3:
+		if (UiShotSeconds > 16.5f) { Shoot(TEXT("selected")); UiShotStage = 4; }
+		break;
+	case 4:   // the far end of the timeline: this world assembles itself over time, so t=0 is a pile of parts and
+	          // the finished thing only exists at the end. It is also the proof that time drives the world.
+		if (UiShotSeconds > 17.5f)
+		{
+			P->Select(0);
+			P->SetTime(P->GetDuration());
+			UiShotStage = 5;
+		}
+		break;
+	case 5:
+		if (UiShotSeconds > 19.5f) { Shoot(TEXT("assembled")); UiShotStage = 6; }
+		break;
+	case 6:   // steeply from above, where a lit floor used to fill the frame
+		if (UiShotSeconds > 21.0f)
+		{
+			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
+				{
+					Cam->SetSmoothing(false); Cam->LookFrom(-84.f, 45.f); Cam->SnapToWanted();
+				}
+			UiShotStage = 7;
+		}
+		break;
+	case 7:
+		if (UiShotSeconds > 22.0f) { Shoot(TEXT("from-above")); UiShotStage = 8; }
+		break;
+	case 8:   // and from underneath, where the ground must step out of the way
+		if (UiShotSeconds > 23.0f)
+		{
+			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
+				{
+					Cam->LookFrom(72.f, 45.f); Cam->SnapToWanted();
+				}
+			UiShotStage = 9;
+		}
+		break;
+	case 9:
+		if (UiShotSeconds > 24.5f) { Shoot(TEXT("from-below")); UiShotStage = 10; }
+		break;
+	case 10:
+		if (UiShotSeconds > 26.5f) { UiShotStage = 11; FPlatformMisc::RequestExit(false); }
+		break;
+	default:
+		break;
+	}
+}
+
+void ANexaStudioGameMode::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (bUiShot) StepUiShot(DeltaSeconds);
+	if (bCameraTest && !CameraTestDone) StepCameraTest(DeltaSeconds);
+	if (UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>())
+	{
+		// when a spoken creation completes, bring the camera to it
+		// Deliberately not re-framed while it is being made. The first stage is one coarse block the size of the
+		// finished thing, and fitting the camera to that fills the screen with a slab and puts the eye on the floor.
+		// The wide view the world was loaded at is the better place to watch something appear from.
+		if (P->CreationJustFinished() && P->GetKernel())
+		{
+			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
+				{
+					const FBox B = NexaRender::WorldBounds(P->GetKernel()->view());
+					Cam->FitTo(B); Cam->PresetHome(); PlaceGround(B);
+				}
+			UE_LOG(LogTemp, Display, TEXT("NexaCreated: %d parts"), P->EntityCount());
+		}
+	}
+	if (bCapture) StepCapture(DeltaSeconds);
+}
+
+// ---------------- self-verifying screenshots
+
+void ANexaStudioGameMode::EnsureCaptureRig()
+{
+	if (ShotTarget && ShotCapture) return;
+	ShotTarget = NewObject<UTextureRenderTarget2D>(this);
+	ShotTarget->RenderTargetFormat = RTF_RGBA8_SRGB;
+	ShotTarget->ClearColor = FLinearColor(0.02f, 0.02f, 0.03f, 1.0f);
+	ShotTarget->bAutoGenerateMips = false;
+	ShotTarget->InitAutoFormat(1280, 720);
+	ShotTarget->UpdateResourceImmediate(true);
+	ShotCapture = NewObject<USceneCaptureComponent2D>(this);
+	ShotCapture->SetupAttachment(GetRootComponent());
+	ShotCapture->RegisterComponentWithWorld(GetWorld());
+	ShotCapture->TextureTarget = ShotTarget;
+	ShotCapture->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
+	ShotCapture->bCaptureEveryFrame = false;
+	ShotCapture->bCaptureOnMovement = false;
+	ShotCapture->bAlwaysPersistRenderingState = true;
+	NexaExposure(ShotCapture->PostProcessSettings);
+}
+
+// The presented window backbuffer is not dependable in a headless -game process, so evidence frames are rendered
+// explicitly through a scene capture and measured before they are written. Returns true once a real frame is stored.
+bool ANexaStudioGameMode::TakeShot(const FString& ShotName)
+{
+	EnsureCaptureRig();
+	if (!ShotCapture || !ShotTarget) return true;
+	if (PendingShot != ShotName) { PendingShot = ShotName; PendingAttempts = 0; }
+	PendingAttempts++;
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		if (AActor* VT = PC->GetViewTarget())
+		{
+			ShotCapture->SetWorldLocationAndRotation(VT->GetActorLocation(), VT->GetActorRotation());
+			if (UCameraComponent* Cam = VT->FindComponentByClass<UCameraComponent>()) ShotCapture->FOVAngle = Cam->FieldOfView;
+		}
+	}
+	if (PendingAttempts == 1) UE_LOG(LogTemp, Display, TEXT("NexaShotRig %s: capture at=%s rot=%s fov=%.1f target=%dx%d"),
+		*ShotName, *ShotCapture->GetComponentLocation().ToString(), *ShotCapture->GetComponentRotation().ToString(), ShotCapture->FOVAngle, ShotTarget->SizeX, ShotTarget->SizeY);
+	ShotCapture->CaptureScene();
+	TArray<FColor> Colors;
+	FTextureRenderTargetResource* Res = ShotTarget->GameThread_GetRenderTargetResource();
+	if (!Res || !Res->ReadPixels(Colors) || Colors.Num() == 0) return PendingAttempts >= 30;
+	const int32 Width = ShotTarget->SizeX, Height = ShotTarget->SizeY;
+	int64 NonBlack = 0, Dark = 0, Bright = 0; double LumSum = 0.0;
+	double Cells[16 * 9] = {}; int32 CellN[16 * 9] = {};
+	for (int32 Y = 0; Y < Height; ++Y)
+	{
+		for (int32 X = 0; X < Width; ++X)
+		{
+			const FColor C = Colors[Y * Width + X];
+			const double L = (0.2126 * C.R + 0.7152 * C.G + 0.0722 * C.B) / 255.0;
+			LumSum += L;
+			if (C.R > 8 || C.G > 8 || C.B > 8) NonBlack++;
+			if (L < 0.02) Dark++;
+			if (L > 0.98) Bright++;
+			const int32 Cell = FMath::Min(15, X * 16 / FMath::Max(1, Width)) + 16 * FMath::Min(8, Y * 9 / FMath::Max(1, Height));
+			Cells[Cell] += L; CellN[Cell]++;
+		}
+	}
+	const int64 Total = static_cast<int64>(Width) * Height;
+	FNexaShotResult R;
+	R.Name = PendingShot; R.Attempts = PendingAttempts;
+	R.NonBlackFraction = Total > 0 ? static_cast<double>(NonBlack) / Total : 0.0;
+	R.MeanLuminance = Total > 0 ? LumSum / Total : 0.0;
+	R.DarkFraction = Total > 0 ? static_cast<double>(Dark) / Total : 1.0;
+	R.BrightFraction = Total > 0 ? static_cast<double>(Bright) / Total : 1.0;
+	double CellMean = 0.0, CellMeanSq = 0.0;
+	for (int32 I = 0; I < 16 * 9; ++I)   // 144 cells -> 8 bits each folded into a 64-bit signature
+	{
+		const double Avg = CellN[I] > 0 ? Cells[I] / CellN[I] : 0.0;
+		CellMean += Avg; CellMeanSq += Avg * Avg;
+		R.Signature = R.Signature * 1099511628211ull ^ static_cast<uint64>(FMath::Clamp(Avg, 0.0, 1.0) * 255.0);
+	}
+	CellMean /= 144.0; CellMeanSq /= 144.0;
+	R.SpatialStdDev = FMath::Sqrt(FMath::Max(0.0, CellMeanSq - CellMean * CellMean));
+	R.bAccepted = R.NonBlackFraction >= 0.01 && R.MeanLuminance >= 0.01 && R.MeanLuminance <= 0.90
+		&& R.BrightFraction <= 0.50 && R.SpatialStdDev >= 0.015;
+	// Retry every rejected visual condition, not only an empty frame. A differently hashed black or clipped-white
+	// image is still not evidence. After 30 attempts preserve the failed measurements for the gate.
+	if (!R.bAccepted && PendingAttempts < 30) return false;
+	for (FColor& C : Colors) C.A = 255;
+	const FString File = CaptureDir / (ShotName + TEXT(".png"));
+	FImageView View(Colors.GetData(), Width, Height, ERawImageFormat::BGRA8);
+	if (!FImageUtils::SaveImageByExtension(*File, View)) UE_LOG(LogTemp, Error, TEXT("NexaShot %s: could not write %s"), *ShotName, *File);
+	UE_LOG(LogTemp, Display, TEXT("NexaShot %s: attempts=%d non_black=%.4f mean_lum=%.4f dark=%.4f bright=%.4f spatial_sd=%.4f sig=%llu accepted=%s"),
+		*R.Name, R.Attempts, R.NonBlackFraction, R.MeanLuminance, R.DarkFraction, R.BrightFraction,
+		R.SpatialStdDev, R.Signature, R.bAccepted ? TEXT("true") : TEXT("false"));
+	Shots.Add(R);
+	PendingShot.Reset(); PendingAttempts = 0;
+	return true;
+}
+
+// stage 0: warm up -> verified screenshot at t=0
+// stage 1: seek t=0.10 s -> verified screenshot (timeline visibly changes the world)
+// stage 2: schedule 50 background chunks (5,000 parts), record frame times while ticking normally
+// stage 3: verified screenshot of the generated world, autosave, report, quit
+void ANexaStudioGameMode::StepCapture(float DeltaSeconds)
+{
+	UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
+	if (!P) return;
+	if (!PendingShot.IsEmpty()) { TakeShot(PendingShot); return; }   // retry in progress: give the renderer another frame
+	FrameCounter++;
+	// Do not start the sequence on a cold shader cache: material shaders are compiled lazily on first use and the
+	// frames before they exist render nothing. Let the world render a few frames so every material is requested,
+	// block until the compiler has drained, then start counting.
+	if (!bShadersReady)
+	{
+#if WITH_EDITOR
+		if (FrameCounter >= 20 && !bShaderFlushRequested)
+		{
+			if (GShaderCompilingManager) GShaderCompilingManager->FinishAllCompilation();
+			bShaderFlushRequested = true;
+		}
+		const bool bStillCompiling = GShaderCompilingManager && GShaderCompilingManager->IsCompiling();
+		if ((bShaderFlushRequested && !bStillCompiling) || FPlatformTime::Seconds() - StageStart > 300.0)
+		{
+			ShaderWaitFrames = FrameCounter; bShadersReady = true; FrameCounter = 0;
+		}
+#else
+		if (FrameCounter >= 20) { ShaderWaitFrames = FrameCounter; bShadersReady = true; FrameCounter = 0; }
+#endif
+		return;
+	}
+	switch (CaptureStage)
+	{
+		case 0:
+			if (FrameCounter == 60) { P->SetTime(0.0); TakeShot(TEXT("t0")); }
+			if (FrameCounter >= 61) { CaptureStage = 1; FrameCounter = 0; }
+			break;
+		case 1:
+			if (FrameCounter == 1) P->SetTime(0.10);
+			if (FrameCounter == 6) TakeShot(TEXT("t0p10"));
+			// a world with a timeline is also photographed at its end, where an assembly stands finished
+			if (FrameCounter == 8 && P->GetDuration() > 0.0) P->SetTime(P->GetDuration());
+			if (FrameCounter == 14 && P->GetDuration() > 0.0) TakeShot(TEXT("tEnd"));
+			// a spoken change, photographed after it lands: the second half of the product loop
+			if (FrameCounter == 22 && !ThenSentence.IsEmpty())
+			{
+				FString Reply; const bool bDone = P->Say(ThenSentence, Reply);
+				UE_LOG(LogTemp, Display, TEXT("NexaThen: %s -> %s%s"), *ThenSentence, bDone ? TEXT("") : TEXT("(refused) "), *Reply);
+				ThenReply = Reply; bThenApplied = bDone;
+			}
+			if (FrameCounter == 30 && !ThenSentence.IsEmpty()) TakeShot(TEXT("after"));
+			if (FrameCounter == 31 && NexaEnvFloat(TEXT("NEXA_DUMP_ACTORS"), 0.f) > 0.5f) DumpActors(TEXT("after the change"));
+			// the interface itself, from the presented frame
+			if (FrameCounter == 36) FScreenshotRequest::RequestScreenshot(CaptureDir / TEXT("ui.png"), true, false);
+			if (FrameCounter >= 44)
+			{
+				// Restart evidence must preserve the clean fixture, not a synthetic performance load.
+				FString SaveErr;
+				P->ClearRecovery();      // a clean finish leaves nothing unfinished to bring back
+				const FString CleanAutosave = CaptureDir / TEXT("autosave.json");
+				if (P->SaveWorldFile(CleanAutosave, SaveErr)) HashAtAutosave = P->ContentHash();
+				else UE_LOG(LogTemp, Error, TEXT("NexaStudio clean autosave failed: %s"), *SaveErr);
+				if (P->GetKernel())
+				{
+					const uint64 Root = P->GetKernel()->view().roots().empty() ? 0 : P->GetKernel()->view().roots()[0];
+					for (int32 C = 0; C < 50; ++C)
+						P->GetKernel()->scheduleJob("gen", [Root, C](const std::atomic<bool>&) {
+							nexa::transactions::WorldChangeSet CS; CS.description = "capture chunk";
+							nexa::foundation::PropertyBag G; G.set("primitive", std::string("box")); G.set("x", nexa::foundation::metres(0.05)); G.set("y", nexa::foundation::metres(0.05)); G.set("z", nexa::foundation::metres(0.05));
+							for (int32 I = 0; I < 100; ++I)
+							{
+								nexa::transactions::ChangeOp Op = nexa::transactions::ops::addEntityWith("gen_" + std::to_string(C) + "_" + std::to_string(I), "generated.part", Root, {{"geometry", G}});
+								Op.transform.position = { -1.0 + 0.06 * I, 0.8 + 0.06 * C, 0.0 };   // a 100 x 50 field of 5 cm cubes beside the article
+								CS.ops.push_back(Op);
+							}
+							return CS;
+						});
+				}
+				StageStart = FPlatformTime::Seconds(); FrameMs.Reset(); SubsystemTickMs.Reset(); CaptureStage = 2; FrameCounter = 0;
+			}
+			break;
+		case 2:
+			FrameMs.Add(DeltaSeconds * 1000.0); SubsystemTickMs.Add(P->LastTickMs);
+			// measure until generation is integrated AND the projection has spawned and refined everything (30 s cap)
+			if (FPlatformTime::Seconds() - StageStart > 3.0 && P->GetKernel() && P->GetKernel()->pendingJobs() == 0 && !P->HasPendingProjectionWork()) { CaptureStage = 3; FrameCounter = 0; }
+			if (FPlatformTime::Seconds() - StageStart > 30.0) { CaptureStage = 3; FrameCounter = 0; }
+			break;
+		case 3:
+			// The generated cube field is a stress workload, not visual product evidence.
+			CaptureStage = 4; FrameCounter = 0;
+			break;
+		case 4:
+			if (FrameCounter >= 10) { WriteCaptureReport(); CaptureStage = 5; FGenericPlatformMisc::RequestExit(false); }
+			break;
+		default: break;
+	}
+}
+
+static double Pct(TArray<double> V, double P) { if (V.IsEmpty()) return 0.0; V.Sort(); const int32 K = FMath::Clamp(FMath::RoundToInt(P * (V.Num() - 1)), 0, V.Num() - 1); return V[K]; }
+
+void ANexaStudioGameMode::WriteCaptureReport()
+{
+	UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
+	FString SaveErr; const FString AutosavePath = CaptureDir / TEXT("autosave.json");
+	const bool bSaved = HashAtAutosave != 0 && IFileManager::Get().FileExists(*AutosavePath);
+	double MaxFrame = 0, MaxTick = 0; for (double V : FrameMs) MaxFrame = FMath::Max(MaxFrame, V); for (double V : SubsystemTickMs) MaxTick = FMath::Max(MaxTick, V);
+	FString J = TEXT("{\n");
+	J += FString::Printf(TEXT("  \"world_path\": \"%s\",\n"), *WorldPathUsed.Replace(TEXT("\\"), TEXT("/")));
+	J += FString::Printf(TEXT("  \"load_error\": \"%s\",\n"), *LoadError);
+	J += FString::Printf(TEXT("  \"hash_at_load\": %llu,\n"), HashAtLoad);
+	J += FString::Printf(TEXT("  \"hash_at_autosave\": %llu,\n"), HashAtAutosave);
+	J += FString::Printf(TEXT("  \"hash_at_end\": %llu,\n"), P ? P->ContentHash() : 0ull);
+	J += FString::Printf(TEXT("  \"entities_at_end\": %d,\n"), P ? P->EntityCount() : 0);
+	J += FString::Printf(TEXT("  \"actors_at_end\": %d,\n"), P ? P->ActorCount() : 0);
+	J += FString::Printf(TEXT("  \"coarse_at_end\": %d,\n"), P ? P->CoarseCount() : 0);
+	J += FString::Printf(TEXT("  \"pending_spawns_at_end\": %d,\n  \"pending_refinements_at_end\": %d,\n"), P ? P->PendingSpawns() : 0, P ? P->PendingRefinements() : 0);
+	J += FString::Printf(TEXT("  \"shader_wait_frames\": %d,\n"), ShaderWaitFrames);
+	J += FString::Printf(TEXT("  \"frames_measured\": %d,\n"), FrameMs.Num());
+	J += FString::Printf(TEXT("  \"frame_ms_p50\": %.3f,\n  \"frame_ms_p95\": %.3f,\n  \"frame_ms_max\": %.3f,\n"), Pct(FrameMs, 0.5), Pct(FrameMs, 0.95), MaxFrame);
+	J += FString::Printf(TEXT("  \"subsystem_tick_ms_p95\": %.3f,\n  \"subsystem_tick_ms_max\": %.3f,\n"), Pct(SubsystemTickMs, 0.95), MaxTick);
+	J += FString::Printf(TEXT("  \"autosave\": \"%s\",\n  \"autosave_ok\": %s,\n  \"autosave_error\": \"%s\",\n"), *AutosavePath.Replace(TEXT("\\"), TEXT("/")), bSaved ? TEXT("true") : TEXT("false"), *SaveErr);
+	J += FString::Printf(TEXT("  \"timeline_duration_s\": %.3f,\n"), P ? P->GetDuration() : 0.0);
+	J += FString::Printf(TEXT("  \"recovered\": %s,\n"), bRecovered ? TEXT("true") : TEXT("false"));
+	// Whether a surface could look like what it is made of at all. A package that shipped without the plugin's
+	// material still produced plausible-looking frames, so the run now states this and the gate can refuse it.
+	J += FString::Printf(TEXT("  \"own_surface_material\": %s,\n"), ANexaEntityActor::UsingOwnSurfaceMaterial() ? TEXT("true") : TEXT("false"));
+	J += FString::Printf(TEXT("  \"then_sentence\": \"%s\",\n  \"then_applied\": %s,\n  \"then_reply\": \"%s\",\n"), *ThenSentence.ReplaceQuotesWithEscapedQuotes(), bThenApplied ? TEXT("true") : TEXT("false"), *ThenReply.Replace(TEXT("\""), TEXT("'")));
+	J += TEXT("  \"shots\": [\n");
+	for (int32 I = 0; I < Shots.Num(); ++I)
+	{
+		const FNexaShotResult& S = Shots[I];
+		J += FString::Printf(TEXT("    { \"name\": \"%s.png\", \"attempts\": %d, \"non_black_fraction\": %.5f, \"mean_luminance\": %.5f, \"dark_fraction\": %.5f, \"bright_fraction\": %.5f, \"spatial_stddev\": %.5f, \"signature\": %llu, \"accepted\": %s }%s\n"),
+			*S.Name, S.Attempts, S.NonBlackFraction, S.MeanLuminance, S.DarkFraction, S.BrightFraction, S.SpatialStdDev,
+			S.Signature, S.bAccepted ? TEXT("true") : TEXT("false"), I + 1 < Shots.Num() ? TEXT(",") : TEXT(""));
+	}
+	J += TEXT("  ]\n}\n");
+	FFileHelper::SaveStringToFile(J, *(CaptureDir / TEXT("capture-report.json")));
+}

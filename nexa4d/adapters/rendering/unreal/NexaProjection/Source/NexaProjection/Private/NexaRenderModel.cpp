@@ -1,0 +1,130 @@
+#include "NexaRenderModel.h"
+
+#include <cstring>
+#include <string>
+
+namespace NexaRender
+{
+	// The world composes rotations as a quaternion (x, then y, then z, about world axes). Unreal's rotator uses its own
+	// sign conventions for pitch and roll, and going through it turned tilted parts the opposite way. The quaternion
+	// mathematics is the same on both sides, so the quaternion itself is handed over and nothing is reinterpreted.
+	static FQuat ToUnrealQuat(const nexa::foundation::Quat& Q)
+	{
+		return FQuat(static_cast<float>(Q.x), static_cast<float>(Q.y), static_cast<float>(Q.z), static_cast<float>(Q.w)).GetNormalized();
+	}
+
+	FTransform ToUnreal(const nexa::foundation::Transform& T)
+	{
+		const FVector Pos(T.position.x * kMetresToCm, T.position.y * kMetresToCm, T.position.z * kMetresToCm);
+		const FVector Scl(T.scale.x, T.scale.y, T.scale.z);
+		return FTransform(ToUnrealQuat(T.rotationQuat()), Pos, Scl);
+	}
+
+	static double Dim(const nexa::foundation::PropertyBag& P, const char* Key, double Default)
+	{
+		if (const auto* Q = P.get<nexa::foundation::Quantity>(Key)) return Q->value;
+		if (const auto* D = P.get<double>(Key)) return *D;
+		return Default;
+	}
+
+	static FRenderItem BaseItem(const nexa::world::World& World, uint64 Entity)
+	{
+		FRenderItem Item; Item.Entity = Entity;
+		if (!World.hasEntity(Entity)) return Item;
+		const nexa::world::Entity& E = World.entity(Entity);
+		Item.Name = UTF8_TO_TCHAR(E.name.c_str());
+		Item.Category = UTF8_TO_TCHAR(E.category.c_str());
+		nexa::foundation::Transform WorldT = World.worldTransform(Entity);
+		auto Geoms = World.componentsOf(Entity, "geometry");
+		if (Geoms.empty()) return Item;
+		Item.bHasGeometry = true;
+		const nexa::world::Component& G = World.component(Geoms[0]);
+		// geometry offset (from the v1 migration or authored): compose into the placement
+		nexa::foundation::Transform Offset;
+		if (const auto* O = G.props.get<nexa::foundation::Vec3>("offset")) Offset.position = *O;
+		if (const auto* R = G.props.get<nexa::foundation::Vec3>("offset_rotation_deg")) Offset.rotation_deg = *R;
+		if (const auto* S = G.props.get<nexa::foundation::Vec3>("offset_scale")) Offset.scale = *S;
+		Item.Transform = ToUnreal(WorldT.compose(Offset));
+		FString Prim = G.props.get<std::string>("primitive") ? FString(UTF8_TO_TCHAR(G.props.get<std::string>("primitive")->c_str())).ToLower() : TEXT("");
+		if (Prim == TEXT("box")) { Item.Primitive = EPrimitive::Box; Item.Scale = FVector(Dim(G.props, "x", 0.1), Dim(G.props, "y", 0.1), Dim(G.props, "z", 0.1)); }
+		else if (Prim == TEXT("cylinder")) { const double R = Dim(G.props, "radius", 0.05), H = Dim(G.props, "height", 0.1); Item.Primitive = EPrimitive::Cylinder; Item.Scale = FVector(2 * R, 2 * R, H); }
+		else if (Prim == TEXT("capsule")) { const double R = Dim(G.props, "radius", 0.05), H = Dim(G.props, "height", 0.1); Item.Primitive = EPrimitive::Capsule; Item.Scale = FVector(2 * R, 2 * R, H); }
+		else if (Prim == TEXT("sphere")) { const double R = Dim(G.props, "radius", 0.05); Item.Primitive = EPrimitive::Sphere; Item.Scale = FVector(2 * R); }
+		else if (Prim == TEXT("torus")) { Item.Primitive = EPrimitive::Torus; Item.TorusMajorM = Dim(G.props, "major_radius", 0.1); Item.TorusMinorM = Dim(G.props, "minor_radius", 0.01); Item.Scale = FVector::OneVector; }
+		else if (Prim == TEXT("plane")) { Item.Primitive = EPrimitive::Plane; Item.Scale = FVector(Dim(G.props, "x", 1.0), Dim(G.props, "y", 1.0), 1.0); }
+		else { Item.Primitive = EPrimitive::Proxy; Item.Scale = FVector(0.1); }
+		auto Mats = World.componentsOf(Entity, "material");
+		if (!Mats.empty())
+		{
+			const nexa::world::Component& M = World.component(Mats[0]);
+			if (const auto* C = M.props.get<nexa::foundation::Vec3>("color")) Item.Color = FLinearColor(static_cast<float>(C->x), static_cast<float>(C->y), static_cast<float>(C->z), 1.0f);
+			if (const auto* N = M.props.get<std::string>("name")) Item.MadeOf = UTF8_TO_TCHAR(N->c_str());
+			// a painted surface behaves like paint, whatever it is made of underneath
+			if (const auto* Painted = M.props.get<std::string>("colour_name")) Item.MadeOf = TEXT("paint");
+		}
+		return Item;
+	}
+
+	FRenderItem BuildItem(const nexa::world::World& World, uint64 Entity) { return BaseItem(World, Entity); }
+
+	FRenderItem BuildCoarse(const nexa::world::World& World, uint64 Entity)
+	{
+		FRenderItem Item = BaseItem(World, Entity);
+		if (!Item.bHasGeometry) return Item;
+		FVector Extent;
+		switch (Item.Primitive)
+		{
+			case EPrimitive::Box: Extent = Item.Scale; break;
+			case EPrimitive::Cylinder: case EPrimitive::Capsule: Extent = Item.Scale; break;
+			case EPrimitive::Sphere: Extent = Item.Scale; break;
+			case EPrimitive::Torus: Extent = FVector(2 * (Item.TorusMajorM + Item.TorusMinorM), 2 * (Item.TorusMajorM + Item.TorusMinorM), 2 * Item.TorusMinorM); break;
+			case EPrimitive::Plane: Extent = FVector(Item.Scale.X, Item.Scale.Y, 0.01); break;
+			default: Extent = FVector(0.1); break;
+		}
+		Item.Primitive = EPrimitive::Proxy;
+		Item.Scale = Extent;
+		Item.Color = FLinearColor(0.55f, 0.55f, 0.6f, 1.0f);
+		return Item;
+	}
+
+	// Time-driven state becomes a local offset by the name of the variable, so a template needs no renderer knowledge:
+	//   *_x_m, *_y_m, *_z_m   translation along that axis, metres
+	//   *_yaw_deg, *_pitch_deg, *_roll_deg   rotation about that axis
+	//   *_m (anything else)   vertical translation;  *_deg (anything else)   yaw    (the original two, kept)
+	FTransform DynamicOffset(const nexa::foundation::PropertyBag& Vars)
+	{
+		double Yaw = 0.0, Pitch = 0.0, Roll = 0.0, X = 0.0, Y = 0.0, Z = 0.0;
+		auto Ends = [](const std::string& Key, const char* Suffix) { const std::size_t N = std::strlen(Suffix); return Key.size() > N && Key.compare(Key.size() - N, N, Suffix) == 0; };
+		for (const auto& [Key, Value] : Vars.items())
+		{
+			double V = 0.0; if (!nexa::foundation::propertyNumber(Value, V)) continue;
+			if (Ends(Key, "_x_m")) X += V * kMetresToCm;
+			else if (Ends(Key, "_y_m")) Y += V * kMetresToCm;
+			else if (Ends(Key, "_z_m")) Z += V * kMetresToCm;
+			else if (Ends(Key, "_yaw_deg")) Yaw += V;
+			else if (Ends(Key, "_pitch_deg")) Pitch += V;
+			else if (Ends(Key, "_roll_deg")) Roll += V;
+			else if (Ends(Key, "_deg")) Yaw += V;
+			else if (Ends(Key, "_m")) Z += V * kMetresToCm;
+		}
+		nexa::foundation::Transform Spin; Spin.rotation_deg = { Roll, Pitch, Yaw };
+		return FTransform(ToUnrealQuat(Spin.rotationQuat()), FVector(X, Y, Z), FVector::OneVector);
+	}
+
+	FBox WorldBounds(const nexa::world::World& World)
+	{
+		FBox Box(ForceInit);
+		for (const auto& [Id, E] : World.entities())
+		{
+			FRenderItem Item = BaseItem(World, Id);
+			if (!Item.bHasGeometry) continue;
+			FVector Extent = Item.Scale;
+			if (Item.Primitive == EPrimitive::Torus) Extent = FVector(2 * (Item.TorusMajorM + Item.TorusMinorM), 2 * (Item.TorusMajorM + Item.TorusMinorM), 2 * Item.TorusMinorM);
+			const FVector Half = Extent * (0.5 * kMetresToCm);
+			const FVector C = Item.Transform.GetLocation();
+			Box += C - Half; Box += C + Half;
+		}
+		if (!Box.IsValid) Box = FBox(FVector(-100), FVector(100));
+		return Box;
+	}
+}

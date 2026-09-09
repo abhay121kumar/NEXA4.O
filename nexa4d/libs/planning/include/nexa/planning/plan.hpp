@@ -1,0 +1,117 @@
+#pragma once
+
+#include <algorithm>
+#include <string>
+#include <vector>
+
+#include "nexa/foundation/serialization.hpp"
+
+namespace nexa::planning {
+using nexa::foundation::Json;
+struct PlannedEntity { std::string key, name, semantic_type, parent_key; Json components = Json::object(); };
+struct PlannedRelation { std::string type, source_key, target_key; Json properties = Json::object(); };
+struct CreationPlan {
+  std::string schema = "nexa.creation-plan.v1", purpose, strategy, provider_id;
+  std::vector<PlannedEntity> entities;
+  std::vector<PlannedRelation> relations;
+  Json behaviours = Json::array(), constraints = Json::array(), timeline = Json::object();
+  // How one value drives another: [{"source_key","source_path","dependent_key","dependent_path","factor","offset"}].
+  // This is what makes "make it taller" move the seat and lengthen the legs in one change.
+  Json dependencies = Json::array();
+  std::vector<std::string> assumptions, limitations;
+  std::vector<std::string> validate() const {
+    std::vector<std::string> errors, keys;
+    if (schema != "nexa.creation-plan.v1") errors.push_back("UNSUPPORTED_PLAN_SCHEMA");
+    if (purpose.empty()) errors.push_back("MISSING_PLAN_PURPOSE");
+    if (strategy.empty()) errors.push_back("MISSING_CREATION_STRATEGY");
+    if (provider_id.empty()) errors.push_back("MISSING_PROVIDER_ID");
+    for (const auto& e : entities) {
+      if (e.key.empty() || e.name.empty() || e.semantic_type.empty()) errors.push_back("INVALID_PLANNED_ENTITY");
+      if (std::find(keys.begin(), keys.end(), e.key) != keys.end()) errors.push_back("DUPLICATE_PLANNED_ENTITY_KEY");
+      keys.push_back(e.key);
+    }
+    auto exists = [&keys](const std::string& k) { return std::find(keys.begin(), keys.end(), k) != keys.end(); };
+    for (const auto& e : entities) if (!e.parent_key.empty() && !exists(e.parent_key)) errors.push_back("MISSING_PLANNED_PARENT");
+    for (const auto& r : relations) if (!exists(r.source_key) || !exists(r.target_key)) errors.push_back("DANGLING_PLANNED_RELATION");
+    return errors;
+  }
+
+  // A plan is a document, not a closure: it can be written out, read by a person, and picked up again later. Anything
+  // that cannot survive this round trip cannot be resumed, so the round trip is the contract.
+  Json toJson() const {
+    Json e = Json::array();
+    for (const auto& x : entities)
+      e.push_back({{"key", x.key}, {"name", x.name}, {"semantic_type", x.semantic_type}, {"parent_key", x.parent_key}, {"components", x.components}});
+    Json r = Json::array();
+    for (const auto& x : relations)
+      r.push_back({{"type", x.type}, {"source_key", x.source_key}, {"target_key", x.target_key}, {"properties", x.properties}});
+    return Json{{"schema", schema}, {"purpose", purpose}, {"strategy", strategy}, {"provider_id", provider_id},
+                {"entities", e}, {"relations", r}, {"behaviours", behaviours}, {"constraints", constraints},
+                {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}};
+  }
+
+  static CreationPlan fromJson(const Json& j) {
+    CreationPlan p;
+    p.schema = j.value("schema", std::string{});
+    p.purpose = j.value("purpose", std::string{});
+    p.strategy = j.value("strategy", std::string{});
+    p.provider_id = j.value("provider_id", std::string{});
+    if (j.contains("entities") && j.at("entities").is_array())
+      for (const auto& x : j.at("entities"))
+        p.entities.push_back({x.value("key", std::string{}), x.value("name", std::string{}),
+                              x.value("semantic_type", std::string{}), x.value("parent_key", std::string{}),
+                              x.contains("components") ? x.at("components") : Json::object()});
+    if (j.contains("relations") && j.at("relations").is_array())
+      for (const auto& x : j.at("relations"))
+        p.relations.push_back({x.value("type", std::string{}), x.value("source_key", std::string{}),
+                               x.value("target_key", std::string{}),
+                               x.contains("properties") ? x.at("properties") : Json::object()});
+    if (j.contains("behaviours")) p.behaviours = j.at("behaviours");
+    if (j.contains("constraints")) p.constraints = j.at("constraints");
+    if (j.contains("dependencies")) p.dependencies = j.at("dependencies");
+    if (j.contains("timeline")) p.timeline = j.at("timeline");
+    if (j.contains("assumptions") && j.at("assumptions").is_array()) p.assumptions = j.at("assumptions").get<std::vector<std::string>>();
+    if (j.contains("limitations") && j.at("limitations").is_array()) p.limitations = j.at("limitations").get<std::vector<std::string>>();
+    return p;
+  }
+
+  // What a person reads to decide whether the plan is what they meant. Ordinary words, one line per fact.
+  std::vector<std::string> inspection() const {
+    std::vector<std::string> lines;
+    lines.push_back("Goal: " + purpose + ".");
+    lines.push_back("How it will be built: " + strategy + ".");
+    lines.push_back("Number of parts planned: " + std::to_string(entities.size()) + ".");
+    for (const auto& x : entities) lines.push_back("  part: " + x.name + (x.parent_key.empty() ? "" : " inside " + x.parent_key));
+    for (const auto& x : relations) lines.push_back("  link: " + x.source_key + " " + x.type + " " + x.target_key);
+    for (const auto& a : assumptions) lines.push_back("assumed: " + a);
+    for (const auto& l : limitations) lines.push_back("not possible yet: " + l);
+    return lines;
+  }
+};
+
+// Where a plan got to. Kept beside the plan rather than inside it, so a plan stays a description of the goal and the
+// progress record stays a description of the work.
+struct PlanProgress {
+  std::size_t steps_completed = 0;
+  std::vector<std::string> created_keys;
+  std::vector<std::string> failed_keys;
+
+  Json toJson() const {
+    return Json{{"steps_completed", steps_completed}, {"created_keys", created_keys}, {"failed_keys", failed_keys}};
+  }
+  static PlanProgress fromJson(const Json& j) {
+    PlanProgress p;
+    p.steps_completed = j.value("steps_completed", std::size_t{0});
+    if (j.contains("created_keys") && j.at("created_keys").is_array()) p.created_keys = j.at("created_keys").get<std::vector<std::string>>();
+    if (j.contains("failed_keys") && j.at("failed_keys").is_array()) p.failed_keys = j.at("failed_keys").get<std::vector<std::string>>();
+    return p;
+  }
+  // The remaining work: planned entities whose keys are not already created. Resuming never repeats finished work.
+  std::vector<std::string> remainingKeys(const CreationPlan& plan) const {
+    std::vector<std::string> out;
+    for (const auto& e : plan.entities)
+      if (std::find(created_keys.begin(), created_keys.end(), e.key) == created_keys.end()) out.push_back(e.key);
+    return out;
+  }
+};
+}  // namespace nexa::planning

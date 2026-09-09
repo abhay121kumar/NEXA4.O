@@ -1,0 +1,14 @@
+{
+    "run_utc":  "2026-09-07T08:11:44.6623912Z",
+    "executable":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\installed\\NexaStudio.exe",
+    "sentence":  "Make me a simple three-legged wooden stool about 45 cm high.",
+    "recovery_file":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\crash-recovery-20260907-081144\\recovery.json",
+    "pid":  16912,
+    "recovery_written":  false,
+    "killed":  true,
+    "recovery_survived_the_kill":  false,
+    "second_run_exit":  0,
+    "capture_report":  "MISSING",
+    "parts_match":  true,
+    "verdict":  "FAIL"
+}

@@ -1,0 +1,14 @@
+﻿PASS CP1_one_pipeline_handles_every_category
+PASS CP2_semantic_part_coverage_is_complete
+PASS CP3_a_conversational_edit_works_in_every_category
+PASS CP4_time_and_behaviour_arrive_where_the_request_asked
+PASS CP5_every_world_is_stable_and_survives_saving
+PASS CP6_unsupported_requests_are_refused_without_damage
+PASS CP7_latency_within_the_tightest_tier_limit
+PASS CP8_frame_performance_holds_for_every_synthesised_world
+PASS CP9_no_fixture_specific_product_code
+PASS CP10_the_stool_is_generated_fresh_from_a_prompt
+PASS CP11_dependency_direction_still_one_way
+HOLD CP12_intent_accuracy_of_a_real_language_model -> language model credentials or a local model the owner approves. The frozen file carries the structured intent a model must return, and the run substitutes it, so every measurement here is of the pipeline. No claim is made about a real model reading these prompts.
+VERDICT: PHASE 9 CORE PASS - LIVE MODEL HOLD
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE9-VERIFICATION-20260907-025237.json

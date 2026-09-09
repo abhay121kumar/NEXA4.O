@@ -1,0 +1,58 @@
+{
+    "schema":  "nexa.product-gates.v1",
+    "run_utc":  "2026-09-07T10:46:47.3288346Z",
+    "note":  "A product gate asks what a person would get. A framework test passing is not a phase passing.",
+    "gates":  {
+                  "phase4_the_sentence_is_understood_and_what_is_not_understood_is_named":  {
+                                                                                                "question":  "Does an ordinary sentence become a described intent, with unknown words named rather than swallowed?",
+                                                                                                "evidence":  "builds/windows-x64/release/results/unit-interpreter.json",
+                                                                                                "detail":  "checks 33/33, controls red 5/5",
+                                                                                                "verdict":  "PASS"
+                                                                                            },
+                  "phase5_6_a_thing_with_real_parts_appears_and_refines":  {
+                                                                               "question":  "Do the numbers in the sentence become named parts, rules between them, and an assembly in time?",
+                                                                               "evidence":  "unit-templates.json, unit-creation.json",
+                                                                               "detail":  "templates: checks 28/28, controls red 4/4; synthesis: checks 18/18, controls red 2/2",
+                                                                               "verdict":  "PASS"
+                                                                           },
+                  "phase7_it_changes_when_a_person_says_so_and_says_what_else_changed":  {
+                                                                                             "question":  "Do ordinary sentences change the thing, name the consequences, answer questions, and refuse plainly?",
+                                                                                             "evidence":  "builds/windows-x64/release/results/unit-conversation.json",
+                                                                                             "detail":  "checks 41/41, controls red 8/8",
+                                                                                             "verdict":  "PASS"
+                                                                                         },
+                  "phase9_sentences_it_has_never_seen":  {
+                                                             "question":  "On sentences written after the code was frozen, whose expected answers are never shown to the pipeline, does it make the right thing or refuse by name?",
+                                                             "evidence":  "tests/prompts/ACCEPTANCE-PROMPTS-v1.json, results/acceptance-report.json",
+                                                             "detail":  "supported 6/6 made right, 6/6 changed right; unsupported refused by name 3/3; wrong 0; checks 3/3, controls red /1",
+                                                             "verdict":  "PASS"
+                                                         },
+                  "phase10_a_person_types_a_sentence_and_watches_the_thing_appear_and_change":  {
+                                                                                                    "question":  "In the running application, does a typed sentence make the thing, and another sentence change it, with the interface showing what happened?",
+                                                                                                    "evidence":  "builds/ue/spoken-stool-2/{t0,tEnd,after,ui}.png, in-engine automation log",
+                                                                                                    "detail":  "in-engine checks: 21 passed, 0 failed; spoken run: made and changed = True, timeline 6.000 s",
+                                                                                                    "verdict":  "PASS"
+                                                                                                },
+                  "phase11_it_can_be_installed_run_killed_and_started_again":  {
+                                                                                   "question":  "Is there a package a person can install and run without the engine, and does killing it cost no more than the last few seconds of work?",
+                                                                                   "evidence":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\distribution\\NexaStudio-0.13.0, PHASE11-CRASH-RECOVERY-*.json",
+                                                                                   "detail":  "package 57 files 966 MB, signed=False; executable present=True; installer, uninstaller and manifest present=True; kill and recover verdict=PASS (parts 6 -\u003e 6, processes killed 2, survivors 0)",
+                                                                                   "verdict":  "PASS"
+                                                                               },
+                  "the_same_thing_works_without_a_window":  {
+                                                                "question":  "Does the command line make, show, change, answer and refuse the same way the application does?",
+                                                                "evidence":  "docs/results/CLI-CHECK-*.json, tools/validation/cli-check.ps1",
+                                                                "detail":  "13/13 checks, verdict PASS",
+                                                                "verdict":  "PASS"
+                                                            },
+                  "the_libraries_still_depend_only_one_way":  {
+                                                                  "question":  "Does every library still include only what it is allowed to include?",
+                                                                  "evidence":  "tools/validation/check-dependencies.ps1",
+                                                                  "detail":  "dependency check: files=77 violations=0",
+                                                                  "verdict":  "PASS"
+                                                              }
+              },
+    "passed":  8,
+    "failed":  0,
+    "verdict":  "ALL PRODUCT GATES PASS"
+}

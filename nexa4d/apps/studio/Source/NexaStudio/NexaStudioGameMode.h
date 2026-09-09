@@ -1,0 +1,89 @@
+// Game mode: loads the world file (-NexaWorld=<path>, else the piston fixture), frames the camera, and runs the
+// -NexaCapture=<dir> evidence sequence when asked (screenshots at two times, frame-time measurement during
+// background generation, autosave, restart proof).
+//
+// Screenshots are evidence, so they are self-verifying: every requested shot is inspected pixel by pixel on the way
+// out (fraction of non-black pixels, mean luminance, a coarse content signature) and re-requested until the frame is
+// a real render. The measurements go into capture-report.json so the Phase 3 gate can assert them mechanically
+// instead of trusting a file size.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "NexaStudioGameMode.generated.h"
+
+USTRUCT()
+struct FNexaShotResult
+{
+	GENERATED_BODY()
+	FString Name;
+	int32 Attempts = 0;
+	double NonBlackFraction = 0.0;
+	double MeanLuminance = 0.0;
+	double DarkFraction = 0.0;
+	double BrightFraction = 0.0;
+	double SpatialStdDev = 0.0;
+	uint64 Signature = 0;      // coarse 16x9 luminance signature: two shots of the same scene at different times differ here
+	bool bAccepted = false;
+};
+
+UCLASS()
+class ANexaStudioGameMode : public AGameModeBase
+{
+	GENERATED_BODY()
+public:
+	ANexaStudioGameMode();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
+private:
+	void StepCapture(float DeltaSeconds);
+	void StepUiShot(float DeltaSeconds);
+	void StepCameraTest(float DeltaSeconds);
+	void WriteCameraTest();
+	void EnsureEnvironment();
+	void PlaceGround(const FBox& BoundsCm);
+	void WriteCaptureReport();
+	void EnsureCaptureRig();
+	bool TakeShot(const FString& ShotName);   // captures, measures, writes the PNG; true once a real frame is stored
+
+	FString CaptureDir;
+	bool bCapture = false;
+	UPROPERTY() TObjectPtr<class AExponentialHeightFog> Air;
+	UPROPERTY() TArray<TObjectPtr<class AStaticMeshActor>> Walls;
+	TArray<FVector> WallNormals;
+	bool GroundPlaced = false;
+	float FramingClock = 0.f;
+	FString CameraTestPath;
+	bool bCameraTest = false, CameraTestDone = false;
+	float CameraTestSeconds = 0.f;
+	TArray<FString> CameraTestLines;
+	FString UiShotDir;
+	bool bUiShot = false;
+	int32 UiShotStage = 0;
+	float UiShotSeconds = 0.f;
+	int32 CaptureStage = 0;
+	int32 FrameCounter = 0;
+	int32 ShaderWaitFrames = 0;
+	bool bShaderFlushRequested = false;
+	bool bShadersReady = false;
+
+	TArray<FNexaShotResult> Shots;
+	UPROPERTY() TObjectPtr<class UTextureRenderTarget2D> ShotTarget;
+	UPROPERTY() TObjectPtr<class USceneCaptureComponent2D> ShotCapture;
+	FString PendingShot;             // shot being retried across ticks; empty when nothing is in flight
+	int32 PendingAttempts = 0;
+
+	double StageStart = 0.0;
+	TArray<double> FrameMs;
+	TArray<double> SubsystemTickMs;
+	FString WorldPathUsed;
+	FString ThenSentence, ThenReply;
+	bool bThenApplied = false;
+	bool bRecovered = false;
+	void DumpActors(const TCHAR* When);
+	uint64 HashAtLoad = 0;
+	uint64 HashAtAutosave = 0;
+	FString LoadError;
+};

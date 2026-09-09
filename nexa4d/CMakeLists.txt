@@ -1,0 +1,81 @@
+cmake_minimum_required(VERSION 3.28)
+project(nexa4d LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Generated files never enter source directories: refuse in-source builds.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
+  message(FATAL_ERROR "In-source build refused. Use a preset: builds/ is the only build location.")
+endif()
+
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+# ---- third party (header-only, vendored, licence in third_party/licenses)
+add_library(nexa_third_party INTERFACE)
+target_include_directories(nexa_third_party INTERFACE ${CMAKE_SOURCE_DIR}/third_party)
+
+# ---- libs (header-only interface targets; one per module; dependency edges mirror the contract)
+function(nexa_module NAME)
+  add_library(nexa_${NAME} INTERFACE)
+  target_include_directories(nexa_${NAME} INTERFACE ${CMAKE_SOURCE_DIR}/libs/${NAME}/include)
+  foreach(dep ${ARGN})
+    target_link_libraries(nexa_${NAME} INTERFACE nexa_${dep})
+  endforeach()
+endfunction()
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/foundation/include)
+  nexa_module(foundation third_party)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/world/include)
+  nexa_module(world foundation)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/constraints/include)
+  nexa_module(constraints foundation world)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/transactions/include)
+  nexa_module(transactions foundation world constraints)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/behaviour/include)
+  nexa_module(behaviour foundation world)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/runtime/include)
+  nexa_module(runtime foundation world transactions constraints behaviour)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/evaluation/include)
+  nexa_module(evaluation foundation world runtime)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/intent/include)
+  nexa_module(intent foundation)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/planning/include)
+  nexa_module(planning foundation world intent)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/creation/include)
+  nexa_module(creation foundation world transactions constraints behaviour intent planning)
+endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/interaction/include)
+  nexa_module(interaction foundation world transactions runtime intent planning creation)
+endif()
+
+# ---- Phase 1 prototype (single header, pre-1A): historical evidence kept buildable under tests/history.
+add_library(nexa_phase1_world INTERFACE)
+target_include_directories(nexa_phase1_world INTERFACE ${CMAKE_SOURCE_DIR}/tests/history/phase1/include)
+target_link_libraries(nexa_phase1_world INTERFACE nexa_third_party)
+
+enable_testing()
+add_executable(phase1_representation_tests tests/history/phase1/phase1_representation_tests.cpp)
+target_link_libraries(phase1_representation_tests PRIVATE nexa_phase1_world)
+add_test(NAME phase1_representation
+         COMMAND phase1_representation_tests
+                 ${CMAKE_SOURCE_DIR}/tests/history/phase1/include/nexa/world.hpp
+                 ${CMAKE_SOURCE_DIR}/tests/history/phase1/phase1_representation_tests.cpp
+                 ${CMAKE_BINARY_DIR}/phase1-result.json)
+
+# ---- later phases add their targets here (tests/unit, tests/integration, tests/performance, apps/)
+foreach(sub tests/unit tests/integration tests/acceptance tests/performance tests/compatibility apps/cli apps/runtime-player adapters/models)
+  if(EXISTS ${CMAKE_SOURCE_DIR}/${sub}/CMakeLists.txt)
+    add_subdirectory(${sub})
+  endif()
+endforeach()

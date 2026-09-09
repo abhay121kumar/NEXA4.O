@@ -1,0 +1,128 @@
+{
+    "run_utc":  "2026-09-07T01:54:21.4097613Z",
+    "steps":  {
+                  "build_exit":  0,
+                  "tests_exit":  0,
+                  "tests":  {
+                                "succeeded":  8,
+                                "failed":  0,
+                                "not_run":  0,
+                                "total":  null,
+                                "report":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\automation\\index.json"
+                            },
+                  "capture1_exit":  0,
+                  "capture2_exit":  0,
+                  "capture1":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/assets/fixtures/v1/piston_assembly.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  103246430479947863,
+                                   "hash_at_autosave":  103246430479947863,
+                                   "hash_at_end":  9519501415552264597,
+                                   "entities_at_end":  5015,
+                                   "actors_at_end":  5014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  143,
+                                   "frame_ms_p50":  18.933,
+                                   "frame_ms_p95":  29.053,
+                                   "frame_ms_max":  43.780,
+                                   "subsystem_tick_ms_p95":  21.572,
+                                   "subsystem_tick_ms_max":  33.043,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "shots":  [
+                                                 {
+                                                     "name":  "t0.png",
+                                                     "attempts":  1,
+                                                     "non_black_fraction":  0.17378,
+                                                     "mean_luminance":  0.08205,
+                                                     "dark_fraction":  0.82622,
+                                                     "bright_fraction":  0.01803,
+                                                     "spatial_stddev":  0.22797,
+                                                     "signature":  17301463050667995572,
+                                                     "accepted":  true
+                                                 },
+                                                 {
+                                                     "name":  "t0p10.png",
+                                                     "attempts":  1,
+                                                     "non_black_fraction":  0.17285,
+                                                     "mean_luminance":  0.08201,
+                                                     "dark_fraction":  0.82715,
+                                                     "bright_fraction":  0.01805,
+                                                     "spatial_stddev":  0.22800,
+                                                     "signature":  7359579374192955081,
+                                                     "accepted":  true
+                                                 }
+                                             ]
+                               },
+                  "capture1_screenshots":  [
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  236087
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  237508
+                                               }
+                                           ],
+                  "capture2":  {
+                                   "world_path":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-1/autosave.json",
+                                   "load_error":  "",
+                                   "hash_at_load":  103246430479947863,
+                                   "hash_at_autosave":  103246430479947863,
+                                   "hash_at_end":  16755062691802846253,
+                                   "entities_at_end":  5015,
+                                   "actors_at_end":  5014,
+                                   "coarse_at_end":  0,
+                                   "pending_spawns_at_end":  0,
+                                   "pending_refinements_at_end":  0,
+                                   "shader_wait_frames":  20,
+                                   "frames_measured":  157,
+                                   "frame_ms_p50":  17.201,
+                                   "frame_ms_p95":  28.430,
+                                   "frame_ms_max":  35.529,
+                                   "subsystem_tick_ms_p95":  20.360,
+                                   "subsystem_tick_ms_max":  26.687,
+                                   "autosave":  "D:/personal project/NEXA-4/nexa4d/builds/ue/capture-2/autosave.json",
+                                   "autosave_ok":  true,
+                                   "autosave_error":  "",
+                                   "shots":  [
+                                                 {
+                                                     "name":  "t0.png",
+                                                     "attempts":  1,
+                                                     "non_black_fraction":  0.17378,
+                                                     "mean_luminance":  0.08205,
+                                                     "dark_fraction":  0.82622,
+                                                     "bright_fraction":  0.01803,
+                                                     "spatial_stddev":  0.22797,
+                                                     "signature":  17301463050667995572,
+                                                     "accepted":  true
+                                                 },
+                                                 {
+                                                     "name":  "t0p10.png",
+                                                     "attempts":  1,
+                                                     "non_black_fraction":  0.17285,
+                                                     "mean_luminance":  0.08201,
+                                                     "dark_fraction":  0.82715,
+                                                     "bright_fraction":  0.01805,
+                                                     "spatial_stddev":  0.22800,
+                                                     "signature":  7359579374192955081,
+                                                     "accepted":  true
+                                                 }
+                                             ]
+                               },
+                  "capture2_screenshots":  [
+                                               {
+                                                   "file":  "t0.png",
+                                                   "bytes":  236087
+                                               },
+                                               {
+                                                   "file":  "t0p10.png",
+                                                   "bytes":  237508
+                                               }
+                                           ]
+              }
+}

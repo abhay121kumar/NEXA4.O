@@ -1,0 +1,33 @@
+{
+    "run_utc":  "2026-09-06T17:55:32.8621194Z",
+    "checks":  {
+                   "PF0.1_every_requirement_measurable":  {
+                                                              "pass":  true,
+                                                              "detail":  "requirements=22 unmeasurable="
+                                                          },
+                   "PF0.2_no_governance_package_blocks_development":  {
+                                                                          "pass":  true,
+                                                                          "detail":  "contract contains no R0/D1/D3 precondition"
+                                                                      },
+                   "PF0.3_no_source_or_build_output_outside_D":  {
+                                                                     "pass":  true,
+                                                                     "detail":  ""
+                                                                 },
+                   "PF0.4_no_contradictory_requirements":  {
+                                                               "pass":  true,
+                                                               "detail":  ""
+                                                           },
+                   "PF0.5_dependency_direction_clean":  {
+                                                            "pass":  true,
+                                                            "detail":  "dependency check: files=0 violations=0"
+                                                        },
+                   "PF0.6_cmake_configure_build_test":  {
+                                                            "pass":  true,
+                                                            "detail":  " | Total Test time (real) =   0.18 sec | OK preset=windows-x64-release"
+                                                        }
+               },
+    "failures":  [
+
+                 ],
+    "verdict":  "PF-0 PASS"
+}

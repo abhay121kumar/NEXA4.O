@@ -1,0 +1,61 @@
+// Orbit camera: a pivot, an orientation, and a distance. Presets Home/Top/Side and Fit-to-bounds. View changes
+// never touch world state.
+//
+// The orientation is a quaternion, and there is no limit on it anywhere. An earlier version stored yaw and pitch as
+// two angles and clamped pitch to +/-89 degrees to avoid the pole a yaw/pitch pair has. Nothing about the product
+// wanted that limit: keep dragging upward now and the camera passes over the top and carries on round.
+//
+// Phase 10: moves are eased rather than jumped. Every control sets a wanted pose; the pawn travels towards it each
+// frame. Smoothing can be switched off, and a test can ask for the move to be completed at once, so nothing has to
+// wait on wall-clock time to be verified.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Pawn.h"
+#include "NexaCameraPawn.generated.h"
+
+class UCameraComponent;
+
+UCLASS()
+class NEXAPROJECTION_API ANexaCameraPawn : public APawn
+{
+	GENERATED_BODY()
+public:
+	ANexaCameraPawn();
+	virtual void Tick(float DeltaSeconds) override;
+
+	void Orbit(float DeltaYawDeg, float DeltaPitchDeg);
+	void Zoom(float Factor);
+	void Pan(const FVector& DeltaCm);
+	void PresetHome();
+	void PresetTop();
+	void PresetSide();
+	void FitTo(const FBox& BoundsCm);
+	void FrameEntity(const FBox& BoundsCm);          // fly to one part without losing the current angle
+	void LookFrom(float PitchDeg, float YawDeg);     // an absolute direction, for the presets
+	void UpdatePose();                                // apply the current pose immediately
+
+	void SetSmoothing(bool bOn) { bSmooth = bOn; if (!bOn) SnapToWanted(); }
+	bool IsSmoothing() const { return bSmooth; }
+	bool IsMoving() const;                            // true while the eased move is still travelling
+	void SnapToWanted();                              // finish the move now
+
+	// where the camera is going
+	FVector WantedTarget = FVector::ZeroVector;
+	FQuat WantedRot = FQuat::Identity;
+	float WantedDistanceCm = 300.f;
+	// where it is
+	FVector Target = FVector::ZeroVector;
+	FQuat Rot = FQuat::Identity;
+	float DistanceCm = 300.f;
+	// How far the person has turned and tilted in total, ever. Nothing is placed from these; they exist so a test
+	// can say "this swept 576 degrees and never stopped", which an angle that wraps at 360 cannot show.
+	float TotalYawDeg = 0.f, TotalPitchDeg = 0.f;
+	float FitDistanceCm = 300.f;
+	float SmoothingPerSecond = 8.f;                   // higher is snappier; the move is exponential, so it never overshoots
+
+private:
+	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY() TObjectPtr<USceneComponent> Root;
+	bool bSmooth = true;
+};

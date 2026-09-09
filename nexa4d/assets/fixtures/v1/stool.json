@@ -1,0 +1,806 @@
+{
+ "behaviours": [
+  {
+   "enabled": true,
+   "id": 25,
+   "params": {
+    "rate_deg_per_s": 30.0
+   },
+   "state_var": "swivel_deg",
+   "target": 2,
+   "type": "Rotate"
+  }
+ ],
+ "entities": [
+  {
+   "category": "furniture",
+   "children": [
+    2,
+    3,
+    7,
+    11,
+    15,
+    19
+   ],
+   "geometry": {
+    "dims": {},
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "None"
+   },
+   "id": 1,
+   "material": {
+    "b": 0.8,
+    "density_kg_m3": 0.0,
+    "g": 0.8,
+    "metallic": 0.0,
+    "name": "",
+    "r": 0.8,
+    "roughness": 0.5
+   },
+   "name": "stool",
+   "parent": 0,
+   "state": {
+    "seat_height_m": {
+     "t": "double",
+     "v": 0.68
+    }
+   },
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.03,
+     "radius": 0.17
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.68
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 2,
+   "material": {
+    "b": 0.2,
+    "density_kg_m3": 700.0,
+    "g": 0.35,
+    "metallic": 0.0,
+    "name": "wood",
+    "r": 0.55,
+    "roughness": 0.5
+   },
+   "name": "seat",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [
+    5
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.66,
+     "radius": 0.012
+    },
+    "local": {
+     "position": {
+      "x": 0.12,
+      "y": 0.12,
+      "z": 0.33
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 3,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "leg_1",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.01,
+     "radius": 0.014
+    },
+    "local": {
+     "position": {
+      "x": 0.12,
+      "y": 0.12,
+      "z": 0.005
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 5,
+   "material": {
+    "b": 0.1,
+    "density_kg_m3": 1100.0,
+    "g": 0.1,
+    "metallic": 0.0,
+    "name": "rubber",
+    "r": 0.1,
+    "roughness": 0.5
+   },
+   "name": "foot_cap_1",
+   "parent": 3,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [
+    9
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.66,
+     "radius": 0.012
+    },
+    "local": {
+     "position": {
+      "x": -0.12,
+      "y": 0.12,
+      "z": 0.33
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 7,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "leg_2",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.01,
+     "radius": 0.014
+    },
+    "local": {
+     "position": {
+      "x": -0.12,
+      "y": 0.12,
+      "z": 0.005
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 9,
+   "material": {
+    "b": 0.1,
+    "density_kg_m3": 1100.0,
+    "g": 0.1,
+    "metallic": 0.0,
+    "name": "rubber",
+    "r": 0.1,
+    "roughness": 0.5
+   },
+   "name": "foot_cap_2",
+   "parent": 7,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [
+    13
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.66,
+     "radius": 0.012
+    },
+    "local": {
+     "position": {
+      "x": 0.12,
+      "y": -0.12,
+      "z": 0.33
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 11,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "leg_3",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.01,
+     "radius": 0.014
+    },
+    "local": {
+     "position": {
+      "x": 0.12,
+      "y": -0.12,
+      "z": 0.005
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 13,
+   "material": {
+    "b": 0.1,
+    "density_kg_m3": 1100.0,
+    "g": 0.1,
+    "metallic": 0.0,
+    "name": "rubber",
+    "r": 0.1,
+    "roughness": 0.5
+   },
+   "name": "foot_cap_3",
+   "parent": 11,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [
+    17
+   ],
+   "geometry": {
+    "dims": {
+     "height": 0.66,
+     "radius": 0.012
+    },
+    "local": {
+     "position": {
+      "x": -0.12,
+      "y": -0.12,
+      "z": 0.33
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 15,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "leg_4",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "height": 0.01,
+     "radius": 0.014
+    },
+    "local": {
+     "position": {
+      "x": -0.12,
+      "y": -0.12,
+      "z": 0.005
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Cylinder"
+   },
+   "id": 17,
+   "material": {
+    "b": 0.1,
+    "density_kg_m3": 1100.0,
+    "g": 0.1,
+    "metallic": 0.0,
+    "name": "rubber",
+    "r": 0.1,
+    "roughness": 0.5
+   },
+   "name": "foot_cap_4",
+   "parent": 15,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "furniture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "major_radius": 0.16,
+     "minor_radius": 0.008
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.33
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Torus"
+   },
+   "id": 19,
+   "material": {
+    "b": 0.62,
+    "density_kg_m3": 7850.0,
+    "g": 0.6,
+    "metallic": 0.0,
+    "name": "steel",
+    "r": 0.6,
+    "roughness": 0.5
+   },
+   "name": "footring",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  }
+ ],
+ "format": "nexa-world-v1",
+ "name": "sample-A",
+ "next_id": 26,
+ "relations": [
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 4,
+   "to": 2,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 5,
+   "id": 6,
+   "to": 3,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 7,
+   "id": 8,
+   "to": 2,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 9,
+   "id": 10,
+   "to": 7,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 11,
+   "id": 12,
+   "to": 2,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 13,
+   "id": 14,
+   "to": 11,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 15,
+   "id": 16,
+   "to": 2,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 17,
+   "id": 18,
+   "to": 15,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 19,
+   "id": 20,
+   "to": 3,
+   "type": "AttachedTo"
+  },
+  {
+   "attrs": {},
+   "from": 19,
+   "id": 21,
+   "to": 7,
+   "type": "AttachedTo"
+  },
+  {
+   "attrs": {},
+   "from": 19,
+   "id": 22,
+   "to": 11,
+   "type": "AttachedTo"
+  },
+  {
+   "attrs": {},
+   "from": 19,
+   "id": 23,
+   "to": 15,
+   "type": "AttachedTo"
+  },
+  {
+   "attrs": {
+    "axis": "z",
+    "joint": "swivel"
+   },
+   "from": 2,
+   "id": 24,
+   "to": 1,
+   "type": "ArticulatesAt"
+  }
+ ],
+ "timeline": {
+  "duration_s": 4.0,
+  "keys": [
+   {
+    "t": 2.0,
+    "target": 1,
+    "value": {
+     "t": "double",
+     "v": 0.72
+    },
+    "var": "seat_height_m"
+   }
+  ]
+ }
+}

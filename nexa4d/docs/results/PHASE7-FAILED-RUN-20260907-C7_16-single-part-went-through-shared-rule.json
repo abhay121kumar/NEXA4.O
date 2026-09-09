@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {"name": "C7_1_the_stool_exists_to_talk_to", "pass": true},
+    {"name": "C7_2_make_the_seat_wider_widens_the_seat", "pass": true},
+    {"name": "C7_3_nothing_else_changed", "pass": true},
+    {"name": "C7_4_the_change_was_explained_in_plain_words", "pass": true},
+    {"name": "C7_5_undo_takes_it_back_exactly", "pass": true},
+    {"name": "C7_6_make_it_taller_raises_the_whole_stool", "pass": true},
+    {"name": "C7_7_the_legs_grew_with_it", "pass": true},
+    {"name": "C7_8_the_dependent_changes_were_visible_before_applying", "pass": true},
+    {"name": "C7_9_the_explanation_names_what_else_moves", "pass": true},
+    {"name": "C7_10_set_the_height_to_60_cm", "pass": true},
+    {"name": "C7_11_raising_the_seat_goes_through_the_rule_that_places_it", "pass": true},
+    {"name": "C7_12_and_says_so", "pass": true},
+    {"name": "C7_13_40_cm_across_is_a_20_cm_radius", "pass": true},
+    {"name": "C7_14_thinner_on_a_disc_means_its_thickness", "pass": true},
+    {"name": "C7_15_the_legs_means_all_three_and_thicker_means_their_radius", "pass": true},
+    {"name": "C7_16_one_leg_can_be_addressed_alone", "pass": false},
+    {"name": "C7_17_remove_the_foot_ring_removes_it", "pass": true},
+    {"name": "C7_18_and_it_can_come_back", "pass": true},
+    {"name": "C7_19_rename_the_seat_to_top", "pass": true},
+    {"name": "C7_20_hide_is_a_view_instruction_that_changes_nothing", "pass": true},
+    {"name": "C7_21_show_only_isolates", "pass": true},
+    {"name": "C7_22_show_everything_clears_the_view", "pass": true},
+    {"name": "C7_23_move_up_by_5_cm_raises_it_5_cm", "pass": true},
+    {"name": "C7_24_refusals_changed_nothing", "pass": true}
+  ],
+  "detection_controls": [
+    {"name": "F7C_1_a_part_that_is_not_there_is_named_not_guessed", "went_red_as_expected": true},
+    {"name": "F7C_2_an_instruction_with_no_change_asks_what_to_change", "went_red_as_expected": true},
+    {"name": "F7C_3_a_height_no_stool_can_have_is_refused_with_the_limits_own_words", "went_red_as_expected": true},
+    {"name": "F7C_4_an_unknown_verb_is_named_as_not_understood", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 24, "pass": 23, "fail": 1, "controls": 4, "red_as_expected": 4, "detection_failures": 0}
+}

@@ -1,0 +1,42 @@
+{
+    "run_utc":  "2026-09-07T03:16:29.0970413Z",
+    "components":  [
+                       {
+                           "component":  "json.hpp",
+                           "kind":  "vendored source",
+                           "version":  "3.12.0",
+                           "path":  "third_party/json.hpp",
+                           "bytes":  953436,
+                           "licence_file":  "nlohmann-json-MIT.txt",
+                           "licence":  "MIT"
+                       },
+                       {
+                           "component":  "w64devkit toolchain",
+                           "kind":  "build tool, repo-resident",
+                           "version":  "2.9.0",
+                           "path":  "D:\\personal project\\NEXA-4\\only_for_testing\\future_testing\\tools\\w64devkit",
+                           "compiler":  "g++.exe (GCC) 16.1.0",
+                           "cmake":  "cmake version 4.4.0",
+                           "ninja":  "1.13.2",
+                           "licence_file":  "COPYING.MinGW-w64-runtime.txt",
+                           "licence":  "included with the toolchain"
+                       },
+                       {
+                           "component":  "Unreal Engine",
+                           "kind":  "engine, installed separately and not redistributed here",
+                           "version":  "5.8.2",
+                           "path":  "E:\\dekstop application\\software\\UE_5.8",
+                           "licence_file":  "",
+                           "licence":  "Unreal Engine EULA, accepted at installation"
+                       }
+                   ],
+    "problems":  [
+
+                 ],
+    "summary":  {
+                    "components":  3,
+                    "vendored":  1,
+                    "missing_licences":  0,
+                    "problems":  0
+                }
+}

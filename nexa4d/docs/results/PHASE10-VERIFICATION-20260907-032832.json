@@ -1,0 +1,73 @@
+{
+    "run_utc":  "2026-09-07T03:28:32.8836565Z",
+    "checkpoints":  {
+                        "CP1_search_finds_the_right_part_and_invents_nothing":  {
+                                                                                    "pass":  true,
+                                                                                    "evidence":  "exact names rank first, partial and kind matches follow, case and spacing are ignored, a query matching nothing returns nothing, and the app asks the core rather than searching for itself"
+                                                                                },
+                        "CP2_explode_to_inventory_is_a_view_and_groups_the_parts":  {
+                                                                                        "pass":  true,
+                                                                                        "evidence":  "the inventory accounts for every part grouped by kind; exploding moves the actors on screen, leaves the world content hash untouched, and collapsing puts them back"
+                                                                                    },
+                        "CP3_part_inspection_is_simple_by_default":  {
+                                                                         "pass":  true,
+                                                                         "evidence":  "the plain answer names the part, its material, what holds it, what moves and what it is joined to, and contains no identifier, path or type"
+                                                                     },
+                        "CP4_advanced_technical_descent_only_when_requested":  {
+                                                                                   "pass":  true,
+                                                                                   "evidence":  "asking for technical detail adds identifiers, component properties, behaviour parameters, limits and dependency rules, and still opens with the plain answer"
+                                                                               },
+                        "CP5_timeline_scrubbing_is_reversible_and_harmless":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "two instants read differently, returning to an instant reads identically, and the world content hash is unchanged throughout"
+                                                                              },
+                        "CP6_conversational_edit_history":  {
+                                                                "pass":  true,
+                                                                "evidence":  "instructions are kept in order with what the system said it would do, view changes are distinguished from world changes, undo and redo move the cursor and mark entries, and a new instruction after undoing discards what was undone"
+                                                            },
+                        "CP7_progressive_creation_indicators":  {
+                                                                    "pass":  true,
+                                                                    "evidence":  "progress reads as a sentence, carries a fraction for a bar, says when it is finished, shows no false progress when there is no work, and in the app reports building while jobs are pending and finished afterwards"
+                                                                },
+                        "CP8_smooth_camera_and_transitions":  {
+                                                                  "pass":  true,
+                                                                  "evidence":  "a camera move eases rather than teleporting, arrives at exactly where it was sent, and smoothing can be switched off for an instant move"
+                                                              },
+                        "CP9_ordinary_words_are_refused_honestly_while_no_model_is_configured":  {
+                                                                                                     "pass":  true,
+                                                                                                     "evidence":  "a sentence in ordinary words is not pretended to be understood: the app says no language model is configured, changes nothing, and still remembers what was asked. A structured instruction is carried out, takes effect, and undoes exactly"
+                                                                                                 },
+                        "CP10_dependency_direction_still_one_way":  {
+                                                                        "pass":  true,
+                                                                        "evidence":  "dependency check: files=62 violations=0"
+                                                                    },
+                        "CP11_the_interface_is_good_enough_to_ship":  {
+                                                                          "pass":  false,
+                                                                          "hold":  true,
+                                                                          "owner_input_required":  "owner judgement. Whether the interface is minimal, legible and pleasant is not a mechanical question. The controls, wording and layout are in place and proven to work; only a person can say whether it feels like a premium product."
+                                                                      }
+                    },
+    "failures":  [
+
+                 ],
+    "holds":  [
+                  "CP11_the_interface_is_good_enough_to_ship"
+              ],
+    "engine_suite":  {
+                         "succeeded":  14,
+                         "failed":  0
+                     },
+    "suite":  {
+                  "ctest_exit":  0,
+                  "experience":  {
+                                     "checks":  31,
+                                     "pass":  31,
+                                     "fail":  0,
+                                     "controls":  5,
+                                     "detection_failures":  0
+                                 },
+                  "engine_clean":  true,
+                  "all_pass":  true
+              },
+    "verdict":  "PHASE 10 CORE PASS - OWNER JUDGEMENT HOLD"
+}

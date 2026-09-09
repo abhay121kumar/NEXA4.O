@@ -1,0 +1,11 @@
+﻿PASS CP1_first_preview_within_the_workload_limit
+PASS CP2_refinement_preserves_entity_identity
+PASS CP3_user_edits_during_generation_are_not_overwritten
+PASS CP4_a_failed_provider_does_not_destroy_completed_work
+PASS CP5_synthesis_can_be_resumed
+PASS CP6_all_nine_stages_exist_and_run_in_order
+PASS CP7_the_new_transaction_operation_is_covered
+PASS CP8_dependency_direction_still_one_way
+PASS CP9_synthesis_does_not_depend_on_the_runtime
+VERDICT: PHASE 6 PASS
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE6-VERIFICATION-20260907-021633.json

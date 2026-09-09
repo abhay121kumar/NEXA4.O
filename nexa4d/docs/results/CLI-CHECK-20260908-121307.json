@@ -1,0 +1,153 @@
+{
+    "schema":  "nexa.cli-check.v1",
+    "run_utc":  "2026-09-08T12:13:08.0493530Z",
+    "executable":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\release\\bin\\nexa.exe",
+    "checks":  [
+                   {
+                       "name":  "a sentence makes a thing",
+                       "said":  "create Make me a simple three-legged wooden stool about 45 cm high. D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "You asked for: stool.\r\nWhat it is for: to have a stool as described.\r\nHow big: about 45 cm high.\r\nParts I will include: leg.\r\nDescribed as: simple.\r\nMade of: wood.\r\nHow many: 3 legs.\r\nI assumed: you did not say the seat width, so I used 32 cm.\r\nI assumed: you did not say the seat thickness, so I used 3 cm.\r\nMade 6 parts. Saved to D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json"
+                   },
+                   {
+                       "name":  "it can be looked at",
+                       "said":  "inspect D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "3 x furniture.part.leg\r\n1 x furniture.part.foot_ring\r\n1 x furniture.part.seat\r\n1 x furniture.stool\r\n\r\nstool\r\n  seat\r\n  leg 1\r\n  leg 2\r\n  leg 3\r\n  foot ring"
+                   },
+                   {
+                       "name":  "a part can be looked at on its own",
+                       "said":  "inspect D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json seat",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "This is the seat.\r\nIt is part of the stool.\r\nShape: cylinder, radius 0.16 m, height 0.03 m.\r\nMaterial: wood.\r\nIts assembly_z_m is 0.\r\nIt is connected to 3 other parts."
+                   },
+                   {
+                       "name":  "it can be played",
+                       "said":  "play D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "parts laid out (at 0.000000 s)\r\n  seat: assembly_z_m=0.300000\r\n  leg 1: assembly_x_m=0.000000 assembly_y_m=0.220000\r\n  leg 2: assembly_x_m=-0.190526 assembly_y_m=-0.110000\r\n  leg 3: assembly_x_m=0.190526 assembly_y_m=-0.110000\r\n  foot ring: assembly_z_m=-0.120000\r\nlegs fitted (at 2.500000 s)\r\n  seat: assembly_z_m=0.300000\r\n  leg 1: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 2: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 3: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  foot ring: assembly_z_m=-0.120000\r\nseat fitted (at 4.500000 s)\r\n  seat: assembly_z_m=0.000000\r\n  leg 1: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 2: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 3: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  foot ring: assembly_z_m=0.000000\r\nfinished (at 6.000000 s)\r\n  seat: assembly_z_m=0.000000\r\n  leg 1: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 2: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  leg 3: assembly_x_m=0.000000 assembly_y_m=0.000000\r\n  foot ring: assembly_z_m=0.000000"
+                   },
+                   {
+                       "name":  "ordinary words change it and name the consequences",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json make it taller",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "The height of stool: 45 cm to 54 cm.\r\nThis also changes: seat height off the floor to 52.5 cm, leg 1 length to 51.5 cm, leg 1 height off the floor to 25.5 cm, leg 1 position to 0, leg 1 position to 15.08 cm, leg 2 length to 51.5 cm, leg 2 height off the floor to 25.5 cm, leg 2 position to -13.06 cm, leg 2 position to -7.54 cm, leg 3 length to 51.5 cm, leg 3 height off the floor to 25.5 cm, leg 3 position to 13.06 cm, leg 3 position to -7.54 cm, foot ring width to 16.56 cm.\r\nDone. Saved to D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json"
+                   },
+                   {
+                       "name":  "a part can be changed on its own",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json make the seat wider",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "The width of seat: 32 cm to 38.4 cm.\r\nDone. Saved to D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json"
+                   },
+                   {
+                       "name":  "a question is answered, not treated as a change",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json what is it made of?",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "stool is made of wood."
+                   },
+                   {
+                       "name":  "how tall it is, in ordinary units",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json how tall is it?",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "The height of stool is 54 cm."
+                   },
+                   {
+                       "name":  "a change can be taken back",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json undo that",
+                       "exit":  0,
+                       "wanted_exit":  0,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "Taken back. 6 parts."
+                   },
+                   {
+                       "name":  "an impossible size is refused in the limits own words",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json make it 5 m tall",
+                       "exit":  2,
+                       "wanted_exit":  2,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "I did not do that: a stool this height would not be a stool."
+                   },
+                   {
+                       "name":  "a part that is not there is named",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json make the cushion wider",
+                       "exit":  2,
+                       "wanted_exit":  2,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "nothing here is called \"cushion\""
+                   },
+                   {
+                       "name":  "a thing it cannot make is refused by name",
+                       "said":  "create Make me a bicycle wheel that spins. D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\wheel.json",
+                       "exit":  2,
+                       "wanted_exit":  2,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "nothing here knows how to make a bicycle wheel yet."
+                   },
+                   {
+                       "name":  "a word it does not know is named",
+                       "said":  "modify D:\\personal project\\NEXA-4\\nexa4d\\builds\\tmp\\cli-check\\thing.json frobnicate the seat",
+                       "exit":  2,
+                       "wanted_exit":  2,
+                       "missing_words":  [
+
+                                         ],
+                       "pass":  true,
+                       "output":  "I do not know the word \"frobnicate\" as something to do."
+                   }
+               ],
+    "passed":  13,
+    "total":  13,
+    "verdict":  "PASS"
+}

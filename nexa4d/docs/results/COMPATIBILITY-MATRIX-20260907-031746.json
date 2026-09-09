@@ -1,0 +1,139 @@
+{
+    "schema":  "nexa.compatibility-matrix.v1",
+    "run_utc":  "2026-09-07T03:17:48.2407608Z",
+    "note":  "One row: the configuration this software has actually been run and gated on. Nothing here is a claim about untested hardware.",
+    "configurations":  [
+                           {
+                               "role":  "development and verification machine, also the contract minimum profile",
+                               "os":  "Microsoft Windows 11 Pro",
+                               "os_build":  "26200",
+                               "cpu":  "13th Gen Intel(R) Core(TM) i7-1355U",
+                               "cores":  10,
+                               "threads":  12,
+                               "ram_gb":  15.7,
+                               "gpus":  [
+                                            {
+                                                "name":  "Intel(R) UHD Graphics",
+                                                "driver":  "32.0.101.7085",
+                                                "memory_mb":  2048
+                                            }
+                                        ],
+                               "engine":  "5.8.2",
+                               "compiler":  "g++.exe (GCC) 16.1.0",
+                               "renderer":  "Direct3D 12, shader model 5 feature level",
+                               "gates":  {
+                                             "PF0":  {
+                                                         "verdict":  "PF-0 PASS",
+                                                         "source":  "PF0-VERIFICATION-20260906-175532.json",
+                                                         "run_utc":  "2026-09-06T17:55:32.8621194Z"
+                                                     },
+                                             "PHASE1A":  {
+                                                             "verdict":  "PHASE 1A PASS",
+                                                             "source":  "PHASE1A-VERIFICATION-20260906-181640.json",
+                                                             "run_utc":  "2026-09-06T18:16:40.5578096Z"
+                                                         },
+                                             "PHASE2":  {
+                                                            "verdict":  "PHASE 2 PASS",
+                                                            "source":  "PHASE2-VERIFICATION-20260907-022550.json",
+                                                            "run_utc":  "2026-09-07T02:25:50.9207999Z"
+                                                        },
+                                             "PHASE3":  {
+                                                            "verdict":  "PHASE 3 PASS",
+                                                            "source":  "PHASE3-VERIFICATION-20260907-030911.json",
+                                                            "run_utc":  "2026-09-07T03:09:11.4771255Z"
+                                                        },
+                                             "PHASE4":  {
+                                                            "verdict":  "PHASE 4 CORE PASS - LIVE MODEL HOLD",
+                                                            "source":  "PHASE4-VERIFICATION-20260907-020213.json",
+                                                            "run_utc":  "2026-09-07T02:02:13.6600309Z"
+                                                        },
+                                             "PHASE5":  {
+                                                            "verdict":  "PHASE 5 PASS",
+                                                            "source":  "PHASE5-VERIFICATION-20260907-020214.json",
+                                                            "run_utc":  "2026-09-07T02:02:14.5350235Z"
+                                                        },
+                                             "PHASE6":  {
+                                                            "verdict":  "PHASE 6 PASS",
+                                                            "source":  "PHASE6-VERIFICATION-20260907-025325.json",
+                                                            "run_utc":  "2026-09-07T02:53:25.3422794Z"
+                                                        },
+                                             "PHASE7":  {
+                                                            "verdict":  "PHASE 7 PASS",
+                                                            "source":  "PHASE7-VERIFICATION-20260907-025337.json",
+                                                            "run_utc":  "2026-09-07T02:53:37.0292680Z"
+                                                        },
+                                             "PHASE8":  {
+                                                            "verdict":  "PHASE 8 PASS",
+                                                            "source":  "PHASE8-VERIFICATION-20260907-025349.json",
+                                                            "run_utc":  "2026-09-07T02:53:49.6736823Z"
+                                                        },
+                                             "PHASE9":  {
+                                                            "verdict":  "PHASE 9 CORE PASS - LIVE MODEL HOLD",
+                                                            "source":  "PHASE9-VERIFICATION-20260907-025237.json",
+                                                            "run_utc":  "2026-09-07T02:52:37.3635666Z"
+                                                        },
+                                             "PHASE10":  {
+                                                             "verdict":  "PHASE 10 CORE PASS - OWNER JUDGEMENT HOLD",
+                                                             "source":  "PHASE10-VERIFICATION-20260907-031004.json",
+                                                             "run_utc":  "2026-09-07T03:10:04.5394970Z"
+                                                         }
+                                         },
+                               "frame_performance":  [
+                                                         {
+                                                             "world":  "aircraft-assembly",
+                                                             "frame_ms_p95":  27.067,
+                                                             "frame_ms_max":  34.790,
+                                                             "actors":  5006
+                                                         },
+                                                         {
+                                                             "world":  "anatomy",
+                                                             "frame_ms_p95":  25.807,
+                                                             "frame_ms_max":  32.047,
+                                                             "actors":  5006
+                                                         },
+                                                         {
+                                                             "world":  "engine-mechanism",
+                                                             "frame_ms_p95":  27.766,
+                                                             "frame_ms_max":  36.945,
+                                                             "actors":  5008
+                                                         },
+                                                         {
+                                                             "world":  "furniture",
+                                                             "frame_ms_p95":  29.786,
+                                                             "frame_ms_max":  38.260,
+                                                             "actors":  5005
+                                                         },
+                                                         {
+                                                             "world":  "home-building",
+                                                             "frame_ms_p95":  31.036,
+                                                             "frame_ms_max":  41.467,
+                                                             "actors":  5007
+                                                         },
+                                                         {
+                                                             "world":  "school",
+                                                             "frame_ms_p95":  25.775,
+                                                             "frame_ms_max":  30.703,
+                                                             "actors":  5007
+                                                         },
+                                                         {
+                                                             "world":  "stadium",
+                                                             "frame_ms_p95":  26.340,
+                                                             "frame_ms_max":  33.418,
+                                                             "actors":  5006
+                                                         },
+                                                         {
+                                                             "world":  "vehicle",
+                                                             "frame_ms_p95":  27.294,
+                                                             "frame_ms_max":  31.699,
+                                                             "actors":  5008
+                                                         }
+                                                     ]
+                           }
+                       ],
+    "untested":  [
+                     "discrete GPUs of any kind",
+                     "any Windows build other than the one above",
+                     "Linux and macOS: the core is portable C++20 but has never been built or run there",
+                     "any Unreal Engine version other than the one above"
+                 ]
+}

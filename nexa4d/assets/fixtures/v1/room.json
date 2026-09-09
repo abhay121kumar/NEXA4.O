@@ -1,0 +1,616 @@
+{
+ "behaviours": [
+  {
+   "enabled": true,
+   "id": 18,
+   "params": {
+    "max_deg": 90.0,
+    "min_deg": 0.0,
+    "period_s": 6.0
+   },
+   "state_var": "open_deg",
+   "target": 15,
+   "type": "Hinge"
+  }
+ ],
+ "entities": [
+  {
+   "category": "architecture",
+   "children": [
+    2,
+    3,
+    5,
+    7,
+    9
+   ],
+   "geometry": {
+    "dims": {},
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "None"
+   },
+   "id": 1,
+   "material": {
+    "b": 0.8,
+    "density_kg_m3": 0.0,
+    "g": 0.8,
+    "metallic": 0.0,
+    "name": "",
+    "r": 0.8,
+    "roughness": 0.5
+   },
+   "name": "room",
+   "parent": 0,
+   "state": {
+    "occupancy": {
+     "t": "int",
+     "v": 0
+    }
+   },
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 4.0,
+     "y": 5.0,
+     "z": 0.1
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 2,
+   "material": {
+    "b": 0.68,
+    "density_kg_m3": 2400.0,
+    "g": 0.7,
+    "metallic": 0.0,
+    "name": "concrete",
+    "r": 0.7,
+    "roughness": 0.5
+   },
+   "name": "floor",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [
+    19
+   ],
+   "geometry": {
+    "dims": {
+     "x": 4.0,
+     "y": 0.2,
+     "z": 2.7
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 3,
+   "material": {
+    "b": 0.88,
+    "density_kg_m3": 800.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "plaster",
+    "r": 0.9,
+    "roughness": 0.5
+   },
+   "name": "wall_north",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [
+    15
+   ],
+   "geometry": {
+    "dims": {
+     "x": 4.0,
+     "y": 0.2,
+     "z": 2.7
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 5,
+   "material": {
+    "b": 0.88,
+    "density_kg_m3": 800.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "plaster",
+    "r": 0.9,
+    "roughness": 0.5
+   },
+   "name": "wall_south",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 0.2,
+     "y": 5.0,
+     "z": 2.7
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 7,
+   "material": {
+    "b": 0.88,
+    "density_kg_m3": 800.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "plaster",
+    "r": 0.9,
+    "roughness": 0.5
+   },
+   "name": "wall_east",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 0.2,
+     "y": 5.0,
+     "z": 2.7
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 9,
+   "material": {
+    "b": 0.88,
+    "density_kg_m3": 800.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "plaster",
+    "r": 0.9,
+    "roughness": 0.5
+   },
+   "name": "wall_west",
+   "parent": 1,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 0.9,
+     "y": 0.05,
+     "z": 2.1
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 15,
+   "material": {
+    "b": 0.18,
+    "density_kg_m3": 750.0,
+    "g": 0.33,
+    "metallic": 0.0,
+    "name": "oak",
+    "r": 0.5,
+    "roughness": 0.5
+   },
+   "name": "door",
+   "parent": 5,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  },
+  {
+   "category": "architecture.part",
+   "children": [],
+   "geometry": {
+    "dims": {
+     "x": 1.2,
+     "y": 0.05,
+     "z": 1.0
+    },
+    "local": {
+     "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "rotation_deg": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     }
+    },
+    "ref": "",
+    "type": "Box"
+   },
+   "id": 19,
+   "material": {
+    "b": 1.0,
+    "density_kg_m3": 2500.0,
+    "g": 0.9,
+    "metallic": 0.0,
+    "name": "glass",
+    "r": 0.8,
+    "roughness": 0.5
+   },
+   "name": "window",
+   "parent": 3,
+   "state": {},
+   "tags": [],
+   "transform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   }
+  }
+ ],
+ "format": "nexa-world-v1",
+ "name": "sample-B",
+ "next_id": 21,
+ "relations": [
+  {
+   "attrs": {},
+   "from": 2,
+   "id": 4,
+   "to": 3,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 2,
+   "id": 6,
+   "to": 5,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 2,
+   "id": 8,
+   "to": 7,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 2,
+   "id": 10,
+   "to": 9,
+   "type": "Supports"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 11,
+   "to": 7,
+   "type": "Adjacent"
+  },
+  {
+   "attrs": {},
+   "from": 3,
+   "id": 12,
+   "to": 9,
+   "type": "Adjacent"
+  },
+  {
+   "attrs": {},
+   "from": 5,
+   "id": 13,
+   "to": 7,
+   "type": "Adjacent"
+  },
+  {
+   "attrs": {},
+   "from": 5,
+   "id": 14,
+   "to": 9,
+   "type": "Adjacent"
+  },
+  {
+   "attrs": {},
+   "from": 15,
+   "id": 16,
+   "to": 5,
+   "type": "AttachedTo"
+  },
+  {
+   "attrs": {
+    "axis": "z",
+    "joint": "hinge"
+   },
+   "from": 15,
+   "id": 17,
+   "to": 5,
+   "type": "ArticulatesAt"
+  },
+  {
+   "attrs": {},
+   "from": 19,
+   "id": 20,
+   "to": 3,
+   "type": "Inside"
+  }
+ ],
+ "timeline": {
+  "duration_s": 8.0,
+  "keys": [
+   {
+    "t": 1.0,
+    "target": 1,
+    "value": {
+     "t": "int",
+     "v": 2
+    },
+    "var": "occupancy"
+   }
+  ]
+ }
+}

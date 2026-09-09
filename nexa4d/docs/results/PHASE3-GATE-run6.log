@@ -1,0 +1,10 @@
+﻿PASS CP1_core_has_no_unreal_data
+PASS CP2_every_visible_part_maps_to_persistent_entity
+PASS CP3_timeline_movement_visibly_changes_the_world
+PASS CP4_renderer_restart_does_not_destroy_world_state
+PASS CP5_RT1_frame_p95_within_33ms_minimum_profile_real_render
+PASS CP6_RT3_no_projection_stall_over_100ms
+PASS CP7_progressive_replacement_completed_and_generation_integrated
+PASS CP8_build_and_tests_exit_clean
+VERDICT: PHASE 3 PASS
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE3-VERIFICATION-20260907-015544.json

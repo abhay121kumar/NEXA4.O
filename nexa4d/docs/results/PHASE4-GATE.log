@@ -1,0 +1,9 @@
+﻿PASS CP1_ordinary_language_becomes_typed_intent
+PASS CP2_paraphrases_compare_by_meaning_not_wording
+PASS CP3_invalid_structured_output_cannot_reach_the_world
+PASS CP4_assumptions_are_explained_in_ordinary_words
+PASS CP5_intent_layer_cannot_touch_the_world
+PASS CP6_dependency_direction_still_one_way
+HOLD CP7_a_real_language_model_produces_equivalent_intent_for_paraphrases -> language model credentials or a local model the owner approves. Until then only substituted models are exercised, so no claim is made about real model behaviour.
+VERDICT: PHASE 4 CORE PASS - LIVE MODEL HOLD
+results -> D:\personal project\NEXA-4\nexa4d\docs\results\PHASE4-VERIFICATION-20260907-020213.json

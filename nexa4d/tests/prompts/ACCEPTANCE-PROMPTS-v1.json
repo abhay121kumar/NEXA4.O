@@ -1,0 +1,64 @@
+{
+  "schema": "nexa.acceptance-prompts.v1",
+  "written_utc": "2026-09-07T07:30:00Z",
+  "note": "Written after the interpreter, the templates and the conversation layer were frozen. None of these sentences appears in any unit test. The 'expect' blocks are read by the scorer only, after the run; nothing in the pipeline ever sees them. A case whose thing the product cannot make yet expects an honest refusal that names it, and counts as unsupported, never as a pass.",
+  "cases": [
+    {
+      "id": "oak-four-legs",
+      "make": "Could you build me a little oak stool with four legs, around 60 centimetres tall?",
+      "expect": {"made": true, "head": "stool", "legs": 4, "seat_top_m": 0.60, "material": "oak", "ring": true},
+      "change": "raise it by 5 cm",
+      "expect_after": {"height_m": 0.65}
+    },
+    {
+      "id": "bar-stool",
+      "make": "I need a bar stool about 75 cm high.",
+      "expect": {"made": true, "head": "stool", "legs": 3, "seat_top_m": 0.75, "material": "wood", "ring": true},
+      "change": "make the seat wider",
+      "expect_after": {"seat_radius_m": 0.192}
+    },
+    {
+      "id": "low-square-steel",
+      "make": "Please make a steel stool 30 cm tall with a square seat.",
+      "expect": {"made": true, "head": "stool", "legs": 3, "seat_top_m": 0.30, "material": "steel", "ring": false, "seat_shape": "box"},
+      "change": "make the legs thicker",
+      "expect_after": {"leg_radius_m": 0.0216}
+    },
+    {
+      "id": "plain",
+      "make": "a wooden stool",
+      "expect": {"made": true, "head": "stool", "legs": 3, "seat_top_m": 0.45, "material": "wood", "ring": true},
+      "change": "make it 50 cm tall",
+      "expect_after": {"height_m": 0.50}
+    },
+    {
+      "id": "five-legs-mm",
+      "make": "Design a five-legged pine stool 500 mm high with a seat 35 cm across.",
+      "expect": {"made": true, "head": "stool", "legs": 5, "seat_top_m": 0.50, "material": "pine", "ring": true, "seat_radius_m": 0.175},
+      "change": "remove the foot ring",
+      "expect_after": {"parts": 7}
+    },
+    {
+      "id": "too-tall",
+      "make": "Make me a stool three metres high.",
+      "expect": {"made": true, "head": "stool", "seat_top_m": 1.10, "adjusted": true},
+      "change": "make it shorter",
+      "expect_after": {"height_m": 0.88}
+    },
+    {
+      "id": "chair-unsupported",
+      "make": "Make me a wooden chair with a high back.",
+      "expect": {"made": false, "refusal_names": "chair"}
+    },
+    {
+      "id": "table-unsupported",
+      "make": "Build a round dining table for six people.",
+      "expect": {"made": false, "refusal_names": "table"}
+    },
+    {
+      "id": "nonsense",
+      "make": "Frobnicate the blorp.",
+      "expect": {"made": false}
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+    "run_utc":  "2026-09-07T03:17:48.4993712Z",
+    "version":  "0.11.0",
+    "stage":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\release\\0.11.0",
+    "problems":  [
+
+                 ],
+    "staged_files":  25,
+    "development_artifacts":  [
+
+                              ],
+    "generated_outside_builds":  [
+
+                                 ],
+    "generated_exception":  "adapters/rendering/unreal/NexaStudio/ {Intermediate, Binaries, Saved, DerivedDataCache}: Unreal requires these beside its own project file; they are git-ignored and confined to the adapter subtree",
+    "clean_install_rehearsal":  {
+                                    "directory":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\release\\rehearsal-20260907-031748",
+                                    "world":  "piston_assembly.json",
+                                    "opened":  true,
+                                    "migrated":  true,
+                                    "detail":  "the sample world is nexa-world-v1 and is migrated forward on load, which the compatibility suite proves separately"
+                                },
+    "installer_hold":  "An installer, an updater and signed artifacts need a signing certificate and a distribution channel. Both are owner inputs. Nothing here is signed and no installer is produced.",
+    "summary":  {
+                    "staged_files":  25,
+                    "development_artifacts":  0,
+                    "generated_outside_builds":  0,
+                    "problems":  0
+                }
+}

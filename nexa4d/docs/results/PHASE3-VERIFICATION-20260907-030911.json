@@ -1,0 +1,42 @@
+{
+    "run_utc":  "2026-09-07T03:09:11.4771255Z",
+    "source_run":  "PHASE3-UE-RUN-20260907-030542.json",
+    "checkpoints":  {
+                        "CP1_core_has_no_unreal_data":  {
+                                                            "pass":  true,
+                                                            "evidence":  "dependency checker: dependency check: files=61 violations=0; in-engine P3_1 within 14 passing tests"
+                                                        },
+                        "CP2_every_visible_part_maps_to_persistent_entity":  {
+                                                                                 "pass":  true,
+                                                                                 "evidence":  "P3_2 bijection test in the 14/ headless suite"
+                                                                             },
+                        "CP3_timeline_movement_visibly_changes_the_world":  {
+                                                                                "pass":  true,
+                                                                                "evidence":  "P3_3 transforms differ; two distinct screenshots pass luminance, clipping, coverage and spatial-variation checks"
+                                                                            },
+                        "CP4_renderer_restart_does_not_destroy_world_state":  {
+                                                                                  "pass":  true,
+                                                                                  "evidence":  "P3_4 in-process rebuild; process restart loaded the clean autosave hash 103246430479947863"
+                                                                              },
+                        "CP5_RT1_frame_p95_within_33ms_minimum_profile_real_render":  {
+                                                                                          "pass":  true,
+                                                                                          "evidence":  "capture-1: frames=162 p50=16.732 p95=26.712 max=32.642 ms while 5,000 parts generated in the background"
+                                                                                      },
+                        "CP6_RT3_no_projection_stall_over_100ms":  {
+                                                                       "pass":  true,
+                                                                       "evidence":  "subsystem tick p95=19.657 max=24.761 ms"
+                                                                   },
+                        "CP7_progressive_replacement_completed_and_generation_integrated":  {
+                                                                                                "pass":  true,
+                                                                                                "evidence":  "entities_at_end=5015 actors_at_end=5014 coarse_at_end=0"
+                                                                                            },
+                        "CP8_build_and_tests_exit_clean":  {
+                                                               "pass":  true,
+                                                               "evidence":  "build_exit= tests_exit=0"
+                                                           }
+                    },
+    "failures":  [
+
+                 ],
+    "verdict":  "PHASE 3 PASS"
+}
