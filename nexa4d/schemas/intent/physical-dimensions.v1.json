@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa/physical-dimensions/v1",
+  "title": "Physical dimensions, materials and shapes (pass B3)",
+  "description": "What the model can suggest about the parts' sizes, materials and nearest primitive shapes, and what it could not decide. Asked last, after structure and motion, because a person can look at a hierarchy without sizes but not at sizes without a hierarchy. Every part id is enumerated (NEXA fills $defs.partId at run time). Sizes carry provenance, and a model may only ever say 'estimated' or 'unknown' - it has measured nothing. Bounded so the answer fits a small model's room.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dimensions", "materials", "shapes", "roles", "uncertainties"],
+  "properties": {
+    "dimensions": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "The sizes that fix the thing's proportions, in SI units, each labelled as an estimate.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part", "measure", "value", "unit", "provenance"],
+        "properties": {
+          "part": { "$ref": "#/$defs/partId" },
+          "measure": { "type": "string", "enum": ["length", "width", "height", "diameter", "radius", "thickness", "bore", "stroke", "pitch", "mass", "angle"] },
+          "value": { "type": "number" },
+          "unit": { "type": "string", "enum": ["m", "cm", "mm", "deg", "rad", "kg", "g"] },
+          "provenance": { "type": "string", "enum": ["estimated", "unknown"], "description": "A model has measured nothing, so these are the only two values it may use." }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part", "material"],
+        "properties": {
+          "part": { "$ref": "#/$defs/partId" },
+          "material": { "type": "string", "minLength": 1, "maxLength": 40 }
+        }
+      }
+    },
+    "shapes": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "The nearest primitive for each part, for the day geometry is built from this.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part", "shape"],
+        "properties": {
+          "part": { "$ref": "#/$defs/partId" },
+          "shape": { "type": "string", "enum": ["box", "cylinder", "sphere", "cone", "torus", "disc", "tube", "plate", "rod", "profile", "unknown"] }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What kind of thing each part is in the construction of the whole: structural_element (wall, slab, beam, frame, foundation, shaft), space (a room), level (a storey), surface (cladding, a floor finish), opening (door, window, hatch), circulation (staircase, corridor, ramp), equipment (fixtures, appliances, pipes, wiring), mechanism (a part that moves or drives), anatomical_structure, or unknown. One entry per part id (NEXA fills the keys at run time), so no part is left without a role; 'unknown' is the honest answer when the model cannot say.",
+      "required": ["<part id>"],
+      "properties": { "<part id>": { "$ref": "#/$defs/role" } }
+    },
+    "uncertainties": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "What the model could not decide about how the thing is put together. An empty list is the honest answer when nothing is in doubt.",
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    }
+  },
+  "$defs": {
+    "partId": { "type": "string", "enum": ["<part id>"] },
+    "role": { "type": "string", "enum": ["structural_element", "space", "level", "surface", "opening", "circulation", "equipment", "mechanism", "anatomical_structure", "unknown"] }
+  }
+}

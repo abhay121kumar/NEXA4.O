@@ -76,6 +76,7 @@ private:
 	TSharedRef<SWidget> BuildModeButtons();
 	TSharedRef<SWidget> BuildFooter();
 	TSharedRef<SWidget> BuildPartsDrawer();
+	TSharedRef<SWidget> BuildConceptCard();
 
 	// ---- shared pieces, so every surface in the interface is made the same way
 	TSharedRef<SWidget> Surface(TSharedRef<SWidget> Body, float Radius = 14.f);
@@ -128,12 +129,21 @@ private:
 	EVisibility FoundVisibility() const;
 	EVisibility TechnicalVisibility() const;
 	EVisibility TimelineVisibility() const;
+	EVisibility ConceptVisibility() const;
+	FText ConceptTitle() const;
+	FText ConceptVerdict() const;
+	void RefreshConcept();
 
 	TWeakObjectPtr<UNexaProjectionSubsystem> Subsystem;
 	TWeakObjectPtr<ANexaCameraPawn> Camera;
 
 	TArray<TSharedPtr<FNexaHierarchyRow>> Rows;
 	TArray<TSharedPtr<FNexaListRow>> Found, Kinds, History;
+	TArray<TSharedPtr<FNexaHierarchyRow>> ConceptRows;   // the validated hierarchy, as a tree
+	TArray<TSharedPtr<FNexaListRow>> ConceptNotes;         // connections, cycle, sizes, unknowns
+	TSharedPtr<SListView<TSharedPtr<FNexaHierarchyRow>>> ConceptList;
+	TSharedPtr<SListView<TSharedPtr<FNexaListRow>>> ConceptNoteList;
+	int32 ConceptShownForParts = -1;
 	TSharedPtr<SListView<TSharedPtr<FNexaHierarchyRow>>> List;
 	TSharedPtr<SListView<TSharedPtr<FNexaListRow>>> FoundList, KindList, HistoryList;
 	TSharedPtr<SEditableTextBox> SearchBox, InstructionBox;

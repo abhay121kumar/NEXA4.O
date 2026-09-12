@@ -1,6 +1,6 @@
 # External observation note — ScanPlan (LiDAR semantic segmentation) and OpenAI GPT-6 Astra
 
-**Recorded:** 5 September 2026 (Parts 1–3); **Part 4 added 6 September 2026**
+**Recorded:** 5 September 2026 (Parts 1–3); **Part 4 added 6 September 2026**; Part 5 (6 Sep), Part 6 Track4World (7 Sep), Part 7 Xenova fruit-fly simulation (10 Sep 2026)
 **Trigger:** owner supplied screenshots of a LinkedIn post by a Scanplan BV co-founder
 announcing an updated indoor LiDAR semantic-segmentation model, and asked for a
 learning read against the NEXA vision; owner separately asked for the OpenAI Astra
@@ -692,3 +692,293 @@ no competitor owns the accountable middle and does not prove any moat or market 
 - Licence: <https://github.com/TencentARC/Track4World/blob/master/LICENSE.txt>
 - Training-code availability question:
   <https://github.com/TencentARC/Track4World/issues/7>
+
+---
+
+## Part 7 - Xenova "Fruit Fly Simulation / Neural Canvas" observation (added 2026-09-10)
+
+### Status and scope
+
+The owner supplied thirteen screenshots (Edge browser, 10 September 2026,
+10:25:49 to 10:47:11 IST) of a Hugging Face Space found via LinkedIn:
+`huggingface.co/spaces/Xenova/fruit-fly-simulation`. The owner asked for a learning
+read: what this wave of AI-built demos does well, where it is a template rather than
+a reliable product, and what that means for the value of NEXA. This section is a
+`Q11` external-capability observation only. It amends no charter, approves no
+dependency, adds no interface, and changes no R0-R8 verdict. The Part 5 boundary
+governs every sentence below.
+
+Evidence classes, kept distinct as in Part 6:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `SOURCE_READ`: read in the Space's public source or manifest on 10 Sep 2026;
+- `AUTHOR_ASSERTED`: stated in the Space README or by the author;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by the dataset publisher or cited paper;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### What was observed, screenshot by screenshot (`SCREENSHOT_OBSERVED`)
+
+| # | Time | Left pane (01 Paint the brain) | Right pane (02 Watch the response) | Notes |
+|---|---|---|---|---|
+| 1 | 10:25:49 | Landing card "Neural Canvas": "Load the neural weights and prepare the scene to start painting." "166,700 neurons · 76 MB neural weights". Button "Download & start". Footer: "Runs locally in your browser. Downloaded weights are cached for next time." | - | Single card, no scene yet |
+| 2 | 10:42:30 | Selector "Brain"; hint "Paint neurons. Release to stimulate."; pale-blue point cloud, L / R labels; legend Resting / Stimulated / Firing | "At rest" (grey dot); Pause, Reset; camera Side / Top / Follow; fly side view; caption "Drosophila melanogaster"; scale bar "1 mm" | About 17 minutes between "Download & start" and a running scene; cause not established |
+| 3 | 10:42:58 | "426 neurons selected"; purple brush ring; small purple (stimulated) patch; tooltip "KCg-m · Right / acetylcholine / Dataset ID 80083" | "At rest"; button reads "Resume" (paused) | Tooltip = type · side · transmitter · dataset id |
+| 4 | 10:43:23 | "29,685 neurons selected"; wide yellow (firing) spread across both hemispheres; tooltip "Tm1 · Right / acetylcholine / Dataset ID 50097" | "Walking backward" (green dot) | Tm1 is an optic-lobe type; brush selects by screen radius, not by circuit |
+| 5 | 10:43:35 | 29,685 selected; firing continues | "Turning left"; fly seen from a different angle | Camera appears to have changed |
+| 6 | 10:43:53 | 29,685 selected; yellow firing dots still visible | "At rest"; fly facing left, wings folded | **Label says rest while brain is visibly firing** |
+| 7 | 10:44:14 | "45,904 neurons selected"; dense firing | "Walking backward"; front-left view | |
+| 8 | 10:45:36 | Selector now "Brain + nerve cord"; "52,564 neurons selected"; two blobs (brain above, nerve cord below); firing concentrated in dorsal brain | "At rest"; Top camera; small cyan mark under the fly | Scope selector changes what is drawn and paintable |
+| 9 | 10:45:56 | "1,24,486 neurons selected"; whole CNS lavender (stimulated); tooltip "IN07B090 · Right / acetylcholine / Dataset ID 811330" | "Taking off"; top view, wings spread; cyan mark | Digit grouping is Indian locale (1,24,486) |
+| 10 | 10:46:07 | 1,24,486 selected; light firing | "Escape flight"; fly airborne, wings blurred, detached shadow, cyan trajectory line | |
+| 11 | 10:46:20 | same | "Escape flight"; side view airborne | |
+| 12 | 10:46:35 | same; firing renewed in dorsal brain | "Landing"; cyan arc drawn from upper left to the fly | Trajectory is drawn as history |
+| 13 | 10:47:11 | same; yellow firing dots persist | "At rest"; fly landed at an odd heading; trajectory line runs off the top-left of the pane | Again: rest label with visible firing |
+
+Also visible in every framed screenshot: the Space badge "Running", 45 likes, the
+step numbers 01 / 02, and the header "Watch the response". Nothing on the product
+surface states what the behaviour label is computed from, that the body has no
+physics, or that the neural model was validated on a different dataset.
+
+### What the source says (`SOURCE_READ`, 10 Sep 2026)
+
+The Space is a 167 MB static Vite site (7 commits, one contributor, last commit
+"Update README.md" about 3 days before capture, i.e. roughly four days after the
+dataset release). The relevant mechanics:
+
+- **Data.** `public/data/manifest.json` names **MaleCNS v1.0**: 166,700 neurons,
+  25,582,938 directed edges, 124,177,617 synapses, selection rule "all annotation rows
+  with non-null superclass; induced graph with no edge threshold", 44,877 annotation
+  rows excluded. Three upstream files are listed with SHA-256 (annotations 14.48 MB,
+  neurotransmitters 43.28 MB, connectome weights 1.05 GB). The shipped arrays are CSR
+  offsets (373 KB), sources (13 gz parts, ~67 MB) and counts (13 gz parts, ~16 MB),
+  every part with a SHA-256 that the loader checks. Per-neuron metadata columns:
+  bodyId, type, superclass, side, consensusNT, fastSign, soma location.
+- **"Neural weights" are synapse counts.** The kernel `propagate-sparse.wgsl` adds
+  `count x sign` to the target's current, where sign comes from the source neuron's
+  predicted neurotransmitter. No learned parameters exist. The marketing noun on the
+  landing card renames a connectivity table.
+- **Neuron model.** Leaky integrate-and-fire with fixed constants: rest -52 mV,
+  threshold -45 mV, membrane tau 20 ms, refractory 22 ms, dt 0.1 ms, synaptic scale
+  0.275, spontaneous-firing probability 1e-4, Poisson external drive weight 68.75.
+  These are the Shiu et al. 2024 parameters, applied unchanged to a different animal
+  and dataset (see README admission below).
+- **Painting.** `brain-view.js` projects soma coordinates to 2D (brain view rotated
+  25 degrees, depth-filtered; nerve-cord view unrotated) and selects every neuron
+  inside a screen-space circle. Selection is geometric, not anatomical. A paint pulse
+  injects strength 180 for 80 ms then decays (tau 180 ms) over 1 s.
+- **Behaviour readout is eight cell types.** `stimulus.js/populations()` builds six
+  channels from descending-neuron types only: walk = DNp09, DNg100, DNg97 (per side);
+  turn = DNa02, DNa11, DNg13 (per side); reverse = MDN; escape = DNp01. Presets
+  stimulate LC9 (walk), LC9 + DNa02 (turn) and LC4 (escape input). Every other
+  painted neuron changes the picture but cannot change the label.
+- **The label is a hand-tuned state machine.** `controller.js` smooths the six rates
+  (tau 0.08 s), then: ground speed `8*tanh(walk/30) - 4*tanh(reverse/90)`, yaw
+  `3.8*tanh(turn/45)`; escape when the escape channel exceeds 100 (armed below 45,
+  with cooldown); "Taking off" is simply escape age < 0.08 s, then "Escape flight",
+  landing after 0.35 s of quiet or forced at 0.9 s. "Walking backward" when reverse
+  exceeds walking by 5; "Turning" when |yaw| > 0.3; otherwise "At rest" when
+  |velocity| <= 0.15. This explains screenshots 6 and 13: the network is firing, but
+  no descending channel crosses its threshold, so the surface says rest.
+- **Body.** `gait.js` is a hand-written tripod gait (duty 0.65, phase offset 0.5,
+  fixed lift). Flight, wing opening, pitch and bank are eased constants. No physics
+  engine, no contact, no muscles, no aerodynamics, and body state never re-enters the
+  network.
+- **Run-time cross-check (good).** `worker.js` computes the channel rates on the GPU
+  and again in plain JavaScript (`decodeCounts`) and raises an error if any channel
+  differs by more than 1e-3. A "JavaScript reference" backend is selectable.
+- **Stochasticity.** External drive is Poisson and spontaneous firing is random; no
+  seed is displayed. Whether two identical strokes reproduce is
+  `NOT_INDEPENDENTLY_VERIFIED`.
+- **Licences (recorded properly).** MIT (app), CC BY 4.0 (MaleCNS), Apache-2.0
+  (NeuroMechFly-derived body, kernels), OFL (Inter), ISC/MIT (Lucide).
+
+### What the author claims, and what primary sources support
+
+`AUTHOR_ASSERTED` (README): "a standalone fruit fly connectome demo: paint neurons,
+stimulate the network, and watch an articulated Three.js fly respond"; "movement is
+illustrative, not validated prediction"; "the original model's validation does not
+validate this transfer to MaleCNS or the demo's movements"; "there is no contact,
+muscle, or aerodynamic simulation, and body motion does not feed sensory signals
+back into the neural network"; "movement gains, activation thresholds, and foot
+trajectories are chosen for the demo". These admissions are accurate and match the
+source. They appear in the README only, not on the product surface the owner saw.
+
+`PRIMARY_SOURCE_SUPPORTED`: MaleCNS v1.0 was released 3 September 2026 by HHMI
+Janelia FlyEM with Google Research and Cambridge (over 166,000 neurons, about 125
+million synapses, brain + optic lobes + ventral nerve cord, male, CC BY). The Shiu et
+al. 2024 Nature model used the FlyWire female brain (139,255 neurons, ~50 M
+connections) and was validated against proboscis extension to sugar and antennal
+grooming; its authors state it ignores morphology, treats all excitatory or
+inhibitory neurons identically, and has no neuromodulation, learning or plasticity.
+The download page notes nuclear segmentation is not filtered for glia or noise and
+that neuropil compartments were transferred and manually refined.
+
+`NOT_INDEPENDENTLY_VERIFIED`: that "Walking backward", "Turning left" or "Escape
+flight" correspond to what a real fly would do under the painted stimulus; that
+any run is reproducible; that the 76 MB figure equals the shipped arrays (manifest
+sums to roughly 83 MB compressed); the reason for the 17-minute load gap; the
+claim that the demo was AI-built (the owner's LinkedIn framing; the README says
+nothing about how it was written).
+
+Sibling demos found in the same search, recorded for landscape only: `webgpu-fly`
+(Gunaydin; FlyWire brain + MANC cord, MuJoCo body, hand-written tripod gait, MIT)
+and `rf223x/fly-sim` (NeuroMechFly + MaleCNS 1.0). The genre appeared within a week
+of the dataset release.
+
+### Where the template stops being a product (the owner's question)
+
+The owner's reading is that AI now produces excellent templates and samples that are
+not reliable, well-processed, flexible or scalable products. This sample supports
+that reading in specific, nameable ways. Each is a mistake NEXA must not repeat, and
+each maps to an existing NEXA rule.
+
+1. **The surface claims more than the computation supports.** "Walking backward" is
+   asserted from eight descending cell types out of 166,700 neurons and a threshold
+   of 5. "At rest" is shown while the brain is visibly firing. The README knows this;
+   the screen does not say it. NEXA rule: disclosure lives at the point of claim
+   (R4 visible accountable middle; `STRUCTURAL_FALLBACK` labelling). A status word
+   must carry its basis or not be shown.
+2. **Borrowed validation.** The LIF constants were validated on a different animal
+   and dataset, then transferred without re-validation. NEXA rule: framework or
+   upstream tests are never product proof; validation is per configuration and per
+   run (memory `framework-tests-are-not-product-proof`; R8 held-out proof).
+3. **Hand-tuned thresholds hidden from the user.** escape > 100, turn > 15,
+   |yaw| > 0.3, |v| > 0.15, take-off < 0.08 s. Chosen "for the demo". NEXA rule:
+   every physical or decision gate carries a stated tolerance the user can see
+   (`KContactToleranceM`, rule 4(c) on the frozen ledger).
+4. **Renamed evidence.** "Neural weights" are synapse counts with a predicted sign.
+   NEXA rule: evidence types are named for what they are (observed / asserted /
+   inferred / predicted), never upgraded by vocabulary.
+5. **Geometric selection presented as anatomical action.** A screen circle over a 2D
+   projection selects Kenyon cells, optic-lobe Tm1 and nerve-cord interneurons at
+   once, and the label treats the result as a coherent stimulus. NEXA rule: a
+   pointed subject resolves to a named thing with a stated scope, and conflicts are
+   shown, not averaged (R2 pen falsification; `ISubjectCatalog`).
+6. **No feedback loop, yet a convincing animation.** Scripted flight over a
+   physics-free body reads as a simulated organism. NEXA rule: a plausible-looking
+   frame is not proof; the run record is (memory
+   `read-the-run-log-never-judge-a-package-by-a-picture`). Unreal remains
+   projection, never verifier.
+7. **Non-reproducible by default.** Random drive with no seed shown. NEXA rule:
+   deterministic rerun information and observed disagreement between runs are part
+   of the minimum record (Part 6 minimum record).
+8. **Locale-dependent output unaudited.** "1,24,486" appears because a browser
+   formatter follows the machine locale. Harmless here; in NEXA, any number the
+   verifier or the human reads must be formatted by NEXA, not by the environment.
+9. **Scope change without consequence disclosure.** Switching "Brain" to "Brain +
+   nerve cord" changes what exists, what is paintable and what can fire, with no
+   statement of what changed. NEXA rule: scope changes are recorded, versioned
+   events (accepted versions; append-only reconciliation).
+
+None of this is a criticism of the author, who documented every limitation in the
+README. It is a precise picture of the gap between a documented demo and an
+accountable product: the truth is present in the repository and absent from the
+experience.
+
+### What this demo does better than NEXA today (interaction candidates only)
+
+Recorded for a later, separately preregistered CP-T / R-series benchmark. None is
+architecture, none is authorised work.
+
+- **Data provenance is machine-checked.** Manifest with upstream SHA-256s, per-part
+  SHA-256s verified on load, selection rule and excluded-row count written down.
+  NEXA's evidence corpus should be no weaker; the R0 freeze work is in this spirit.
+- **Independent second computation at run time.** GPU result versus plain-JS
+  reference with a 1e-3 tolerance, and a user-selectable reference backend. This is
+  the same shape as `IIndependentCheck` (disjoint code path that must agree). NEXA
+  should make its independent check visible to the human the way this demo makes the
+  backend selectable.
+- **Explicit two-step surface: act, then observe.** "01 Paint the brain / 02 Watch
+  the response" with one live state word and a coloured dot. NEXA's loop has more
+  states (PURPOSE, REALITY, GAP, ROUTES, AUTHORITY, ACTION, VERIFY, RECONCILE) and
+  should be at least this legible.
+- **Per-item identity tooltip.** type · side · transmitter · dataset id, on hover, at
+  every one of 166,700 points. Identity provenance, same class as the FMA id in Part
+  4; still not accountable provenance (no state at time, evidence grade, authority).
+- **Live scope count.** "N neurons selected" updates as you paint. NEXA's equivalent
+  is the observed / asserted / inferred split, shown live.
+- **Real-world unit on screen.** A 1 mm scale bar under the fly. The stool surface
+  should show its units and tolerances the same way.
+- **History drawn as a trace.** The cyan trajectory is the only place the demo shows
+  what happened over time. NEXA's reconciliation history should be drawable like
+  this, and drillable.
+- **Camera presets Side / Top / Follow** are exactly R2a's view-control class.
+- **Local-first, cached, no server.** The whole thing runs in the browser after one
+  download. For NEXA this is a distribution lesson, not a stack decision.
+- **Licence stacking recorded per component.** MIT / CC BY 4.0 / Apache-2.0 / OFL,
+  each with its source URL.
+
+### Correct NEXA interpretation
+
+This is an **inspection-and-stimulation experience over a published reference
+dataset**, in the same family as Human Atlas (Part 4) and the Track4World demos
+(Part 6): polished projection, honest README, no purpose, no gap, no consequence,
+no authority, no reconciliation. It shows neither the NEXA relationship nor its
+absence from anyone's private process. It is not a NEXA proof and does not move H8.
+
+It is the clearest example so far of the specific failure the owner named: the
+artifact is *documented* as illustrative and *presented* as behaviour. The value NEXA
+offers is not a better fly or a better stool; it is that the surface never says more
+than the record supports, and that every status word can be opened to the evidence,
+tolerance, authority and history behind it.
+
+For R7 specifically: if a real observation provider is ever connected, this demo is
+a picture of what candidate observations look like (typed, sided, sourced, hashed)
+and of what must **not** happen next (promotion to a behaviour word by an unlabelled
+threshold). Candidate promotion and conflict adjudication stay outside the provider,
+as the R7 record already requires.
+
+### Minimum record if a future evaluation is separately approved
+
+Any future connectome-style or simulation-style observation trial must preserve at
+least the Part 6 minimum record, plus:
+
+- the exact readout definition (which items, which channels, which weights) and the
+  proportion of the world model it covers;
+- every threshold, gain and time constant that converts a measurement into a state
+  word, with its stated tolerance and origin (validated / chosen for demo);
+- the validation lineage of any borrowed model, dataset by dataset, and an explicit
+  statement of what was not re-validated;
+- the random seed or a determinism statement, and the observed run-to-run variance;
+- the surface text shown to the human, side by side with the record it is drawn from.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not download or integrate the Space, MaleCNS, the kernels or the body model into
+NEXA. Do not alter the stool proof to imitate a paint-and-respond surface. Record the
+nine template-to-product gaps above as review questions for the owner walkthroughs
+of R2, R4 and R8 (does any NEXA status word claim more than its record?), and the
+interaction candidates as CP-T benchmark inputs only. This observation is not a
+market census and proves no moat.
+
+### Cross-links
+
+- Part 4 (Human Atlas) and Part 5 (`Binding boundary after correction`) of this record
+- Part 6 (Track4World) minimum record
+- `nexa/docs/R0-R8-CORRECTED-ROADMAP-AND-STATUS-2026-09-05.md` (R2 falsified by a
+  hidden disagreement; R4 visible middle; R7 interface only; R8 not run)
+- `nexa/docs/CHECKPOINT-R7-OBSERVATION-PROVIDER-EXPECTED-v1.0.md`
+- `docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md`
+- `docs/research/purpose-to-reality/P2R-07-EVIDENCE-EVALUATION.md`
+
+### Primary sources checked (10 Sep 2026)
+
+- Space: <https://huggingface.co/spaces/Xenova/fruit-fly-simulation>
+- README: <https://huggingface.co/spaces/Xenova/fruit-fly-simulation/blob/main/README.md>
+- Source read: `src/stimulus.js`, `src/controller.js`, `src/brain.js`,
+  `src/brain-view.js`, `src/gait.js`, `src/worker.js`, `src/data-loader.js`,
+  `src/propagate-sparse.wgsl`, `public/data/manifest.json`, `index.html`
+- MaleCNS download and licence: <https://male-cns.janelia.org/download/>
+- Google Research announcement (3 Sep 2026):
+  <https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/>
+- HHMI / phys.org account of the release:
+  <https://phys.org/news/2026-09-connectome-pursuing-fly-brain-rewired.html>
+- Shiu et al. 2024, Nature, "A Drosophila computational brain model reveals
+  sensorimotor processing": <https://www.nature.com/articles/s41586-024-07763-9>;
+  PubMed <https://pubmed.ncbi.nlm.nih.gov/39358519/>; Berkeley News summary of
+  validation and stated limitations:
+  <https://news.berkeley.edu/2024/10/02/researchers-simulate-an-entire-fly-brain-on-a-laptop-is-a-human-brain-next/>
+- Sibling demos (landscape only): <https://webgpu-fly.pages.dev/>,
+  <https://huggingface.co/spaces/rf223x/fly-sim>

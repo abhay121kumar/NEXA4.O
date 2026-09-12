@@ -1,8 +1,20 @@
-// nexa::creation — the generic capability provider.
+// nexa::creation — the placeholder assembly provider.
 //
-// This is the provider that makes the product's central claim testable: it plans a chair, a classroom, an engine and
-// a skeleton with the same code, because it knows nothing about any of them. Everything it builds comes from the
-// intent's own words:
+// This provider has no knowledge of anything. It repeats the parts the sentence already named, laid out on a
+// deterministic grid at a placeholder size, and it must never be mistaken for creation.
+//
+// It was called GenericAssemblyProvider, and that name did real damage: a breadth proof registered it, drove eight
+// categories through it, and reported "8 of 8" - while the shipped application and the CLI registered only the
+// hand-written Stool template and could not make any of those eight. The name described the pipeline being
+// domain-neutral, which is true, and was read as the product being able to create, which is false. Everything a
+// person would call knowledge - what an engine is made of, how big a chair is, which parts move - comes from the
+// person's own sentence or from nowhere at all.
+//
+// It stays because a coarse structure is worth showing while real creation is being built, and because it is a
+// useful comparison baseline. It is not in the default registry, and its output may not count towards breadth,
+// creation quality, or any product acceptance gate.
+//
+// Everything it builds comes from the intent's own words:
 //
 //   requested_parts   -> one part each, under the requested thing
 //   relationships     -> a link, when both ends name parts that exist
@@ -33,10 +45,10 @@ using nexa::planning::PlanResult;
 using nexa::planning::PlannedEntity;
 using nexa::planning::PlannedRelation;
 
-class GenericAssemblyProvider final : public IPlanningProvider {
+class PlaceholderAssemblyProvider final : public IPlanningProvider {
  public:
   CapabilityDescriptor describe() const override {
-    return {"generic-assembly", "1",
+    return {"placeholder-assembly", "1",
             {"semantic-parts", "links", "named-states", "structured-motion", "progressive"},
             true, true};
   }

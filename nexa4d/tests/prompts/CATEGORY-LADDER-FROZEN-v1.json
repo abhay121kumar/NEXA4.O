@@ -1,0 +1,25 @@
+{
+  "schema": "nexa.physical-decomposition-prompts.v1",
+  "written_utc": "2026-09-12T14:30:00Z",
+  "note": "The owner's category ladder, one category at a time: home, then building, park, stool, car engine, car, bike, spacecraft. Each case is written and frozen here BEFORE the category is run through any model, and the `expects` block is for scoring only - never shown to the model. A category is done only when its prompt passes every applicable criterion through the final binary AND the understanding builds into a world through the generic graph synthesiser with one entity per part and the graph's hierarchy. No per-category code is allowed anywhere in the path.",
+  "cases": [
+    {
+      "id": "home",
+      "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+      "names_its_own_parts": ["home", "ground floor", "first floor"],
+      "frozen_utc": "2026-09-12T14:30:00Z",
+      "expects": {
+        "subject_head": "home",
+        "parts": ["ground floor|ground storey", "first floor|upper floor", "wall", "roof", "door", "window", "staircase|stairs|stair"],
+        "distinct": [["ground floor", "first floor"]],
+        "relations": [
+          { "from": "ground floor|ground storey", "type": "supports", "to": "first floor|upper floor" },
+          { "from": "door", "type": "attached_to", "to": "wall" }
+        ],
+        "hierarchy": true,
+        "must_not_be_flat": true,
+        "unsupported_stay_unsupported": true
+      }
+    }
+  ]
+}

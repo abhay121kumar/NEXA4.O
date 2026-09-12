@@ -1,0 +1,33 @@
+{
+  "schema": "nexa.physical-decomposition-prompts.v1",
+  "written_utc": "2026-09-12T17:40:00Z",
+  "supersedes": "CATEGORY-LADDER-FROZEN-v1.json",
+  "note": "v2 of the category ladder, written after the owner's review of the four home runs of 2026-09-12 and before any further run. v1 is kept as history; its 'ground floor supports first floor' requirement prescribed a relation a real building does not have (upper-floor loads travel through walls, columns or another structural system to the foundation). v2 asks for physical meaning instead: the floors are ordered vertically, the first floor's load reaches the foundation along a chain of 'supports' relations, a staircase connects the two floors, and door and window openings pass through walls. As before, `expects` is for scoring only and is never shown to the model; no per-category code is allowed anywhere in the path; a category is done only when its prompt passes every applicable criterion through the final binary AND builds into a recognisable coarse world.",
+  "cases": [
+    {
+      "id": "home",
+      "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+      "names_its_own_parts": ["home", "ground floor", "first floor"],
+      "frozen_utc": "2026-09-12T17:40:00Z",
+      "expects": {
+        "subject_head": "home",
+        "parts": ["foundation|footing", "ground floor|ground storey", "first floor|upper floor", "wall", "roof", "door", "window", "staircase|stairs|stair"],
+        "distinct": [["ground floor", "first floor"]],
+        "relations": [
+          { "from": "first floor|upper floor", "type": "above", "to": "ground floor|ground storey" },
+          { "from": "door", "type": "opens_through", "to": "wall" },
+          { "from": "window", "type": "opens_through", "to": "wall" }
+        ],
+        "load_path": [
+          { "from": "first floor|upper floor", "to": "foundation|footing" }
+        ],
+        "connects": [
+          { "part": "staircase|stairs|stair", "between": ["ground floor|ground storey", "first floor|upper floor"] }
+        ],
+        "hierarchy": true,
+        "must_not_be_flat": true,
+        "unsupported_stay_unsupported": true
+      }
+    }
+  ]
+}

@@ -17,6 +17,21 @@ class IStructuredTextModel {
  public:
   virtual ~IStructuredTextModel() = default;
   virtual ModelResponse completeJson(const std::string& instruction, const std::string& user_prompt) = 0;
+  // With a JSON schema the runtime is asked to constrain generation to it, so the text that comes back is valid
+  // against the schema or does not come back at all. Adapters that cannot constrain fall back to the plain call and
+  // leave validation to the caller, which must then treat the text as untrusted.
+  virtual ModelResponse completeJson(const std::string& instruction, const std::string& user_prompt,
+                                     const nexa::foundation::Json& schema) {
+    (void)schema;
+    return completeJson(instruction, user_prompt);
+  }
+  // How long the last call took and how many tokens it produced, for the progress a person is shown. Zero if unknown.
+  // How much the next answer may run to. A pass that needs 400 tokens must not be allowed 3000: at three tokens a
+  // second the difference is fourteen minutes of a person waiting for a document that ends up truncated anyway.
+  virtual void setMaxTokens(int) {}
+  virtual int maxTokens() const { return 0; }
+  virtual double lastSeconds() const { return 0.0; }
+  virtual int lastTokens() const { return 0; }
 };
 
 inline const std::string& intentInstruction() {

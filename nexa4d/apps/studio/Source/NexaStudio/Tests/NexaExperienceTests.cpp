@@ -250,6 +250,43 @@ bool FNexaSentenceChangesAThing::RunTest(const FString&)
 	return true;
 }
 
+// ---- added 2026-09-12: an understanding that comes back is built into a world of its own parts through the generic
+//      graph synthesiser, one entity per part and per system under the thing itself, and a second sentence changes one
+//      part of it. The fixture is a real 3B answer to the frozen home prompt (run 3, 16:37), kept as it came back: it
+//      fails four frozen criteria, and the point here is only that whatever was understood is what gets built.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaUnderstandingBuildsAWorld, "NexaStudio.Experience.P10_9_AnUnderstandingIsBuiltIntoAWorldOfItsParts", NexaXFlags)
+bool FNexaUnderstandingBuildsAWorld::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("tests/fixtures/knowledge/home-understanding-3b-20260912.json");
+	FString reply;
+	TestTrue(TEXT("the saved understanding is brought back"), P->LoadUnderstanding(Fixture, reply));
+	TestTrue(TEXT("the reply names the thing"), reply.Contains(TEXT("family home")));
+	int32 guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork() || P->GetKernel()->pendingJobs() > 0) && guard++ < 400) P->Tick(0.016f);
+	// the fixture: the thing, 3 systems, 9 parts
+	int32 parts = 0, systems = 0, roots = 0, partsDrawn = 0; uint64 Roof = 0;
+	for (const auto& Pair : P->GetKernel()->view().entities())
+	{
+		if (Pair.second.category == "understood.part") { ++parts; if (P->ActorFor(Pair.first)) ++partsDrawn; }
+		else if (Pair.second.category == "understood.system") ++systems;
+		else ++roots;
+		if (Pair.second.name == "roof") Roof = Pair.first;
+	}
+	TestEqual(TEXT("one entity per part"), parts, 9);
+	TestEqual(TEXT("one container per system"), systems, 3);
+	TestEqual(TEXT("and the thing itself"), roots, 1);
+	TestEqual(TEXT("every part is drawn"), partsDrawn, 9);
+	TestTrue(TEXT("the parts keep the graph's hierarchy: the roof is under the walls"), Roof != 0 && P->GetKernel()->view().hasEntity(P->GetKernel()->view().entity(Roof).parent)
+	         && P->GetKernel()->view().entity(P->GetKernel()->view().entity(Roof).parent).name == "walls");
+	const uint64 hashBefore = P->ContentHash();
+	const bool taller = P->Say(TEXT("make the roof taller"), reply);
+	TestTrue(TEXT("a second sentence changes one part of what was built"), taller && P->ContentHash() != hashBefore);
+	TestTrue(TEXT("and says so in terms of that part"), reply.Contains(TEXT("roof")));
+	return true;
+}
+
 // ---- killing the application must not cost the work: what is being made is written aside every few seconds
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaRecoveryKeepsTheWork, "NexaStudio.Experience.P11_1_WhatWasBeingMadeSurvivesTheApplicationStopping", NexaXFlags)
 bool FNexaRecoveryKeepsTheWork::RunTest(const FString&)

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa/physical-subject/v1",
+  "title": "Physical subject and systems (pass A1)",
+  "description": "The first, fastest answer, and the first thing a person sees: what the thing is, and the three to five major systems an engineer names before listing parts. Nothing else - no parts, no purpose, no prose - so it comes back in seconds on a small local model. Parts follow in pass A2 under a contract that enumerates these systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject", "systems"],
+  "properties": {
+    "subject": {"type": "string", "minLength": 1, "maxLength": 80,
+                "description": "The thing itself, named as an engineer names it: 'single-cylinder four-stroke engine', never what it does."},
+    "systems": {"type": "array", "minItems": 1, "maxItems": 5,
+                "description": "The major groupings. A system groups parts and is never itself a part.",
+                "items": {"type": "string", "minLength": 1, "maxLength": 40}}
+  }
+}

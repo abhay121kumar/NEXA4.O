@@ -11,7 +11,7 @@ nexa4d/
 ├── CMakeLists.txt
 ├── CMakePresets.json
 ├── apps/            studio/ · cli/ · runtime-player/
-├── libs/            foundation/ · world/ · transactions/ · constraints/ · runtime/ · intent/ · planning/ · creation/ · behaviour/ · interaction/ · evaluation/
+├── libs/            foundation/ · world/ · transactions/ · constraints/ · runtime/ · intent/ · planning/ · creation/ · behaviour/ · interaction/ · evaluation/ · knowledge/ · application/
 ├── adapters/        rendering/unreal/ · models/ · assets/ · simulation/ · interchange/openusd/
 ├── services/        creation-service/ · asset-service/ · model-service/
 ├── schemas/         world/ · intent/ · plan/ · changeset/
@@ -37,9 +37,9 @@ is destructively moved.
 ```text
 apps
   ↓
-use cases:  intent · planning · creation · interaction
+use cases:  intent · planning · creation · interaction · application (composition root)
   ↓
-domain:     world · transactions · constraints · behaviour · runtime · evaluation
+domain:     world · transactions · constraints · behaviour · runtime · evaluation · knowledge
   ↓
 foundation: ids · units · math · errors · serialization
 
@@ -59,8 +59,10 @@ Allowed `#include` edges (checked by `tools/validation/check-dependencies.ps1`):
 | evaluation | foundation, world, runtime, evaluation |
 | intent | foundation, world, intent |
 | planning | foundation, world, intent, planning |
-| creation | foundation, world, transactions, constraints, behaviour, intent, planning, creation |
+| creation | foundation, world, transactions, constraints, behaviour, intent, planning, creation (consumes a valid CreationPlan only; it never sees a knowledge graph, an assessment or model vocabulary) |
 | interaction | foundation, world, transactions, runtime, intent, planning, creation, interaction |
+| knowledge | foundation, third_party, knowledge (what a local model says about a thing, typed and validated; it must never see world, plan or renderer types) |
+| application | foundation, intent, knowledge, planning, creation, third_party, application (the composition root and the pipeline's mapper: `mapping/physical_graph_to_plan.hpp` converts a validated knowledge graph into a CreationPlan; it knows the model seam and knowledge, never an adapter - adapters are handed in by the running app) |
 | adapters/* | any libs; never another adapter; may include its external SDK |
 | apps/* | any libs and adapters |
 | tests/* | anything |

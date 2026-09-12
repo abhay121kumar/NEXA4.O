@@ -278,6 +278,82 @@ void ANexaStudioGameMode::WriteCameraTest()
 	UE_LOG(LogTemp, Display, TEXT("NexaCameraTest: %d/%d -> %s"), Passed, CameraTestLines.Num(), *CameraTestPath);
 }
 
+// The milestone, run by the packaged application on itself.
+//
+// Nothing here is a benchmark and nothing is a Python harness. The application types the unseen engine sentence into
+// its own Say(), the way a person would, and then waits for the local model the way a person would - while the
+// interface stays responsive and the creation card shows what is happening. When the understanding lands it is
+// photographed, saved, and written into a report the gate can read. The second half of the milestone is a second run
+// with -NexaUnderstanding=<that file>, which must show the same hierarchy without a model at all.
+void ANexaStudioGameMode::StepUnderstandTest(float DeltaSeconds)
+{
+	UnderstandSeconds += DeltaSeconds;
+	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	if (!P) return;
+	// No screenshots in this run. A screenshot reads the frame back through D3D12, and with a five-gigabyte model
+	// resident beside Unreal on this machine that readback crashed the render thread (CommitReservedResource,
+	// access violation) - the first attempt at this milestone died at its 8-second photograph. The picture of the
+	// concept card is taken in the restart half, -NexaUnderstanding= with -NexaUiShot=, where no model is loaded.
+
+	switch (UnderstandStage)
+	{
+	case 0:   // the panel is up; say the sentence
+		if (UnderstandSeconds > 3.0f)
+		{
+			const FString Sentence = TEXT("Create a single-cylinder four-stroke engine and show one operating cycle.");
+			FString Reply;
+			const bool bAccepted = P->Say(Sentence, Reply);
+			UE_LOG(LogTemp, Display, TEXT("NexaUnderstandTest: said -> %s%s"), bAccepted ? TEXT("") : TEXT("(refused) "), *Reply);
+			UnderstandReply = Reply; bUnderstandAccepted = bAccepted;
+			UnderstandStage = bAccepted && P->IsUnderstanding() ? 1 : 9;
+		}
+		break;
+	case 1:   // the model is working; the interface stays alive and the log says so
+		if (UnderstandSeconds > 8.0f) { UE_LOG(LogTemp, Display, TEXT("NexaUnderstandTest: interface alive while the model works: %s"), *P->UnderstandingProgress()); UnderstandStage = 2; }
+		break;
+	case 2:
+		if (P->HasUnderstanding() || (!P->IsUnderstanding() && P->UnderstandingJustFinished())) { UnderstandStage = 3; UnderstandLandedAt = UnderstandSeconds; }
+		else if (UnderstandSeconds > 1500.f) { UE_LOG(LogTemp, Error, TEXT("NexaUnderstandTest: gave up after 25 minutes")); UnderstandStage = 9; }
+		break;
+	case 3:   // let the card lay out, then save
+		if (UnderstandSeconds > UnderstandLandedAt + 1.5f)
+		{
+			P->SaveUnderstanding(FPaths::Combine(UnderstandTestDir, TEXT("engine-understanding.json")));
+			UnderstandStage = 4;
+		}
+		break;
+	case 4:
+		if (UnderstandSeconds > UnderstandLandedAt + 4.0f) { UnderstandStage = 9; }
+		break;
+	case 9:
+	{
+		const auto* U = P->GetUnderstanding();
+		FString Json = TEXT("{\n");
+		Json += FString::Printf(TEXT("  \"schema\": \"nexa.understand-test.v1\",\n  \"accepted\": %s,\n  \"reply\": \"%s\",\n"),
+			bUnderstandAccepted ? TEXT("true") : TEXT("false"), *UnderstandReply.ReplaceCharWithEscapedChar());
+		if (U)
+		{
+			const auto& G = U->validated.graph;
+			Json += FString::Printf(TEXT("  \"ok\": %s,\n  \"subject\": \"%s\",\n  \"requested_subject\": \"%s\",\n  \"parts\": %d,\n  \"systems\": %d,\n  \"relationships\": %d,\n  \"behaviours\": %d,\n  \"cycle_stages\": %d,\n  \"dimensions\": %d,\n  \"assessment\": %s,\n  \"degraded\": %s,\n  \"all_pass\": %s,\n  \"repair_attempts\": %d,\n  \"seconds_to_outline\": %.1f,\n  \"seconds_total\": %.1f,\n  \"tokens\": %d,\n  \"error\": \"%s\",\n"),
+				U->ok ? TEXT("true") : TEXT("false"), UTF8_TO_TCHAR(G.subject.c_str()), UTF8_TO_TCHAR(G.requested_subject.c_str()), (int32)G.parts.size(), (int32)G.systems.size(), (int32)G.relationships.size(),
+				(int32)G.behaviours.size(), G.cycle ? (int32)G.cycle->stages.size() : 0, (int32)G.dimensions.size(), UTF8_TO_TCHAR(U->validated.assessment.toJson().dump().c_str()), U->validated.assessment.degraded ? TEXT("true") : TEXT("false"), U->validated.assessment.allPass() ? TEXT("true") : TEXT("false"),
+				U->repair_attempts, U->seconds_to_outline, U->seconds_total, U->tokens_total, UTF8_TO_TCHAR(U->detail.c_str()));
+			Json += TEXT("  \"part_names\": [");
+			for (int32 i = 0; i < (int32)G.parts.size(); ++i) Json += FString::Printf(TEXT("%s\"%s\""), i ? TEXT(", ") : TEXT(""), UTF8_TO_TCHAR(G.parts[i].name.c_str()));
+			Json += TEXT("],\n");
+		}
+		else Json += TEXT("  \"ok\": false,\n");
+		Json += FString::Printf(TEXT("  \"wall_seconds\": %.1f,\n  \"template_used\": false\n}\n"), UnderstandSeconds);
+		FFileHelper::SaveStringToFile(Json, *FPaths::Combine(UnderstandTestDir, TEXT("understand-report.json")));
+		UE_LOG(LogTemp, Display, TEXT("NexaUnderstandTest: report written to %s"), *UnderstandTestDir);
+		UnderstandStage = 10;
+		FPlatformMisc::RequestExit(false);
+		break;
+	}
+	default: break;
+	}
+}
+
 // The room the thing is presented in.
 //
 // A white room, because a person asked to be able to see what they made and a dark one was hard to read. It is six
@@ -433,6 +509,11 @@ void ANexaStudioGameMode::BeginPlay()
 	}
 	UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
 	FString Path;
+	// A saved understanding is asked for before any world is chosen: it is shown in an empty world, because nothing
+	// was built from it and nothing may stand beside it that could be mistaken for it. Parsed here, first, because the
+	// first packaged run of the restart half parsed it after the fixture had already loaded and showed a piston engine.
+	FParse::Value(FCommandLine::Get(), TEXT("NexaUnderstanding="), UnderstandingToLoad);
+	const bool bShowUnderstanding = !UnderstandingToLoad.IsEmpty();
 	if (!FParse::Value(FCommandLine::Get(), TEXT("NexaWorld="), Path)) Path = FString(TEXT(NEXA4D_ROOT)) / TEXT("assets/fixtures/v1/piston_assembly.json");
 	FString Autosave; if (FParse::Value(FCommandLine::Get(), TEXT("NexaLoadAutosave="), Autosave) && !Autosave.IsEmpty()) Path = Autosave;
 	WorldPathUsed = Path;
@@ -458,8 +539,16 @@ void ANexaStudioGameMode::BeginPlay()
 		if (!P->Say(Sentence, Reply)) { LoadError = TEXT("NOT_UNDERSTOOD: ") + Reply; UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError); }
 		else UE_LOG(LogTemp, Display, TEXT("NexaSaid: %s -> %s"), *Sentence, *Reply);
 	}
-	else if (P && !bRecovered && !P->LoadWorldFile(Path, LoadError)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError);
+	else if (P && !bRecovered && !bShowUnderstanding && !P->LoadWorldFile(Path, LoadError)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError);
 	if (P && bRecovered) WorldPathUsed = TEXT("(brought back) ") + P->RecoveryFile();
+	if (P && !UnderstandingToLoad.IsEmpty())
+	{
+		// A saved understanding is shown in an otherwise empty world: nothing was built from it, so nothing is loaded
+		// beside it that could be mistaken for it.
+		P->NewWorld(TEXT("understanding"));
+		FString Reply;
+		if (!P->LoadUnderstanding(UnderstandingToLoad, Reply)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *Reply);
+	}
 	// The Entry map has no lights. Use one deterministic key light. Multiple directional lights emitted a forward
 	// shading warning into the product viewport and made the evidence dependent on Unreal choosing a winner.
 	const float SpecularScale = NexaEnvFloat(TEXT("NEXA_SPECULAR"), 0.f);
@@ -530,6 +619,11 @@ void ANexaStudioGameMode::BeginPlay()
 	bCapture = FParse::Value(FCommandLine::Get(), TEXT("NexaCapture="), CaptureDir) && !CaptureDir.IsEmpty();
 	bUiShot = FParse::Value(FCommandLine::Get(), TEXT("NexaUiShot="), UiShotDir) && !UiShotDir.IsEmpty();
 	bCameraTest = FParse::Value(FCommandLine::Get(), TEXT("NexaCameraTest="), CameraTestPath) && !CameraTestPath.IsEmpty();
+	// -NexaUnderstanding=<file>   bring back a saved understanding and show it (the restart half of the milestone)
+	// -NexaUnderstandTest=<dir>   the milestone itself, end to end in the packaged application: type the unseen engine
+	//                             prompt, wait for the local model, photograph the concept card, save the graph, report
+	bUnderstandTest = FParse::Value(FCommandLine::Get(), TEXT("NexaUnderstandTest="), UnderstandTestDir) && !UnderstandTestDir.IsEmpty();
+	if (bUnderstandTest) IFileManager::Get().MakeDirectory(*UnderstandTestDir, true);
 	if (bUiShot) IFileManager::Get().MakeDirectory(*UiShotDir, true);
 	if (bCapture)
 	{
@@ -653,6 +747,7 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if (bUiShot) StepUiShot(DeltaSeconds);
 	if (bCameraTest && !CameraTestDone) StepCameraTest(DeltaSeconds);
+	if (bUnderstandTest) StepUnderstandTest(DeltaSeconds);
 	if (UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>())
 	{
 		// when a spoken creation completes, bring the camera to it

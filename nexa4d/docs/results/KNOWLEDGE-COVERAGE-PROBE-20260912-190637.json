@@ -1,0 +1,112 @@
+{
+ "schema": "nexa.knowledge-coverage-probe.v1",
+ "written_utc": "2026-09-12T13:36:37Z",
+ "subject": "house",
+ "read_only": true,
+ "downloaded": false,
+ "raw_responses": "builds\\logs\\knowledge-probe\\20260912-190637",
+ "requirements": {
+  "parts": [
+   "storey",
+   "wall",
+   "roof",
+   "door",
+   "window",
+   "staircase",
+   "foundation"
+  ],
+  "relations": [
+   "floor ordering (above/below)",
+   "structural support path",
+   "opening hosted by a wall",
+   "staircase connects levels"
+  ]
+ },
+ "sources": [
+  {
+   "source": "wikidata",
+   "licence": "CC0 1.0 (https://www.wikidata.org/wiki/Wikidata:Licensing)",
+   "calls": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3FitemLabel%20%3Fdesc%20WHERE%20%7B%20%3Fitem%20rdfs%3Alabel%20%22house%22%40en%20.%20OPTIONAL%20%7B%20%3Fitem%20schema%3Adescription%20%3Fdesc%20FILTER%28LANG%28%3Fdesc%29%3D%22en%22%29%20%7D%20%7D%20LIMIT%2010",
+     "ok": false,
+     "error": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1032)'))",
+     "seconds": 0.1
+    }
+   ],
+   "items": [],
+   "claims": [],
+   "part_coverage": {
+    "storey": false,
+    "wall": false,
+    "roof": false,
+    "door": false,
+    "window": false,
+    "staircase": false,
+    "foundation": false
+   },
+   "relation_coverage": {
+    "floor ordering (above/below)": false,
+    "structural support path": false,
+    "opening hosted by a wall": false,
+    "staircase connects levels": false
+   },
+   "labels": [],
+   "parts_covered": 0,
+   "parts_required": 7
+  },
+  {
+   "source": "conceptnet",
+   "licence": "CC BY-SA 4.0 (https://github.com/commonsense/conceptnet5/blob/master/LICENSE.txt)",
+   "calls": [
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/house&rel=/r/HasA&limit=100",
+     "ok": false,
+     "error": "<HTTPError 502: 'Bad Gateway'>",
+     "seconds": 1.0
+    },
+    {
+     "url": "https://api.conceptnet.io/query?end=/c/en/house&rel=/r/PartOf&limit=100",
+     "ok": false,
+     "error": "<HTTPError 502: 'Bad Gateway'>",
+     "seconds": 1.0
+    },
+    {
+     "url": "https://api.conceptnet.io/query?end=/c/en/house&rel=/r/AtLocation&limit=100",
+     "ok": false,
+     "error": "<HTTPError 502: 'Bad Gateway'>",
+     "seconds": 0.9
+    },
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/house&rel=/r/MadeOf&limit=50",
+     "ok": false,
+     "error": "<HTTPError 502: 'Bad Gateway'>",
+     "seconds": 1.0
+    }
+   ],
+   "claims": [],
+   "part_coverage": {
+    "storey": false,
+    "wall": false,
+    "roof": false,
+    "door": false,
+    "window": false,
+    "staircase": false,
+    "foundation": false
+   },
+   "relation_coverage": {
+    "floor ordering (above/below)": false,
+    "structural support path": false,
+    "opening hosted by a wall": false,
+    "staircase connects levels": false
+   },
+   "labels": [],
+   "parts_covered": 0,
+   "parts_required": 7
+  }
+ ],
+ "not_probed": {
+  "wordnet": "needs a local copy; the web interface is HTML, not an API",
+  "ifc": "a specification (CC BY-ND 4.0), not a data source; review before any transformation"
+ }
+}

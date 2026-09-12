@@ -1,0 +1,12 @@
+{
+    "run_utc":  "2026-09-10T13:14:22.6435731Z",
+    "version":  "0.16.0",
+    "archive":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\distribution\\NexaStudio-0.16.0",
+    "signed":  false,
+    "uat_exit":  0,
+    "executable":  "NexaStudio.exe",
+    "files":  56,
+    "bytes":  1017224990,
+    "install":  "install.cmd [target directory]",
+    "uninstall":  "uninstall.cmd [target directory]"
+}

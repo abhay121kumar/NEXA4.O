@@ -226,8 +226,11 @@ class Synthesiser {
     out.skipped_empty = !didAnything;
     state.failed = false; state.failure_code.clear();
     state.outcomes.push_back(out);
-    state.next_stage++;
     state.progress.steps_completed++;
+    // Deeper parts wait for their parents' identity: the parts stage runs again while something was created and
+    // parts remain. A round that created nothing advances regardless, so a plan can never spin here.
+    if (stage == Stage::SemanticParts && didAnything && partsRemain(state)) return out;
+    state.next_stage++;
     return out;
   }
 
@@ -255,6 +258,10 @@ class Synthesiser {
   // ---- plan shape helpers. Structural only: nothing here asks what kind of thing is being built.
 
   bool isRoot(const nexa::planning::PlannedEntity& e) const { return e.parent_key.empty(); }
+  bool partsRemain(const SynthesisState& state) const {
+    for (const auto& e : plan_.entities) if (!isRoot(e) && !state.created(e.key)) return true;
+    return false;
+  }
 
   int depth(const std::string& key, int guard = 0) const {
     if (guard > 64) return guard;
@@ -420,8 +427,11 @@ class Synthesiser {
                            return depth(a->key) < depth(b->key);
                          });
         for (const auto* e : ordered) {
+          // A part whose parent has no identity yet waits for the next round of this stage: ids come back only when
+          // a transaction lands, so a grandchild can never be created in the same transaction as its parent.
           auto parent = state.ids.find(e->parent_key);
-          const Id parentId = parent == state.ids.end() ? kNoId : parent->second;
+          if (parent == state.ids.end()) continue;
+          const Id parentId = parent->second;
           ChangeOp op = nexa::transactions::ops::addEntityWith(e->name, e->semantic_type, parentId,
                                                                {{"geometry", coarseBox(e->components)}});
           op.transform = placementOf(e->components);

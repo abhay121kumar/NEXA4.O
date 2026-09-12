@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa/physical-parts/v1",
+  "title": "Physical parts (pass A2)",
+  "description": "The essential parts of the thing, each assigned to one of the systems pass A1 named - the dozen or so parts that make it what it is and make it work, not every fastener and not the accessories around it. System ids are enumerated (NEXA fills $defs.systemId at run time), so a part cannot be filed under a system that does not exist. NEXA derives part ids from the names. Distinct parts stay distinct: an intake valve and an exhaust valve are two parts. Stages of a cycle, materials and operations are not parts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parts"],
+  "properties": {
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "name"],
+        "properties": {
+          "system": { "$ref": "#/$defs/systemId" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "systemId": { "type": "string", "enum": ["<system id>"] }
+  }
+}

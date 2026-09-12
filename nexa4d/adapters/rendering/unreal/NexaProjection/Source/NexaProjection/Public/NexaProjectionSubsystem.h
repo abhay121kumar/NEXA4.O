@@ -7,6 +7,10 @@
 #include <memory>
 #include "nexa/interaction/experience.hpp"
 #include "NexaRenderModel.h"
+#include "Async/Future.h"
+#include "HAL/CriticalSection.h"
+#include "nexa/application/nexa_application.hpp"
+#include "NexaComposition.h"
 #include "NexaProjectionSubsystem.generated.h"
 
 class ANexaEntityActor;
@@ -67,6 +71,22 @@ public:
 	int32 CreationStagesTotal() const;
 	bool CreationJustFinished();                                // true once, the tick after a creation completes
 	void Hide(uint64 Entity);                                   // hide one part (view only)
+
+	// ---- Understanding. What NEXA does with a request it has no template for: ask the local model what the thing is
+	// made of, check every reference, repair what can be repaired, and show the result as a concept structure -
+	// honestly labelled, never drawn as boxes. Runs on a worker thread; the model takes minutes on this machine.
+	bool BeginUnderstanding(const FString& Words, FString& OutReply);
+	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
+	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
+	const nexa::application::UnderstandingResult* GetUnderstanding() const { return Understanding.Get(); }
+	FString UnderstandingProgress() const;                      // the last progress note, for the interface
+	int32 UnderstandingStage() const;                           // nexa::application::Progress::Stage as an int, -1 when idle
+	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
+	bool SaveUnderstanding(const FString& Path) const;
+	bool LoadUnderstanding(const FString& Path, FString& OutReply);
+	void ClearUnderstanding() { Understanding.Reset(); }
+	bool ModelConfigured() const;
+	FString ModelUnavailableReason() const;
 
 	// ---- Recovery. What a person is working on is written aside every few seconds, so killing the application
 	// (or losing power) costs at most those few seconds. A clean exit leaves nothing behind to recover.
@@ -141,5 +161,20 @@ private:
 	bool bCreationFinished = false;
 	TSet<uint64> Hidden;
 	void StepCreation();
+	// The understanding becomes a coarse world of primitives through the same synthesiser the stool uses.
+	void BuildFromUnderstanding();
 	bool BeginCreation(const FString& Words, FString& OutReply);
+
+	// The composition root. Everything that plans, interprets or talks to a model is built there, not here.
+	TUniquePtr<FNexaComposition> Composition;
+	FNexaComposition& Compose();
+	TFuture<nexa::application::UnderstandingResult> UnderstandingFuture;
+	TSharedPtr<nexa::application::UnderstandingResult> Understanding;
+	mutable FCriticalSection ProgressLock;
+	FString ProgressNote;
+	int32 ProgressStage = -1;
+	bool bUnderstandingFinished = false;
+	FString UnderstandingPrompt;
+	float FrameRateBefore = 0.f;
+	void PollUnderstanding();
 };

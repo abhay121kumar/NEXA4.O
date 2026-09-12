@@ -10,7 +10,9 @@
 #include "NexaIcon.h"
 #include "NexaProjectionSubsystem.h"
 #include "NexaRenderModel.h"
+#include "nexa/application/nexa_application.hpp"
 #include "Styling/CoreStyle.h"
+#include "Styling/SlateTypes.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Input/SSlider.h"
@@ -78,6 +80,29 @@ namespace NexaLook
 		const FSlateBrush* Out = K->Brush.Get();
 		Cache.Add(MoveTemp(K));
 		return Out;
+	}
+
+	/**
+	 * Lists on glass. Slate's core list style paints a dark recessed well behind every list - right for the editor,
+	 * wrong inside a white card, where it read as a black box. These keep the core style's behaviour and remove its
+	 * paint: the list shows the card through it, and a row is only text until it is selected.
+	 */
+	static const FTableViewStyle* ListStyle()
+	{
+		static FTableViewStyle Style = FTableViewStyle(FCoreStyle::Get().GetWidgetStyle<FTableViewStyle>("ListView"))
+			.SetBackgroundBrush(FSlateNoResource());
+		return &Style;
+	}
+	static const FTableRowStyle* RowStyle()
+	{
+		static FTableRowStyle Style = FTableRowStyle(FCoreStyle::Get().GetWidgetStyle<FTableRowStyle>("TableView.Row"))
+			.SetEvenRowBackgroundBrush(FSlateNoResource()).SetOddRowBackgroundBrush(FSlateNoResource())
+			.SetEvenRowBackgroundHoveredBrush(FSlateNoResource()).SetOddRowBackgroundHoveredBrush(FSlateNoResource())
+			.SetActiveBrush(FSlateNoResource()).SetActiveHoveredBrush(FSlateNoResource())
+			.SetInactiveBrush(FSlateNoResource()).SetInactiveHoveredBrush(FSlateNoResource())
+			.SetSelectorFocusedBrush(FSlateNoResource())
+			.SetTextColor(FSlateColor(Plain)).SetSelectedTextColor(FSlateColor(Accent));
+		return &Style;
 	}
 
 	/** Text. Sizes are absolute here: this is a desktop application read at arm's length, not a developer overlay. */
@@ -213,6 +238,11 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(26, 78, 0, 0)
 		[ SNew(SBox).WidthOverride(300).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ BuildCreationCard() ] ]
 
+		// What NEXA worked out about a thing it has no template for: the validated hierarchy, labelled as a concept.
+		// It is not the parts drawer, because nothing here is in the world - no geometry was built and none is drawn.
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
+		[ SNew(SBox).WidthOverride(340).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
+
 		// the parts of the thing, opened from the object card and closed again
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
 		[ SNew(SBox).WidthOverride(300).Visibility(this, &SNexaStudioPanel::DrawerVisibility) [ BuildPartsDrawer() ] ]
@@ -293,6 +323,13 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		ObjectCardBox->SetRenderOpacity(SelectedNow != 0 ? T : 0.f);
 		ObjectCardBox->SetRenderTransform(FSlateRenderTransform(FVector2D(FMath::Lerp(16.f, 0.f, T), 0.f)));
 	}
+
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
+	{
+		const int32 Parts = static_cast<int32>(Subsystem->GetUnderstanding()->validated.graph.parts.size());
+		if (Parts != ConceptShownForParts) { ConceptShownForParts = Parts; RefreshConcept(); }
+	}
+	else if (ConceptShownForParts != -1) { ConceptShownForParts = -1; RefreshConcept(); }
 
 	if (bReportedSize) return;
 	const FVector2D Size = AllottedGeometry.GetLocalSize();
@@ -825,6 +862,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
 			SNew(SBox).MaxDesiredHeight(120.f).Visibility(this, &SNexaStudioPanel::FoundVisibility)
 			[
 				SAssignNew(FoundList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
 					.ListItemsSource(&Found).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
 					.OnSelectionChanged(this, &SNexaStudioPanel::OnFoundSelected).SelectionMode(ESelectionMode::Single)
 			]
@@ -833,6 +871,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
 		+ SVerticalBox::Slot().FillHeight(1.f).Padding(0, 10, 0, 0)
 		[
 			SAssignNew(List, SListView<TSharedPtr<FNexaHierarchyRow>>)
+				.ListViewStyle(ListStyle())
 				.ListItemsSource(&Rows).OnGenerateRow(this, &SNexaStudioPanel::MakeRow)
 				.OnSelectionChanged(this, &SNexaStudioPanel::OnRowSelected).SelectionMode(ESelectionMode::Single)
 		]
@@ -859,6 +898,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
 			SNew(SBox).MaxDesiredHeight(96.f)
 			[
 				SAssignNew(KindList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
 					.ListItemsSource(&Kinds).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
 					.SelectionMode(ESelectionMode::None)
 			]
@@ -871,6 +911,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
 			SNew(SBox).MaxDesiredHeight(96.f)
 			[
 				SAssignNew(HistoryList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
 					.ListItemsSource(&History).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
 					.SelectionMode(ESelectionMode::None)
 			]
@@ -1068,6 +1109,22 @@ void SNexaStudioPanel::RefreshDetails()
 int32 SNexaStudioPanel::CurrentStepIndex() const
 {
 	if (!Subsystem.IsValid()) return -1;
+	// While the local model works, the seven steps track its passes instead of the synthesis stages: the outline is
+	// "understanding" and "planning", the structure is "assemblies" and "components", behaviour is "behaviour".
+	if (Subsystem->IsUnderstanding())
+	{
+		using S = nexa::application::Progress::Stage;
+		switch (static_cast<S>(Subsystem->UnderstandingStage()))
+		{
+		case S::Understanding: return static_cast<int32>(ENexaStep::Understanding);
+		case S::OutlineReady: case S::Structuring: return static_cast<int32>(ENexaStep::Planning);
+		case S::StructureReady: return static_cast<int32>(ENexaStep::Components);
+		case S::Animating: return static_cast<int32>(ENexaStep::Behaviour);
+		case S::Repairing: return static_cast<int32>(ENexaStep::Components);
+		case S::BehaviourReady: case S::Finished: return static_cast<int32>(ENexaStep::Finalizing);
+		default: return static_cast<int32>(ENexaStep::Understanding);
+		}
+	}
 	const int32 Done = Subsystem->CreationStagesDone();
 	if (Done < 0) return -1;
 	if (Done <= 1) return static_cast<int32>(ENexaStep::Assemblies);
@@ -1079,6 +1136,11 @@ int32 SNexaStudioPanel::CurrentStepIndex() const
 
 FText SNexaStudioPanel::CreationTitle() const
 {
+	if (Subsystem.IsValid() && Subsystem->IsUnderstanding())
+	{
+		const FString Note = Subsystem->UnderstandingProgress();
+		return FText::FromString(Note.IsEmpty() ? TEXT("Understanding your request...") : Note + TEXT("..."));
+	}
 	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::FromString(TEXT("Creating..."));
 	const nexa::world::World& W = Subsystem->GetKernel()->view();
 	for (uint64 Root : W.roots())
@@ -1094,6 +1156,7 @@ EVisibility SNexaStudioPanel::CreationVisibility() const
 {
 	if (!Subsystem.IsValid()) return EVisibility::Collapsed;
 	const double Now = FPlatformTime::Seconds();
+	if (Subsystem->IsUnderstanding()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
 	if (Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
 	// leave every step ticked for a moment, so the last one is seen to complete rather than vanishing
 	return (LastCreationSeen > 0.0 && Now - LastCreationSeen < 1.6) ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
@@ -1133,6 +1196,8 @@ FText SNexaStudioPanel::LiveLabel() const
 // Which world is loaded, said plainly. There is nothing to choose between, so this is a label and not a menu.
 FText SNexaStudioPanel::WorldLabel() const
 {
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding() && (!Subsystem->GetKernel() || Subsystem->GetKernel()->view().entities().empty()))
+		return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())));
 	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::FromString(TEXT("4D World"));
 	const nexa::world::World& W = Subsystem->GetKernel()->view();
 	for (uint64 Root : W.roots())
@@ -1284,8 +1349,9 @@ void SNexaStudioPanel::OnSearchChanged(const FText& Text)
 
 TSharedRef<ITableRow> SNexaStudioPanel::MakeRow(TSharedPtr<FNexaHierarchyRow> Item, const TSharedRef<STableViewBase>& Owner)
 {
-	const bool bChosen = Subsystem.IsValid() && Item.IsValid() && Subsystem->SelectedEntity() == Item->Entity;
-	return SNew(STableRow<TSharedPtr<FNexaHierarchyRow>>, Owner).Padding(FMargin(2, 3))
+	// a concept row stands for no entity (0); with nothing selected in the world it must not look selected too
+	const bool bChosen = Subsystem.IsValid() && Item.IsValid() && Item->Entity != 0 && Subsystem->SelectedEntity() == Item->Entity;
+	return SNew(STableRow<TSharedPtr<FNexaHierarchyRow>>, Owner).Style(RowStyle()).Padding(FMargin(2, 3))
 	[
 		SNew(STextBlock).Text(FText::FromString(Item.IsValid() ? Item->Label : FString()))
 			.Font(Font(11, bChosen)).ColorAndOpacity(bChosen ? FSlateColor(Accent) : FSlateColor(Plain))
@@ -1294,7 +1360,7 @@ TSharedRef<ITableRow> SNexaStudioPanel::MakeRow(TSharedPtr<FNexaHierarchyRow> It
 
 TSharedRef<ITableRow> SNexaStudioPanel::MakeListRow(TSharedPtr<FNexaListRow> Item, const TSharedRef<STableViewBase>& Owner)
 {
-	return SNew(STableRow<TSharedPtr<FNexaListRow>>, Owner).Padding(FMargin(2, 3))
+	return SNew(STableRow<TSharedPtr<FNexaListRow>>, Owner).Style(RowStyle()).Padding(FMargin(2, 3))
 	[
 		SNew(STextBlock).Text(FText::FromString(Item.IsValid() ? Item->Label : FString()))
 			.Font(Font(10)).ColorAndOpacity(Plain).AutoWrapText(true)
@@ -1314,4 +1380,175 @@ void SNexaStudioPanel::OnFoundSelected(TSharedPtr<FNexaListRow> Item, ESelectInf
 	Subsystem->Select(Item->Entity);
 	RefreshDetails();
 	FrameSelected();
+}
+
+
+// ---- the concept card -------------------------------------------------------------------------------------------
+//
+// The validated hierarchy from the local model. It is honest about what it is: a structure NEXA understood and
+// checked, not a thing NEXA built. Nothing on this card is in the world, and it says so at the top where it cannot be
+// missed. The moment geometry exists for these parts, this card is the wrong one and the object card takes over.
+TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
+{
+	return Surface(
+		SNew(SVerticalBox)
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ SNew(SNexaIcon).Icon(ENexaIcon::Parts).Size(17.f).Thickness(1.5f).Colour(Accent) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12, 0, 0, 0)
+			[ SNew(STextBlock).Text(this, &SNexaStudioPanel::ConceptTitle).Font(Font(15, true)).ColorAndOpacity(Bright).AutoWrapText(true) ]
+		]
+
+		// the label that keeps this honest
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 5))
+			[ SNew(STextBlock).Text_Lambda([this]() -> FText {
+				// the world beside this card is built from it, coarsely, or nothing is built yet: say which
+				const bool bBuilt = Subsystem.IsValid() && Subsystem->GetKernel() && !Subsystem->GetKernel()->view().entities().empty();
+				return FText::FromString(bBuilt ? TEXT("Coarse construction from this understanding - roles and relations placed, nothing measured")
+				                                : TEXT("Concept structure - geometry not yet constructed"));
+			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
+		]
+
+		+ SVerticalBox::Slot().FillHeight(3.f).Padding(0, 10, 0, 0)
+		[
+			SAssignNew(ConceptList, SListView<TSharedPtr<FNexaHierarchyRow>>)
+				.ListViewStyle(ListStyle())
+				.ListItemsSource(&ConceptRows).OnGenerateRow(this, &SNexaStudioPanel::MakeRow).SelectionMode(ESelectionMode::None)
+		]
+
+		+ SVerticalBox::Slot().AutoHeight() [ Rule(10.f, 6.f) ]
+
+		+ SVerticalBox::Slot().FillHeight(2.f)
+		[
+			SAssignNew(ConceptNoteList, SListView<TSharedPtr<FNexaListRow>>)
+				.ListViewStyle(ListStyle())
+				.ListItemsSource(&ConceptNotes).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow).SelectionMode(ESelectionMode::None)
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::ConceptVerdict).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+	, 16.f);
+}
+
+EVisibility SNexaStudioPanel::ConceptVisibility() const
+{
+	// The card stays beside the coarse world built from it: the world is primitives placed from this understanding, and
+	// the assessment here is the only honest statement of how far the understanding got. The drawer replaces it.
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding() || bDrawerOpen) return EVisibility::Collapsed;
+	return EVisibility::Visible;
+}
+
+FText SNexaStudioPanel::ConceptTitle() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding()) return FText::GetEmpty();
+	return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())));
+}
+
+FText SNexaStudioPanel::ConceptVerdict() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding()) return FText::GetEmpty();
+	const auto& R = *Subsystem->GetUnderstanding();
+	const auto& A = R.validated.assessment;
+	using nexa::knowledge::Dimension; using nexa::knowledge::Outcome;
+	// Ten independent checks, named in a person's words. Nothing here is summed into one verdict, because the checks
+	// cannot prove more than they check: "plausible" was once written here on the strength of finite positive sizes.
+	auto Word = [](Dimension D) -> FString {
+		switch (D)
+		{
+		case Dimension::SchemaIntegrity: return TEXT("the answer's form");
+		case Dimension::ReferenceIntegrity: return TEXT("references");
+		case Dimension::HierarchyIntegrity: return TEXT("how the parts nest");
+		case Dimension::StructuralSelfConsistency: return TEXT("whether it holds together");
+		case Dimension::RequestedContentCoverage: return TEXT("what you asked for");
+		case Dimension::RelationshipConsistency: return TEXT("how the parts relate");
+		case Dimension::DimensionBounds: return TEXT("sizes");
+		case Dimension::ExternalKnowledgeCoverage: return TEXT("what a source lists");
+		case Dimension::PhysicalSystemCompleteness: return TEXT("completeness (not judged here)");
+		default: return TEXT("what NEXA can build");
+		}
+	};
+	TArray<FString> Failing;
+	for (int32 i = 0; i < nexa::knowledge::kDimensions; ++i)
+		if (A.of(static_cast<Dimension>(i)) == Outcome::Fail) Failing.Add(Word(static_cast<Dimension>(i)));
+	FString Line = Failing.Num() == 0 ? TEXT("Checked: every check holds.") : TEXT("Checked. Not holding: ") + FString::Join(Failing, TEXT(", ")) + TEXT(".");
+	if (A.degraded)
+	{
+		const int32 N = (int32)R.validated.removed_information.size();
+		Line += FString::Printf(TEXT(" %d piece%s of the answer %s left out so the rest holds."), N, N == 1 ? TEXT("") : TEXT("s"), N == 1 ? TEXT("was") : TEXT("were"));
+	}
+	if (!R.validated.unsupported_capabilities.empty())
+	{
+		FString Needs;
+		for (const auto& C : R.validated.unsupported_capabilities) { if (!Needs.IsEmpty()) Needs += TEXT(", "); Needs += UTF8_TO_TCHAR(C.c_str()); }
+		Line += TEXT(" Building it needs ") + Needs + TEXT(", which NEXA cannot do yet.");
+	}
+	// repair_attempts counts rounds, not references: say what happened in those terms
+	if (R.repair_attempts == 1) Line += TEXT(" The model was asked once to correct its answer.");
+	else if (R.repair_attempts > 1) Line += FString::Printf(TEXT(" The model was asked %d times to correct its answer."), R.repair_attempts);
+	const int32 Built = (Subsystem.IsValid() && Subsystem->GetKernel()) ? (int32)Subsystem->GetKernel()->view().entities().size() : 0;
+	if (Built > 0) Line += FString::Printf(TEXT(" Built coarsely as %d entities you can select and change; nothing measured. %.0f s."), Built, R.seconds_total);
+	else Line += FString::Printf(TEXT(" Nothing here is built. %.0f s."), R.seconds_total);
+	return FText::FromString(Line);
+}
+
+// The tree: systems, then each part under its parent. A part whose parent is a system, or has none, sits under its
+// system; a part mounted on another part sits under that part. Names, never ids.
+void SNexaStudioPanel::RefreshConcept()
+{
+	ConceptRows.Reset(); ConceptNotes.Reset();
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
+	{
+		const nexa::knowledge::PhysicalGraph& G = Subsystem->GetUnderstanding()->validated.graph;
+		auto Row = [&](const FString& Label, int32 Depth) {
+			TSharedPtr<FNexaHierarchyRow> R = MakeShared<FNexaHierarchyRow>(); R->Depth = Depth;
+			R->Label = FString::ChrN(Depth * 3, TEXT(' ')) + Label; ConceptRows.Add(R);
+		};
+		TFunction<void(const nexa::knowledge::PhysicalPart&, int32)> AddPart = [&](const nexa::knowledge::PhysicalPart& P, int32 Depth) {
+			FString Label = Human(UTF8_TO_TCHAR(P.name.c_str()));
+			if (P.count > 1) Label += FString::Printf(TEXT("  x%d"), P.count);
+			if (!P.material.empty()) Label += TEXT("  (") + Human(UTF8_TO_TCHAR(P.material.c_str())).ToLower() + TEXT(")");
+			Row(Label, Depth);
+			for (const auto& Child : G.parts) if (Child.parent == P.id) AddPart(Child, Depth + 1);
+		};
+		for (const auto& S : G.systems)
+		{
+			Row(Human(UTF8_TO_TCHAR(S.name.c_str())), 0);
+			for (const auto& P : G.parts)
+				if (P.system == S.id && (P.parent.empty() || P.parent == S.id || !G.part(P.parent))) AddPart(P, 1);
+		}
+		for (const auto& P : G.parts) if (!G.system(P.system) && P.parent.empty()) AddPart(P, 0);
+
+		auto Note = [&](const FString& L) { TSharedPtr<FNexaListRow> R = MakeShared<FNexaListRow>(); R->Label = L; ConceptNotes.Add(R); };
+		for (const auto& Rel : G.relationships)
+		{
+			const auto* A = G.part(Rel.from); const auto* B = G.part(Rel.to);
+			Note(Human(UTF8_TO_TCHAR((A ? A->name : Rel.from).c_str())) + TEXT("  ") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(Rel.type))).Replace(TEXT("_"), TEXT(" "))
+			     + TEXT("  ") + Human(UTF8_TO_TCHAR((B ? B->name : Rel.to).c_str())).ToLower());
+		}
+		if (G.cycle)
+		{
+			FString Stages;
+			for (const auto& St : G.cycle->stages) { if (!Stages.IsEmpty()) Stages += TEXT(" > "); Stages += UTF8_TO_TCHAR(St.name.c_str()); }
+			Note(TEXT("One cycle: ") + Stages);
+		}
+		for (const auto& B : G.behaviours)
+		{
+			const auto* P = G.part(B.part);
+			Note(Human(UTF8_TO_TCHAR((P ? P->name : B.part).c_str())) + TEXT(" ") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(B.kind))).Replace(TEXT("_"), TEXT(" ")) + TEXT("s"));
+		}
+		for (const auto& D : G.dimensions)
+		{
+			const auto* P = G.part(D.part);
+			Note(FString::Printf(TEXT("%s %s about %g %s (estimate)"), *Human(UTF8_TO_TCHAR((P ? P->name : D.part).c_str())),
+				UTF8_TO_TCHAR(nexa::knowledge::name(D.measure)), D.value, UTF8_TO_TCHAR(nexa::knowledge::name(D.unit))));
+		}
+		for (const auto& U : G.uncertainties) Note(TEXT("Not known: ") + FString(UTF8_TO_TCHAR(U.c_str())));
+	}
+	if (ConceptList) ConceptList->RequestListRefresh();
+	if (ConceptNoteList) ConceptNoteList->RequestListRefresh();
 }

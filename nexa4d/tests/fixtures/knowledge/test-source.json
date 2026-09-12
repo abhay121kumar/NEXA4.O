@@ -1,0 +1,18 @@
+{
+  "source": "test-source",
+  "licence": "test fixture for the retrieval boundary; not a corpus and never shipped",
+  "note": "Exercises FileKnowledgeSource and the application's use of candidates. The thing is a door so that no engine fact is ever hard-coded into a test that also judges engines.",
+  "entries": [
+    {
+      "head": "door",
+      "aliases": ["doors", "doorway"],
+      "components": ["leaf", "frame", "hinge", "handle"],
+      "relations": [
+        {"a": "hinge", "relation": "attached_to", "b": "frame"},
+        {"a": "leaf", "relation": "rotates_about", "b": "hinge"}
+      ],
+      "motions": [{"part": "leaf", "kind": "rotate"}],
+      "functions": [{"part": "hinge", "does": "lets the leaf swing about a vertical axis"}]
+    }
+  ]
+}

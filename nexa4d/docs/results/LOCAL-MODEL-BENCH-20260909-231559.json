@@ -1,0 +1,1842 @@
+{
+ "schema": "nexa.local-model-bench.v1",
+ "written_utc": "2026-09-09T17:04:44Z",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\PHYSICAL-DECOMPOSITION-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "7b",
+   "weights": "qwen2.5-7b-instruct-q4_k_m.gguf",
+   "licence": "Apache-2.0",
+   "load_seconds": 27.8,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "seconds": 249.6,
+     "completion_tokens": 902,
+     "tokens_per_second": 3.61,
+     "schema_valid_json": true,
+     "parts_returned": 8,
+     "part_names": [
+      "Door Panel",
+      "Left Hinge",
+      "Right Hinge",
+      "Door Frame",
+      "Latch",
+      "Lock",
+      "Handle",
+      "Weatherstripping"
+     ],
+     "expected_found": [
+      "frame",
+      "hinge",
+      "handle"
+     ],
+     "coverage": 0.75,
+     "supplied_beyond_the_prompt": 8,
+     "has_hierarchy": false,
+     "relationships": 9,
+     "behaviours": 0,
+     "cycle_stages": 4,
+     "dimensions": 0,
+     "uncertainties": 2,
+     "document": {
+      "subject": "Simple Door with Two Hinges",
+      "purpose": "To allow passage between two spaces while maintaining security and privacy.",
+      "parts": [
+       {
+        "id": "door_panel",
+        "name": "Door Panel",
+        "material": "Pine",
+        "shape": "tube"
+       },
+       {
+        "id": "hinge_left",
+        "name": "Left Hinge",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "hinge_right",
+        "name": "Right Hinge",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "door_frame",
+        "name": "Door Frame",
+        "material": "Pine",
+        "shape": "tube"
+       },
+       {
+        "id": "latch",
+        "name": "Latch",
+        "material": "Steel",
+        "shape": "plate"
+       },
+       {
+        "id": "lock",
+        "name": "Lock",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "handle",
+        "name": "Handle",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "weatherstripping",
+        "name": "Weatherstripping",
+        "material": "Rubber",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "door_panel",
+        "to": "hinge_left",
+        "type": "rotates_about",
+        "axis": "z"
+       },
+       {
+        "from": "door_panel",
+        "to": "hinge_right",
+        "type": "rotates_about",
+        "axis": "z"
+       },
+       {
+        "from": "hinge_left",
+        "to": "door_frame",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "hinge_right",
+        "to": "door_frame",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "latch",
+        "to": "door_panel",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "latch",
+        "to": "door_frame",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "lock",
+        "to": "door_panel",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "lock",
+        "to": "door_frame",
+        "type": "attached_to",
+        "axis": "z"
+       },
+       {
+        "from": "handle",
+        "to": "door_panel",
+        "type": "attached_to",
+        "axis": "z"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the door panel, hinges, and frame are not specified and may vary based on the specific design requirements.",
+       "The exact size of the weatherstripping is uncertain and may vary based on the door's dimensions."
+      ],
+      "cycle": {
+       "name": "Opening and Closing Cycle",
+       "stages": [
+        {
+         "name": "Closed Position",
+         "at_fraction": 0,
+         "describes": "The door is fully closed, the latch is engaged, and the lock is in the locked position."
+        },
+        {
+         "name": "Opening Initiated",
+         "at_fraction": 0.1,
+         "describes": "The handle is turned, causing the door panel to rotate about the hinges."
+        },
+        {
+         "name": "Door Opening",
+         "at_fraction": 0.5,
+         "describes": "The door panel continues to rotate, moving from the closed position to the open position."
+        },
+        {
+         "name": "Fully Open",
+         "at_fraction": 1,
+         "describes": "The door is fully open, the latch is disengaged, and the lock is in the unlocked position."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bicycle-drivetrain",
+     "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+     "seconds": 312.4,
+     "completion_tokens": 1160,
+     "tokens_per_second": 3.71,
+     "schema_valid_json": true,
+     "parts_returned": 10,
+     "part_names": [
+      "Crankset",
+      "Chainrings",
+      "Chain",
+      "Rear Sprocket",
+      "Derailleur",
+      "Rear Wheel",
+      "Hub",
+      "Rim",
+      "Tire",
+      "Spokes"
+     ],
+     "expected_found": [
+      "chain",
+      "sprocket",
+      "rear wheel"
+     ],
+     "coverage": 0.5,
+     "supplied_beyond_the_prompt": 9,
+     "has_hierarchy": false,
+     "relationships": 7,
+     "behaviours": 0,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "uncertainties": 2,
+     "document": {
+      "subject": "Bicycle Drivetrain",
+      "purpose": "To convert the rotational motion of the pedals into the rotational motion of the rear wheel",
+      "parts": [
+       {
+        "id": "crankset",
+        "name": "Crankset",
+        "purpose": "Converts the rotational motion of the pedals into the rotational motion of the chain",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chainrings",
+        "name": "Chainrings",
+        "purpose": "Engage with the chain to transmit power from the crankset to the chain",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chain",
+        "name": "Chain",
+        "purpose": "Transmits power from the chainrings to the rear sprocket",
+        "shape": "cylinder"
+       },
+       {
+        "id": "rear_sprocket",
+        "name": "Rear Sprocket",
+        "purpose": "Engages with the chain to transmit power to the rear wheel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "derailleur",
+        "name": "Derailleur",
+        "purpose": "Shifts the chain between different sprockets for gear changes",
+        "shape": "cylinder"
+       },
+       {
+        "id": "rear_wheel",
+        "name": "Rear Wheel",
+        "purpose": "Transmits power from the rear sprocket to the ground, turning the bicycle",
+        "shape": "cylinder"
+       },
+       {
+        "id": "hub",
+        "name": "Hub",
+        "purpose": "Holds the rear wheel and allows it to rotate",
+        "shape": "cylinder"
+       },
+       {
+        "id": "rim",
+        "name": "Rim",
+        "purpose": "Provides a surface for the tire to adhere to and supports the tire",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tire",
+        "name": "Tire",
+        "purpose": "Provides traction and protects the wheel from the ground",
+        "shape": "cylinder"
+       },
+       {
+        "id": "spokes",
+        "name": "Spokes",
+        "purpose": "Connect the hub to the rim, providing structural support",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "crankset",
+        "to": "chainrings",
+        "type": "rotates_about",
+        "note": "The crankset rotates the chainrings"
+       },
+       {
+        "from": "chainrings",
+        "to": "chain",
+        "type": "drives",
+        "note": "The chainrings drive the chain"
+       },
+       {
+        "from": "chain",
+        "to": "rear_sprocket",
+        "type": "drives",
+        "note": "The chain drives the rear sprocket"
+       },
+       {
+        "from": "rear_sprocket",
+        "to": "hub",
+        "type": "drives",
+        "note": "The rear sprocket drives the hub"
+       },
+       {
+        "from": "hub",
+        "to": "rim",
+        "type": "rotates_about",
+        "note": "The hub rotates the rim"
+       },
+       {
+        "from": "rim",
+        "to": "tire",
+        "type": "rotates_about",
+        "note": "The rim rotates the tire"
+       },
+       {
+        "from": "tire",
+        "to": "ground",
+        "type": "rotates_about",
+        "note": "The tire rotates on the ground"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the crankset, chainrings, chain, rear sprocket, hub, rim, and spokes are not specified and can vary significantly depending on the bicycle model.",
+       "The derailleur's exact mechanism and dimensions are not specified, but it is assumed to be a standard component."
+      ],
+      "cycle": {
+       "name": "Pedalling Cycle",
+       "stages": [
+        {
+         "name": "Pedal Down",
+         "at_fraction": 0,
+         "describes": "The rider pushes down on the pedal, rotating the crankset"
+        },
+        {
+         "name": "Pedal Up",
+         "at_fraction": 0.25,
+         "describes": "The rider lifts the pedal, allowing the crankset to rotate freely"
+        },
+        {
+         "name": "Chain Engagement",
+         "at_fraction": 0.5,
+         "describes": "The chain engages with the chainrings, transmitting power to the rear sprocket"
+        },
+        {
+         "name": "Power Transmission",
+         "at_fraction": 0.75,
+         "describes": "The rear sprocket transmits power to the hub, causing the rear wheel to rotate"
+        },
+        {
+         "name": "Pedal Up",
+         "at_fraction": 1,
+         "describes": "The rider lifts the pedal again, repeating the cycle"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "seconds": 323.9,
+     "completion_tokens": 1127,
+     "tokens_per_second": 3.48,
+     "schema_valid_json": true,
+     "parts_returned": 11,
+     "part_names": [
+      "Cylinder",
+      "Piston",
+      "Connecting rod",
+      "Crankshaft",
+      "Valve assembly",
+      "Fuel system",
+      "Ignition system",
+      "Cooling system",
+      "Oil system",
+      "Flywheel",
+      "Spark plug"
+     ],
+     "expected_found": [
+      "cylinder",
+      "piston",
+      "connecting rod",
+      "crankshaft",
+      "intake valve",
+      "exhaust valve",
+      "spark plug"
+     ],
+     "coverage": 1.0,
+     "supplied_beyond_the_prompt": 11,
+     "has_hierarchy": false,
+     "relationships": 8,
+     "behaviours": 0,
+     "cycle_stages": 4,
+     "dimensions": 0,
+     "uncertainties": 2,
+     "document": {
+      "subject": "Single-cylinder four-stroke engine",
+      "purpose": "To provide mechanical energy through the combustion of fuel",
+      "parts": [
+       {
+        "id": "cylinder",
+        "name": "Cylinder",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "piston",
+        "name": "Piston",
+        "material": "Aluminum",
+        "shape": "cylinder"
+       },
+       {
+        "id": "connecting_rod",
+        "name": "Connecting rod",
+        "material": "Steel",
+        "shape": "rod"
+       },
+       {
+        "id": "crankshaft",
+        "name": "Crankshaft",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "valve_assembly",
+        "name": "Valve assembly",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "fuel_system",
+        "name": "Fuel system",
+        "material": "Steel, plastic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ignition_system",
+        "name": "Ignition system",
+        "material": "Steel, ceramic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "cooling_system",
+        "name": "Cooling system",
+        "material": "Aluminum, copper",
+        "shape": "cylinder"
+       },
+       {
+        "id": "oil_system",
+        "name": "Oil system",
+        "material": "Steel, plastic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "flywheel",
+        "name": "Flywheel",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "spark_plug",
+        "name": "Spark plug",
+        "material": "Steel, ceramic",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "piston",
+        "to": "connecting_rod",
+        "type": "slides_in",
+        "note": "The piston slides in the connecting rod"
+       },
+       {
+        "from": "connecting_rod",
+        "to": "crankshaft",
+        "type": "rotates_about",
+        "note": "The connecting rod rotates about the crankshaft"
+       },
+       {
+        "from": "valve_assembly",
+        "to": "cylinder",
+        "type": "seals_against",
+        "note": "The valve assembly seals against the cylinder"
+       },
+       {
+        "from": "fuel_system",
+        "to": "cylinder",
+        "type": "supports",
+        "note": "The fuel system supports the combustion in the cylinder"
+       },
+       {
+        "from": "ignition_system",
+        "to": "spark_plug",
+        "type": "supports",
+        "note": "The ignition system supports the spark plug"
+       },
+       {
+        "from": "cooling_system",
+        "to": "cylinder",
+        "type": "contains",
+        "note": "The cooling system contains the cylinder"
+       },
+       {
+        "from": "oil_system",
+        "to": "piston",
+        "type": "supports",
+        "note": "The oil system supports the piston"
+       },
+       {
+        "from": "flywheel",
+        "to": "crankshaft",
+        "type": "rotates_about",
+        "note": "The flywheel rotates about the crankshaft"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of each part are not specified and may vary based on the specific engine design.",
+       "The exact materials used for each part may vary based on the specific engine design and performance requirements."
+      ],
+      "cycle": {
+       "name": "Four-stroke cycle",
+       "stages": [
+        {
+         "name": "Intake",
+         "at_fraction": 0,
+         "describes": "The intake valve opens, allowing air or a fuel-air mixture to enter the cylinder. The piston moves down, creating a vacuum that draws the mixture into the cylinder."
+        },
+        {
+         "name": "Compression",
+         "at_fraction": 0.25,
+         "describes": "The intake valve closes, and the piston moves up, compressing the air or fuel-air mixture. This stage increases the pressure and temperature of the mixture."
+        },
+        {
+         "name": "Power",
+         "at_fraction": 0.5,
+         "describes": "The spark plug ignites the compressed mixture, causing a rapid expansion of gases that pushes the piston down. This stage generates mechanical energy."
+        },
+        {
+         "name": "Exhaust",
+         "at_fraction": 0.75,
+         "describes": "The exhaust valve opens, and the piston moves up, expelling the spent gases from the cylinder. The cycle then repeats."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "classroom",
+     "prompt": "Create a classroom for thirty children.",
+     "seconds": 399.2,
+     "completion_tokens": 1450,
+     "tokens_per_second": 3.63,
+     "schema_valid_json": true,
+     "parts_returned": 22,
+     "part_names": [
+      "Floor",
+      "Walls",
+      "Ceiling",
+      "Doors",
+      "Windows",
+      "Blackboard",
+      "Desks",
+      "Chairs",
+      "Whiteboard",
+      "Lighting",
+      "Power Outlets",
+      "Ventilation",
+      "Fire Extinguisher",
+      "Lockers",
+      "Teacher's Desk",
+      "Teacher's Chair",
+      "Bookshelves",
+      "Projector",
+      "Projector Screen",
+      "Sound System",
+      "Classroom Cycle",
+      "Classroom Cycle Stages"
+     ],
+     "expected_found": [
+      "desk",
+      "chair",
+      "floor"
+     ],
+     "coverage": 0.43,
+     "supplied_beyond_the_prompt": 22,
+     "has_hierarchy": false,
+     "relationships": 19,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 0,
+     "uncertainties": 3,
+     "document": {
+      "subject": "Classroom",
+      "purpose": "Housing and educating thirty children",
+      "parts": [
+       {
+        "id": "floor",
+        "name": "Floor",
+        "material": "Vinyl or carpet",
+        "shape": "cylinder"
+       },
+       {
+        "id": "walls",
+        "name": "Walls",
+        "material": "Drywall",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ceiling",
+        "name": "Ceiling",
+        "material": "Drywall",
+        "shape": "cylinder"
+       },
+       {
+        "id": "doors",
+        "name": "Doors",
+        "material": "Wood or metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "windows",
+        "name": "Windows",
+        "material": "Glass",
+        "shape": "cylinder"
+       },
+       {
+        "id": "blackboard",
+        "name": "Blackboard",
+        "material": "Dry erase board",
+        "shape": "cylinder"
+       },
+       {
+        "id": "desks",
+        "name": "Desks",
+        "material": "Wood or metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chairs",
+        "name": "Chairs",
+        "material": "Plastic or wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "whiteboard",
+        "name": "Whiteboard",
+        "material": "Dry erase board",
+        "shape": "cylinder"
+       },
+       {
+        "id": "lighting",
+        "name": "Lighting",
+        "material": "LED",
+        "shape": "cylinder"
+       },
+       {
+        "id": "power_outlets",
+        "name": "Power Outlets",
+        "material": "Plastic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ventilation",
+        "name": "Ventilation",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "fire_extinguisher",
+        "name": "Fire Extinguisher",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "lockers",
+        "name": "Lockers",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "teacher_desk",
+        "name": "Teacher's Desk",
+        "material": "Wood or metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "teacher_chair",
+        "name": "Teacher's Chair",
+        "material": "Wood or metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "bookshelves",
+        "name": "Bookshelves",
+        "material": "Wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "projector",
+        "name": "Projector",
+        "material": "Plastic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "projector_screen",
+        "name": "Projector Screen",
+        "material": "Fabric",
+        "shape": "cylinder"
+       },
+       {
+        "id": "sound_system",
+        "name": "Sound System",
+        "material": "Plastic",
+        "shape": "cylinder"
+       },
+       {
+        "id": "classroom_cycle",
+        "name": "Classroom Cycle",
+        "material": "Undefined",
+        "shape": "cylinder"
+       },
+       {
+        "id": "classroom_cycle_stages",
+        "name": "Classroom Cycle Stages",
+        "material": "Undefined",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "floor",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "walls",
+        "to": "ceiling",
+        "type": "supports"
+       },
+       {
+        "from": "doors",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "windows",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "blackboard",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "desks",
+        "to": "floor",
+        "type": "supports"
+       },
+       {
+        "from": "chairs",
+        "to": "desks",
+        "type": "attached_to"
+       },
+       {
+        "from": "whiteboard",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "lighting",
+        "to": "ceiling",
+        "type": "attached_to"
+       },
+       {
+        "from": "power_outlets",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "ventilation",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "fire_extinguisher",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "lockers",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "teacher_desk",
+        "to": "floor",
+        "type": "supports"
+       },
+       {
+        "from": "teacher_chair",
+        "to": "teacher_desk",
+        "type": "attached_to"
+       },
+       {
+        "from": "bookshelves",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "projector",
+        "to": "floor",
+        "type": "supports"
+       },
+       {
+        "from": "projector_screen",
+        "to": "walls",
+        "type": "attached_to"
+       },
+       {
+        "from": "sound_system",
+        "to": "floor",
+        "type": "supports"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the classroom are not specified and can vary based on the space available.",
+       "The specific materials and shapes of some parts are not precisely defined and can vary based on the design and budget.",
+       "The classroom cycle stages are not explicitly defined and can vary based on the teaching method and curriculum."
+      ]
+     }
+    },
+    {
+     "id": "knee",
+     "prompt": "Show a human knee and how it bends.",
+     "seconds": 304.0,
+     "completion_tokens": 1218,
+     "tokens_per_second": 4.01,
+     "schema_valid_json": true,
+     "parts_returned": 9,
+     "part_names": [
+      "Femur",
+      "Tibia",
+      "Patella",
+      "Ligaments",
+      "Menisci",
+      "Tendons",
+      "Muscles",
+      "Joint Cavity",
+      "Bending Cycle"
+     ],
+     "expected_found": [
+      "femur",
+      "tibia",
+      "patella"
+     ],
+     "coverage": 0.5,
+     "supplied_beyond_the_prompt": 9,
+     "has_hierarchy": false,
+     "relationships": 12,
+     "behaviours": 0,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "uncertainties": 4,
+     "document": {
+      "subject": "Human Knee",
+      "purpose": "To demonstrate the structure and movement of a human knee during bending",
+      "parts": [
+       {
+        "id": "femur",
+        "name": "Femur",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tibia",
+        "name": "Tibia",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "patella",
+        "name": "Patella",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ligaments",
+        "name": "Ligaments",
+        "material": "Collagen",
+        "shape": "tube"
+       },
+       {
+        "id": "menisci",
+        "name": "Menisci",
+        "material": "Cartilage",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tendons",
+        "name": "Tendons",
+        "material": "Collagen",
+        "shape": "tube"
+       },
+       {
+        "id": "muscles",
+        "name": "Muscles",
+        "material": "Muscle tissue",
+        "shape": "cylinder"
+       },
+       {
+        "id": "joint_cavity",
+        "name": "Joint Cavity",
+        "material": "Synovial fluid",
+        "shape": "cylinder"
+       },
+       {
+        "id": "bending_cycle",
+        "name": "Bending Cycle",
+        "material": "N/A",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "femur",
+        "to": "tibia",
+        "type": "rotates_about",
+        "axis": "z"
+       },
+       {
+        "from": "femur",
+        "to": "patella",
+        "type": "slides_in",
+        "axis": "y"
+       },
+       {
+        "from": "patella",
+        "to": "tibia",
+        "type": "slides_in",
+        "axis": "y"
+       },
+       {
+        "from": "ligaments",
+        "to": "femur",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "ligaments",
+        "to": "tibia",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "menisci",
+        "to": "tibia",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "tendons",
+        "to": "muscles",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "tendons",
+        "to": "tibia",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "joint_cavity",
+        "to": "femur",
+        "type": "contains",
+        "axis": "x"
+       },
+       {
+        "from": "joint_cavity",
+        "to": "tibia",
+        "type": "contains",
+        "axis": "x"
+       },
+       {
+        "from": "bending_cycle",
+        "to": "femur",
+        "type": "attached_to",
+        "axis": "x"
+       },
+       {
+        "from": "bending_cycle",
+        "to": "tibia",
+        "type": "attached_to",
+        "axis": "x"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the femur, tibia, and patella vary among individuals and can be influenced by age, gender, and overall health.",
+       "The exact shape and size of the ligaments, menisci, and tendons can vary and are not precisely cylindrical.",
+       "The exact mechanism of how the muscles interact with the tendons and bones during the bending cycle is complex and not fully understood.",
+       "The exact volume and composition of the synovial fluid in the joint cavity can vary."
+      ],
+      "cycle": {
+       "name": "Bending Cycle",
+       "stages": [
+        {
+         "name": "Extension",
+         "at_fraction": 0,
+         "describes": "The knee is fully extended, with the femur and tibia in a straight line."
+        },
+        {
+         "name": "Partial Flexion",
+         "at_fraction": 0.25,
+         "describes": "The knee begins to bend, with the femur rotating slightly about the tibia."
+        },
+        {
+         "name": "Mid-Flexion",
+         "at_fraction": 0.5,
+         "describes": "The knee is at a 90-degree angle, with the femur and tibia forming a right angle."
+        },
+        {
+         "name": "Deep Flexion",
+         "at_fraction": 0.75,
+         "describes": "The knee is bent to a greater degree, with the femur rotating further about the tibia."
+        },
+        {
+         "name": "Full Flexion",
+         "at_fraction": 1,
+         "describes": "The knee is fully flexed, with the femur rotated as far as possible about the tibia."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 3.5,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "seconds": 81.9,
+     "completion_tokens": 627,
+     "tokens_per_second": 7.66,
+     "schema_valid_json": true,
+     "parts_returned": 5,
+     "part_names": [
+      "Door",
+      "Hinge 1",
+      "Hinge 2",
+      "Pivot",
+      "Axis"
+     ],
+     "expected_found": [
+      "hinge"
+     ],
+     "coverage": 0.25,
+     "supplied_beyond_the_prompt": 4,
+     "has_hierarchy": false,
+     "relationships": 5,
+     "behaviours": 1,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "uncertainties": 3,
+     "document": {
+      "subject": "Simple Door",
+      "purpose": "To open and close using two hinges.",
+      "parts": [
+       {
+        "id": "door",
+        "name": "Door",
+        "material": "Metal or Wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "hinge1",
+        "name": "Hinge 1",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "hinge2",
+        "name": "Hinge 2",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "pivot",
+        "name": "Pivot",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "axis",
+        "name": "Axis",
+        "material": "Metal",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "door",
+        "to": "hinge1",
+        "type": "attached_to"
+       },
+       {
+        "from": "door",
+        "to": "hinge2",
+        "type": "attached_to"
+       },
+       {
+        "from": "hinge1",
+        "to": "axis",
+        "type": "attached_to"
+       },
+       {
+        "from": "hinge2",
+        "to": "axis",
+        "type": "attached_to"
+       },
+       {
+        "from": "axis",
+        "to": "pivot",
+        "type": "attached_to"
+       }
+      ],
+      "uncertainties": [
+       "The exact material and shape of the door may vary based on design and functionality.",
+       "The exact material and shape of the hinges may vary based on design and functionality.",
+       "The exact material and shape of the pivot may vary based on design and functionality."
+      ],
+      "behaviours": [
+       {
+        "part": "door",
+        "kind": "open_close",
+        "axis": "x",
+        "amount": 1,
+        "period_s": 0.5
+       }
+      ],
+      "cycle": {
+       "name": "Door Opening and Closing Cycle",
+       "stages": [
+        {
+         "name": "Closed",
+         "at_fraction": 0
+        },
+        {
+         "name": "Opening",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Open",
+         "at_fraction": 1
+        },
+        {
+         "name": "Closing",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Closed",
+         "at_fraction": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bicycle-drivetrain",
+     "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+     "seconds": 128.6,
+     "completion_tokens": 1072,
+     "tokens_per_second": 8.34,
+     "schema_valid_json": true,
+     "parts_returned": 19,
+     "part_names": [
+      "Seat",
+      "Handlebars",
+      "Pedals",
+      "Crankset",
+      "Chainring",
+      "Chain",
+      "Cassette",
+      "Sprocket",
+      "Rear Wheel",
+      "Pedal Force",
+      "Torque",
+      "Angular Velocity",
+      "Gear Ratio",
+      "Torque Transmitted",
+      "Angular Acceleration",
+      "Torque on Wheel",
+      "Angular Velocity of Wheel",
+      "Torque on Wheel",
+      "Torque on Wheel"
+     ],
+     "expected_found": [
+      "pedal",
+      "chainring",
+      "chain",
+      "sprocket",
+      "rear wheel"
+     ],
+     "coverage": 0.83,
+     "supplied_beyond_the_prompt": 18,
+     "has_hierarchy": false,
+     "relationships": 7,
+     "behaviours": 0,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "uncertainties": 8,
+     "document": {
+      "subject": "Bicycle Drivetrain",
+      "purpose": "To demonstrate the process of pedaling turning the rear wheel",
+      "parts": [
+       {
+        "id": "seat",
+        "name": "Seat",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "handlebars",
+        "name": "Handlebars",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "pedals",
+        "name": "Pedals",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "crankset",
+        "name": "Crankset",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chainring",
+        "name": "Chainring",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chain",
+        "name": "Chain",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "cassette",
+        "name": "Cassette",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "sprocket",
+        "name": "Sprocket",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "rear_wheel",
+        "name": "Rear Wheel",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "pedal_force",
+        "name": "Pedal Force",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "torque",
+        "name": "Torque",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "angular_velocity",
+        "name": "Angular Velocity",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "gear_ratio",
+        "name": "Gear Ratio",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "torque_transmitted",
+        "name": "Torque Transmitted",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "angular_acceleration",
+        "name": "Angular Acceleration",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "torque_on_wheel",
+        "name": "Torque on Wheel",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "angular_velocity_wheel",
+        "name": "Angular Velocity of Wheel",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "torque_on_wheel",
+        "name": "Torque on Wheel",
+        "material": "Uncertainty",
+        "shape": "torus"
+       },
+       {
+        "id": "torque_on_wheel",
+        "name": "Torque on Wheel",
+        "material": "Uncertainty",
+        "shape": "torus"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "pedal_force",
+        "to": "torque",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torque",
+        "to": "angular_velocity",
+        "type": "conducts_to"
+       },
+       {
+        "from": "angular_velocity",
+        "to": "gear_ratio",
+        "type": "conducts_to"
+       },
+       {
+        "from": "gear_ratio",
+        "to": "torque_transmitted",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torque_transmitted",
+        "to": "angular_acceleration",
+        "type": "conducts_to"
+       },
+       {
+        "from": "angular_acceleration",
+        "to": "torque_on_wheel",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torque_on_wheel",
+        "to": "angular_velocity_wheel",
+        "type": "conducts_to"
+       }
+      ],
+      "uncertainties": [
+       "pedal_force",
+       "torque",
+       "angular_velocity",
+       "gear_ratio",
+       "torque_transmitted",
+       "angular_acceleration",
+       "torque_on_wheel",
+       "angular_velocity_wheel"
+      ],
+      "cycle": {
+       "name": "Pedaling to Wheel Rotation",
+       "stages": [
+        {
+         "name": "Pedaling",
+         "at_fraction": 0.0,
+         "describes": "The act of pushing down on the pedals"
+        },
+        {
+         "name": "Chainring Rotation",
+         "at_fraction": 0.25,
+         "describes": "The chainring rotates due to the pedal force"
+        },
+        {
+         "name": "Chain Rotation",
+         "at_fraction": 0.5,
+         "describes": "The chain rotates around the sprocket"
+        },
+        {
+         "name": "Sprocket Rotation",
+         "at_fraction": 0.75,
+         "describes": "The sprocket rotates due to the chain force"
+        },
+        {
+         "name": "Rear Wheel Rotation",
+         "at_fraction": 1.0,
+         "describes": "The rear wheel rotates due to the sprocket force"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "seconds": 402.8,
+     "completion_tokens": 3000,
+     "tokens_per_second": 7.45,
+     "schema_valid_json": false,
+     "error": "not JSON: Expecting value: line 78 column 168 (char 10852)",
+     "raw_head": "{\n  \"subject\": \"Single-Cylinder Four-Stroke Engine\",\n  \"purpose\": \"One Operating Cycle\",\n  \"parts\": [\n    {\"id\": \"cylinder\", \"name\": \"Cylinder\", \"material\": \"Cast Iron\", \"shape\": \"cylinder\"},\n    {\"id\": \"piston\", \"name\": \"Piston\", \"material\": \"Cast Iron\", \"shape\": \"cylinder\"},\n    {\"id\": \"crankshaft\", \"name\": \"Crankshaft\", \"material\": \"Steel\", \"shape\": \"cylinder\"},\n    {\"id\": \"connectingrod\", \"nam"
+    },
+    {
+     "id": "classroom",
+     "prompt": "Create a classroom for thirty children.",
+     "seconds": 152.6,
+     "completion_tokens": 1226,
+     "tokens_per_second": 8.03,
+     "schema_valid_json": true,
+     "parts_returned": 17,
+     "part_names": [
+      "Entrance",
+      "Floor",
+      "Walls",
+      "Ceiling",
+      "Windows",
+      "Doors",
+      "Seating",
+      "Tables",
+      "Storage",
+      "Lighting",
+      "Heating",
+      "Cooling",
+      "Sound",
+      "Internet",
+      "Power",
+      "Security",
+      "Curriculum"
+     ],
+     "expected_found": [
+      "floor"
+     ],
+     "coverage": 0.14,
+     "supplied_beyond_the_prompt": 17,
+     "has_hierarchy": false,
+     "relationships": 16,
+     "behaviours": 0,
+     "cycle_stages": 4,
+     "dimensions": 0,
+     "uncertainties": 3,
+     "document": {
+      "subject": "Classroom Design",
+      "purpose": "To create an educational environment for thirty children",
+      "parts": [
+       {
+        "id": "entrance",
+        "name": "Entrance",
+        "purpose": "To allow easy entry and exit",
+        "shape": "cylinder"
+       },
+       {
+        "id": "floor",
+        "name": "Floor",
+        "material": "concrete",
+        "shape": "cylinder"
+       },
+       {
+        "id": "walls",
+        "name": "Walls",
+        "material": "wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ceiling",
+        "name": "Ceiling",
+        "material": "plasterboard",
+        "shape": "cylinder"
+       },
+       {
+        "id": "windows",
+        "name": "Windows",
+        "material": "glass",
+        "shape": "cylinder"
+       },
+       {
+        "id": "doors",
+        "name": "Doors",
+        "material": "steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "seating",
+        "name": "Seating",
+        "material": "wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tables",
+        "name": "Tables",
+        "material": "wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "storage",
+        "name": "Storage",
+        "material": "metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "lighting",
+        "name": "Lighting",
+        "material": "LED",
+        "shape": "cylinder"
+       },
+       {
+        "id": "heating",
+        "name": "Heating",
+        "material": "electric",
+        "shape": "cylinder"
+       },
+       {
+        "id": "cooling",
+        "name": "Cooling",
+        "material": "air conditioning",
+        "shape": "cylinder"
+       },
+       {
+        "id": "sound",
+        "name": "Sound",
+        "material": "soundproofing",
+        "shape": "cylinder"
+       },
+       {
+        "id": "internet",
+        "name": "Internet",
+        "material": "cable",
+        "shape": "cylinder"
+       },
+       {
+        "id": "power",
+        "name": "Power",
+        "material": "cable",
+        "shape": "cylinder"
+       },
+       {
+        "id": "security",
+        "name": "Security",
+        "material": "alarm system",
+        "shape": "cylinder"
+       },
+       {
+        "id": "curriculum",
+        "name": "Curriculum",
+        "material": "educational content",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "entrance",
+        "to": "floor",
+        "type": "supports"
+       },
+       {
+        "from": "floor",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "walls",
+        "to": "ceiling",
+        "type": "supports"
+       },
+       {
+        "from": "windows",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "doors",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "seating",
+        "to": "tables",
+        "type": "supports"
+       },
+       {
+        "from": "tables",
+        "to": "seating",
+        "type": "supports"
+       },
+       {
+        "from": "storage",
+        "to": "tables",
+        "type": "supports"
+       },
+       {
+        "from": "lighting",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "heating",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "cooling",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "sound",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "internet",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "power",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "security",
+        "to": "walls",
+        "type": "supports"
+       },
+       {
+        "from": "curriculum",
+        "to": "walls",
+        "type": "supports"
+       }
+      ],
+      "uncertainties": [
+       "The specific size and shape of the classroom may vary based on local regulations and preferences.",
+       "The exact material and shape of the heating and cooling systems may vary based on local regulations and preferences.",
+       "The specific size and shape of the storage area may vary based on local regulations and preferences."
+      ],
+      "cycle": {
+       "name": "Classroom Operation Cycle",
+       "stages": [
+        {
+         "name": "Setup",
+         "at_fraction": 0
+        },
+        {
+         "name": "Teaching",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Break",
+         "at_fraction": 0.75
+        },
+        {
+         "name": "Cleanup",
+         "at_fraction": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "knee",
+     "prompt": "Show a human knee and how it bends.",
+     "seconds": 78.7,
+     "completion_tokens": 645,
+     "tokens_per_second": 8.19,
+     "schema_valid_json": true,
+     "parts_returned": 8,
+     "part_names": [
+      "Thighbone",
+      "Shinbone",
+      "Kneecap",
+      "Connective Tissue",
+      "Articular Cartilage",
+      "Muscular System",
+      "Synovial Fluid",
+      "Joint"
+     ],
+     "expected_found": [
+      "cartilage"
+     ],
+     "coverage": 0.17,
+     "supplied_beyond_the_prompt": 8,
+     "has_hierarchy": false,
+     "relationships": 5,
+     "behaviours": 3,
+     "cycle_stages": 4,
+     "dimensions": 0,
+     "uncertainties": 3,
+     "document": {
+      "subject": "Human Knee",
+      "purpose": "Bending",
+      "parts": [
+       {
+        "id": "femur",
+        "name": "Thighbone",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tibia",
+        "name": "Shinbone",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "patella",
+        "name": "Kneecap",
+        "material": "Bone",
+        "shape": "plate"
+       },
+       {
+        "id": "ligaments",
+        "name": "Connective Tissue",
+        "material": "Collagen",
+        "shape": "tube"
+       },
+       {
+        "id": "menisci",
+        "name": "Articular Cartilage",
+        "material": "Cartilage",
+        "shape": "cylinder"
+       },
+       {
+        "id": "muscles",
+        "name": "Muscular System",
+        "material": "Muscle Fibers",
+        "shape": "tube"
+       },
+       {
+        "id": "synovial",
+        "name": "Synovial Fluid",
+        "material": "Liquid",
+        "shape": "plate"
+       },
+       {
+        "id": "joint",
+        "name": "Joint",
+        "material": "Cartilage",
+        "shape": "cylinder"
+       }
+      ],
+      "relationships": [
+       {
+        "from": "femur",
+        "to": "joint",
+        "type": "attached_to"
+       },
+       {
+        "from": "tibia",
+        "to": "joint",
+        "type": "attached_to"
+       },
+       {
+        "from": "patella",
+        "to": "joint",
+        "type": "attached_to"
+       },
+       {
+        "from": "muscles",
+        "to": "joint",
+        "type": "attached_to"
+       },
+       {
+        "from": "synovial",
+        "to": "joint",
+        "type": "contains"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the femur, tibia, and patella vary significantly among individuals.",
+       "The exact dimensions of the muscles and ligaments are not specified in typical values.",
+       "The exact cycle stages of knee bending are not universally defined, as they can vary based on the individual's anatomy and flexibility."
+      ],
+      "behaviours": [
+       {
+        "part": "muscles",
+        "kind": "translate",
+        "axis": "y"
+       },
+       {
+        "part": "ligaments",
+        "kind": "state_change",
+        "axis": "y"
+       },
+       {
+        "part": "synovial",
+        "kind": "flow",
+        "axis": "y"
+       }
+      ],
+      "cycle": {
+       "name": "Knee Bending Cycle",
+       "stages": [
+        {
+         "name": "Preparation",
+         "at_fraction": 0
+        },
+        {
+         "name": "Flexion",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Midpoint",
+         "at_fraction": 0.75
+        },
+        {
+         "name": "Extension",
+         "at_fraction": 1
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

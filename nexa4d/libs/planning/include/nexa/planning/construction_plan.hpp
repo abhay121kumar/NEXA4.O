@@ -1,0 +1,99 @@
+// nexa::planning — the construction plan: generic construction concepts between an understanding and geometry.
+//
+// A semantic graph says what a thing is made of and how the parts relate. Geometry needs more: where each level sits,
+// how big the footprint is, which runs the walls follow, which wall each opening passes through, where a stair joins
+// two levels, what covers the top. This contract carries exactly that, in metres, with every number either taken from
+// the understanding or recorded as an assumption. Nothing here names a category: levels, walls, openings, stairs and
+// a roof are how any storeyed construction is described - a home, a school, a barn, a hospital wing.
+//
+// The application's spatial planner fills it from a validated physical graph; a construction capability provider in
+// the creation module turns it into a CreationPlan. planning owns the contract; neither side sees the other.
+#pragma once
+
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "nexa/foundation/serialization.hpp"
+
+namespace nexa::planning {
+
+using nexa::foundation::Json;
+
+struct Footprint { double x_m = 0.0, y_m = 0.0; };                 // outer size of the envelope, centred on the origin
+
+struct Level {
+  std::string part_id, name;       // the graph part this level is (role: level)
+  int index = 0;                   // 0 = lowest
+  double elevation_m = 0.0;        // finished-floor height above the ground plane
+  double height_m = 2.7;           // floor to the next floor (or to the roof)
+};
+
+struct WallRun {
+  std::string id;                  // plan key: "<part>/<side>_<level>" - unique, stable, traceable
+  std::string part_id;             // the graph part these runs belong to: a wall part, or the level when no wall part exists
+  int level = 0;
+  std::string side;                // "south", "east", "north", "west" or a free name for interior runs
+  double x0 = 0, y0 = 0, x1 = 0, y1 = 0;   // the run on the plan, metres
+  double height_m = 2.7, thickness_m = 0.25;
+};
+
+struct Opening {
+  std::string part_id;             // the graph part (role: opening); copies beyond the first are keyed "<part>#2", "#3", ...
+  std::string kind;                // "door" | "window" | "opening" - construction vocabulary, not a category
+  std::string wall_id;             // the WallRun it passes through
+  double offset_m = 0.0;           // along the run from (x0, y0) to the opening's left edge
+  double width_m = 0.9, height_m = 2.1, sill_m = 0.0;
+};
+
+struct Stair {
+  std::string part_id;             // the graph part (role: circulation)
+  int from_level = 0, to_level = 1;
+  double x_m = 0.0, y_m = 0.0;     // where the lower end stands on the plan
+  double width_m = 1.0, run_m = 3.0;
+};
+
+struct Roof {
+  std::string part_id;
+  std::string kind = "pitched";    // "pitched" | "flat"
+  double pitch_deg = 30.0, overhang_m = 0.3, thickness_m = 0.2;
+};
+
+/** A part the plan could not lay out: it is placed inside its level so it exists and can be found, and the plan says so. */
+struct PlacedInside { std::string part_id; int level = 0; std::string reason; };
+
+struct ConstructionPlan {
+  std::string subject, subject_type;         // "small two-storey family home", "understood.small_two_storey_family_home"
+  std::map<std::string, std::string> names;  // part id -> the name a person reads, for every part the plan mentions
+  std::map<std::string, std::string> materials;   // part id -> material the understanding gave, where it did
+  Footprint footprint;
+  std::vector<Level> levels;                 // ordered by index
+  std::vector<WallRun> walls;
+  std::vector<Opening> openings;
+  std::vector<Stair> stairs;
+  std::optional<Roof> roof;
+  std::string foundation_part_id;            // empty when the understanding names no foundation
+  std::vector<PlacedInside> placed;
+  std::vector<std::string> assumptions, limitations;
+
+  /** Enough to raise an envelope: at least one level and a footprint with area. */
+  bool hasEnvelope() const { return !levels.empty() && footprint.x_m > 0.0 && footprint.y_m > 0.0; }
+  std::string nameOf(const std::string& part_id) const { auto it = names.find(part_id); return it == names.end() ? part_id : it->second; }
+  std::string materialOf(const std::string& part_id, const std::string& fallback) const { auto it = materials.find(part_id); return it == materials.end() || it->second.empty() ? fallback : it->second; }
+
+  Json toJson() const {
+    Json j{{"subject", subject}, {"subject_type", subject_type}, {"footprint", {{"x_m", footprint.x_m}, {"y_m", footprint.y_m}}},
+           {"foundation_part_id", foundation_part_id}, {"assumptions", assumptions}, {"limitations", limitations}, {"names", names},
+           {"levels", Json::array()}, {"walls", Json::array()}, {"openings", Json::array()}, {"stairs", Json::array()}, {"placed", Json::array()}};
+    for (const auto& l : levels) j["levels"].push_back({{"part_id", l.part_id}, {"name", l.name}, {"index", l.index}, {"elevation_m", l.elevation_m}, {"height_m", l.height_m}});
+    for (const auto& w : walls) j["walls"].push_back({{"id", w.id}, {"part_id", w.part_id}, {"level", w.level}, {"side", w.side}, {"x0", w.x0}, {"y0", w.y0}, {"x1", w.x1}, {"y1", w.y1}, {"height_m", w.height_m}, {"thickness_m", w.thickness_m}});
+    for (const auto& o : openings) j["openings"].push_back({{"part_id", o.part_id}, {"kind", o.kind}, {"wall_id", o.wall_id}, {"offset_m", o.offset_m}, {"width_m", o.width_m}, {"height_m", o.height_m}, {"sill_m", o.sill_m}});
+    for (const auto& s : stairs) j["stairs"].push_back({{"part_id", s.part_id}, {"from_level", s.from_level}, {"to_level", s.to_level}, {"x_m", s.x_m}, {"y_m", s.y_m}, {"width_m", s.width_m}, {"run_m", s.run_m}});
+    for (const auto& p : placed) j["placed"].push_back({{"part_id", p.part_id}, {"level", p.level}, {"reason", p.reason}});
+    if (roof) j["roof"] = {{"part_id", roof->part_id}, {"kind", roof->kind}, {"pitch_deg", roof->pitch_deg}, {"overhang_m", roof->overhang_m}, {"thickness_m", roof->thickness_m}};
+    return j;
+  }
+};
+
+}  // namespace nexa::planning

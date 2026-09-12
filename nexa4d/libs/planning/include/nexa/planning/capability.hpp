@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "nexa/intent/document.hpp"
+#include "nexa/planning/construction_plan.hpp"
 #include "nexa/planning/plan.hpp"
 namespace nexa::planning {
 struct CapabilityDescriptor { std::string provider_id, version; std::vector<std::string> features; bool progressive=false, supports_time=false; };
@@ -14,6 +15,19 @@ class IPlanningProvider {
   virtual double suitability(const nexa::intent::IntentDocument&) const = 0;
   virtual PlanResult plan(const nexa::intent::IntentDocument&) = 0;
 };
+/**
+ * A construction capability: turns a ConstructionPlan (levels, walls, openings, stairs, roof - generic construction
+ * concepts) into a CreationPlan. Chosen by suitability against the plan's contents, never by what the thing is called;
+ * a provider that raises storeyed envelopes serves a home, a school and a barn alike, and refuses an engine.
+ */
+class IConstructionCapabilityProvider {
+ public:
+  virtual ~IConstructionCapabilityProvider() = default;
+  virtual CapabilityDescriptor describe() const = 0;
+  virtual double suitability(const ConstructionPlan&) const = 0;
+  virtual PlanResult build(const ConstructionPlan&) = 0;
+};
+
 class CapabilityRegistry {
  public:
   void add(std::shared_ptr<IPlanningProvider> p) { providers_.push_back(std::move(p)); }

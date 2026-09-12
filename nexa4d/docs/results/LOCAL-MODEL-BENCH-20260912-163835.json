@@ -1,0 +1,131 @@
+{
+ "schema": "nexa.local-model-bench.v2",
+ "written_utc": "2026-09-12T11:08:35Z",
+ "path": "nexa understand -> NexaApplication (outline v2, structure, behaviour, field-level repair) -> evaluate-outcome",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\CATEGORY-LADDER-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "7b",
+   "weights": "qwen2.5-7b-instruct-q4_k_m.gguf",
+   "licence": "Apache-2.0",
+   "load_seconds": 36.7,
+   "cases": [
+    {
+     "id": "home",
+     "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+     "wall_seconds": 454.4,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-home.log",
+     "transcript": "builds\\bench\\transcripts\\7b-home",
+     "transcript_calls": 7,
+     "understanding": "builds\\bench\\7b-home.json",
+     "subject": "Two-Storey Family Home",
+     "requested_subject": "small two-storey family home",
+     "systems": 5,
+     "parts": 10,
+     "part_names": [
+      "Foundation",
+      "Floor Joists",
+      "Siding",
+      "Sheathing",
+      "Roof Trusses",
+      "Shingles",
+      "Subfloor",
+      "Cabinets",
+      "first floor",
+      "ground floor"
+     ],
+     "parented_parts": 6,
+     "relationships": 7,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 12,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "section_reasks": 0,
+     "seconds_to_outline": 85.044089,
+     "seconds_total": 454.333436,
+     "tokens_total": 1594,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Two-Storey Family Home' vs head 'home'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: wall, door, window, staircase|stairs|stair"
+      },
+      {
+       "name": "distinct_ground_and_first",
+       "pass": true,
+       "detail": "ground floor -> ground_floor, first floor -> first_floor"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_ground_supports_first",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_door_attached_to_wall",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['floor_joists', 'siding', 'sheathing', 'roof_trusses', 'shingles', 'subfloor']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear teeth', 'thread']; declared unsupported: ['gear teeth', 'thread']"
+      },
+      {
+       "name": "every_pass_landed",
+       "pass": true,
+       "detail": "completed: ['dimensions', 'hierarchy', 'outline', 'relationships', 'systems']; needed: ['hierarchy', 'outline', 'relationships']"
+      },
+      {
+       "name": "semantic_dimensions_pass_without_degradation",
+       "pass": true,
+       "detail": "all six PASS; capability_coverage=FAIL (informational)"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "85 s against 30 s"
+      }
+     ],
+     "criteria_passed": 7,
+     "criteria_total": 11,
+     "failing": [
+      "essential_parts_present",
+      "relation_ground_supports_first",
+      "relation_door_attached_to_wall",
+      "outline_within_target"
+     ]
+    }
+   ]
+  }
+ ]
+}

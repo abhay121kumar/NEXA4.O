@@ -1,0 +1,201 @@
+{
+ "schema": "nexa.knowledge-coverage-probe.v1",
+ "written_utc": "2026-09-12T13:37:34Z",
+ "subject": "house",
+ "read_only": true,
+ "downloaded": false,
+ "raw_responses": "builds\\logs\\knowledge-probe\\20260912-190734",
+ "requirements": {
+  "parts": [
+   "storey",
+   "wall",
+   "roof",
+   "door",
+   "window",
+   "staircase",
+   "foundation"
+  ],
+  "relations": [
+   "floor ordering (above/below)",
+   "structural support path",
+   "opening hosted by a wall",
+   "staircase connects levels"
+  ]
+ },
+ "sources": [
+  {
+   "source": "wikidata",
+   "licence": "CC0 1.0 (https://www.wikidata.org/wiki/Wikidata:Licensing)",
+   "calls": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3FitemLabel%20%3Fdesc%20WHERE%20%7B%20%3Fitem%20rdfs%3Alabel%20%22house%22%40en%20.%20OPTIONAL%20%7B%20%3Fitem%20schema%3Adescription%20%3Fdesc%20FILTER%28LANG%28%3Fdesc%29%3D%22en%22%29%20%7D%20%7D%20LIMIT%2010",
+     "ok": true,
+     "status": 200,
+     "seconds": 1.0
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20wd%3AQ1318393%20wdt%3AP527%20%3Fpart%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.8
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20%3Fpart%20wdt%3AP361%20wd%3AQ1318393%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.8
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20wd%3AQ2088403%20wdt%3AP527%20%3Fpart%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.5
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20%3Fpart%20wdt%3AP361%20wd%3AQ2088403%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.7
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20wd%3AQ20019676%20wdt%3AP527%20%3Fpart%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.5
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20%3Fpart%20wdt%3AP361%20wd%3AQ20019676%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.5
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20wd%3AQ29574873%20wdt%3AP527%20%3Fpart%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.5
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fpart%20%3FpartLabel%20WHERE%20%7B%20%3Fpart%20wdt%3AP361%20wd%3AQ29574873%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "seconds": 0.9
+    }
+   ],
+   "items": [
+    {
+     "id": "Q1318393",
+     "description": "children's game, in which players take on the roles of a nuclear family (e.g. parents, children, a newborn, pets), often with props, such as toy food, and sometimes with dolls playing certain roles"
+    },
+    {
+     "id": "Q2088403",
+     "description": "in astrology, division of the horoscope into 12 sectors, corresponding to the zodiac signs"
+    },
+    {
+     "id": "Q20019676",
+     "description": "birthplace of Biagio Gioacchino Miraglia in Cosenza, Italy"
+    },
+    {
+     "id": "Q29574873",
+     "description": "alley house on Rathausgasse in Aarau in the canton of Aargau, Switzerland"
+    },
+    {
+     "id": "Q29575456",
+     "description": "residential house in Baden in the canton of Aargau, Switzerland"
+    },
+    {
+     "id": "Q29575496",
+     "description": "alley house in Baden in the canton of Aargau, Switzerland"
+    },
+    {
+     "id": "Q29575567",
+     "description": "house in Baden in the canton of Aargau, Switzerland."
+    },
+    {
+     "id": "Q29575571",
+     "description": "house in Baden in the canton of Aargau, Switzerland"
+    },
+    {
+     "id": "Q29575846",
+     "description": "alley house in Brugg in the canton of Aargau, Switzerland"
+    },
+    {
+     "id": "Q29575859",
+     "description": "residential building in Brugg in the canton of Aargau, Switzerland"
+    }
+   ],
+   "claims": [],
+   "part_coverage": {
+    "storey": false,
+    "wall": false,
+    "roof": false,
+    "door": false,
+    "window": false,
+    "staircase": false,
+    "foundation": false
+   },
+   "relation_coverage": {
+    "floor ordering (above/below)": false,
+    "structural support path": false,
+    "opening hosted by a wall": false,
+    "staircase connects levels": false
+   },
+   "labels": [],
+   "parts_covered": 0,
+   "parts_required": 7
+  },
+  {
+   "source": "conceptnet",
+   "licence": "CC BY-SA 4.0 (https://github.com/commonsense/conceptnet5/blob/master/LICENSE.txt)",
+   "calls": [
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/house&rel=/r/HasA&limit=100",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.1
+    },
+    {
+     "url": "https://api.conceptnet.io/query?end=/c/en/house&rel=/r/PartOf&limit=100",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.1
+    },
+    {
+     "url": "https://api.conceptnet.io/query?end=/c/en/house&rel=/r/AtLocation&limit=100",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0
+    },
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/house&rel=/r/MadeOf&limit=50",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0
+    }
+   ],
+   "claims": [],
+   "part_coverage": {
+    "storey": false,
+    "wall": false,
+    "roof": false,
+    "door": false,
+    "window": false,
+    "staircase": false,
+    "foundation": false
+   },
+   "relation_coverage": {
+    "floor ordering (above/below)": false,
+    "structural support path": false,
+    "opening hosted by a wall": false,
+    "staircase connects levels": false
+   },
+   "labels": [],
+   "parts_covered": 0,
+   "parts_required": 7
+  }
+ ],
+ "not_probed": {
+  "wordnet": "needs a local copy; the web interface is HTML, not an API",
+  "ifc": "a specification (CC BY-ND 4.0), not a data source; review before any transformation"
+ }
+}

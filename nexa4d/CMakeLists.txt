@@ -58,6 +58,16 @@ endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/libs/interaction/include)
   nexa_module(interaction foundation world transactions runtime intent planning creation)
 endif()
+# knowledge: what a local model says about a thing, typed and validated. Depends on foundation only: it must not
+# know about worlds, plans or renderers, because it is the boundary they all stand behind.
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/knowledge/include)
+  nexa_module(knowledge foundation)
+endif()
+# application: the composition root. It depends on the model seam (intent) and on knowledge; it does not depend on
+# any adapter, because adapters are injected by whichever application is running.
+if(EXISTS ${CMAKE_SOURCE_DIR}/libs/application/include)
+  nexa_module(application foundation intent knowledge planning creation)
+endif()
 
 # ---- Phase 1 prototype (single header, pre-1A): historical evidence kept buildable under tests/history.
 add_library(nexa_phase1_world INTERFACE)

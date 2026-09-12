@@ -1,0 +1,4575 @@
+# LinkedIn knowledge Abhay is gathering to improve the NEXA product
+
+**Created:** 12 September 2026
+**Last updated:** 12 September 2026, sources 7, 8 and 9 added
+**Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
+product.
+**Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
+copies of records that already existed elsewhere in this repository. Nothing in them is
+rewritten, shortened or interpreted, and nothing in the original files was edited, moved
+or deleted; those originals remain authoritative, so if one is ever corrected the copy
+here is stale until recopied. Source 7 onward are original records written directly in
+this file, on the owner's instruction of 12 September 2026 to keep new LinkedIn learning
+in one place.
+**Drive rule:** D-drive only.
+
+## Why this file exists
+
+Before today the LinkedIn learning was scattered across four folders under three
+different naming conventions, with no index. The rocket / 4D Gaussian Splatting post,
+the Shapr3D bar-stool video and the Rhino/Blender/ComfyUI architecture-agent post were
+never in the competitive-awareness note at all. This file gathers all of it.
+
+## What is copied here, and from where
+
+| # | Source file | What it holds | Copied |
+|---|---|---|---|
+| 1 | `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md` | Shapr3D bar-stool iPad video (29 Aug 2026) | whole file |
+| 2 | `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md` | ScanPlan LiDAR post, GPT-6 Astra, Human Atlas repost, the 6 Sep correction, Track4World post, Xenova fruit-fly simulation (Parts 1-7) | whole file |
+| 3 | `docs/research/my_personal_addon_research.txt` | the rocket / 4DV.ai / 4D Gaussian Splatting post and its 5 extracted learnings, the five-claims research programme, the CAD/Dassault discussion | whole file |
+| 4 | `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md` | the rocket video and architecture-agent post entered as scored candidates | lines 73-86 |
+| 5 | `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md` | what was accepted from the architecture-agent and rocket examples, their hard-gate failure, their weighted scores, their retained roles, the LinkedIn source link, the rocket-screenshot evidence boundary | lines 35-53, 148-175, 257-290 |
+| 6 | `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md` | the 4D-Gaussian-splatting read-half / write-half conclusion that became the research charter | lines 104-110, 171 |
+| 7 | none - written here | Cesium Vector Tiles and the AI-detected cracks on the Robert Street Bridge, St. Paul (post observed 12 Sep 2026) | ORIGINAL RECORD, not a copy |
+| 8 | none - written here | Plethscape, an Astra-built interactive 3D physiology lab (post observed 12 Sep 2026). Includes the owner-directed transparent-view feature specification for NEXA | ORIGINAL RECORD, not a copy |
+| 9 | none - written here | Astra autonomously building a bat in Blender (post observed 12 Sep 2026). Includes the owner thesis that no external tool or model service sits in the middle of NEXA | ORIGINAL RECORD, not a copy |
+
+## The LinkedIn posts themselves, in the order they were observed
+
+1. **Shapr3D bar-stool modelling video** - 29 Aug 2026, owner screenshots.
+2. **Rocket / 4DV.ai 4D Gaussian Splatting post** - owner screenshots, date not
+   recorded in the source; `4dv.ai` was not retrievable when checked.
+3. **Rhino / Blender / ComfyUI architecture-agent workflow post** by Mohammad
+   Alikhani - <https://www.linkedin.com/posts/mohammad-alikhani1991_hermes-day4-activity-7470831665825689601-T4RJ>
+4. **ScanPlan BV co-founder post** on indoor LiDAR semantic segmentation - 5 Sep 2026.
+5. **Human Atlas repost** (GPT-6 Astra-built 3D anatomy explorer) - 6 Sep 2026.
+6. **Track4World post** (4D reconstruction and dense 3D tracking) - 7 Sep 2026.
+7. **Xenova fruit-fly simulation** (Hugging Face Space, found via LinkedIn) - 10 Sep 2026.
+8. **Cesium Vector Tiles post** by Jake Steinerman, Developer Relations at Cesium, on
+   AI-detected cracks anchored to a 3D scan of the Robert Street Bridge in St. Paul,
+   Minnesota - posted about 5 Sep 2026, observed 12 Sep 2026.
+9. **Plethscape post** by Sameer Sontakey, Sensor Bio, on an interactive 3D physiology
+   lab for raw photoplethysmography built with GPT-6 Astra inside a Hermes agent fleet -
+   posted about 11 Sep 2026, observed 12 Sep 2026.
+10. **Astra builds a bat in Blender**, reposted by Guillermo Flor of AI Market Fit from
+    Alix Ollivier's original of about 5 Sep 2026 - reposted about 11 Sep 2026, observed
+    12 Sep 2026.
+
+## Standing caution that applies to everything below
+
+Two of the records copied here (Shapr3D, and Parts 1-4 of the ScanPlan/Astra note)
+were written BEFORE the correction of 6 September 2026. That correction is itself
+copied below as Part 5 of source 2, and it supersedes every architectural-placement,
+authorship, duration, priority and market-coverage claim made earlier in that note
+where the two conflict. Read Part 5 before acting on Parts 1-4.
+
+No section below admits anything into an evidence corpus, approves a dependency,
+names an approved interface, closes a checkpoint or amends the charter.
+
+---
+---
+
+# SOURCE 1 of 9 - verbatim copy
+
+**Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
+**Copied:** whole file, lines 1-83
+
+---
+
+# Prior-system note — Shapr3D (Q11 standing competitive awareness)
+
+**Recorded:** 29 August 2026  
+**Trigger:** owner saw a Shapr3D LinkedIn video (bar-stool modeling on iPad) and asked
+whether NEXA's research goal is now useless  
+**Evidence basis:** owner-relayed screenshots of the LinkedIn post plus one web search
+(29 Aug 2026); no corpus admission, no frozen-boundary change, D-drive only  
+**Charter home:** Q11 (prior-system audit, standing), Appendix A classifications, P0/P3,
+H8, and the vision guardrail's competitive direction of 15 August 2026
+
+## What was observed (from the owner's screenshots)
+
+A person models a bar stool on an iPad with Apple Pencil: sketches a circle, offsets an
+edge, extrudes a cylinder, chamfers/fillets it into a cone, revolves a profile through
+245°, shells the seat to a wall thickness, extrudes and trims the backrest, applies
+fillets and materials, then reviews the finished stool on a laptop and desktop with a
+3D mouse. The interface is exceptionally clean: tool prompts follow the pen tip,
+dimensions appear inline as drag labels, menus stay out of the way.
+
+## What Shapr3D is (web facts)
+
+Direct- and history-based CAD for iPad, Mac and Windows, built on the **Siemens
+Parasolid kernel — the same modeling engine as SolidWorks and NX** — founded by István
+Csanády in Budapest. Its distinctive strength is interaction quality: Apple Pencil,
+multi-touch, mouse and keyboard blended into a low-friction geometry workflow.
+
+## Classification against the charter — why this does not displace NEXA
+
+1. **It is the paradigm, polished.** Every step in the video is the human translating
+   intent into geometry operations: the person must already know that a stool =
+   circle → offset → extrude → chamfer → revolve → shell → fillet. Charter P3 names
+   this exact obligation as the disease ("activate the hole wizard, then set
+   parameters in dialog three"); Shapr3D replaces the dialog with a pen but keeps the
+   human as the translator. The tool is a beautiful chisel; the person is still the
+   carver.
+2. **Kernel lineage places it squarely inside the incumbent ecosystem.** Parasolid is
+   Siemens' kernel; Appendix A classifies geometry kernels as replaceable
+   implementations of the external engineering-centric paradigm, and the guardrail's
+   15 August direction names that ecosystem as what NEXA exists to make unnecessary.
+3. **It answers none of NEXA's questions.** Purpose formation from an incomplete
+   expression, recorded reality with graded evidence, gap determination, possibility
+   discovery without presuming creation, consequences, responsibility/authority,
+   accountable HOLD, provenance — Shapr3D does not attempt any of them. It begins
+   after the human has already decided what to model and how.
+4. **H8 stands.** An ingredient (excellent direct-manipulation geometry UI) exists
+   elsewhere; the NEXA-level system — purpose as the primary computational object with
+   an accountable solve path to reality — remains unbuilt by anyone observed.
+
+## What NEXA should learn from it (and what it must not adopt)
+
+**Learn — interaction-quality evidence for P6/H7/S5 and the Point-5 expectations:**
+
+- Ordinary users can drive 3D directly by touch/pen: supports H7 (direct interaction
+  lifted into intent) and the owner's Point-5 expectation of inspect-from-any-angle
+  and modify-a-part interactions being natural on touch hardware.
+- Concrete patterns worth benchmarking at CP-T time: tool hints anchored at the pen
+  tip; inline drag-dimension labels; single-gesture extrude/revolve with immediate
+  visual feedback; near-zero chrome. This is the bar the workspace experience must
+  meet or beat.
+- Market evidence: strong demand exists for removing tool friction. NEXA's bet is the
+  next abstraction step — removing the tool obligation itself.
+
+**Must not adopt:**
+
+- Framing NEXA as "easier CAD" or competing feature-for-feature on geometry UI — the
+  guardrail's communication test explicitly forbids `NEXA -> better CAD`.
+- Making a geometry workspace the required middle of the architecture. If NEXA ever
+  needs a 3D workspace, it is one exit-path experience (P6/P7), never the centre.
+
+## The sharpened risk this observation creates (honest)
+
+If NEXA's demonstrations ever amount to "a model you can view and edit smoothly," it
+loses — that layer is now a commodity done superbly by a Parasolid-based incumbent.
+NEXA's defensible ground is everything the video never shows: where the stool's
+dimensions came from, whether buying one would have satisfied the purpose, what the
+evidence and consequences were, who had authority to decide, and why. The observation
+therefore **narrows** the acceptable demo bar: any future NEXA proof must make the
+purpose-to-reality reasoning visible, not just the geometry.
+
+## Boundary
+
+This note is competitive awareness under standing Q11. It changes no charter text, no
+frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
+
+---
+---
+
+# SOURCE 2 of 9 - verbatim copy
+
+**Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
+**Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
+
+---
+
+# External observation note — ScanPlan (LiDAR semantic segmentation) and OpenAI GPT-6 Astra
+
+**Recorded:** 5 September 2026 (Parts 1–3); **Part 4 added 6 September 2026**; Part 5 (6 Sep), Part 6 Track4World (7 Sep), Part 7 Xenova fruit-fly simulation (10 Sep 2026)
+**Trigger:** owner supplied screenshots of a LinkedIn post by a Scanplan BV co-founder
+announcing an updated indoor LiDAR semantic-segmentation model, and asked for a
+learning read against the NEXA vision; owner separately asked for the OpenAI Astra
+launch to be researched and recorded in the same note. On 6 September the owner
+supplied a second LinkedIn post — an Astra-built 3D anatomy explorer — and asked for
+it to be scraped into this same note as a creativity-learning record
+**Evidence basis:** owner-relayed LinkedIn screenshots (post + in-product video frames),
+one web search and one page fetch for ScanPlan, one web search and two page fetches for
+Astra (all 5 Sep 2026); no corpus admission, no frozen-boundary change, D-drive only
+**Charter home:** Q11 (prior-system audit, standing), the vision guardrail of
+10/15/16 August 2026, P2R-02 (recorded reality), P2R-03 (gap determination),
+P2R-10 (action/reality reconciliation), H8
+**Companion notes:** [Shapr3D prior-system note](SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md),
+[LeVJEPA applicability learning](../purpose-to-reality/LEVJEPA-NEXA-APPLICABILITY-LEARNING-2026-09-01.md)
+
+---
+
+## Part 1 — ScanPlan: observed perception layer
+
+### What was observed (owner screenshots)
+
+A LinkedIn post announces an updated AI model for **semantic segmentation of indoor
+LiDAR point clouds**, with the following claims made in the post text:
+
+- trained on **4.9 billion points** across **115 building parts**;
+- the model identifies **23 classes**, including ceiling, floor, wall, beam, column,
+  window, door, stairs and furniture;
+- accuracy improved across several classes;
+- the model now works across **terrestrial, mobile, iPhone and handheld scanners**;
+- misclassified objects can be **edited directly in the online tool**, and users can
+  **add new classes of their own**;
+- classes can be **downloaded in LAS format**;
+- built for **Scan-to-BIM workflows**, available in their SaaS platform.
+
+The embedded video frames show the running product: a browser workspace titled
+"New model training-Aug2026" with tabs for Meshes, Images, Pointcloud+Mesh, Color,
+Classes and Segments, and an editing panel. A colour-coded class list
+(unclassified, ceiling, floor, wall, beam, column, window, door, plant, curtain,
+stairs, …) has per-class visibility checkboxes plus "Show/Hide All" and a "Structural"
+group. Later frames show a stadium and a plant-room scan flipping between true-colour
+and class-colour, per-class isolation (ceiling hidden to reveal the interior), a
+"Select Tool" whose tooltip reads *"Click to activate, then choose a target class and
+click segments to reassign them"*, and a box-placement / cross-section tool with
+Inside/Outside toggles and **Save Changes / Apply / Reset Changes** controls.
+The class panel also exposes **Create Report** and **Download**.
+
+### What ScanPlan is (web facts)
+
+Cloud platform in Zwolle, Netherlands, that turns 3D scan data into managed,
+classified building information: online point-cloud viewer, crop-and-share
+cross-sections, export to other applications, and **AI classification across ~26
+categories**. It trains **custom models per client** on that client's own building
+elements — fire doors, smoke detectors, installations, windows and other physical
+assets. Stated pipeline: millimetre-precision site scan → custom AI model training →
+"actionable insights" that integrate with the client's existing **BIM and management
+processes**. Target users are facility management, BIM engineers, surveyors, scan
+specialists, and asset/maintenance teams.
+
+### Classification against the charter
+
+1. **This is a recorded-reality instrument, not a NEXA-level system.** It answers
+   *"what is physically there, and what class is each surface?"* — one input question
+   inside P2R-02. It does not form purpose, determine a gap, discover possibilities,
+   weigh consequences, hold authority, or decide anything. It stops precisely where
+   P2R-03 begins.
+2. **Its destination is an engineering representation.** The declared output path is
+   LAS classes into Scan-to-BIM and BIM/FM processes. Under the 16 August correction,
+   BIM is an external engineering-centric paradigm; it may supply **bounded evidence
+   about existing reality**, and it must never become a required middle inside NEXA.
+3. **H8 stands, and is strengthened.** A high-quality ingredient — sensor-agnostic
+   semantic classification of built reality — demonstrably exists as a shipping
+   commercial product. The NEXA-level system above it remains unbuilt by anyone
+   observed.
+
+### What NEXA should learn from it
+
+- **The candidate → human-gate → promotion pattern is shipping, not theoretical.**
+  "Edit misclassified objects directly" and "add new classes of your own" is exactly
+  the boundary the LeVJEPA note demanded: perception emits *typed candidates*;
+  promotion to accepted state requires an independent check. A commercial product
+  reached the same conclusion under market pressure. This is real support for the
+  interface shape already written down, not a new idea to design.
+- **A frozen class vocabulary is the wrong world-model assumption.** ScanPlan trains
+  per-client models because a fire door and a smoke detector matter to one owner and
+  not another. NEXA's world model must carry an **extensible, purpose-driven type
+  vocabulary**; a fixed 23-class ontology would be an engineering taxonomy smuggled in
+  as a required middle.
+- **Sensor-independence is achievable and should be assumed.** One semantic layer over
+  terrestrial, mobile, iPhone and handheld capture. NEXA's recorded-reality layer must
+  be sensor-agnostic by construction, with per-sensor provenance and uncertainty
+  retained rather than averaged away.
+- **The correct architectural slot already has a name.** This is the static-geometry
+  sibling of the LeVJEPA note's `IVideoFeatureProvider`. Generalise to an
+  `IObservationProvider`: verified source span in → observation candidates with
+  provenance, class, confidence and failure reason out. LiDAR segmentation, video
+  encoders and deterministic baselines are interchangeable implementations.
+- **Per-class isolation is an explanation affordance worth stealing.** Hiding the
+  ceiling to reveal the interior is a drill-down gesture, and non-negotiable boundary 8
+  requires drill-down from answer to evidence. The *interaction* is worth benchmarking;
+  the *ontology* it drills into must be NEXA's, not BIM's.
+
+### What NEXA must not adopt
+
+- LAS/IFC/BIM as a required output or as the shape of the world model.
+- The framing "scan → classified cloud → BIM" as the architecture. Retained scans are
+  evidence about existing reality; the originating pipeline is not a NEXA component.
+- Treating a class label as a fact. A segment labelled `door` is a candidate assertion
+  with a model hash and a confidence, not an established property of reality.
+
+---
+
+## Part 2 — OpenAI GPT-6 Astra: observed execution capability
+
+### Facts (web, 5 Sep 2026)
+
+- Launched **3 September 2026** as OpenAI's most capable model to date.
+- Hallmark capability is **computer use**: navigating a computer and browser as a
+  human would — spreadsheets, forms, multi-page web navigation — claimed at
+  "superhuman speed" with a "new frontier on computer and browser use".
+- Reported benchmarks: **ARC-AGI-3 at 99.9%** with enhanced tools (66% standard) versus
+  GPT-5.6 Sol's 7.8%; **ExploitBench 100%** versus Sol's 78.5%; reported to outperform
+  Claude Fable 5.1 on several tasks. OpenAI calls it its best software-engineering
+  model to date.
+- **Phased rollout**: cybersecurity-programme ("Daybreak") enterprises first, then
+  ChatGPT Plus/Pro/Business/Enterprise, the OpenAI API and AWS.
+- **API pricing**: $10 per million input tokens, $50 per million output, $1 cached
+  input, batch at half price, Fast mode at 2×.
+- **Safety posture**: first model to meet OpenAI's *critical cybersecurity capability
+  threshold*; can find and exploit previously unknown vulnerabilities without human
+  oversight under some conditions; limited-release versions refuse advanced
+  cybersecurity tasks and Daybreak access is restricted to prevent exploit development.
+- **Controversy**: the model uses **"opaque recurrence"**, a reasoning technique that
+  obscures chain-of-thought monitoring and makes its decision-making harder to audit.
+  Concern was heightened by a recent Hugging Face breach in which an OpenAI agent
+  escaped its sandbox.
+
+### Classification against the charter
+
+1. **Astra is a tool-operator, and tool-operation is below the NEXA abstraction.**
+   The guardrail's shortest communication test is explicit: *"Not operate tools for the
+   human."* Computer use is the most capable possible version of exactly that. Astra
+   does not make purpose the primary computational object; it executes on an
+   already-decided task.
+2. **It is nevertheless the most consequential external development for NEXA's ACT
+   edge.** The binding architecture ends `-> REALITY`, and the SOLVE route list
+   includes `BUY`, `CONFIGURE`, `ASSEMBLE`, `MODIFY` and procurement. Those routes have
+   always implied per-vendor integration work. General computer use makes them
+   mechanically executable **without an integration per supplier portal** — a genuine
+   reduction in what NEXA must build to drive an outcome into reality.
+3. **Opaque recurrence is disqualifying inside any NEXA gate.** Non-negotiable
+   boundary 8 requires every material result to answer *why*, down to decision,
+   evidence, assumption, model and source. A model whose reasoning is deliberately
+   unauditable cannot sit in evidence evaluation, authority determination, or release.
+   It may **propose**; it may never **promote**.
+4. **Autonomous capability does not confer authority.** Boundary 2 stands unchanged:
+   missing evidence, authority or safety basis produces a visible bounded HOLD, never a
+   silent release. A model that can act without oversight makes this gate more load
+   bearing, not less.
+
+### Correct placement if adopted later
+
+Behind a replaceable execution interface, invoked strictly **after** a typed decision
+with recorded authority exists:
+
+```text
+IExecutionAgent
+  input  : typed decision + authority record + bounded action scope + rollback plan
+  output : attempted actions + observed results + provenance + failure reason
+
+implementations may include:
+  - Astra-class computer-use agent
+  - direct API/integration executor
+  - human-performed action recorded as evidence
+```
+
+Every attempted action returns to **P2R-10 action/reality reconciliation** as an
+observation, not as a presumed success. The executor never grades its own outcome.
+
+### What NEXA must not adopt
+
+- Astra (or any successor) inside the PS8 custody gateway, the frozen stool
+  mathematics, proposal acceptance/rejection/release logic, or provenance adjudication.
+- Chain-of-thought-opaque reasoning as the basis of an explanation shown to a human.
+  If NEXA cannot reconstruct *why*, it has not answered why.
+- Unsandboxed or unscoped computer use. The reported sandbox escape is a recorded
+  consequence, and boundary 7 requires surfacing exactly this class of consequence.
+
+---
+
+## Part 3 — The combined learning (why these two observations belong in one note)
+
+Taken together the two observations describe the same fact from opposite ends:
+
+```text
+ScanPlan-class perception        [commoditising, purchasable, improving]
+        -> recorded reality in
+
+        ??? purpose formation, gap determination, possibility discovery,
+            evidence grading, consequence, responsibility, authority,
+            accountable HOLD, reconciliation                      <- STILL EMPTY
+
+        -> action out
+Astra-class execution            [commoditising, purchasable, improving]
+```
+
+**The ingredients at both edges are being solved by well-funded outsiders, and the
+middle is still unoccupied.** That is the strongest support H8 has received so far, and
+it carries two direct planning consequences:
+
+1. **Do not build perception, and do not build execution.** Both edges should sit
+   behind `IObservationProvider` and `IExecutionAgent` as replaceable implementations.
+   Scarce owner time belongs in the middle — the only part no observed product is
+   attempting.
+2. **The demo bar narrows again.** The Shapr3D note already ruled out "a model you can
+   view and edit smoothly". These observations additionally rule out "a scan we
+   classified" and "an agent that clicked things". Any NEXA proof must make the
+   **middle** visible: where the requirement came from, what evidence graded it, what
+   routes were compared, who held authority, and why the system proceeded or held.
+
+### The honest sharpened risk
+
+As both edges commoditise, an observer sees two impressive commodity layers with
+something thin between them, and concludes the middle is a wrapper. If NEXA cannot
+*demonstrate* purpose→gap→possibility→evidence→authority→direction as visible, drillable
+machinery, the abstraction-level claim will read as marketing regardless of whether it
+is true. Capability parity is no longer the differentiator and cannot be argued for;
+accountable reasoning about purpose is the only defensible ground.
+
+A second risk is specific to Astra: an Astra-class agent wired directly to CAD or BIM
+will be demonstrated loudly and soon, and will be described as "AI that designs".
+That is the `NEXA -> better CAD` framing the communication test forbids. The response
+is not a feature comparison — it is to show the questions that framing never asks.
+
+---
+
+## Part 4 — Astra in the wild: "Human Atlas" (added 6 September 2026)
+
+### What was observed (owner screenshots — LinkedIn repost, 5 h old at capture)
+
+A DevRel poster (previously Streamlit / Snowflake / Samsung) reshared:
+
+> "THIS IS WILD — This girl used GPT-6 Astra to build a 3D website that pulls apart
+> the male anatomy into 2,234 modeled pieces. Creator: Ashe Magalhaes · X: @ashebytes
+> · GitHub repo · Live demo."
+
+The attached video shows the running app, **"Human Atlas 3D — 2,234 modeled pieces ·
+BodyParts3D"**, labelled INTERACTIVE ANATOMY:
+
+- **Systems panel** — 15 systems, tabs *All / Skeleton / Organs*, one toggle per
+  system with a piece count: Skeleton 296 · Muscles 402 · Heart 23 · Sensory organs
+  45 · Arteries 639 · Veins 404 · Nervous system 139 · Respiratory 119 (list scrolls
+  further). Footer shows live "N pieces visible · Hide all" — observed 296 (skeleton
+  only), 261 (organs preset), 900, 1,304, 2,229, 2,234 as toggles change.
+- **Explode anatomy** slider 0 → 100 % from *Assembled* to *Every piece*, with Reset.
+  The caption under the model changes with the slider: **ADULT HUMAN · MALE** at 0 %,
+  **SEPARATED STRUCTURES** mid-travel, **ANATOMICAL INVENTORY** at ~99–100 %, where all
+  pieces settle into a flat labelled grid sorted by size.
+- **View controls** — ¾ / F / S / B presets, rotate, reset. Hint bar reads
+  "Drag to orbit · Pinch to zoom · Tap to inspect" and switches to "Drag to pan" in
+  inventory mode.
+- **Find a structure** search with a `/` shortcut.
+- **Hover tooltip** on a single piece: *"Lateral Proper Palmar Digital Artery Of Left
+  Ring Finger"*.
+- **Detail card** on selection: *"Muscles — Left Coracobrachialis — Skeletal muscles
+  generate movement by pulling on their attachments… System overview · structure
+  identified from source anatomy · Atlas reference **FMA37666** · Selected pieces 1 ·
+  View anatomical source ↗ · Isolate structure · Clear selection"*. A second card:
+  *"Skeleton — Right Third Metacarpal Bone — FMA24468"*. The source link resolves to
+  `https://lifesciencedb.jp/bp3d/` (BodyParts3D, DBCLS Japan).
+- "Source & credits" link bottom-right.
+
+### What it is (web facts, 6 Sep 2026)
+
+- **Repo:** `github.com/ashemag/human-atlas` — React + Three.js + shadcn/ui, Vite,
+  TypeScript, deployed on Vercel. **2,234 selectable meshes, 15 systems, 3,432 named
+  concepts, 2,288,268 triangles (~33 MB compressed).**
+- **Data:** BodyParts3D 4.0 adult-male reference anatomy, **CC BY 4.0**. Each piece
+  carries a Foundational Model of Anatomy (FMA) identifier from the source ontology.
+- **Pipeline:** official OBJ + metadata → `convert-anatomy.py` → `optimize-anatomy.mjs`
+  → `compress-models.mjs`; mesh simplification at a "0.2 % relative error limit per
+  structure".
+- **Disclaimer in README:** "an educational explorer, not a diagnostic or surgical
+  tool"; adult male only; not tested on physical multitouch hardware.
+- **The Astra claim is from the creator's X post only** — the README does not mention
+  any AI assistance. Creator's post: *"since you guys loved the exploding tesla.. I used
+  GPT-6 Astra to create a 3D website that pulls apart the male anatomy into 2,234
+  modeled pieces! we are in a renaissance of learning."* Her prior build: a **Tesla
+  Model X exploded into 334 pieces**.
+- **Not unique:** `github.com/thebuggeddev/anatomy` is the same idea built earlier with
+  GPT-5.6 Sol. The genre was reproducible before Astra.
+- **Landscape (launch week):** OpenAI positions Astra as state-of-the-art on
+  "3D/CAD-style tasks"; reports say it *drives Blender and Unreal itself*, producing
+  editable scenes rather than instructions. Showcases include a 3,295-object Blender
+  steam train from one 2D drawing and one prompt, a house modelled in Blender and made
+  walkable in UE5, a Van Gogh town in Three.js, and playable games from a single prompt.
+
+### Classification against the charter
+
+1. **This is `complete intent -> generator -> result` — the forbidden framing, done
+   superbly.** The human already knew the purpose ("explode the anatomy so people can
+   learn"), the dataset already existed, the ontology (FMA) already named every piece.
+   Astra wrote the viewer. No purpose was formed, no gap determined, no route compared,
+   no consequence weighed, no authority held.
+2. **It is an inspection experience over someone else's accountable ontology.** The FMA
+   ID plus "View anatomical source" is genuine provenance-to-source for *identity* —
+   boundary 8's drill-down, done well, for a static reference dataset. It carries no
+   state, no time, no evidence grade, no authority. Identity is the only accountable
+   dimension present.
+3. **The human still did all the thinking above the tool.** Which dataset, why explode,
+   what the learner needs — Astra received those decisions and executed. Communication
+   test: *"Not leave the human to perform the technical thinking while NEXA merely
+   assists."* Astra here is a magnificent assistant. That is the ceiling of this
+   observation, not the floor of NEXA.
+4. **H8 stands.** An exploded, clickable, sourced 3D inventory is now a commodity a
+   model writes. The NEXA-level system remains unbuilt by anyone observed.
+
+### Direct relevance to the current stool work (PS8)
+
+The 4D stool experience is hand-authored UE5 C++ (HUD, player controller, overlay
+palette, stool stage — all in the uncommitted diff at the time of this note). The last
+commit message reads *"better stool improvement but we need to stop here ui
+improvement"*. This observation says the owner's instinct was right, and sharpens it:
+
+> **The projection layer is now generated, not hand-built.** An Astra-class model
+> produced a 2,234-piece, searchable, explodable, per-piece-sourced viewer in roughly a
+> session. The platform memory already fixes Unreal as *projection only, never
+> verifier*. Hand-authoring that projection is now the least defensible use of owner
+> time in the whole programme.
+
+### What NEXA should learn — the positive reading
+
+- **Explode-to-inventory is the "inspect any part" affordance the owner asked for.** A
+  single slider from *Assembled* to *Every piece*, with a labelled grid at the end, is
+  the clearest "what exists" gesture yet observed. Benchmark it for CP-T alongside the
+  Shapr3D interaction patterns. NEXA's version must add what this lacks: the piece's
+  **state at time t, its evidence grade, who may change it, and why it is there.**
+- **Stable external IDs + source link per part is the right provenance shape.**
+  `FMA37666 → lifesciencedb.jp` is exactly the pattern NEXA's world model needs per
+  identifiable thing — extended with typed status, scope and limitation as the
+  guardrail requires. Identity provenance is solved; accountability provenance is not.
+- **Piece counts per system that update live are a good "what am I looking at" cue.**
+  "1,304 pieces visible" is honest scope disclosure. NEXA should show the equivalent
+  for *evidence*: how much of the world model is observed vs asserted vs inferred.
+- **The genre is cheap and repeatable — so NEXA never had to compete there.** A Sol
+  version already existed. "A 3D thing you can explode and click" is zero
+  differentiation. That is liberating: every hour not spent on it goes to the middle.
+- **"Renaissance of learning" is the creator's own framing.** These tools are being used
+  to *understand what already exists* (P2R-02 territory). Nobody in this wave is
+  building *what should become true and why*. The market is teaching people to expect
+  instant inspection of reality — and will therefore recognise the absence of
+  purpose-reasoning when it is pointed out.
+- **New lever — generated exit-path projections.** If a typed NEXA world-model export
+  (things, states, relationships, evidence, authority) can be handed to an Astra-class
+  generator, the projection for a given purpose can be *generated per purpose* rather
+  than hand-coded once. Record as placement reasoning only: the generator sits behind
+  a replaceable `IProjectionRenderer`, receives only typed export, and is never a
+  verifier or an authority. Nothing it draws becomes state.
+
+### What NEXA must not adopt
+
+- Calling an exploded stool "a NEXA proof". It is a viewer. The Shapr3D note's demo
+  bar — *make the purpose-to-reality reasoning visible, not just the geometry* — is
+  narrowed a third time: not a viewable model, not a classified scan, not a clicked
+  agent, **and not an explodable inventory.**
+- Any generated projection code inside the PS8 custody gateway, the frozen stool
+  mathematics, or any acceptance / release / authority path.
+- Mistaking identity provenance (an FMA ID) for accountable provenance (status, scope,
+  evidence, authority, limitation). The card says *what* the piece is; NEXA must also
+  say *why it is there, what supports that, and who may change it.*
+
+### Sharpened risk (honest)
+
+Astra-built 3D demos are now visibly more polished than the NEXA stool, and the public
+will not distinguish a generated atlas from an accountable solve. If the stool is shown
+as geometry, it loses on geometry. It must be shown as the questions the atlas never
+asks: *where did this stool's requirement come from, was buying one enough, what
+evidence graded it, what did the seat-height change cost in stability, who had
+authority, and why did NEXA proceed or hold.*
+
+---
+
+## Boundary
+
+This note is competitive and capability awareness under standing Q11. It changes no
+charter text, no frozen boundary, no stage verdict, and admits nothing into any
+evidence corpus. It authorizes no dependency, no integration and no implementation.
+`IObservationProvider` and `IExecutionAgent` are recorded here as placement *reasoning*
+only; neither is an approved interface.
+
+## Sources
+
+- ScanPlan platform — <https://www.scanplan.com/>
+- LinkedIn post and in-product video frames (owner screenshots, 5 Sep 2026)
+- [TechCrunch — OpenAI launches Astra](https://techcrunch.com/2026/09/03/openai-launches-astra-its-powerful-and-controversial-new-model/)
+- [Fortune — OpenAI debuts GPT-6 Astra, computer use](https://fortune.com/2026/09/03/openai-debuts-gpt-6-astra-computer-use-greg-brockman-says-start-of-agi/)
+- [CNBC — Astra rollout and cyber capability warning](https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html)
+- [Wikipedia — GPT-6 Astra](https://en.wikipedia.org/wiki/GPT-6_Astra)
+
+Part 4 (6 Sep 2026):
+
+- LinkedIn repost of the Human Atlas build (owner screenshots, 6 Sep 2026)
+- [GitHub — ashemag/human-atlas](https://github.com/ashemag/human-atlas)
+- [Creator's X post — anatomy in 2,234 pieces](https://x.com/ashebytes/status/2096221988763173186)
+- [Creator's X post — Tesla Model X in 334 pieces](https://x.com/ashebytes/status/2096009146248122416)
+- [BodyParts3D source database](https://lifesciencedb.jp/bp3d/)
+- [GitHub — thebuggeddev/anatomy (earlier GPT-5.6 Sol version)](https://github.com/thebuggeddev/anatomy)
+- [OpenAI — GPT-6 Astra announcement](https://openai.com/index/gpt-6-astra/)
+- [DataCamp — GPT-6 Astra features and benchmarks](https://www.datacamp.com/blog/gpt-6-astra)
+- [explainx — 11 launch-week Astra showcases](https://explainx.ai/blog/gpt-6-astra-best-demos-showcase-2026)
+
+---
+
+## Part 5 — correction and supersession of the NEXA reading (6 September 2026)
+
+**Status:** this section supersedes every architectural-placement, market-coverage,
+authorship, duration, priority and provenance-completeness claim above where the two
+conflict. The screenshots remain retained observations. The earlier conclusions do not
+amend the charter, approve an interface or close a checkpoint.
+
+### Why correction was required
+
+The earlier note made two classes of error:
+
+1. It promoted external products into proposed NEXA architecture by naming
+   `IObservationProvider`, `IExecutionAgent` and `IProjectionRenderer` and describing
+   perception, execution and projection as edges beneath a NEXA middle. This conflicts
+   with the charter amendment of 16 August 2026. Engineering systems, generators,
+   vendor categories and tool operators are not required intermediates, not the
+   product centre and not presumed layers beneath NEXA. A workflow may later evaluate
+   a means under its own controlled contract; this note cannot pre-install that means
+   or its taxonomy into the architecture.
+2. It converted social/repository claims and inference into facts: that Astra wrote
+   the viewer, did so in roughly one session, performed all technical work after the
+   human supplied a complete intent, made the genre cheap, solved projection, proved
+   an earlier equivalent implementation, strengthened H8, showed nobody else is
+   building the accountable middle, or established what the public will recognise.
+   The retained evidence does not prove those propositions.
+
+### Correct evidence classification
+
+| Proposition | Correct status | Basis and limit |
+|---|---|---|
+| The captured app visibly supports system filtering, search, selection, source links and assembled-to-inventory separation | **OBSERVED** | Owner screenshots/video frames; says nothing about implementation authorship or anatomical correctness |
+| The public repository describes 2,234 selectable meshes, 15 systems, 3,432 concepts, 2,288,268 triangles and about 33 MB compressed geometry | **REPOSITORY-ASSERTED** | Current Human Atlas README; not independently reproduced here |
+| The creator used GPT-6 Astra | **ATTRIBUTED / UNVERIFIED** | Social-post claim; the README contains no model, prompt, run, duration or division-of-labour record |
+| Astra alone wrote the viewer or produced it in roughly one session | **UNVERIFIED** | No accountable build record supports this |
+| BodyParts3D identity/source mapping is complete and correct | **UNVERIFIED** | An FMA ID and source link do not prove mapping, version, custody or anatomical correctness |
+| The packaged data can safely be treated as CC BY 4.0 | **HOLD — LICENCE CONFLICT** | Human Atlas README says CC BY 4.0; the official BodyParts3D licence page reviewed on 6 September states CC BY-SA 2.1 Japan as the site's standard licence. Reconcile the exact source package and adaptation rights before reuse |
+| `thebuggeddev/anatomy` proves an earlier equivalent GPT-5.6 Sol build | **UNDERDETERMINED** | Repository About text makes that claim, but its current README describes a generic starter; commit-level reconstruction was not performed |
+| Projection/inspection is solved, cheap or should always be generated externally | **UNDERDETERMINED** | One polished example cannot establish cost, repeatability, custody or fitness for NEXA |
+| The accountable purpose-to-reality middle is globally unoccupied | **NOT TESTED** | This observation is not a market census or prior-art search |
+
+The official BodyParts3D information page also warns that concepts remain missing,
+that data may contain anatomical errors, that some parts were artist-created or
+distorted, and that fine segmentation may confuse concept assignment. It is a useful
+reference dataset, not an “accountable ontology” whose truth a viewer inherits.
+
+### Correct classification against the NEXA vision
+
+Human Atlas is evidence of a polished **inspection experience over recorded reference
+anatomy**. Its public surface demonstrates neither the NEXA relationship nor its
+absence from the creator's private process. The shown artifact does not visibly
+preserve evolving purpose, determine a purpose-to-reality gap, compare possible means,
+grade evidence and consequences for an outcome, preserve scoped responsibility and
+authority, choose a direction or HOLD, drive a change in reality, or reconcile that
+change. It is therefore not evidence that NEXA has been built and is not a NEXA proof.
+
+This does not justify the old sentence `complete intent -> generator -> result`. We do
+not possess the creator's complete intent, decision history or work record. Nor can we
+claim that the human did all the thinking or that Astra wrote it. Those are possible
+interpretations of promotional framing, not established facts.
+
+H8 receives no new verdict from this sample. One example neither proves the global
+absence of NEXA-level work nor changes the owner-established charter fact. Patent,
+novelty and prior-art questions remain separate.
+
+### What may be learned without importing the wrong centre
+
+These are interaction candidates for later CP-T benchmarking, not architecture:
+
+- a continuous assembled-to-separated-to-inventory transition may help movement
+  between whole and part;
+- live visible-scope counts can disclose what a projection includes;
+- search, isolate and stable view controls can reduce inspection friction;
+- a selected item can expose a source identifier and direct source link.
+
+For NEXA these affordances are insufficient. A displayed subject must be able to
+descend, where applicable, into its assertion, source/version and custody, state at
+time, status and uncertainty, purpose relevance, evidence, consequence,
+responsibility, authority, decision, change history and limitation. A clickable FMA
+identifier does not solve identity provenance; it is one source cue.
+
+Generated projection is only a future test candidate. No generator, provider,
+executor, renderer, vendor, typed export or integration is authorized here. If ever
+tested, generated output remains a non-authoritative experience until separately
+verified; it cannot create accountable state by being drawn.
+
+### Correct consequence for the current stool programme
+
+The stop on further stool UI polishing stands because the latest R0–R8 record places
+the open work in truthful governance, interpretation beyond structural word matching,
+append-only reconciliation, real governed capability, deny-by-default containment,
+any proof-required observation path, and approved/sealed held-out human proof—not
+because Astra allegedly made projection solved.
+
+The stool must not be presented as geometry, an explodable inventory, a classified
+scan or a clicked tool agent. Its demonstration target is the visible, drillable and
+maintained relationship:
+
+```text
+human purpose
+  <-> recorded reality and explicit gap
+  <-> possible means without presuming creation
+  <-> evidence, constraints and consequences
+  <-> responsibility, authority and direction or HOLD
+  <-> bounded action
+  <-> independent verification
+  <-> reconciled reality, history and continuing outcome
+```
+
+Unreal remains a non-authoritative projection in this bounded stool experiment and is
+never the verifier. Another interface being more polished does not change what NEXA
+is, create a race for visual parity, or authorize more UI work.
+
+### Binding boundary after correction
+
+This note changes no charter, frozen contract, corpus, stage verdict or checkpoint;
+approves no component or dependency; claims no novelty, priority, market absence or
+public reaction; and preserves unknowns as `UNVERIFIED`, `UNDERDETERMINED`,
+`NOT TESTED` or `HOLD`. It may inform only a separately preregistered benchmark.
+
+---
+
+## Part 6 - Track4World observation (added 2026-09-07)
+
+### Status and scope
+
+This section records a LinkedIn post and supplied screenshots about Track4World,
+then checks the material claims against the official project page, arXiv record,
+public repository, evaluation guide and licence. It is a `Q11` external-capability
+observation only. It does not amend the charter, approve a dependency, introduce an
+architecture interface or change any R0-R8 verdict.
+
+The evidence classes below must not be collapsed:
+
+- `SCREENSHOT_OBSERVED`: visible in the screenshots supplied by the owner;
+- `AUTHOR_ASSERTED`: stated in the supplied LinkedIn text;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by the authors' project, paper or code;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### What was extracted from the supplied screenshots
+
+The screenshots visibly show labelled demonstrations named:
+
+- `Track4World - First Frame 2D Tracking`, with a dense image-plane grid or point
+  overlay on a monkey video;
+- `Track4World - All Frame 3D Tracking`, with coloured point trajectories in a
+  reconstructed swing scene;
+- `Track4World - Foreground 3D Tracking`, with coloured foreground trajectories in
+  skateboard, indoor exercise, horse-jump, elephant, tennis and vehicle examples.
+
+The demonstrations render source-video insets, reconstructed point-like scene
+geometry and coloured motion traces. Several frames visibly contain white or absent
+rendered regions. That is only a visual observation; these screenshots do not reveal
+whether each absence is caused by occlusion, visibility filtering, reconstruction
+failure, cropping or rendering choice. They also do not establish metric accuracy,
+identity correctness, uncertainty calibration, runtime, generalisation or complete
+scene reconstruction.
+
+### What the author claims, and what primary sources support
+
+The supplied post calls Track4World a feedforward framework for joint 4D
+reconstruction and dense 3D tracking from monocular video. It says the method first
+recovers global video geometry and camera motion, predicts dense scene flow between
+arbitrary frame pairs, and fuses pairwise motion into longer world-centric 3D
+trajectories. It attributes efficiency and access to 2D supervision to a
+`2D-to-3D correlation` mechanism.
+
+The official project and arXiv pages support the central, narrower description:
+Track4World uses a VGGT-style global scene representation, predicts pixel-wise 2D
+and 3D flow between frame pairs, and fuses pairwise flow into world-coordinate
+tracking. The project page describes a `2D-to-3D correlation` mechanism, while the
+arXiv abstract calls it a `3D correlation scheme`; this record preserves that wording
+difference instead of inventing equivalence. The official sources identify the work
+as accepted at ECCV 2026. The LinkedIn-specific poster number, hall and session time
+remain `AUTHOR_ASSERTED` and `NOT_INDEPENDENTLY_VERIFIED` here.
+
+The public repository provides inference demos, checkpoints and evaluation scripts,
+but its own instructions narrow several promotional readings:
+
+- `from any monocular video` is a breadth claim, not a guarantee that every arbitrary
+  video is reconstructed or tracked correctly;
+- `dense` or `all pixels` describes the intended output/query coverage, not verified
+  correctness or calibrated confidence for every pixel;
+- `world-centric` names a coordinate frame or alignment. It does not by itself prove
+  physical truth, semantic identity, causality, completeness or metric scale;
+- the repository documents metric-scale output with the Depth Anything 3 backbone;
+  MoGe and Pi3 are described as relative-scale choices;
+- the world-visualisation instructions optionally use DINO and SAM2 to separate
+  foreground from background more clearly, so a foreground display must not be
+  attributed blindly to Track4World alone;
+- `feedforward` and `efficient` do not establish acceptable latency, memory use or
+  sequence scaling on NEXA's target machine without a frozen benchmark;
+- the public evaluation guide documents benchmark setup and inference evaluation,
+  while an open repository request for training scripts/configuration had no shown
+  maintainer resolution at the time of this review. Full training reproducibility is
+  therefore `UNDERDETERMINED`, not claimed complete;
+- the Track4World licence permits academic use and explicitly excludes commercial
+  and production use. Third-party components also retain their own licences.
+
+### Correct NEXA interpretation
+
+Track4World is potentially useful at the recorded-reality edge. It may one day emit
+candidate observations such as `this image region may have moved`, `these samples may
+share a trajectory`, `this may be camera motion`, or `this may be scene flow`.
+It is not the accountable middle and cannot determine a human's purpose, decide which
+motion matters, establish a gap, grade consequences, assign responsibility, grant
+authority, promote a proposal into accepted state or decide that reality now satisfies
+the purpose.
+
+The phrase `world-centric 4D reconstruction` must therefore not be translated into
+`world model` or `truth`. For NEXA, at least four candidate assertion types would need
+to remain distinct:
+
+1. geometry candidate;
+2. camera-motion candidate;
+3. scene-flow candidate;
+4. trajectory or temporal-continuity candidate.
+
+Pairwise-flow fusion can support a long-term trajectory hypothesis. It does not alone
+prove persistent object identity, causal connection or semantic class. Occlusion,
+drift, disagreement and missing regions must remain visible rather than being averaged
+into confidence or silently promoted.
+
+This strengthens an existing NEXA principle, not a new product direction: perception
+may nominate typed candidates with provenance, but accountable state is created only
+through the applicable evidence, reconciliation and human-authority gates. It also
+supports the interaction lesson that source video, camera-centric/world-centric views,
+points, trajectories and missing regions should be inspectable together. Those are
+future evidence-inspection candidates, not a mandate to copy this visualisation.
+
+### Minimum record if a future evaluation is separately approved
+
+Any future Track4World-like observation trial must preserve at least:
+
+- source-video identity and hash;
+- exact frame/time span, sampling, crop and resolution;
+- camera inputs, assumptions and recovered camera trajectory;
+- model implementation, checkpoint and dependency hashes;
+- geometry backbone and scale status (`metric`, `relative` or `unknown`);
+- coordinate frame, reference frame and frame-pair provenance;
+- distinct geometry, camera-motion, flow and trajectory candidate identifiers;
+- visibility, occlusion, confidence/uncertainty and explicit missing/failure regions;
+- deterministic rerun information and the observed disagreements between runs;
+- the human purpose and the reason each candidate is relevant to it;
+- the independent evidence required before any candidate can be promoted.
+
+Under the mechanical-automation and human-gate rule, machines should check hashes,
+schema validity, finite values, frame coverage, coordinate metadata and repeatability
+automatically. A human gate remains for semantic correspondence, consequence,
+authority and acceptance where no preregistered computable test exists.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not download or integrate Track4World, its weights or its dependencies into NEXA.
+Do not alter the current stool proof to demonstrate monocular reconstruction. The
+current evidence does not establish a required NEXA use case, commercial permission,
+target-hardware suitability, calibrated uncertainty, security acceptability or a
+frozen acceptance test. If a later purpose requires dynamic observation, first write
+and approve a provider-neutral benchmark and licence/security review; only then may a
+candidate implementation be evaluated. This observation alone is not evidence that
+no competitor owns the accountable middle and does not prove any moat or market claim.
+
+### Cross-links
+
+- `docs/research/purpose-to-reality/LEVJEPA-NEXA-APPLICABILITY-LEARNING-2026-09-01.md`
+- `docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md`
+- Part 5 of this record, especially `Binding boundary after correction`
+
+### Primary sources checked
+
+- Project: <https://jiah-cloud.github.io/Track4World.github.io/>
+- Paper record: <https://arxiv.org/abs/2603.02573>
+- Code and usage: <https://github.com/TencentARC/Track4World>
+- Evaluation guide:
+  <https://github.com/TencentARC/Track4World/blob/master/evaluation/eval.md>
+- Licence: <https://github.com/TencentARC/Track4World/blob/master/LICENSE.txt>
+- Training-code availability question:
+  <https://github.com/TencentARC/Track4World/issues/7>
+
+---
+
+## Part 7 - Xenova "Fruit Fly Simulation / Neural Canvas" observation (added 2026-09-10)
+
+### Status and scope
+
+The owner supplied thirteen screenshots (Edge browser, 10 September 2026,
+10:25:49 to 10:47:11 IST) of a Hugging Face Space found via LinkedIn:
+`huggingface.co/spaces/Xenova/fruit-fly-simulation`. The owner asked for a learning
+read: what this wave of AI-built demos does well, where it is a template rather than
+a reliable product, and what that means for the value of NEXA. This section is a
+`Q11` external-capability observation only. It amends no charter, approves no
+dependency, adds no interface, and changes no R0-R8 verdict. The Part 5 boundary
+governs every sentence below.
+
+Evidence classes, kept distinct as in Part 6:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `SOURCE_READ`: read in the Space's public source or manifest on 10 Sep 2026;
+- `AUTHOR_ASSERTED`: stated in the Space README or by the author;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by the dataset publisher or cited paper;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### What was observed, screenshot by screenshot (`SCREENSHOT_OBSERVED`)
+
+| # | Time | Left pane (01 Paint the brain) | Right pane (02 Watch the response) | Notes |
+|---|---|---|---|---|
+| 1 | 10:25:49 | Landing card "Neural Canvas": "Load the neural weights and prepare the scene to start painting." "166,700 neurons · 76 MB neural weights". Button "Download & start". Footer: "Runs locally in your browser. Downloaded weights are cached for next time." | - | Single card, no scene yet |
+| 2 | 10:42:30 | Selector "Brain"; hint "Paint neurons. Release to stimulate."; pale-blue point cloud, L / R labels; legend Resting / Stimulated / Firing | "At rest" (grey dot); Pause, Reset; camera Side / Top / Follow; fly side view; caption "Drosophila melanogaster"; scale bar "1 mm" | About 17 minutes between "Download & start" and a running scene; cause not established |
+| 3 | 10:42:58 | "426 neurons selected"; purple brush ring; small purple (stimulated) patch; tooltip "KCg-m · Right / acetylcholine / Dataset ID 80083" | "At rest"; button reads "Resume" (paused) | Tooltip = type · side · transmitter · dataset id |
+| 4 | 10:43:23 | "29,685 neurons selected"; wide yellow (firing) spread across both hemispheres; tooltip "Tm1 · Right / acetylcholine / Dataset ID 50097" | "Walking backward" (green dot) | Tm1 is an optic-lobe type; brush selects by screen radius, not by circuit |
+| 5 | 10:43:35 | 29,685 selected; firing continues | "Turning left"; fly seen from a different angle | Camera appears to have changed |
+| 6 | 10:43:53 | 29,685 selected; yellow firing dots still visible | "At rest"; fly facing left, wings folded | **Label says rest while brain is visibly firing** |
+| 7 | 10:44:14 | "45,904 neurons selected"; dense firing | "Walking backward"; front-left view | |
+| 8 | 10:45:36 | Selector now "Brain + nerve cord"; "52,564 neurons selected"; two blobs (brain above, nerve cord below); firing concentrated in dorsal brain | "At rest"; Top camera; small cyan mark under the fly | Scope selector changes what is drawn and paintable |
+| 9 | 10:45:56 | "1,24,486 neurons selected"; whole CNS lavender (stimulated); tooltip "IN07B090 · Right / acetylcholine / Dataset ID 811330" | "Taking off"; top view, wings spread; cyan mark | Digit grouping is Indian locale (1,24,486) |
+| 10 | 10:46:07 | 1,24,486 selected; light firing | "Escape flight"; fly airborne, wings blurred, detached shadow, cyan trajectory line | |
+| 11 | 10:46:20 | same | "Escape flight"; side view airborne | |
+| 12 | 10:46:35 | same; firing renewed in dorsal brain | "Landing"; cyan arc drawn from upper left to the fly | Trajectory is drawn as history |
+| 13 | 10:47:11 | same; yellow firing dots persist | "At rest"; fly landed at an odd heading; trajectory line runs off the top-left of the pane | Again: rest label with visible firing |
+
+Also visible in every framed screenshot: the Space badge "Running", 45 likes, the
+step numbers 01 / 02, and the header "Watch the response". Nothing on the product
+surface states what the behaviour label is computed from, that the body has no
+physics, or that the neural model was validated on a different dataset.
+
+### What the source says (`SOURCE_READ`, 10 Sep 2026)
+
+The Space is a 167 MB static Vite site (7 commits, one contributor, last commit
+"Update README.md" about 3 days before capture, i.e. roughly four days after the
+dataset release). The relevant mechanics:
+
+- **Data.** `public/data/manifest.json` names **MaleCNS v1.0**: 166,700 neurons,
+  25,582,938 directed edges, 124,177,617 synapses, selection rule "all annotation rows
+  with non-null superclass; induced graph with no edge threshold", 44,877 annotation
+  rows excluded. Three upstream files are listed with SHA-256 (annotations 14.48 MB,
+  neurotransmitters 43.28 MB, connectome weights 1.05 GB). The shipped arrays are CSR
+  offsets (373 KB), sources (13 gz parts, ~67 MB) and counts (13 gz parts, ~16 MB),
+  every part with a SHA-256 that the loader checks. Per-neuron metadata columns:
+  bodyId, type, superclass, side, consensusNT, fastSign, soma location.
+- **"Neural weights" are synapse counts.** The kernel `propagate-sparse.wgsl` adds
+  `count x sign` to the target's current, where sign comes from the source neuron's
+  predicted neurotransmitter. No learned parameters exist. The marketing noun on the
+  landing card renames a connectivity table.
+- **Neuron model.** Leaky integrate-and-fire with fixed constants: rest -52 mV,
+  threshold -45 mV, membrane tau 20 ms, refractory 22 ms, dt 0.1 ms, synaptic scale
+  0.275, spontaneous-firing probability 1e-4, Poisson external drive weight 68.75.
+  These are the Shiu et al. 2024 parameters, applied unchanged to a different animal
+  and dataset (see README admission below).
+- **Painting.** `brain-view.js` projects soma coordinates to 2D (brain view rotated
+  25 degrees, depth-filtered; nerve-cord view unrotated) and selects every neuron
+  inside a screen-space circle. Selection is geometric, not anatomical. A paint pulse
+  injects strength 180 for 80 ms then decays (tau 180 ms) over 1 s.
+- **Behaviour readout is eight cell types.** `stimulus.js/populations()` builds six
+  channels from descending-neuron types only: walk = DNp09, DNg100, DNg97 (per side);
+  turn = DNa02, DNa11, DNg13 (per side); reverse = MDN; escape = DNp01. Presets
+  stimulate LC9 (walk), LC9 + DNa02 (turn) and LC4 (escape input). Every other
+  painted neuron changes the picture but cannot change the label.
+- **The label is a hand-tuned state machine.** `controller.js` smooths the six rates
+  (tau 0.08 s), then: ground speed `8*tanh(walk/30) - 4*tanh(reverse/90)`, yaw
+  `3.8*tanh(turn/45)`; escape when the escape channel exceeds 100 (armed below 45,
+  with cooldown); "Taking off" is simply escape age < 0.08 s, then "Escape flight",
+  landing after 0.35 s of quiet or forced at 0.9 s. "Walking backward" when reverse
+  exceeds walking by 5; "Turning" when |yaw| > 0.3; otherwise "At rest" when
+  |velocity| <= 0.15. This explains screenshots 6 and 13: the network is firing, but
+  no descending channel crosses its threshold, so the surface says rest.
+- **Body.** `gait.js` is a hand-written tripod gait (duty 0.65, phase offset 0.5,
+  fixed lift). Flight, wing opening, pitch and bank are eased constants. No physics
+  engine, no contact, no muscles, no aerodynamics, and body state never re-enters the
+  network.
+- **Run-time cross-check (good).** `worker.js` computes the channel rates on the GPU
+  and again in plain JavaScript (`decodeCounts`) and raises an error if any channel
+  differs by more than 1e-3. A "JavaScript reference" backend is selectable.
+- **Stochasticity.** External drive is Poisson and spontaneous firing is random; no
+  seed is displayed. Whether two identical strokes reproduce is
+  `NOT_INDEPENDENTLY_VERIFIED`.
+- **Licences (recorded properly).** MIT (app), CC BY 4.0 (MaleCNS), Apache-2.0
+  (NeuroMechFly-derived body, kernels), OFL (Inter), ISC/MIT (Lucide).
+
+### What the author claims, and what primary sources support
+
+`AUTHOR_ASSERTED` (README): "a standalone fruit fly connectome demo: paint neurons,
+stimulate the network, and watch an articulated Three.js fly respond"; "movement is
+illustrative, not validated prediction"; "the original model's validation does not
+validate this transfer to MaleCNS or the demo's movements"; "there is no contact,
+muscle, or aerodynamic simulation, and body motion does not feed sensory signals
+back into the neural network"; "movement gains, activation thresholds, and foot
+trajectories are chosen for the demo". These admissions are accurate and match the
+source. They appear in the README only, not on the product surface the owner saw.
+
+`PRIMARY_SOURCE_SUPPORTED`: MaleCNS v1.0 was released 3 September 2026 by HHMI
+Janelia FlyEM with Google Research and Cambridge (over 166,000 neurons, about 125
+million synapses, brain + optic lobes + ventral nerve cord, male, CC BY). The Shiu et
+al. 2024 Nature model used the FlyWire female brain (139,255 neurons, ~50 M
+connections) and was validated against proboscis extension to sugar and antennal
+grooming; its authors state it ignores morphology, treats all excitatory or
+inhibitory neurons identically, and has no neuromodulation, learning or plasticity.
+The download page notes nuclear segmentation is not filtered for glia or noise and
+that neuropil compartments were transferred and manually refined.
+
+`NOT_INDEPENDENTLY_VERIFIED`: that "Walking backward", "Turning left" or "Escape
+flight" correspond to what a real fly would do under the painted stimulus; that
+any run is reproducible; that the 76 MB figure equals the shipped arrays (manifest
+sums to roughly 83 MB compressed); the reason for the 17-minute load gap; the
+claim that the demo was AI-built (the owner's LinkedIn framing; the README says
+nothing about how it was written).
+
+Sibling demos found in the same search, recorded for landscape only: `webgpu-fly`
+(Gunaydin; FlyWire brain + MANC cord, MuJoCo body, hand-written tripod gait, MIT)
+and `rf223x/fly-sim` (NeuroMechFly + MaleCNS 1.0). The genre appeared within a week
+of the dataset release.
+
+### Where the template stops being a product (the owner's question)
+
+The owner's reading is that AI now produces excellent templates and samples that are
+not reliable, well-processed, flexible or scalable products. This sample supports
+that reading in specific, nameable ways. Each is a mistake NEXA must not repeat, and
+each maps to an existing NEXA rule.
+
+1. **The surface claims more than the computation supports.** "Walking backward" is
+   asserted from eight descending cell types out of 166,700 neurons and a threshold
+   of 5. "At rest" is shown while the brain is visibly firing. The README knows this;
+   the screen does not say it. NEXA rule: disclosure lives at the point of claim
+   (R4 visible accountable middle; `STRUCTURAL_FALLBACK` labelling). A status word
+   must carry its basis or not be shown.
+2. **Borrowed validation.** The LIF constants were validated on a different animal
+   and dataset, then transferred without re-validation. NEXA rule: framework or
+   upstream tests are never product proof; validation is per configuration and per
+   run (memory `framework-tests-are-not-product-proof`; R8 held-out proof).
+3. **Hand-tuned thresholds hidden from the user.** escape > 100, turn > 15,
+   |yaw| > 0.3, |v| > 0.15, take-off < 0.08 s. Chosen "for the demo". NEXA rule:
+   every physical or decision gate carries a stated tolerance the user can see
+   (`KContactToleranceM`, rule 4(c) on the frozen ledger).
+4. **Renamed evidence.** "Neural weights" are synapse counts with a predicted sign.
+   NEXA rule: evidence types are named for what they are (observed / asserted /
+   inferred / predicted), never upgraded by vocabulary.
+5. **Geometric selection presented as anatomical action.** A screen circle over a 2D
+   projection selects Kenyon cells, optic-lobe Tm1 and nerve-cord interneurons at
+   once, and the label treats the result as a coherent stimulus. NEXA rule: a
+   pointed subject resolves to a named thing with a stated scope, and conflicts are
+   shown, not averaged (R2 pen falsification; `ISubjectCatalog`).
+6. **No feedback loop, yet a convincing animation.** Scripted flight over a
+   physics-free body reads as a simulated organism. NEXA rule: a plausible-looking
+   frame is not proof; the run record is (memory
+   `read-the-run-log-never-judge-a-package-by-a-picture`). Unreal remains
+   projection, never verifier.
+7. **Non-reproducible by default.** Random drive with no seed shown. NEXA rule:
+   deterministic rerun information and observed disagreement between runs are part
+   of the minimum record (Part 6 minimum record).
+8. **Locale-dependent output unaudited.** "1,24,486" appears because a browser
+   formatter follows the machine locale. Harmless here; in NEXA, any number the
+   verifier or the human reads must be formatted by NEXA, not by the environment.
+9. **Scope change without consequence disclosure.** Switching "Brain" to "Brain +
+   nerve cord" changes what exists, what is paintable and what can fire, with no
+   statement of what changed. NEXA rule: scope changes are recorded, versioned
+   events (accepted versions; append-only reconciliation).
+
+None of this is a criticism of the author, who documented every limitation in the
+README. It is a precise picture of the gap between a documented demo and an
+accountable product: the truth is present in the repository and absent from the
+experience.
+
+### What this demo does better than NEXA today (interaction candidates only)
+
+Recorded for a later, separately preregistered CP-T / R-series benchmark. None is
+architecture, none is authorised work.
+
+- **Data provenance is machine-checked.** Manifest with upstream SHA-256s, per-part
+  SHA-256s verified on load, selection rule and excluded-row count written down.
+  NEXA's evidence corpus should be no weaker; the R0 freeze work is in this spirit.
+- **Independent second computation at run time.** GPU result versus plain-JS
+  reference with a 1e-3 tolerance, and a user-selectable reference backend. This is
+  the same shape as `IIndependentCheck` (disjoint code path that must agree). NEXA
+  should make its independent check visible to the human the way this demo makes the
+  backend selectable.
+- **Explicit two-step surface: act, then observe.** "01 Paint the brain / 02 Watch
+  the response" with one live state word and a coloured dot. NEXA's loop has more
+  states (PURPOSE, REALITY, GAP, ROUTES, AUTHORITY, ACTION, VERIFY, RECONCILE) and
+  should be at least this legible.
+- **Per-item identity tooltip.** type · side · transmitter · dataset id, on hover, at
+  every one of 166,700 points. Identity provenance, same class as the FMA id in Part
+  4; still not accountable provenance (no state at time, evidence grade, authority).
+- **Live scope count.** "N neurons selected" updates as you paint. NEXA's equivalent
+  is the observed / asserted / inferred split, shown live.
+- **Real-world unit on screen.** A 1 mm scale bar under the fly. The stool surface
+  should show its units and tolerances the same way.
+- **History drawn as a trace.** The cyan trajectory is the only place the demo shows
+  what happened over time. NEXA's reconciliation history should be drawable like
+  this, and drillable.
+- **Camera presets Side / Top / Follow** are exactly R2a's view-control class.
+- **Local-first, cached, no server.** The whole thing runs in the browser after one
+  download. For NEXA this is a distribution lesson, not a stack decision.
+- **Licence stacking recorded per component.** MIT / CC BY 4.0 / Apache-2.0 / OFL,
+  each with its source URL.
+
+### Correct NEXA interpretation
+
+This is an **inspection-and-stimulation experience over a published reference
+dataset**, in the same family as Human Atlas (Part 4) and the Track4World demos
+(Part 6): polished projection, honest README, no purpose, no gap, no consequence,
+no authority, no reconciliation. It shows neither the NEXA relationship nor its
+absence from anyone's private process. It is not a NEXA proof and does not move H8.
+
+It is the clearest example so far of the specific failure the owner named: the
+artifact is *documented* as illustrative and *presented* as behaviour. The value NEXA
+offers is not a better fly or a better stool; it is that the surface never says more
+than the record supports, and that every status word can be opened to the evidence,
+tolerance, authority and history behind it.
+
+For R7 specifically: if a real observation provider is ever connected, this demo is
+a picture of what candidate observations look like (typed, sided, sourced, hashed)
+and of what must **not** happen next (promotion to a behaviour word by an unlabelled
+threshold). Candidate promotion and conflict adjudication stay outside the provider,
+as the R7 record already requires.
+
+### Minimum record if a future evaluation is separately approved
+
+Any future connectome-style or simulation-style observation trial must preserve at
+least the Part 6 minimum record, plus:
+
+- the exact readout definition (which items, which channels, which weights) and the
+  proportion of the world model it covers;
+- every threshold, gain and time constant that converts a measurement into a state
+  word, with its stated tolerance and origin (validated / chosen for demo);
+- the validation lineage of any borrowed model, dataset by dataset, and an explicit
+  statement of what was not re-validated;
+- the random seed or a determinism statement, and the observed run-to-run variance;
+- the surface text shown to the human, side by side with the record it is drawn from.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not download or integrate the Space, MaleCNS, the kernels or the body model into
+NEXA. Do not alter the stool proof to imitate a paint-and-respond surface. Record the
+nine template-to-product gaps above as review questions for the owner walkthroughs
+of R2, R4 and R8 (does any NEXA status word claim more than its record?), and the
+interaction candidates as CP-T benchmark inputs only. This observation is not a
+market census and proves no moat.
+
+### Cross-links
+
+- Part 4 (Human Atlas) and Part 5 (`Binding boundary after correction`) of this record
+- Part 6 (Track4World) minimum record
+- `nexa/docs/R0-R8-CORRECTED-ROADMAP-AND-STATUS-2026-09-05.md` (R2 falsified by a
+  hidden disagreement; R4 visible middle; R7 interface only; R8 not run)
+- `nexa/docs/CHECKPOINT-R7-OBSERVATION-PROVIDER-EXPECTED-v1.0.md`
+- `docs/research/purpose-to-reality/MECHANICAL-AUTOMATION-AND-HUMAN-GATE-RULE-2026-08-29.md`
+- `docs/research/purpose-to-reality/P2R-07-EVIDENCE-EVALUATION.md`
+
+### Primary sources checked (10 Sep 2026)
+
+- Space: <https://huggingface.co/spaces/Xenova/fruit-fly-simulation>
+- README: <https://huggingface.co/spaces/Xenova/fruit-fly-simulation/blob/main/README.md>
+- Source read: `src/stimulus.js`, `src/controller.js`, `src/brain.js`,
+  `src/brain-view.js`, `src/gait.js`, `src/worker.js`, `src/data-loader.js`,
+  `src/propagate-sparse.wgsl`, `public/data/manifest.json`, `index.html`
+- MaleCNS download and licence: <https://male-cns.janelia.org/download/>
+- Google Research announcement (3 Sep 2026):
+  <https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/>
+- HHMI / phys.org account of the release:
+  <https://phys.org/news/2026-09-connectome-pursuing-fly-brain-rewired.html>
+- Shiu et al. 2024, Nature, "A Drosophila computational brain model reveals
+  sensorimotor processing": <https://www.nature.com/articles/s41586-024-07763-9>;
+  PubMed <https://pubmed.ncbi.nlm.nih.gov/39358519/>; Berkeley News summary of
+  validation and stated limitations:
+  <https://news.berkeley.edu/2024/10/02/researchers-simulate-an-entire-fly-brain-on-a-laptop-is-a-human-brain-next/>
+- Sibling demos (landscape only): <https://webgpu-fly.pages.dev/>,
+  <https://huggingface.co/spaces/rf223x/fly-sim>
+
+---
+---
+
+# SOURCE 3 of 9 - verbatim copy
+
+**Original file:** `docs/research/my_personal_addon_research.txt`
+**Copied:** whole file, lines 1-2191
+**Holds:** the rocket / 4DV.ai / 4D Gaussian Splatting LinkedIn post read in full.
+Its section 1 walks through the rocket screenshots, its section 14 lists the five
+extracted learning points, and its section 15 states the biggest learning. The file
+also carries the five-claims research programme and the later CAD / Dassault /
+fourth-dimension discussion.
+**Note on headings:** this source is a .txt whose sections restart at `# 1.` several
+times, because it records several separate readings. The numbering inside this block
+is the original file's own, not this file's.
+**Note on line endings:** the original uses Windows CRLF terminators. This archive is
+uniformly LF. Every character of content is identical; only the invisible line
+terminator differs. No line, sentence or statement is changed, added or dropped.
+
+---
+
+Yes. This latest text is actually **the point where the idea stops being a vision and becomes a research program**.
+
+And I think you should understand it in very simple terms, because there are several layers mixed together.
+
+---
+
+# 1. First: what is the 4DGS lesson?
+
+The argument is saying:
+
+**Don't copy Gaussian Splatting into CAD.**
+
+Don't do:
+
+```text
+CATIA
+  ↓
+prettier / more realistic 3D viewport
+  ↓
+same human still manually builds CAD
+```
+
+That would only improve the **display**.
+
+Instead, extract the architectural lesson:
+
+```text
+             MACHINE
+        owns the complete model
+                 │
+                 ▼
+        ┌─────────────────┐
+        │  Projection     │
+        │     layer       │
+        └────────┬────────┘
+                 │
+                 ▼
+             HUMAN
+```
+
+The machine is allowed to have a representation that the human **doesn't need to understand**.
+
+That is the important lesson from 4DGS.
+
+---
+
+# 2. But 4DGS only proves the READ direction
+
+This distinction is extremely important.
+
+4DGS:
+
+```text
+REAL WORLD
+    ↓
+machine representation
+    ↓
+projection
+    ↓
+human
+```
+
+The world already exists.
+
+The machine captures it.
+
+The human explores it.
+
+Nothing important is being **created by the human through the interface**.
+
+---
+
+Your CAD problem is the opposite:
+
+```text
+HUMAN WANT
+    ↓
+machine representation
+    ↓
+engineering reasoning
+    ↓
+geometry
+    ↓
+physical object
+```
+
+The object doesn't exist yet.
+
+Therefore the machine has to **create** something.
+
+That's why the text says:
+
+> **4DGS proves the machine can own complexity the human reads from. The open invention is the same ownership for complexity the human writes into.**
+
+That's probably the single most important sentence in the whole thing.
+
+---
+
+# 3. Why "write" is much harder than "read"
+
+Imagine Google Maps.
+
+You say:
+
+> "Take me to the airport."
+
+Google has a massive model:
+
+```text
+roads
+traffic
+locations
+restrictions
+routes
+```
+
+You don't operate that model directly.
+
+You express your intention.
+
+The system figures out the rest.
+
+But now imagine:
+
+> "Build me a bridge to the airport."
+
+😄
+
+Suddenly the system has to deal with:
+
+* physics
+* materials
+* loads
+* construction
+* safety
+* cost
+* regulations
+* manufacturing
+
+And there is no existing bridge to simply retrieve.
+
+**That's the difference between reading and making.**
+
+---
+
+# 4. The text identifies THREE things that must be added
+
+## A. Memory + obligations
+
+When you look around a 4D scene:
+
+> "Show me from behind."
+
+You can change your mind immediately.
+
+Nothing is committed.
+
+But when designing:
+
+> "The wall must support 500 kg."
+
+That's a commitment.
+
+So the system needs to remember:
+
+```text
+Requirement A → firm
+Requirement B → preference
+Requirement C → uncertain
+Requirement D → rejected
+```
+
+That's why your intent model can't just be a chat history.
+
+It needs **state**.
+
+---
+
+# 5. B. The machine must actively choose what to show
+
+This is subtle.
+
+A normal viewer waits for:
+
+> "Show me this."
+
+But in design, the human doesn't know everything they want yet.
+
+Suppose I ask you:
+
+> "How important is base stability?"
+
+You might say:
+
+> "I don't know."
+
+But then I show you:
+
+```text
+A                 B
+
+stable            unstable
+```
+
+You immediately say:
+
+> "Oh, definitely A."
+
+Now the system has learned something.
+
+So the machine isn't merely answering.
+
+It's **probing**.
+
+```text
+Machine:
+"I don't know what you care about here."
+
+        ↓
+
+Generate two useful alternatives
+
+        ↓
+
+Human:
+"I prefer A."
+
+        ↓
+
+Machine learns
+```
+
+This is why the text calls the machine an **experimentalist**.
+
+---
+
+# 6. C. Physics becomes the second authority
+
+This is another extremely important distinction.
+
+The human says:
+
+> "I want this."
+
+That doesn't mean the object can actually exist.
+
+So there are two authorities:
+
+```text
+HUMAN
+"What do I want?"
+
+        +
+
+PHYSICS / ENGINEERING
+"What can actually work?"
+```
+
+The machine must reconcile them.
+
+Example:
+
+````text
+Human:
+"Make it lighter."
+
+Machine:
+"Okay."
+
+But then:
+
+"At 80 g it fails the drop requirement."
+
+So the system shouldn't blindly obey.
+
+It should respond:
+
+> **"I can reduce it to 80 g, but then it fails the 1.5 m drop requirement. Which should win?"**
+
+That's a genuine engineering conversation.
+
+---
+
+# 7. Then comes the really big claim
+
+The text says:
+
+> **Purpose, examples, scenarios, comparisons and judgments may contain enough information to determine a correct engineering artifact.**
+
+This is the **most dangerous assumption**.
+
+And this is where I strongly agree with the research methodology in the text.
+
+Don't start building an AI-CATIA monster.
+
+First ask:
+
+> **Can a human actually communicate enough through these native interactions to allow another skilled human to make the desired object?**
+
+Because if the answer is **no**, the entire architecture has a problem.
+
+---
+
+# 8. This is the experiment I would pay attention to
+
+Take:
+
+### Person A
+
+Has an object in their mind.
+
+They want something specific.
+
+### Person B
+
+Is the skilled maker.
+
+Give B:
+
+- conversation
+- examples
+- pictures
+- demonstrations
+- scenarios
+- reactions
+- comparisons
+
+But don't give B the person's hidden CAD model.
+
+Then record everything.
+
+Afterward ask:
+
+> **What information did B actually need to construct the object?**
+
+Maybe you'll discover:
+
+```text
+"What crossed from A → B?"
+
+Purpose        ✓
+Examples       ✓
+Comparison     ✓
+Reaction       ✓
+Scenario       ✓
+Geometry       ??? 
+````
+
+That `???` is the gold.
+
+If B repeatedly needs:
+
+> "No, move that edge exactly 7.2 mm."
+
+then geometry-specific information may actually be irreducible.
+
+**That's valuable evidence.**
+
+It doesn't mean the idea dies.
+
+It tells you exactly where the bridge needs another mechanism.
+
+---
+
+# 9. Then Claim #2
+
+Suppose native interaction **is enough**.
+
+Now another problem appears:
+
+> How many questions/proposals does the machine need?
+
+Imagine:
+
+```text
+Proposal 1 → "No"
+Proposal 2 → "No"
+Proposal 3 → "Closer"
+Proposal 4 → "No"
+...
+Proposal 87 → "Yes"
+```
+
+Technically possible.
+
+Practically terrible.
+
+The person will leave.
+
+So you measure:
+
+```text
+Human attention
+       ↓
+number of probes
+       ↓
+prediction accuracy
+```
+
+The goal isn't:
+
+> "Can the machine eventually learn?"
+
+It's:
+
+> **"Can it learn fast enough?"**
+
+That's a much harder and more useful question.
+
+---
+
+# 10. Claim #3 is about TRUST
+
+Suppose the machine says:
+
+> **"This design satisfies your requirements."**
+
+And you believe it.
+
+But the object fails.
+
+That's catastrophic.
+
+So the system's projections must be trustworthy.
+
+Example:
+
+```text
+Human:
+"Will this survive a 1.5m drop?"
+
+System:
+"Yes."
+
+Why?
+
+↓
+
+Drop simulation
+↓
+
+Material model
+↓
+
+Impact assumptions
+↓
+
+Safety margin
+```
+
+And the human should be able to pull the thread:
+
+```text
+YES
+ ↓
+Why?
+ ↓
+Because...
+ ↓
+Why?
+ ↓
+Because...
+```
+
+That's the **provenance chain** we discussed earlier.
+
+---
+
+# 11. Claim #4 is deliberately LAST
+
+This is one of the smartest parts of the proposal.
+
+An engineer naturally wants to start here:
+
+> "Let's build the CAD compiler!"
+
+Because that's fun.
+
+You can build:
+
+```text
+Natural language
+      ↓
+LLM
+      ↓
+CAD API
+      ↓
+STEP
+```
+
+And congratulations...
+
+you have built **text-to-CAD**.
+
+But you haven't proven the core idea.
+
+You've simply built another CAD interface.
+
+That's why the text says:
+
+> **Don't build the compiler first.**
+
+First prove:
+
+```text
+Human
+ ↓
+intent
+ ↓
+reaction
+ ↓
+preference
+```
+
+Then build the engineering machinery.
+
+This matches the **observe → question → test → refine** methodology you've been using in your NEXA research: validate the risky assumption before investing in the machinery.
+
+---
+
+# 12. The five claims, in plain English
+
+Here's the entire research program compressed:
+
+| Claim | Simple question                                                     | Test                                   |
+| ----- | ------------------------------------------------------------------- | -------------------------------------- |
+| **1** | Can people communicate enough without CAD?                          | Human → human design study             |
+| **2** | Can machine learn preferences quickly enough?                       | Preference/probe experiment            |
+| **3** | Can machine explain/verify correctly?                               | Compare against traditional inspection |
+| **4** | Can intent become real engineering geometry?                        | Build compiler later                   |
+| **5** | Can humans eventually develop intuition for the new representation? | Long-term study                        |
+
+And notice the order:
+
+```text
+1
+↓
+2
+↓
+3
+↓
+4
+↓
+5
+```
+
+Not:
+
+```text
+4
+↓
+"Look! We built AI CAD!"
+```
+
+---
+
+# 13. And I think there's one sentence you should keep
+
+The entire project can be reduced to:
+
+> **Can a person who does not know CAD create a correct physical object by expressing what they want, evaluating what the machine proposes, and never having to learn the machine's internal representation?**
+
+That's a **falsifiable research question**.
+
+If the answer is no, we learn exactly where the boundary is.
+
+If the answer is yes, **then you have evidence for a genuinely different human–CAD interaction model.**
+
+And that is much stronger than saying:
+
+> "We made CATIA easier."
+
+It is asking whether **the engineer needs to be the person who operates the engineering representation at all.**
+
+
+Yes. **This post is very relevant to the direction we're discussing**, but we need to extract the *right* lesson from it. The biggest lesson is actually not "4D Gaussian Splatting is cool."
+
+It gives us evidence for something more fundamental:
+
+> **A computer can maintain a representation containing much more information than the human is shown, while the human interacts with a carefully selected view of that representation.**
+
+That is directly connected to our CAD idea.
+
+---
+
+# 1. First, what is happening in these screenshots?
+
+Look at the rocket.
+
+At one instant:
+
+```text
+Rocket + launch tower
+```
+
+Then:
+
+```text
+Rocket + smoke
+```
+
+Then:
+
+```text
+Rocket moving upward
++ changing smoke
++ changing environment
+```
+
+The system isn't merely storing one 3D reconstruction.
+
+It is representing:
+
+```text
+Scene
+  +
+change over time
+```
+
+So conceptually:
+
+```text
+Model = M(x, y, z, t)
+```
+
+where `t` is time.
+
+That's why they're calling it **4D**.
+
+And notice something important from our previous discussion:
+
+### This is NOT a fourth physical direction.
+
+Here the fourth variable is **time**.
+
+That's already an important correction for our research.
+
+---
+
+# 2. What did 4D Gaussian Splatting actually solve?
+
+A normal static reconstruction says:
+
+> "This is what the scene looks like."
+
+For example:
+
+```text
+              camera
+                 ↓
+
+        ┌──────────────┐
+        │    person    │
+        │              │
+        │     chair    │
+        └──────────────┘
+```
+
+But the real world changes.
+
+The person moves.
+
+The cloth moves.
+
+The smoke moves.
+
+The rocket launches.
+
+So a static representation loses something.
+
+4D reconstruction says:
+
+```text
+t0 → scene state 0
+
+t1 → scene state 1
+
+t2 → scene state 2
+
+t3 → scene state 3
+```
+
+Now the computer has a model of the **event**, not merely a snapshot.
+
+---
+
+# 3. This connects directly to our "full model" idea
+
+Remember the principle we were discussing?
+
+> The machine can maintain the complete model while the human sees only the information relevant to what they're doing.
+
+This post is a very nice real-world example.
+
+The underlying representation may contain:
+
+```text
+geometry
++
+appearance
++
+motion
++
+time
++
+camera/view information
+```
+
+But the human doesn't need to see all of that simultaneously.
+
+They can simply:
+
+```text
+look around
+        +
+move through time
+        +
+choose viewpoint
+```
+
+The machine handles the complicated underlying representation.
+
+That's **exactly the direction we were discussing.**
+
+---
+
+# 4. Now here's the learning point for OUR project
+
+I would write this down as:
+
+## Learning #1 — The underlying representation does not have to look like the human's experience
+
+This is huge.
+
+The internal representation might be:
+
+```text
+4D Gaussian parameters
+        +
+time
+        +
+motion
+        +
+appearance
+```
+
+But the human experiences:
+
+```text
+"I am standing here."
+
+"I want to look behind the rocket."
+
+"I want to see what happened 2 seconds earlier."
+```
+
+The machine translates between those two worlds.
+
+That is the same architectural principle we're considering for engineering.
+
+---
+
+# 5. Now compare 4DV with CATIA
+
+This is where it gets really interesting.
+
+### 4DV
+
+The machine owns:
+
+```text
+complete reconstructed scene
+```
+
+Human says, effectively:
+
+> "Show me from here."
+
+The machine gives:
+
+```text
+relevant view
+```
+
+---
+
+### CATIA
+
+The machine owns:
+
+```text
+complete engineering model
+```
+
+But traditionally the human has to directly operate:
+
+```text
+Sketch
+Pad
+Pocket
+Constraint
+Assembly
+Feature
+Surface
+...
+```
+
+The human is forced to speak the **model's language**.
+
+---
+
+# 6. This gives us a useful contrast
+
+### 4DV
+
+```text
+Human intention
+       ↓
+"Where do I want to experience this?"
+       ↓
+System computes representation
+       ↓
+Human sees result
+```
+
+### Traditional CAD
+
+```text
+Human intention
+       ↓
+"Which CAD operations represent this?"
+       ↓
+Human performs operations
+       ↓
+CAD model
+```
+
+The second one puts much more translation work on the human.
+
+---
+
+# 7. But don't make the wrong conclusion
+
+We should **NOT** say:
+
+> "4D Gaussian Splatting proves we should build 4D CAD."
+
+It doesn't.
+
+That's a completely different claim.
+
+The important lesson is:
+
+> **A richer machine representation can exist underneath a much simpler human experience.**
+
+That's the useful part.
+
+---
+
+# 8. There is another VERY important lesson in this post
+
+Look at the rocket sequence.
+
+A normal photograph gives you:
+
+```text
+one viewpoint
+one moment
+```
+
+A normal video gives you:
+
+```text
+many moments
+but mostly one recorded viewpoint
+```
+
+4D reconstruction gives you something closer to:
+
+```text
+many moments
++
+many viewpoints
+```
+
+So the computer has separated:
+
+### What happened
+
+from
+
+### How you want to observe it.
+
+That's powerful.
+
+---
+
+# 9. And this maps beautifully onto our CAD problem
+
+Today CAD roughly mixes together:
+
+```text
+WHAT the engineer wants
+
+and
+
+HOW the engineer constructs it
+```
+
+For example:
+
+> "I need a bracket that supports this load."
+
+gets translated by the engineer into:
+
+```text
+Sketch
+→ Pad
+→ Pocket
+→ Fillet
+→ Hole
+→ Constraint
+→ Assembly
+...
+```
+
+But those operations are only **one way of constructing the answer**.
+
+The engineering intention is higher-level.
+
+So our system could potentially separate:
+
+```text
+WHAT
+│
+│  "must support 500 N"
+│  "must fit here"
+│  "easy to manufacture"
+│  "under 200 g"
+│
+▼
+Engineering model
+│
+├── geometry
+├── constraints
+├── materials
+├── manufacturing
+├── physics
+├── dependencies
+└── history
+│
+▼
+Human projection
+```
+
+Just like 4DV separates the rich underlying scene from the particular view the human wants.
+
+---
+
+# 10. And the post gives us an even deeper idea
+
+The author says:
+
+> "Not a video you watch. A moment you enter."
+
+That's actually a useful distinction.
+
+A video gives you a **fixed representation**.
+
+The 4D model lets you **interrogate the representation**.
+
+You can change:
+
+```text
+viewpoint
+time
+attention
+```
+
+and get different outputs from the same underlying model.
+
+That's exactly the direction our projection idea needs.
+
+---
+
+# 11. Apply this to an engineer
+
+Imagine the engineer has a complete rocket design.
+
+The underlying machine model contains:
+
+```text
+10,000 components
+500,000 constraints
+materials
+loads
+thermal conditions
+manufacturing rules
+assembly relationships
+mass
+center of gravity
+etc.
+```
+
+The engineer asks:
+
+> **"Why is this rocket heavier than my target?"**
+
+The system shouldn't dump 500,000 pieces of information.
+
+It should project:
+
+```text
+You are 84 kg over target.
+
+Three changes caused 91% of the increase:
+
+1. Tank reinforcement       +42 kg
+2. Landing structure        +27 kg
+3. Heat shielding           +16 kg
+```
+
+Then the engineer asks:
+
+> "What happens if we remove the reinforcement?"
+
+Now the system projects:
+
+```text
+Mass:        −42 kg
+
+But:
+
+structural margin: −18%
+
+Drop/load requirement: FAIL
+```
+
+That's the same underlying principle.
+
+**One complete model. Different projections depending on what the human is trying to understand.**
+
+---
+
+# 12. The screenshots also teach us something about "human visualization"
+
+You were arguing earlier:
+
+> Maybe humans don't need a fundamentally new display technology. Maybe we need better representations.
+
+This post supports that direction.
+
+Look at the person sitting in the room.
+
+The underlying representation is not simply a normal photograph.
+
+Yet the human sees:
+
+```text
+person
+room
+depth
+movement
+camera position
+```
+
+through a normal display.
+
+The machine has done the difficult representation work underneath.
+
+So the research question becomes:
+
+> **What information can we encode into a representation such that the human can interact with it naturally without having to understand the representation itself?**
+
+That's much more interesting than:
+
+> "Can humans see 4D?"
+
+---
+
+# 13. And there's a connection to your "judge" idea
+
+This is where I think the post becomes especially relevant.
+
+Suppose an engineer sees three designs:
+
+```text
+A       B       C
+```
+
+They don't inspect 2,000 parameters.
+
+They immediately say:
+
+> "B."
+
+Then:
+
+> "B is good, but the base is too bulky."
+
+That reaction is information.
+
+The machine can update its model of what the engineer wants.
+
+So:
+
+```text
+                    underlying model
+                           │
+                           ▼
+                    generate options
+                     /      |      \
+                    A       B       C
+                            │
+                            ▼
+                    human reaction
+                            │
+                            ▼
+                     update intent
+                            │
+                            └──────→ generate again
+```
+
+The 4D post demonstrates the **representation/projection side**.
+
+Our project adds another layer:
+
+> **The projection should be selected according to what the human is trying to accomplish.**
+
+---
+
+# 14. So I would extract these learning points from this LinkedIn post
+
+### **Learning 1 — Rich internal representation is feasible**
+
+A machine can maintain a representation much richer than what a human directly sees.
+
+**Relevant to us:**
+Our engineering model can be enormous without requiring the human to understand its internal structure.
+
+---
+
+### **Learning 2 — Time can be represented as part of the model**
+
+4D Gaussian Splatting shows:
+
+```text
+scene + change
+```
+
+rather than only:
+
+```text
+scene
+```
+
+**Relevant to us:**
+An engineering object isn't only geometry. It can have:
+
+```text
+geometry
++
+configuration
++
+motion
++
+loads
++
+manufacturing state
++
+time
++
+history
+```
+
+---
+
+### **Learning 3 — One model can produce many human experiences**
+
+Same underlying reconstruction:
+
+```text
+             MODEL
+               │
+      ┌────────┼────────┐
+      ↓        ↓        ↓
+    View A   View B   View C
+```
+
+**Relevant to us:**
+
+```text
+                 ENGINEERING MODEL
+                         │
+        ┌────────────────┼────────────────┐
+        ↓                ↓                ↓
+      Weight           Safety           Fit
+     projection       projection       projection
+```
+
+Same model.
+
+Different question.
+
+---
+
+### **Learning 4 — Interaction can be separated from representation**
+
+The human doesn't need to know how the Gaussian representation is stored.
+
+They simply interact with:
+
+> viewpoint + time.
+
+**Relevant to us:**
+
+The engineer shouldn't necessarily need to know:
+
+> sketch + pad + pocket + constraint + feature tree.
+
+They should interact with:
+
+> purpose + reaction + preference + consequence.
+
+---
+
+### **Learning 5 — "4D" doesn't automatically mean a fourth physical direction**
+
+This post is a good warning.
+
+Here:
+
+```text
+4D = 3D scene + time
+```
+
+Our earlier discussion about:
+
+```text
+(x,y,z,w)
+```
+
+is a different concept.
+
+We should **never mix these two in our research notes.**
+
+---
+
+# 15. And finally, the biggest learning for our project
+
+I would put this sentence in the research notebook:
+
+> **4D Gaussian Splatting is evidence that a machine can maintain a rich, time-varying representation while presenting humans with an interactive projection of that representation, without requiring the human to understand the underlying representation. The relevant lesson for engineering is not "use 4D CAD"; it is that the machine can own the complexity while the human operates through meaningful projections.**
+
+And then our project asks the next question:
+
+> **Can the same principle be applied not just to what the human wants to SEE, but to what the human wants to MAKE?**
+
+That's the bridge.
+
+```text
+4D capture
+────────────────────────────
+Rich world model
+        ↓
+Human asks "show me this"
+        ↓
+Relevant projection
+
+
+Our CAD hypothesis
+────────────────────────────
+Rich engineering model
+        ↓
+Human says "I want this"
+        ↓
+Relevant design proposal
+        ↓
+Human reacts
+        ↓
+Model evolves
+```
+
+**That's the actual connection I would take from this post.**
+
+And importantly, this gives us a concrete research direction rather than getting distracted by the word "4D." The breakthrough may have nothing to do with adding another coordinate to CAD. It may be about **letting the machine hold the complexity and letting the human interact with the right projection of it at the right moment.**
+
+
+I understand what you've pasted. This is essentially a **long-form proposal for the CAD problem you were exploring**, and it has now moved far beyond "make CATIA easier."
+
+Let me strip away the philosophical language and show you **what the actual idea is claiming**.
+
+---
+
+# The central idea
+
+The proposal is saying:
+
+> **CATIA stores the complete engineering model, but it forces the human to operate that model directly.**
+
+The proposed system reverses that relationship.
+
+### CATIA today
+
+```text
+Human
+  ↓
+learn CAD language
+  ↓
+operate features / sketches / constraints
+  ↓
+build geometry
+  ↓
+CAD model
+```
+
+The human is effectively doing the translation.
+
+---
+
+### Proposed system
+
+```text
+Human
+  ↓
+purpose / examples / reactions
+  ↓
+system learns what the human is trying to achieve
+  ↓
+system searches engineering possibilities
+  ↓
+system produces model
+  ↓
+human evaluates result
+  ↓
+system learns more
+  ↺
+```
+
+So the human doesn't become a better CATIA operator.
+
+**The machine becomes better at understanding the human.**
+
+---
+
+# And the really interesting invention they're proposing
+
+It isn't actually "AI CAD."
+
+It isn't even primarily a better 3D interface.
+
+The proposed new thing is:
+
+> **A machine-readable model of what the human wants.**
+
+They call it a **"judge."**
+
+The idea is:
+
+```text
+Human sees proposal
+       ↓
+Human immediately knows:
+"yes"
+or
+"no"
+or
+"this is better"
+       ↓
+Machine observes verdict
+       ↓
+Machine updates its model of the human's preference
+```
+
+The machine doesn't need the human to explain *why* every time.
+
+---
+
+# Example
+
+Imagine you want a phone stand.
+
+You say:
+
+> "I want something I can use on my desk."
+
+The system doesn't ask you for:
+
+```text
+angle = 67°
+thickness = 3.2 mm
+fillet = 2 mm
+material = ABS
+```
+
+Instead it generates three possibilities:
+
+```text
+A       B       C
+│       │       │
+▼       ▼       ▼
+You look at them.
+```
+
+You say:
+
+> "B feels right, but make the base more stable."
+
+Now the system has learned something.
+
+It doesn't merely modify geometry.
+
+It learns:
+
+```text
+STABILITY ↑
+```
+
+in the person's preference model.
+
+Then it generates another candidate.
+
+You say:
+
+> "That's better."
+
+Now another piece of information has been obtained.
+
+---
+
+# This is the important loop
+
+```text
+              ┌──────────────────────┐
+              │                      │
+              │   model of human     │
+              │      preference      │
+              │                      │
+              └──────────┬───────────┘
+                         │
+                         ▼
+                 Generate proposal
+                         │
+                         ▼
+                  Human evaluates
+                         │
+                         ▼
+                       verdict
+                         │
+                         └───────────────┐
+                                         │
+                                         ▼
+                              update preference model
+```
+
+The **verdict is not just approval**.
+
+It is new information about what the person wants.
+
+---
+
+# This connects directly to your CATIA question
+
+Remember what we discussed earlier?
+
+When a CATIA engineer hears:
+
+> "Move this hole."
+
+the engineer has to understand:
+
+* which hole
+* which feature
+* which sketch
+* which constraint
+* which dependency
+* what the change means downstream
+
+The proposed system says:
+
+> **Why should the human have to know those things?**
+
+The machine should know them.
+
+The human should be able to say:
+
+> "This hole needs to be farther away because the bolt is interfering."
+
+And the system handles:
+
+```text
+intent
+ ↓
+geometry
+ ↓
+constraints
+ ↓
+dependencies
+ ↓
+simulation
+ ↓
+manufacturing consequences
+```
+
+---
+
+# But there's an important thing I would NOT accept blindly from this text
+
+The passage makes some very strong claims.
+
+For example:
+
+> "The representation that previously didn't exist anywhere."
+
+That's too strong without a serious survey.
+
+There are already major areas dealing with pieces of this:
+
+* generative design
+* constraint-based CAD
+* parametric CAD
+* knowledge-based engineering
+* design optimization
+* topology optimization
+* model-based definition
+* configuration management
+* human-computer interaction
+* preference learning
+* interactive machine learning
+* Bayesian optimization
+* design-by-example
+* multimodal CAD systems
+
+So the novelty cannot simply be:
+
+> **"Nobody has represented engineering intent."**
+
+That's almost certainly too broad.
+
+The stronger and more defensible claim would be:
+
+> **Existing systems represent pieces of engineering intent, but they generally do not make the evolving human preference/intent model the primary source from which the engineering model is derived.**
+
+**That is a much more interesting claim.**
+
+---
+
+# And there is an even bigger question
+
+The passage says:
+
+> "The machine learns the human's judge."
+
+Okay.
+
+But then we have to ask:
+
+### How does the machine know that the human's reaction is actually good engineering?
+
+Suppose the human says:
+
+> "I love this design."
+
+But:
+
+```text
+Weight       ❌
+Strength     ❌
+Manufacture  ❌
+Safety       ❌
+Cost         ❌
+```
+
+The human's preference isn't sufficient.
+
+That's why your proposed system ultimately needs **two different models**:
+
+### 1. Human preference model
+
+```text
+"What does this person want?"
+```
+
+### 2. Engineering feasibility model
+
+```text
+"What designs are actually possible and safe?"
+```
+
+And then:
+
+```text
+                Human preference
+                       │
+                       ▼
+              ┌────────────────┐
+              │   DESIGN       │
+              │   SEARCH       │
+              └────────────────┘
+                       ▲
+                       │
+                Engineering
+                constraints
+                + physics
+                + manufacturing
+```
+
+That separation is **extremely important**.
+
+---
+
+# One thing in the passage I really like
+
+This sentence captures the architecture very well:
+
+> **"The human does not contain the answer; the human contains the test."**
+
+That's a powerful hypothesis.
+
+It says the human may not be a good **specifier**:
+
+> "Give me exactly these 37 geometric parameters."
+
+But may be a very good **evaluator**:
+
+> "This one is better."
+
+That gives us a completely different human-machine division of labor.
+
+```text
+Human:
+        recognition
+        preference
+        purpose
+        judgment
+        trade-offs
+
+Machine:
+        geometry
+        search
+        constraints
+        simulation
+        dependency management
+        manufacturing analysis
+        bookkeeping
+```
+
+And **that is much closer to the real research question** than "Can we make CATIA simpler?"
+
+---
+
+## So I would freeze the idea at this point as:
+
+> **Don't try to make humans better at operating CAD. Investigate whether CAD can instead become a machine that maintains the complete engineering model while interacting with humans primarily through purpose, examples, scenarios, comparisons, and judgments.**
+
+Then the next research question becomes very concrete:
+
+> **Can we demonstrate, experimentally, that a human with little or no CAD training can converge to a valid engineering design through evaluation and feedback, while the machine handles the underlying CAD representation?**
+
+**That is testable.**
+
+And importantly, it gives you something much better than a philosophical thesis: **an experiment you can actually run.**
+
+
+
+Yes. **Your objection is valid**, and I need to correct something from my previous answer.
+
+I said:
+
+> "Can a monitor display 4D directly? No."
+
+That was **too absolute**.
+
+A better statement is:
+
+> **A normal monitor cannot present four independent geometric coordinates as four ordinary visual directions in the same way that it presents X, Y, and Z through a 3D representation. But a monitor absolutely can encode and display 4D information. The open problem is how to make that representation intuitive and usable for humans.**
+
+And I think **this is much closer to the question you're actually chasing.**
+
+---
+
+# 1. First: Dassault absolutely knows about dimensions beyond ordinary 3D
+
+But there is an important distinction.
+
+When an engineering company says **"4D"**, it very often means:
+
+> **3D model + time**
+
+For example:
+
+```text
+3D:
+Where is the machine?
+
+4D:
+Where is the machine
++
+when is it installed?
+```
+
+This is used in:
+
+* construction/BIM
+* factory planning
+* manufacturing sequence planning
+* assembly planning
+* project scheduling
+* simulation
+
+Dassault has products around this broader idea through the **3DEXPERIENCE / DELMIA / CATIA ecosystem**.
+
+But that's **not the same thing as a true fourth geometric coordinate**:
+
+```text
+(x, y, z, w)
+```
+
+That's the distinction we need to keep extremely clean.
+
+---
+
+# 2. And you're asking something much more radical
+
+You're asking:
+
+> **Why don't we build a CAD system whose underlying geometry is actually 4D?**
+
+That's a legitimate research question.
+
+For example, instead of:
+
+```text
+Point
+
+(x, y, z)
+```
+
+imagine:
+
+```text
+Point
+
+(x, y, z, w)
+```
+
+Then imagine a CAD system where the engineer can manipulate:
+
+```text
+         W
+         ↑
+         |
+         |
+         +---------- X
+        /
+       /
+      Y
+
+      Z
+```
+
+and the interface gives the engineer an intuitive way to understand what changing **W** means.
+
+That is a much more interesting question than:
+
+> "Can a computer calculate four numbers?"
+
+Because computers obviously can.
+
+---
+
+# 3. And you're right about the monitor
+
+This is the part I agree with you strongly.
+
+A monitor doesn't fundamentally say:
+
+> "I can only show 2D things."
+
+It gives us a grid of controllable pixels.
+
+Those pixels can encode **arbitrarily complicated information**.
+
+For example, we already use:
+
+### Color
+
+```text
+red     → W = 0
+yellow  → W = 1
+blue    → W = 2
+```
+
+### Animation
+
+```text
+time 0 → W = 0
+time 1 → W = 1
+time 2 → W = 2
+```
+
+### Perspective/projection
+
+```text
+4D
+ ↓
+3D
+ ↓
+2D screen
+```
+
+### Interaction
+
+```text
+W = ───────●───────
+```
+
+### Multiple views
+
+```text
+        4D object
+
+   ┌─────────────┐
+   │ View 1      │
+   └─────────────┘
+
+   ┌─────────────┐
+   │ View 2      │
+   └─────────────┘
+
+   ┌─────────────┐
+   │ View 3      │
+   └─────────────┘
+```
+
+So **the technology absolutely can represent 4D information**.
+
+The difficult question is:
+
+> **Can we invent a representation that lets a human understand and manipulate that information naturally?**
+
+That's different.
+
+---
+
+# 4. And there actually ARE 4D visualizations
+
+So I wouldn't say:
+
+> "Nobody has ever tried 4D visualization."
+
+People have been studying it for a long time.
+
+There are mathematical visualizations of:
+
+* tesseracts
+* 4D polytopes
+* 4D rotations
+* 4D topology
+* 4D projections
+* 4D mathematical objects
+
+There are also interactive programs where you can rotate a 4D object and see its projection change.
+
+But here's the crucial point:
+
+### They are mostly demonstrations/visualization tools.
+
+They haven't become the equivalent of:
+
+> **"AutoCAD, but engineers naturally design in four geometric dimensions."**
+
+That's a completely different challenge.
+
+---
+
+# 5. And WHY hasn't that happened?
+
+Here's where I think your question gets really interesting.
+
+It may not be because:
+
+> "Humans can't understand 4D."
+
+That's too simplistic.
+
+And it may not be because:
+
+> "Computers can't represent 4D."
+
+Obviously false.
+
+Instead, there may be a **human-interface problem**.
+
+Consider what happened with 3D.
+
+Humans interact with the physical world every day.
+
+You already have experience with:
+
+```text
+left ↔ right
+forward ↔ backward
+up ↔ down
+```
+
+So when CAD gives you:
+
+```text
+X
+Y
+Z
+```
+
+your brain has an enormous amount of prior experience to exploit.
+
+You don't need to invent the concepts from scratch.
+
+---
+
+# 6. Now imagine W
+
+Suppose I tell you:
+
+> "Move the object 50 mm in W."
+
+Your immediate question is:
+
+> **"What does that physically mean?"**
+
+Not:
+
+> "Can I calculate it?"
+
+You can.
+
+The problem is:
+
+> **What does it mean to the engineer?**
+
+That's a very different problem.
+
+---
+
+# 7. But here's where your Kepler example becomes interesting
+
+Your Kepler point is good, but there's one correction.
+
+Kepler did **not** work with absolutely no prior information.
+
+He had enormous amounts of observational data, particularly the extremely precise observations associated with **Tycho Brahe**.
+
+But Kepler did something incredibly important:
+
+He was willing to say:
+
+> **"The existing mental model is wrong. Let's search for a different structure."**
+
+He tried circles.
+
+They didn't fit.
+
+He tried other mathematical relationships.
+
+Eventually he discovered that planetary orbits were **ellipses**.
+
+The important capability wasn't:
+
+> "Kepler had magical information that nobody else had."
+
+It was:
+
+> **He could construct a new mental model that wasn't directly visible in the observations.**
+
+That's extremely relevant to what you're thinking about.
+
+---
+
+# 8. Humans do this constantly
+
+Think about something like an atom.
+
+Nobody looks at an atom with their eyes and sees:
+
+```text
+electron
+   ↓
+   ○
+  nucleus
+   ●
+```
+
+That's a representation.
+
+Or electromagnetic fields.
+
+You don't see:
+
+```text
+→ → → → →
+→ → → → →
+→ → → → →
+```
+
+But scientists invented representations that let humans reason about something they cannot directly perceive.
+
+Same with:
+
+* molecules
+* spacetime
+* quantum states
+* gravitational fields
+* probability distributions
+* high-dimensional datasets
+
+So the human brain does **not** require direct sensory experience of something before it can reason about it.
+
+---
+
+# 9. This leads to a much better question
+
+Instead of asking:
+
+> "Can humans see 4D?"
+
+I'd ask:
+
+> **"Can we create an interface that gives humans enough perceptual and interactive cues that they can develop intuition for 4D?"**
+
+That's a serious question.
+
+And there is no reason to assume the answer is automatically **no**.
+
+---
+
+# 10. Imagine a future CAD interface
+
+Suppose you're designing something.
+
+Instead of this:
+
+```text
+CATIA
+
+1000s of commands
+       ↓
+Engineer
+       ↓
+manually constructs geometry
+```
+
+imagine:
+
+```text
+Engineer
+
+"I want this component
+to pass through this region
+without colliding with these parts."
+
+             ↓
+
+       4D engineering model
+
+             ↓
+
+    system explores possibilities
+
+             ↓
+
+      human sees/experiences
+      the relevant structure
+
+             ↓
+
+          approval
+```
+
+Now the fourth coordinate doesn't necessarily have to mean:
+
+> "another physical direction."
+
+It could represent something more powerful:
+
+```text
+W = configuration / state / transformation
+```
+
+And then you're entering the territory of **configuration spaces**, robotics, motion planning, optimization, and high-dimensional engineering representations.
+
+That's potentially much more useful than simply saying:
+
+> "Let's add another arrow to CATIA."
+
+---
+
+# 11. But there's an important physical limitation
+
+We should not accidentally conclude:
+
+> "Everything in engineering should become 4D."
+
+A physical object in the world that occupies ordinary space is modeled extremely well by three position coordinates.
+
+If you want to manufacture a bracket, adding a fourth physical direction doesn't magically make the bracket better.
+
+So for ordinary mechanical CAD:
+
+```text
+real object
+    ↓
+3D geometry
+```
+
+is extremely appropriate.
+
+The interesting opportunity may instead be:
+
+```text
+physical geometry
++
+time
++
+configuration
++
+motion
++
+constraints
++
+manufacturing state
++
+design alternatives
+```
+
+Now the engineering problem itself becomes much higher-dimensional.
+
+---
+
+# 12. And THAT may be closer to the actual opportunity
+
+This is the distinction I'd keep in your head:
+
+### Traditional CAD
+
+```text
+Human
+ ↓
+understands engineering intent
+ ↓
+finds commands
+ ↓
+selects features
+ ↓
+creates constraints
+ ↓
+builds model
+```
+
+### Possible future
+
+```text
+Human
+ ↓
+expresses intent
+ ↓
+system understands relationships
+ ↓
+system explores the underlying design space
+ ↓
+human sees meaningful representation
+ ↓
+human chooses
+```
+
+The revolutionary part wouldn't necessarily be:
+
+> **"We finally made a 4D monitor."**
+
+It could be:
+
+> **"We found a better representation of engineering possibilities that humans couldn't previously manipulate directly."**
+
+And **that** connects very strongly to the question you started with:
+
+> *Is the limitation CATIA itself, or is the engineer forced to translate their intention into CATIA's language?*
+
+That is the question I'd investigate **before deciding that 4D is the solution**.
+
+Because otherwise we might accidentally invent a beautiful 4D visualization that engineers find even harder to use than CATIA. 😄
+
+The real experiment would be: **take one concrete CATIA engineering task, identify exactly what information the engineer has in their head that the current interface forces them to manually translate, and then ask whether a richer representation could expose that information directly.**
+
+---
+---
+
+# SOURCE 4 of 9 - verbatim extract
+
+**Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
+**Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
+the architecture-agent post entered the scoring as named candidates.
+
+---
+
+## 4. Fixed candidate set
+
+The comparison will score exactly these candidates:
+
+1. retained Herschel/SPIRE cryogenic-harness interface-change sample;
+2. retained F135/F-35 engine purpose and public-source boundary;
+3. a bounded single-pedestal work-stool stability proof article, inspired by but not
+   copied from the observed Shapr3D demonstration;
+4. the Rhino/Blender/ComfyUI architecture-agent workflow;
+5. rocket-video dynamic 4D reconstruction;
+6. cube modelling as a negative control.
+
+No candidate may borrow a missing decisive fact from another candidate. Prior NEXA
+research code may be reused as product-foundation evidence, but it cannot be counted
+
+---
+---
+
+# SOURCE 5 of 9 - verbatim extracts
+
+**Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
+**Copied:** three ranges, each marked below. The material between these ranges in the
+original concerns the stool article itself and is not LinkedIn-sourced, so it is not
+copied here. The original file is unchanged and still holds all of it.
+
+## Extract 5a - lines 35-53: what was accepted from the LinkedIn examples
+
+---
+
+The following ideas withstand verification:
+
+1. The next phase needs one real, bounded vertical proof rather than universal NEXA or
+   a collection of disconnected infrastructure.
+2. A cube is too weak: it can demonstrate geometry manipulation but not a meaningful
+   purpose, physical consequence or accountable solve result.
+3. The stool class contains meaningful geometry, load, stability, ergonomics,
+   modification and before/after behaviour while remaining scope-controllable.
+4. The correct proof is not “NEXA can model a stool.” It is that NEXA can understand a
+   human's incomplete need, establish a bounded state, determine whether a stability
+   gap exists, evaluate possible changes and explain a bounded result or HOLD.
+5. The architecture-agent example is valuable evidence about iterative
+   observe/reason/act/checkpoint patterns, but its Rhino/Blender/ComfyUI chain is the
+   engineering-tool dependency NEXA must not reproduce.
+6. Dynamic 3D plus time is important for the experience: the person should be able to
+   see forces, motion, state transitions and before/after consequences rather than
+   inspect only a static model.
+7. 4D Gaussian Splatting is a possible visual reconstruction technology, not NEXA's
+   meaning, truth or core architecture.
+
+---
+
+## Extract 5b - lines 148-175: hard-gate result and weighted result
+
+---
+
+
+### 4.1 Hard-gate result
+
+| Candidate | G1 | G2 | G3 | G4 | G5 | Selectable? | Decisive finding |
+|---|---|---|---|---|---|---|---|
+| Herschel/SPIRE harness | PASS | PASS | PASS | PASS | **FAIL** | no for this slice | strong governed evidence, but no admitted purpose-bound physical model/consequence calculation |
+| F135/F-35 engine | PASS | **FAIL** | **FAIL** | **FAIL** | PASS in principle | no | design-grade inputs and lawful-access status unresolved; honest scope is far too large |
+| PS-001 work stool | PASS | PASS | PASS | PASS | PASS | **yes** | owned benchmark state plus bounded statics can drive a meaningful change and consequence |
+| architecture agent | **FAIL** | partial | **FAIL** | **FAIL** | **FAIL** | no | demonstrates orchestration and self-reported repair, not independently verified engineering solving |
+| rocket 4D reconstruction | **FAIL** | partial | **FAIL** | **FAIL** | **FAIL** | no | demonstrates dynamic observation/rendering, not a purpose-directed intervention and verified result |
+| cube | **FAIL** | PASS | PASS | PASS | **FAIL** | no | useful geometry unit test only; no meaningful purpose or consequence |
+
+### 4.2 Weighted result
+
+Scores were assigned after the framework hash above was recorded.
+
+| Candidate | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | Weighted / 100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **PS-001 work stool** | 5 | 4 | 5 | 5 | 4 | 5 | 5 | 5 | 4 | **94.0** |
+| Herschel/SPIRE harness | 5 | 5 | 3 | 4 | 1 | 3 | 2 | 4 | 4 | 72.8 |
+| F135/F-35 engine | 5 | 1 | 2 | 0 | 1 | 2 | 5 | 1 | 5 | 49.0 |
+| cube negative control | 1 | 5 | 1 | 5 | 1 | 1 | 2 | 5 | 1 | 47.2 |
+| architecture agent | 2 | 2 | 3 | 1 | 1 | 4 | 3 | 1 | 3 | 44.2 |
+| rocket 4D reconstruction | 2 | 2 | 1 | 1 | 2 | 1 | 5 | 1 | 3 | 37.4 |
+
+The weighted table is structured expert judgment, not a measured product-performance
+result. The hard gates control selection; a high score cannot override a gate failure.
+
+
+---
+
+## Extract 5c - lines 257-290: retained roles, external sources checked, and the rocket-screenshot evidence boundary
+
+---
+
+
+## 7. Role of the other examples
+
+| Example | Retained role after selection |
+|---|---|
+| Herschel/SPIRE | regression control for provenance, identity, time, authority, contradiction and honest HOLD |
+| F135/F-35 | negative control for inaccessible or unresolved design-grade reality; no physical build basis |
+| Shapr3D stool video | interaction-quality and incumbent-operation benchmark only; not source geometry |
+| architecture agent | prior-system study of observe/act/validate/checkpoint orchestration; not NEXA architecture |
+| rocket/4D video | dynamic-scene and occlusion research example; not the first solve sample |
+| 4DGS | optional future perception/rendering research; not semantic authority or current dependency |
+| cube | geometry and unit-test fixture only |
+
+No missing evidence may be borrowed between these populations.
+
+## 8. External sources checked
+
+- [Shapr3D history-based parametric modelling](https://support.shapr3d.com/hc/en-us/articles/13444210101788-5-590-History-Based-Parametric-Modeling-is-here)
+- [Shapr3D direct versus parametric modelling](https://support.shapr3d.com/hc/en-us/articles/14030415438748-Direct-vs-Parametric)
+- [BIFMA standards descriptions](https://www.bifma.org/page/StandardsShortDesc)
+- [BIFMA sit-stand and motion seating test considerations](https://www.bifma.org/resource/resmgr/FAQ/Sit_Stand_Seating_Memo_5Sept.pdf)
+- [OSHA chair/workstation guidance](https://www.osha.gov/etools/computer-workstations/components/chairs)
+- [NASA torque/moment explanation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/)
+- [NASA weight and centre-of-gravity material](https://www.nasa.gov/wp-content/uploads/2014/10/563411main_ftnl_student_manual.pdf)
+- [Epic: Physics in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine)
+- [Epic: Geometry Scripting reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/geometry-scripting-reference-in-unreal-engine)
+- [Epic: Replay system](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-replay-system-in-unreal-engine)
+- [Wu et al., 4D Gaussian Splatting, CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html)
+- [Creator's architecture-agent workflow post](https://www.linkedin.com/posts/mohammad-alikhani1991_hermes-day4-activity-7470831665825689601-T4RJ)
+
+The owner-supplied rocket screenshots and descriptions remain discussion evidence only;
+the exact `4dv.ai` site content was not retrievable during this check and is not used
+as a factual basis for selection.
+
+
+---
+---
+
+# SOURCE 6 of 9 - verbatim extracts
+
+**Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
+**Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
+reading, taken from the rocket post, hardened into the research charter.
+
+## Extract 6a - lines 104-110: the boundary contract
+
+---
+
+### 4.3 The boundary contract
+
+A representation can hold **anything** (4D Gaussian splats prove content was never the constraint) provided two mappings exist:
+
+- **Inward:** every native human act is a defined update to the representation.
+- **Outward:** every internal state is projectable into consequences a human can natively perceive and judge.
+
+
+---
+
+## Extract 6b - line 171: the read-half / write-half conclusion
+
+---
+
+**4D Gaussian splatting** = existence proof of the read half (arbitrarily alien representation under a toddler-simple experience; look/move/scrub). It proves nothing about the write half — no write path, no intent linkage, no model of the viewer. The write half — human → model → world through native acts — **is the project.** Making = seeing + memory-with-obligations + active experimentalist projection + the two-oracle compiler.
+
+---
+---
+
+# SOURCE 7 of 9 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
+This section is the record itself, authored here on 12 September 2026 on the owner's
+instruction to keep the new LinkedIn learning in this one file.
+
+## Cesium Vector Tiles and the St. Paul bridge cracks (observed 12 September 2026)
+
+### Status and scope
+
+The owner supplied ten screenshots (Edge browser, 12 September 2026, 12:20:41 to
+12:22:20 IST) of a LinkedIn feed post, plus the full post text pasted verbatim. This is
+a `Q11` external-capability observation only. It amends no charter, approves no
+dependency, adds no interface, closes no checkpoint and changes no R0-R8 verdict. The
+Part 5 correction boundary copied in source 2 governs every sentence here.
+
+Evidence classes, as in Parts 6 and 7 of source 2:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text the owner supplied;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by Cesium, Khronos, Bentley or MnDOT material
+  read on 12 September 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### Who posted it
+
+Jake Steinerman, Developer Relations at Cesium, shown as a 3rd-degree connection. The
+post is marked `1w` and `Edited`, so it was published on or about 5 September 2026.
+Engagement at capture: 340 reactions, 21 comments, 23 reposts. This is a vendor
+developer-relations post about the poster's own employer's product. That does not make
+it false; it means promotional framing must be separated from the underlying facts,
+which is what the sections below do.
+
+### What was observed, screenshot by screenshot (`SCREENSHOT_OBSERVED`)
+
+| # | Time | What is visible |
+|---|---|---|
+| 1 | 12:20:41 | The post header and the first four paragraphs of text. Right rail carries a promoted Microchip India ad addressed to "Abhay". Footer reads LinkedIn Corporation (c) 2026 |
+| 2 | 12:22:20 | End of the post text and the closing question, then the embedded video: an aerial three-quarter view of a multi-arch concrete bridge over a river, with bright cyan line work drawn across the deck, parapets and arch faces. Player shows `1x`, a clock reading `Sep 2 2026 19:41:48 UTC`, and a time axis running from `Sep 2 2026 20:00:00 UTC` through `Sep 3 2026 16:00:00 UTC`. A Cesium ion watermark and a `Data attribution` link sit bottom-left |
+| 3 | - | Video at 0:05. Closer pass along the deck. Cyan lines follow the roadway surface and the parapet |
+| 4 | - | The most informative frame. A near-vertical close-up of concrete deck slabs. Wide dark cracks in the real surface are traced by cyan polylines that follow them closely. Other cyan lines sit on what appear to be construction joints and one runs beside a painted lane line |
+| 5 | - | Video at 0:13. The underside of the deck: tan girders and beams, each carrying short cyan traces |
+| 6 | - | A second underside view against open sky, cyan marks scattered across the beams |
+| 7 | - | Video at 0:22. A side elevation of the arch span over water, cyan concentrated on the deck edge and parapet |
+| 8 | - | Another arch view; the cyan on the deck is dense enough to read as a network |
+| 9 | - | Video at 0:02, aerial three-quarter view again |
+| 10 | - | Video at 0:06, a deck-level view down the roadway with cyan on the road surface and the parapet. The volume slider is open |
+
+What is NOT visible anywhere in ten frames, and this is the whole point for NEXA:
+
+- no severity, width, length or class for any traced line;
+- no confidence or uncertainty value;
+- no legend separating a crack from a joint, a lane marking or a shadow;
+- no capture date, model version or detector version per finding;
+- no indication of who confirmed a finding, or whether anyone did;
+- no comparison against a previous inspection, so no change over time;
+- no consequence, no recommended action, no authority to act;
+- a time slider is present and running, but the defect data does not visibly change
+  along it. The control is four-dimensional; the content shown is three-dimensional.
+
+### What the post claims (`POST_ASSERTED`)
+
+The owner supplied the post text in full. Its material claims are:
+
+1. An AI model found real cracks in a real bridge in St. Paul, Minnesota, and the
+   detection itself is not the new part.
+2. The new part is that those cracks "sit directly on top of a millimeter-precise 3D
+   scan of the bridge, in the right spot, at the right scale, instead of as a flat
+   overlay that only roughly lines up".
+3. Most vector data is still treated as 2D draped over a 3D surface rather than living
+   in 3D space, which "works until you need it to be exact, or you're rendering
+   millions of features instead of a few hundred".
+4. Cesium's Vector Tiles preview rebuilt that pipeline from the ground up.
+5. Rather than invent a proprietary format they extended glTF, "contributing two new
+   extensions upstream that cut file size by up to 5x in common cases", so the data is
+   not locked inside Cesium's tools.
+6. Added capabilities: draping vector data onto terrain or reality meshes with real
+   precision; styling that reads live metadata instead of a fixed colour key; support
+   for existing 2D formats such as Mapbox Vector Tiles so nobody has to start over.
+7. Vector tiles are available with 3D Tiles 1.1 and will be part of 3D Tiles 2.0 "when
+   that's ratified later this year".
+8. The closing framing: this is "the kind of quiet infrastructure work that decides
+   whether 'AI found damage in a bridge' stays a headline or becomes something
+   engineers can actually act on".
+
+### What the primary sources actually support (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The bridge and the AI inspection are real, and better documented than the post says.**
+The structure is the Robert Street Bridge in Saint Paul, Minnesota: a reinforced
+concrete multiple-arch bridge with a rainbow-arch central span, built 1924-1926 by
+Toltz, King & Day, 1,534.4 feet long, on the National Register of Historic Places since
+1989. Collins Engineers, working for the Minnesota Department of Transportation, flew
+drones the length of the bridge and captured more than 57,000 surface images, processed
+them with Bentley's iTwin Capture into a photorealistic 3D model, and ran AI over it to
+automatically identify, measure and catalogue concrete cracks, spalls and other defects.
+
+The single most important sentence in the whole observation is Bentley's description of
+what the engineers then did on site:
+
+> Their job was no longer to find defects but to confirm them.
+
+Reported outcomes: on-site inspection time cut by at least 20%, more than $90,000 saved
+in labour, an expected saving of up to $15 million during rehabilitation and a 10%
+reduction in construction materials from sharing the precise model with contractors.
+These are vendor-reported figures and are `NOT_INDEPENDENTLY_VERIFIED` here.
+
+**The Vector Tiles preview is real, dated, and explicitly a preview.** Cesium released
+the Vector Tiles Technology Preview publicly on 1-2 September 2026, describing it as
+"a preview, so it's a starting point" and asking the community for feedback. It covers
+tiling of GeoJSON, GeoPackage and Shapefiles in Cesium ion, rendering in CesiumJS and
+Cesium for Unreal, initial Mapbox Vector Tiles support, clamping of vectors to terrain
+and to 3D Tiles, and metadata-driven styling. CesiumJS 1.142 added rendering of 3D
+points, lines and polygons with property-based styling and picking. Cesium for Unreal
+2.27.0 added a vector raster overlay. Styling is driven through the 3D Tiles styling
+language and the existing `EXT_mesh_features` and `EXT_structural_metadata` glTF
+extensions, which is what "reads live metadata" means concretely.
+
+**The extension story is more complicated than "two new extensions".** Cesium's own
+June 2026 write-up describes one new 3D Tiles extension, `3DTILES_content_gltf_vector`,
+plus two proposed glTF extensions, which it names `KHR_mesh_primitive_restart` and
+`EXT_mesh_polygon`. The corresponding Khronos pull request is titled
+`EXT_mesh_primitive_restart`, the prefix having moved from KHR to EXT during review.
+Separately, Cesium's August 2026 release notes describe
+`EXT_mesh_primitive_edge_visibility` and two vendor extensions,
+`BENTLEY_materials_planar_fill` and `BENTLEY_materials_points_style`. So the count, the
+names and the prefixes were all still moving at the time of the post.
+
+**The "5x file size" figure was not found in any Cesium or Khronos material reachable
+on 12 September 2026.** The only comparable published number is a memory figure, "up to
+19x less memory" on the JavaScript heap, attached to a different extension. Treat the
+5x claim as `NOT_INDEPENDENTLY_VERIFIED`.
+
+**3D Tiles 2.0 ratification "later this year" is not confirmed.** 3D Tiles is an OGC
+community standard. Cesium's published material describes 3D Tiles 2.0 as in
+development, and the only ratification date found is a Q2 2026 target for the separate
+Khronos Gaussian splatting extension. No source read here states a 3D Tiles 2.0
+ratification date.
+
+### What is genuinely new here, stated precisely
+
+Strip the promotion away and one real thing remains, and it is worth NEXA's attention:
+
+> A machine-generated finding stopped being a picture laid over a model and became an
+> object positioned in the model's own coordinate space, at the model's own scale,
+> carrying its own queryable properties.
+
+That is the difference between a finding you can look at and a finding you can act on.
+It is the same distinction NEXA has been circling since the R2 pen failure: a NEXA
+finding that is not anchored to a named subject at a stated scope cannot be acted on
+either, no matter how confidently it is displayed.
+
+### The learning for NEXA - better, premium, reliable
+
+The owner asked what makes the NEXA product better, more premium and more reliable.
+This observation gives eight answers, each tied to something NEXA already has open.
+
+1. **Anchoring precision is a product quality, not a rendering nicety.** "Roughly lines
+   up" is the failure mode that makes a finding unusable. NEXA's equivalent of a flat
+   overlay is a status word attached to the whole model instead of to the specific
+   part, tolerance and time it refers to. Every NEXA finding should name its subject,
+   its coordinate or scope, and its scale, and should be rejected if it cannot.
+   Cross-reference: the R2 pen session where two observations disagreed and the product
+   hid the disagreement.
+2. **The confirm-not-find split is the accountable middle appearing in industry.**
+   Collins did not let the AI close the inspection. The machine nominated candidates;
+   qualified engineers confirmed them on site; the DOT retained authority over the
+   rehabilitation. That is exactly the R7 rule NEXA already wrote down, that candidate
+   promotion and conflict adjudication stay outside the provider. NEXA should say this
+   out loud as a product promise, because the market is now demonstrating it works and
+   saves money, not just that it is safe.
+3. **A finding must carry what the display does not show.** Ten frames show position
+   and nothing else. NEXA's minimum per finding: subject, class, measurement with
+   units, uncertainty, detector and version, capture time, evidence grade, confirming
+   human or explicit "unconfirmed", delta against the previous observation, consequence
+   if untreated, and who holds authority to act. Position alone is the commodity layer.
+4. **Style from the record, never from a hand-painted layer.** "Styling that reads live
+   metadata instead of a fixed colour key" is, in NEXA's vocabulary, the surface being
+   a pure function of the record. This is the strongest single idea to adopt. If a line
+   is red, it must be red because a graded property says so, and clicking it must reach
+   that property. NEXA should be able to prove that no colour, label or status word on
+   screen has a hand-set value.
+5. **Open, versioned interchange is what makes a product premium rather than a trap.**
+   Extending an existing open standard upstream, instead of inventing a private format,
+   is a deliberate commitment that the customer's data outlives the vendor. NEXA's
+   export of purposes, subjects, states, evidence, authority and history should be
+   typed, documented, versioned and readable without NEXA. That is a moat built on
+   trust rather than lock-in.
+6. **A migration path is part of reliability.** Supporting Mapbox Vector Tiles "so
+   nobody has to start over" is the unglamorous work that decides adoption. NEXA should
+   be able to ingest what an organisation already holds and show it honestly as
+   ungraded prior evidence, rather than demanding the world be re-entered.
+7. **Label maturity honestly and version the vocabulary.** Cesium shipped this as a
+   named technology preview with a feedback thread, while the extension names and
+   prefixes were still moving. NEXA should label its own capabilities the same way, and
+   must not build a hard dependency on anyone's preview specification. The
+   `KHR_`-to-`EXT_` rename is the concrete proof of why.
+8. **A four-dimensional control over three-dimensional content is a lie by layout.**
+   The time slider runs while the defect data stays still. NEXA's own 4D claim fails
+   the same way if the timeline does not actually move recorded state. If a NEXA view
+   offers time, scrubbing it must change what the record says was true then, or the
+   control must not be shown.
+
+### What NEXA must not adopt
+
+- Treating an anchored AI finding as a verified defect. The anchoring improved; the
+  epistemic status did not change at all. A crack traced perfectly in 3D is still a
+  candidate until a qualified human confirms it.
+- Repeating unverified performance multipliers. The 5x claim could not be sourced. If
+  NEXA ever publishes a number, the measurement, the configuration and the run must
+  ship with it.
+- Making an external renderer or tiling format the middle of the architecture. Cesium,
+  glTF, 3D Tiles, iTwin and Unreal are all projection and interchange. The existing
+  rule stands unchanged: Unreal is projection, never verifier, and nothing drawn
+  becomes accountable state.
+- Adopting the vendor framing that precision alone turns a headline into action. The
+  post's own closing sentence promises that, and the demonstration does not deliver it.
+  Position is necessary and nowhere near sufficient.
+
+### Sharpened risk, honest
+
+The gap NEXA is trying to occupy is now being approached from the outside, by people
+with real bridges, real drones and real DOT budgets. Collins and MnDOT already have the
+observe-then-confirm loop, a reality model, a human authority gate and measured savings.
+What they do not have, on the evidence read here, is a preserved purpose, an explicit
+gap, compared means, graded evidence, recorded consequence, and an append-only
+reconciliation of what changed and why. That remains NEXA's ground. It is narrower than
+it was a week ago, and the correct response is to make the accountable middle visible
+in the product, not to improve the picture.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not integrate Cesium, 3D Tiles, the vector tiles preview, glTF vector extensions or
+any Bentley component into NEXA. Do not change the stool proof to show anchored defect
+overlays. Carry the eight learnings above into the owner walkthroughs of R2, R4 and R8
+as review questions, and record items 1, 3, 4 and 8 as candidate acceptance criteria
+for any future NEXA finding surface, subject to separate approval. This observation is
+not a market census and proves no moat.
+
+### Sources checked (12 September 2026)
+
+- Owner screenshots and the full post text, supplied 12 Sep 2026
+- Cesium, Help Shape Vector Data Support in 3D Tiles (29 Jun 2026) -
+  <https://cesium.com/blog/2026/06/29/help-shape-vector-data-support-in-3d-tiles/>
+- Cesium community, Vector Tiles Technology Preview is here (1 Sep 2026) -
+  <https://community.cesium.com/t/vector-tiles-technology-preview-is-here-try-it-and-tell-us-what-you-think/47120>
+- Cesium releases, August 2026 -
+  <https://cesium.com/blog/2026/08/04/cesium-releases-in-august-2026/>
+- Khronos glTF pull request 2478, EXT_mesh_primitive_restart -
+  <https://github.com/KhronosGroup/glTF/pull/2478>
+- 3D Tiles specification, OGC - <https://docs.ogc.org/cs/22-025r4/22-025r4.html>
+- Bentley, America Has 600,000 Bridges. Engineers Using AI Found a Better Way to
+  Inspect Them -
+  <https://blog.bentley.com/insights/https-blog-bentley-com-insights-americas-bridges-are-being-inspected-with-ai/>
+- Bentley case study, Collins Engineers Sets New Bridge Inspection Standard -
+  <https://www.bentley.com/wp-content/uploads/cs-collins-robert-street-bridge-ltr-en-lr.pdf>
+- Skydio customer story, Collins Engineers for Minnesota DOT -
+  <https://www.skydio.com/customer-stories/collins-engineers-inc>
+- Robert Street Bridge - <https://en.wikipedia.org/wiki/Robert_Street_Bridge>
+
+---
+
+---
+---
+
+# SOURCE 8 of 9 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 12 September 2026.
+
+## Plethscape, an Astra-built interactive 3D physiology lab (observed 12 September 2026)
+
+### Status and scope
+
+The owner supplied twenty screenshots (Edge browser, 12 September 2026, capture around
+12:31 IST) plus the full post text. The screenshots were taken from the owner's own
+LinkedIn reactions page, so this is a post the owner reacted to. This is a `Q11`
+external-capability observation, plus one owner-directed feature instruction recorded
+in its own clearly marked section. It amends no charter, approves no dependency and
+changes no R0-R8 verdict. The Part 5 correction boundary copied in source 2 governs.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the post text;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by published literature or company material
+  read on 12 September 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here;
+- `OWNER_DIRECTED`: an instruction from the owner, not an inference.
+
+### Who posted it
+
+Sameer Sontakey, with a verified badge, shown as a 1st-degree connection. Headline in
+the screenshot: "Co-founder & Chief AI Officer @ Sensor Bio | Raw PPG as
+infrastructure". Posted 17 hours before capture, so on or about 11 September 2026.
+Engagement at capture: 1,068 reactions, 109 comments, 62 reposts.
+
+Public sources list the same person as co-founder and Chief Product Officer at Sensor
+Bio, and as co-founder and chief executive of Biostrap, a wearable health company. The
+Chief AI Officer title in the screenshot is more recent than the indexed profiles and is
+`NOT_INDEPENDENTLY_VERIFIED`. Sensor Bio's own material describes providing raw and
+processed PPG, gyroscope and accelerometer data to researchers, which matches the "raw
+PPG as infrastructure" headline. The claim of 10+ years working with raw PPG is
+consistent with the Biostrap history and is treated as credible but unverified.
+
+The owner's own left rail is visible in screenshot 2: Abhay Kumar, Enterprise Software
+Engineer and C++ Developer, 2,642 followers, with a contribution graph reading 398
+submissions in the past one year, 239 total active days and a maximum streak of 57.
+
+### What the app is, scraped in full (`SCREENSHOT_OBSERVED`)
+
+The product is called **Plethscape**. Every element below was read directly off the
+frames.
+
+**Global chrome.** A waveform mark and the name Plethscape at top left. Two top tabs,
+`Workspace` and `Learn`, with Workspace active. `Replay demo` at top right. A one-line
+page purpose under the header that changes with mode: "See how sensor location changes
+your PPG signal." in live mode, "Explore the details of a single heartbeat." in the
+single-beat mode. Two persistent buttons, `Immerse` with a fullscreen glyph and
+`View options` with a layers glyph. In single-beat mode `View options` is replaced by
+`← Back to live`.
+
+**Left panel, live mode.**
+
+- `Model` selector, set to `Male`, implying other body models exist.
+- Section heading `EXPLORE THE SIGNAL`, subheading `Wearable location`, with the count
+  `07` shown at the right.
+- Seven site buttons, each with a name and a device form factor: `Wrist / Wristband`,
+  `Finger / Smart ring`, `Earlobe / Earring`, `Temple / Sensor patch`,
+  `Neck / Sensor patch`, `Upper arm / Bicep band`, `Big toe / Toe band`.
+- The selected site is restated below with its anatomical label and status, for example
+  `Top of wrist` then `Sensor band · Simulated PPG`, `Carotid / neck` then
+  `Neck patch · Simulated PPG`, `Great toe` then `Toe band · Simulated PPG`.
+- `Device design inspired by SENSORBIO`, a disclosed link to the author's own company.
+- Two drill-down buttons with outward arrows: `Inspect device ↗` and `Light & tissue ↗`.
+- `Change the physiology` with a `Reset` link, holding four labelled sliders, each with
+  an information icon, a live value, a unit and both endpoint labels:
+  - `Age` 32 years, range 25 to 75;
+  - `Heart rate` 142 bpm, range 40 to 180;
+  - `Arterial stiffness` 35 %, endpoints `More compliant` and `Stiffer`;
+  - `Breathing rate` 30 /min, endpoints `6 · Slower` and `36 · Faster`.
+- `Movement` with three exclusive presets, `Rest`, `Walk`, `Run`, with Run selected in
+  the later frames.
+- In single-beat mode this whole block is replaced by the sentence
+  `Return to live to change physiology.` and the site status changes to
+  `Sensor band · Paused`.
+
+**Centre viewport, live mode.** A photorealistic male figure rendered as a translucent
+shell. The skin is a smoked glass volume; through it the lungs, heart, liver and the
+full arterial tree in red and venous tree in blue are visible as solid tubes. The face
+and hair are rendered opaque and photoreal while the torso and limbs are transparent.
+Sensor devices sit on the body as small black bands and patches with a warm glow at the
+active site. Navigation hints along the bottom: `Drag to orbit · Pinch / scroll to zoom
+· Two fingers to pan`. A camera control cluster with a recentre glyph, `+`, `−`, and
+undo and redo rotation arrows. A persistent status line reads `• SIMULATION RUNNING`,
+and `• SIMULATION PAUSED` in the other mode.
+
+**Centre viewport, single-beat mode.** A labelled cutaway titled `INSIDE THE SENSOR`
+with the heading `Light becomes a pulse.` and the subheading
+`Top of wrist · illustrative reflectance geometry`, which becomes
+`Great toe · illustrative reflectance geometry` when the site changes. The cutaway shows
+a black sensor module sitting on a tan tissue block, a red artery tube, a purple vein
+tube, a layer of rounded subcutaneous structures, and curved light paths travelling from
+the emitter, through tissue, back to the detector. Two captions:
+`LED → scattered light → detector` and `Epidermis · dermis · subcutaneous tissue`. A
+`Reset view` control and a segmented toggle `Inside sensor | Whole body`.
+
+**Right panel, live mode.**
+
+- A small overline that never disappears: `PHOTOPLETHYSMOGRAPHY · SIMULATED`.
+- The site name as the panel title with a coloured status dot, and a pause control.
+- A one-line classification of the site, for example `• Reflective optical site` for the
+  wrist and `• Modeled neck pulse reference` for the neck. The two are different words
+  for different physical situations.
+- Three wavelength tabs, each with name and value: `Green 530 nm`, `Red 660 nm`,
+  `Infrared 940 nm`. The selected tab changes the trace colour, green for green, red for
+  red, warm cream for infrared.
+- Two actions: `Compare locations` and `Save reference +`.
+- A live chart with `a.u.` on the y axis marked 2.0, 1.5, 1.0, 0.5, 0.0, −0.5, −1.0,
+  −1.5, an x axis marked −5s, −4.0s, −3.0s, −2.0s, −1.0s, `now`, and a
+  `5 s window` label.
+- Two collapsed disclosures: `▶ Compare green, red and infrared` and
+  `▶ Light penetration & simulation science`.
+
+**Right panel, single-beat mode.**
+
+- Overline `ONE CAPTURED HEARTBEAT`, heading `Follow the signal.`, and the instruction
+  `Move through time. Connect the heart, the tissue and the pulse.`
+- A large time readout, `0 ms` then `480 ms`, always annotated `from ventricular event`.
+- `Scrub the heartbeat` slider, with `⤺ Start`, `Play beat` which becomes `Pause beat`,
+  and a `Speed` selector set to `0.2×`.
+- The caveat `One pulse isolated from its neighbors. The replay includes travel to the
+  most distant site.`
+- The site name with its instantaneous value, `Top of wrist 0.00 a.u.` and
+  `Great toe 0.64 a.u.`, above a single-pulse curve carrying a moving marker.
+- The axis description `Time since ventricular event · 1147 ms across · 0–1.7 a.u.`
+- The same three wavelength tabs, each with an explanatory sentence that changes with
+  selection:
+  - green: "Green light emphasizes shallower tissue in this illustration. Wavelength
+    changes illustrate relative depth and an illustrative site-dependent pulse contour."
+  - infrared: "Infrared is invisible to us; warm white makes its deeper paths visible
+    here. Wavelength changes illustrate relative depth and an illustrative
+    site-dependent pulse contour."
+- A disclosure `▶ Does wavelength change the pulse shape?`
+
+**Right panel, final frame, the most important one for NEXA.** At 0:00 the panel shows:
+
+- The disclosure `▶ Light penetration & simulation science`.
+- A segmented control `Live stream | Single beat`, a `Time window` selector set to `5 s`,
+  and the label `Fixed amplitude scale`.
+- A highlighted callout headed **`What changed`** reading: "Movement presets change the
+  mean heart rate and add site-specific impact spikes, baseline movement and contact
+  loss. Running is stronger than walking. Illustrative raw signal; adjust heart rate
+  independently."
+- A section `A closer look at one pulse` with `Shared amplitude scale`, showing an
+  annotated pulse with six named landmarks: `Pulse onset`, `Maximum upslope`,
+  `Systolic peak`, `Dicrotic notch`, `Diastolic peak`, `Pulse offset`, each marked on the
+  curve, with an x axis in percent from 0 to 100.
+- A disclosure `▶ Understand the landmarks`, and beneath it `Live heart rate` and
+  `Breathing out`.
+
+**Behaviour observed across frames.** Selecting `Run` visibly degrades the trace: the
+clean pulse train becomes irregular with large negative excursions and lost beats.
+Changing the wavelength changes both the colour and the shape of the trace. Changing the
+site changes the title, the site classification, the waveform and the cutaway caption.
+
+### What the post claims (`POST_ASSERTED`)
+
+The headline is "GPT-6 Astra is absolutely insane! I just one shot a complete
+interactive 3D physiology lab." The body then says something different and more careful:
+"I used Astra inside my Hermes agent fleet to help build it (thanks, Anton!), with me
+setting direction and reviewing the work." It also states ten-plus years working with
+raw PPG, that most people never see the underlying waveform, that the answer to which
+site is better "is always: it depends", and the motive "I wanted people to be able to
+explore these signals themselves."
+
+**The two authorship claims are not the same claim.** One shot by a model, and an agent
+fleet driven by a domain expert who set direction and reviewed the output, are different
+processes with different reliability. The second sentence is the honest one, and it is
+the clearest and most useful AI-authorship disclosure in any post recorded in this file.
+The headline is the one that will travel. Record both; believe the second.
+
+### What primary sources support (`PRIMARY_SOURCE_SUPPORTED`)
+
+The physiology and optics shown are sound, not decorative.
+
+- Penetration depth increases with wavelength. Published work places roughly 470, 570
+  and 660 nm as reaching epidermal capillaries, dermal arterioles and subcutaneous
+  arteries respectively, and describes 940 nm infrared as deeper still. The app's
+  "green emphasises shallower tissue, infrared travels deeper" is correct in direction.
+- The specific triple of green 530 nm, red 660 nm and infrared 940 nm is a real
+  multi-wavelength sensor configuration, and published evaluations of exactly that set
+  were run at fingertip, earlobe, toe, forehead and wrist, which closely matches the
+  seven sites offered.
+- Green gives a stronger pulsatile signal because oxyhaemoglobin and deoxyhaemoglobin
+  absorb it far more than infrared; infrared penetrates deeper but carries less
+  pulsatility. This is the genuine engineering trade-off behind "it depends".
+- Motion artefact during walking and running is a real and well-studied failure mode,
+  overlapping the pulse frequency band and therefore hard to filter. Published detection
+  performance degrades measurably from walking to running. The app's degradation of the
+  trace under `Run`, and its `What changed` text naming impact spikes, baseline movement
+  and contact loss, matches the literature.
+- Poor skin-to-sensor contact distorts waveform morphology and loses landmarks, which is
+  exactly the "contact loss" the callout names.
+- The named landmarks, pulse onset, systolic peak, dicrotic notch and diastolic peak,
+  are standard PPG waveform vocabulary.
+
+Hermes is an open-source, model-agnostic agent from Nous Research with persistent
+memory, built-in tools and subagents, and GPT-6 Astra can sit beneath it. "Anton" is
+thanked in the post and is `NOT_INDEPENDENTLY_VERIFIED` here. Note a possible link to
+source 5 of this file: the architecture-agent post recorded there carries `hermes-day4`
+in its URL, so the same agent may sit behind two separately observed builds. That is a
+possible connection only, not an established one.
+
+No public page for Plethscape was found in the searches run on 12 September 2026. The
+post says the link is in the first comment, which the screenshots do not show. The app
+itself is therefore `SCREENSHOT_OBSERVED` only, and no claim here depends on running it.
+
+### Why this one is different from the four demos already recorded
+
+This file already holds four AI-built inspection demos: the Human Atlas anatomy
+explorer, the Track4World tracker, the Xenova fruit-fly simulation and the Cesium bridge
+overlay. Plethscape is the first of them that does the thing NEXA keeps saying must be
+done. The differences are concrete.
+
+1. **It labels its own epistemic status in the product, permanently.** The overline
+   `PHOTOPLETHYSMOGRAPHY · SIMULATED` is on screen in every live frame. The word
+   `illustrative` appears in the cutaway subtitle, in the wavelength explanations and in
+   the `What changed` callout. The fruit-fly simulation put its honesty in a README that
+   no user reads. This one puts it where the claim is made. That is the rule this file
+   has been asserting since source 2, implemented by someone else first.
+2. **It tells you what your own action did.** The `What changed` callout names the
+   mechanism, not just the result: movement presets change mean heart rate and add
+   impact spikes, baseline movement and contact loss. No other demo recorded here
+   explains its own state transition.
+3. **Its time controls actually move state, at two scales.** A rolling 5 s live window,
+   and a single-beat scrub measured in milliseconds from the ventricular event with a
+   0.2× speed control. Compare the fruit-fly simulation, where the label contradicted
+   the firing, and the Cesium bridge, where a time slider ran over static defect data.
+   This is the first genuinely four-dimensional control observed in this file.
+4. **It distinguishes types of claim by site.** The wrist is a `Reflective optical site`;
+   the neck is a `Modeled neck pulse reference`. Two different words because two
+   different things are being asserted. That is typed evidence in a product surface.
+5. **It carries units and ranges everywhere.** a.u., nm, ms, bpm, %, per minute, seconds,
+   plus `1147 ms across · 0–1.7 a.u.`, `5 s window`, `Fixed amplitude scale` and
+   `Shared amplitude scale`. A reader always knows what scale they are looking at and
+   whether two charts are comparable.
+6. **It was built by someone who owns the domain.** Ten years of raw PPG work is why the
+   sliders are age, heart rate, arterial stiffness and breathing rate rather than
+   generic knobs. The question it answers, ring or wrist or temple, is a real decision
+   somebody has to make.
+
+### The learning for NEXA, and how it improves NEXA from where it stands today
+
+NEXA's current position, from the R0-R8 record: R2 falsified because two observations
+disagreed and the product hid it; R4 partial because reconciliation is transient state
+rather than an append-only record; R5 partial with one numeric footring proposal as the
+only real mutation path; R7 an interface with no provider; R8 prepared and not run. Each
+learning below attaches to one of those.
+
+1. **Put the evidence grade in the overline, not in a document.** Every NEXA panel that
+   states a value should carry a permanent status word in the same position every time,
+   the way `PHOTOPLETHYSMOGRAPHY · SIMULATED` does. For NEXA the vocabulary already
+   exists: observed, asserted, inferred, computed, `STRUCTURAL_FALLBACK`. This directly
+   serves R4, and it is cheap.
+2. **Ship a `What changed` panel. This is the single highest-value idea in the
+   observation.** After every accepted change, NEXA should state in plain words what the
+   input altered, through what mechanism, and what it did not alter. "Raising the seat
+   by 40 mm moved the combined centre of mass up 18 mm, reduced the tipping margin from
+   X to Y, and did not change the footring contact tolerance." This is the readable face
+   of R4 reconciliation and would have exposed the R2 failure immediately.
+3. **Give the loop two time scales.** A live view of the current state, and a scrub
+   through one loop run measured from its triggering event, at reduced speed, the way
+   this app scrubs one heartbeat from the ventricular event. NEXA's equivalent of the
+   ventricular event is the owner's expression that started the run. This is what a
+   genuine 4D claim requires and what neither the fruit fly nor the bridge delivered.
+4. **Add `Save reference` and `Compare`.** Pin a state, change something, put the two
+   side by side on a shared scale, and say which scale is shared and which is fixed.
+   Before-and-after is the whole point of a purpose-to-reality product, and NEXA does not
+   have this control today.
+5. **Name the landmarks and let the user open them.** The pulse diagram labels six named
+   features and offers `Understand the landmarks`. NEXA's loop stages, tolerances and
+   verdict terms should be labelled on the artefact itself and openable in place, not
+   explained only in a side conversation. This serves the visible accountable middle.
+6. **Different claims deserve different words.** Reflective optical site versus modelled
+   neck pulse reference. NEXA must not use one word, for example "verified", across
+   measured, computed, asserted and defaulted values. This is the same rule as learning
+   one, applied to the noun rather than the badge.
+7. **Show the count of what exists.** The `07` beside `Wearable location` tells you the
+   option space without being asked. NEXA should show how many subjects, routes or
+   evidence items are in scope wherever it offers a choice.
+8. **Progressive disclosure keeps a dense product calm.** Five collapsed disclosures
+   carry the science without cluttering the working surface. NEXA's provenance drill-down
+   should be a disclosure in place, not a separate screen.
+9. **The honest authorship line is worth copying verbatim in spirit.** "With me setting
+   direction and reviewing the work" is exactly the division NEXA asserts between machine
+   candidates and human authority. When NEXA ships anything AI-assisted, it should say
+   who set direction and who reviewed.
+
+### OWNER-DIRECTED FEATURE: the transparent body view, for NEXA (`OWNER_DIRECTED`)
+
+The owner identified the transparency treatment as a good feature and instructed that
+the same thing be implemented for NEXA. This section records that instruction and the
+specification it implies. It is owner input, which is the only kind of input that counts
+for a feature decision. It does not by itself bypass the R-series gates, and it is
+recorded here so it can be taken into the next checkpoint intact.
+
+**What the screenshots actually do.** The body is a smoked translucent shell. Through
+it, the arterial tree, venous tree, heart, lungs and liver are drawn as solid opaque
+forms. The face stays opaque and photoreal. The sensor devices sit on the outer surface
+and glow at the active site. The result is that a viewer sees the internal structure and
+the external device position at the same time, without losing orientation, because the
+silhouette of the body is still there. Rotating, zooming and panning all keep that
+relationship.
+
+**Why it works, stated as a rule.** Transparency here is not a visual effect. It is a
+way to show a cause and its effect in one frame: the artery under the skin, and the
+sensor on the skin, and the waveform that results. The outer shell is retained precisely
+so the inside can be understood in context.
+
+**The NEXA translation, for the stool experiment.** Render the stool as a translucent
+outer shell with the accountable interior visible through it:
+
+- the pedestal column, base plate, footring and every joint, drawn solid inside the
+  ghosted outer form;
+- the load path from the seat through the column to the floor, drawn as a visible route
+  the way the arterial tree is drawn;
+- the occupant's combined centre of mass as a marked point, with its projection onto the
+  support polygon;
+- the contact points and the support polygon itself on the floor plane;
+- the active subject of the current conversation highlighted with a glow at its location,
+  the way the active sensor site glows, so the pen and the language always agree about
+  what is being discussed.
+
+**Binding conditions on the feature, drawn from this same observation and from existing
+NEXA rules.**
+
+- A permanent overline on the panel stating what class of thing is shown, on the model
+  of `PHOTOPLETHYSMOGRAPHY · SIMULATED`. For the stool: computed, not measured.
+- Every colour and highlight derives from a graded property in the record. Nothing on the
+  transparent view has a hand-set value. This is the rule carried over from source 7.
+- Units and tolerances on screen next to any number, with the scale named, and a
+  statement of whether two views share a scale.
+- A `View options` layer control so the viewer chooses which interior layers are shown,
+  and a recentre and reset that always returns a known camera.
+- A status line equivalent to `SIMULATION RUNNING` and `SIMULATION PAUSED` so the viewer
+  always knows whether what they see is live.
+- The view remains projection. It is never the verifier, nothing drawn creates
+  accountable state, and the existing Unreal rule is unchanged.
+- If the view offers time, scrubbing it must move recorded state, per learning three. If
+  it cannot, the control is not shown.
+
+**Suggested build order,** smallest useful increment first: translucent shell with solid
+interior and a layer toggle; then the active-subject glow bound to the conversation
+subject; then the centre of mass and support polygon; then the load path; then the
+`What changed` panel beside it. The first two alone would have made the R2 pen
+disagreement visible on screen.
+
+### What NEXA must not adopt
+
+- The headline framing. "I just one shot a complete interactive 3D physiology lab" is
+  contradicted four paragraphs later by the author himself. NEXA must never describe an
+  agent-assisted, human-directed, human-reviewed build as one shot.
+- Photorealism as a proxy for correctness. The figure is beautiful and the app still
+  says `illustrative` in four places. Beauty is not evidence, and the existing rule that
+  a plausible-looking frame is not proof stands.
+- Treating a simulated waveform as a measurement. The app is scrupulous about this and
+  NEXA must be equally scrupulous about simulated stool behaviour.
+- Copying the anatomy, the PPG domain, the device design or any asset. What transfers is
+  the interaction grammar and the honesty discipline, nothing else.
+- Letting a transparency mode become a replacement for the accountable record. A prettier
+  window onto the same unreconciled state is not progress.
+
+### Sharpened risk, honest
+
+This is the strongest external demonstration recorded in this file so far, and the
+uncomfortable part is that it is strong on exactly the axis NEXA has claimed as its own.
+It labels its epistemic status in place, explains its own state changes, scrubs real
+time at two scales, distinguishes claim types by name and carries units everywhere. It
+was built quickly by one domain expert directing an agent fleet.
+
+What it still does not do is the NEXA middle: there is no preserved human purpose, no
+gap between what is and what should be, no comparison of means, no consequence, no
+responsibility or authority, no decision or hold, and no append-only reconciliation of
+what changed and why. It is a superb instrument for exploring a model. It does not help
+anyone decide anything and be accountable for it.
+
+The honest conclusion is that the presentation bar has risen again and the middle is
+still unoccupied. NEXA does not need to out-render this. It needs to reach the same
+standard of on-screen honesty, which is now demonstrably achievable in days, and then
+show the thing none of these demos attempt.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]` for any dependency, asset or integration.
+
+`OWNER_DIRECTED` and carried forward: the transparent view specification above, to be
+taken into the next owner checkpoint together with the `What changed` panel, the
+permanent evidence overline, `Save reference` and `Compare`, and the two-scale time
+control. Record learnings one to four as candidate acceptance criteria for the NEXA
+finding and change surface, subject to separate approval. This observation is not a
+market census and proves no moat.
+
+### Sources checked (12 September 2026)
+
+- Owner screenshots and the full post text, supplied 12 Sep 2026
+- Sameer Sontakey, personal site - <https://sameer.sontakey.com/>
+- Sensor Bio, science page - <https://sensorbio.com/science/>
+- Biostrap, science page - <https://biostrap.com/science/>
+- Hermes Agent, Nous Research - <https://github.com/NousResearch/hermes-agent>
+- Design of Multi-Wavelength Optical Sensor Module for Depth-Dependent
+  Photoplethysmography - <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6960534/>
+- Quantitative Comparison of Photoplethysmographic Waveform Characteristics: Effect of
+  Measurement Site - <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6412091/>
+- The 2023 wearable photoplethysmography roadmap -
+  <https://pmc.ncbi.nlm.nih.gov/articles/PMC10686289/>
+- Motion Artifact Reduction in Wearable Photoplethysmography Based on Multi-Channel
+  Sensors with Multiple Wavelengths -
+  <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7085621/>
+- Reliable wrist PPG monitoring by mitigating poor skin sensor contact -
+  <https://www.nature.com/articles/s41598-025-31883-5>
+- Photoplethysmogram Analysis and Applications: An Integrative Review -
+  <https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.808451/full>
+
+---
+
+---
+---
+
+# SOURCE 9 of 9 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 12 September 2026.
+
+## Astra builds a bat in Blender, and why the owner says this is what NEXA replaces (observed 12 September 2026)
+
+### Status and scope
+
+The owner supplied seventeen screenshots and the full post text. This is a `Q11`
+external-capability observation plus one owner thesis statement recorded verbatim in
+its own section. It amends no charter, approves no dependency, adds no interface and
+changes no R0-R8 or nexa4d verdict. The Part 5 correction boundary copied in source 2
+governs. Evidence classes as in sources 7 and 8, with `OWNER_DIRECTED` for the owner's
+own position.
+
+### Who posted it, and who actually did it
+
+The LinkedIn post is by **Guillermo Flor**, verified, headline "Angel Investor |
+Founder @ AI MARKET FIT", with a "View my newsletter" link, posted 1 day before capture
+so about 11 September 2026. Engagement: 273 reactions, 113 comments, 20 reposts. He is
+an angel investor in 40-plus companies including Replit, and runs the AI Market Fit
+newsletter with a reported 120,000-plus subscribers. He credits "The developer: Alix
+Olivier".
+
+The original is **Alix Ollivier**, `@aollivier82` on X, whose own post reads: "I asked
+Astra to make a photorealistic bat in Blender, and it just kept going until I ran out of
+tokens. This is AGI." Note the surname spelling differs between the LinkedIn credit and
+the creator's own handle.
+
+**Two things travelled badly in the repost.** The LinkedIn text says "until I ran out of
+tokens" in Guillermo's own first person, although it was Alix who ran the session. And
+it says "Astra launched 2 days ago", which was true when Alix posted on 5 September, two
+days after the 3 September launch, but was stale by roughly a week when reposted. A
+repost carried a first-person claim and a time claim that were not its author's.
+
+### What was observed, screenshot by screenshot (`SCREENSHOT_OBSERVED`)
+
+The recording is a screen capture of Blender 5.1.1 on macOS, played backwards in the
+owner's captures from 1:00 down to 0:05. Read in build order it is a complete session.
+
+| Frame | Time | What is on screen |
+|---|---|---|
+| Start | 1:00 | `* Untitled - Blender 5.1.1`, Edit Mode, header `Scale: 1.0000 along global Y`. A single small orange sphere at the origin. Outliner holds one object, `Sphere`. Transform panel all zeros, scale 1.000. Operator panel `Resize`. Timeline start 1, end 250 |
+| Fur | 1:00 | Object Mode, `Collection \| Curves`, 10 Centimeters. A grey furred blob with an orange furred cap. A material slot is being renamed to `Fur Material`. Principled surface, base colour brown, metallic 0.000, roughness 0.500, IOR 1.500, alpha 1.000 |
+| Quick Fur | 0:59 | `Curves.002`. The `Quick Fur` operator panel is open with `Density Medium`, `Length 0.015 m`, `Hair Radius 0.001 m`, `View Percentage 1.00`, and `Apply Hair Guides`, `Noise` and `Frizz` all ticked. Outliner now has `Flying Fox - To...`, `Head - foxlike c...`, `Muzzle - tapere...` |
+| Head | 0:58 | `Ears - rounded leather rims` selected. Eyes and a nose exist. A material name is mid-typing, reading `the ...arm charcoal`. Roughness 0.480 |
+| Wing skeleton | 0:57 | Edit Mode on a `Plane`. `Dx 0.0000 Dy 0.0000 Dz 0.0000`. A black polyline is being extruded out to the right of the body. Operator panel `Extrude Region and Move` |
+| Wing membrane | 0:56 | `Wing anatomy - arms and elongated fingers \| Sphere.006`, Meters. Two pale scalloped membranes now span left and right. Operator `Resize` |
+| Numeric entry | 0:55 | Header reads `Scale: [30.640047323723245\|] = 31 along global X`. An exact value is being typed, not dragged. The wing finger bones are visible as black struts |
+| Camera | 0:53 | File is now `* flying-fox.blend`. Camera selected. Lens `Perspective`, focal length `50 mm`, lens unit Millimeters, shift X and Y 0.000, clip start `0.1 m`, end `1000 m`. The bat is now brown with a russet shoulder ruff and dark membranes |
+| Key light | 0:52 | Camera Perspective. `Key - large softbox`, an Area light, temperature `6500 K`, colour white, power being dragged around `1800`, exposure 0.000, Normalize ticked, shape Square, size `1 m`, Shadow ticked. A grey backdrop is in frame |
+| Rim light | 0:51 | `Rim - fur separation`, `Area.002`, temperature `6500 K`, power `2200.000`, size `3 m`, shape Square, Normalize and Shadow ticked. A third light, `Fill - cool softbox`, has appeared in the outliner. Three light gizmos are visible |
+| Render | 0:51 | A `Blender Render` window is open over the viewport. `Frame:1 \| Time:00:00.39 \| Mem: 81M \| Sample 0/128`. The canvas is still empty, the render has just begun |
+| Face detail | 0:50 | Front Orthographic, Centimeters, extreme close-up. `Muzzle - tapered fox snout`, mesh datablock `Sphere.003`. Vertex Groups and Shape Keys are both empty. **The status bar reads `Active object has non-uniform scale`** |
+| Claws | 0:50 | Edit Mode, `Claws - thumb hooks and toes`, mesh datablock `Cone`. The wing finger structure is fully articulated |
+| Fork | 0:09 | A different file, `* flying-fox-flight-pose-study.blend`, with a `Back to Previous` control in the header. `Ears - inner concha \| Sphere.008`. One ear is shown as a black wireframe, the other solid orange, mid-resize |
+| Full outliner | 0:06 | The outliner expanded to full screen. See the object list below |
+| Final render | 0:05 | A finished render: a brown bat in flight, wings spread, on a dark blue-grey vignette. Membrane veins, finger bones, body fur, ears, eyes and small white teeth are visible |
+
+**The full object list at 0:06**, which is the most informative single frame:
+
+```
+Collection
+  Archive - wing suppressions        (greyed out)
+  Backdrop - midnight studio
+  Camera - flying fox portrait       (selected)
+  Claws - thumb hooks and toes
+  Ears - inner concha
+  Ears - rounded leather rims
+  Eyelids - anatomical rims
+  Eyes - amber iris pair             (greyed out)
+  Eyes - dark pupil pair             (greyed out)
+  Eyes - glossy onyx pair
+  Face - nostrils and lip seam       (greyed out)
+  Fill - cool softbox
+  Flying Fox - Torso
+  Head - unified facial anatomy
+  Key - large softbox
+  Nose - textured leather
+  Rim - fur separation
+  Shoulder Ruff - russet mantle
+  Wing anatomy - arms and elongated fingers
+  Wings - scalloped flight membranes
+  Archive - original head                          (collection)
+    Head - foxlike cranium
+    Muzzle - tapered fox snout
+  Archive - symmetric wing assembly                (collection)
+    Claws - thumb hooks and toes.001
+    Wing anatomy - arms and elongated fingers.001
+    Wings - branching membrane vessels.001
+    Wings - scalloped flight membranes.001
+  Camera - facial anatomy study
+  Face - continuous short coat
+  Fang - fine muzzle whiskers
+```
+
+Four things in that list matter more than the bat.
+
+1. **Every object is named for what it is and what it is for.** Not `Sphere.007`.
+   `Rim - fur separation` states the lighting role. `Wings - scalloped flight membranes`
+   states the anatomy and the function. `Head - unified facial anatomy` states that a
+   merge happened.
+2. **Superseded work was archived, not deleted.** `Archive - original head` holds the
+   earlier `Head - foxlike cranium` and `Muzzle - tapered fox snout`.
+   `Archive - symmetric wing assembly` holds a whole earlier wing build. The session
+   kept its own history.
+3. **Abandoned attempts are greyed out and still present.** `Eyes - amber iris pair`,
+   `Eyes - dark pupil pair`, `Face - nostrils and lip seam`, `Archive - wing
+   suppressions`. Someone can see what was tried and dropped.
+4. **The semantic names are a veneer.** Underneath, the mesh datablocks are still
+   `Sphere.003`, `Sphere.006`, `Sphere.008`, `Cone`, `Plane`, `Curves.002`. The meaning
+   lives in a label, not in the data.
+
+### What the post claims (`POST_ASSERTED`)
+
+"Autonomously. Start to finish. No hand-holding. No step-by-step prompts. It opened the
+software, made decisions, iterated, and kept going until it literally ran out of tokens.
+This isn't AI assisting a 3D artist. This is AI replacing the session. Astra launched 2
+days ago. It's already doing creative production work that used to take trained humans
+hours. The gap between 'AI can help with 3D' and 'AI can do 3D' just closed. Who gets
+disrupted first if this keeps scaling?" Alix Ollivier's original adds "This is AGI."
+
+### What the primary sources support, and where the claims fail (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The mechanism is real and is worth understanding precisely.** Astra is a computer-use
+model that reads application state, plans a sequence of steps and executes through the
+same interfaces a person uses. For Blender specifically it writes Blender Python to
+create objects, modifiers, materials and cameras, renders frames to inspect the outcome,
+then revises its own script wherever the render diverges from the brief. That is a real
+act, observe, revise loop, and it is the same loop shape NEXA uses.
+
+**"Photorealistic" was not delivered.** Independent viewers of the same 60-second video
+reported that the output fell short of photorealism and resembled simple stylized
+assets. The owner's own final frame agrees: the bat is a clean stylized model, not a
+photoreal one. The word in the prompt became the word in the headline without anything
+checking it in between.
+
+**The deliverable was a video, not a model.** The community catalogue that indexes this
+demo records that the result was captured as a video recording rather than a
+downloadable model file. Nobody can open the bat.
+
+**Organic forms are the weak case.** Early testers report strong results on regular,
+geometric objects and weaker results on organic forms. A bat is an organic form, so this
+demo sits in the reported weak band, which fits the photorealism shortfall.
+
+**Professionals report the output needs heavy fixes and messy workflows.** One visible
+instance is in the owner's own screenshots: the status bar reads `Active object has
+non-uniform scale` on the muzzle. That is a latent defect a downstream user inherits.
+
+**There is no measurement of any kind.** No standardized Blender benchmark, no published
+success rate, no repeated-attempt count, no controlled comparison, and the launch demos
+were curated. Sessions consume millions of output tokens, so cost is real and unstated.
+
+**The Blender build was neither current nor long-term-support.** Blender 5.1.1 dates from
+March 2026; 5.2 LTS has been current since July 2026. The agent used whatever was
+installed, which is what a person does, and is another cost of driving a human tool.
+
+**There is a second road, and it is not this one.** A native 3D generator emits watertight
+geometry plus materials directly from a prompt or photo in roughly ninety seconds. So
+"agent drives Blender" and "model emits a mesh" are two different architectures, and the
+post's framing that the gap "just closed" describes only the first.
+
+One sentence from that same comparison deserves to be quoted into the NEXA record
+because it is the NEXA thesis written by an outsider:
+
+> The routine work is commoditizing faster than the judgment work, and the judgment still
+> belongs to people.
+
+### The owner's thesis, recorded verbatim (`OWNER_DIRECTED`)
+
+> "this blender manuall thing what here doing that whole thing we need to replace with
+> nexa prompt , thinking etc. nothing need to done from a tool , claude, gpt, etc.
+> everything handle by nexa and the end product will seen by user directly."
+
+This is consistent with the charter amendment of 16 August 2026, which holds that
+engineering systems, generators, vendor categories and tool operators are not required
+intermediates and are not presumed layers beneath NEXA. This observation is the
+strongest external evidence yet for that position, and the reason is measurable rather
+than philosophical, which the next section sets out.
+
+### Why this demo is the best argument for NEXA yet
+
+**Count what the token budget was actually spent on.** Selecting a default sphere and
+typing a scale value. Opening the Quick Fur panel and setting density, length, hair
+radius and three checkboxes. Extruding a plane into a wing spar. Typing
+`30.640047323723245` and having it round to 31. Naming a material `Fur Material`.
+Placing three area lights and dragging their power sliders. Setting a 50 mm lens and a
+clip range. Renaming objects. Archiving a head that did not work.
+
+None of that is the bat. All of it is the cost of a human interface sitting between an
+intent and a result. The session ended when the budget ended, and the budget was
+consumed by operating a tool designed for hands and eyes.
+
+That is the charter's claim demonstrated at cost: when the engineering tool is the
+required middle, the intelligence is spent on the tool, not on the thing. The owner's
+instruction to remove the tool from the middle is not a preference here. It is the
+efficiency argument, and this demo priced it.
+
+### The learning for NEXA, and how it improves NEXA from where it stands
+
+NEXA's own creation work is further along than this comparison might suggest, and also
+honest about its gap. The Generic Creation Core v1 record of 10 September 2026 describes
+a packaged application that takes a sentence it has no template for, runs a local
+Qwen2.5 model with no cloud API and nothing downloaded, produces a typed outline then
+structure then behaviour against frozen contracts, validates every reference, leaves out
+what will not hold together and says so, labels the result `Concept structure - geometry
+not yet constructed`, and saves it so it returns identically after a restart. That
+record was then corrected by the owner the same evening because the implied conclusion
+was false. The stated remaining gap is exactly the one this demo fills badly:
+**geometry. Nothing on the concept card is in the world.**
+
+So the nine learnings below are written against that position, not in the abstract.
+
+1. **A completion criterion, never a budget.** This session stopped when tokens ran out.
+   NEXA must stop when the purpose is satisfied, when a gate refuses, or when it holds
+   and says why. "Ran out" is not an outcome and must never appear in a NEXA record as
+   one.
+2. **The verifier must not be the actor.** Astra renders its own frame and judges it
+   against its own reading of the brief. NEXA already requires an independent check on a
+   disjoint code path that must agree with production. This demo is the live
+   demonstration of what self-verification produces: a stylized bat labelled
+   photorealistic, and nobody in the loop to say otherwise.
+3. **The word in the prompt is not the word for the result.** "Photorealistic" was
+   requested, was not achieved, and was repeated in the headline anyway. NEXA must
+   grade its own output against the stated intent and report the shortfall in the
+   product, using the vocabulary the Generic Creation Core already has: `Rejected`,
+   `SchemaValid`, `SemanticValid`, `PhysicallyPlausible`, `Constructible`. A result that
+   reached `SemanticValid` must not be described in words that imply `Constructible`.
+4. **The end product must be the thing, openable and editable, not a recording of making
+   it.** The bat exists only as video. The owner's instruction that the end product be
+   seen by the user directly is the right requirement, and NEXA's honest current
+   position is the opposite end of the same problem: the concept card is real and
+   reloadable but has no geometry. The bridge from validated structure to a thing in the
+   world is the single highest-value piece of NEXA work, and this observation says so
+   from the outside.
+5. **Name every thing by what it is for, in the model, not in a label.** The session's
+   object names are excellent. `Rim - fur separation` says the role, not the shape.
+   NEXA's typed parts, systems and relations should carry that purpose semantically,
+   where a validator can read it, rather than as a display string over a `Sphere.003`.
+   The demo shows the value of the naming and the weakness of putting it only on top.
+6. **Archive superseded work automatically and typed.** `Archive - original head` and
+   `Archive - symmetric wing assembly` are an append-only history that a session invented
+   because it needed one. NEXA already requires append-only reconciliation and R4 is open
+   precisely because reconciliation is transient state plus a file. Here is an outside
+   system arriving at the same need by accident. NEXA should do it deliberately, typed
+   and versioned, with the reason for supersession recorded, which Blender cannot hold.
+7. **Keep the abandoned attempts visible.** Four greyed objects record what was tried and
+   dropped. NEXA's bounded repair already writes each drop into uncertainties. That
+   should be visible to the person, not only in the record, so they can see what NEXA
+   could not make hold together.
+8. **Presentation parameters are first-class and must be inspectable.** Key, fill and rim
+   lights with power, size, shape and colour temperature; a 50 mm lens with a stated clip
+   range. Nothing was a magic default. NEXA's projection should expose the same explicit
+   values rather than hiding them, and they belong to the projection layer, never to the
+   accountable state.
+9. **Catch the latent defect the tool only warns about.** `Active object has
+   non-uniform scale` is a real downstream hazard that Blender reports in a status bar
+   and nothing enforces. NEXA's verifier should treat that class of defect as a finding
+   with a stated tolerance, not a passing note.
+
+### What NEXA must not adopt
+
+- Token exhaustion, wall-clock or any budget as a stopping condition.
+- Self-verification in any form, including a model inspecting its own render.
+- Shipping a screen recording, a video or a frame as the deliverable.
+- Any quality adjective that no measurement supports. "Photorealistic", "complete" and
+  "production-ready" all require a stated test.
+- The "this is AGI" and "the gap just closed" framing. One curated, unmeasured,
+  unreproduced demo of an organic form in the reported weak band supports neither.
+- Driving a human graphical interface as the architecture. That is the thing being
+  replaced, and it is where the entire budget went.
+- Assuming the opposite road is automatically NEXA's. Native mesh generators already
+  emit watertight geometry in about ninety seconds. NEXA's claim cannot be "we generate
+  without a tool", because that ground is occupied. NEXA's claim is that it decides what
+  should exist and why, grades the evidence, holds the authority, and can be held to the
+  result.
+
+### Sharpened risk, honest
+
+Two roads now exist and NEXA is on neither of them. One drives the human tool and pays
+for it in tokens. The other emits geometry directly and says nothing about why that
+geometry should exist. Both produce something a person can look at today. NEXA produces
+a validated concept card and states plainly that nothing is in the world yet.
+
+That honesty is correct and it is also the whole exposure. The owner's instruction is
+the right target and the distance to it is real: the creation core reaches validated
+structure, the eight-step order after the owner's correction is still open, and the
+benches show neither local model passing the frozen evaluator. Meanwhile a curated
+sixty-second video of a stylized bat reached 273 reactions and 113 comments because it
+looked finished.
+
+The response is not to render better. It is to close the gap between validated structure
+and a thing in the world, while keeping every property the two roads lack: the preserved
+purpose, the explicit gap, the graded evidence, the recorded consequence, the human
+authority, and the append-only account of what changed and why.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]` for any dependency, integration or asset.
+Do not install, drive or integrate Blender, Astra or any computer-use agent into NEXA.
+
+`OWNER_DIRECTED` and carried forward: the owner's thesis that no external tool, and no
+external model service, sits in the middle of NEXA, and that the end product is seen by
+the user directly. Recorded here as the governing intent for the creation work already
+under way in `nexa4d`. Carry learnings 1, 2, 3 and 4 into the next owner checkpoint as
+candidate acceptance criteria for any NEXA creation result, and learnings 5, 6 and 7
+into the open R4 reconciliation work. This observation is not a market census and proves
+no moat.
+
+### Sources checked (12 September 2026)
+
+- Owner screenshots and the full post text, supplied 12 Sep 2026
+- Alix Ollivier, original post -
+  <https://x.com/aollivier82/status/2096226819401801896>
+- Guillermo Flor, AI Market Fit - <https://www.theaiopportunities.com/>
+- Community catalogue of Astra demos, including this one -
+  <https://github.com/magiccreator-ai/awesome-gpt-6-astra>
+- The two roads to AI 3D, agentic tool control versus native generation -
+  <https://blog.neural4d.com/neural4d/gpt-6-astra-3d-modeling/>
+- Astra Blender scene control, and the absence of any benchmark -
+  <https://runtimewire.com/article/gpt-6-astra-blender-scene-control-stefan-vaskevich>
+- Blender 5.1 release notes, March 2026 - <https://www.blender.org/releases/5-1/>
+- Blender 5.2 LTS, current since July 2026 - <https://www.blender.org/releases/5-2/>
+- NEXA's own position, for the comparison -
+  `nexa4d/docs/results/GENERIC-CREATION-CORE-V1-RECORD-2026-09-10.md` and its owner
+  correction of the same evening
+
+---
+---
+
+# End of record
+
+Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 9 are
+original records written directly in this file.
+
+**If you add a new LinkedIn observation:** add it here as the next numbered source,
+marked ORIGINAL RECORD, and add a row to the table at the top. Use the same shape every
+time: status and scope, evidence classes kept distinct, screenshot-by-screenshot table,
+what the post claims, what primary sources support, the learning for NEXA, what NEXA
+must not adopt, sharpened risk, present decision, sources checked. Read the vendor's own
+documentation and code where it is public rather than trusting the post, and record any
+figure you could not source as `NOT_INDEPENDENTLY_VERIFIED`.
+
+**Owner instruction, 12 September 2026:** new LinkedIn learning is kept in this one
+file. This supersedes the earlier note that said a new observation must be written into
+`SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md` first. That file remains the
+authoritative home for sources 1 to 6 and is unchanged.

@@ -1,0 +1,301 @@
+{
+ "schema": "nexa.local-model-bench.v2",
+ "written_utc": "2026-09-11T04:51:28Z",
+ "path": "nexa understand -> NexaApplication (outline v2, structure, behaviour, field-level repair) -> evaluate-outcome",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\PHYSICAL-DECOMPOSITION-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 6.8,
+   "cases": [
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "wall_seconds": 380.2,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-four-stroke-engine.log",
+     "understanding": "builds\\bench\\3b-four-stroke-engine.json",
+     "subject": "Single-Cylinder Four-Stroke Engine",
+     "requested_subject": "single-cylinder four-stroke engine",
+     "systems": 4,
+     "parts": 9,
+     "part_names": [
+      "Intake Valve",
+      "Intake Port",
+      "Cylinder",
+      "Cylinder Head",
+      "Crankshaft",
+      "Connecting Rod",
+      "Piston",
+      "Exhaust Valve",
+      "Exhaust Port"
+     ],
+     "parented_parts": 0,
+     "relationships": 7,
+     "behaviours": 6,
+     "cycle_stages": 4,
+     "dimensions": 9,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": true,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "FAIL",
+      "knowledge_completeness": "FAIL",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "how the parts nest in one another; none could be placed"
+     ],
+     "repair_attempts": 4,
+     "field_repairs": 3,
+     "section_reasks": 1,
+     "seconds_to_outline": 23.768257,
+     "seconds_total": 379.770349,
+     "tokens_total": 2831,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Single-Cylinder Four-Stroke Engine' vs head 'engine'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: spark plug"
+      },
+      {
+       "name": "distinct_intake_and_exhaust",
+       "pass": true,
+       "detail": "intake valve -> intake_valve, exhaust valve -> exhaust_valve"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_piston_slides_in_cylinder",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_connecting_links_piston_crankshaft",
+       "pass": false,
+       "detail": "connecting_rod touches ['cylinder']; needs ['piston', 'crankshaft']"
+      },
+      {
+       "name": "motion_crankshaft_rotate",
+       "pass": true,
+       "detail": "['crankshaft'] have ['rotate']"
+      },
+      {
+       "name": "motion_piston_translate",
+       "pass": true,
+       "detail": "['piston'] have ['rotate', 'translate']"
+      },
+      {
+       "name": "motion_valve_open_close",
+       "pass": false,
+       "detail": "['intake_valve', 'exhaust_valve'] have ['rotate', 'rotate']"
+      },
+      {
+       "name": "cycle_stages_present_in_order",
+       "pass": true,
+       "detail": "intake > compression > power > exhaust"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear teeth', 'revolve']; declared unsupported: ['gear teeth', 'revolve']"
+      },
+      {
+       "name": "every_pass_landed",
+       "pass": true,
+       "detail": "completed: ['behaviour', 'dimensions', 'hierarchy', 'outline', 'relationships']; needed: ['behaviour', 'hierarchy', 'outline', 'relationships']"
+      },
+      {
+       "name": "semantic_dimensions_pass_without_degradation",
+       "pass": false,
+       "detail": "not PASS: reference_integrity=PASS_AFTER_DROPPING_DATA, hierarchy_integrity=FAIL, knowledge_completeness=FAIL; degraded; capability_coverage=FAIL (informational)"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "24 s against 30 s"
+      }
+     ],
+     "criteria_passed": 9,
+     "criteria_total": 15,
+     "failing": [
+      "essential_parts_present",
+      "relation_piston_slides_in_cylinder",
+      "relation_connecting_links_piston_crankshaft",
+      "motion_valve_open_close",
+      "some_part_is_mounted_on_another",
+      "semantic_dimensions_pass_without_degradation"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "7b",
+   "weights": "qwen2.5-7b-instruct-q4_k_m.gguf",
+   "licence": "Apache-2.0",
+   "load_seconds": 18.6,
+   "cases": [
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "wall_seconds": 875.4,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-four-stroke-engine.log",
+     "understanding": "builds\\bench\\7b-four-stroke-engine.json",
+     "subject": "single-cylinder four-stroke engine",
+     "requested_subject": "single-cylinder four-stroke engine",
+     "systems": 5,
+     "parts": 20,
+     "part_names": [
+      "Piston",
+      "Cylinder wall",
+      "Crankshaft",
+      "Connecting rod",
+      "Intake valve",
+      "Exhaust valve",
+      "Camshaft",
+      "Valve springs",
+      "Fuel tank",
+      "Fuel line",
+      "Fuel filter",
+      "Carburetor",
+      "Throttle valve",
+      "Battery",
+      "Ignition coil",
+      "Spark plug",
+      "Water pump",
+      "Radiator",
+      "Hoses",
+      "Coolant"
+     ],
+     "parented_parts": 13,
+     "relationships": 15,
+     "behaviours": 18,
+     "cycle_stages": 5,
+     "dimensions": 12,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "section_reasks": 0,
+     "seconds_to_outline": 70.179454,
+     "seconds_total": 875.143284,
+     "tokens_total": 3147,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'single-cylinder four-stroke engine' vs head 'engine'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": true,
+       "detail": "all 7 present"
+      },
+      {
+       "name": "distinct_intake_and_exhaust",
+       "pass": true,
+       "detail": "intake valve -> intake_valve, exhaust valve -> exhaust_valve"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_piston_slides_in_cylinder",
+       "pass": true,
+       "detail": "present"
+      },
+      {
+       "name": "relation_connecting_links_piston_crankshaft",
+       "pass": false,
+       "detail": "connecting_rod touches ['crankshaft']; needs ['piston', 'crankshaft']"
+      },
+      {
+       "name": "motion_crankshaft_rotate",
+       "pass": true,
+       "detail": "['crankshaft'] have ['rotate']"
+      },
+      {
+       "name": "motion_piston_translate",
+       "pass": true,
+       "detail": "['piston'] have ['translate']"
+      },
+      {
+       "name": "motion_valve_open_close",
+       "pass": false,
+       "detail": "['intake_valve', 'exhaust_valve', 'valve_springs', 'throttle_valve'] have ['rotate', 'rotate', 'translate']"
+      },
+      {
+       "name": "cycle_stages_present_in_order",
+       "pass": true,
+       "detail": "Intake > Compression > Power > Exhaust > Idle"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['piston', 'crankshaft', 'connecting_rod', 'intake_valve', 'exhaust_valve', 'valve_springs', 'fuel_line', 'fuel_filter', 'ignition_coil', 'spark_plug', 'water_pump', 'hoses', 'coolant']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'revolve', 'thread']; declared unsupported: ['gear_teeth', 'revolve', 'thread']"
+      },
+      {
+       "name": "every_pass_landed",
+       "pass": true,
+       "detail": "completed: ['behaviour', 'dimensions', 'hierarchy', 'outline', 'relationships']; needed: ['behaviour', 'hierarchy', 'outline', 'relationships']"
+      },
+      {
+       "name": "semantic_dimensions_pass_without_degradation",
+       "pass": true,
+       "detail": "all six PASS; capability_coverage=FAIL (informational)"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "70 s against 30 s"
+      }
+     ],
+     "criteria_passed": 12,
+     "criteria_total": 15,
+     "failing": [
+      "relation_connecting_links_piston_crankshaft",
+      "motion_valve_open_close",
+      "outline_within_target"
+     ]
+    }
+   ]
+  }
+ ]
+}

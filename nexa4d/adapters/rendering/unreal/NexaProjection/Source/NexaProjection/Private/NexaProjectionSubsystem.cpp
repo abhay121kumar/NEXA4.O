@@ -1,4 +1,10 @@
 #include "NexaProjectionSubsystem.h"
+#include "NexaComposition.h"
+#include "nexa/application/mapping/plan_from_understanding.hpp"
+#include "Async/Async.h"
+#include "Misc/Paths.h"
+#include "HAL/PlatformProcess.h"
+#include "Engine/Engine.h"
 
 #include "Engine/World.h"
 #include "HAL/PlatformTime.h"
@@ -49,8 +55,37 @@ void UNexaProjectionSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 }
 
+// Built on first use. The executable's own directory is where a nexa-model.json may point at the runtime and weights;
+// a packaged build is a launcher with the real binary two folders down, so both places are looked in.
+FNexaComposition& UNexaProjectionSubsystem::Compose()
+{
+	if (!Composition)
+	{
+		FString Dir = FPaths::ConvertRelativePathToFull(FPlatformProcess::BaseDir());
+		for (int32 Up = 0; Up < 4; ++Up)
+		{
+			if (FPaths::FileExists(FPaths::Combine(Dir, TEXT("nexa-model.json")))) break;
+			const FString Parent = FPaths::GetPath(Dir.TrimChar('/').TrimChar('\\'));
+			if (Parent.IsEmpty() || Parent == Dir) break;
+			Dir = Parent;
+		}
+		Composition = MakeUnique<FNexaComposition>(std::string(TCHAR_TO_UTF8(*Dir)));
+		UE_LOG(LogTemp, Display, TEXT("NexaModel: runtime %s | weights %s | via %s | configured=%s"),
+			UTF8_TO_TCHAR(Composition->ModelConfig().server_exe.string().c_str()),
+			UTF8_TO_TCHAR(Composition->ModelConfig().model_gguf.filename().string().c_str()),
+			UTF8_TO_TCHAR(Composition->ModelConfig().how_resolved.c_str()),
+			Composition->ModelConfigured() ? TEXT("yes") : TEXT("no"));
+	}
+	return *Composition;
+}
+
 void UNexaProjectionSubsystem::Deinitialize()
 {
+	// A model call in flight cannot be cancelled, but the runtime it is talking to can be stopped; the call then fails
+	// fast and the worker returns, so the wait below is short rather than minutes.
+	if (Composition) Composition->StopModel();
+	if (UnderstandingFuture.IsValid()) { UnderstandingFuture.Wait(); UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>(); }
+	Composition.Reset();
 	Creation.Reset();
 	Actors.Empty();
 	Kernel.reset();
@@ -95,6 +130,7 @@ int32 UNexaProjectionSubsystem::EntityCount() const { return Kernel ? static_cas
 
 void UNexaProjectionSubsystem::Tick(float DeltaTime)
 {
+	PollUnderstanding();
 	Super::Tick(DeltaTime);
 	if (!Kernel) return;
 	const double T0 = FPlatformTime::Seconds();
@@ -336,21 +372,43 @@ bool UNexaProjectionSubsystem::CreationJustFinished()
 	return Finished;
 }
 
+// The words a person opens with when they want a thing made. Deliberately a short list and deliberately the first
+// word only: this gate exists so that an unknown verb aimed at an existing part ("frobnicate the piston") is refused
+// and named, exactly as before, while "Create a four-stroke engine" reaches the model.
+static bool LooksLikeARequestToMake(const FString& Words)
+{
+	FString First = Words.TrimStartAndEnd().ToLower();
+	int32 Space; if (First.FindChar(TEXT(' '), Space)) First.LeftInline(Space);
+	static const TCHAR* Verbs[] = { TEXT("create"), TEXT("make"), TEXT("build"), TEXT("design"), TEXT("show"), TEXT("give"),
+	                                TEXT("construct"), TEXT("model"), TEXT("draw"), TEXT("generate"), TEXT("produce"), TEXT("let"),
+	                                TEXT("i"), TEXT("please"), TEXT("could"), TEXT("can") };
+	for (const TCHAR* V : Verbs) if (First == V) return true;
+	return false;
+}
+
 bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutReply)
 {
-	nexa::intent::Interpreter Interpreter;
-	nexa::intent::IntentCompiler Compiler(Interpreter);
-	auto Compiled = Compiler.compile(std::string(TCHAR_TO_UTF8(*Words)));
+	// Everything that interprets or plans is owned by the composition root; this function only asks it.
+	FNexaComposition& Root = Compose();
+	auto Compiled = Root.Compile(std::string(TCHAR_TO_UTF8(*Words)));
 	if (!Compiled.ok)
 	{
 		OutReply = TEXT("I could not tell what to make from that. Say what the thing is, for example: make me a wooden stool.");
 		for (const auto& L : Compiled.document.limitations) { OutReply += TEXT(" "); OutReply += UTF8_TO_TCHAR(L.c_str()); OutReply += TEXT("."); }
 		return false;
 	}
-	nexa::planning::CapabilityRegistry Registry;
-	Registry.add(nexa::creation::standardTemplates());
-	auto Planned = Registry.createPlan(Compiled.document);
-	if (!Planned.ok) { OutReply = UTF8_TO_TCHAR(Planned.detail.c_str()); OutReply += TEXT("."); return false; }
+	auto Planned = Root.PlanWithTemplates(Compiled.document);
+	// No template knows this thing. For a sentence that asks for something to be made, that is where the local model
+	// comes in: NEXA works out what the thing is made of and shows it, labelled as a concept, not as geometry. For any
+	// other sentence it stays what it always was - an honest refusal that names what was not understood. The
+	// interpreter cannot tell the two apart ("frobnicate the piston" compiles to a piston with an odd adjective), so
+	// the sentence's own first word decides: people ask for things with "make", "create", "build", "show me".
+	if (!Planned.ok)
+	{
+		if (LooksLikeARequestToMake(Words)) return BeginUnderstanding(Words, OutReply);
+		OutReply = UTF8_TO_TCHAR(Planned.detail.c_str()); OutReply += TEXT(".");
+		return false;
+	}
 	// A request to make something makes that something, in a world of its own. Creating into whatever happened to be
 	// loaded put a wooden stool on top of a cast-iron engine block, told the person their stool was a "Machine", and
 	// listed "14 x Machine.part" among its parts. Nobody asking for a stool means "a stool and also the engine".
@@ -663,4 +721,138 @@ FString UNexaProjectionSubsystem::DescribeEntity(uint64 Entity) const
 	}
 	for (const auto& [K, V] : E.state.items()) { double N = 0.0; if (nexa::foundation::propertyNumber(V, N)) S += FString::Printf(TEXT("  state %s=%.3f\n"), UTF8_TO_TCHAR(K.c_str()), N); }
 	return S;
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------
+// Understanding: the local model, off the game thread
+// ---------------------------------------------------------------------------------------------------------------
+
+bool UNexaProjectionSubsystem::ModelConfigured() const
+{
+	return Composition ? Composition->ModelConfigured() : const_cast<UNexaProjectionSubsystem*>(this)->Compose().ModelConfigured();
+}
+
+FString UNexaProjectionSubsystem::ModelUnavailableReason() const
+{
+	return UTF8_TO_TCHAR(const_cast<UNexaProjectionSubsystem*>(this)->Compose().ModelUnavailableReason().c_str());
+}
+
+bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString& OutReply)
+{
+	if (UnderstandingFuture.IsValid()) { OutReply = TEXT("Still working out the last thing you asked for. Give it a moment."); return false; }
+	FNexaComposition& C = Compose();
+	if (!C.ModelConfigured())
+	{
+		OutReply = FString(TEXT("I do not know how to make that yet, and no local model is available to work it out. ")) + UTF8_TO_TCHAR(C.ModelUnavailableReason().c_str());
+		return false;
+	}
+	{
+		FScopeLock L(&ProgressLock);
+		ProgressNote = C.ModelRunning() ? TEXT("Understanding the request") : TEXT("Starting the local model");
+		ProgressStage = 0;
+	}
+	Understanding.Reset();
+	bUnderstandingFinished = false;
+	UnderstandingPrompt = Words;
+	// While the model works the window has nothing new to show, yet at full rate it took over a third of this machine
+	// and halved the model's speed (3.0 to 1.4 tokens a second, measured). Twenty frames a second keeps the interface
+	// alive and gives the rest to the work; the rate is restored the moment the answer lands.
+	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(20.f); }
+	const std::string Prompt(TCHAR_TO_UTF8(*Words));
+	FNexaComposition* Comp = Composition.Get();
+	UnderstandingFuture = Async(EAsyncExecution::Thread, [this, Comp, Prompt]()
+	{
+		nexa::application::UnderstandingResult R;
+		const nexa::models::ModelError Started = Comp->StartModel();
+		if (!Started.ok()) { R.ok = false; R.error_code = Started.code; R.detail = Started.detail; return R; }
+		return Comp->Understand(Prompt, [this](const nexa::application::Progress& P)
+		{
+			FScopeLock L(&ProgressLock);
+			ProgressNote = UTF8_TO_TCHAR(P.note.c_str());
+			ProgressStage = static_cast<int32>(P.stage);
+		});
+	});
+	OutReply = C.ModelRunning()
+		? TEXT("I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.")
+		: TEXT("I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.");
+	return true;
+}
+
+void UNexaProjectionSubsystem::PollUnderstanding()
+{
+	if (!UnderstandingFuture.IsValid() || !UnderstandingFuture.IsReady()) return;
+	Understanding = MakeShared<nexa::application::UnderstandingResult>(UnderstandingFuture.Get());
+	UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>();
+	bUnderstandingFinished = true;
+	if (GEngine) GEngine->SetMaxFPS(FrameRateBefore);
+	{
+		FScopeLock L(&ProgressLock);
+		ProgressStage = -1;
+		ProgressNote = Understanding->ok ? FString::Printf(TEXT("Understood: %d parts; %s"), (int32)Understanding->validated.graph.parts.size(), UTF8_TO_TCHAR(Understanding->validated.assessment.summary().c_str()))
+		                                 : UTF8_TO_TCHAR(Understanding->detail.c_str());
+	}
+	UE_LOG(LogTemp, Display, TEXT("NexaUnderstanding: ok=%d parts=%d relations=%d behaviours=%d assessment=[%s] repairs=%d outline=%.0fs total=%.0fs tokens=%d"),
+		Understanding->ok ? 1 : 0, (int32)Understanding->validated.graph.parts.size(), (int32)Understanding->validated.graph.relationships.size(),
+		(int32)Understanding->validated.graph.behaviours.size(), UTF8_TO_TCHAR(Understanding->validated.assessment.summary().c_str()),
+		Understanding->repair_attempts, Understanding->seconds_to_outline, Understanding->seconds_total, Understanding->tokens_total);
+	if (Understanding->ok)
+	{
+		// Kept beside the recovery file so a restart can bring it back; the world is untouched, because nothing was built.
+		const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
+		IFileManager::Get().MakeDirectory(*Dir, true);
+		SaveUnderstanding(Dir / TEXT("last.json"));
+		History.record(TCHAR_TO_UTF8(*UnderstandingPrompt), Understanding->narrative, 0, false);
+		BuildFromUnderstanding();
+	}
+}
+
+void UNexaProjectionSubsystem::BuildFromUnderstanding()
+{
+	if (!Understanding.IsValid() || !Understanding->ok) return;
+	// its own world: a coarse arrangement of what was understood, never on top of whatever happened to be loaded
+	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(TEXT("understood"));
+	TSharedPtr<FCreation> C = MakeShared<FCreation>();
+	C->Plan = nexa::application::mapping::planFromUnderstanding(Understanding->validated);
+	C->Sink.Kernel = Kernel.get();
+	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
+	FString Reply = TEXT("A coarse arrangement of what was understood: primitives placed by hierarchy and relationships, nothing measured. ");
+	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
+	C->Explanation = Reply;
+	Creation = C;
+	StepCreation();
+	UE_LOG(LogTemp, Display, TEXT("NexaBuild: %d planned entities from the understanding of '%s'"), (int32)C->Plan.entities.size(), UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str()));
+}
+
+FString UNexaProjectionSubsystem::UnderstandingProgress() const { FScopeLock L(&ProgressLock); return ProgressNote; }
+int32 UNexaProjectionSubsystem::UnderstandingStage() const { FScopeLock L(&ProgressLock); return ProgressStage; }
+
+bool UNexaProjectionSubsystem::UnderstandingJustFinished()
+{
+	const bool Was = bUnderstandingFinished;
+	bUnderstandingFinished = false;
+	return Was;
+}
+
+bool UNexaProjectionSubsystem::SaveUnderstanding(const FString& Path) const
+{
+	if (!Understanding.IsValid()) return false;
+	return nexa::application::NexaApplication::save(*Understanding, std::string(TCHAR_TO_UTF8(*Path)));
+}
+
+bool UNexaProjectionSubsystem::LoadUnderstanding(const FString& Path, FString& OutReply)
+{
+	nexa::application::UnderstandingResult R;
+	if (!Compose().Application().load(std::string(TCHAR_TO_UTF8(*Path)), R))
+	{
+		OutReply = TEXT("That is not an understanding NEXA can read: ") + Path;
+		return false;
+	}
+	Understanding = MakeShared<nexa::application::UnderstandingResult>(MoveTemp(R));
+	bUnderstandingFinished = true;
+	OutReply = FString::Printf(TEXT("Brought back: %s, %d parts; %s."), UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str()),
+		(int32)Understanding->validated.graph.parts.size(), UTF8_TO_TCHAR(Understanding->validated.assessment.summary().c_str()));
+	UE_LOG(LogTemp, Display, TEXT("NexaUnderstandingLoaded: %s"), *OutReply);
+	BuildFromUnderstanding();
+	return true;
 }

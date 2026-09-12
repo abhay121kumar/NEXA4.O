@@ -18,6 +18,12 @@ $allowed = @{
   'planning'     = @('foundation','world','intent','planning')
   'creation'     = @('foundation','world','transactions','constraints','behaviour','intent','planning','creation')
   'interaction'  = @('foundation','world','transactions','runtime','intent','planning','creation','interaction')
+  # knowledge: what a local model says about a thing, typed and validated. It stands behind everything and
+  # depends on foundation alone, so no world, plan or renderer type can ever leak into the model contract.
+  'knowledge'    = @('foundation','third_party','knowledge')
+  # application: the composition root. It knows the model seam (intent) and knowledge, never an adapter -
+  # adapters are handed in by whichever application is running (Studio, CLI, a test).
+  'application'  = @('foundation','intent','knowledge','planning','creation','third_party','application')
 }
 $externalForbiddenInLibs = @('Engine/', 'CoreMinimal', 'UObject/', 'Slate', 'Unreal', 'openai', 'anthropic', 'llama', 'pxr/', 'PhysX', 'Jolt', 'bullet')
 

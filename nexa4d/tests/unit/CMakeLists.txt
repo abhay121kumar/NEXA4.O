@@ -30,6 +30,14 @@ add_executable(creation_tests creation_tests.cpp)
 target_link_libraries(creation_tests PRIVATE nexa_creation)
 add_test(NAME unit_creation COMMAND creation_tests ${CMAKE_BINARY_DIR}/results/unit-creation.json)
 
+add_executable(physical_graph_to_plan_tests physical_graph_to_plan_tests.cpp)
+target_link_libraries(physical_graph_to_plan_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_physical_graph_to_plan COMMAND physical_graph_to_plan_tests ${CMAKE_BINARY_DIR}/results/unit-physical-graph-to-plan.json)
+
+add_executable(construction_tests construction_tests.cpp)
+target_link_libraries(construction_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_construction COMMAND construction_tests ${CMAKE_BINARY_DIR}/results/unit-construction.json)
+
 add_executable(interaction_tests interaction_tests.cpp)
 target_link_libraries(interaction_tests PRIVATE nexa_interaction Threads::Threads)
 add_test(NAME unit_interaction COMMAND interaction_tests ${CMAKE_BINARY_DIR}/results/unit-interaction.json)
@@ -59,3 +67,23 @@ add_test(NAME unit_templates COMMAND templates_tests ${CMAKE_BINARY_DIR}/results
 add_executable(conversation_tests conversation_tests.cpp)
 target_link_libraries(conversation_tests PRIVATE nexa_interaction nexa_creation Threads::Threads)
 add_test(NAME unit_conversation COMMAND conversation_tests ${CMAKE_BINARY_DIR}/results/unit-conversation.json)
+
+add_executable(knowledge_tests knowledge_tests.cpp)
+target_link_libraries(knowledge_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_knowledge COMMAND knowledge_tests ${CMAKE_BINARY_DIR}/results/unit-knowledge.json ${CMAKE_SOURCE_DIR}/schemas/intent ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/test-source.json)
+
+add_executable(application_tests application_tests.cpp)
+target_link_libraries(application_tests PRIVATE nexa_application)
+# GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
+# the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  target_compile_options(application_tests PRIVATE -Wno-array-bounds)
+endif()
+add_test(NAME unit_application COMMAND application_tests ${CMAKE_BINARY_DIR}/results/unit-application.json ${CMAKE_BINARY_DIR}/scratch)
+
+# the frozen outcome evaluator is Python; its regression suite runs under ctest like everything else
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND)
+  add_test(NAME unit_evaluate_outcome COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/unit/evaluate_outcome_tests.py ${CMAKE_BINARY_DIR}/results/unit-evaluate-outcome.json)
+  add_test(NAME unit_evaluate_world COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/unit/evaluate_world_tests.py ${CMAKE_BINARY_DIR}/results/unit-evaluate-world.json)
+endif()

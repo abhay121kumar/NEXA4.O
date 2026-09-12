@@ -1,0 +1,1236 @@
+{
+ "schema": "nexa.local-model-bench.v2",
+ "written_utc": "2026-09-10T16:06:01Z",
+ "path": "nexa understand -> NexaApplication (outline v2, structure, behaviour, field-level repair) -> evaluate-outcome",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\PHYSICAL-DECOMPOSITION-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 3.1,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "wall_seconds": 156.9,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-door.log",
+     "understanding": "builds\\bench\\3b-door.json",
+     "subject": "Door",
+     "requested_subject": "simple door",
+     "systems": 3,
+     "parts": 5,
+     "part_names": [
+      "Hinge 1",
+      "Hinge 2",
+      "Door Frame",
+      "Door Surface",
+      "Handle"
+     ],
+     "parented_parts": 4,
+     "relationships": 3,
+     "behaviours": 3,
+     "cycle_stages": 3,
+     "dimensions": 2,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "document_repairs": 0,
+     "seconds_to_outline": 14.672157,
+     "seconds_total": 156.477851,
+     "tokens_total": 1106,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Door' vs head 'door'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: leaf"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_hinge_attached_to_frame",
+       "pass": false,
+       "detail": "present but inverted"
+      },
+      {
+       "name": "motion_leaf_rotate",
+       "pass": false,
+       "detail": "['door_frame', 'door_surface'] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['hinge_1', 'hinge_2', 'door_surface', 'handle']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['revolve', 'thread']; declared unsupported: ['revolve', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: capability_coverage=FAIL"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "15 s against 30 s"
+      }
+     ],
+     "criteria_passed": 5,
+     "criteria_total": 9,
+     "failing": [
+      "essential_parts_present",
+      "relation_hinge_attached_to_frame",
+      "motion_leaf_rotate",
+      "assessment_passes_every_dimension_without_degradation"
+     ]
+    },
+    {
+     "id": "bicycle-drivetrain",
+     "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+     "wall_seconds": 343.7,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-bicycle-drivetrain.log",
+     "understanding": "builds\\bench\\3b-bicycle-drivetrain.json",
+     "subject": "Bicycle Drivetrain",
+     "requested_subject": "bicycle drivetrain",
+     "systems": 6,
+     "parts": 14,
+     "part_names": [
+      "Pedal Shaft",
+      "Pedal Hub",
+      "Chainring",
+      "Cassette",
+      "Front Gear Ratio",
+      "Back Gear Ratio",
+      "Rear Hub",
+      "Rim",
+      "Spokes",
+      "Tire",
+      "Pedal Pedal Shaft",
+      "Pedal Hub",
+      "Chainring Pedal Pedal Shaft",
+      "Chainring Hub"
+     ],
+     "parented_parts": 0,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 0,
+     "assessment": {
+      "capability_coverage": "NOT_CHECKED",
+      "degraded": false,
+      "dimension_bounds": "NOT_CHECKED",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "NOT_CHECKED",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "NOT_CHECKED",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 0,
+     "field_repairs": 0,
+     "document_repairs": 0,
+     "seconds_to_outline": 22.975329,
+     "seconds_total": 343.5928,
+     "tokens_total": 2694,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Bicycle Drivetrain' vs head 'drivetrain'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: crank, chain, sprocket, rear wheel"
+      },
+      {
+       "name": "distinct_chainring_and_sprocket",
+       "pass": false,
+       "detail": "chainring -> chainring, sprocket -> missing"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_chain_drives_sprocket",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_chain_links_chainring_sprocket",
+       "pass": false,
+       "detail": "chain: not a part"
+      },
+      {
+       "name": "motion_crank_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "motion_rear_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: []; declared unsupported: []"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": true,
+       "detail": "all PASS"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "23 s against 30 s"
+      }
+     ],
+     "criteria_passed": 5,
+     "criteria_total": 12,
+     "failing": [
+      "essential_parts_present",
+      "distinct_chainring_and_sprocket",
+      "relation_chain_drives_sprocket",
+      "relation_chain_links_chainring_sprocket",
+      "motion_crank_rotate",
+      "motion_rear_rotate",
+      "some_part_is_mounted_on_another"
+     ]
+    },
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "wall_seconds": 215.5,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-four-stroke-engine.log",
+     "understanding": "builds\\bench\\3b-four-stroke-engine.json",
+     "subject": "Single-cylinder four-stroke engine",
+     "requested_subject": "single-cylinder four-stroke engine",
+     "systems": 4,
+     "parts": 9,
+     "part_names": [
+      "Intake valve",
+      "Cylinder",
+      "Piston",
+      "Compression rings",
+      "Cylinder",
+      "Crankshaft",
+      "Exhaust valve",
+      "Spark plug",
+      "Exhaust valve"
+     ],
+     "parented_parts": 0,
+     "relationships": 8,
+     "behaviours": 0,
+     "cycle_stages": 4,
+     "dimensions": 4,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": true,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "FAIL",
+      "knowledge_completeness": "FAIL",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "how the parts nest in one another; none could be placed",
+      "the motion of cylinder",
+      "the motion of piston",
+      "the motion of intake_valve",
+      "the motion of exhaust_valve",
+      "the motion of spark_plug",
+      "the motion of cylinder_2",
+      "how the parts nest in one another; none could be placed"
+     ],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "document_repairs": 0,
+     "seconds_to_outline": 16.510458,
+     "seconds_total": 215.468416,
+     "tokens_total": 1541,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Single-cylinder four-stroke engine' vs head 'engine'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: connecting rod"
+      },
+      {
+       "name": "distinct_intake_and_exhaust",
+       "pass": true,
+       "detail": "intake valve -> intake_valve, exhaust valve -> exhaust_valve"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_piston_slides_in_cylinder",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_connecting_links_piston_crankshaft",
+       "pass": false,
+       "detail": "connecting rod: not a part"
+      },
+      {
+       "name": "motion_crankshaft_rotate",
+       "pass": false,
+       "detail": "['crankshaft'] have []"
+      },
+      {
+       "name": "motion_piston_translate",
+       "pass": false,
+       "detail": "['piston'] have []"
+      },
+      {
+       "name": "motion_valve_open_close",
+       "pass": false,
+       "detail": "['intake_valve', 'exhaust_valve', 'exhaust_valve_2'] have []"
+      },
+      {
+       "name": "cycle_stages_present_in_order",
+       "pass": true,
+       "detail": "intake > compression > power > exhaust"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'revolve', 'thread']; declared unsupported: ['gear_teeth', 'revolve', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: reference_integrity=PASS_AFTER_DROPPING_DATA, hierarchy_integrity=FAIL, knowledge_completeness=FAIL, capability_coverage=FAIL; degraded"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "17 s against 30 s"
+      }
+     ],
+     "criteria_passed": 6,
+     "criteria_total": 14,
+     "failing": [
+      "essential_parts_present",
+      "relation_piston_slides_in_cylinder",
+      "relation_connecting_links_piston_crankshaft",
+      "motion_crankshaft_rotate",
+      "motion_piston_translate",
+      "motion_valve_open_close",
+      "some_part_is_mounted_on_another",
+      "assessment_passes_every_dimension_without_degradation"
+     ]
+    },
+    {
+     "id": "classroom",
+     "prompt": "Create a classroom for thirty children.",
+     "wall_seconds": 128.7,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-classroom.log",
+     "understanding": "builds\\bench\\3b-classroom.json",
+     "subject": "Classroom",
+     "requested_subject": "classroom",
+     "systems": 6,
+     "parts": 11,
+     "part_names": [
+      "Planks",
+      "Wood Panels",
+      "Windows",
+      "Doors",
+      "Plaster",
+      "Lighting",
+      "Glass",
+      "Frames",
+      "Hinges",
+      "Locks",
+      "Wood"
+     ],
+     "parented_parts": 9,
+     "relationships": 6,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 6,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 1,
+     "field_repairs": 1,
+     "document_repairs": 0,
+     "seconds_to_outline": 14.498163,
+     "seconds_total": 128.611469,
+     "tokens_total": 947,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Classroom' vs head 'classroom'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: desk, chair, board, floor, wall"
+      },
+      {
+       "name": "distinct_desk_and_chair",
+       "pass": false,
+       "detail": "desk -> missing, chair -> missing"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_door_attached_to_wall",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['planks', 'windows', 'plaster', 'lighting', 'glass', 'frames', 'hinges', 'locks', 'wood']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'thread']; declared unsupported: ['gear_teeth', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: capability_coverage=FAIL"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "14 s against 30 s"
+      }
+     ],
+     "criteria_passed": 5,
+     "criteria_total": 9,
+     "failing": [
+      "essential_parts_present",
+      "distinct_desk_and_chair",
+      "relation_door_attached_to_wall",
+      "assessment_passes_every_dimension_without_degradation"
+     ]
+    },
+    {
+     "id": "knee",
+     "prompt": "Show a human knee and how it bends.",
+     "wall_seconds": 330.7,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-knee.log",
+     "understanding": "builds\\bench\\3b-knee.json",
+     "subject": "human knee",
+     "requested_subject": "human knee",
+     "systems": 3,
+     "parts": 12,
+     "part_names": [
+      "meniscus",
+      "patella",
+      "ligaments",
+      "articular cartilage",
+      "joint capsule",
+      "quadriceps",
+      "hamstrings",
+      "ankle flexors",
+      "femur",
+      "tibia",
+      "fibula",
+      "patella"
+     ],
+     "parented_parts": 0,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 6,
+     "dimensions": 0,
+     "assessment": {
+      "capability_coverage": "NOT_CHECKED",
+      "degraded": true,
+      "dimension_bounds": "NOT_CHECKED",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "NOT_CHECKED",
+      "knowledge_completeness": "FAIL",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "NOT_CHECKED",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "the motion of femur",
+      "the motion of tibia",
+      "the motion of femur",
+      "the motion of tibia",
+      "the motion of femur",
+      "the motion of tibia"
+     ],
+     "repair_attempts": 0,
+     "field_repairs": 0,
+     "document_repairs": 0,
+     "seconds_to_outline": 17.265563,
+     "seconds_total": 330.620092,
+     "tokens_total": 2383,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'human knee' vs head 'knee'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": true,
+       "detail": "all 6 present"
+      },
+      {
+       "name": "distinct_femur_and_tibia",
+       "pass": true,
+       "detail": "femur -> femur, tibia -> tibia"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_ligament_links_femur_tibia",
+       "pass": false,
+       "detail": "ligaments touches []; needs ['femur', 'tibia']"
+      },
+      {
+       "name": "motion_tibia_rotate",
+       "pass": false,
+       "detail": "['tibia'] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: []; declared unsupported: []"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: reference_integrity=PASS_AFTER_DROPPING_DATA, knowledge_completeness=FAIL; degraded"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "17 s against 30 s"
+      }
+     ],
+     "criteria_passed": 6,
+     "criteria_total": 10,
+     "failing": [
+      "relation_ligament_links_femur_tibia",
+      "motion_tibia_rotate",
+      "some_part_is_mounted_on_another",
+      "assessment_passes_every_dimension_without_degradation"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "7b",
+   "weights": "qwen2.5-7b-instruct-q4_k_m.gguf",
+   "licence": "Apache-2.0",
+   "load_seconds": 21.5,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "wall_seconds": 408.5,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-door.log",
+     "understanding": "builds\\bench\\7b-door.json",
+     "subject": "door",
+     "requested_subject": "simple door",
+     "systems": 2,
+     "parts": 5,
+     "part_names": [
+      "door frame",
+      "door panel itself",
+      "hinge pin",
+      "hinge leaf (left)",
+      "hinge leaf (right)"
+     ],
+     "parented_parts": 3,
+     "relationships": 5,
+     "behaviours": 0,
+     "cycle_stages": 3,
+     "dimensions": 3,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": true,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "FAIL",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "the motion of door_panel_itself",
+      "the motion of hinge_pin",
+      "the motion of hinge_leaf_left",
+      "the motion of hinge_leaf_right",
+      "the motion of door_panel",
+      "the motion of door_frame"
+     ],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "document_repairs": 0,
+     "seconds_to_outline": 35.443543,
+     "seconds_total": 408.257613,
+     "tokens_total": 1065,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'door' vs head 'door'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: handle"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_hinge_attached_to_frame",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "motion_leaf_rotate",
+       "pass": false,
+       "detail": "['door_frame', 'door_panel_itself', 'hinge_leaf_left', 'hinge_leaf_right'] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['door_panel_itself', 'hinge_leaf_left', 'hinge_leaf_right']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'revolve', 'thread']; declared unsupported: ['gear_teeth', 'revolve', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: reference_integrity=PASS_AFTER_DROPPING_DATA, knowledge_completeness=FAIL, capability_coverage=FAIL; degraded"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "35 s against 30 s"
+      }
+     ],
+     "criteria_passed": 4,
+     "criteria_total": 9,
+     "failing": [
+      "essential_parts_present",
+      "relation_hinge_attached_to_frame",
+      "motion_leaf_rotate",
+      "assessment_passes_every_dimension_without_degradation",
+      "outline_within_target"
+     ]
+    },
+    {
+     "id": "bicycle-drivetrain",
+     "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+     "wall_seconds": 651.4,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-bicycle-drivetrain.log",
+     "understanding": "builds\\bench\\7b-bicycle-drivetrain.json",
+     "subject": "bicycle drivetrain",
+     "requested_subject": "bicycle drivetrain",
+     "systems": 6,
+     "parts": 12,
+     "part_names": [
+      "chainring",
+      "crankarm",
+      "front derailleur",
+      "rear derailleur",
+      "links",
+      "sprocket",
+      "hanger",
+      "rim",
+      "hub",
+      "spokes",
+      "tire",
+      "rim tape"
+     ],
+     "parented_parts": 0,
+     "relationships": 9,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 5,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": true,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "FAIL",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "rear_derailleur attached_to rear_wheel",
+      "sprocket rotates_about rear_wheel",
+      "where chainring is mounted",
+      "where crankarm is mounted",
+      "where front derailleur is mounted",
+      "where rear derailleur is mounted",
+      "where links is mounted",
+      "where sprocket is mounted",
+      "where hanger is mounted",
+      "where rim is mounted",
+      "where hub is mounted",
+      "where spokes is mounted",
+      "where tire is mounted",
+      "where rim tape is mounted",
+      "how the parts nest in one another; none could be placed"
+     ],
+     "repair_attempts": 0,
+     "field_repairs": 0,
+     "document_repairs": 0,
+     "seconds_to_outline": 62.509733,
+     "seconds_total": 651.289571,
+     "tokens_total": 1992,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'bicycle drivetrain' vs head 'drivetrain'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: pedal, crank, chain, rear wheel"
+      },
+      {
+       "name": "distinct_chainring_and_sprocket",
+       "pass": true,
+       "detail": "chainring -> chainring, sprocket -> sprocket"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_chain_drives_sprocket",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_chain_links_chainring_sprocket",
+       "pass": false,
+       "detail": "chain: not a part"
+      },
+      {
+       "name": "motion_crank_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "motion_rear_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'revolve', 'thread']; declared unsupported: ['gear_teeth', 'revolve', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: reference_integrity=PASS_AFTER_DROPPING_DATA, hierarchy_integrity=FAIL, capability_coverage=FAIL; degraded"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "63 s against 30 s"
+      }
+     ],
+     "criteria_passed": 4,
+     "criteria_total": 12,
+     "failing": [
+      "essential_parts_present",
+      "relation_chain_drives_sprocket",
+      "relation_chain_links_chainring_sprocket",
+      "motion_crank_rotate",
+      "motion_rear_rotate",
+      "some_part_is_mounted_on_another",
+      "assessment_passes_every_dimension_without_degradation",
+      "outline_within_target"
+     ]
+    },
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "wall_seconds": 914.0,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-four-stroke-engine.log",
+     "understanding": "builds\\bench\\7b-four-stroke-engine.json",
+     "subject": "Single-cylinder four-stroke engine",
+     "requested_subject": "single-cylinder four-stroke engine",
+     "systems": 6,
+     "parts": 21,
+     "part_names": [
+      "Piston",
+      "Cylinder wall",
+      "Spark plug",
+      "Intake valve",
+      "Exhaust valve",
+      "Fuel tank",
+      "Fuel line",
+      "Carburetor",
+      "Fuel pump",
+      "Ignition coil",
+      "Spark plug wire",
+      "Battery",
+      "Exhaust pipe",
+      "Muffler",
+      "Water jacket",
+      "Radiator",
+      "Water pump",
+      "Intake Stroke",
+      "Compression Stroke",
+      "Power Stroke",
+      "Exhaust Stroke"
+     ],
+     "parented_parts": 0,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 0,
+     "assessment": {
+      "capability_coverage": "NOT_CHECKED",
+      "degraded": false,
+      "dimension_bounds": "NOT_CHECKED",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "NOT_CHECKED",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "NOT_CHECKED",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 0,
+     "field_repairs": 0,
+     "document_repairs": 0,
+     "seconds_to_outline": 80.676104,
+     "seconds_total": 913.817408,
+     "tokens_total": 2758,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Single-cylinder four-stroke engine' vs head 'engine'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: connecting rod, crankshaft"
+      },
+      {
+       "name": "distinct_intake_and_exhaust",
+       "pass": true,
+       "detail": "intake valve -> intake_valve, exhaust valve -> exhaust_valve"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_piston_slides_in_cylinder",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "relation_connecting_links_piston_crankshaft",
+       "pass": false,
+       "detail": "connecting rod: not a part"
+      },
+      {
+       "name": "motion_crankshaft_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "motion_piston_translate",
+       "pass": false,
+       "detail": "['piston'] have []"
+      },
+      {
+       "name": "motion_valve_open_close",
+       "pass": false,
+       "detail": "['intake_valve', 'exhaust_valve'] have []"
+      },
+      {
+       "name": "cycle_stages_present_in_order",
+       "pass": false,
+       "detail": "no cycle"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: []; declared unsupported: []"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": true,
+       "detail": "all PASS"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "81 s against 30 s"
+      }
+     ],
+     "criteria_passed": 5,
+     "criteria_total": 14,
+     "failing": [
+      "essential_parts_present",
+      "relation_piston_slides_in_cylinder",
+      "relation_connecting_links_piston_crankshaft",
+      "motion_crankshaft_rotate",
+      "motion_piston_translate",
+      "motion_valve_open_close",
+      "cycle_stages_present_in_order",
+      "some_part_is_mounted_on_another",
+      "outline_within_target"
+     ]
+    },
+    {
+     "id": "classroom",
+     "prompt": "Create a classroom for thirty children.",
+     "wall_seconds": 1255.8,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-classroom.log",
+     "understanding": "builds\\bench\\7b-classroom.json",
+     "subject": "Classroom",
+     "requested_subject": "classroom",
+     "systems": 6,
+     "parts": 16,
+     "part_names": [
+      "Desks",
+      "Chairs",
+      "Whiteboard",
+      "Markers",
+      "Eraser",
+      "Cabinets",
+      "Shelves",
+      "Ceiling Lights",
+      "Window Coverings",
+      "Projector",
+      "Screen",
+      "Computers",
+      "Laptop Charging Stations",
+      "Fire Extinguisher",
+      "First Aid Kit",
+      "Emergency Exit Signs"
+     ],
+     "parented_parts": 0,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 8,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": true,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "FAIL",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [
+      "desks attached_to seating",
+      "chairs attached_to seating",
+      "whiteboard_2 attached_to whiteboard",
+      "markers attached_to whiteboard",
+      "eraser attached_to whiteboard",
+      "cabinets attached_to storage",
+      "shelves attached_to storage",
+      "ceiling_lights attached_to lighting",
+      "window_coverings attached_to lighting",
+      "projector attached_to technology",
+      "screen attached_to technology",
+      "computers attached_to technology",
+      "laptop_charging_stations attached_to technology",
+      "fire_extinguisher attached_to safety",
+      "first_aid_kit attached_to safety",
+      "emergency_exit_signs attached_to safety",
+      "where Desks is mounted",
+      "where Chairs is mounted",
+      "where Whiteboard is mounted",
+      "where Markers is mounted",
+      "where Eraser is mounted",
+      "where Cabinets is mounted",
+      "where Shelves is mounted",
+      "where Ceiling Lights is mounted",
+      "where Window Coverings is mounted",
+      "where Projector is mounted",
+      "where Screen is mounted",
+      "where Computers is mounted",
+      "where Laptop Charging Stations is mounted",
+      "where Fire Extinguisher is mounted",
+      "where First Aid Kit is mounted",
+      "where Emergency Exit Signs is mounted",
+      "how the parts nest in one another; none could be placed"
+     ],
+     "repair_attempts": 1,
+     "field_repairs": 0,
+     "document_repairs": 1,
+     "seconds_to_outline": 402.791524,
+     "seconds_total": 1255.663551,
+     "tokens_total": 2837,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Classroom' vs head 'classroom'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: board, door, floor, wall"
+      },
+      {
+       "name": "distinct_desk_and_chair",
+       "pass": true,
+       "detail": "desk -> desks, chair -> chairs"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_door_attached_to_wall",
+       "pass": false,
+       "detail": "absent"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['gear_teeth', 'revolve', 'thread']; declared unsupported: ['gear_teeth', 'revolve', 'thread']"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": false,
+       "detail": "failing: reference_integrity=PASS_AFTER_DROPPING_DATA, hierarchy_integrity=FAIL, capability_coverage=FAIL; degraded"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "403 s against 30 s"
+      }
+     ],
+     "criteria_passed": 4,
+     "criteria_total": 9,
+     "failing": [
+      "essential_parts_present",
+      "relation_door_attached_to_wall",
+      "some_part_is_mounted_on_another",
+      "assessment_passes_every_dimension_without_degradation",
+      "outline_within_target"
+     ]
+    },
+    {
+     "id": "knee",
+     "prompt": "Show a human knee and how it bends.",
+     "wall_seconds": 1308.4,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-7b-knee.log",
+     "understanding": "builds\\bench\\7b-knee.json",
+     "subject": "knee",
+     "requested_subject": "human knee",
+     "systems": 1,
+     "parts": 6,
+     "part_names": [
+      "patella",
+      "tibia",
+      "femur",
+      "fibula",
+      "ligaments",
+      "menisci"
+     ],
+     "parented_parts": 0,
+     "relationships": 0,
+     "behaviours": 4,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "assessment": {
+      "capability_coverage": "NOT_CHECKED",
+      "degraded": false,
+      "dimension_bounds": "NOT_CHECKED",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "NOT_CHECKED",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "NOT_CHECKED",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 3,
+     "field_repairs": 1,
+     "document_repairs": 2,
+     "seconds_to_outline": 22.973803,
+     "seconds_total": 1308.267954,
+     "tokens_total": 2657,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'knee' vs head 'knee'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: meniscus, cartilage"
+      },
+      {
+       "name": "distinct_femur_and_tibia",
+       "pass": true,
+       "detail": "femur -> femur, tibia -> tibia"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_ligament_links_femur_tibia",
+       "pass": false,
+       "detail": "ligaments touches []; needs ['femur', 'tibia']"
+      },
+      {
+       "name": "motion_tibia_rotate",
+       "pass": true,
+       "detail": "['tibia'] have ['rotate']"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": false,
+       "detail": "parented: []"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: []; declared unsupported: []"
+      },
+      {
+       "name": "assessment_passes_every_dimension_without_degradation",
+       "pass": true,
+       "detail": "all PASS"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "23 s against 30 s"
+      }
+     ],
+     "criteria_passed": 7,
+     "criteria_total": 10,
+     "failing": [
+      "essential_parts_present",
+      "relation_ligament_links_femur_tibia",
+      "some_part_is_mounted_on_another"
+     ]
+    }
+   ]
+  }
+ ]
+}

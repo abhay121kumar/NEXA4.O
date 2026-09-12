@@ -1,0 +1,118 @@
+{
+ "schema": "nexa.local-model-bench.v2",
+ "written_utc": "2026-09-12T09:29:16Z",
+ "path": "nexa understand -> NexaApplication (outline v2, structure, behaviour, field-level repair) -> evaluate-outcome",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\PHYSICAL-DECOMPOSITION-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 3.2,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "wall_seconds": 163.2,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-door.log",
+     "transcript": "builds\\bench\\transcripts\\3b-door",
+     "transcript_calls": 5,
+     "understanding": "builds\\bench\\3b-door.json",
+     "subject": "Door",
+     "requested_subject": "simple door",
+     "systems": 3,
+     "parts": 4,
+     "part_names": [
+      "Hinge 1",
+      "Hinge 2",
+      "Door Frame",
+      "Door Body"
+     ],
+     "parented_parts": 3,
+     "relationships": 3,
+     "behaviours": 3,
+     "cycle_stages": 5,
+     "dimensions": 6,
+     "assessment": {
+      "capability_coverage": "FAIL",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "knowledge_completeness": "PASS",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "schema_integrity": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 0,
+     "field_repairs": 0,
+     "section_reasks": 0,
+     "seconds_to_outline": 11.88248,
+     "seconds_total": 162.97763,
+     "tokens_total": 1080,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'Door' vs head 'door'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: leaf|panel|door surface, handle"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_hinge_attached_to_frame",
+       "pass": true,
+       "detail": "present"
+      },
+      {
+       "name": "motion_leaf_rotate",
+       "pass": false,
+       "detail": "[] have []"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['hinge_1', 'hinge_2', 'door_frame']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "required beyond NEXA: ['revolve hinge_1 about door_frame', 'revolve hinge_2 about door_frame']; declared unsupported: ['revolve hinge_1 about door_frame', 'revolve hinge_2 about door_frame']"
+      },
+      {
+       "name": "every_pass_landed",
+       "pass": true,
+       "detail": "completed: ['behaviour', 'dimensions', 'hierarchy', 'outline', 'relationships']; needed: ['behaviour', 'hierarchy', 'outline', 'relationships']"
+      },
+      {
+       "name": "semantic_dimensions_pass_without_degradation",
+       "pass": true,
+       "detail": "all six PASS; capability_coverage=FAIL (informational)"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": true,
+       "detail": "12 s against 30 s"
+      }
+     ],
+     "criteria_passed": 8,
+     "criteria_total": 10,
+     "failing": [
+      "essential_parts_present",
+      "motion_leaf_rotate"
+     ]
+    }
+   ]
+  }
+ ]
+}

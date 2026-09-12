@@ -1,0 +1,597 @@
+{
+ "schema": "nexa.local-model-bench.v1",
+ "written_utc": "2026-09-09T16:26:29Z",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\PHYSICAL-DECOMPOSITION-FROZEN-v1.json",
+ "models": [
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 12.2,
+   "cases": [
+    {
+     "id": "door",
+     "prompt": "Create a simple door that opens using two hinges.",
+     "seconds": 197.8,
+     "completion_tokens": 1400,
+     "tokens_per_second": 7.08,
+     "schema_valid_json": false,
+     "error": "not JSON: Unterminated string starting at: line 222 column 13 (char 4901)",
+     "raw_head": "{\n  \"subject\": \"Door\",\n  \"purpose\": \"Open\",\n  \"parts\": [\n    {\n      \"id\": \"base\",\n      \"name\": \"Door Base\",\n      \"material\": \"Wood\",\n      \"shape\": \"box\"\n    },\n    {\n      \"id\": \"hinges\",\n      \"name\": \"Hinges\",\n      \"material\": \"Metal\",\n      \"shape\": \"cylinder\"\n    },\n    {\n      \"id\": \"handle\",\n      \"name\": \"Handle\",\n      \"material\": \"Metal\",\n      \"shape\": \"cylinder\"\n    },\n    {\n      "
+    },
+    {
+     "id": "bicycle-drivetrain",
+     "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+     "seconds": 205.2,
+     "completion_tokens": 1306,
+     "tokens_per_second": 6.36,
+     "schema_valid_json": true,
+     "parts_returned": 20,
+     "part_names": [
+      "Pedal",
+      "Crank",
+      "Crankarm",
+      "Chainring",
+      "Chain",
+      "Rearwheel",
+      "Sprocket",
+      "Drivechain",
+      "Pedalling",
+      "Torque",
+      "Angular Velocity",
+      "Torque on Chainring",
+      "Torque on Chain",
+      "Torque on Rearwheel",
+      "Angular Velocity of Chainring",
+      "Angular Velocity of Chain",
+      "Angular Velocity of Rearwheel",
+      "Cycle",
+      "Stages",
+      "Stages Order"
+     ],
+     "expected_found": [
+      "pedal",
+      "crank",
+      "chainring",
+      "chain",
+      "sprocket"
+     ],
+     "coverage": 0.83,
+     "supplied_beyond_the_prompt": 20,
+     "has_hierarchy": false,
+     "relationships": 10,
+     "behaviours": 9,
+     "cycle_stages": 4,
+     "dimensions": 0,
+     "uncertainties": 4,
+     "document": {
+      "subject": "Bicycle Drivetrain",
+      "purpose": "Transfers power from the pedals to the rear wheel",
+      "parts": [
+       {
+        "id": "pedal",
+        "name": "Pedal",
+        "material": "Metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "crank",
+        "name": "Crank",
+        "material": "Steel",
+        "shape": "rod"
+       },
+       {
+        "id": "crankarm",
+        "name": "Crankarm",
+        "material": "Steel",
+        "shape": "rod"
+       },
+       {
+        "id": "chainring",
+        "name": "Chainring",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "chain",
+        "name": "Chain",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "rearwheel",
+        "name": "Rearwheel",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "sprocket",
+        "name": "Sprocket",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "drivechain",
+        "name": "Drivechain",
+        "material": "Steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "pedalling",
+        "name": "Pedalling",
+        "material": "Muscle",
+        "shape": "unknown"
+       },
+       {
+        "id": "torque",
+        "name": "Torque",
+        "material": "Force",
+        "shape": "unknown"
+       },
+       {
+        "id": "angularvelocity",
+        "name": "Angular Velocity",
+        "material": "Speed",
+        "shape": "unknown"
+       },
+       {
+        "id": "torqueonchainring",
+        "name": "Torque on Chainring",
+        "material": "Force",
+        "shape": "unknown"
+       },
+       {
+        "id": "torqueonchain",
+        "name": "Torque on Chain",
+        "material": "Force",
+        "shape": "unknown"
+       },
+       {
+        "id": "torqueonrearwheel",
+        "name": "Torque on Rearwheel",
+        "material": "Force",
+        "shape": "unknown"
+       },
+       {
+        "id": "angularvelocityofchainring",
+        "name": "Angular Velocity of Chainring",
+        "material": "Speed",
+        "shape": "unknown"
+       },
+       {
+        "id": "angularvelocityofchain",
+        "name": "Angular Velocity of Chain",
+        "shape": "unknown"
+       },
+       {
+        "id": "angularvelocityofrearwheel",
+        "name": "Angular Velocity of Rearwheel",
+        "material": "Speed",
+        "shape": "unknown"
+       },
+       {
+        "id": "cycle",
+        "name": "Cycle",
+        "material": "Time",
+        "shape": "unknown"
+       },
+       {
+        "id": "stages",
+        "name": "Stages",
+        "material": "Time",
+        "shape": "unknown"
+       },
+       {
+        "id": "stagesorder",
+        "name": "Stages Order",
+        "material": "Order",
+        "shape": "unknown"
+       }
+      ],
+      "uncertainties": [
+       "material properties of some components",
+       "exact dimensions of some components",
+       "exact values of forces and velocities",
+       "exact timing of the cycle stages"
+      ],
+      "relationships": [
+       {
+        "from": "pedalling",
+        "to": "torque",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torqueonchainring",
+        "to": "angularvelocityofchainring",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torqueonchain",
+        "to": "angularvelocityofchain",
+        "type": "conducts_to"
+       },
+       {
+        "from": "torqueonrearwheel",
+        "to": "angularvelocityofrearwheel",
+        "type": "conducts_to"
+       },
+       {
+        "from": "angularvelocityofchainring",
+        "to": "chainring",
+        "type": "conducts_to"
+       },
+       {
+        "from": "angularvelocityofchain",
+        "to": "drivechain",
+        "type": "conducts_to"
+       },
+       {
+        "from": "angularvelocityofrearwheel",
+        "to": "rearwheel",
+        "type": "conducts_to"
+       },
+       {
+        "from": "chainring",
+        "to": "sprocket",
+        "type": "conducts_to"
+       },
+       {
+        "from": "sprocket",
+        "to": "drivechain",
+        "type": "conducts_to"
+       },
+       {
+        "from": "drivechain",
+        "to": "rearwheel",
+        "type": "conducts_to"
+       }
+      ],
+      "behaviours": [
+       {
+        "part": "pedal",
+        "kind": "rotate",
+        "axis": "x",
+        "amount": 1
+       },
+       {
+        "part": "crank",
+        "kind": "translate",
+        "axis": "y",
+        "amount": 1
+       },
+       {
+        "part": "crankarm",
+        "kind": "translate",
+        "axis": "y",
+        "amount": 1
+       },
+       {
+        "part": "chainring",
+        "kind": "translate",
+        "axis": "z",
+        "amount": 1
+       },
+       {
+        "part": "sprocket",
+        "kind": "translate",
+        "axis": "z",
+        "amount": 1
+       },
+       {
+        "part": "rearwheel",
+        "kind": "translate",
+        "axis": "z",
+        "amount": 1
+       },
+       {
+        "part": "pedalling",
+        "kind": "rotate",
+        "axis": "x",
+        "amount": 1
+       },
+       {
+        "part": "cycle",
+        "kind": "rotate",
+        "axis": "x",
+        "amount": 1
+       },
+       {
+        "part": "stagesorder",
+        "kind": "rotate",
+        "axis": "x",
+        "amount": 1
+       }
+      ],
+      "cycle": {
+       "name": "Cycle",
+       "stages": [
+        {
+         "name": "Pedalling",
+         "at_fraction": 0
+        },
+        {
+         "name": "Chainring Rotation",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Chain Rotation",
+         "at_fraction": 0.75
+        },
+        {
+         "name": "Rearwheel Rotation",
+         "at_fraction": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "four-stroke-engine",
+     "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+     "seconds": 235.9,
+     "completion_tokens": 1400,
+     "tokens_per_second": 5.93,
+     "schema_valid_json": false,
+     "error": "not JSON: Expecting value: line 48 column 11 (char 3890)",
+     "raw_head": "{\n  \"subject\": \"Single-Cylinder Four-Stroke Engine\",\n  \"purpose\": \"One Operating Cycle\",\n  \"parts\": [\n    {\"id\": \"cylinder\", \"name\": \"Cylinder\", \"material\": \"Cast Iron\", \"shape\": \"cylinder\"},\n    {\"id\": \"piston\", \"name\": \"Piston\", \"material\": \"Cast Iron\", \"shape\": \"cylinder\"},\n    {\"id\": \"crankshaft\", \"name\": \"Crankshaft\", \"material\": \"Steel\", \"shape\": \"cylinder\"},\n    {\"id\": \"connectingrod\", \"nam"
+    },
+    {
+     "id": "classroom",
+     "prompt": "Create a classroom for thirty children.",
+     "seconds": 107.2,
+     "completion_tokens": 741,
+     "tokens_per_second": 6.91,
+     "schema_valid_json": true,
+     "parts_returned": 13,
+     "part_names": [
+      "Entrance",
+      "Floor",
+      "Walls",
+      "Ceiling",
+      "Windows",
+      "Doors",
+      "Seating",
+      "Storage",
+      "Lighting",
+      "Blackboard",
+      "Artwork",
+      "Plants",
+      "Playground"
+     ],
+     "expected_found": [
+      "floor"
+     ],
+     "coverage": 0.14,
+     "supplied_beyond_the_prompt": 13,
+     "has_hierarchy": false,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 0,
+     "uncertainties": 3,
+     "document": {
+      "subject": "Classroom Design",
+      "purpose": "To create an educational environment suitable for thirty children.",
+      "parts": [
+       {
+        "id": "entrance",
+        "name": "Entrance",
+        "purpose": "To allow easy entry and exit for children and teachers.",
+        "shape": "cylinder"
+       },
+       {
+        "id": "floor",
+        "name": "Floor",
+        "purpose": "To provide a stable surface for walking and sitting.",
+        "material": "concrete",
+        "shape": "cylinder"
+       },
+       {
+        "id": "walls",
+        "name": "Walls",
+        "purpose": "To provide a boundary and support for the ceiling.",
+        "material": "wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "ceiling",
+        "name": "Ceiling",
+        "purpose": "To provide a stable surface for hanging decorations and lighting.",
+        "material": "plasterboard",
+        "shape": "cylinder"
+       },
+       {
+        "id": "windows",
+        "name": "Windows",
+        "purpose": "To allow natural light and ventilation.",
+        "material": "glass",
+        "shape": "cylinder"
+       },
+       {
+        "id": "doors",
+        "name": "Doors",
+        "purpose": "To allow entry and exit for children and teachers.",
+        "material": "steel",
+        "shape": "cylinder"
+       },
+       {
+        "id": "seating",
+        "name": "Seating",
+        "purpose": "To provide a place for children to sit and learn.",
+        "material": "wood",
+        "shape": "cylinder"
+       },
+       {
+        "id": "storage",
+        "name": "Storage",
+        "purpose": "To store books, supplies, and other educational materials.",
+        "material": "metal",
+        "shape": "cylinder"
+       },
+       {
+        "id": "lighting",
+        "name": "Lighting",
+        "purpose": "To provide adequate illumination for the classroom.",
+        "material": "fluorescent",
+        "shape": "cylinder"
+       },
+       {
+        "id": "blackboard",
+        "name": "Blackboard",
+        "purpose": "To serve as a writing surface for teachers.",
+        "material": "chalkboard",
+        "shape": "cylinder"
+       },
+       {
+        "id": "artwork",
+        "name": "Artwork",
+        "purpose": "To decorate the classroom and inspire creativity.",
+        "material": "canvas",
+        "shape": "cylinder"
+       },
+       {
+        "id": "plants",
+        "name": "Plants",
+        "purpose": "To provide a green space and improve air quality.",
+        "material": "soil",
+        "shape": "cylinder"
+       },
+       {
+        "id": "playground",
+        "name": "Playground",
+        "purpose": "To provide a space for outdoor activities and play.",
+        "material": "wood",
+        "shape": "cylinder"
+       }
+      ],
+      "uncertainties": [
+       "The specific dimensions of the classroom may vary based on local building codes and available space.",
+       "The exact type and number of windows may depend on the climate and local regulations.",
+       "The specific types of seating and storage may vary based on budget and space constraints."
+      ]
+     }
+    },
+    {
+     "id": "knee",
+     "prompt": "Show a human knee and how it bends.",
+     "seconds": 79.5,
+     "completion_tokens": 514,
+     "tokens_per_second": 6.47,
+     "schema_valid_json": true,
+     "parts_returned": 8,
+     "part_names": [
+      "Thigh Bone",
+      "Shin Bone",
+      "Outer Leg Bone",
+      "Kneecap",
+      "Connective Tissue",
+      "Articular Cartilage",
+      "Muscular System",
+      "Synovial Joint"
+     ],
+     "expected_found": [
+      "cartilage"
+     ],
+     "coverage": 0.17,
+     "supplied_beyond_the_prompt": 8,
+     "has_hierarchy": false,
+     "relationships": 0,
+     "behaviours": 0,
+     "cycle_stages": 5,
+     "dimensions": 0,
+     "uncertainties": 4,
+     "document": {
+      "subject": "Human Knee",
+      "purpose": "Bending",
+      "parts": [
+       {
+        "id": "femur",
+        "name": "Thigh Bone",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "tibia",
+        "name": "Shin Bone",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "fibula",
+        "name": "Outer Leg Bone",
+        "material": "Bone",
+        "shape": "cylinder"
+       },
+       {
+        "id": "patella",
+        "name": "Kneecap",
+        "material": "Cartilage",
+        "shape": "disc"
+       },
+       {
+        "id": "ligaments",
+        "name": "Connective Tissue",
+        "material": "Collagen",
+        "shape": "tube"
+       },
+       {
+        "id": "menisci",
+        "name": "Articular Cartilage",
+        "material": "Cartilage",
+        "shape": "cylinder"
+       },
+       {
+        "id": "muscles",
+        "name": "Muscular System",
+        "material": "Muscle Fibers",
+        "shape": "tube"
+       },
+       {
+        "id": "joint",
+        "name": "Synovial Joint",
+        "material": "Synovial Fluid",
+        "shape": "cylinder"
+       }
+      ],
+      "uncertainties": [
+       "The exact dimensions of the femur, tibia, and fibula can vary significantly among individuals.",
+       "The exact dimensions of the patella can vary, but it is typically about 2-3 cm in diameter.",
+       "The exact dimensions of the ligaments can vary, but they are typically about 1-2 cm in diameter.",
+       "The exact dimensions of the menisci can vary, but they are typically about 1-2 cm in diameter."
+      ],
+      "cycle": {
+       "name": "Bending",
+       "stages": [
+        {
+         "name": "Initial Position",
+         "at_fraction": 0
+        },
+        {
+         "name": "Flexion",
+         "at_fraction": 0.25
+        },
+        {
+         "name": "Mid-Flexion",
+         "at_fraction": 0.5
+        },
+        {
+         "name": "Full Flexion",
+         "at_fraction": 0.75
+        },
+        {
+         "name": "Initial Extension",
+         "at_fraction": 0.9
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "model": "7b",
+   "error": "server never became ready"
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "assessment": {
+  "capability_coverage": "FAIL",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "generation_status": "CONCEPT_ONLY",
+  "hierarchy_integrity": "PASS",
+  "knowledge_completeness": "PASS",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "schema_integrity": "PASS"
+ },
+ "behaviours": [],
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "diagnostics": [
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  },
+  {
+   "code": "UNSUPPORTED_CAPABILITY",
+   "detail": "building this needs 'attach', which NEXA cannot do yet",
+   "dimension": "capability_coverage",
+   "repairable": false,
+   "where": "attach"
+  }
+ ],
+ "dimensions": [
+  {
+   "measure": "length",
+   "part": "foundation",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "foundation",
+   "provenance": "estimated",
+   "si": 5.0,
+   "unit": "m",
+   "value": 5.0
+  },
+  {
+   "measure": "height",
+   "part": "first_floor",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "height",
+   "part": "ground_floor",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "width",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 2.0,
+   "unit": "m",
+   "value": 2.0
+  },
+  {
+   "measure": "length",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 6.0,
+   "unit": "m",
+   "value": 6.0
+  },
+  {
+   "measure": "width",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 4.0,
+   "unit": "m",
+   "value": 4.0
+  },
+  {
+   "measure": "height",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 1.5,
+   "unit": "m",
+   "value": 1.5
+  },
+  {
+   "measure": "length",
+   "part": "pipes",
+   "provenance": "unknown",
+   "si": 20.0,
+   "unit": "m",
+   "value": 20.0
+  },
+  {
+   "measure": "width",
+   "part": "pipes",
+   "provenance": "unknown",
+   "si": 0.5,
+   "unit": "m",
+   "value": 0.5
+  },
+  {
+   "measure": "height",
+   "part": "pipes",
+   "provenance": "unknown",
+   "si": 2.0,
+   "unit": "m",
+   "value": 2.0
+  }
+ ],
+ "field_repairs": 2,
+ "knowledge_claims": 0,
+ "knowledge_source": "none",
+ "model_identity": {
+  "licence": "Qwen Research (non-commercial)",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 2104932768,
+  "weights_file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:ff6f624bf32dc91f"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Asking again for subject: 1 problem (attempt 1 of 2)",
+  "small two-storey family home: 3 systems",
+  "Asking again for parts: 2 problems (attempt 1 of 2)",
+  "9 parts in 3 systems",
+  "Working out how the parts nest",
+  "Working out how the parts connect",
+  "7 parts mounted on others, 13 connections",
+  "Estimating sizes and materials",
+  "12 estimated sizes",
+  "Assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, knowledge_completeness PASS, relationship_consistency PASS, dimension_bounds PASS, capability_coverage FAIL, generation CONCEPT_ONLY"
+ ],
+ "original_diagnostics": [],
+ "parts": [
+  {
+   "count": 1,
+   "id": "foundation",
+   "material": "concrete",
+   "name": "foundation",
+   "parent": "",
+   "provenance": "model_inferred",
+   "shape": "profile",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "walls",
+   "material": "wood",
+   "name": "walls",
+   "parent": "foundation",
+   "provenance": "model_inferred",
+   "shape": "profile",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "roof",
+   "material": "steel",
+   "name": "roof",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "shape": "profile",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "plumbing_fixtures",
+   "material": "",
+   "name": "plumbing fixtures",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "shape": "unknown",
+   "source": "",
+   "system": "plumbing"
+  },
+  {
+   "count": 1,
+   "id": "pipes",
+   "material": "plastic",
+   "name": "pipes",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "shape": "unknown",
+   "source": "",
+   "system": "plumbing"
+  },
+  {
+   "count": 1,
+   "id": "electrical_outlets",
+   "material": "metal",
+   "name": "electrical outlets",
+   "parent": "",
+   "provenance": "model_inferred",
+   "shape": "unknown",
+   "source": "",
+   "system": "electrical"
+  },
+  {
+   "count": 1,
+   "id": "wiring",
+   "material": "",
+   "name": "wiring",
+   "parent": "electrical_outlets",
+   "provenance": "model_inferred",
+   "shape": "unknown",
+   "source": "",
+   "system": "electrical"
+  },
+  {
+   "count": 1,
+   "id": "first_floor",
+   "material": "",
+   "name": "first floor",
+   "parent": "foundation",
+   "provenance": "user_stated",
+   "shape": "profile",
+   "source": "the request",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "ground_floor",
+   "material": "",
+   "name": "ground floor",
+   "parent": "foundation",
+   "provenance": "user_stated",
+   "shape": "profile",
+   "source": "the request",
+   "system": "structural"
+  }
+ ],
+ "purpose": "",
+ "relationships": [
+  {
+   "axis": "none",
+   "from": "foundation",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "walls",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "walls",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "walls",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "roof",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "plumbing_fixtures",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "pipes",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "wiring",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "ground_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "plumbing_fixtures",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "ground_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "pipes",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "ground_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "wiring",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "electrical_outlets",
+   "type": "attached_to"
+  }
+ ],
+ "removed_information": [],
+ "repair_attempts": 2,
+ "requested_subject": "small two-storey family home",
+ "required_capabilities": [
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach"
+ ],
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 11.793142,
+ "seconds_to_outline": 42.9214,
+ "seconds_total": 192.415969,
+ "section_reasks": 0,
+ "source_prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+ "states": [],
+ "subject": "small two-storey family home",
+ "systems": [
+  {
+   "id": "structural",
+   "name": "Structural",
+   "purpose": ""
+  },
+  {
+   "id": "plumbing",
+   "name": "Plumbing",
+   "purpose": ""
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 1439,
+ "uncertainties": [
+  "electrical_outlets"
+ ],
+ "unsupported_capabilities": [
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach",
+  "attach"
+ ]
+}

@@ -41,6 +41,7 @@ private:
 	void StepCapture(float DeltaSeconds);
 	void StepUiShot(float DeltaSeconds);
 	void StepCameraTest(float DeltaSeconds);
+	void StepUnderstandTest(float DeltaSeconds);
 	void WriteCameraTest();
 	void EnsureEnvironment();
 	void PlaceGround(const FBox& BoundsCm);
@@ -56,6 +57,10 @@ private:
 	bool GroundPlaced = false;
 	float FramingClock = 0.f;
 	FString CameraTestPath;
+	FString UnderstandingToLoad, UnderstandTestDir, UnderstandReply;
+	bool bUnderstandTest = false, bUnderstandAccepted = false;
+	int32 UnderstandStage = 0;
+	float UnderstandSeconds = 0.f, UnderstandLandedAt = 0.f;
 	bool bCameraTest = false, CameraTestDone = false;
 	float CameraTestSeconds = 0.f;
 	TArray<FString> CameraTestLines;

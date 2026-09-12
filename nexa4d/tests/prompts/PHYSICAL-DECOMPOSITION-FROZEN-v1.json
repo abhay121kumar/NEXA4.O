@@ -1,0 +1,234 @@
+{
+  "schema": "nexa.physical-decomposition-prompts.v1",
+  "written_utc": "2026-09-09T16:00:00Z",
+  "note": "Frozen before any model was benchmarked against them. The point of these five is that four of them name almost none of their own parts: 'a single-cylinder four-stroke engine' names zero. Any part that comes back is therefore knowledge the model supplied, which is exactly the capability NEXA does not have and the reason a model is being introduced at all. The `expects` lists are for scoring only and are never shown to the model - sending them would turn the test into the same trick the old breadth proof played, where the sentence carried the knowledge and the pipeline took the credit.",
+  "cases": [
+    {
+      "id": "door",
+      "prompt": "Create a simple door that opens using two hinges.",
+      "names_its_own_parts": [
+        "door",
+        "hinges"
+      ],
+      "expects": {
+        "parts": [
+          "leaf|panel|door surface",
+          "frame",
+          "hinge",
+          "handle"
+        ],
+        "behaviour": "the leaf swings about the hinge axis",
+        "must_not_be_flat": true,
+        "subject_head": "door",
+        "hierarchy": true,
+        "unsupported_stay_unsupported": true,
+        "distinct": [],
+        "relations": [
+          {
+            "from": "hinge",
+            "type": "attached_to",
+            "to": "frame|leaf"
+          }
+        ],
+        "motions": [
+          {
+            "part": "leaf|panel|door surface",
+            "kind": "rotate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bicycle-drivetrain",
+      "prompt": "Build a bicycle drivetrain and show how pedalling turns the rear wheel.",
+      "names_its_own_parts": [
+        "drivetrain",
+        "rear wheel"
+      ],
+      "expects": {
+        "parts": [
+          "pedal",
+          "crank",
+          "chainring",
+          "chain",
+          "sprocket",
+          "rear wheel"
+        ],
+        "behaviour": "the crank drives the chainring, the chain drives the sprocket, the wheel turns",
+        "must_not_be_flat": true,
+        "subject_head": "drivetrain",
+        "hierarchy": true,
+        "unsupported_stay_unsupported": true,
+        "distinct": [
+          [
+            "chainring",
+            "sprocket"
+          ]
+        ],
+        "relations": [
+          {
+            "from": "chain",
+            "type": "drives",
+            "to": "sprocket"
+          },
+          {
+            "links": "chain",
+            "with": [
+              "chainring",
+              "sprocket"
+            ]
+          }
+        ],
+        "motions": [
+          {
+            "part": "crank",
+            "kind": "rotate"
+          },
+          {
+            "part": "rear wheel|wheel",
+            "kind": "rotate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "four-stroke-engine",
+      "prompt": "Create a single-cylinder four-stroke engine and show one operating cycle.",
+      "names_its_own_parts": [],
+      "expects": {
+        "parts": [
+          "cylinder",
+          "piston",
+          "connecting rod",
+          "crankshaft",
+          "intake valve",
+          "exhaust valve",
+          "spark plug"
+        ],
+        "cycle": [
+          "intake",
+          "compression",
+          "power|combustion",
+          "exhaust"
+        ],
+        "behaviour": "the piston reciprocates, the crankshaft rotates, the valves open and close in time",
+        "must_not_be_flat": true,
+        "subject_head": "engine",
+        "hierarchy": true,
+        "unsupported_stay_unsupported": true,
+        "distinct": [
+          [
+            "intake valve",
+            "exhaust valve"
+          ]
+        ],
+        "relations": [
+          {
+            "from": "piston",
+            "type": "slides_in",
+            "to": "cylinder"
+          },
+          {
+            "links": "connecting rod",
+            "with": [
+              "piston",
+              "crankshaft"
+            ]
+          }
+        ],
+        "motions": [
+          {
+            "part": "crankshaft",
+            "kind": "rotate"
+          },
+          {
+            "part": "piston",
+            "kind": "translate"
+          },
+          {
+            "part": "valve",
+            "kind": "open_close"
+          }
+        ]
+      }
+    },
+    {
+      "id": "classroom",
+      "prompt": "Create a classroom for thirty children.",
+      "names_its_own_parts": [],
+      "expects": {
+        "parts": [
+          "desk",
+          "chair",
+          "board|whiteboard",
+          "door",
+          "window",
+          "floor",
+          "wall"
+        ],
+        "behaviour": "none required",
+        "must_not_be_flat": true,
+        "subject_head": "classroom",
+        "hierarchy": true,
+        "unsupported_stay_unsupported": true,
+        "distinct": [
+          [
+            "desk",
+            "chair"
+          ]
+        ],
+        "relations": [
+          {
+            "from": "door|window",
+            "type": "attached_to",
+            "to": "wall"
+          }
+        ],
+        "motions": []
+      }
+    },
+    {
+      "id": "knee",
+      "prompt": "Show a human knee and how it bends.",
+      "names_its_own_parts": [],
+      "expects": {
+        "parts": [
+          "femur",
+          "tibia",
+          "patella",
+          "ligament",
+          "meniscus",
+          "cartilage"
+        ],
+        "behaviour": "the tibia rotates about the joint relative to the femur",
+        "must_not_be_flat": true,
+        "subject_head": "knee",
+        "hierarchy": true,
+        "unsupported_stay_unsupported": true,
+        "distinct": [
+          [
+            "femur",
+            "tibia"
+          ]
+        ],
+        "relations": [
+          {
+            "links": "ligament",
+            "with": [
+              "femur",
+              "tibia"
+            ]
+          }
+        ],
+        "motions": [
+          {
+            "part": "tibia",
+            "kind": "rotate"
+          }
+        ]
+      }
+    }
+  ],
+  "expects_revised_utc": "2026-09-10T16:30:00Z",
+  "expects_note": "Revised after the owner's review of the first packaged engine result: counts proved nothing. Each case now names the head noun the subject must keep, the parts that must be distinct, the relationships and motions that must hold, the cycle in order, and that some nesting must exist. Evaluation-only, read by tools/validation/evaluate-outcome.py; never part of any model prompt. 2026-09-11: vocabulary corrections from the failure matrix - a door's leaf may be called a panel or surface, a board a whiteboard; attachment is symmetric; irregular plurals (menisci) are tolerated. Expectations were not loosened on parts, relations, motions, order or nesting."
+}

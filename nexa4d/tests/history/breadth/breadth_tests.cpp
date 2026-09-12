@@ -19,7 +19,7 @@
 #include <vector>
 
 #include "nexa/behaviour/states.hpp"
-#include "nexa/creation/generic_provider.hpp"
+#include "nexa/creation/placeholder_provider.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/interaction/modification.hpp"
 #include "nexa/intent/compiler.hpp"
@@ -97,8 +97,14 @@ int main(int argc, char** argv) {
     row["explanation"] = intent.explanation();
 
     // ---- plan, through a registry that is told nothing about the subject
+    //
+    // Read this carefully before believing any number below. This registry is built here, in the test. It is NOT
+    // the registry the product builds: the application and the CLI both register standardTemplates(), which holds
+    // one hand-written Stool. So what follows measures that the pipeline carries a subject and its named parts
+    // without knowing what they are - and nothing whatever about what the product can make. Asked for any of these
+    // eight, the shipped application refuses.
     nexa::planning::CapabilityRegistry registry;
-    registry.add(std::make_shared<nexa::creation::GenericAssemblyProvider>());
+    registry.add(std::make_shared<nexa::creation::PlaceholderAssemblyProvider>());
     auto planned = registry.createPlan(intent);
     row["plan_ok"] = planned.ok;
     row["plan_error"] = planned.error_code;

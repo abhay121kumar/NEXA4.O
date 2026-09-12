@@ -137,6 +137,67 @@ $gates['a_person_can_take_hold_of_the_world_and_turn_it'] = [ordered]@{
   verdict = if ($cam -and $cam.verdict -eq 'PASS') { 'PASS' } else { 'FAIL' }
 }
 
+# ---- an unseen thing is understood by the product itself, with no template
+# The packaged application types the frozen engine sentence into its own Say(), starts the local model, assesses the
+# answer, saves it, and writes this report. It passes only when the answer is right: the subject is the engine asked for,
+# the frozen evaluator finds the essential parts, distinct valves, the right relationships, motions and cycle, some
+# nesting exists, every assessment dimension is PASS without degradation, and the outline arrived inside 30 s. Counts
+# alone once passed this gate with a wrong answer; they no longer can. This is the Phase 5 evidence; geometry is not.
+$und = ReadJson (Join-Path $Root 'builds/ue/understand-test/understand-report.json')
+$understanding = ReadJson (Join-Path $Root 'builds/ue/understand-test/engine-understanding.json')
+$subjectOk = $und -and $und.subject -match '(?i)engine'
+$parentedParts = if ($understanding) { @($understanding.parts | Where-Object { $_.parent }).Count } else { 0 }
+$hierarchyOk = $parentedParts -gt 0
+$outlineTargetOk = $und -and [double]$und.seconds_to_outline -le 30.0
+# the application's own assessment: seven independent dimensions, each PASS outright, and nothing dropped on the way
+$dims = @('schema_integrity','reference_integrity','hierarchy_integrity','structural_self_consistency','requested_content_coverage','relationship_consistency','dimension_bounds','external_knowledge_coverage','physical_system_completeness','capability_coverage')
+$assessmentOk = $false; $assessmentText = 'no assessment in the report'
+if ($und -and $und.assessment) {
+  $bad = @($dims | Where-Object { $und.assessment.$_ -ne 'PASS' } | ForEach-Object { "$_=$($und.assessment.$_)" })
+  $assessmentOk = ($bad.Count -eq 0) -and ($und.degraded -eq $false)
+  $assessmentText = if ($bad.Count -eq 0) { 'all seven PASS' } else { $bad -join ', ' }
+  if ($und.degraded) { $assessmentText += '; degraded' }
+}
+# the frozen outcome evaluator: correct subject, essential parts, distinct valves, relationships, motions, cycle order, nesting
+$evalReport = Join-Path $Root 'builds/ue/understand-test/outcome-evaluation.json'
+$evalOk = $false; $evalText = 'the evaluator did not run'
+if ($understanding) {
+  $py = Get-Command python -ErrorAction SilentlyContinue
+  if ($py) {
+    & python (Join-Path $Root 'tools\validation\evaluate-outcome.py') (Join-Path $Root 'builds/ue/understand-test/engine-understanding.json') --case four-stroke-engine --out $evalReport 2>&1 | Out-Null
+    $ev = ReadJson $evalReport
+    if ($ev) { $evalOk = $ev.all_pass -eq $true; $evalText = "$($ev.passed)/$($ev.total) criteria; failing: " + ((@($ev.criteria | Where-Object { -not $_.pass } | ForEach-Object { $_.name })) -join ', ') }
+  } else { $evalText = 'python is not available to run the evaluator' }
+}
+$undOk = $und -and $und.ok -eq $true -and $und.template_used -eq $false -and $subjectOk -and $hierarchyOk -and $outlineTargetOk -and $assessmentOk -and $evalOk
+$gates['an_unseen_thing_is_understood_without_a_template'] = [ordered]@{
+  question = 'Given a sentence no template knows, does the installed application itself work out what the thing is made of, check it, and show it honestly as a concept?'
+  evidence = 'builds/ue/understand-test/understand-report.json, engine-understanding.json, outcome-evaluation.json (tools/validation/evaluate-outcome.py against tests/prompts/PHYSICAL-DECOMPOSITION-FROZEN-v1.json); -NexaUnderstandTest in the packaged application'
+  detail = if ($und) { "subject '$($und.subject)' (engine=$subjectOk): $($und.parts) parts in $($und.systems) systems, parented parts=$parentedParts, $($und.relationships) relations, $($und.cycle_stages)-stage cycle; assessment: $assessmentText; evaluator: $evalText; repairs $($und.repair_attempts), outline $($und.seconds_to_outline)s (target 30), total $($und.seconds_total)s, template_used=$($und.template_used)" } else { 'the understand test has not been run' }
+  verdict = if ($undOk) { 'PASS' } else { 'FAIL' }
+}
+
+# ---- the saved understanding comes back after a restart, with no model and no fixture standing in for it
+$restartLog = Join-Path $Root 'builds/logs/understand-restart.log'
+$restartText = if (Test-Path -LiteralPath $restartLog) { Get-Content -LiteralPath $restartLog -Raw } else { '' }
+$broughtBack = [regex]::Match($restartText, 'NexaUnderstandingLoaded: Brought back: ([^\r\n]+)')
+# Either nothing was built (actors=0, the pre-geometry behaviour) or the saved understanding was rebuilt: the build line
+# names the planned count, the last frame shows actors, and no fixture provider is mentioned anywhere in the log.
+$plannedMatch = [regex]::Match($restartText, 'NexaBuild: (\d+) planned entities from the understanding')
+$lastFrame = [regex]::Matches($restartText, 'NexaFrame: [^\r\n]*actors=(\d+)') | Select-Object -Last 1
+$lastActors = if ($lastFrame) { [int]$lastFrame.Groups[1].Value } else { -1 }
+$noFixture = $restartText -notmatch 'fixture|placeholder_provider|PlaceholderProvider'
+$emptyWorld = (-not $plannedMatch.Success -and $lastActors -eq 0) -or ($plannedMatch.Success -and $lastActors -gt 0 -and $lastActors -le [int]$plannedMatch.Groups[1].Value -and $noFixture)
+$restartShots = @(Get-ChildItem -LiteralPath (Join-Path $Root 'builds/ue/understand-restart') -Filter *.png -ErrorAction SilentlyContinue)
+# the log is the evidence; the screenshots are a visual aid and need an unlocked screen, which an unattended run may not have
+$restartOk = $broughtBack.Success -and $emptyWorld
+$gates['a_saved_understanding_comes_back_after_restart'] = [ordered]@{
+  question = 'After the application is closed and started again, does the understanding it saved come back as the same concept, without a model running and without a fixture pretending to be it?'
+  evidence = 'builds/logs/understand-restart.log, builds/ue/understand-restart/*.png; -NexaUnderstanding= with -NexaUiShot= in the packaged application'
+  detail = if ($broughtBack.Success) { "brought back: $($broughtBack.Groups[1].Value.Trim()); planned=$(if ($plannedMatch.Success) { $plannedMatch.Groups[1].Value } else { 'none' }) last actors=$lastActors no fixture=$noFixture -> world state ok: $emptyWorld; screenshots: $($restartShots.Count)" } else { 'the restart half has not been run' }
+  verdict = if ($restartOk) { 'PASS' } else { 'FAIL' }
+}
+
 # ---- the one-way dependency contract holds
 $depOut = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root 'tools\validation\check-dependencies.ps1') 2>&1 | Out-String
 $depOk = $depOut -match 'violations=0'

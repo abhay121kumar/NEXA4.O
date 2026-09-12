@@ -1,0 +1,76 @@
+{
+    "schema":  "nexa.product-gates.v1",
+    "run_utc":  "2026-09-10T17:59:49.9769427Z",
+    "note":  "A product gate asks what a person would get. A framework test passing is not a phase passing.",
+    "gates":  {
+                  "phase4_the_sentence_is_understood_and_what_is_not_understood_is_named":  {
+                                                                                                "question":  "Does an ordinary sentence become a described intent, with unknown words named rather than swallowed?",
+                                                                                                "evidence":  "builds/windows-x64/release/results/unit-interpreter.json",
+                                                                                                "detail":  "checks 33/33, controls red 5/5",
+                                                                                                "verdict":  "PASS"
+                                                                                            },
+                  "phase5_6_a_thing_with_real_parts_appears_and_refines":  {
+                                                                               "question":  "Do the numbers in the sentence become named parts, rules between them, and an assembly in time?",
+                                                                               "evidence":  "unit-templates.json, unit-creation.json",
+                                                                               "detail":  "templates: checks 28/28, controls red 4/4; synthesis: checks 18/18, controls red 2/2",
+                                                                               "verdict":  "PASS"
+                                                                           },
+                  "phase7_it_changes_when_a_person_says_so_and_says_what_else_changed":  {
+                                                                                             "question":  "Do ordinary sentences change the thing, name the consequences, answer questions, and refuse plainly?",
+                                                                                             "evidence":  "builds/windows-x64/release/results/unit-conversation.json",
+                                                                                             "detail":  "checks 41/41, controls red 8/8",
+                                                                                             "verdict":  "PASS"
+                                                                                         },
+                  "phase9_sentences_it_has_never_seen":  {
+                                                             "question":  "On sentences written after the code was frozen, whose expected answers are never shown to the pipeline, does it make the right thing or refuse by name?",
+                                                             "evidence":  "tests/prompts/ACCEPTANCE-PROMPTS-v1.json, results/acceptance-report.json",
+                                                             "detail":  "supported 6/6 made right, 6/6 changed right; unsupported refused by name 3/3; wrong 0; checks 3/3, controls red /1",
+                                                             "verdict":  "PASS"
+                                                         },
+                  "phase10_a_person_types_a_sentence_and_watches_the_thing_appear_and_change":  {
+                                                                                                    "question":  "In the running application, does a typed sentence make the thing, and another sentence change it, with the interface showing what happened?",
+                                                                                                    "evidence":  "builds/ue/spoken-stool-2/{t0,tEnd,after,ui}.png, in-engine automation log",
+                                                                                                    "detail":  "in-engine checks: 0 passed, 0 failed; spoken run: made and changed = True, timeline 6.000 s, own surface material = True",
+                                                                                                    "verdict":  "FAIL"
+                                                                                                },
+                  "phase11_it_can_be_installed_run_killed_and_started_again":  {
+                                                                                   "question":  "Is there a package a person can install and run without the engine, and does killing it cost no more than the last few seconds of work?",
+                                                                                   "evidence":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\windows-x64\\distribution\\NexaStudio-0.16.0, PHASE11-CRASH-RECOVERY-*.json",
+                                                                                   "detail":  "package 56 files 970 MB, signed=False; executable present=True; installer, uninstaller and manifest present=True; own surface material in the package=True; kill and recover verdict=PASS (parts 6 -\u003e 6, processes killed 2, survivors 0)",
+                                                                                   "verdict":  "PASS"
+                                                                               },
+                  "the_same_thing_works_without_a_window":  {
+                                                                "question":  "Does the command line make, show, change, answer and refuse the same way the application does?",
+                                                                "evidence":  "docs/results/CLI-CHECK-*.json, tools/validation/cli-check.ps1",
+                                                                "detail":  "13/13 checks, verdict PASS",
+                                                                "verdict":  "PASS"
+                                                            },
+                  "a_person_can_take_hold_of_the_world_and_turn_it":  {
+                                                                          "question":  "Can a person grab the world and look at it from any angle, while the interface still takes its own input?",
+                                                                          "evidence":  "docs/results/CAMERA-ACCEPTANCE.json, driven through Slate by -NexaCameraTest",
+                                                                          "detail":  "10/10: control_a_synthetic_click_reaches_the_interface=pass; plain_drag_orbits_with_no_tool_chosen=pass; orbit_horizontal=pass; orbit_360_continuous=pass; orbit_vertical=pass; tilt_passes_over_the_top_with_no_limit=pass; zoom_wheel=pass; interface_keeps_its_own_input=pass; pan_is_independent_of_orbit=pass; orbit_after_selecting=pass",
+                                                                          "verdict":  "PASS"
+                                                                      },
+                  "an_unseen_thing_is_understood_without_a_template":  {
+                                                                           "question":  "Given a sentence no template knows, does the installed application itself work out what the thing is made of, check it, and show it honestly as a concept?",
+                                                                           "evidence":  "builds/ue/understand-test/understand-report.json, engine-understanding.json, outcome-evaluation.json (tools/validation/evaluate-outcome.py against tests/prompts/PHYSICAL-DECOMPOSITION-FROZEN-v1.json); -NexaUnderstandTest in the packaged application",
+                                                                           "detail":  "subject \u0027Operating cycle\u0027 (engine=False): 9 parts in 7 systems, parented parts=0, 7 relations, 5-stage cycle; assessment: no assessment in the report; evaluator: 5/14 criteria; failing: subject_names_the_requested_thing, essential_parts_present, distinct_intake_and_exhaust, no_system_is_listed_as_a_part, relation_connecting_links_piston_crankshaft, motion_valve_open_close, some_part_is_mounted_on_another, assessment_passes_every_dimension_without_degradation, outline_within_target; repairs 1, outline 202.2s (target 30), total 799.3s, template_used=False",
+                                                                           "verdict":  "FAIL"
+                                                                       },
+                  "a_saved_understanding_comes_back_after_restart":  {
+                                                                         "question":  "After the application is closed and started again, does the understanding it saved come back as the same concept, without a model running and without a fixture pretending to be it?",
+                                                                         "evidence":  "builds/logs/understand-restart.log, builds/ue/understand-restart/*.png; -NexaUnderstanding= with -NexaUiShot= in the packaged application",
+                                                                         "detail":  "brought back: Operating cycle, 9 parts, verdict physically_plausible.; world actors=0: True; screenshots: 6",
+                                                                         "verdict":  "PASS"
+                                                                     },
+                  "the_libraries_still_depend_only_one_way":  {
+                                                                  "question":  "Does every library still include only what it is allowed to include?",
+                                                                  "evidence":  "tools/validation/check-dependencies.ps1",
+                                                                  "detail":  "dependency check: files=96 violations=0",
+                                                                  "verdict":  "PASS"
+                                                              }
+              },
+    "passed":  9,
+    "failed":  2,
+    "verdict":  "FAILED: phase10_a_person_types_a_sentence_and_watches_the_thing_appear_and_change, an_unseen_thing_is_understood_without_a_template"
+}
