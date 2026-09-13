@@ -83,8 +83,8 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::knowledge::
   for (const auto& p : g.parts) { cp.names[p.id] = p.name; if (!p.material.empty()) cp.materials[p.id] = p.material; }
 
   // ---- levels, lowest first
-  std::vector<const PhysicalPart*> levelParts;
-  for (const auto& p : g.parts) if (p.role == PartRole::Level) levelParts.push_back(&p);
+  std::vector<const PhysicalPart*> levelParts;   // by role, or by a storey name in a file saved before the derivation existed
+  for (const auto& p : g.parts) if (p.role == PartRole::Level || derive_detail::isStoreyByName(p)) levelParts.push_back(&p);
   if (levelParts.empty()) {
     cp.limitations.push_back("no part has the role 'level', so no storeyed envelope can be raised from this understanding");
     return cp;
@@ -127,34 +127,58 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::knowledge::
   }
   if (defaultHeight) cp.assumptions.push_back("storey height " + std::to_string(d.storey_height_m).substr(0, 3) + " m where the understanding stated none");
 
-  // ---- the foundation and the roof: found by relations, never by name
-  std::string foundation, roof;
-  for (const auto& p : g.parts) {
-    if (p.role == PartRole::Level || p.role == PartRole::Opening || p.role == PartRole::Circulation) continue;
-    const bool supportsSomething = !targetsOf(g, p.id, RelationType::Supports).empty();
-    const bool supportedByNothing = sourcesOf(g, p.id, RelationType::Supports).empty();
-    const bool belowLowest = related(g, p.id, RelationType::Below, ordered.front()->id) || related(g, ordered.front()->id, RelationType::Above, p.id);
-    // the bottom of a supports chain is the foundation whatever role the model managed to give it ('unknown' is not a contradiction)
-    const bool couldBeStructure = p.role == PartRole::StructuralElement || p.role == PartRole::Unknown;
-    if (foundation.empty() && ((supportsSomething && supportedByNothing && couldBeStructure) || belowLowest)) foundation = p.id;
+  // ---- the foundation and the roof: by relations first, then by the construction words in the names. The owner's run
+  //      of 22:47 had "foundation" with no relations and floor joists at the bottom of the supports chain; relations
+  //      alone made the joists the foundation. Words like foundation, footing, roof, truss are construction vocabulary,
+  //      not a category, and which rule decided is written into the assumptions.
+  auto isStructureLike = [&](const PhysicalPart& p) { return p.role == PartRole::StructuralElement || p.role == PartRole::Unknown; };
+  auto notEnvelopeRole = [&](const PhysicalPart& p) { return p.role == PartRole::Level || p.role == PartRole::Opening || p.role == PartRole::Circulation; };
+  std::string foundation, roof, how;
+  for (const auto& p : g.parts) {   // 1. what is below the lowest storey
+    if (notEnvelopeRole(p)) continue;
+    if (related(g, p.id, RelationType::Below, ordered.front()->id) || related(g, ordered.front()->id, RelationType::Above, p.id)) { foundation = p.id; how = "below the lowest storey"; break; }
   }
-  for (const auto& p : g.parts) {
+  if (foundation.empty()) for (const auto& p : g.parts) {   // 2. named as one
+    if (notEnvelopeRole(p) || !isStructureLike(p)) continue;
+    if (hasWord(p, {"foundation", "foundations", "footing", "footings", "plinth"})) { foundation = p.id; how = "named as the foundation"; break; }
+  }
+  if (foundation.empty()) for (const auto& p : g.parts) {   // 3. the bottom of a supports chain that carries a storey
+    if (notEnvelopeRole(p) || !isStructureLike(p)) continue;
+    bool carriesAStorey = false; for (const auto& t : targetsOf(g, p.id, RelationType::Supports)) if (levelIds.count(t)) carriesAStorey = true;
+    if (carriesAStorey && sourcesOf(g, p.id, RelationType::Supports).empty()) { foundation = p.id; how = "at the bottom of the supports chain"; break; }
+  }
+  if (!foundation.empty() && how != "below the lowest storey") cp.assumptions.push_back("'" + cp.nameOf(foundation) + "' is taken as the foundation: " + how);
+  for (const auto& p : g.parts) {   // the roof: above the top storey, else named as one (structure first, then a covering)
     if (p.role == PartRole::Level || p.id == foundation) continue;
     if (related(g, p.id, RelationType::Above, ordered.back()->id) || related(g, ordered.back()->id, RelationType::Below, p.id)) { roof = p.id; break; }
   }
+  if (roof.empty()) {
+    for (const auto& p : g.parts) if (p.id != foundation && isStructureLike(p) && hasWord(p, {"roof", "roofs", "truss", "trusses", "rafter", "rafters"})) { roof = p.id; break; }
+    if (roof.empty()) for (const auto& p : g.parts) if (p.id != foundation && p.role != PartRole::Level && hasWord(p, {"roof", "roofing", "shingle", "shingles"})) { roof = p.id; break; }
+    if (!roof.empty()) cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is taken as the roof by its name; the understanding did not place it above the top storey");
+  }
   cp.foundation_part_id = foundation;
-  if (roof.empty()) cp.limitations.push_back("no part is 'above' the top storey, so no roof was identified");
+  if (roof.empty()) cp.limitations.push_back("the understanding names no roof; the envelope is given an assumed one");
   else { nexa::planning::Roof R; R.part_id = roof; cp.roof = R; }
 
   // ---- the footprint: the largest stated plan sizes among levels, foundation and walls; else a default
+  // ---- the walls: what openings pass through or are attached to; else the part named as the walls; else what carries
+  //      a storey - but never a member (joists, beams, trusses carry storeys and are not walls: the run of 22:47 hung
+  //      every wall run under "floor joists" by that rule)
+  auto isMember = [&](const PhysicalPart& p) { return hasWord(p, {"joist", "joists", "beam", "beams", "truss", "trusses", "rafter", "rafters", "stud", "studs", "purlin", "purlins", "column", "columns", "post", "posts"}); };
+  auto wallCandidate = [&](const PhysicalPart& p) { return (p.role == PartRole::StructuralElement || p.role == PartRole::Unknown) && p.id != foundation && p.id != roof && p.role != PartRole::Level && !isMember(p); };
   std::vector<std::string> wallParts;
   for (const auto& p : g.parts) {
-    if ((p.role != PartRole::StructuralElement && p.role != PartRole::Unknown) || p.id == foundation || p.id == roof || p.role == PartRole::Level) continue;
-    // a wall is what openings pass through or are attached to, or what carries a storey
+    if (!wallCandidate(p)) continue;
     bool hostsAnOpening = !sourcesOf(g, p.id, RelationType::OpensThrough).empty();
     for (const auto& from : sourcesOf(g, p.id, RelationType::AttachedTo)) { const auto* o = g.part(from); if (o && o->role == PartRole::Opening) hostsAnOpening = true; }
+    if (hostsAnOpening) wallParts.push_back(p.id);
+  }
+  if (wallParts.empty()) for (const auto& p : g.parts) if (wallCandidate(p) && hasWord(p, {"wall", "walls"})) { wallParts.push_back(p.id); cp.assumptions.push_back("'" + p.name + "' is taken as the walls by its name"); break; }
+  if (wallParts.empty()) for (const auto& p : g.parts) {
+    if (!wallCandidate(p)) continue;
     bool supportsALevel = false; for (const auto& t : targetsOf(g, p.id, RelationType::Supports)) if (levelIds.count(t)) supportsALevel = true;
-    if (hostsAnOpening || supportsALevel) wallParts.push_back(p.id);
+    if (supportsALevel) { wallParts.push_back(p.id); cp.assumptions.push_back("'" + p.name + "' is taken as the walls because it carries a storey"); break; }
   }
   double fx = 0.0, fy = 0.0;
   std::vector<std::string> sized; for (const auto* l : levelParts) sized.push_back(l->id); if (!foundation.empty()) sized.push_back(foundation); for (const auto& w : wallParts) sized.push_back(w);
@@ -232,8 +256,41 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::knowledge::
     cp.stairs.push_back(s);
   }
 
+  // ---- surfaces on their hosts, members under their hosts: flooring on a storey, roofing on the roof, cladding on the
+  //      walls, joists under a storey, trusses under the roof. Host from relations (attached_to / supports / parent),
+  //      else from the words; a surface with no host at all is placed inside.
+  auto hostLevelOf = [&](const PhysicalPart& p) -> std::string {
+    for (const auto& t : targetsOf(g, p.id, RelationType::AttachedTo)) if (levelIds.count(t)) return t;
+    for (const auto& t : targetsOf(g, p.id, RelationType::Supports)) if (levelIds.count(t)) return t;
+    if (levelIds.count(p.parent)) return p.parent;
+    return "";
+  };
+  auto touches = [&](const PhysicalPart& p, const std::string& other) {
+    return !other.empty() && (related(g, p.id, RelationType::AttachedTo, other) || related(g, other, RelationType::AttachedTo, p.id) || related(g, other, RelationType::Supports, p.id) || related(g, p.id, RelationType::Supports, other) || p.parent == other);
+  };
+  std::set<std::string> attachedIds;
+  for (const auto& p : g.parts) {
+    if (p.role == PartRole::Level || p.role == PartRole::Opening || p.role == PartRole::Circulation || p.id == foundation || p.id == roof) continue;
+    if (std::find(wallParts.begin(), wallParts.end(), p.id) != wallParts.end()) continue;
+    const bool surface = p.role == PartRole::Surface;
+    const bool member = p.role == PartRole::StructuralElement && hasWord(p, {"joist", "joists", "beam", "beams", "truss", "trusses", "rafter", "rafters", "stud", "studs", "purlin", "purlins"});
+    if (!surface && !member) continue;
+    nexa::planning::Attached a; a.part_id = p.id;
+    // the construction word decides the host first (siding is on the walls even when the model attached it to the
+    // trusses); the relations decide when the name says nothing
+    if (hasWord(p, {"roofing", "shingle", "shingles", "truss", "trusses", "rafter", "rafters", "purlin", "purlins"})) { a.host_kind = "roof"; a.host = roof; }
+    else if (hasWord(p, {"siding", "cladding", "facade", "render", "stud", "studs"})) { a.host_kind = "walls"; a.host = wallParts.empty() ? "" : wallParts.front(); }
+    else if (hasWord(p, {"floor", "flooring", "floorboard", "floorboards", "joist", "joists", "beam", "beams", "screed", "carpet"})) { const std::string L = hostLevelOf(p); a.host_kind = "level"; a.host = L.empty() ? ordered.front()->id : L; }
+    else if (touches(p, roof)) { a.host_kind = "roof"; a.host = roof; }
+    else if (!wallParts.empty() && touches(p, wallParts.front())) { a.host_kind = "walls"; a.host = wallParts.front(); }
+    else { const std::string L = hostLevelOf(p); if (L.empty()) continue; a.host_kind = "level"; a.host = L; }
+    if (a.host_kind == "roof" && roof.empty()) continue;   // nothing to lay it on yet; placed inside below
+    (surface ? cp.layers : cp.members).push_back(a); attachedIds.insert(p.id);
+  }
+
   // ---- everything else is placed inside its storey
   std::set<std::string> consumed(levelIds); for (const auto& w : wallParts) consumed.insert(w); if (!foundation.empty()) consumed.insert(foundation); if (!roof.empty()) consumed.insert(roof);
+  for (const auto& id : attachedIds) consumed.insert(id);
   for (const auto& o : cp.openings) consumed.insert(o.part_id.substr(0, o.part_id.find('#')));
   for (const auto& s : cp.stairs) consumed.insert(s.part_id);
   for (const auto& pl : cp.placed) consumed.insert(pl.part_id);

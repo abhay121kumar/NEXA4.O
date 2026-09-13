@@ -514,7 +514,11 @@ void ANexaStudioGameMode::BeginPlay()
 	// first packaged run of the restart half parsed it after the fixture had already loaded and showed a piston engine.
 	FParse::Value(FCommandLine::Get(), TEXT("NexaUnderstanding="), UnderstandingToLoad);
 	const bool bShowUnderstanding = !UnderstandingToLoad.IsEmpty();
-	if (!FParse::Value(FCommandLine::Get(), TEXT("NexaWorld="), Path)) Path = FString(TEXT(NEXA4D_ROOT)) / TEXT("assets/fixtures/v1/piston_assembly.json");
+	// The application starts EMPTY: a person opens it to say what to make, and nothing must stand there first that they
+	// did not ask for (the sample piston assembly used to). The capture and gate harnesses still get the fixture.
+	FString HarnessProbe;
+	const bool bHarness = FParse::Value(FCommandLine::Get(), TEXT("NexaCapture="), HarnessProbe) || FParse::Value(FCommandLine::Get(), TEXT("NexaUnderstandTest="), HarnessProbe);
+	if (!FParse::Value(FCommandLine::Get(), TEXT("NexaWorld="), Path)) Path = bHarness ? FString(TEXT(NEXA4D_ROOT)) / TEXT("assets/fixtures/v1/piston_assembly.json") : FString();
 	FString Autosave; if (FParse::Value(FCommandLine::Get(), TEXT("NexaLoadAutosave="), Autosave) && !Autosave.IsEmpty()) Path = Autosave;
 	WorldPathUsed = Path;
 	FString RecoveryFile;
@@ -539,7 +543,11 @@ void ANexaStudioGameMode::BeginPlay()
 		if (!P->Say(Sentence, Reply)) { LoadError = TEXT("NOT_UNDERSTOOD: ") + Reply; UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError); }
 		else UE_LOG(LogTemp, Display, TEXT("NexaSaid: %s -> %s"), *Sentence, *Reply);
 	}
-	else if (P && !bRecovered && !bShowUnderstanding && !P->LoadWorldFile(Path, LoadError)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError);
+	else if (P && !bRecovered && !bShowUnderstanding)
+	{
+		if (Path.IsEmpty()) { P->NewWorld(TEXT("new")); WorldPathUsed = TEXT("(empty)"); UE_LOG(LogTemp, Display, TEXT("NexaStudio: started empty; say what to make")); }
+		else if (!P->LoadWorldFile(Path, LoadError)) UE_LOG(LogTemp, Error, TEXT("NexaStudio: %s"), *LoadError);
+	}
 	if (P && bRecovered) WorldPathUsed = TEXT("(brought back) ") + P->RecoveryFile();
 	if (P && !UnderstandingToLoad.IsEmpty())
 	{
@@ -618,6 +626,10 @@ void ANexaStudioGameMode::BeginPlay()
 	if (NexaEnvFloat(TEXT("NEXA_DUMP_ACTORS"), 0.f) > 0.5f) DumpActors(TEXT("at the start"));
 	bCapture = FParse::Value(FCommandLine::Get(), TEXT("NexaCapture="), CaptureDir) && !CaptureDir.IsEmpty();
 	bUiShot = FParse::Value(FCommandLine::Get(), TEXT("NexaUiShot="), UiShotDir) && !UiShotDir.IsEmpty();
+	// -NexaUiShotDelay=<seconds>  start the picture sequence later, so a run with the model attached is photographed
+	// after its passes have landed (no picture is taken while the model loads: that readback crashed D3D12 once)
+	float UiShotDelay = 0.f;
+	if (bUiShot && FParse::Value(FCommandLine::Get(), TEXT("NexaUiShotDelay="), UiShotDelay) && UiShotDelay > 0.f) UiShotSeconds = -UiShotDelay;
 	bCameraTest = FParse::Value(FCommandLine::Get(), TEXT("NexaCameraTest="), CameraTestPath) && !CameraTestPath.IsEmpty();
 	// -NexaUnderstanding=<file>   bring back a saved understanding and show it (the restart half of the milestone)
 	// -NexaUnderstandTest=<dir>   the milestone itself, end to end in the packaged application: type the unseen engine
@@ -734,8 +746,22 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 	case 9:
 		if (UiShotSeconds > 24.5f) { Shoot(TEXT("from-below")); UiShotStage = 10; }
 		break;
-	case 10:
-		if (UiShotSeconds > 26.5f) { UiShotStage = 11; FPlatformMisc::RequestExit(false); }
+	case 10:   // from the front, at eye height: the face with the entrance, as a person would first see the thing
+		if (UiShotSeconds > 26.0f)
+		{
+			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
+				{
+					Cam->LookFrom(-12.f, 90.f); Cam->SnapToWanted();
+				}
+			UiShotStage = 11;
+		}
+		break;
+	case 11:
+		if (UiShotSeconds > 27.5f) { Shoot(TEXT("from-front")); UiShotStage = 12; }
+		break;
+	case 12:
+		if (UiShotSeconds > 29.0f) { UiShotStage = 13; FPlatformMisc::RequestExit(false); }
 		break;
 	default:
 		break;

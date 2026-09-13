@@ -74,14 +74,42 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
     std::map<int, std::string> levelKey;
     for (const auto& L : cp.levels) {
       levelKey[L.index] = L.part_id;
+      // an upper slab reaches 0.15 m past the walls, so the storeys read as storeys from outside
+      const double reach = L.index > 0 ? 0.15 : 0.0;
       add(L.part_id, L.name, "understood.part", "root",
-          Json{{"geometry", box(X, Y, slabT)}, {"material", material(cp.materialOf(L.part_id, "concrete"))}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}},
+          Json{{"geometry", box(X + 2 * reach, Y + 2 * reach, slabT)}, {"material", material(cp.materialOf(L.part_id, "concrete"))}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}},
           Vec{0, 0, L.elevation_m - slabT / 2.0});
     }
 
     // ---- wall parts (containers), their runs, and the openings in them
+    std::vector<nexa::planning::Opening> assumedOpenings;
+    if (cp.openings.empty()) {
+      // a building envelope has an entrance and windows; the understanding named none, so conventional ones are
+      // added as ASSUMED pieces (keyed under the run, listed in the assumptions, never counted as understood parts)
+      for (const auto& w : cp.walls) {
+        const double len = std::hypot(w.x1 - w.x0, w.y1 - w.y0);
+        if (w.level == 0 && w.side == "south") {
+          nexa::planning::Opening d; d.part_id = w.id + "/assumed door"; d.kind = "door"; d.wall_id = w.id; d.width_m = 0.9; d.height_m = std::min(2.1, w.height_m - 0.3); d.sill_m = 0.0; d.offset_m = len / 2.0 - 0.45;
+          assumedOpenings.push_back(d);
+          nexa::planning::Opening win; win.part_id = w.id + "/assumed window"; win.kind = "window"; win.wall_id = w.id; win.width_m = 1.2; win.height_m = 1.2; win.sill_m = 0.9; win.offset_m = len * 0.2;
+          if (len > 4.0) assumedOpenings.push_back(win);
+        } else {
+          const int n = len > 7.0 ? 2 : 1;
+          for (int k = 0; k < n; ++k) {
+            nexa::planning::Opening win; win.part_id = w.id + "/assumed window " + std::to_string(k + 1); win.kind = "window"; win.wall_id = w.id;
+            win.width_m = 1.2; win.height_m = std::min(1.2, w.height_m - 1.1); win.sill_m = 0.9; win.offset_m = len * (k + 1) / (n + 1) - 0.6;
+            assumedOpenings.push_back(win);
+          }
+        }
+      }
+      plan.assumptions.push_back("a door on the south face and windows on every face were added because a building envelope has them; the understanding named no openings (marked 'assumed')");
+    }
     std::map<std::string, std::vector<const nexa::planning::Opening*>> openingsOf;
     for (const auto& o : cp.openings) openingsOf[o.wall_id].push_back(&o);
+    for (const auto& o : assumedOpenings) openingsOf[o.wall_id].push_back(&o);
+    // a cladding layer (siding, render) is the face of the walls: runs with openings wear its material instead of a
+    // plate that would cover their door and window gaps; runs without openings get the plate as well
+    std::string cladding; for (const auto& a : cp.layers) if (a.host_kind == "walls") cladding = cp.materialOf(a.part_id, "render");
     for (const auto& w : cp.walls) {
       // the run belongs to a wall part (one container entity) or to its storey (the slab)
       const bool ownedByLevel = std::any_of(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& L) { return L.part_id == w.part_id; });
@@ -91,7 +119,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
       const double yawDeg = std::atan2(dy, dx) * 180.0 / kPi;
       const nexa::planning::Level& L = cp.levels[static_cast<std::size_t>(std::clamp(w.level, 0, static_cast<int>(cp.levels.size()) - 1))];
       const Vec centre{(w.x0 + w.x1) / 2.0, (w.y0 + w.y1) / 2.0, L.elevation_m + w.height_m / 2.0};
-      const std::string wallMaterial = cp.materialOf(w.part_id, "plaster");
+      const std::string wallMaterial = cladding.empty() ? cp.materialOf(w.part_id, "plaster") : cladding;
       auto runIt = openingsOf.find(w.id);
       if (runIt == openingsOf.end() || runIt->second.empty()) {
         Json c{{"geometry", box(len, w.thickness_m, w.height_m)}, {"material", material(wallMaterial)}, {"state", Json::object()}, {"placement", placement(0, 0, 0, 0, 0, yawDeg)}};
@@ -118,9 +146,13 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
         piece("head " + std::to_string(k), x0, x1, z1, w.height_m);
         piece("sill " + std::to_string(k), x0, x1, 0.0, z0);
         // the opening's own panel stands in the gap: a door leaf or a window pane, keyed by the graph part
-        PlannedEntity p; p.key = o->part_id; p.name = cp.nameOf(o->part_id.substr(0, o->part_id.find('#'))); p.semantic_type = "understood.part"; p.parent_key = w.id;
-        if (o->part_id.find('#') != std::string::npos) p.name += " " + o->part_id.substr(o->part_id.find('#') + 1);
-        const std::string panelMaterial = o->kind == "door" ? "wood" : o->kind == "window" ? "glass" : "plain";
+        const bool assumed = o->part_id.find("/assumed ") != std::string::npos;
+        PlannedEntity p; p.key = o->part_id; p.parent_key = w.id;
+        p.semantic_type = assumed ? "understood.piece" : "understood.part";
+        p.name = assumed ? o->part_id.substr(o->part_id.find("/assumed ") + 1) + " (assumed)" : cp.nameOf(o->part_id.substr(0, o->part_id.find('#')));
+        if (!assumed && o->part_id.find('#') != std::string::npos) p.name += " " + o->part_id.substr(o->part_id.find('#') + 1);
+        // a door must read against its wall: walnut, never the wall's own wood; a window is glass
+        const std::string panelMaterial = o->kind == "door" ? "walnut" : o->kind == "window" ? "glass" : "plain";
         p.components = Json{{"geometry", box(std::max(0.05, x1 - x0 - 0.05), w.thickness_m * 0.3, std::max(0.05, z1 - z0 - 0.05))}, {"material", material(cp.materialOf(p.key, panelMaterial))},
                             {"state", Json{{"kind", o->kind}, {"open_deg", 0.0}}}, {"placement", placement((x0 + x1) / 2.0 - len / 2.0, 0.0, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
         plan.entities.push_back(std::move(p));
@@ -141,23 +173,106 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
       add(s.part_id, cp.nameOf(s.part_id), "understood.part", "root", c, Vec{s.x_m + run / 2.0, s.y_m, lower->elevation_m + rise / 2.0});
     }
 
-    // ---- the roof over the top storey
-    if (cp.roof) {
-      const auto& R = *cp.roof;
-      add(R.part_id, cp.nameOf(R.part_id), "understood.part", "root", Json{{"bounding", {{"x", X + 2 * R.overhang_m}, {"y", Y + 2 * R.overhang_m}, {"z", 1.0}}}, {"state", Json{{"pitch_deg", R.pitch_deg}}}}, Vec{0, 0, topZ});
+    // ---- the roof over the top storey: the understanding's roof part, or an assumed one (a storeyed envelope has a roof)
+    nexa::planning::Roof roofToBuild; bool haveRoof = cp.roof.has_value(); std::string roofKey;
+    if (haveRoof) { roofToBuild = *cp.roof; roofKey = roofToBuild.part_id; }
+    else {
+      roofToBuild.part_id = cp.levels.back().part_id + "/assumed roof"; roofKey = roofToBuild.part_id;
+      plan.assumptions.push_back("a pitched roof was added over the top storey because a building envelope has one; the understanding named no roof (marked 'assumed')");
+    }
+    {
+      const auto& R = roofToBuild;
+      add(roofKey, haveRoof ? cp.nameOf(R.part_id) : "roof (assumed)", haveRoof ? "understood.part" : "understood.piece", haveRoof ? "root" : cp.levels.back().part_id,
+          Json{{"bounding", {{"x", X + 2 * R.overhang_m}, {"y", Y + 2 * R.overhang_m}, {"z", 1.0}}}, {"state", Json{{"pitch_deg", R.pitch_deg}}}}, Vec{0, 0, topZ});
       const std::string tile = cp.materialOf(R.part_id, "tile");
       if (R.kind == "flat") {
-        PlannedEntity e; e.key = R.part_id + "/deck"; e.name = "roof deck"; e.semantic_type = "understood.piece"; e.parent_key = R.part_id;
+        PlannedEntity e; e.key = roofKey + "/deck"; e.name = "roof deck"; e.semantic_type = "understood.piece"; e.parent_key = roofKey;
         e.components = Json{{"geometry", box(X + 2 * R.overhang_m, Y + 2 * R.overhang_m, R.thickness_m)}, {"material", material(tile)}, {"state", Json::object()}, {"placement", placement(0, 0, R.thickness_m / 2.0)}};
         plan.entities.push_back(std::move(e));
       } else {
         const double half = X / 2.0 + R.overhang_m, pitch = R.pitch_deg * kPi / 180.0;
         const double rise = half * std::tan(pitch), slope = half / std::cos(pitch);
         for (int side = -1; side <= 1; side += 2) {
-          PlannedEntity e; e.key = R.part_id + (side < 0 ? "/west slope" : "/east slope"); e.name = std::string(side < 0 ? "west" : "east") + " slope of the roof";
-          e.semantic_type = "understood.piece"; e.parent_key = R.part_id;
+          PlannedEntity e; e.key = roofKey + (side < 0 ? "/west slope" : "/east slope"); e.name = std::string(side < 0 ? "west" : "east") + " slope of the roof";
+          e.semantic_type = "understood.piece"; e.parent_key = roofKey;
           e.components = Json{{"geometry", box(slope, Y + 2 * R.overhang_m, R.thickness_m)}, {"material", material(tile)}, {"state", Json::object()},
                               {"placement", placement(side * half / 2.0, 0.0, rise / 2.0, 0.0, side * R.pitch_deg, 0.0)}};
+          plan.entities.push_back(std::move(e));
+        }
+        // gable ends: the two slopes leave open triangles at the ends; each is closed with stepped slats (a coarse
+        // gable from boxes), keyed under the roof and in the walls' material
+        const std::string gableMaterial = cladding.empty() ? "plaster" : cladding;
+        const int steps = 6;
+        for (int end = -1; end <= 1; end += 2) {
+          for (int k = 0; k < steps; ++k) {
+            const double z0 = rise * k / steps, z1 = rise * (k + 1) / steps;
+            const double width = 2.0 * (X / 2.0) * (1.0 - (k + 0.5) / steps);   // narrows towards the ridge, inside the overhang
+            if (width < 0.2) continue;
+            PlannedEntity e; e.key = roofKey + (end < 0 ? "/south gable " : "/north gable ") + std::to_string(k + 1);
+            e.name = std::string(end < 0 ? "south" : "north") + " gable, step " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = roofKey;
+            e.components = Json{{"geometry", box(width, 0.2, z1 - z0)}, {"material", material(gableMaterial)}, {"state", Json::object()},
+                                {"placement", placement(0.0, end * (Y / 2.0 - 0.1), (z0 + z1) / 2.0)}};
+            plan.entities.push_back(std::move(e));
+          }
+        }
+      }
+    }
+
+    // ---- surfaces on their hosts and members under them: thin plates and rods keyed to the part, never loose blocks
+    const double roofHalf = X / 2.0 + roofToBuild.overhang_m, roofPitch = roofToBuild.pitch_deg * kPi / 180.0;
+    const double roofRise = roofHalf * std::tan(roofPitch), roofSlope = roofHalf / std::cos(roofPitch);
+    for (const auto& a : cp.layers) {
+      const std::string mat = cp.materialOf(a.part_id, a.host_kind == "roof" ? "shingle" : a.host_kind == "walls" ? "render" : "timber");
+      if (a.host_kind == "level") {
+        const auto L = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& l) { return l.part_id == a.host; });
+        const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
+        add(a.part_id, cp.nameOf(a.part_id), "understood.part", level.part_id,
+            Json{{"geometry", box(X - 2 * 0.3, Y - 2 * 0.3, 0.03)}, {"material", material(mat)}, {"state", Json{{"layer_on", level.part_id}}}}, Vec{0, 0, level.elevation_m + 0.015});
+      } else if (a.host_kind == "roof") {
+        add(a.part_id, cp.nameOf(a.part_id), "understood.part", roofKey, Json{{"bounding", {{"x", X}, {"y", Y}, {"z", 0.2}}}, {"state", Json{{"layer_on", roofKey}}}}, Vec{0, 0, topZ});
+        for (int side = -1; side <= 1; side += 2) {
+          PlannedEntity e; e.key = a.part_id + (side < 0 ? "/west" : "/east"); e.name = cp.nameOf(a.part_id) + (side < 0 ? ", west slope" : ", east slope"); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+          const double lift = (roofToBuild.thickness_m / 2.0 + 0.03) / std::cos(roofPitch);
+          e.components = Json{{"geometry", box(roofSlope, Y + 2 * roofToBuild.overhang_m, 0.04)}, {"material", material(mat)}, {"state", Json::object()},
+                              {"placement", placement(side * roofHalf / 2.0, 0.0, roofRise / 2.0 + lift, 0.0, side * roofToBuild.pitch_deg, 0.0)}};
+          plan.entities.push_back(std::move(e));
+        }
+      } else {   // cladding: a thin plate outside every run, keyed under the surface part
+        add(a.part_id, cp.nameOf(a.part_id), "understood.part", "root", Json{{"bounding", {{"x", X}, {"y", Y}, {"z", topZ}}}, {"state", Json{{"layer_on", "walls"}}}}, Vec{0, 0, topZ / 2.0});
+        for (const auto& w : cp.walls) {
+          if (openingsOf.count(w.id) && !openingsOf.at(w.id).empty()) continue;   // its pieces already wear the cladding
+          const double dx = w.x1 - w.x0, dy = w.y1 - w.y0, len = std::hypot(dx, dy), yaw = std::atan2(dy, dx);
+          const double nx = std::sin(yaw), ny = -std::cos(yaw);   // outward normal of a run drawn counter-clockwise
+          const nexa::planning::Level& L = cp.levels[static_cast<std::size_t>(std::clamp(w.level, 0, static_cast<int>(cp.levels.size()) - 1))];
+          PlannedEntity e; e.key = a.part_id + "/" + w.side + "_" + std::to_string(w.level); e.name = cp.nameOf(a.part_id) + ", " + w.side + " face, storey " + std::to_string(w.level + 1);
+          e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+          const double off = w.thickness_m / 2.0 + 0.02;
+          e.components = Json{{"geometry", box(len, 0.03, w.height_m - 0.05)}, {"material", material(mat)}, {"state", Json::object()},
+                              {"placement", placement((w.x0 + w.x1) / 2.0 + nx * off, (w.y0 + w.y1) / 2.0 + ny * off, L.elevation_m + w.height_m / 2.0 - topZ / 2.0, 0.0, 0.0, yaw * 180.0 / kPi)}};
+          plan.entities.push_back(std::move(e));
+        }
+      }
+    }
+    for (const auto& a : cp.members) {
+      const std::string mat = cp.materialOf(a.part_id, "timber");
+      if (a.host_kind == "roof") {
+        add(a.part_id, cp.nameOf(a.part_id), "understood.part", roofKey, Json{{"bounding", {{"x", X}, {"y", Y}, {"z", 0.3}}}, {"state", Json{{"member_under", roofKey}}}}, Vec{0, 0, topZ});
+        const int n = std::max(2, static_cast<int>(Y / 2.0));
+        for (int k = 0; k < n; ++k) for (int side = -1; side <= 1; side += 2) {
+          PlannedEntity e; e.key = a.part_id + "/" + std::to_string(k + 1) + (side < 0 ? "w" : "e"); e.name = cp.nameOf(a.part_id) + " " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+          const double y = -Y / 2.0 + Y * (k + 0.5) / n, drop = (roofToBuild.thickness_m / 2.0 + 0.1) / std::cos(roofPitch);
+          e.components = Json{{"geometry", box(roofSlope * 0.95, 0.12, 0.2)}, {"material", material(mat)}, {"state", Json::object()},
+                              {"placement", placement(side * roofHalf / 2.0, y, roofRise / 2.0 - drop, 0.0, side * roofToBuild.pitch_deg, 0.0)}};
+          plan.entities.push_back(std::move(e));
+        }
+      } else {   // joists and beams under a storey's slab, across the footprint
+        const auto L = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& l) { return l.part_id == a.host; });
+        const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
+        add(a.part_id, cp.nameOf(a.part_id), "understood.part", level.part_id, Json{{"bounding", {{"x", X}, {"y", Y}, {"z", 0.25}}}, {"state", Json{{"member_under", level.part_id}}}}, Vec{0, 0, level.elevation_m - slabT - 0.1});
+        const int n = std::max(3, static_cast<int>(X / 1.2));
+        for (int k = 0; k < n; ++k) {
+          PlannedEntity e; e.key = a.part_id + "/" + std::to_string(k + 1); e.name = cp.nameOf(a.part_id) + " " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+          e.components = Json{{"geometry", box(0.1, Y - 0.6, 0.2)}, {"material", material(mat)}, {"state", Json::object()}, {"placement", placement(-X / 2.0 + X * (k + 0.5) / n, 0.0, 0.0)}};
           plan.entities.push_back(std::move(e));
         }
       }
@@ -171,7 +286,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
       const int n = slot[level.index]++;
       const double x = -X / 2.0 + 1.0 + (n % std::max(1, static_cast<int>(X - 1.5))) * 1.0, y = -Y / 2.0 + 1.0 + (n / std::max(1, static_cast<int>(X - 1.5))) * 1.0;
       add(p.part_id, cp.nameOf(p.part_id), "understood.part", level.part_id,
-          Json{{"geometry", box(0.4, 0.4, 0.4)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}},
+          Json{{"geometry", box(0.3, 0.3, 0.3)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}},
           Vec{std::min(x, X / 2.0 - 0.5), std::min(y, Y / 2.0 - 0.5), level.elevation_m + 0.2});
     }
 

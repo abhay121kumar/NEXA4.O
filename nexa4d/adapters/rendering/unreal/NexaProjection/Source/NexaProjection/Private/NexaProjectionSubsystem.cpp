@@ -1,6 +1,11 @@
 #include "NexaProjectionSubsystem.h"
 #include "NexaComposition.h"
 #include "nexa/application/mapping/plan_from_understanding.hpp"
+#if PLATFORM_WINDOWS
+#include "Windows/AllowWindowsPlatformTypes.h"
+#include <TlHelp32.h>
+#include "Windows/HideWindowsPlatformTypes.h"
+#endif
 #include "Async/Async.h"
 #include "Misc/Paths.h"
 #include "HAL/PlatformProcess.h"
@@ -131,6 +136,7 @@ int32 UNexaProjectionSubsystem::EntityCount() const { return Kernel ? static_cas
 void UNexaProjectionSubsystem::Tick(float DeltaTime)
 {
 	PollUnderstanding();
+	LogRuntimeDiagnostics(DeltaTime);
 	Super::Tick(DeltaTime);
 	if (!Kernel) return;
 	const double T0 = FPlatformTime::Seconds();
@@ -768,9 +774,18 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 		if (!Started.ok()) { R.ok = false; R.error_code = Started.code; R.detail = Started.detail; return R; }
 		return Comp->Understand(Prompt, [this](const nexa::application::Progress& P)
 		{
+			// a milestone brings the graph as it stands; the game thread builds it as a preview on its next tick
+			TSharedPtr<nexa::application::UnderstandingResult> Preview;
+			if (P.snapshot)
+			{
+				Preview = MakeShared<nexa::application::UnderstandingResult>();
+				Preview->ok = true; Preview->validated = *P.snapshot; Preview->seconds_total = P.seconds;
+				Preview->narrative.push_back(P.note);
+			}
 			FScopeLock L(&ProgressLock);
 			ProgressNote = UTF8_TO_TCHAR(P.note.c_str());
 			ProgressStage = static_cast<int32>(P.stage);
+			if (Preview) PendingPreview = Preview;
 		});
 	});
 	OutReply = C.ModelRunning()
@@ -781,6 +796,19 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 
 void UNexaProjectionSubsystem::PollUnderstanding()
 {
+	// a milestone landed while the model still works: show what there is, built coarsely, so the person sees it grow
+	if (UnderstandingFuture.IsValid() && !UnderstandingFuture.IsReady())
+	{
+		TSharedPtr<nexa::application::UnderstandingResult> Preview;
+		{ FScopeLock L(&ProgressLock); Preview = PendingPreview; PendingPreview.Reset(); }
+		if (Preview.IsValid())
+		{
+			Understanding = Preview;
+			bUnderstandingFinished = false;
+			BuildFromUnderstanding(true);
+		}
+		return;
+	}
 	if (!UnderstandingFuture.IsValid() || !UnderstandingFuture.IsReady()) return;
 	Understanding = MakeShared<nexa::application::UnderstandingResult>(UnderstandingFuture.Get());
 	UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>();
@@ -807,21 +835,102 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 	}
 }
 
-void UNexaProjectionSubsystem::BuildFromUnderstanding()
+void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return;
-	// its own world: a coarse arrangement of what was understood, never on top of whatever happened to be loaded
-	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(TEXT("understood"));
+	// its own world: a coarse arrangement of what was understood, never on top of whatever happened to be loaded;
+	// a preview replaces the previous preview, so the person watches the same thing grow
+	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(bPreview ? TEXT("understanding so far") : TEXT("understood"));
+	if (bPreview) ++PreviewsBuilt;
 	TSharedPtr<FCreation> C = MakeShared<FCreation>();
 	C->Plan = nexa::application::mapping::planFromUnderstanding(Understanding->validated);
 	C->Sink.Kernel = Kernel.get();
 	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
-	FString Reply = TEXT("A coarse arrangement of what was understood: primitives placed by hierarchy and relationships, nothing measured. ");
+	FString Reply = bPreview ? TEXT("What is understood so far, built coarsely; the model is still working and this will be rebuilt as more lands. ")
+	                         : TEXT("A coarse arrangement of what was understood: primitives placed by hierarchy and relationships, nothing measured. ");
 	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
 	C->Explanation = Reply;
 	Creation = C;
 	StepCreation();
-	UE_LOG(LogTemp, Display, TEXT("NexaBuild: %d planned entities from the understanding of '%s'"), (int32)C->Plan.entities.size(), UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str()));
+	if (!bPreview)
+	{
+		LastBuildEntities = (int32)C->Plan.entities.size(); LastBuildSeconds = Understanding->seconds_total;
+		LastBuildAssumptions.Reset(); LastBuildLimitations.Reset();
+		for (const auto& A : C->Plan.assumptions) LastBuildAssumptions.Add(UTF8_TO_TCHAR(A.c_str()));
+		for (const auto& L : C->Plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
+	}
+	if (bPreview)
+	{
+		UE_LOG(LogTemp, Display, TEXT("NexaPreview: %d planned entities after '%s' (%d parts, preview %d, provider %s)"), (int32)C->Plan.entities.size(),
+		       UTF8_TO_TCHAR(Understanding->narrative.empty() ? "" : Understanding->narrative.back().c_str()), (int32)Understanding->validated.graph.parts.size(), PreviewsBuilt, UTF8_TO_TCHAR(C->Plan.provider_id.c_str()));
+	}
+	else
+	{
+		UE_LOG(LogTemp, Display, TEXT("NexaBuild: %d planned entities from the understanding of '%s' (provider %s)"), (int32)C->Plan.entities.size(), UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str()), UTF8_TO_TCHAR(C->Plan.provider_id.c_str()));
+	}
+}
+
+// What the machine is doing while the model works, in the log a person can read afterwards: process cpu, memory,
+// threads, the window's frame rate, the pass and its note, and how long since the note last changed. Every 5 s while
+// understanding, every 60 s otherwise; a warning when nothing has moved for two minutes.
+void UNexaProjectionSubsystem::LogRuntimeDiagnostics(float DeltaTime)
+{
+	const double Now = FPlatformTime::Seconds();
+	FrameSecondsAccum += DeltaTime; ++FramesAccum;
+	FString Note; int32 Stage = -1;
+	{ FScopeLock L(&ProgressLock); Note = ProgressNote; Stage = ProgressStage; }
+	if (Note != LastProgressNoteSeen) { LastProgressNoteSeen = Note; LastProgressChangeSeconds = Now; }
+	const bool bWorking = IsUnderstanding();
+	const double Every = bWorking ? 5.0 : 60.0;
+	if (Now - LastDiagnosticsSeconds < Every) return;
+	const double Elapsed = Now - LastDiagnosticsSeconds; LastDiagnosticsSeconds = Now;
+	const double Fps = FrameSecondsAccum > 0.0 ? FramesAccum / FrameSecondsAccum : 0.0; FrameSecondsAccum = 0.0; FramesAccum = 0;
+	const FPlatformMemoryStats Mem = FPlatformMemory::GetStats();
+	double CpuPercent = -1.0; int32 Threads = -1;
+#if PLATFORM_WINDOWS
+	{
+		FILETIME CreatedAt, ExitedAt, KernelTime, UserTime;   // not 'Creation' or 'Kernel': those are members of this class
+		if (GetProcessTimes(GetCurrentProcess(), &CreatedAt, &ExitedAt, &KernelTime, &UserTime))
+		{
+			const uint64 K = (uint64(KernelTime.dwHighDateTime) << 32) | KernelTime.dwLowDateTime, U = (uint64(UserTime.dwHighDateTime) << 32) | UserTime.dwLowDateTime;
+			if (LastCpuSampleSeconds > 0.0 && Elapsed > 0.0) CpuPercent = 100.0 * double((K - LastKernelCpu100ns) + (U - LastUserCpu100ns)) / 1e7 / Elapsed / FPlatformMisc::NumberOfCoresIncludingHyperthreads();
+			LastKernelCpu100ns = K; LastUserCpu100ns = U; LastCpuSampleSeconds = Now;
+		}
+		HANDLE Snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+		if (Snap != INVALID_HANDLE_VALUE)
+		{
+			THREADENTRY32 Te; Te.dwSize = sizeof(Te); Threads = 0; const DWORD Pid = GetCurrentProcessId();
+			if (Thread32First(Snap, &Te)) { do { if (Te.th32OwnerProcessID == Pid) ++Threads; } while (Thread32Next(Snap, &Te)); }
+			CloseHandle(Snap);
+		}
+	}
+#endif
+	const double SinceChange = Now - LastProgressChangeSeconds;
+	UE_LOG(LogTemp, Display, TEXT("NexaRuntime: cpu=%.0f%% (this process, all cores) mem=%d MB threads=%d fps=%.0f working=%d stage=%d since_last_progress=%.0fs note=\"%s\""),
+	       CpuPercent, (int32)(Mem.UsedPhysical / (1024 * 1024)), Threads, Fps, bWorking ? 1 : 0, Stage, bWorking ? SinceChange : 0.0, *Note.Left(120));
+	if (bWorking && SinceChange > 120.0)
+		UE_LOG(LogTemp, Warning, TEXT("NexaRuntime: nothing has moved for %.0f s while the model works (last note: \"%s\"). On this CPU one long answer can take that long; if this repeats without a new note the model call is stuck."), SinceChange, *Note.Left(120));
+}
+
+// The acknowledgement a person asked for: the thing is built, what it is made of, what was assumed, how long it took.
+FString UNexaProjectionSubsystem::BuildAcknowledgement() const
+{
+	if (!Understanding.IsValid() || !Understanding->ok) return FString();
+	const FString Thing = UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str());
+	FString Line = FString::Printf(TEXT("Your %s is built: %d parts, %d pieces you can select and change, coarse and unmeasured."),
+	                               *Thing.ToLower(), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
+	TArray<FString> Assumed;
+	for (const FString& A : LastBuildAssumptions)
+	{
+		if (A.Contains(TEXT("door on the south face"))) Assumed.Add(TEXT("a door and windows"));
+		else if (A.Contains(TEXT("pitched roof was added"))) Assumed.Add(TEXT("a roof"));
+		else if (A.Contains(TEXT("taken as the"))) Assumed.Add(A.Left(A.Find(TEXT(":")) > 0 ? A.Find(TEXT(":")) : A.Len()).Replace(TEXT("'"), TEXT("")).ToLower());
+	}
+	// short, so it does not cover the thing it announces; the card carries the detail
+	if (Assumed.Num() > 0 || LastBuildLimitations.Num() > 0)
+		Line += FString::Printf(TEXT(" %d thing%s assumed or read from names, %d not done; the card lists them."), Assumed.Num(), Assumed.Num() == 1 ? TEXT("") : TEXT("s"), LastBuildLimitations.Num());
+	Line += FString::Printf(TEXT(" %.0f s. Click any part, or tell me what to change."), LastBuildSeconds);
+	return Line;
 }
 
 FString UNexaProjectionSubsystem::UnderstandingProgress() const { FScopeLock L(&ProgressLock); return ProgressNote; }

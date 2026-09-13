@@ -154,7 +154,9 @@ static void SurfaceOf(const FString& Name, float& OutRoughness, float& OutMetall
 	auto Set = [&](float R, float M, float S) { OutRoughness = R; OutMetallic = M; OutSpecular = S; };
 	if (N.Contains(TEXT("steel")) || N.Contains(TEXT("iron")) || N.Contains(TEXT("metal")) || N.Contains(TEXT("aluminium")) ||
 		N.Contains(TEXT("brass")) || N.Contains(TEXT("copper")) || N.Contains(TEXT("titanium")) || N.Contains(TEXT("silver")) ||
-		N.Contains(TEXT("gold")) || N.Contains(TEXT("chrome"))) Set(0.32f, 1.f, 0.5f);
+		N.Contains(TEXT("gold")) || N.Contains(TEXT("chrome"))) Set(0.35f, 0.35f, 0.5f);   // never fully metallic: this rig has no reflections to
+		                                                                                          // show, and a metallic-1 surface rendered pitch black
+		                                                                                          // (the cast-iron block of 2026-09-12, the steel roof of 09-13)
 	else if (N.Contains(TEXT("glass"))) Set(0.05f, 0.f, 0.5f);
 	else if (N.Contains(TEXT("marble")) || N.Contains(TEXT("polished"))) Set(0.25f, 0.f, 0.4f);
 	else if (N.Contains(TEXT("plastic"))) Set(0.55f, 0.f, 0.3f);

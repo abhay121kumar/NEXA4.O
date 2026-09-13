@@ -1,0 +1,372 @@
+{
+ "assessment": {
+  "capability_coverage": "PASS",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "CONCEPT_ONLY",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "NOT_CHECKED",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "PASS",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "PASS"
+ },
+ "behaviours": [],
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "derived_relations": 0,
+ "diagnostics": [],
+ "dimensions": [
+  {
+   "measure": "height",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 0.5,
+   "unit": "m",
+   "value": 0.5
+  },
+  {
+   "measure": "length",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 8.0,
+   "unit": "m",
+   "value": 8.0
+  },
+  {
+   "measure": "height",
+   "part": "first_floor",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "length",
+   "part": "first_floor",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "first_floor",
+   "provenance": "estimated",
+   "si": 8.0,
+   "unit": "m",
+   "value": 8.0
+  },
+  {
+   "measure": "height",
+   "part": "ground_floor",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "length",
+   "part": "ground_floor",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "ground_floor",
+   "provenance": "estimated",
+   "si": 8.0,
+   "unit": "m",
+   "value": 8.0
+  }
+ ],
+ "field_repairs": 3,
+ "knowledge_claims": 0,
+ "knowledge_source": "none",
+ "model_identity": {
+  "licence": "Apache-2.0",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 4683074240,
+  "weights_file": "qwen2.5-7b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:a3392d785f213867"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Two-Storey Family Home: 5 systems",
+  "Asking again for parts: 2 problems (attempt 1 of 2)",
+  "8 parts in 5 systems",
+  "Working out how the parts nest",
+  "Asking again for parents: 7 problems (attempt 1 of 2)",
+  "Working out how the parts connect",
+  "Asking again for relationships: 3 problems (attempt 1 of 2)",
+  "5 parts mounted on others, 11 connections",
+  "Estimating sizes and materials",
+  "9 estimated sizes",
+  "Assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage PASS, generation CONCEPT_ONLY"
+ ],
+ "original_diagnostics": [],
+ "parts": [
+  {
+   "count": 1,
+   "id": "foundation_2",
+   "material": "concrete",
+   "name": "Foundation",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "foundation"
+  },
+  {
+   "count": 1,
+   "id": "floor_joists",
+   "material": "wood",
+   "name": "Floor Joists",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "rod",
+   "source": "",
+   "system": "structural_frame"
+  },
+  {
+   "count": 1,
+   "id": "siding",
+   "material": "vinyl",
+   "name": "Siding",
+   "parent": "ground_floor",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "walls"
+  },
+  {
+   "count": 1,
+   "id": "roof_deck",
+   "material": "plywood",
+   "name": "Roof Deck",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "plate",
+   "source": "",
+   "system": "roof"
+  },
+  {
+   "count": 1,
+   "id": "shingles",
+   "material": "asphalt",
+   "name": "Shingles",
+   "parent": "roof_deck",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "roof"
+  },
+  {
+   "count": 1,
+   "id": "flooring",
+   "material": "wood",
+   "name": "Flooring",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "first_floor",
+   "material": "",
+   "name": "first floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "the request",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "ground_floor",
+   "material": "",
+   "name": "ground floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "the request",
+   "system": "floors"
+  }
+ ],
+ "purpose": "",
+ "relationships": [
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "flooring",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "flooring",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "floor_joists",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "floor_joists",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_joists",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "roof_deck",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "shingles",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "roof_deck",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "attached_to"
+  }
+ ],
+ "removed_information": [],
+ "repair_attempts": 3,
+ "requested_subject": "small two-storey family home",
+ "required_capabilities": [],
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 15.3788727,
+ "seconds_to_outline": 83.9248959,
+ "seconds_total": 620.9565018,
+ "section_reasks": 0,
+ "source_prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+ "states": [],
+ "subject": "Two-Storey Family Home",
+ "systems": [
+  {
+   "id": "foundation",
+   "name": "Foundation",
+   "purpose": ""
+  },
+  {
+   "id": "structural_frame",
+   "name": "Structural Frame",
+   "purpose": ""
+  },
+  {
+   "id": "roof",
+   "name": "Roof",
+   "purpose": ""
+  },
+  {
+   "id": "walls",
+   "name": "Walls",
+   "purpose": ""
+  },
+  {
+   "id": "floors",
+   "name": "Floors",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 1957,
+ "uncertainties": [
+  "The exact dimensions of each part are not provided.",
+  "The exact material composition of each part is not provided."
+ ],
+ "unsupported_capabilities": []
+}

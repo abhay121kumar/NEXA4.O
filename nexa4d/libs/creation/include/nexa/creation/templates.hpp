@@ -77,7 +77,9 @@ inline Json colourFor(const std::string& material) {
     {"aluminium", {0.78, 0.80, 0.82}}, {"brass", {0.78, 0.62, 0.30}}, {"copper", {0.72, 0.45, 0.30}}, {"titanium", {0.60, 0.62, 0.66}},
     {"plastic", {0.85, 0.85, 0.88}}, {"glass", {0.80, 0.90, 0.95}}, {"concrete", {0.62, 0.62, 0.60}}, {"stone", {0.55, 0.54, 0.50}},
     {"brick", {0.62, 0.32, 0.24}}, {"marble", {0.92, 0.92, 0.90}}, {"leather", {0.40, 0.25, 0.15}}, {"fabric", {0.55, 0.50, 0.60}},
-    {"rubber", {0.15, 0.15, 0.16}}, {"carbon fibre", {0.18, 0.18, 0.20}}, {"bone", {0.92, 0.88, 0.78}}, {"plain", {0.75, 0.75, 0.75}}};
+    {"rubber", {0.15, 0.15, 0.16}}, {"carbon fibre", {0.18, 0.18, 0.20}}, {"bone", {0.92, 0.88, 0.78}}, {"plain", {0.75, 0.75, 0.75}},
+    {"tile", {0.62, 0.32, 0.26}}, {"shingle", {0.35, 0.30, 0.28}}, {"asphalt", {0.25, 0.25, 0.27}}, {"plaster", {0.93, 0.90, 0.85}},
+    {"render", {0.90, 0.88, 0.82}}, {"timber", {0.70, 0.52, 0.32}}};
   auto it = table.find(material);
   const auto& c = it == table.end() ? table.at("plain") : it->second;
   return Json::array({c[0], c[1], c[2]});

@@ -38,12 +38,26 @@ inline std::optional<double> storeyOrdinal(const std::string& name) {
   }
   return std::nullopt;
 }
+/** "ground floor", "first floor", "2nd storey", "level 3": a storey by its name, whatever role the model gave it. */
+inline bool isStoreyByName(const nexa::knowledge::PhysicalPart& p) {
+  if (!storeyOrdinal(p.name)) return false;
+  for (const auto& w : nexa::knowledge::detail::wordsOf(p.name))
+    if (w == "floor" || w == "floors" || w == "storey" || w == "storeys" || w == "story" || w == "stories" || w == "level" || w == "levels") return true;
+  return false;
+}
 }  // namespace derive_detail
 
-/** Applies both derivations; returns how many relations were changed or added. Safe to call more than once. */
+/** Applies the derivations; returns how many roles or relations were changed or added. Safe to call more than once. */
 inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   using namespace nexa::knowledge;
   int changed = 0;
+  // 0. a part named as a storey is a storey (the 7B called "ground floor" and "first floor" structural elements, and
+  //    without a level no envelope can be raised); the model's role is kept in the uncertainties for the record
+  for (auto& p : g.parts) {
+    if (p.role == PartRole::Level || !derive_detail::isStoreyByName(p)) continue;
+    if (p.role != PartRole::Unknown) g.uncertainties.push_back("'" + p.name + "' is treated as a storey by its name; the model called it " + std::string(name(p.role)));
+    p.role = PartRole::Level; ++changed;
+  }
   // 1. an opening attached to a structural element passes through it
   for (auto& r : g.relationships) {
     if (r.type != RelationType::AttachedTo) continue;

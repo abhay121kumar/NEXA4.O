@@ -106,7 +106,9 @@ private:
 	void FrameSelected();
 
 	// ---- what the interface reads back
-	int32 CurrentStepIndex() const;             // -1 when nothing is being created
+	int32 CurrentStepIndex() const;
+	mutable int32 LastPassStep = -1;   // the pass a repair belongs to
+	bool bConceptRefreshWhenIdle = false;   // sizes on the concept rows are read after the building settles             // -1 when nothing is being created
 	FText CreationTitle() const;
 	FText SelectedName() const;
 	FText SelectedSentence() const;
@@ -153,6 +155,8 @@ private:
 	FString Facts[4], FactKeys[4];      // the object card's key/value rows, refreshed with the selection
 	FString Sentence;                   // the plain-language description of the selection
 	bool bReplyIsARefusal = false;
+	bool bWasUnderstanding = false;   // to see the run finish
+	bool bStepsDone = false;          // the steps stay up, all ticked, with the acknowledgement, until the next sentence
 	bool bTechnical = false;
 	bool bDrawerOpen = false;
 	ENexaTool Tool = ENexaTool::Select;

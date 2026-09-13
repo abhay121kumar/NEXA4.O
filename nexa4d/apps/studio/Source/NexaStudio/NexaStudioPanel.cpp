@@ -234,14 +234,18 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top)
 		[ BuildTopBar() ]
 
-		// what NEXA is doing, while it is doing it
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(26, 78, 0, 0)
-		[ SNew(SBox).WidthOverride(300).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ BuildCreationCard() ] ]
-
-		// What NEXA worked out about a thing it has no template for: the validated hierarchy, labelled as a concept.
-		// It is not the parts drawer, because nothing here is in the world - no geometry was built and none is drawn.
+		// The left column: what NEXA is doing (the steps, while the model works) ABOVE what it has worked out so far
+		// (the concept card, filling in as passes land). One column, stacked, so neither card can ever hide the other.
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
-		[ SNew(SBox).WidthOverride(340).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
+		[
+			// the steps card at its own height, the concept card in whatever is left, its lists scrolling inside it;
+			// no outer scrolling, so the column can never be pushed out of view
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+			[ SNew(SBox).WidthOverride(340).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ BuildCreationCard() ] ]
+			+ SVerticalBox::Slot().FillHeight(1.f)
+			[ SNew(SBox).WidthOverride(340).Clipping(EWidgetClipping::ClipToBounds).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
+		]
 
 		// the parts of the thing, opened from the object card and closed again
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
@@ -324,10 +328,22 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		ObjectCardBox->SetRenderTransform(FSlateRenderTransform(FVector2D(FMath::Lerp(16.f, 0.f, T), 0.f)));
 	}
 
+	if (Subsystem.IsValid())
+	{
+		// the run finished: say so in words, and leave the steps up, all ticked, until the person says something new
+		const bool U = Subsystem->IsUnderstanding();
+		if (bWasUnderstanding && !U && Subsystem->HasUnderstanding()) { bStepsDone = true; Reply = Subsystem->BuildAcknowledgement(); bReplyIsARefusal = false; }
+		bWasUnderstanding = U;
+	}
 	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
 	{
 		const int32 Parts = static_cast<int32>(Subsystem->GetUnderstanding()->validated.graph.parts.size());
 		if (Parts != ConceptShownForParts) { ConceptShownForParts = Parts; RefreshConcept(); }
+		// the rows carry each part's built size, which only exists once the geometry stage has run: refresh once more
+		// when the building settles (the first refresh read the 1 m stand-ins and showed "x 1 m, y 1 m, z 1 m")
+		const bool Busy = Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork();
+		if (Busy) bConceptRefreshWhenIdle = true;
+		else if (bConceptRefreshWhenIdle) { bConceptRefreshWhenIdle = false; RefreshConcept(); }
 	}
 	else if (ConceptShownForParts != -1) { ConceptShownForParts = -1; RefreshConcept(); }
 
@@ -402,18 +418,18 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildCreationCard()
 			]
 		]
 
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Understanding request")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Planning structure")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("Creating major assemblies")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("Generating components")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Adding materials")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Setting behaviour")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Finalizing")) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Naming the thing and its systems")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Listing the parts")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("How the parts nest")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("How the parts connect")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Sizes, materials and roles")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Motion, if it operates")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Built as a coarse world")) ]
 
 		+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
 
 		+ SVerticalBox::Slot().AutoHeight()
-		[ SNew(STextBlock).Text(FText::FromString(TEXT("This usually takes a few seconds."))).Font(Font(10)).ColorAndOpacity(Quiet) ]
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("The local model works for minutes on this machine. Each pass shows here as it lands, the card fills in, and the world is rebuilt after every pass."))).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
 	);
 }
 
@@ -1109,21 +1125,28 @@ void SNexaStudioPanel::RefreshDetails()
 int32 SNexaStudioPanel::CurrentStepIndex() const
 {
 	if (!Subsystem.IsValid()) return -1;
+	if (bStepsDone && !Subsystem->IsUnderstanding() && !Subsystem->IsCreating()) return -1;   // every step ticked
 	// While the local model works, the seven steps track its passes instead of the synthesis stages: the outline is
 	// "understanding" and "planning", the structure is "assemblies" and "components", behaviour is "behaviour".
 	if (Subsystem->IsUnderstanding())
 	{
 		using S = nexa::application::Progress::Stage;
+		// the steps are the passes; a repair belongs to the pass being repaired, so the last real pass is kept
+		int32 Step = LastPassStep;
 		switch (static_cast<S>(Subsystem->UnderstandingStage()))
 		{
-		case S::Understanding: return static_cast<int32>(ENexaStep::Understanding);
-		case S::OutlineReady: case S::Structuring: return static_cast<int32>(ENexaStep::Planning);
-		case S::StructureReady: return static_cast<int32>(ENexaStep::Components);
-		case S::Animating: return static_cast<int32>(ENexaStep::Behaviour);
-		case S::Repairing: return static_cast<int32>(ENexaStep::Components);
-		case S::BehaviourReady: case S::Finished: return static_cast<int32>(ENexaStep::Finalizing);
-		default: return static_cast<int32>(ENexaStep::Understanding);
+		case S::Understanding: case S::SystemsReady: Step = static_cast<int32>(ENexaStep::Understanding); break;
+		case S::OutlineReady: Step = static_cast<int32>(ENexaStep::Planning); break;
+		case S::Structuring: Step = LastPassStep < static_cast<int32>(ENexaStep::Assemblies) ? static_cast<int32>(ENexaStep::Assemblies) : static_cast<int32>(ENexaStep::Components); break;
+		case S::StructureReady: Step = static_cast<int32>(ENexaStep::Components); break;
+		case S::Sizing: case S::SizesReady: Step = static_cast<int32>(ENexaStep::Materials); break;
+		case S::Animating: Step = static_cast<int32>(ENexaStep::Behaviour); break;
+		case S::BehaviourReady: case S::Finished: Step = static_cast<int32>(ENexaStep::Finalizing); break;
+		case S::Repairing: default: break;
 		}
+		if (Step < 0) Step = static_cast<int32>(ENexaStep::Understanding);
+		LastPassStep = Step;
+		return Step;
 	}
 	const int32 Done = Subsystem->CreationStagesDone();
 	if (Done < 0) return -1;
@@ -1136,6 +1159,8 @@ int32 SNexaStudioPanel::CurrentStepIndex() const
 
 FText SNexaStudioPanel::CreationTitle() const
 {
+	if (bStepsDone && Subsystem.IsValid() && !Subsystem->IsUnderstanding() && !Subsystem->IsCreating() && Subsystem->HasUnderstanding())
+		return FText::FromString(TEXT("Done - your ") + Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())).ToLower() + TEXT(" is built"));
 	if (Subsystem.IsValid() && Subsystem->IsUnderstanding())
 	{
 		const FString Note = Subsystem->UnderstandingProgress();
@@ -1156,9 +1181,11 @@ EVisibility SNexaStudioPanel::CreationVisibility() const
 {
 	if (!Subsystem.IsValid()) return EVisibility::Collapsed;
 	const double Now = FPlatformTime::Seconds();
+	// the steps stay up for the whole run; the concept card fills in below them, never on top of them
 	if (Subsystem->IsUnderstanding()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
 	if (Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
-	// leave every step ticked for a moment, so the last one is seen to complete rather than vanishing
+	// a finished run leaves every step ticked until the next sentence; a template creation fades after a moment
+	if (bStepsDone) return EVisibility::HitTestInvisible;
 	return (LastCreationSeen > 0.0 && Now - LastCreationSeen < 1.6) ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
 }
 
@@ -1252,6 +1279,7 @@ void SNexaStudioPanel::Submit()
 	if (!Subsystem.IsValid() || !InstructionBox.IsValid()) return;
 	const FString Words = InstructionBox->GetText().ToString().TrimStartAndEnd();
 	if (Words.IsEmpty()) return;
+	bStepsDone = false;
 	bReplyIsARefusal = !Subsystem->Say(Words, Reply);
 	InstructionBox->SetText(FText::GetEmpty());
 	RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory();
@@ -1354,7 +1382,7 @@ TSharedRef<ITableRow> SNexaStudioPanel::MakeRow(TSharedPtr<FNexaHierarchyRow> It
 	return SNew(STableRow<TSharedPtr<FNexaHierarchyRow>>, Owner).Style(RowStyle()).Padding(FMargin(2, 3))
 	[
 		SNew(STextBlock).Text(FText::FromString(Item.IsValid() ? Item->Label : FString()))
-			.Font(Font(11, bChosen)).ColorAndOpacity(bChosen ? FSlateColor(Accent) : FSlateColor(Plain))
+			.Font(Font(11, bChosen)).ColorAndOpacity(bChosen ? FSlateColor(Accent) : FSlateColor(Plain)).AutoWrapText(true)
 	];
 }
 
@@ -1412,6 +1440,13 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 				return FText::FromString(bBuilt ? TEXT("Coarse construction from this understanding - roles and relations placed, nothing measured")
 				                                : TEXT("Concept structure - geometry not yet constructed"));
 			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
+		]
+		// while the model still works, one line: what has landed so far is what is shown and built below
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(STextBlock).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true)
+			.Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->IsUnderstanding() ? EVisibility::Visible : EVisibility::Collapsed; })
+			.Text(FText::FromString(TEXT("So far - the steps above are still running; the world is rebuilt after each one.")))
 		]
 
 		+ SVerticalBox::Slot().FillHeight(3.f).Padding(0, 10, 0, 0)
@@ -1508,10 +1543,38 @@ void SNexaStudioPanel::RefreshConcept()
 			TSharedPtr<FNexaHierarchyRow> R = MakeShared<FNexaHierarchyRow>(); R->Depth = Depth;
 			R->Label = FString::ChrN(Depth * 3, TEXT(' ')) + Label; ConceptRows.Add(R);
 		};
+		// the size the built world gave the part, read from its entity's own card: "Shape: box, x 10 m, y 10 m, z 0.5 m"
+		auto SizeOf = [&](const nexa::knowledge::PhysicalPart& P) -> FString {
+			if (!Subsystem->GetKernel()) return FString();
+			const nexa::world::World& W = Subsystem->GetKernel()->view();
+			for (const auto& Pair : W.entities())
+			{
+				if (Pair.second.category != "understood.part" || Pair.second.name != P.name) continue;
+				const FString Card = Subsystem->Inspect(Pair.first, false);
+				int32 At = Card.Find(TEXT("Shape: ")); if (At < 0) return FString();
+				FString Line = Card.Mid(At + 7); int32 End = Line.Find(TEXT("\n")); if (End >= 0) Line = Line.Left(End);
+				Line = Line.Replace(TEXT("box, "), TEXT("")).Replace(TEXT("cylinder, "), TEXT("")).TrimEnd();
+				if (Line.EndsWith(TEXT("."))) Line.LeftChopInline(1);
+				// "0.277778 m" is a stand-in size printed raw; two decimals is what a person reads
+				FString Rounded; FString Number;
+				auto Flush = [&]() {
+					if (Number.IsEmpty()) return;
+					FString F = FString::Printf(TEXT("%.2f"), FCString::Atof(*Number));
+					if (F.Contains(TEXT("."))) { while (F.EndsWith(TEXT("0"))) F.LeftChopInline(1); if (F.EndsWith(TEXT("."))) F.LeftChopInline(1); }
+					Rounded += F; Number.Empty();
+				};
+				for (TCHAR C : Line) { if (FChar::IsDigit(C) || (C == TEXT('.') && !Number.IsEmpty())) Number.AppendChar(C); else { Flush(); Rounded.AppendChar(C); } }
+				Flush();
+				return Rounded;
+			}
+			return FString();
+		};
 		TFunction<void(const nexa::knowledge::PhysicalPart&, int32)> AddPart = [&](const nexa::knowledge::PhysicalPart& P, int32 Depth) {
 			FString Label = Human(UTF8_TO_TCHAR(P.name.c_str()));
 			if (P.count > 1) Label += FString::Printf(TEXT("  x%d"), P.count);
+			if (P.role != nexa::knowledge::PartRole::Unknown) Label += TEXT("  [") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(P.role))).Replace(TEXT("_"), TEXT(" ")) + TEXT("]");
 			if (!P.material.empty()) Label += TEXT("  (") + Human(UTF8_TO_TCHAR(P.material.c_str())).ToLower() + TEXT(")");
+			const FString Size = SizeOf(P); if (!Size.IsEmpty()) Label += TEXT("  ") + Size;
 			Row(Label, Depth);
 			for (const auto& Child : G.parts) if (Child.parent == P.id) AddPart(Child, Depth + 1);
 		};

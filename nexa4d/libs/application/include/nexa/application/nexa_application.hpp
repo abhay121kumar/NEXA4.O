@@ -66,6 +66,9 @@ struct Progress {
   Stage stage = Stage::Understanding;
   std::string note;          // "11 parts in 3 systems", "asking again for parents: 8 problems (attempt 1 of 2)"
   double seconds = 0.0;      // since understand() began
+  // At a milestone (systems, outline, structure, sizes, behaviour) the graph as it stands, validated the same way the
+  // final answer is, so a window can show and build what has landed while the model works on the rest. Null otherwise.
+  std::shared_ptr<const ValidatedPhysicalGraph> snapshot;
 };
 using ProgressFn = std::function<void(const Progress&)>;
 
@@ -120,9 +123,15 @@ class NexaApplication {
     UnderstandingResult out;
     const auto t0 = std::chrono::steady_clock::now();
     auto elapsed = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); };
+    const PhysicalGraph* live = nullptr; const Expectations* liveExpect = nullptr;   // set once the graph exists
     auto tell = [&](Progress::Stage s, const std::string& note) {
       out.narrative.push_back(note);
-      if (progress) progress({s, note, elapsed()});
+      if (!progress) return;
+      Progress p; p.stage = s; p.note = note; p.seconds = elapsed();
+      const bool milestone = s == Progress::Stage::SystemsReady || s == Progress::Stage::OutlineReady || s == Progress::Stage::StructureReady
+                          || s == Progress::Stage::SizesReady || s == Progress::Stage::BehaviourReady;
+      if (milestone && live && liveExpect) p.snapshot = std::make_shared<ValidatedPhysicalGraph>(validator_.validate(*live, true, *liveExpect));
+      progress(p);
     };
 
     if (!model_) { out.error_code = "NO_MODEL"; out.detail = "No local model is connected, so NEXA can only make what it already knows how to make."; return out; }
@@ -131,6 +140,7 @@ class NexaApplication {
     out.anchor = anchorFor(prompt);
     Expectations expect = out.anchor.expectations();
     PhysicalGraph g;
+    live = &g; liveExpect = &expect;
     g.source_prompt = prompt;
     g.requested_subject = out.anchor.requested_subject;
     g.subject = out.anchor.requested_subject;

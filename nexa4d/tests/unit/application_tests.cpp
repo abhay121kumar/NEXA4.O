@@ -390,6 +390,24 @@ int main(int argc, char** argv) {
             && std::any_of(back.validated.graph.relationships.begin(), back.validated.graph.relationships.end(), [](const kn::PhysicalRelation& x) { return x.provenance == kn::Provenance::Derived && x.type == kn::RelationType::Above; }));
   }
 
+  // ---- the owner's run of 2026-09-13: the model called both floors structural elements. By their names they are storeys.
+  {
+    auto model = std::make_shared<ScriptedModel>();
+    const char* homePrompt = "Create a small two-storey family home with a ground floor and a first floor.";
+    const char* homeSubject = R"({"subject":"small two-storey family home","systems":["Structural system"]})";
+    const char* homeParts = R"({"parts":[{"system":"structural_system","name":"Walls"},{"system":"structural_system","name":"First floor"},{"system":"structural_system","name":"Ground floor"}]})";
+    const char* homeParents = R"({"parents":{"walls":"ground_floor","first_floor":"","ground_floor":""}})";
+    const char* homeRelations = R"({"relationships":[{"from":"walls","type":"supports","to":"first_floor"}],"required_capabilities":[]})";
+    const char* homeDims = R"({"dimensions":[],"materials":[],"shapes":[],"roles":{"walls":"structural_element","first_floor":"structural_element","ground_floor":"structural_element"},"uncertainties":[]})";
+    model->answers = {homeSubject, homeParts, homeParents, homeRelations, homeDims};
+    NexaApplication app(model, cfg);
+    auto r = app.understand(homePrompt);
+    const auto* gf = r.validated.graph.part("ground_floor"); const auto* ff = r.validated.graph.part("first_floor");
+    bool noted = false; for (const auto& u : r.validated.graph.uncertainties) if (u.find("treated as a storey by its name") != std::string::npos) noted = true;
+    h.check("A17_a_part_named_as_a_storey_is_a_storey_whatever_the_model_called_it", r.ok && gf && ff && gf->role == kn::PartRole::Level && ff->role == kn::PartRole::Level && noted && r.derived_relations >= 3,
+            r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations));
+  }
+
   // ---- the retrieval boundary: candidates from a source are shown as candidates, and what the model keeps is stamped
   {
     auto model = std::make_shared<ScriptedModel>();

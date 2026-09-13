@@ -265,25 +265,31 @@ bool FNexaUnderstandingBuildsAWorld::RunTest(const FString&)
 	TestTrue(TEXT("the reply names the thing"), reply.Contains(TEXT("family home")));
 	int32 guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork() || P->GetKernel()->pendingJobs() > 0) && guard++ < 400) P->Tick(0.016f);
-	// the fixture: the thing, 3 systems, 9 parts
-	int32 parts = 0, systems = 0, roots = 0, partsDrawn = 0; uint64 Roof = 0;
+	// the fixture: the thing and 9 parts. Two of them are storeys by their names (ground floor, first floor), so the
+	// storeyed envelope is raised: slabs, wall runs with assumed openings, a roof - pieces under their parts, no system
+	// containers. Every part has its entity; containers (walls, roof) carry no shape of their own.
+	int32 parts = 0, pieces = 0, roots = 0, partsDrawn = 0; uint64 Ground = 0, First = 0, Foundation = 0;
 	for (const auto& Pair : P->GetKernel()->view().entities())
 	{
 		if (Pair.second.category == "understood.part") { ++parts; if (P->ActorFor(Pair.first)) ++partsDrawn; }
-		else if (Pair.second.category == "understood.system") ++systems;
+		else if (Pair.second.category == "understood.piece") ++pieces;
 		else ++roots;
-		if (Pair.second.name == "roof") Roof = Pair.first;
+		if (Pair.second.name == "ground floor") Ground = Pair.first;
+		if (Pair.second.name == "first floor") First = Pair.first;
+		if (Pair.second.name == "foundation") Foundation = Pair.first;
 	}
 	TestEqual(TEXT("one entity per part"), parts, 9);
-	TestEqual(TEXT("one container per system"), systems, 3);
+	TestTrue(TEXT("construction pieces hang under the parts"), pieces >= 8);
 	TestEqual(TEXT("and the thing itself"), roots, 1);
-	TestEqual(TEXT("every part is drawn"), partsDrawn, 9);
-	TestTrue(TEXT("the parts keep the graph's hierarchy: the roof is under the walls"), Roof != 0 && P->GetKernel()->view().hasEntity(P->GetKernel()->view().entity(Roof).parent)
-	         && P->GetKernel()->view().entity(P->GetKernel()->view().entity(Roof).parent).name == "walls");
+	TestTrue(TEXT("every part with a shape is drawn (containers have none)"), partsDrawn >= 7);
+	TestTrue(TEXT("the two storeys stand at different heights, first above ground"), Ground != 0 && First != 0
+	         && P->GetKernel()->view().entity(First).local.position.z > P->GetKernel()->view().entity(Ground).local.position.z + 2.0);
+	TestTrue(TEXT("the foundation lies under the ground storey"), Foundation != 0 && Ground != 0
+	         && P->GetKernel()->view().entity(Foundation).local.position.z < P->GetKernel()->view().entity(Ground).local.position.z);
 	const uint64 hashBefore = P->ContentHash();
-	const bool taller = P->Say(TEXT("make the roof taller"), reply);
+	const bool taller = P->Say(TEXT("make the foundation taller"), reply);
 	TestTrue(TEXT("a second sentence changes one part of what was built"), taller && P->ContentHash() != hashBefore);
-	TestTrue(TEXT("and says so in terms of that part"), reply.Contains(TEXT("roof")));
+	TestTrue(TEXT("and says so in terms of that part"), reply.Contains(TEXT("foundation")));
 	return true;
 }
 

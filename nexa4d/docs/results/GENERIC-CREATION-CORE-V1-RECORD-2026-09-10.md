@@ -328,6 +328,66 @@ with its own card (understood, wood, box 0.9 m x 0.25 m x 3 m).
 
 Not yet done from the review: WP7 (the live Studio proof: a live prompt with the model attached, in the Studio window).
 
+## CURRENT — 2026-09-12 late evening: the owner's own run through the application, and what it exposed
+
+The owner ran the application (one command, `run-nexa.cmd`, rebuild then run) with the home sentence at 22:47. What they
+saw, from their eleven screenshots and the saved understanding (`builds/bench/home-runs/owner-2257/last.json`, the log
+beside it): a sample piston block loaded at start and went black when the model started; the progress card and the
+concept card drawn on top of each other; step labels from the old template ("Creating major assemblies"); after 568 s
+an open grey box with loose blocks inside - no floors visible, no roof, no door - because the 7B named no openings,
+called the roof trusses the roof's only structure, attached the siding to the trusses, and the planner made the floor
+joists the walls' owner ("supports a storey") and found no roof ("above the top storey"). My report before that run
+had called the run-6 world "recognisable as a building with a door"; the owner's answer was a different answer, and I
+had not looked at a picture of it. Ruled: never again claim from a tree; render the owner's own run and look.
+
+Fixed, all generic, all verified on the owner's saved run rendered through the engine
+(`builds/ue/understanding-shots/owner-2257-fixes-3/`: resting, from-front, from-above, selected):
+- start EMPTY (the fixture loads only for the capture harnesses); one card while the model works (steps and the note
+  inside the concept card once a preview exists); the seven steps are the real passes; runtime diagnostics
+  (`NexaRuntime` every 5 s: process cpu, memory, threads, fps, pass, seconds since progress; warning after 120 s);
+- the understanding is shown and BUILT live: every milestone hands a validated snapshot to the window and the coarse
+  world is rebuilt (previews at systems, parts, structure, sizes; then the final build);
+- planner: element kinds by relations first, then by construction vocabulary in the names (foundation/footing,
+  roof/truss/rafter, wall; siding/cladding = walls' face; flooring = on its storey; joists/beams = members under a
+  storey) - never a member as the walls; surfaces become layers on their hosts, members become rods under them;
+- provider: a storeyed envelope always has its conventional elements - when the understanding names no roof, no door,
+  no windows, they are added as ASSUMED pieces (named "(assumed)", listed in the assumptions, never counted as parts);
+  gable ends close the roof; upper slabs reach 0.15 m past the walls so storeys read from outside; door leaf walnut,
+  windows glass; cladding never covers an opening;
+- card rows carry role, material and the built size, refreshed after the build settles (the first refresh read the 1 m
+  stand-ins); rows wrap; a front-view picture joined the shot sequence.
+The picture now: a two-storey house with a gable roof, a band between the storeys, windows on both storeys, a door on
+the front, on a foundation slab; 112 entities, every one traceable to one of the 8 understood parts. It is coarse and
+unmeasured and the card says so. The owner's frozen criteria for home are unchanged and still not met by the model's
+answer (no staircase, no opening named by the model); what changed is that what the model did give now builds into a
+building. Native 26 of 26 (construction 28 checks incl. the owner's run as fixture C6), in-engine 22 of 22.
+
+## CURRENT — 2026-09-13 morning: the owner's second run, and two more rules
+
+The owner ran again at 08:00 (7B, 621 s; understanding kept as `builds/bench/home-runs/owner-0810/last.json` and as the
+fixture `tests/fixtures/knowledge/home-understanding-7b-20260913.json`). The model called "Ground floor" and "First
+floor" structural elements, so no storey was found and the primitive path ran: a 10 m cube named "Walls". And the
+scroll container I had put around the left column let the concept card be pushed out of view.
+
+Fixed: a part named with a storey ordinal and floor/storey/level IS a storey (role derived to `level`, the model's role
+kept in the uncertainties; the planner applies the same reading to older files) - test A17, C4b, C7; the left column is
+a plain stack again (steps card at its height, concept card filling the rest with its lists scrolling inside), verified
+mid-run on a live 3B picture. Rendered through the engine, this morning's answer builds as a two-storey house with band,
+windows, door, gable roof and foundation (`builds/ue/understanding-shots/owner-0810-fixes-1/`). In-engine test P10_9
+now expects the envelope on its fixture (two storeys at different heights, foundation under the ground storey, a second
+sentence changing the foundation). Native 26 of 26, in-engine 22 of 22.
+
+Later the same morning (owner's third run, 562 s, screenshots 08:58-09:06: the house, with the card listing roles,
+materials and sizes): two asks - the steps must stay visible when the run has finished (they faded after 1.6 s), and
+NEXA must say in words that the thing is built. Done: when a run finishes the steps card stays up with every step
+ticked and the title "Done - your <thing> is built" until the next sentence, and the reply bubble carries one sentence
+("Your small two-storey family home is built: 9 parts, 87 pieces you can select and change, coarse and unmeasured. N
+things assumed or read from names, M not done; the card lists them. 202 s. Click any part, or tell me what to change."),
+verified on a live 3B run photographed after completion (`builds/ue/understanding-shots/live-3b-20260913-091400/`).
+That picture also showed the roof pitch BLACK: the model had said "steel", and the renderer set Metallic 1.0 for any
+metal name, which in this shadowless rig without reflections is black - the same cause as the black engine block the
+owner saw on 2026-09-12 22:15, which I had wrongly attributed to the model load. Metals are now tinted (Metallic 0.35).
+
 ## CURRENT IMPLEMENTATION
 
 Five bounded questions per prompt - outline, hierarchy, relationships, behaviour (if it operates), dimensions - each under
@@ -665,6 +725,20 @@ engine re-run and the scripted tests show it. Nothing has been downloaded.
   resending and regenerating the whole document. Run 2 priced the whole-document repair at seven minutes a round.
 
 ## Reproduce
+
+Since 2026-09-12 22:00 the application is run by one command that rebuilds it from the current source first (Unreal's
+incremental build: seconds when nothing changed, minutes after a large change) and then starts it. There is no
+installed copy and no installer any more: the 2026-09-10 installed copy and the 0.16.0 archive were deleted as stale
+duplicates at the owner's request.
+
+```
+"D:\personal project\NEXA-4\nexa4d\run-nexa.cmd"            rebuild, then run
+"D:\personal project\NEXA-4\nexa4d\run-nexa.cmd" -NoBuild   run only
+```
+
+Verified 22:02-22:08: full first compile 347 s (the build cache had been cleared for the cancelled cook), the
+application opened and drew. The gate commands below still name the installed executable and are HISTORICAL until
+`product-gates.ps1` is pointed at the editor-built binary.
 
 ```
 "builds\windows-x64\installed\NexaStudio.exe" -windowed -nosplash -RenderOffScreen -NexaUnderstandTest="D:\personal project\NEXA-4\nexa4d\builds\ue\understand-test" -abslog="D:\personal project\NEXA-4\nexa4d\builds\logs\understand-test.log"

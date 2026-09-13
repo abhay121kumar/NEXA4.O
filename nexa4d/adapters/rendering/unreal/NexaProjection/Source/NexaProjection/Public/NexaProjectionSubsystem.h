@@ -82,6 +82,7 @@ public:
 	FString UnderstandingProgress() const;                      // the last progress note, for the interface
 	int32 UnderstandingStage() const;                           // nexa::application::Progress::Stage as an int, -1 when idle
 	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
+	FString BuildAcknowledgement() const;                       // "Your two storey family home is built: ..." after the final build
 	bool SaveUnderstanding(const FString& Path) const;
 	bool LoadUnderstanding(const FString& Path, FString& OutReply);
 	void ClearUnderstanding() { Understanding.Reset(); }
@@ -158,11 +159,14 @@ private:
 	nexa::interaction::EditHistory History;
 	struct FCreation;
 	TSharedPtr<FCreation> Creation;
+	int32 LastBuildEntities = 0; TArray<FString> LastBuildAssumptions, LastBuildLimitations; double LastBuildSeconds = 0.0;
 	bool bCreationFinished = false;
 	TSet<uint64> Hidden;
 	void StepCreation();
 	// The understanding becomes a coarse world of primitives through the same synthesiser the stool uses.
-	void BuildFromUnderstanding();
+	void BuildFromUnderstanding(bool bPreview = false);
+	// runtime diagnostics into the log: cpu, memory, threads, frame rate, stage; a warning when nothing moves
+	void LogRuntimeDiagnostics(float DeltaTime);
 	bool BeginCreation(const FString& Words, FString& OutReply);
 
 	// The composition root. Everything that plans, interprets or talks to a model is built there, not here.
@@ -176,5 +180,11 @@ private:
 	bool bUnderstandingFinished = false;
 	FString UnderstandingPrompt;
 	float FrameRateBefore = 0.f;
+	TSharedPtr<nexa::application::UnderstandingResult> PendingPreview;   // a milestone snapshot the game thread has not built yet
+	int32 PreviewsBuilt = 0;
+	double LastProgressChangeSeconds = 0.0, LastDiagnosticsSeconds = 0.0, FrameSecondsAccum = 0.0;
+	int32 FramesAccum = 0;
+	FString LastProgressNoteSeen;
+	uint64 LastKernelCpu100ns = 0, LastUserCpu100ns = 0; double LastCpuSampleSeconds = 0.0;
 	void PollUnderstanding();
 };

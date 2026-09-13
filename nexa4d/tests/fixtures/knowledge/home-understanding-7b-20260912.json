@@ -1,0 +1,414 @@
+{
+ "assessment": {
+  "capability_coverage": "PASS",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "CONCEPT_ONLY",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "NOT_CHECKED",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "PASS",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "PASS"
+ },
+ "behaviours": [],
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "derived_relations": 1,
+ "diagnostics": [],
+ "dimensions": [
+  {
+   "measure": "height",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 0.5,
+   "unit": "m",
+   "value": 0.5
+  },
+  {
+   "measure": "length",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "foundation_2",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "length",
+   "part": "floor_joists",
+   "provenance": "estimated",
+   "si": 6.0,
+   "unit": "m",
+   "value": 6.0
+  },
+  {
+   "measure": "width",
+   "part": "floor_joists",
+   "provenance": "estimated",
+   "si": 0.2,
+   "unit": "m",
+   "value": 0.2
+  },
+  {
+   "measure": "length",
+   "part": "roof_trusses",
+   "provenance": "estimated",
+   "si": 6.0,
+   "unit": "m",
+   "value": 6.0
+  },
+  {
+   "measure": "width",
+   "part": "roof_trusses",
+   "provenance": "estimated",
+   "si": 0.2,
+   "unit": "m",
+   "value": 0.2
+  },
+  {
+   "measure": "thickness",
+   "part": "roofing_material",
+   "provenance": "estimated",
+   "si": 0.05,
+   "unit": "m",
+   "value": 0.05
+  },
+  {
+   "measure": "length",
+   "part": "siding",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "siding",
+   "provenance": "estimated",
+   "si": 0.2,
+   "unit": "m",
+   "value": 0.2
+  },
+  {
+   "measure": "length",
+   "part": "flooring",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  },
+  {
+   "measure": "width",
+   "part": "flooring",
+   "provenance": "estimated",
+   "si": 10.0,
+   "unit": "m",
+   "value": 10.0
+  }
+ ],
+ "field_repairs": 2,
+ "knowledge_claims": 0,
+ "knowledge_source": "none",
+ "model_identity": {
+  "licence": "Apache-2.0",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 4683074240,
+  "weights_file": "qwen2.5-7b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:a3392d785f213867"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Two-Storey Family Home: 5 systems",
+  "Asking again for parts: 2 problems (attempt 1 of 2)",
+  "8 parts in 5 systems",
+  "Working out how the parts nest",
+  "Asking again for parents: 7 problems (attempt 1 of 2)",
+  "Working out how the parts connect",
+  "5 parts mounted on others, 12 connections",
+  "Estimating sizes and materials",
+  "12 estimated sizes",
+  "1 relation derived from the parts' roles and names",
+  "Assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage PASS, generation CONCEPT_ONLY"
+ ],
+ "original_diagnostics": [],
+ "parts": [
+  {
+   "count": 1,
+   "id": "foundation_2",
+   "material": "concrete",
+   "name": "Foundation",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "foundation"
+  },
+  {
+   "count": 1,
+   "id": "floor_joists",
+   "material": "wood",
+   "name": "Floor Joists",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "rod",
+   "source": "",
+   "system": "structural_frame"
+  },
+  {
+   "count": 1,
+   "id": "siding",
+   "material": "wood",
+   "name": "Siding",
+   "parent": "ground_floor",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "walls"
+  },
+  {
+   "count": 1,
+   "id": "roof_trusses",
+   "material": "metal",
+   "name": "Roof Trusses",
+   "parent": "ground_floor",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "rod",
+   "source": "",
+   "system": "roof"
+  },
+  {
+   "count": 1,
+   "id": "roofing_material",
+   "material": "asphalt",
+   "name": "Roofing Material",
+   "parent": "roof_trusses",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "roof"
+  },
+  {
+   "count": 1,
+   "id": "flooring",
+   "material": "wood",
+   "name": "Flooring",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "plate",
+   "source": "",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "first_floor",
+   "material": "",
+   "name": "first floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "source": "the request",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "ground_floor",
+   "material": "",
+   "name": "ground floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "source": "the request",
+   "system": "floors"
+  }
+ ],
+ "purpose": "",
+ "relationships": [
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "flooring",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "flooring",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "floor_joists",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "floor_joists",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "roof_trusses",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roofing_material",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "roofing_material",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof_trusses",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "foundation_2",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof_trusses",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_joists",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "siding",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "attached_to"
+  },
+  {
+   "axis": "z",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: storeys named with ordinals stand in that order",
+   "to": "ground_floor",
+   "type": "above"
+  }
+ ],
+ "removed_information": [],
+ "repair_attempts": 2,
+ "requested_subject": "small two-storey family home",
+ "required_capabilities": [],
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 14.4782352,
+ "seconds_to_outline": 92.8860589,
+ "seconds_total": 567.9753862,
+ "section_reasks": 0,
+ "source_prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+ "states": [],
+ "subject": "Two-Storey Family Home",
+ "systems": [
+  {
+   "id": "foundation",
+   "name": "Foundation",
+   "purpose": ""
+  },
+  {
+   "id": "structural_frame",
+   "name": "Structural Frame",
+   "purpose": ""
+  },
+  {
+   "id": "roof",
+   "name": "Roof",
+   "purpose": ""
+  },
+  {
+   "id": "walls",
+   "name": "Walls",
+   "purpose": ""
+  },
+  {
+   "id": "floors",
+   "name": "Floors",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 1592,
+ "uncertainties": [
+  "The exact dimensions of the roof trusses and roof material may vary.",
+  "The exact dimensions of the siding may vary based on the specific design."
+ ],
+ "unsupported_capabilities": []
+}

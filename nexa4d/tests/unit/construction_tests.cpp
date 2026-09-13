@@ -7,6 +7,7 @@
 //
 //   argv[1]  result json
 #include <cmath>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -147,8 +148,12 @@ int main(int argc, char** argv) {
   h.check("C4_the_selector_chooses_the_envelope_for_a_storeyed_understanding", chosen.provider_id == "storey-envelope" && chosen.relations.size() == 8
           && std::any_of(chosen.assumptions.begin(), chosen.assumptions.end(), [](const std::string& a) { return a.rfind("assessment:", 0) == 0; }));
   { PhysicalGraph g = storeyed(); for (auto& p : g.parts) p.role = PartRole::Unknown;
+    for (auto& p : g.parts) { if (p.id == "ground_floor") p.name = "lower slab"; if (p.id == "first_floor") p.name = "upper slab"; }   // no storey by role or by name
     const auto fallback = planFromUnderstanding(v.validate(g, true, asked));
-    h.check("C4_without_roles_the_primitive_mapper_is_used_and_says_so", fallback.provider_id == "graph-synthesis" && fallback.validate().empty()); }
+    h.check("C4_without_a_storey_by_role_or_name_the_primitive_mapper_is_used_and_says_so", fallback.provider_id == "graph-synthesis" && fallback.validate().empty()); }
+  { PhysicalGraph g = storeyed(); for (auto& p : g.parts) if (p.role == PartRole::Level) p.role = PartRole::StructuralElement;   // the 7B's answer of 2026-09-13
+    const auto byName = planFromUnderstanding(v.validate(g, true, asked));
+    h.check("C4_storeys_named_ground_and_first_floor_raise_the_envelope_whatever_the_role", byName.provider_id == "storey-envelope"); }
   h.check("C4_the_same_understanding_gives_the_same_plan", planFromUnderstanding(u).toJson() == chosen.toJson());
   {
     LogSink sink; nexa::creation::UserEdits none; nexa::creation::SynthesisState state;
@@ -165,6 +170,39 @@ int main(int argc, char** argv) {
             && first != nexa::foundation::kNoId && ground != nexa::foundation::kNoId && w.entity(first).local.position.z > w.entity(ground).local.position.z + 2.0);
     h.check("C5_the_world_has_every_planned_entity", w.entities().size() == chosen.entities.size(), std::to_string(w.entities().size()) + " vs " + std::to_string(chosen.entities.size()));
   }
+  // ---- the owner's own run (7B, 2026-09-12 22:47, kept unchanged as a fixture): foundation by name, roof by name,
+  //      no wall part (the walls belong to the storeys), joists as members under a storey, siding on the walls,
+  //      roofing on the roof, flooring on its storey, and an assumed door because the model named no opening
+  if (argc > 2) {
+    std::ifstream in(argv[2]); Json j = Json::parse(in); PhysicalGraph g; auto rd = fromJson(j, g);
+    Expectations home; home.requested_head = "home"; home.requested_subject = "small two-storey family home";
+    const auto uo = v.validate(g, true, home);
+    const auto cpo = planConstruction(uo);
+    auto hostOf = [&](const std::vector<nexa::planning::Attached>& v2, const std::string& id) -> std::string { for (const auto& a : v2) if (a.part_id == id) return a.host_kind + ":" + a.host; return "-"; };
+    h.check("C6_the_owners_run_reads_as_a_building", rd.ok && cpo.hasEnvelope() && cpo.levels.size() == 2 && cpo.levels[0].part_id == "ground_floor" && cpo.foundation_part_id == "foundation_2"
+            && cpo.roof && cpo.roof->part_id == "roof_trusses" && !cpo.walls.empty() && cpo.walls[0].part_id == "ground_floor"
+            && hostOf(cpo.members, "floor_joists") == "level:ground_floor" && hostOf(cpo.layers, "siding") == "walls:" && hostOf(cpo.layers, "roofing_material") == "roof:roof_trusses"
+            && hostOf(cpo.layers, "flooring") == "level:first_floor" && cpo.placed.empty(),
+            "foundation=" + cpo.foundation_part_id + " roof=" + (cpo.roof ? cpo.roof->part_id : std::string("-")) + " walls=" + (cpo.walls.empty() ? std::string("-") : cpo.walls[0].part_id)
+            + " joists=" + hostOf(cpo.members, "floor_joists") + " siding=" + hostOf(cpo.layers, "siding") + " flooring=" + hostOf(cpo.layers, "flooring") + " placed=" + std::to_string(cpo.placed.size()));
+    auto ro = provider.build(cpo);
+    bool assumedDoor = false, roofSlopes = false; for (const auto& e : ro.plan.entities) { if (e.name == "assumed door (assumed)") assumedDoor = true; if (e.key == "roof_trusses/east slope") roofSlopes = true; }
+    h.check("C6_the_envelope_gets_an_assumed_door_and_the_named_roof_gets_slopes", ro.ok && ro.plan.validate().empty() && assumedDoor && roofSlopes, ro.ok ? (ro.plan.validate().empty() ? std::string() : ro.plan.validate().front()) : ro.detail);
+  }
+
+  // ---- the owner's run of 2026-09-13 08:00 (7B): both floors came back as structural elements; by their names they
+  //      are storeys, so the envelope is raised; roof deck by name; shingles on it; siding on the walls
+  if (argc > 3) {
+    std::ifstream in(argv[3]); Json j = Json::parse(in); PhysicalGraph g; auto rd = fromJson(j, g);
+    Expectations home; home.requested_head = "home"; home.requested_subject = "small two-storey family home";
+    const auto cpo = planConstruction(v.validate(g, true, home));
+    auto hostOf = [&](const std::vector<nexa::planning::Attached>& v2, const std::string& id) -> std::string { for (const auto& a : v2) if (a.part_id == id) return a.host_kind + ":" + a.host; return "-"; };
+    h.check("C7_storeys_named_as_storeys_raise_the_envelope_even_when_the_model_called_them_structure", rd.ok && cpo.hasEnvelope() && cpo.levels.size() == 2
+            && cpo.levels[0].part_id == "ground_floor" && cpo.foundation_part_id == "foundation_2" && cpo.roof && cpo.roof->part_id == "roof_deck"
+            && hostOf(cpo.layers, "shingles") == "roof:roof_deck" && hostOf(cpo.layers, "siding") == "walls:" && hostOf(cpo.members, "floor_joists").rfind("level:", 0) == 0,
+            "levels=" + std::to_string(cpo.levels.size()) + " foundation=" + cpo.foundation_part_id + " roof=" + (cpo.roof ? cpo.roof->part_id : std::string("-")) + " shingles=" + hostOf(cpo.layers, "shingles") + " joists=" + hostOf(cpo.members, "floor_joists"));
+  }
+
   // ---- control: nothing storeyed, no envelope
   { PhysicalGraph g; g.subject = "engine"; g.requested_subject = "engine"; PhysicalPart p; p.id = "piston"; p.name = "piston"; p.role = PartRole::Mechanism; g.parts.push_back(p); g.completed = {Pass::Systems, Pass::Outline};
     const auto none = planConstruction(v.validate(g, true, {}));

@@ -36,7 +36,7 @@ add_test(NAME unit_physical_graph_to_plan COMMAND physical_graph_to_plan_tests $
 
 add_executable(construction_tests construction_tests.cpp)
 target_link_libraries(construction_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
-add_test(NAME unit_construction COMMAND construction_tests ${CMAKE_BINARY_DIR}/results/unit-construction.json)
+add_test(NAME unit_construction COMMAND construction_tests ${CMAKE_BINARY_DIR}/results/unit-construction.json ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/home-understanding-7b-20260912.json ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/home-understanding-7b-20260913.json)
 
 add_executable(interaction_tests interaction_tests.cpp)
 target_link_libraries(interaction_tests PRIVATE nexa_interaction Threads::Threads)

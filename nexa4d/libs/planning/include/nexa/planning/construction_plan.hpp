@@ -63,6 +63,10 @@ struct Roof {
 /** A part the plan could not lay out: it is placed inside its level so it exists and can be found, and the plan says so. */
 struct PlacedInside { std::string part_id; int level = 0; std::string reason; };
 
+/** A surface on a host (flooring on a storey, roofing on the roof, cladding on the walls) or a member under one (joists
+ *  under a storey, trusses under the roof). host_kind: "level" | "roof" | "walls"; host: the level part id for a level. */
+struct Attached { std::string part_id, host_kind, host; };
+
 struct ConstructionPlan {
   std::string subject, subject_type;         // "small two-storey family home", "understood.small_two_storey_family_home"
   std::map<std::string, std::string> names;  // part id -> the name a person reads, for every part the plan mentions
@@ -75,6 +79,7 @@ struct ConstructionPlan {
   std::optional<Roof> roof;
   std::string foundation_part_id;            // empty when the understanding names no foundation
   std::vector<PlacedInside> placed;
+  std::vector<Attached> layers, members;
   std::vector<std::string> assumptions, limitations;
 
   /** Enough to raise an envelope: at least one level and a footprint with area. */
