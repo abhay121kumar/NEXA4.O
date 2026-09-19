@@ -55,14 +55,14 @@ Allowed `#include` edges (checked by `tools/validation/check-dependencies.ps1`):
 | transactions | foundation, world, constraints, transactions (constraints is same-tier and one-way: constraints never includes transactions; a change set is rejected when it violates a constraint) |
 | constraints | foundation, world, constraints |
 | behaviour | foundation, world, behaviour |
-| runtime | foundation, world, transactions, constraints, behaviour, runtime |
+| runtime | foundation, world, transactions, constraints, behaviour, runtime (`projector.hpp` is the IWorldProjector seam a renderer implements; the kernel never calls a renderer) |
 | evaluation | foundation, world, runtime, evaluation |
 | intent | foundation, world, intent |
 | planning | foundation, world, intent, planning |
-| creation | foundation, world, transactions, constraints, behaviour, intent, planning, creation (consumes a valid CreationPlan only; it never sees a knowledge graph, an assessment or model vocabulary) |
+| creation | foundation, world, transactions, constraints, behaviour, intent, planning, creation (the synthesiser consumes a valid CreationPlan; the construction and behaviour providers consume planning's PhysicalSystemPlan; nothing here sees a knowledge graph, an assessment or model vocabulary. Concrete providers - `procedural/storey_envelope.hpp`, `primitive_concept.hpp`, `motion_behaviours.hpp`, `standard_providers.hpp` - may be included only inside creation, by adapters, apps and tests: never by another libs module) |
 | interaction | foundation, world, transactions, runtime, intent, planning, creation, interaction |
 | knowledge | foundation, third_party, knowledge (what a local model says about a thing, typed and validated; it must never see world, plan or renderer types) |
-| application | foundation, intent, knowledge, planning, creation, third_party, application (the composition root and the pipeline's mapper: `mapping/physical_graph_to_plan.hpp` converts a validated knowledge graph into a CreationPlan; it knows the model seam and knowledge, never an adapter - adapters are handed in by the running app) |
+| application | foundation, intent, knowledge, planning, third_party, application (the understanding pipeline and the world planning service: `planning_service.hpp` converts a validated knowledge graph into a PhysicalSystemPlan and asks the capability registry which registered provider builds it; it never includes `creation` - no concrete provider header - and never an adapter. Providers and adapters are registered by the composition root of the running app: Studio `NexaComposition.h`, the CLI, a test. Checkpoint N1, 2026-09-13) |
 | adapters/* | any libs; never another adapter; may include its external SDK |
 | apps/* | any libs and adapters |
 | tests/* | anything |

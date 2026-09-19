@@ -250,46 +250,47 @@ bool FNexaSentenceChangesAThing::RunTest(const FString&)
 	return true;
 }
 
-// ---- added 2026-09-12: an understanding that comes back is built into a world of its own parts through the generic
-//      graph synthesiser, one entity per part and per system under the thing itself, and a second sentence changes one
-//      part of it. The fixture is a real 3B answer to the frozen home prompt (run 3, 16:37), kept as it came back: it
-//      fails four frozen criteria, and the point here is only that whatever was understood is what gets built.
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaUnderstandingBuildsAWorld, "NexaStudio.Experience.P10_9_AnUnderstandingIsBuiltIntoAWorldOfItsParts", NexaXFlags)
+// The former test authorized a known-failing answer to replace the world with assumed geometry.
+// Preserve that real answer as a negative control; a separate authored fixture exercises successful construction.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaUnderstandingBuildsAWorld, "NexaStudio.Experience.P10_9_IncompleteUnderstandingPreservesWorld", NexaXFlags)
 bool FNexaUnderstandingBuildsAWorld::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
 	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("tests/fixtures/knowledge/home-understanding-3b-20260912.json");
 	FString reply;
+	P->NewWorld(TEXT("existing"));
+	P->Say(TEXT("Make me a three-legged wooden stool about 45 cm high."), reply);
+	int32 guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && guard++ < 400) P->Tick(0.016f);
+	const uint64 Before = P->ContentHash();
 	TestTrue(TEXT("the saved understanding is brought back"), P->LoadUnderstanding(Fixture, reply));
 	TestTrue(TEXT("the reply names the thing"), reply.Contains(TEXT("family home")));
-	int32 guard = 0;
+	guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork() || P->GetKernel()->pendingJobs() > 0) && guard++ < 400) P->Tick(0.016f);
-	// the fixture: the thing and 9 parts. Two of them are storeys by their names (ground floor, first floor), so the
-	// storeyed envelope is raised: slabs, wall runs with assumed openings, a roof - pieces under their parts, no system
-	// containers. Every part has its entity; containers (walls, roof) carry no shape of their own.
-	int32 parts = 0, pieces = 0, roots = 0, partsDrawn = 0; uint64 Ground = 0, First = 0, Foundation = 0;
-	for (const auto& Pair : P->GetKernel()->view().entities())
-	{
-		if (Pair.second.category == "understood.part") { ++parts; if (P->ActorFor(Pair.first)) ++partsDrawn; }
-		else if (Pair.second.category == "understood.piece") ++pieces;
-		else ++roots;
-		if (Pair.second.name == "ground floor") Ground = Pair.first;
-		if (Pair.second.name == "first floor") First = Pair.first;
-		if (Pair.second.name == "foundation") Foundation = Pair.first;
-	}
-	TestEqual(TEXT("one entity per part"), parts, 9);
-	TestTrue(TEXT("construction pieces hang under the parts"), pieces >= 8);
-	TestEqual(TEXT("and the thing itself"), roots, 1);
-	TestTrue(TEXT("every part with a shape is drawn (containers have none)"), partsDrawn >= 7);
-	TestTrue(TEXT("the two storeys stand at different heights, first above ground"), Ground != 0 && First != 0
-	         && P->GetKernel()->view().entity(First).local.position.z > P->GetKernel()->view().entity(Ground).local.position.z + 2.0);
-	TestTrue(TEXT("the foundation lies under the ground storey"), Foundation != 0 && Ground != 0
-	         && P->GetKernel()->view().entity(Foundation).local.position.z < P->GetKernel()->view().entity(Ground).local.position.z);
-	const uint64 hashBefore = P->ContentHash();
-	const bool taller = P->Say(TEXT("make the foundation taller"), reply);
-	TestTrue(TEXT("a second sentence changes one part of what was built"), taller && P->ContentHash() != hashBefore);
-	TestTrue(TEXT("and says so in terms of that part"), reply.Contains(TEXT("foundation")));
+	TestEqual(TEXT("refusal preserves the existing world exactly"), P->ContentHash(), Before);
+	TestTrue(TEXT("refusal is explicit"), P->BuildAcknowledgement().Contains(TEXT("Construction is incomplete")));
+	TestFalse(TEXT("no replacement construction is running"), P->IsCreating());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaAdmittedUnderstanding, "NexaStudio.Experience.P10_10_AdmittedPlanBuildsAndReloads", NexaXFlags)
+bool FNexaAdmittedUnderstanding::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString reply;
+	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("tests/fixtures/understanding/complete-envelope-bridge.json");
+	TestTrue(TEXT("authored bridge fixture loads"), P->LoadUnderstanding(Fixture, reply));
+	int32 guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && guard++ < 400) P->Tick(0.016f);
+	TestTrue(TEXT("admitted plan has visible generated pieces"), P->EntityCount() > 8 && P->ActorCount() > 8);
+	TestTrue(TEXT("construction gate passed for the fixture scope"), P->GetUnderstanding() && P->GetUnderstanding()->construction_gate.passed);
+	const uint64 Before = P->ContentHash();
+	const FString Saved = FPaths::ProjectSavedDir() / TEXT("bridge-test-world.json");
+	TestTrue(TEXT("world saves"), P->SaveWorldFile(Saved, reply));
+	TestTrue(TEXT("world reloads"), P->LoadWorldFile(Saved, reply));
+	TestEqual(TEXT("world identity and content survive reload"), P->ContentHash(), Before);
 	return true;
 }
 

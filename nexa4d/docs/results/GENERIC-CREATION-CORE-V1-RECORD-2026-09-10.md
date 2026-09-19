@@ -12,6 +12,16 @@
 
 ## CURRENT VERIFIED STATUS (2026-09-12)
 
+> **Correction, checkpoint N0, 2026-09-13.** The line below that reads "Home … 10 of 14" describes the 3B CLI bench
+> run of 2026-09-12 19:39 (`builds/bench/home-runs/1948/3b-home.json`). The **current live house** - the owner's
+> Studio runs of 2026-09-12 22:57 and 2026-09-13 08:10 on the 7B, and the 09:14 Studio run on the 3B - scores
+> **8 of 14** on the frozen v2 evaluator. The frozen baseline, the truth matrix and the evaluation separation rule
+> are in `docs/baseline/`; from N0 on, that folder governs the status of the home, not this record.
+> **Checkpoints N0 to N7, 2026-09-13.** Records in `docs/baseline/N*-RECORD-2026-09-13.md`. N0 to N6 met their exit
+> gates. N7 (home construction capability v1) did NOT: three clean 7B runs of the frozen prompt scored 8 of 14 each, the
+> construction gate was not passed, the product says "a coarse home concept is ready". Cause: model knowledge with no
+> structural knowledge source; a decision is needed from the owner (N7 record, section 8).
+
 - No frozen prompt passes every applicable semantic criterion through the CLI binary. Best: 7B engine 12 of 15 at
   10:43 on 2026-09-11 (`LOCAL-MODEL-BENCH-20260911-102128.json`), 10 of 15 on the 15:11 re-run of 2026-09-12 - the
   7B's part list varies between runs; 3B engine 9 of 15 on both. Door, drivetrain, classroom and knee

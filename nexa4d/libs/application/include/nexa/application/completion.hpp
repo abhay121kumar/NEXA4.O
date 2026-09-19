@@ -1,0 +1,232 @@
+// nexa::application — grounded semantic completion (N7A.4).
+//
+// THE PROBLEM. A capability needs things of an understanding: an envelope needs something that encloses, something a
+// person can enter by, something over the top. A model's answer often does not have them, and until now nothing tried
+// to fill the need - the gate simply failed and the run ended with a coarse concept and no explanation a person could
+// act on.
+//
+// THE RULE. A need may be filled, but WHERE THE FILLING CAME FROM decides what it is worth. In order of strength:
+//
+//   1. user stated          the person's own sentence named it
+//   2. already understood   a part in the answer already answers to it
+//   3. recovered            the model named it as a SYSTEM and never listed it as a part ("Walls" with only `siding`
+//                           under it). Recovering it reads the model's own answer and asserts nothing new.
+//                           (Corrected 2026-09-18: this used to say pass A2's rule made a wall impossible. It did not -
+//                           the same answers name "Foundation" as a part under the "Foundation" system.)
+//   4. retrieved            a licensed source proposes it as a component of this kind of thing, and the claim id is
+//                           stamped on the part
+//   5. provider default     nothing filled it, so NEXA assumed the capability's default. THIS DOES NOT SATISFY THE
+//                           GATE. It exists so a coarse thing can still be raised and so the person is told
+//   6. unresolved           nothing filled it and the capability offered no default; it is named and left open
+//
+// WHAT THIS IS NOT. It is not a template and it names no category: the words come from the capability's declared slots
+// and from the request, never from a list of house parts in this file. A part NEXA adds has to be somewhere, so when a
+// slot declares what must hold it, completion places it and records that as NEXA's own `derived` relation - but only
+// ever touching a part completion itself added, never between two parts the answer already had, which are the model's
+// to relate. And a defaulted part is marked `provider_default`, which the gate refuses to count - so
+// completion can never make something pass that was not understood. That is the whole point of separating 4 from 5.
+#pragma once
+
+#include <algorithm>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+
+#include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/knowledge_source.hpp"
+#include "nexa/knowledge/materialization.hpp"
+#include "nexa/planning/capability.hpp"
+#include "nexa/planning/vocabulary.hpp"
+
+namespace nexa::application {
+
+using nexa::knowledge::PhysicalGraph;
+using nexa::knowledge::PhysicalPart;
+using nexa::knowledge::PartRole;
+using nexa::knowledge::Provenance;
+using nexa::planning::CompletionSlot;
+
+/** How one declared need was met, or why it was not. */
+struct SlotOutcome {
+  std::string slot_id, need, basis;
+  std::string filled_with;                    // the part id that meets it, or ""
+  Provenance provenance = Provenance::Unknown;
+  std::string how;                            // ordinary words: what happened and why
+  std::string source, claim_id;               // when a licensed source proposed it
+  std::string hosted_in;                      // the part completion placed this one in, when the slot said it needed one
+  bool added = false;                         // true when completion put a new part into the understanding
+  bool satisfies_gate = false;                // false for a provider default: an assumed part is not an understood one
+
+  nexa::foundation::Json toJson() const {
+    return nexa::foundation::Json{{"slot", slot_id}, {"need", need}, {"basis", basis}, {"filled_with", filled_with},
+                                  {"provenance", nexa::knowledge::name(provenance)}, {"how", how}, {"source", source},
+                                  {"claim_id", claim_id}, {"hosted_in", hosted_in}, {"added", added}, {"satisfies_gate", satisfies_gate}};
+  }
+};
+
+struct CompletionReport {
+  std::vector<SlotOutcome> outcomes;
+  int added = 0, assumed = 0, unresolved = 0, placed = 0;
+  /** What a person is told, one line per thing NEXA had to do something about. */
+  std::vector<std::string> lines() const {
+    std::vector<std::string> out;
+    for (const auto& o : outcomes) if (o.added || o.provenance == Provenance::Unknown) out.push_back(o.how);
+    return out;
+  }
+  nexa::foundation::Json toJson() const {
+    nexa::foundation::Json a = nexa::foundation::Json::array();
+    for (const auto& o : outcomes) a.push_back(o.toJson());
+    return nexa::foundation::Json{{"slots", a}, {"added", added}, {"assumed", assumed}, {"unresolved", unresolved}, {"placed", placed}};
+  }
+};
+
+namespace completion_detail {
+
+namespace voc = nexa::planning::vocabulary;
+
+inline PartRole roleFrom(const std::string& s) {
+  if (s == "structural_element") return PartRole::StructuralElement;
+  if (s == "opening") return PartRole::Opening;
+  if (s == "circulation") return PartRole::Circulation;
+  if (s == "level") return PartRole::Level;
+  if (s == "space") return PartRole::Space;
+  if (s == "surface") return PartRole::Surface;
+  return PartRole::Unknown;
+}
+/** Does any word of `text` answer to the slot's default word, plural-tolerantly? */
+inline bool answersTo(const std::string& text, const std::string& word) {
+  if (word.empty()) return false;
+  const auto have = voc::wordsOf(text), want = voc::wordsOf(word);
+  for (const auto& w : want) for (const auto& h : have) if (voc::sameWord(w, h)) return true;
+  return false;
+}
+inline std::string uniqueId(const PhysicalGraph& g, std::string base) {
+  base = voc::slugify(base);
+  if (base.empty()) base = "part";
+  if (!g.part(base)) return base;
+  for (int i = 2; i < 100; ++i) { const std::string t = base + "_" + std::to_string(i); if (!g.part(t)) return t; }
+  return base + "_x";
+}
+
+}  // namespace completion_detail
+
+/**
+ * Fills what the capability said it needs, from the strongest evidence available, and says so.
+ *
+ * `missing_slot_ids` comes from the capability's own gate, so completion never guesses what is missing.
+ * `candidates` are what a licensed source proposes (N7A.2R: candidates, never requirements).
+ * `request_words` are the person's own words.
+ *
+ * The graph is changed only by ADDING: parts, each with its provenance, and the placement relation for a part
+ * completion itself added. Nothing existing is renamed, removed or related to anything new.
+ */
+inline CompletionReport complete(PhysicalGraph& g,
+                                 const std::vector<CompletionSlot>& slots,
+                                 const std::vector<std::string>& missing_slot_ids,
+                                 const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
+                                 const std::vector<std::string>& request_words) {
+  namespace cd = completion_detail;
+  CompletionReport report;
+  std::map<std::string, std::string> filled;   // slot id -> the part that meets it, for slots that host other slots
+  std::set<std::string> mine;                  // the parts completion itself put into the answer
+  nexa::knowledge::classifySystems(g, [&] { std::vector<std::string> n; for (const auto& c : candidates) if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Component) n.push_back(c.a); return n; }());
+
+  // What already meets each slot, whether or not the capability reported it missing. A need that is met can still be
+  // the HOST of one that is not: when the walls are understood and only the door is absent, the door NEXA adds must
+  // still go in those walls, not float.
+  for (const auto& slot : slots)
+    for (const auto& p : g.parts)
+      if (p.provenance != Provenance::ProviderDefault && cd::answersTo(p.name + " " + p.id, slot.fills_with)) { filled[slot.id] = p.id; break; }
+
+  for (const auto& slot : slots) {
+    if (std::find(missing_slot_ids.begin(), missing_slot_ids.end(), slot.id) == missing_slot_ids.end()) continue;
+    SlotOutcome o; o.slot_id = slot.id; o.need = slot.need; o.basis = slot.basis;
+    const std::string word = slot.fills_with;
+
+    // 1. the person's own sentence named it
+    bool userStated = false;
+    for (const auto& w : request_words) if (cd::answersTo(w, word)) userStated = true;
+
+    // 2. a part already in the answer answers to it (the gate rejected it for another reason, so say that and stop)
+    const PhysicalPart* already = nullptr;
+    for (const auto& p : g.parts) if (cd::answersTo(p.name + " " + p.id, word)) { already = &p; break; }
+    if (already) {
+      o.filled_with = already->id; o.provenance = already->provenance; o.satisfies_gate = true;
+      o.how = "'" + already->name + "' is already in the answer and answers to " + slot.need + "; the capability still reports the need unmet, so the reason is not a missing part";
+      filled[slot.id] = already->id;
+      report.outcomes.push_back(o); continue;
+    }
+
+    // 3. recovered: the model named it as a SYSTEM and the old representation had nowhere to put it
+    const nexa::knowledge::PhysicalSystem* aggregate = nullptr;
+    for (const auto& s : g.systems)
+      if (s.materialization == nexa::knowledge::Materialization::Unmaterialized && cd::answersTo(s.name, word)) { aggregate = &s; break; }
+
+    // 4. retrieved: a licensed source proposes it for this kind of thing
+    const nexa::knowledge::KnowledgeClaim* candidate = nullptr;
+    for (const auto& c : candidates)
+      if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Component && cd::answersTo(c.a, word)) { candidate = &c; break; }
+
+    if (!userStated && !aggregate && !candidate && word.empty()) {
+      o.how = "nothing in the request, the answer or the sources fills " + slot.need + ", and the capability offers no default; it is left open";
+      ++report.unresolved; report.outcomes.push_back(o); continue;
+    }
+
+    PhysicalPart np;
+    np.id = cd::uniqueId(g, word.empty() ? slot.id : word);
+    np.name = word.empty() ? slot.id : word;
+    np.role = cd::roleFrom(slot.role);
+    if (aggregate) np.system = aggregate->id;
+    else if (!g.systems.empty()) np.system = g.systems.front().id;
+
+    if (userStated) {
+      np.provenance = Provenance::UserStated;
+      o.how = "the request itself names " + np.name + "; added as stated by the person";
+      o.satisfies_gate = true;
+    } else if (aggregate) {
+      np.provenance = Provenance::Derived;
+      o.how = "the answer names '" + aggregate->name + "' as a system of this thing and " + aggregate->note
+            + ". The model did say it; the old representation had nowhere to put it, so '" + np.name + "' is recovered from the answer's own words";
+      o.satisfies_gate = true;
+      if (candidate) { np.source = candidate->source; np.claim_id = candidate->claim_id; o.source = candidate->source; o.claim_id = candidate->claim_id;
+                       o.how += ", and " + candidate->source + " also lists it for this kind of thing"; }
+    } else if (candidate) {
+      np.provenance = Provenance::RetrievedReference; np.source = candidate->source; np.claim_id = candidate->claim_id;
+      o.source = candidate->source; o.claim_id = candidate->claim_id;
+      o.satisfies_gate = true;
+      o.how = candidate->source + " lists '" + candidate->a + "' as a component of this kind of thing (" + candidate->claim_id + "); added as retrieved, not as a requirement";
+    } else {
+      np.provenance = Provenance::ProviderDefault;
+      o.satisfies_gate = false;
+      o.how = "nothing in the request, the answer or the sources fills " + slot.need
+            + ", so NEXA assumed its default '" + np.name + "'. This is NEXA's assumption, it does not count as understood, and the gate still reports the need unmet";
+      ++report.assumed;
+    }
+    o.filled_with = np.id; o.provenance = np.provenance; o.added = true;
+    if (np.provenance != Provenance::ProviderDefault) ++report.added;
+    filled[slot.id] = np.id; mine.insert(np.id);
+    // A part NEXA adds has to be SOMEWHERE. When the slot says what must hold it and that thing is present, completion
+    // places it and says so. The relation is NEXA's own (`derived`), it is only ever made between parts completion
+    // itself added, and it is never asserted between two parts the answer already had - those are the model's to state.
+    if (!slot.hosted_by.empty()) {
+      auto host = filled.find(slot.hosted_by);
+      if (host != filled.end() && (mine.count(np.id) || mine.count(host->second))) {
+        nexa::knowledge::PhysicalRelation rel;
+        rel.from = np.id; rel.to = host->second; rel.type = nexa::knowledge::RelationType::OpensThrough;
+        rel.provenance = Provenance::Derived;
+        rel.note = "NEXA added '" + np.name + "' and placed it in '" + host->second + "'; the answer did not say where it goes";
+        g.relationships.push_back(rel);
+        np.parent = host->second;
+        o.hosted_in = host->second; ++report.placed;
+        o.how += ", and placed in '" + host->second + "' because " + slot.id + " must be held by " + slot.hosted_by;
+      }
+    }
+    g.parts.push_back(np);
+    if (aggregate) for (auto& s : g.systems) if (s.id == aggregate->id) { s.materialization = nexa::knowledge::Materialization::Materialized; s.materialised_by.push_back(np.id); }
+    report.outcomes.push_back(o);
+  }
+  return report;
+}
+
+}  // namespace nexa::application

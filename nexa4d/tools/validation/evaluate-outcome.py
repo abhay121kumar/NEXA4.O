@@ -14,6 +14,13 @@ Exit 0 when every criterion passes, 1 otherwise. Matching is on words: "connecti
 import argparse, json, re, sys
 from pathlib import Path
 
+# Versioned, and frozen before any run it judges. v2 (2026-09-13, checkpoint N2): the model no longer authors build
+# operations; the capability criterion reads NEXA's derived, typed requirements and the recorded selection instead.
+# Files in the pre-N2 shape (a model-authored `required_capabilities` list and no `capability_requirements`) are judged
+# by the v1 rule unchanged, so old runs keep their scores.
+EVALUATOR_VERSION = "v2-2026-09-13"
+TYPED_CAPABILITY_ID = re.compile(r"^[a-z]+(\.[a-z][a-z0-9-]*)+/v[0-9]+$")
+
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "tests" / "prompts" / "PHYSICAL-DECOMPOSITION-FROZEN-v1.json"
 DIMENSIONS = ["schema_integrity", "reference_integrity", "hierarchy_integrity", "structural_self_consistency", "requested_content_coverage",
@@ -173,10 +180,25 @@ def evaluate(graph, expects):
 
     # ---- whatever NEXA cannot build stays declared as such
     if expects.get("unsupported_stay_unsupported"):
-        required = set(graph.get("required_capabilities", []))
-        declared = set(graph.get("unsupported_capabilities", []))
-        should = {c for c in required if c not in DEFAULT_CAPABILITIES}
-        crit("unsupported_construction_stays_unsupported", should <= declared, f"required beyond NEXA: {sorted(should)}; declared unsupported: {sorted(declared)}")
+        if "capability_requirements" in graph:
+            # v2 (N2): no model-authored operation may stand; every derived requirement is typed and versioned; whatever
+            # the recorded selection left unsupported is declared as such on the understanding
+            authored = [c for c in graph.get("required_capabilities", []) if c]
+            ids = [r.get("id", "") for r in graph.get("capability_requirements", [])]
+            untyped = [i for i in ids if not TYPED_CAPABILITY_ID.match(i)]
+            selection = graph.get("capability_selection") or {}
+            missing = set()
+            for side in ("construction", "behaviour"):
+                missing |= set((selection.get(side) or {}).get("missing_requirements", []))
+            declared = set(graph.get("unsupported_requirements", []))
+            ok = not authored and not untyped and missing <= declared
+            crit("unsupported_construction_stays_unsupported", ok,
+                 f"model-authored operations: {authored}; untyped requirement ids: {untyped}; selection left unsupported: {sorted(missing)}; declared: {sorted(declared)}")
+        else:
+            required = set(graph.get("required_capabilities", []))
+            declared = set(graph.get("unsupported_capabilities", []))
+            should = {c for c in required if c not in DEFAULT_CAPABILITIES}
+            crit("unsupported_construction_stays_unsupported", should <= declared, f"(v1 file) required beyond NEXA: {sorted(should)}; declared unsupported: {sorted(declared)}")
 
     # ---- NEXA's own assessment agrees, and nothing was quietly dropped
     # Every pass must have landed: a dimension left NOT_CHECKED means the pass that would check it was lost, and a lost
@@ -230,7 +252,7 @@ def main():
     case = load_case(args.case, args.prompts)
     criteria = evaluate(graph, case["expects"])
     passed = sum(1 for c in criteria if c["pass"])
-    report = {"schema": "nexa.outcome-evaluation.v1", "case": case["id"], "prompt": case["prompt"], "understanding": str(args.understanding),
+    report = {"schema": "nexa.outcome-evaluation.v1", "evaluator_version": EVALUATOR_VERSION, "case": case["id"], "prompt": case["prompt"], "understanding": str(args.understanding),
               "subject": graph.get("subject"), "part_names": [p.get("name") for p in graph.get("parts", [])],
               "criteria": criteria, "passed": passed, "total": len(criteria), "all_pass": passed == len(criteria)}
     for c in criteria:

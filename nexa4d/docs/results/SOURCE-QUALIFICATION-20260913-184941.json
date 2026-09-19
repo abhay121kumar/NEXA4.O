@@ -1,0 +1,475 @@
+{
+ "schema": "nexa.source-qualification.v1",
+ "written_utc": "2026-09-13T13:20:03Z",
+ "read_only": true,
+ "downloaded_dataset": false,
+ "raw_responses": "builds\\logs\\source-study\\20260913-184941",
+ "facts": {
+  "F1": "a dwelling has exterior walls",
+  "F2": "a dwelling has an entrance door",
+  "F3": "a dwelling has windows",
+  "F4": "a multi-storey dwelling has vertical circulation",
+  "F5": "a door or window is hosted by a wall",
+  "F6": "a staircase connects two storeys",
+  "F7": "an upper floor's load reaches the foundation"
+ },
+ "probed": [
+  {
+   "source": "wikidata",
+   "kind": "linked data, public SPARQL and API",
+   "licence": "CC0 1.0",
+   "licence_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+   "redistribution": "yes, public domain dedication",
+   "offline_use": "yes (dumps published; not fetched here)",
+   "versioning": "live database; a probe is dated, dumps are dated",
+   "calls": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fp%20%3FpLabel%20WHERE%20%7B%20%7B%20wd%3AQ3947%20wdt%3AP527%20%3Fp%20%7D%20UNION%20%7B%20%3Fp%20wdt%3AP361%20wd%3AQ3947%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%20100",
+     "ok": true,
+     "status": 200,
+     "bytes": 5624,
+     "seconds": 0.2
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fp%20%3FpLabel%20%3Fv%20%3FvLabel%20WHERE%20%7B%20VALUES%20%3Fp%20%7B%20wdt%3AP2789%20wdt%3AP361%20wdt%3AP1552%20%7D%20wd%3AQ12511%20%3Fp%20%3Fv%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%2050",
+     "ok": true,
+     "status": 200,
+     "bytes": 2331,
+     "seconds": 0.2
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fp%20%3FpLabel%20WHERE%20%7B%20%3Fp%20wikibase%3ApropertyType%20%3Ft%20.%20%3Fp%20rdfs%3Alabel%20%3FpLabel%20.%20FILTER%28LANG%28%3FpLabel%29%3D%22en%22%29%20FILTER%28CONTAINS%28LCASE%28%3FpLabel%29%2C%20%22hosted%22%29%20%7C%7C%20CONTAINS%28LCASE%28%3FpLabel%29%2C%20%22supports%20structure%22%29%20%7C%7C%20CONTAINS%28LCASE%28%3FpLabel%29%2C%20%22load-bearing%22%29%20%7C%7C%20CONTAINS%28LCASE%28%3FpLabel%29%2C%20%22opens%20into%22%29%29%20%7D%20LIMIT%2030",
+     "ok": true,
+     "status": 200,
+     "bytes": 93,
+     "seconds": 0.2
+    },
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fc%20%3FcLabel%20WHERE%20%7B%20wd%3AQ3947%20wdt%3AP279%20%3Fc%20.%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D%20LIMIT%2020",
+     "ok": true,
+     "status": 200,
+     "bytes": 1015,
+     "seconds": 1.1
+    },
+    {
+     "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=home",
+     "ok": true,
+     "status": 200,
+     "bytes": 2128,
+     "seconds": 0.6
+    }
+   ],
+   "facts": {
+    "F1": {
+     "stated": true,
+     "evidence": "P527/P361 labels: Batalan, Hashti, Q10942440, Q16642521, Q4366426, Sirong, attic, basement, door, drawing room, entryway, floor"
+    },
+    "F2": {
+     "stated": true,
+     "evidence": "same list"
+    },
+    "F3": {
+     "stated": true,
+     "evidence": "same list"
+    },
+    "F4": {
+     "stated": true,
+     "evidence": "stairs P361 -> Q1766969, building, park, stairwell, street; house P279 -> building, built structure, residential building, shelter : 'a staircase is part of a building' reaches a house through the subclass, though Wikidata never says a multi-storey dwelling NEEDS one"
+    },
+    "F6": {
+     "stated": false,
+     "evidence": "Q12511 P2789/P361/P1552: Q1766969, building, park, stairwell, street"
+    },
+    "F5": {
+     "stated": false,
+     "evidence": "properties matching hosting/opening-into: none"
+    },
+    "F7": {
+     "stated": false,
+     "evidence": "properties matching load-bearing/supports-structure: none"
+    }
+   },
+   "notes": [
+    "'home' resolves to: Q16870856 Home (family name); Q67607068 Home (2019 single by Basshunter); Q3286748 Home (2002 studio album by Dixie Chicks) - an alias to Q3947 (house) needs its own cited statement"
+   ],
+   "labels_house_parts": [
+    "Batalan",
+    "Hashti",
+    "Q10942440",
+    "Q16642521",
+    "Q4366426",
+    "Sirong",
+    "attic",
+    "basement",
+    "door",
+    "drawing room",
+    "entryway",
+    "floor",
+    "majlis",
+    "roof",
+    "room",
+    "selamlik",
+    "wall",
+    "window"
+   ],
+   "stairs_statements": [
+    "Q1766969",
+    "building",
+    "park",
+    "stairwell",
+    "street"
+   ],
+   "structural_properties": [],
+   "house_subclass_of": [
+    "building",
+    "built structure",
+    "residential building",
+    "shelter"
+   ],
+   "home_search": [
+    [
+     "Q16870856",
+     "Home",
+     "family name"
+    ],
+    [
+     "Q67607068",
+     "Home",
+     "2019 single by Basshunter"
+    ],
+    [
+     "Q3286748",
+     "Home",
+     "2002 studio album by Dixie Chicks"
+    ],
+    [
+     "Q637087",
+     "Home",
+     "2009 documentary film by Yann Arthus-Bertrand"
+    ],
+    [
+     "Q21079777",
+     "Home",
+     "male given name"
+    ]
+   ]
+  },
+  {
+   "source": "conceptnet",
+   "kind": "commonsense graph, public API",
+   "licence": "CC BY-SA 4.0 (data); some contributing sources carry their own terms",
+   "licence_url": "https://github.com/commonsense/conceptnet5/wiki/Copying",
+   "redistribution": "yes with attribution AND share-alike: a pack containing it must be licensed alike",
+   "offline_use": "yes (dumps published; not fetched here)",
+   "versioning": "5.7.0 (2019); API not versioned per call",
+   "calls": [
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/house&rel=/r/HasA&limit=60",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0,
+     "bytes": 182
+    },
+    {
+     "url": "https://api.conceptnet.io/query?end=/c/en/house&rel=/r/PartOf&limit=60",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.1,
+     "bytes": 182
+    },
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/staircase&rel=/r/PartOf&limit=30",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0,
+     "bytes": 182
+    },
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/staircase&rel=/r/UsedFor&limit=30",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0,
+     "bytes": 182
+    },
+    {
+     "url": "https://api.conceptnet.io/query?start=/c/en/door&rel=/r/PartOf&limit=30",
+     "ok": false,
+     "error": "http 502, curl exit 0",
+     "seconds": 1.0,
+     "bytes": 182
+    }
+   ],
+   "facts": {
+    "F1": {
+     "stated": false,
+     "evidence": "0 HasA edges, 0 PartOf edges"
+    },
+    "F2": {
+     "stated": false,
+     "evidence": "same edges"
+    },
+    "F3": {
+     "stated": false,
+     "evidence": "same edges"
+    },
+    "F4": {
+     "stated": false,
+     "evidence": "staircase PartOf/UsedFor: nothing"
+    },
+    "F5": {
+     "stated": false,
+     "evidence": "ConceptNet has no relation expressing an opening hosted by an element"
+    },
+    "F6": {
+     "stated": false,
+     "evidence": "same staircase edges"
+    },
+    "F7": {
+     "stated": false,
+     "evidence": "ConceptNet has no relation expressing a load path"
+    }
+   },
+   "notes": [],
+   "house_edges": [],
+   "staircase_edges": []
+  },
+  {
+   "source": "bot (Building Topology Ontology, W3C LBD CG)",
+   "kind": "OWL ontology (schema-level relations)",
+   "licence": "licensed under a Creative Commons Attribution License. ; license a owl:AnnotationProperty .; license <https://creativecommons.org/licenses/by/1.0/> ;",
+   "licence_url": "https://w3id.org/bot#",
+   "redistribution": "(read from the document)",
+   "offline_use": "one small TTL document",
+   "versioning": "versionInfo    \"0.3.2\" ;; owl:versionIRI <https://w3id.org/bot-0.3.2> ;",
+   "calls": [
+    {
+     "url": "https://raw.githubusercontent.com/w3c-lbd-cg/bot/gh-pages/bot.ttl",
+     "ok": true,
+     "status": 200,
+     "bytes": 117767,
+     "seconds": 0.1
+    }
+   ],
+   "facts": {
+    "F1": {
+     "stated": false,
+     "evidence": "bot:Element and bot:containsElement are vocabulary; the ontology never states that a dwelling has walls"
+    },
+    "F2": {
+     "stated": false,
+     "evidence": "no statement that a dwelling has a door"
+    },
+    "F3": {
+     "stated": false,
+     "evidence": "no statement that a dwelling has windows"
+    },
+    "F4": {
+     "stated": false,
+     "evidence": "no statement that a multi-storey dwelling needs circulation"
+    },
+    "F5": {
+     "stated": true,
+     "evidence": "bot:hostsElement defines exactly 'an element hosts another element' (a wall hosts a window): the hosting RELATION, under a permissive licence"
+    },
+    "F6": {
+     "stated": false,
+     "evidence": "bot:hasStorey orders storeys, but bot defines no circulation relation between them"
+    },
+    "F7": {
+     "stated": false,
+     "evidence": "bot models topology, not load paths"
+    }
+   },
+   "notes": [],
+   "vocabulary_present": {
+    "hasStorey": true,
+    "hasBuilding": true,
+    "hostsElement": true,
+    "adjacentElement": true,
+    "containsElement": true,
+    "interfaceOf": true,
+    "hasSubElement": true,
+    "Storey": true,
+    "Element": true,
+    "Building": true,
+    "Zone": true
+   }
+  },
+  {
+   "source": "wikipedia (REST summary)",
+   "kind": "encyclopaedic prose",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+   "redistribution": "yes with attribution AND share-alike: a pack quoting it must be licensed alike",
+   "offline_use": "yes (dumps published; not fetched here)",
+   "versioning": "per-revision id, returned with each summary",
+   "calls": [
+    {
+     "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Stairs",
+     "ok": true,
+     "status": 200,
+     "bytes": 2573,
+     "seconds": 0.2
+    },
+    {
+     "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Load_path",
+     "ok": false,
+     "error": "http 404, curl exit 0",
+     "seconds": 0.8,
+     "bytes": 38
+    },
+    {
+     "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Storey",
+     "ok": true,
+     "status": 200,
+     "bytes": 1790,
+     "seconds": 0.4
+    }
+   ],
+   "facts": {
+    "F1": {
+     "stated": false,
+     "evidence": "not probed for parts; Wikidata covers those under CC0"
+    },
+    "F2": {
+     "stated": false,
+     "evidence": "same"
+    },
+    "F3": {
+     "stated": false,
+     "evidence": "same"
+    },
+    "F4": {
+     "stated": true,
+     "evidence": "Storey (rev 1367153958): \"A storey or story, is any level part of a building with a floor that could be used by people. Plurals for the word are storeys and stories (US).\""
+    },
+    "F5": {
+     "stated": false,
+     "evidence": "not probed; BOT defines the hosting relation under a permissive licence"
+    },
+    "F6": {
+     "stated": true,
+     "evidence": "Stairs (rev 1372969588): \"Stairs are a structure designed to bridge a large vertical distance between lower and higher levels by dividing it into smaller vertical distances. This is achieved as a \""
+    },
+    "F7": {
+     "stated": false,
+     "evidence": "Load_path: not retrieved"
+    }
+   },
+   "notes": []
+  },
+  {
+   "source": "openstreetmap (taginfo)",
+   "kind": "map data tag statistics",
+   "licence": "ODbL 1.0 (data)",
+   "licence_url": "https://www.openstreetmap.org/copyright",
+   "redistribution": "yes with attribution AND share-alike (ODbL)",
+   "offline_use": "yes (planet dumps; not fetched here)",
+   "versioning": "live; taginfo snapshots dated",
+   "calls": [
+    {
+     "url": "https://taginfo.openstreetmap.org/api/4/key/stats?key=building:levels",
+     "ok": true,
+     "status": 200,
+     "bytes": 416,
+     "seconds": 0.7
+    }
+   ],
+   "facts": {
+    "F1": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F2": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F3": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F4": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F5": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F6": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    },
+    "F7": {
+     "stated": false,
+     "evidence": "map tags describe instances of real buildings, not what a dwelling must have; no hosting, circulation or load-path tag"
+    }
+   },
+   "notes": [
+    "building:levels used 42738421 times"
+   ]
+  }
+ ],
+ "desk_reviewed": [
+  {
+   "source": "WordNet 3.1 (Princeton)",
+   "kind": "lexical database, meronymy",
+   "licence": "WordNet 3.0 licence (permissive, BSD-like; free redistribution with the notice)",
+   "licence_url": "https://wordnet.princeton.edu/license-and-commercial-use",
+   "redistribution": "yes",
+   "offline_use": "yes (a local copy is required; none is on this machine)",
+   "versioning": "3.0 / 3.1, dated releases",
+   "probed": false,
+   "why_not_probed": "no public JSON API; the web interface is HTML and a local copy would be a download, which this study may not do",
+   "facts": {
+    "F1": "part meronyms of building/house are expected (wall, roof, door, window) - unverified without a local copy",
+    "F2": "same",
+    "F3": "same",
+    "F4": "likely absent",
+    "F5": "absent: meronymy has no hosting relation",
+    "F6": "absent",
+    "F7": "absent"
+   }
+  },
+  {
+   "source": "IFC 4.3 (buildingSMART / ISO 16739-1)",
+   "kind": "industry data schema",
+   "licence": "specification text CC BY-ND 4.0",
+   "licence_url": "https://technical.buildingsmart.org/standards/ifc/",
+   "redistribution": "NO derivatives of the document: a pack transformed from the specification text cannot be redistributed",
+   "offline_use": "the document may be read, not re-published",
+   "versioning": "IFC4.3 ADD2 (ISO 16739-1:2024)",
+   "probed": false,
+   "why_not_probed": "licence forbids derivatives, so it is disqualified as a pack source before any probe; it stays a citation for evaluation truth",
+   "facts": {
+    "F1": "states IfcWall as a building element",
+    "F2": "IfcDoor",
+    "F3": "IfcWindow",
+    "F4": "IfcStair 'allows occupants to walk from one floor level to another'",
+    "F5": "IfcRelVoidsElement + IfcRelFillsElement: exactly the hosting relation",
+    "F6": "IfcStair between storeys",
+    "F7": "IfcRelConnectsElements, load-bearing flags"
+   }
+  },
+  {
+   "source": "Brick Schema",
+   "kind": "building metadata ontology",
+   "licence": "BSD 3-clause",
+   "licence_url": "https://github.com/BrickSchema/Brick/blob/master/LICENSE",
+   "redistribution": "yes",
+   "offline_use": "yes (small TTL)",
+   "versioning": "1.3, dated releases",
+   "probed": false,
+   "why_not_probed": "its scope is spaces, equipment and points (HVAC, sensors); it has Floor and Room but no door, window, wall, stair or load path - it cannot supply the missing facts",
+   "facts": {
+    "F1": "no",
+    "F2": "no",
+    "F3": "no",
+    "F4": "no",
+    "F5": "no",
+    "F6": "no",
+    "F7": "no"
+   }
+  }
+ ]
+}

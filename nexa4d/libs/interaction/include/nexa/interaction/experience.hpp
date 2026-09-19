@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "nexa/foundation/ids.hpp"
+#include "nexa/world/origin.hpp"
 #include "nexa/world/world.hpp"
 
 namespace nexa::interaction {
@@ -140,6 +141,15 @@ inline Inspection inspect(const World& w, Id entity, Detail detail = Detail::Sim
   const std::size_t children = e.children.size();
   if (children > 0) out.lines.push_back("It holds " + std::to_string(children) + (children == 1 ? " part." : " parts."));
   if (e.parent != kNoId && w.hasEntity(e.parent)) out.lines.push_back("It is part of the " + w.entity(e.parent).name + ".");
+  // N3: where it comes from - asked for, claimed, hypothesised, derived, defaulted, assumed, or generated to realise a part
+  const auto origin = nexa::world::originOf(w, entity);
+  if (origin) {
+    std::string semanticName = origin->semantic_entity_id;
+    for (const auto& [oid, other] : w.entities()) { auto so = nexa::world::originOf(w, oid); if (so && nexa::world::isSemantic(so->kind) && so->semantic_entity_id == origin->semantic_entity_id) { semanticName = other.name; break; } }
+    out.lines.push_back("Where it comes from: " + origin->describe(semanticName));
+  } else {
+    out.lines.push_back("Where it comes from: not recorded.");
+  }
 
   for (Id c : w.componentsOf(entity, "geometry")) {
     const auto& comp = w.component(c);
@@ -185,6 +195,8 @@ inline Inspection inspect(const World& w, Id entity, Detail detail = Detail::Sim
   // else should be shown by default.
   out.lines.push_back("--- technical ---");
   out.lines.push_back("entity id " + std::to_string(entity) + ", kind " + e.category);
+  if (origin) out.lines.push_back("origin " + std::string(nexa::world::name(origin->kind)) + " id " + origin->origin_id + " semantic " + origin->semantic_entity_id + " provider " + origin->provider_id + "/" + origin->provider_version
+                                  + (origin->assumption_id.empty() ? "" : " assumption " + origin->assumption_id) + " confidence " + number(origin->confidence) + " revision " + std::to_string(origin->generation_revision));
   for (Id c : w.componentsOf(entity)) {
     const auto& comp = w.component(c);
     std::string line = "component " + std::to_string(c) + " type " + comp.type + ":";

@@ -94,7 +94,9 @@ int main(int argc, char** argv) {
     World w = World::fromJson(v1);   // auto-migrates
     H.check(tag + ".loads_and_validates", w.validate().empty(), [&] { std::string s; for (auto& p : w.validate()) s += p.code + " "; return s; }());
     H.check(tag + ".information_preserved", sameInformation(v1, w));
-    H.check(tag + ".now_v2_and_round_trips", World::fromString(w.dump()).canonicalDump() == w.canonicalDump() && w.dump().find("nexa-world-v2") != std::string::npos);
+    H.check(tag + ".now_v3_and_round_trips", World::fromString(w.dump()).canonicalDump() == w.canonicalDump() && w.dump().find("nexa-world-v3") != std::string::npos);
+    // N3: a world from before origins exist carries legacy_unknown on every entity - never a fabricated origin
+    H.check(tag + ".every_migrated_entity_has_a_legacy_unknown_origin", [&] { for (auto& [id, e] : w.entities()) { auto cs = w.componentsOf(id, "origin"); if (cs.size() != 1) return false; const auto* k = w.component(cs[0]).props.get<std::string>("origin_kind"); if (!k || *k != "legacy_unknown") return false; } return true; }());
     H.check(tag + ".ids_preserved", [&] { for (const Json& e : v1["entities"]) if (!w.hasEntity(e["id"].get<Id>())) return false; return w.peekNextId() >= v1["next_id"].get<Id>(); }());
   }
 

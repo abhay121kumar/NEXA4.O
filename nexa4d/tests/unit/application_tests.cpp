@@ -18,6 +18,7 @@
 
 #include "../support/harness.hpp"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/knowledge/claim_store.hpp"
 
 using namespace nexa::application;
 using nexa::foundation::Json;
@@ -378,15 +379,23 @@ int main(int argc, char** argv) {
     NexaApplication app(model, cfg);
     auto r = app.understand(homePrompt);
     const auto& rels = r.validated.graph.relationships;
-    bool door = false, above = false;
+    // N7R.1: "front_door attached_to walls" is what the model said, and it stays exactly that. It is NOT rewritten as
+    // opens_through - touching is not hosting - and the unsettled hosting is raised as an open question instead. What
+    // the roles DO make certain, the storey order, is still derived with provenance.
+    bool doorStillAttached = false, doorRewritten = false, above = false, questionRaised = false;
     for (const auto& x : rels) {
-      if (x.from == "front_door" && x.to == "walls" && x.type == kn::RelationType::OpensThrough && x.provenance == kn::Provenance::Derived) door = true;
+      if (x.from == "front_door" && x.to == "walls" && x.type == kn::RelationType::AttachedTo && x.provenance == kn::Provenance::ModelInferred) doorStillAttached = true;
+      if (x.type == kn::RelationType::OpensThrough) doorRewritten = true;
       if (x.from == "first_floor" && x.to == "ground_floor" && x.type == kn::RelationType::Above && x.provenance == kn::Provenance::Derived) above = true;
     }
-    h.check("A16_what_the_roles_make_certain_is_derived_with_provenance", r.ok && r.derived_relations == 2 && door && above && rels.size() == 3 && r.validated.assessment.allPass(),
-            r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations));
+    for (const auto& u : r.validated.graph.uncertainties) if (u.find("open question") != std::string::npos && u.find("Front door") != std::string::npos && u.find("walls") != std::string::npos) questionRaised = true;
+    const auto questions = kn::openRelationQuestions(r.validated.graph);
+    bool boundedToWalls = std::any_of(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting && q.subject == "front_door" && q.allowed_ids == std::vector<std::string>{"walls"}; });
+    h.check("A16_attachment_is_kept_as_stated_hosting_becomes_a_bounded_question_and_storey_order_is_still_derived",
+            r.ok && r.derived_relations == 1 && doorStillAttached && !doorRewritten && above && rels.size() == 3 && questionRaised && boundedToWalls && questions.size() == 1,
+            r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations) + " questions=" + std::to_string(questions.size()));
     nexa::application::UnderstandingResult back; const std::string path = (std::filesystem::path(result).parent_path() / "a16-home.json").string();   // beside the result file, on D:
-    h.check("A16_derived_relations_survive_save_and_load", nexa::application::NexaApplication::save(r, path) && app.load(path, back) && back.derived_relations == 2
+    h.check("A16_derived_relations_survive_save_and_load", nexa::application::NexaApplication::save(r, path) && app.load(path, back) && back.derived_relations == 1
             && std::any_of(back.validated.graph.relationships.begin(), back.validated.graph.relationships.end(), [](const kn::PhysicalRelation& x) { return x.provenance == kn::Provenance::Derived && x.type == kn::RelationType::Above; }));
   }
 
@@ -463,5 +472,61 @@ int main(int argc, char** argv) {
               && r.validated.assessment.of(D::HierarchyIntegrity) == O::NotChecked);
   }
 
+  // ---- N4: a configured knowledge store that is missing is an honest coverage failure, recorded in the evidence and saved
+  {
+    auto model = std::make_shared<ScriptedModel>();
+    model->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kDims};
+    NexaApplication app(model, cfg, std::make_shared<kn::KnowledgePackSource>(scratch + "/no-such-pack.json"));
+    auto r = app.understand(kPrompt);
+    bool said = false; for (const auto& d : r.validated.diagnostics) if (d.code == "NO_KNOWLEDGE_STORE") said = true;
+    h.check("A18_a_missing_configured_store_fails_external_coverage_honestly_and_the_evidence_says_why", r.ok && r.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::Fail && said
+            && r.knowledge_source.rfind("unavailable:", 0) == 0 && r.evidence.value("store_available", true) == false && r.evidence.value("unchecked_reason", std::string()).find("could not be read") != std::string::npos,
+            r.validated.assessment.summary() + " | " + r.evidence.dump());
+    const std::string path = scratch + "/missing-store-understanding.json";
+    UnderstandingResult back;
+    h.check("A18_the_evidence_record_survives_save_and_load", NexaApplication::save(r, path) && app.load(path, back) && back.evidence.value("store_available", true) == false);
+    // and with no store configured at all, the dimension stays NOT_CHECKED, as N0 recorded
+    auto alone = std::make_shared<ScriptedModel>(); alone->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kDims};
+    NexaApplication none(alone, cfg);
+    auto r2 = none.understand(kPrompt);
+    h.check("A18_with_nothing_configured_external_coverage_stays_not_checked", r2.ok && r2.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::NotChecked && r2.evidence.value("store", std::string()) == "none");
+  }
+  // ---- the house run of 2026-09-13 15:44: a user-stated storey was stamped with the source's "floor" claim. The
+  //      person's words are never overwritten by a source, and a reloaded file keeps the coverage the source settled.
+  {
+    struct FloorSource : kn::IKnowledgeSource {
+      std::string name() const override { return "floor-source"; }
+      bool configured() const override { return true; }
+      bool available() const override { return true; }
+      std::vector<std::string> externalComponents() const override { return {"floor", "piston"}; }
+      std::vector<kn::KnowledgeClaim> lookup(const std::string&, const std::string&) const override {
+        kn::KnowledgeClaim floor; floor.kind = kn::KnowledgeClaim::Kind::Component; floor.a = "floor"; floor.source = "floor-source"; floor.licence = "test"; floor.claim_id = "floor-source/x/has-part/floor";
+        kn::KnowledgeClaim piston = floor; piston.a = "piston"; piston.claim_id = "floor-source/x/has-part/piston";
+        return {floor, piston};
+      }
+    };
+    struct StairSource final : FloorSource { std::vector<std::string> externalComponents() const override { return {"staircase"}; } };
+    const char* homeSubject = R"({"subject":"two-storey home","systems":["Structure"]})";
+    const char* homeParts = R"({"parts":[{"system":"structure","name":"Ground floor"},{"system":"structure","name":"First floor"},{"system":"structure","name":"Piston"}]})";
+    const char* homeParents = R"({"parents":{"ground_floor":"","first_floor":"","piston":"ground_floor"}})";
+    const char* homeRels = R"({"relationships":[{"from":"first_floor","type":"above","to":"ground_floor"}]})";
+    const char* homeDims = R"({"dimensions":[],"materials":[],"shapes":[],"roles":{"ground_floor":"level","first_floor":"level","piston":"unknown"},"material_behaviours":{"ground_floor":"rigid","first_floor":"rigid","piston":"unknown"},"precision":"coarse","uncertainties":[]})";
+    ApplicationConfig quiet = cfg; quiet.ask_for_behaviour = false;
+    auto model = std::make_shared<ScriptedModel>(); model->answers = {homeSubject, homeParts, homeParents, homeRels, homeDims};
+    NexaApplication app(model, quiet, std::make_shared<FloorSource>());
+    auto r = app.understand("Create a small two-storey family home with a ground floor and a first floor.");
+    const auto* gf = r.validated.graph.part("ground_floor"); const auto* pi = r.validated.graph.part("piston");
+    h.check("A19_a_user_stated_part_is_never_stamped_with_a_sources_claim", r.ok && gf && gf->provenance == kn::Provenance::UserStated && gf->claim_id.empty() && gf->source == "the request"
+            && pi && pi->provenance == kn::Provenance::RetrievedReference && pi->claim_id == "floor-source/x/has-part/piston", r.ok ? (gf ? gf->claim_id + "|" + gf->source : "no gf") : r.detail);
+    h.check("A19_a_present_source_settles_external_coverage_at_understanding_time", r.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::Pass, r.validated.assessment.summary());
+    auto model2 = std::make_shared<ScriptedModel>(); model2->answers = {homeSubject, homeParts, homeParents, homeRels, homeDims};
+    NexaApplication app2(model2, quiet, std::make_shared<StairSource>());
+    auto r2 = app2.understand("Create a small two-storey family home with a ground floor and a first floor.");
+    const std::string path = scratch + "/coverage-history.json";
+    UnderstandingResult back; NexaApplication plain(nullptr, quiet);
+    const bool kept = NexaApplication::save(r2, path) && plain.load(path, back) && back.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::Fail
+                      && std::any_of(back.validated.diagnostics.begin(), back.validated.diagnostics.end(), [](const kn::Diagnostic& d) { return d.code == "EXTERNAL_PART_MISSING" && d.where == "staircase"; });
+    h.check("A19_a_reloaded_understanding_keeps_the_coverage_its_source_settled", r2.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::Fail && kept, back.validated.assessment.summary());
+  }
   return h.finish(result);
 }

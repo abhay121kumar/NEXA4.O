@@ -28,6 +28,7 @@
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/foundation/units.hpp"
 #include "nexa/planning/plan.hpp"
+#include "nexa/world/origin.hpp"
 #include "nexa/transactions/changeset.hpp"
 #include "nexa/transactions/transaction_log.hpp"
 
@@ -301,6 +302,14 @@ class Synthesiser {
     return b;
   }
 
+  // The components an entity is born with: the coarse stand-in, and (N3) its origin record with this plan's revision
+  std::vector<std::pair<std::string, PropertyBag>> initialComponents(const nexa::planning::PlannedEntity& e) const {
+    std::vector<std::pair<std::string, PropertyBag>> out{{"geometry", coarseBox(e.components)}};
+    if (e.components.is_object() && e.components.contains("origin"))
+      if (auto r = nexa::world::OriginRecord::fromJson(e.components.at("origin"))) { r->generation_revision = plan_.revision; out.push_back({nexa::world::OriginRecord::kComponentType, r->toProps()}); }
+    return out;
+  }
+
   bool hasPlannedChildren(const std::string& key) const {
     for (const auto& e : plan_.entities) if (e.parent_key == key) return true;
     return false;
@@ -403,8 +412,7 @@ class Synthesiser {
       case Stage::Bounding:
         for (const auto& e : plan_.entities) {
           if (!isRoot(e) || state.created(e.key)) continue;
-          ChangeOp op = nexa::transactions::ops::addEntityWith(e.name, e.semantic_type, kNoId,
-                                                               {{"geometry", coarseBox(e.components)}});
+          ChangeOp op = nexa::transactions::ops::addEntityWith(e.name, e.semantic_type, kNoId, initialComponents(e));
           op.transform = placementOf(e.components);
           changes.ops.push_back(std::move(op));
           creating.push_back(e.key);
@@ -432,8 +440,7 @@ class Synthesiser {
           auto parent = state.ids.find(e->parent_key);
           if (parent == state.ids.end()) continue;
           const Id parentId = parent->second;
-          ChangeOp op = nexa::transactions::ops::addEntityWith(e->name, e->semantic_type, parentId,
-                                                               {{"geometry", coarseBox(e->components)}});
+          ChangeOp op = nexa::transactions::ops::addEntityWith(e->name, e->semantic_type, parentId, initialComponents(*e));
           op.transform = placementOf(e->components);
           changes.ops.push_back(std::move(op));
           creating.push_back(e->key);

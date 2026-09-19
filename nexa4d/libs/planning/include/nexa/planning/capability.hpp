@@ -1,13 +1,58 @@
+// nexa::planning — capability contracts: what a provider declares, what a plan requires, and how one is chosen.
+//
+// Two families of provider exist. IPlanningProvider is the historical template path (the hand-written stool) and is
+// chosen by suitability against an IntentDocument. IConstructionProvider and IBehaviourProvider are the capability
+// path of checkpoint N1: a provider declares the typed, versioned capabilities it provides; a planner derives the
+// capabilities a PhysicalSystemPlan requires; the registry compares the two and returns a selection that is one of
+//
+//   Supported     every hard requirement is provided               (provider, satisfied, estimated quality and cost)
+//   Partial       some are, and the provider declares what it yields instead  (provider, satisfied, missing, degraded output kind)
+//   Unsupported   nothing here can build it                        (missing, and the reason in ordinary words)
+//
+// Selection is deterministic (registration order breaks ties) and never reads what the thing is called: it reads
+// requirement ids against declared ids, nothing else. The explanation is part of the result, not a log line.
 #pragma once
+
+#include <algorithm>
+#include <cstdio>
 #include <memory>
 #include <string>
 #include <vector>
+
 #include "nexa/intent/document.hpp"
-#include "nexa/planning/construction_plan.hpp"
+#include "nexa/planning/physical_system_plan.hpp"
 #include "nexa/planning/plan.hpp"
+
 namespace nexa::planning {
-struct CapabilityDescriptor { std::string provider_id, version; std::vector<std::string> features; bool progressive=false, supports_time=false; };
-struct PlanResult { bool ok=false; CreationPlan plan; std::string error_code, detail; };
+
+struct CapabilityDescriptor {
+  std::string provider_id, version;
+  std::vector<std::string> features;          // free words for a person ("levels", "slabs", ...)
+  bool progressive = false, supports_time = false;
+  // ---- the capability path (N1)
+  std::vector<std::string> provides;          // typed, versioned capability ids this provider implements
+  std::vector<std::string> needs;             // input requirements: the plan must require every one of these for the provider to be considered at all
+  std::vector<std::string> roles;             // supported semantic roles, as words ("level", "opening", ...), for a person and for N5's plan checks
+  std::vector<std::string> relations;         // supported relation types, as words ("above", "opens_through", ...)
+  double quality = 0.5;                       // estimated quality of what it yields, 0..1, declared by the provider
+  double cost = 1.0;                          // estimated execution cost in relative units, declared by the provider
+  std::string degraded_output_kind;           // what it yields when only part of a plan's requirements are met; empty = it does not degrade
+  bool providesAll(const std::vector<std::string>& ids) const {
+    return std::all_of(ids.begin(), ids.end(), [&](const std::string& id) { return std::find(provides.begin(), provides.end(), id) != provides.end(); });
+  }
+  bool providesOne(const std::string& id) const { return std::find(provides.begin(), provides.end(), id) != provides.end(); }
+  /** Every declared id is typed and versioned; a provider with a free word in its declaration is misdeclared. */
+  std::vector<std::string> misdeclared() const {
+    std::vector<std::string> out;
+    for (const auto& id : provides) if (!isTypedCapabilityId(id)) out.push_back(id);
+    for (const auto& id : needs) if (!isTypedCapabilityId(id)) out.push_back(id);
+    return out;
+  }
+};
+
+struct PlanResult { bool ok = false; CreationPlan plan; std::string error_code, detail; };
+
+// ---- the template path, unchanged
 class IPlanningProvider {
  public:
   virtual ~IPlanningProvider() = default;
@@ -15,21 +60,101 @@ class IPlanningProvider {
   virtual double suitability(const nexa::intent::IntentDocument&) const = 0;
   virtual PlanResult plan(const nexa::intent::IntentDocument&) = 0;
 };
+
+// ---- the capability path
 /**
- * A construction capability: turns a ConstructionPlan (levels, walls, openings, stairs, roof - generic construction
- * concepts) into a CreationPlan. Chosen by suitability against the plan's contents, never by what the thing is called;
- * a provider that raises storeyed envelopes serves a home, a school and a barn alike, and refuses an engine.
+ * The construction gate (N7): whether what was UNDERSTOOD is complete for the scope this capability builds. Judged on
+ * the universal plan's understood parts and relations - never on assumed pieces, never on entity counts. `scope` names
+ * what completeness means here; `missing` says what is absent in ordinary words. Only when it passes may the product
+ * say "built"; otherwise the result is a coarse concept, and the gate says why.
  */
-class IConstructionCapabilityProvider {
- public:
-  virtual ~IConstructionCapabilityProvider() = default;
-  virtual CapabilityDescriptor describe() const = 0;
-  virtual double suitability(const ConstructionPlan&) const = 0;
-  virtual PlanResult build(const ConstructionPlan&) = 0;
+/**
+ * A need a capability has of the understanding, in NEXA's own words (N7A.4). A slot is a PROVIDER POLICY: it is NEXA's
+ * rule, stated in NEXA's name, and it is never presented as something an external source said. `basis` must say what
+ * makes it a need, so nobody can later mistake it for retrieved knowledge.
+ *
+ * `fills_with` is the provider's DEFAULT for the slot - what it will assume when nothing better fills it. A part added
+ * from a default is marked `provider_default` and does NOT satisfy the completeness gate: an assumed door is not a
+ * door the understanding had. It exists so geometry can still be raised, and so the person is told what was assumed.
+ */
+struct CompletionSlot {
+  std::string id;          // "enclosure", "access", "vertical_circulation"
+  std::string need;        // what the capability needs, in ordinary words
+  std::string basis;       // why NEXA requires it, as NEXA's own rule
+  std::string fills_with;  // the default part name, or "" when the provider has none
+  std::string role;        // the semantic role such a part would have: structural_element | opening | circulation | ...
+  std::string hosted_by;   // the id of the slot whose part must hold this one ("access" is hosted by "enclosure"), or ""
+  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}}; }
 };
 
-class CapabilityRegistry {
+struct CompletenessGate {
+  bool passed = false;
+  std::string scope;                        // "storeyed dwelling envelope"
+  std::vector<std::string> present, missing;
+  std::vector<std::string> missing_ids;     // N7A.4: the slot id of each missing requirement, in the same order as `missing`
+  Json toJson() const { return Json{{"passed", passed}, {"scope", scope}, {"present", present}, {"missing", missing}, {"missing_ids", missing_ids}}; }
+};
+
+/** Turns a PhysicalSystemPlan into a CreationPlan for the requirements it declared. Chosen by the registry, never by name. */
+class IConstructionProvider {
  public:
+  virtual ~IConstructionProvider() = default;
+  virtual CapabilityDescriptor describe() const = 0;
+  virtual PlanResult build(const PhysicalSystemPlan&) = 0;
+  /**
+   * What this capability needs of an understanding before it can build (N7A.4). Declared as data so the completion
+   * stage can try to fill a need without knowing which capability asked for it. A capability that declares no slots
+   * gets no completion, which is the same behaviour as before.
+   */
+  virtual std::vector<CompletionSlot> slots(const PhysicalSystemPlan&) const { return {}; }
+  /** A capability that declares no gate never passes one: a coarse concept is all it can honestly claim. */
+  virtual CompletenessGate gate(const PhysicalSystemPlan&) const { CompletenessGate g; g.scope = describe().provider_id + " declares no completeness gate"; g.missing = {"a completeness gate for this capability"}; return g; }
+};
+
+/** Adds behaviours, timeline and dependencies to a CreationPlan for the behaviour requirements it declared. */
+class IBehaviourProvider {
+ public:
+  virtual ~IBehaviourProvider() = default;
+  virtual CapabilityDescriptor describe() const = 0;
+  /** Appends to `plan`; returns the requirement ids it satisfied. Must not remove or reorder entities. */
+  virtual std::vector<std::string> apply(const PhysicalSystemPlan&, CreationPlan& plan) = 0;
+};
+
+/** The outcome of choosing a provider for a set of requirements. One type carries the three shapes; `kind` says which. */
+struct ProviderSelection {
+  enum class Kind { Supported, Partial, Unsupported };
+  Kind kind = Kind::Unsupported;
+  std::string provider_id, provider_version;
+  std::vector<std::string> satisfied_requirements, missing_requirements;
+  double estimated_quality = 0.0, estimated_cost = 0.0;
+  std::string degraded_output_kind;        // Partial only
+  std::string reason;                      // ordinary language, for every kind
+  std::vector<std::string> considered;     // every provider looked at and why it was or was not chosen, in order
+
+  static const char* name(Kind k) { return k == Kind::Supported ? "Supported" : k == Kind::Partial ? "Partial" : "Unsupported"; }
+  bool usable() const { return kind != Kind::Unsupported; }
+  Json toJson() const {
+    return Json{{"kind", name(kind)}, {"provider_id", provider_id}, {"provider_version", provider_version},
+                {"satisfied_requirements", satisfied_requirements}, {"missing_requirements", missing_requirements},
+                {"estimated_quality", estimated_quality}, {"estimated_cost", estimated_cost}, {"degraded_output_kind", degraded_output_kind},
+                {"reason", reason}, {"considered", considered}};
+  }
+};
+
+class ICapabilityRegistry {
+ public:
+  virtual ~ICapabilityRegistry() = default;
+  virtual ProviderSelection selectConstruction(const PhysicalSystemPlan&) const = 0;
+  virtual ProviderSelection selectBehaviour(const PhysicalSystemPlan&) const = 0;
+  virtual std::shared_ptr<IConstructionProvider> construction(const std::string& provider_id) const = 0;
+  virtual std::shared_ptr<IBehaviourProvider> behaviour(const std::string& provider_id) const = 0;
+  virtual std::vector<CapabilityDescriptor> constructionDescriptors() const = 0;
+  virtual std::vector<CapabilityDescriptor> behaviourDescriptors() const = 0;
+};
+
+class CapabilityRegistry final : public ICapabilityRegistry {
+ public:
+  // ---- template path
   void add(std::shared_ptr<IPlanningProvider> p) { providers_.push_back(std::move(p)); }
   std::size_t size() const { return providers_.size(); }
   PlanResult createPlan(const nexa::intent::IntentDocument& intent) const {
@@ -42,7 +167,97 @@ class CapabilityRegistry {
     if (!errors.empty()) return {false, {}, "INVALID_CREATION_PLAN", errors.front()};
     return r;
   }
+
+  // ---- capability path
+  void addConstruction(std::shared_ptr<IConstructionProvider> p) { construction_.push_back(std::move(p)); }
+  void addBehaviour(std::shared_ptr<IBehaviourProvider> p) { behaviour_.push_back(std::move(p)); }
+  std::size_t constructionCount() const { return construction_.size(); }
+  std::size_t behaviourCount() const { return behaviour_.size(); }
+
+  /**
+   * Deterministic: providers are considered in registration order. A provider that provides every hard requirement is a
+   * candidate for Supported; among candidates the highest declared quality wins, then the lowest cost, then order. When
+   * none does, a provider that declares a degraded output kind and provides at least one requirement is a candidate for
+   * Partial; the one providing the most requirements wins, then quality, then order. Otherwise Unsupported.
+   */
+  ProviderSelection selectConstruction(const PhysicalSystemPlan& plan) const override {
+    std::vector<std::string> hard, all;
+    for (const auto& r : plan.capability_requirements) { all.push_back(r.id); if (r.hard) hard.push_back(r.id); }
+    std::vector<CapabilityDescriptor> ds; for (const auto& p : construction_) ds.push_back(p->describe());
+    return select(ds, hard, all, plan, "construct");
+  }
+  ProviderSelection selectBehaviour(const PhysicalSystemPlan& plan) const override {
+    std::vector<std::string> hard, all;
+    for (const auto& r : plan.behaviour_requirements) { all.push_back(r.id); if (r.hard) hard.push_back(r.id); }
+    std::vector<CapabilityDescriptor> ds; for (const auto& p : behaviour_) ds.push_back(p->describe());
+    if (all.empty()) { ProviderSelection s; s.kind = ProviderSelection::Kind::Supported; s.reason = "the plan requires no behaviour"; return s; }
+    return select(ds, hard, all, plan, "animate");
+  }
+  std::shared_ptr<IConstructionProvider> construction(const std::string& id) const override {
+    for (const auto& p : construction_) if (p->describe().provider_id == id) return p; return nullptr;
+  }
+  std::shared_ptr<IBehaviourProvider> behaviour(const std::string& id) const override {
+    for (const auto& p : behaviour_) if (p->describe().provider_id == id) return p; return nullptr;
+  }
+  std::vector<CapabilityDescriptor> constructionDescriptors() const override { std::vector<CapabilityDescriptor> out; for (const auto& p : construction_) out.push_back(p->describe()); return out; }
+  std::vector<CapabilityDescriptor> behaviourDescriptors() const override { std::vector<CapabilityDescriptor> out; for (const auto& p : behaviour_) out.push_back(p->describe()); return out; }
+
  private:
+  static std::string joined(const std::vector<std::string>& v) { std::string s; for (const auto& x : v) { if (!s.empty()) s += ", "; s += x; } return s.empty() ? "nothing" : s; }
+  static std::string because(const PhysicalSystemPlan& plan, const std::string& id) {
+    for (const auto& r : plan.capability_requirements) if (r.id == id) return r.because;
+    for (const auto& r : plan.behaviour_requirements) if (r.id == id) return r.because;
+    return {};
+  }
+
+  static ProviderSelection select(const std::vector<CapabilityDescriptor>& ds, const std::vector<std::string>& hard, const std::vector<std::string>& all,
+                                  const PhysicalSystemPlan& plan, const char* verb) {
+    ProviderSelection out;
+    int bestFull = -1, bestPartial = -1; std::size_t bestPartialCount = 0;
+    for (std::size_t i = 0; i < ds.size(); ++i) {
+      const auto& d = ds[i];
+      std::size_t have = 0; for (const auto& id : all) if (d.providesOne(id)) ++have;
+      // input requirements first: a provider that needs a storey is not considered for a plan that requires none
+      std::string unmetNeed; for (const auto& n : d.needs) if (!plan.requiresCapability(n)) { unmetNeed = n; break; }
+      if (!unmetNeed.empty()) { out.considered.push_back(d.provider_id + ": not considered, it needs " + unmetNeed + " which this plan does not require"); continue; }
+      if (d.providesAll(hard)) {
+        if (bestFull < 0 || d.quality > ds[bestFull].quality || (d.quality == ds[bestFull].quality && d.cost < ds[bestFull].cost)) bestFull = static_cast<int>(i);
+        out.considered.push_back(d.provider_id + ": provides every hard requirement (" + std::to_string(have) + " of " + std::to_string(all.size()) + "), quality " + trimmed(d.quality) + ", cost " + trimmed(d.cost));
+      } else if (!d.degraded_output_kind.empty() && have > 0) {
+        if (bestPartial < 0 || have > bestPartialCount || (have == bestPartialCount && d.quality > ds[bestPartial].quality)) { bestPartial = static_cast<int>(i); bestPartialCount = have; }
+        out.considered.push_back(d.provider_id + ": provides " + std::to_string(have) + " of " + std::to_string(all.size()) + " requirements and can yield " + d.degraded_output_kind);
+      } else {
+        out.considered.push_back(d.provider_id + ": provides " + std::to_string(have) + " of " + std::to_string(all.size()) + " requirements and does not degrade");
+      }
+    }
+    if (bestFull >= 0) {
+      const auto& d = ds[bestFull];
+      out.kind = ProviderSelection::Kind::Supported; out.provider_id = d.provider_id; out.provider_version = d.version;
+      for (const auto& id : all) (d.providesOne(id) ? out.satisfied_requirements : out.missing_requirements).push_back(id);
+      out.estimated_quality = d.quality; out.estimated_cost = d.cost;
+      out.reason = d.provider_id + " can " + verb + " this: it provides " + joined(out.satisfied_requirements) + (out.missing_requirements.empty() ? "" : "; the soft requirement(s) " + joined(out.missing_requirements) + " are not provided and are left out");
+      return out;
+    }
+    if (bestPartial >= 0) {
+      const auto& d = ds[bestPartial];
+      out.kind = ProviderSelection::Kind::Partial; out.provider_id = d.provider_id; out.provider_version = d.version;
+      for (const auto& id : all) (d.providesOne(id) ? out.satisfied_requirements : out.missing_requirements).push_back(id);
+      out.estimated_quality = d.quality; out.estimated_cost = d.cost; out.degraded_output_kind = d.degraded_output_kind;
+      std::string why; for (const auto& id : out.missing_requirements) { if (!why.empty()) why += "; "; why += id; const std::string b = because(plan, id); if (!b.empty()) why += " (" + b + ")"; }
+      out.reason = "no provider can " + std::string(verb) + " all of this; " + d.provider_id + " yields " + d.degraded_output_kind + " and leaves unsupported: " + why;
+      return out;
+    }
+    out.kind = ProviderSelection::Kind::Unsupported; out.missing_requirements = all;
+    std::string why; for (const auto& id : all) { if (!why.empty()) why += "; "; why += id; const std::string b = because(plan, id); if (!b.empty()) why += " (" + b + ")"; }
+    out.reason = ds.empty() ? "nothing here can " + std::string(verb) + " anything yet: no provider is registered"
+                            : "nothing here can " + std::string(verb) + " this: it needs " + why;
+    return out;
+  }
+  static std::string trimmed(double v) { char buf[32]; std::snprintf(buf, sizeof buf, "%.2f", v); return buf; }
+
   std::vector<std::shared_ptr<IPlanningProvider>> providers_;
+  std::vector<std::shared_ptr<IConstructionProvider>> construction_;
+  std::vector<std::shared_ptr<IBehaviourProvider>> behaviour_;
 };
+
 }  // namespace nexa::planning

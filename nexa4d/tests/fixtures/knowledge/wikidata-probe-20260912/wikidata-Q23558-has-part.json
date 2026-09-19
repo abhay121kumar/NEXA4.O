@@ -1,0 +1,88 @@
+{
+  "head" : {
+    "vars" : [ "part", "partLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q166017"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 2"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q166025"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 3"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q166042"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 1"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169042"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 6"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169054"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 4"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169078"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 7"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169086"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 5"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169203"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "House, season 8"
+      }
+    } ]
+  }
+}

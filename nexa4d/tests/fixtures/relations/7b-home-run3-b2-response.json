@@ -1,0 +1,7 @@
+{
+ "call": 6,
+ "error": "",
+ "http_status": 200,
+ "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"relationships\\\": [{\\\"from\\\": \\\"first_floor\\\", \\\"to\\\": \\\"ground_floor\\\", \\\"type\\\": \\\"connects\\\"}, {\\\"from\\\": \\\"floor_joists\\\", \\\"to\\\": \\\"ground_floor\\\", \\\"type\\\": \\\"supports\\\"}, {\\\"from\\\": \\\"flooring\\\", \\\"to\\\": \\\"first_floor\\\", \\\"type\\\": \\\"supports\\\"}, {\\\"from\\\": \\\"siding\\\", \\\"to\\\": \\\"foundation_2\\\", \\\"type\\\": \\\"attached_to\\\"}, {\\\"from\\\": \\\"roof_deck\\\", \\\"to\\\": \\\"roof_deck\\\", \\\"type\\\": \\\"supports\\\"}, {\\\"from\\\": \\\"shingles\\\", \\\"to\\\": \\\"roof_deck\\\", \\\"type\\\": \\\"attached_to\\\"}]}\"}}],\"created\":1789302764,\"model\":\"D:\\\\personal project\\\\NEXA-3\\\\.toolchain\\\\models\\\\qwen2.5-7b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b9964-22b69b6e9\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":132,\"prompt_tokens\":252,\"total_tokens\":384,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ppbewxFvcZwfzwlizZtaGVC6wKbFzNlq\",\"timings\":{\"cache_n\":0,\"prompt_n\":252,\"prompt_ms\":14063.413,\"prompt_per_token_ms\":55.80719444444445,\"prompt_per_second\":17.91883662948674,\"predicted_n\":132,\"predicted_ms\":30280.707,\"predicted_per_token_ms\":229.39929545454544,\"predicted_per_second\":4.359211295826085}}",
+ "seconds": 44.38819
+}

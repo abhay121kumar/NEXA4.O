@@ -68,24 +68,37 @@ class LlamaCppProcess {
     if (log != INVALID_HANDLE_VALUE) { si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = log; si.hStdError = log; si.hStdInput = nullptr; }
     PROCESS_INFORMATION pi{};
     std::string mutableCmd = cmd;
-    const BOOL ok = CreateProcessA(nullptr, mutableCmd.data(), nullptr, nullptr, log != INVALID_HANDLE_VALUE, CREATE_NO_WINDOW,
-                                   nullptr, nullptr, &si, &pi);
-    if (log != INVALID_HANDLE_VALUE) CloseHandle(log);
-    if (!ok) return {"START_FAILED", "Windows would not start the model runtime (error " + std::to_string(GetLastError()) + "). Its log is " + logPath.string() + "."};
-    CloseHandle(pi.hThread);
-    process_ = pi.hProcess; pid_ = pi.dwProcessId;
-    owned_ = true;
     // A job object with kill-on-close: if this process dies for any reason - a crash on another thread included -
     // Windows ends the runtime with it. The alternative was measured: an application crash left a five-gigabyte
     // llama-server generating into the void, with nobody to stop it.
+    //
+    // The job is made and the runtime is started SUSPENDED, joined to the job, and only then allowed to run. Starting
+    // it first and joining a moment later left a window - short, but real - in which a crash orphaned the runtime, and
+    // a runtime orphaned that way holds five gigabytes until someone notices it in Task Manager.
     job_ = CreateJobObjectW(nullptr, nullptr);
     if (job_)
     {
       JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
       limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
       SetInformationJobObject(job_, JobObjectExtendedLimitInformation, &limits, sizeof limits);
-      AssignProcessToJobObject(job_, process_);
     }
+    const BOOL ok = CreateProcessA(nullptr, mutableCmd.data(), nullptr, nullptr, log != INVALID_HANDLE_VALUE,
+                                   CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, nullptr, &si, &pi);
+    if (log != INVALID_HANDLE_VALUE) CloseHandle(log);
+    if (!ok) {
+      if (job_) { CloseHandle(job_); job_ = nullptr; }
+      return {"START_FAILED", "Windows would not start the model runtime (error " + std::to_string(GetLastError()) + "). Its log is " + logPath.string() + "."};
+    }
+    process_ = pi.hProcess; pid_ = pi.dwProcessId;
+    owned_ = true;
+    if (job_ && !AssignProcessToJobObject(job_, process_)) {
+      // it could not be tied to this process's life, so it must not be left running at all
+      TerminateProcess(process_, 0); CloseHandle(pi.hThread); CloseHandle(process_); process_ = nullptr; owned_ = false;
+      CloseHandle(job_); job_ = nullptr;
+      return {"START_FAILED", "The model runtime could not be tied to this application's lifetime, so it was stopped rather than left to outlive it (error " + std::to_string(GetLastError()) + ")."};
+    }
+    ResumeThread(pi.hThread);
+    CloseHandle(pi.hThread);
     log_path_ = logPath.string();
 #else
     return {"START_FAILED", "Starting the local runtime is implemented for Windows only."};

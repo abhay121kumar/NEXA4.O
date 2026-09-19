@@ -1,23 +1,29 @@
-// From an understanding to a coarse primitive world, without a template (the application's graph->plan mapper).
+// From an understanding to a coarse primitive world, without a template: the primitive-concept construction provider and
+// the motion behaviour provider, through the world planning service (checkpoint N1; formerly the application's mapper).
 //
-// The mapper is the first generic path from understanding to world: a validated physical graph becomes a creation plan the
-// ordinary Synthesiser builds into the ordinary kernel. These tests hold it to its rules - one entity per part and per
-// system, parents from the graph, shapes from the nearest primitive, sizes from stated dimensions or a coarse default
-// that is admitted, placement by hierarchy adjusted by relationships, motion from behaviours, the cycle as the
-// timeline, unsupported capabilities as limitations - and to determinism: the same graph, the same plan, twice.
+// The primitive concept is the lowest-quality capability: one entity per part and per system, parents from the plan,
+// shapes from the nearest primitive, sizes from stated dimensions or a coarse default that is admitted, placement by
+// hierarchy adjusted by relationships. The behaviour provider adds motion from behaviours and the cycle as the
+// timeline. Unsupported requirements and declared limitations travel with the plan. Determinism: the same graph, the
+// same plan, twice.
 //
 //   argv[1]  result json
 #include <string>
 #include <vector>
 
 #include "../support/harness.hpp"
-#include "nexa/application/mapping/physical_graph_to_plan.hpp"
+#include "nexa/application/planning_service.hpp"
+#include "nexa/creation/motion_behaviours.hpp"
+#include "nexa/creation/primitive_concept.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/transactions/transaction_log.hpp"
 #include "nexa/world/world.hpp"
 
 using namespace nexa::knowledge;
+using nexa::application::PlanOutcome;
+using nexa::application::SemanticPlanner;
+using nexa::application::WorldPlanningService;
 using nexa::foundation::Json;
 
 namespace {
@@ -54,7 +60,7 @@ PhysicalGraph engine() {
   Cycle c; c.name = "four-stroke"; c.duration_s = 2.0;
   c.stages = {{"intake", "", 0.0}, {"compression", "", 0.25}, {"power", "", 0.5}, {"exhaust", "", 0.75}};
   g.cycle = c;
-  g.required_capabilities = {"revolve", "thread"};
+  g.precision = Precision::Machined;   // an engine needs machined precision: a requirement no present capability provides
   g.completed = {Pass::Systems, Pass::Outline, Pass::Hierarchy, Pass::Relationships, Pass::Dimensions, Pass::Behaviour};
   return g;
 }
@@ -68,14 +74,20 @@ const nexa::planning::PlannedEntity* entity(const nexa::planning::CreationPlan& 
 
 int main(int argc, char** argv) {
   nexa::test::Harness h;
-  const std::string result = argc > 1 ? argv[1] : "graph-synthesis-result.json";
+  const std::string result = argc > 1 ? argv[1] : "primitive-concept-result.json";
   Validator v({"revolve", "extrude"});
   Expectations asked; asked.requested_head = "engine"; asked.requested_subject = "single-cylinder four-stroke engine"; asked.operates = true;
+  // a registry of the two lowest capabilities only: what an engine gets until a mechanism provider exists
+  auto registry = std::make_shared<nexa::planning::CapabilityRegistry>();
+  registry->addConstruction(std::make_shared<nexa::creation::PrimitiveConceptProvider>());
+  registry->addBehaviour(std::make_shared<nexa::creation::MotionBehaviourProvider>());
+  WorldPlanningService service(std::make_shared<SemanticPlanner>(), registry);
 
   // ---- the plan: what the graph said, and only that
   auto u = v.validate(engine(), true, asked);
-  auto plan = nexa::application::mapping::planFromGraph(u);
-  h.check("G1_the_plan_holds_together", plan.validate().empty(), plan.validate().empty() ? "" : plan.validate().front());
+  const PlanOutcome out = service.plan(u);
+  const auto& plan = out.plan;
+  h.check("G1_the_plan_holds_together", out.ok && plan.validate().empty(), out.ok ? (plan.validate().empty() ? "" : plan.validate().front()) : out.error_code + ": " + out.detail);
   h.check("G1_one_entity_per_system_and_part_under_the_thing", plan.entities.size() == 1 + 2 + 6 && entity(plan, "root") && entity(plan, "system:combustion") && entity(plan, "piston")
           && entity(plan, "root")->name == "single-cylinder four-stroke engine" && entity(plan, "root")->semantic_type == "understood.single_cylinder_four_stroke_engine");
   h.check("G1_parents_come_from_the_graph_else_the_system", entity(plan, "piston")->parent_key == "cylinder" && entity(plan, "connecting_rod")->parent_key == "piston"
@@ -92,19 +104,23 @@ int main(int argc, char** argv) {
   h.check("G3_children_are_placed_and_what_slides_in_something_sits_inside_it", pistonPlace.is_object() && cylPlace.is_object() && entity(plan, "system:crank")->components.contains("placement"));
   { // two siblings: the one that rotates about the other shares its axis
     PhysicalGraph g = engine(); for (auto& p : g.parts) p.parent = ""; g.parts[4].system = "crank";   // connecting rod and crankshaft both under the crank system
-    auto p2 = nexa::application::mapping::planFromGraph(v.validate(g, true, asked));
+    const auto p2 = service.plan(v.validate(g, true, asked)).plan;
     const Json& rod = entity(p2, "connecting_rod")->components["placement"]; const Json& crank = entity(p2, "crankshaft")->components["placement"];
     h.check("G3_what_rotates_about_a_sibling_shares_its_axis", rod["x"] == crank["x"] && rod["y"] == crank["y"]); }
   h.check("G4_relationships_become_links_with_provenance", plan.relations.size() == 3 && plan.relations[0].type == "slides_in" && plan.relations[0].properties["provenance"] == "model_inferred");
-  h.check("G5_motions_become_behaviours", plan.behaviours.size() == 3 && plan.behaviours[0]["type"] == "Rotate" && plan.behaviours[0]["target_key"] == "crankshaft"
+  h.check("G5_motions_become_behaviours_through_the_behaviour_provider", plan.behaviours.size() == 3 && plan.behaviours[0]["type"] == "Rotate" && plan.behaviours[0]["target_key"] == "crankshaft"
           && std::abs(plan.behaviours[0]["params"]["rate_deg_per_s"].get<double>() - 720.0) < 1e-9
           && plan.behaviours[1]["type"] == "Oscillate" && plan.behaviours[1]["state_var"] == "stroke_z_m" && std::abs(plan.behaviours[1]["params"]["amplitude"].get<double>() - 0.06) < 1e-9
-          && plan.behaviours[2]["type"] == "Hinge" && plan.behaviours[2]["state_var"] == "open_deg");
+          && plan.behaviours[2]["type"] == "Hinge" && plan.behaviours[2]["state_var"] == "open_deg" && out.behaviour.provider_id == "motion-behaviours");
   h.check("G5_the_cycle_is_the_timeline", plan.timeline["duration_s"] == 2.0 && plan.timeline["states"].size() == 4 && plan.timeline["states"][2]["name"] == "power" && plan.timeline["states"][2]["t"] == 1.0);
-  bool threadLimit = false; for (const auto& l : plan.limitations) if (l.find("thread") != std::string::npos) threadLimit = true;
-  bool assessmentCarried = false; for (const auto& a : plan.assumptions) if (a.find("assessment:") != std::string::npos && a.find("capability_coverage FAIL") != std::string::npos) assessmentCarried = true;
-  h.check("G6_what_nexa_cannot_build_is_a_stated_limitation_and_the_assessment_travels_with_the_plan", threadLimit && assessmentCarried);
-  h.check("G7_the_same_graph_gives_the_same_plan", nexa::application::mapping::planFromGraph(u).toJson() == plan.toJson());
+  bool precisionLimit = false; for (const auto& l : plan.limitations) if (l.find("unsupported: precision.machined/v1") != std::string::npos) precisionLimit = true;
+  bool assessmentCarried = false; for (const auto& a : plan.assumptions) if (a.find("assessment:") != std::string::npos) assessmentCarried = true;
+  bool jointsUnsupported = false; for (const auto& l : plan.limitations) if (l.find("unsupported: assembly.kinematic-joint/v1") != std::string::npos) jointsUnsupported = true;
+  h.check("G6_what_nexa_cannot_build_is_a_stated_limitation_and_the_assessment_travels_with_the_plan", precisionLimit && assessmentCarried && jointsUnsupported
+          && out.construction.kind == nexa::planning::ProviderSelection::Kind::Partial
+          && out.assessment.of(Dimension::CapabilityCoverage) == Outcome::Fail && u.assessment.of(Dimension::CapabilityCoverage) == Outcome::NotChecked
+          && std::find(out.unsupported_requirements.begin(), out.unsupported_requirements.end(), "assembly.kinematic-joint/v1") != out.unsupported_requirements.end());
+  h.check("G7_the_same_graph_gives_the_same_plan", service.plan(u).plan.toJson() == plan.toJson());
 
   // ---- the plan builds, through the ordinary synthesiser, into an ordinary world
   {
@@ -130,14 +146,15 @@ int main(int argc, char** argv) {
 
   // ---- a degraded understanding says so in the plan, and an empty one still yields a thing
   { auto d = v.validate(engine(), true, asked); d.markDegraded({}, {"where Piston is mounted"});
-    auto p = nexa::application::mapping::planFromGraph(d);
+    const auto p = service.plan(d).plan;
     bool said = false; for (const auto& l : p.limitations) if (l.find("could not be made to hold together") != std::string::npos) said = true;
     h.check("G9_degradation_is_a_stated_limitation", said); }
   { PhysicalGraph g; g.requested_subject = "door"; g.subject = "door"; g.completed = {Pass::Systems};
-    auto p = nexa::application::mapping::planFromGraph(v.validate(g, true, {}));
-    h.check("G10_a_graph_with_no_parts_yields_only_the_thing_itself_and_still_holds", p.validate().empty() && p.entities.size() == 1 && p.entities[0].name == "door"); }
+    const auto o = service.plan(v.validate(g, true, {}));
+    h.check("G10_a_graph_with_no_parts_yields_only_the_thing_itself_and_still_holds", o.ok && o.plan.validate().empty() && o.plan.entities.size() == 1 && o.plan.entities[0].name == "door"
+            && o.construction.kind == nexa::planning::ProviderSelection::Kind::Supported, o.ok ? o.construction.reason : o.detail); }
   { // control: a plan that names a parent nobody planned is rejected before anything is built
-    auto p = nexa::application::mapping::planFromGraph(u); p.entities[3].parent_key = "nobody";
+    auto p = service.plan(u).plan; p.entities[3].parent_key = "nobody";
     h.control("F_a_part_under_a_parent_nobody_planned_is_rejected", !p.validate().empty()); }
   return h.finish(result);
 }

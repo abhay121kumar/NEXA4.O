@@ -66,7 +66,7 @@ endif()
 # application: the composition root. It depends on the model seam (intent) and on knowledge; it does not depend on
 # any adapter, because adapters are injected by whichever application is running.
 if(EXISTS ${CMAKE_SOURCE_DIR}/libs/application/include)
-  nexa_module(application foundation intent knowledge planning creation)
+  nexa_module(application foundation intent knowledge planning)
 endif()
 
 # ---- Phase 1 prototype (single header, pre-1A): historical evidence kept buildable under tests/history.

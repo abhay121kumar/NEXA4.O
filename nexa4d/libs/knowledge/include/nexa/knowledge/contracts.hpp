@@ -18,6 +18,7 @@
 
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/relations.hpp"
 
 namespace nexa::knowledge::contracts {
 
@@ -105,12 +106,12 @@ inline const char* hierarchySchemaText() {
 inline const char* relationshipsSchemaText() {
   return R"JSON({
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "nexa/physical-relationships/v1",
+  "$id": "nexa/physical-relationships/v2",
   "title": "Physical relationships (pass B2)",
-  "description": "How the outline's parts are held together and what acts on what, plus the operations NEXA would need to build the thing. Endpoints are enumerated part ids (NEXA fills $defs.partId at run time), so a relationship cannot name a system, the thing itself, or a part that does not exist. At least one relationship, because a set of parts with nothing said about how they connect is a list, not a system; at most forty, so the answer fits a small model's room. Direction matters: 'piston slides_in cylinder', 'connecting_rod rotates_about crankshaft'.",
+  "description": "How the outline's parts are held together and what acts on what. Version 2 (checkpoint N2) removed the model-authored list of build operations: what NEXA needs in order to build a thing is derived from the structure by NEXA's planner, never authored by a model. Endpoints are enumerated part ids (NEXA fills $defs.partId at run time), so a relationship cannot name a system, the thing itself, or a part that does not exist. At least one relationship, because a set of parts with nothing said about how they connect is a list, not a system; at most forty, so the answer fits a small model's room. Direction matters: 'piston slides_in cylinder', 'connecting_rod rotates_about crankshaft'.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["relationships", "required_capabilities"],
+  "required": ["relationships"],
   "properties": {
     "relationships": {
       "type": "array",
@@ -130,12 +131,6 @@ inline const char* relationshipsSchemaText() {
           "axis": { "type": "string", "enum": ["x", "y", "z", "none"] }
         }
       }
-    },
-    "required_capabilities": {
-      "type": "array",
-      "maxItems": 12,
-      "description": "Operations NEXA would have to be able to perform to build this - 'revolve', 'thread', 'gear teeth', 'soft tissue', 'weld'. Operations, never part names. Anything NEXA lacks becomes a stated limitation rather than a silent approximation.",
-      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
     }
   },
   "$defs": {
@@ -148,12 +143,12 @@ inline const char* relationshipsSchemaText() {
 inline const char* dimensionsSchemaText() {
   return R"JSON({
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "nexa/physical-dimensions/v1",
-  "title": "Physical dimensions, materials and shapes (pass B3)",
-  "description": "What the model can suggest about the parts' sizes, materials and nearest primitive shapes, and what it could not decide. Asked last, after structure and motion, because a person can look at a hierarchy without sizes but not at sizes without a hierarchy. Every part id is enumerated (NEXA fills $defs.partId at run time). Sizes carry provenance, and a model may only ever say 'estimated' or 'unknown' - it has measured nothing. Bounded so the answer fits a small model's room.",
+  "$id": "nexa/physical-dimensions/v2",
+  "title": "Physical dimensions, materials, shapes, roles and material behaviour (pass B3)",
+  "description": "What the model can suggest about the parts' sizes, materials, nearest primitive shapes, roles, how each material behaves and the precision the thing needs, and what it could not decide. Version 2 (checkpoint N2): material behaviour and precision are semantic needs from which NEXA derives what it must be able to build; the model never names build operations. Asked last, after structure and motion, because a person can look at a hierarchy without sizes but not at sizes without a hierarchy. Every part id is enumerated (NEXA fills $defs.partId at run time). Sizes carry provenance, and a model may only ever say 'estimated' or 'unknown' - it has measured nothing. Bounded so the answer fits a small model's room.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["dimensions", "materials", "shapes", "roles", "uncertainties"],
+  "required": ["dimensions", "materials", "shapes", "roles", "material_behaviours", "precision", "uncertainties"],
   "properties": {
     "dimensions": {
       "type": "array",
@@ -202,9 +197,21 @@ inline const char* dimensionsSchemaText() {
     "roles": {
       "type": "object",
       "additionalProperties": false,
-      "description": "What kind of thing each part is in the construction of the whole: structural_element (wall, slab, beam, frame, foundation, shaft), space (a room), level (a storey), surface (cladding, a floor finish), opening (door, window, hatch), circulation (staircase, corridor, ramp), equipment (fixtures, appliances, pipes, wiring), mechanism (a part that moves or drives), anatomical_structure, or unknown. One entry per part id (NEXA fills the keys at run time), so no part is left without a role; 'unknown' is the honest answer when the model cannot say.",
+      "description": "What kind of thing each part is in the construction of the whole: structural_element (a part that carries load or encloses: a chassis rail, a hull plate, a mast), space (a volume people or things occupy: a cabin, a hold), level (one of the stacked heights of a thing: a deck), surface (a finish or covering on another part: paint, cladding), opening (an aperture cut into another part: a hatch, a porthole), circulation (a part people use to move between levels: a ladder, a gangway, a ramp), equipment (fixtures, appliances, pipes, wiring), mechanism (a part that moves or drives), anatomical_structure, or unknown. One entry per part id (NEXA fills the keys at run time), so no part is left without a role; 'unknown' is the honest answer when the model cannot say.",
       "required": ["<part id>"],
       "properties": { "<part id>": { "$ref": "#/$defs/role" } }
+    },
+    "material_behaviours": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How each part's material behaves: rigid (concrete, steel, timber, glass), flexible (a hose, a spring, a cable), soft_tissue (muscle, skin, an organ), fluid (water, oil, air in a duct), granular (soil, gravel, sand), or unknown. One entry per part id (NEXA fills the keys at run time).",
+      "required": ["<part id>"],
+      "properties": { "<part id>": { "$ref": "#/$defs/material_behaviour" } }
+    },
+    "precision": {
+      "type": "string",
+      "enum": ["coarse", "fitted", "machined", "unknown"],
+      "description": "The precision the thing as a whole needs to work: coarse (a large structure, a park), fitted (furniture, a bicycle frame), machined (an engine, a gearbox, an instrument), or unknown."
     },
     "uncertainties": {
       "type": "array",
@@ -215,7 +222,8 @@ inline const char* dimensionsSchemaText() {
   },
   "$defs": {
     "partId": { "type": "string", "enum": ["<part id>"] },
-    "role": { "type": "string", "enum": ["structural_element", "space", "level", "surface", "opening", "circulation", "equipment", "mechanism", "anatomical_structure", "unknown"] }
+    "role": { "type": "string", "enum": ["structural_element", "space", "level", "surface", "opening", "circulation", "equipment", "mechanism", "anatomical_structure", "unknown"] },
+    "material_behaviour": { "type": "string", "enum": ["rigid", "flexible", "soft_tissue", "fluid", "granular", "unknown"] }
   }
 }
 )JSON";
@@ -325,6 +333,13 @@ inline Json withIds(Json schema, const std::vector<std::string>& ids) {
     schema["properties"]["roles"]["properties"] = props;
     schema["properties"]["roles"]["required"] = required;
   }
+  // material behaviours (N2): the same closed keyed form, one required entry per part
+  if (schema.contains("properties") && schema["properties"].contains("material_behaviours") && schema["properties"]["material_behaviours"].value("type", "") == "object") {
+    Json props = Json::object(); Json required = Json::array();
+    for (const auto& id : ids) { props[id] = Json{{"$ref", "#/$defs/material_behaviour"}}; required.push_back(id); }
+    schema["properties"]["material_behaviours"]["properties"] = props;
+    schema["properties"]["material_behaviours"]["required"] = required;
+  }
   // A ceiling a model can reach is a ceiling it will reach: the 3B filled forty relationship slots for eight parts and
   // ran out of room. So the per-list bounds follow the part count, never above the template's own maximum.
   const int n = static_cast<int>(ids.size());
@@ -354,11 +369,24 @@ inline Json partsSchema(const PhysicalGraph& g) {
   return schema;
 }
 inline Json hierarchySchema(const PhysicalGraph& g) { return withIds(hierarchyTemplate(), g.partIds()); }
-inline Json relationshipsSchema(const PhysicalGraph& g) { return withIds(relationshipsTemplate(), g.partIds()); }
+/** The relationship contract: endpoints are the graph's ids, and the predicate names come from the ONE canonical table (N7R.1). */
+inline Json relationshipsSchema(const PhysicalGraph& g) {
+  Json s = withIds(relationshipsTemplate(), g.partIds());
+  Json names = Json::array(); for (const auto& n : storedRelationNames()) names.push_back(n);
+  s["properties"]["relationships"]["items"]["properties"]["type"]["enum"] = names;
+  return s;
+}
 inline Json dimensionsSchema(const PhysicalGraph& g) { return withIds(dimensionsTemplate(), g.partIds()); }
 inline Json behaviourSchema(const PhysicalGraph& g) { return withIds(behaviourTemplate(), g.partIds()); }
 
 // ---- what the model is told, per pass. Short, because every token of instruction is a token the person waits for.
+//
+// PROTOCOL VERSION (N7R.3). v1 taught the frozen home's own answers inside the instructions ("an aperture cut into the part that holds it",
+// "a part that joins two others is stated once per part it reaches", role examples of walls, foundations and staircases, and a repair line that said
+// "use opens_through"). v2 defines what each predicate and role MEANS and takes any example from a category the frozen
+// evaluation does not cover. Scores measured under v1 (the N7 runs and the N7A diagnostic) and under v2 are answers to
+// different questions and are NOT directly comparable; every run records which it used.
+inline const char* kModelProtocolVersion = "v3-request-context";
 
 inline const char* subjectInstruction() {
   return "Name the thing the request asks for, as an engineer names the thing itself - not what it does - and its major "
@@ -379,19 +407,25 @@ inline const char* hierarchyInstruction() {
 }
 inline const char* relationshipsInstruction() {
   return "You are given the parts of a physical thing, by id. Say how they are held together and what acts on what: "
-         "what is attached to what, what supports what, what slides in what, what rotates about what, what drives what; "
-         "and where they are: what is above or below what, what opens through what (a door through a wall), what "
-         "connects what (a staircase connects two floors). Direction matters: the moving or upper part comes first, "
-         "the part it moves in, rests on or passes through comes second. Use only the ids you are given. "
-         "Then list the operations - revolve, thread, gear teeth - NEXA would need to build it; never list parts there. "
+         "what is attached to what, what supports what (the carrier first, then what rests on it), what slides in what, "
+         "what rotates about what, what drives what; and where they are: what is above or below what, what opens "
+         "through what (an aperture first, then the part it is cut into), what connects what (a part that joins two "
+         "others is stated once per thing it reaches). Direction matters: the moving, upper or inserted part comes "
+         "first; the part it moves in, rests on or passes through comes second. Use only the ids you are given. "
          "Reply with the JSON document and nothing else.";
 }
 inline const char* dimensionsInstruction() {
   return "You are given the parts of a physical thing, by id. Suggest the sizes that fix its proportions, in SI units, "
          "marked as estimates; the material of each part where you know it; the nearest primitive shape of each part; "
-         "and, for every part by id, its role in the construction: structural_element (wall, slab, beam, foundation), "
-         "space (a room), level (a storey), surface, opening (a door or window), circulation (a staircase), equipment "
-         "(fixtures, pipes, wiring, appliances), mechanism, anatomical_structure, or unknown. "
+         "and, for every part by id, its role in the construction: structural_element (a part that carries load or "
+         "encloses, such as a chassis rail or a hull plate), space (a volume people or things occupy, such as a cabin), "
+         "level (one of the stacked heights of a thing, such as a deck of a ship), surface (a finish or covering on "
+         "another part, such as paint or cladding), opening (an aperture cut into another part, such as a hatch or a "
+         "porthole), circulation (a part people use to move between levels, such as a ladder or a gangway), equipment "
+         "(fixtures, pipes, wiring, appliances), mechanism (a part that moves or drives), anatomical_structure, or "
+         "unknown; for every part by id, how its material behaves: rigid, flexible, soft_tissue, fluid, granular or "
+         "unknown; and the precision the thing as a whole needs: coarse (a large structure), fitted (furniture, a "
+         "bicycle frame), machined (an engine, an instrument), or unknown. "
          "Anything you could not decide goes in uncertainties. Use only the ids you are given. Reply with the "
          "JSON document and nothing else.";
 }

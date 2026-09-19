@@ -1,0 +1,35 @@
+# N0 baseline manifest, 2026-09-13. sha256 of every baseline document, frozen input, evaluator, schema, fixture and specimen run.
+# git HEAD ba5ead6c8723bc690a6a16ccd53f61be4be77597. Verify: sha256sum -c docs/baseline/N0-BASELINE-HASHES-2026-09-13.sha256 (from nexa4d/).
+8877608c44430886f9553d91518204943d2d09e9b4b269069f69cdcc904fa1ea *docs/baseline/NEXA-VISION-CONTRACT-v1.md
+c654de2003e5884fe0bc41f68cc981c2566f31bbca1771cfe1f43a2e35ffaf1d *docs/baseline/CURRENT-CAPABILITY-TRUTH-MATRIX-v1.md
+b8593cddf2e405ce8ab43fec8c18f7c8a935f8292be478777a47fcf75f1f2f21 *docs/baseline/CURRENT-SYSTEM-ARCHITECTURE-v1.md
+3ab9e5c4a081e2e56d607c63bf7116a85ae0488f3f0626d8d11f91631147a0fa *docs/baseline/CURRENT-HOME-FAILURE-BASELINE-v1.md
+c49cbcbd9d61612f9872b111d4d9fa0b01a8b52951be2e84698133933a7c7e37 *docs/baseline/EVALUATION-SEPARATION-RULE-v1.md
+c568b7688adffa47b5dfb793f8025e8fe2e98a382ee1d0adf67492377d28bce4 *docs/roadmap/OWNER-CHECKPOINT-PROGRAMME-2026-09-13.md
+cce9af5e12989256fd4705a82f224a24ad585517ac1105280b35207edec6e1f9 *docs/roadmap/OWNER-ROADMAP-2026-09-06.md
+655d9f6c0af650d841f2a7e06c31884f3655bdd0c67a0760f7cc0a37baa4a5fa *tests/prompts/CATEGORY-LADDER-FROZEN-v1.json
+117c5d68543079e594210439db5e198360b90c2e278497e17a2a850c2b55b2c4 *tests/prompts/CATEGORY-LADDER-FROZEN-v2.json
+2c8a57f3d46664934d93b53d62dc3132b6ee3361249b32aad658b7a028bbafe3 *tests/prompts/PHYSICAL-DECOMPOSITION-FROZEN-v1.json
+cd319095fdb7a43f0d06803a565549c1927948acb4c608ebfce7c22ab1eacb19 *tools/validation/evaluate-outcome.py
+ff1a7c3e44b6798f4e6b25135f98bfca594c92ff0e948c024deb65154838cdaa *tools/validation/evaluate-world.py
+1bbe4a16c7554b1415c665f97ca28edc0b4e1021267ec290adca977763ad4fa7 *schemas/intent/physical-behaviour.v2.json
+2936719ece5a07b602a73063582b2cd028ca894d52a1411bdeb6b8b7be448ef5 *schemas/intent/physical-dimensions.v1.json
+563da42e1db7b76225bf1cbda518f3683a0622317dd66f5c5af4bbd7986cc90e *schemas/intent/physical-hierarchy.v1.json
+8edb9c275ad01025c2240f4105146119b1fd962b7b5e1f6556a41e6e473df9a1 *schemas/intent/physical-parts.v1.json
+fd64e0272d10e02d9733729b5ddd3564db3f338726dcec0ff7950d44ad381e88 *schemas/intent/physical-relationships.v1.json
+e8c921bdd06ac81610596cf2a79d2993b0521919294bb25b80653a8f6e141b95 *schemas/intent/physical-subject.v1.json
+cbd70be688f2bfabf45b6ac2d59a59147f0aba8ec2f7effa9dc1c7f44f73f7f9 *tests/fixtures/knowledge/home-understanding-3b-20260912.json
+c1a870c20c98b05cef4dadf43d7ba7cc77ed8df39c0be3085e871f4cbc01cb26 *tests/fixtures/knowledge/home-understanding-7b-20260912.json
+704b39873a920323877f11d7f396e928bd7eb36a1b4b58c938d0d35d76f0cb67 *tests/fixtures/knowledge/home-understanding-7b-20260913.json
+91a8c33380a8b5da239bea662f2bdc26ebc7474c481ae9790269bea218ce2af8 *tests/fixtures/knowledge/test-source.json
+8ccb0893a3943045de979943079a63e7810eda7223e5da69d0d34b4afc1e7084 *builds/bench/home-runs/owner-2257/last.json
+777af9d460bb19d6d17861c9f35e8d87fb30b7d0f65b899cf61166c247bc16fa *builds/bench/home-runs/owner-2257/world.json
+acd51b3cdd7292cd424294af0c278b2d7125cde9611c72de2f721479f21993c4 *builds/bench/home-runs/owner-0810/last.json
+13b472cebcfad04f6fd10c8e73948029935f7de2bbc11099c2d6beb62e1d9f36 *builds/bench/home-runs/owner-0810/world.json
+06be6527b0fd41685eb1fe8d36914ad1f76b4143f43d99f3a5a88bcd2856c07d *builds/bench/home-runs/live-0914/last.json
+d2f1070d65a4b0f9a43cd43263f796dc9e0cd34522f4da364778d3ebdb65fefc *builds/bench/home-runs/1948/3b-home.json
+57663c78e41a7009d7b2e7724f2f3fb503466f4fe7eeabd05d9620023dfb310e *builds/bench/home-runs/1948/3b-home.world.json
+00bc4f0f509b25ee527348275b7d88e3c0f92d79c385072bd119c380616e48fa *builds/bench/home-runs/live-0914/outcome-v2-n0.json
+b9b0861299c8b18f5aa34fa5b9024b3da60cbf9d0304129ddcaf0916d79c4081 *builds/bench/home-runs/owner-0810/outcome-v2-n0.json
+f36e698bb5377f7c45f92ac2570d0d42899f8281303916b2f2dd47f9d2f3235e *builds/bench/home-runs/owner-2257/outcome-v2-n0.json
+ee1cfcc4a5ea4092b7964172f8d54c688407b019a862c115e50f99adb2efa352 *builds/ue/automation/index.json

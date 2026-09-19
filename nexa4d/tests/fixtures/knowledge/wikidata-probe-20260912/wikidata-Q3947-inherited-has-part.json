@@ -1,0 +1,882 @@
+{
+  "head" : {
+    "vars" : [ "part", "partLabel", "class", "classLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131257"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "intellectual property"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q699405"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3947"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "house"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dwelling"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42948"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "wall"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q149292"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "flat roof"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43164"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kitchen"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q661199"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dining room"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35473"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "window"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1299240"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "interior space"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499094"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "personal property"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2054377"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ground floor"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1125776"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "wing"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58778"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1310239"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "component"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "system"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35758"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28729648"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "quark or lepton"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "matter"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221706"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ceiling"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q699405"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41615809"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "lodging"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dwelling"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q170552"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "balcony"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1554231"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188460"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "natural resource"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "resource"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1137365"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "entrance"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5433389"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "family room"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217164"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "floor"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q699405"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7743"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "home"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dwelling"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q555911"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "private property"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4227971"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "collective ownership"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q193837"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "bedroom"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183061"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "façade"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58778"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1151067"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "rule"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "system"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31948"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "lobby"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4817"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "column"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1403389"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4180424"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "housing unit"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10494269"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "real property"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3919654"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "windbreak room"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6671777"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61964189"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "structural component"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "structure"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11755880"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q475018"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "living room"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "residential building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q702627"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "public property"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83180"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "roof"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234852"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "basement"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12511"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "stairs"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16685719"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "structural support"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58778"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52948"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "interaction"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "system"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64576680"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48835818"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "accommodation facility"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "accommodation"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58778"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2362312"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subsystem"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "system"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1454986"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q223557"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "physical object"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "physical system"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36794"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "door"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41176"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q831691"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "storey"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "building"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q223557"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28732711"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "physical substance"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "physical object"
+      }
+    }, {
+      "class" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1400881"
+      },
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5393493"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "title"
+      },
+      "classLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "property"
+      }
+    } ]
+  }
+}

@@ -1160,7 +1160,12 @@ int32 SNexaStudioPanel::CurrentStepIndex() const
 FText SNexaStudioPanel::CreationTitle() const
 {
 	if (bStepsDone && Subsystem.IsValid() && !Subsystem->IsUnderstanding() && !Subsystem->IsCreating() && Subsystem->HasUnderstanding())
-		return FText::FromString(TEXT("Done - your ") + Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())).ToLower() + TEXT(" is built"));
+	{
+		// N7: "built" only when the construction gate passed; otherwise a coarse concept, and said so
+		const auto* U = Subsystem->GetUnderstanding();
+		const FString Thing = Human(UTF8_TO_TCHAR(U->validated.graph.subject.c_str())).ToLower();
+		return FText::FromString(U->construction_gate.passed ? TEXT("Done - your ") + Thing + TEXT(" is built") : TEXT("Done - a coarse ") + Thing + TEXT(" concept is ready; structure and geometry remain incomplete"));
+	}
 	if (Subsystem.IsValid() && Subsystem->IsUnderstanding())
 	{
 		const FString Note = Subsystem->UnderstandingProgress();
@@ -1437,6 +1442,10 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 			[ SNew(STextBlock).Text_Lambda([this]() -> FText {
 				// the world beside this card is built from it, coarsely, or nothing is built yet: say which
 				const bool bBuilt = Subsystem.IsValid() && Subsystem->GetKernel() && !Subsystem->GetKernel()->view().entities().empty();
+				const auto* U = Subsystem.IsValid() ? Subsystem->GetUnderstanding() : nullptr;
+				if (bBuilt && U && U->construction_gate.passed) return FText::FromString(TEXT("Construction gate passed (") + FString(UTF8_TO_TCHAR(U->construction_gate.scope.c_str())) + TEXT(") - coarse geometry, nothing measured"));
+				if (bBuilt && U) { FString Missing; for (const auto& M : U->construction_gate.missing) { if (!Missing.IsEmpty()) Missing += TEXT("; "); Missing += UTF8_TO_TCHAR(M.c_str()); }
+					return FText::FromString(TEXT("Coarse concept - the construction gate is not passed") + (Missing.IsEmpty() ? FString() : TEXT(": missing ") + Missing)); }
 				return FText::FromString(bBuilt ? TEXT("Coarse construction from this understanding - roles and relations placed, nothing measured")
 				                                : TEXT("Concept structure - geometry not yet constructed"));
 			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
@@ -1516,17 +1525,18 @@ FText SNexaStudioPanel::ConceptVerdict() const
 		const int32 N = (int32)R.validated.removed_information.size();
 		Line += FString::Printf(TEXT(" %d piece%s of the answer %s left out so the rest holds."), N, N == 1 ? TEXT("") : TEXT("s"), N == 1 ? TEXT("was") : TEXT("were"));
 	}
-	if (!R.validated.unsupported_capabilities.empty())
+	if (!R.validated.unsupported_requirements.empty())
 	{
 		FString Needs;
-		for (const auto& C : R.validated.unsupported_capabilities) { if (!Needs.IsEmpty()) Needs += TEXT(", "); Needs += UTF8_TO_TCHAR(C.c_str()); }
-		Line += TEXT(" Building it needs ") + Needs + TEXT(", which NEXA cannot do yet.");
+		for (const auto& C : R.validated.unsupported_requirements) { if (!Needs.IsEmpty()) Needs += TEXT(", "); Needs += UTF8_TO_TCHAR(C.c_str()); }
+		Line += TEXT(" Building it needs ") + Needs + TEXT(", which no NEXA capability provides yet.");
 	}
 	// repair_attempts counts rounds, not references: say what happened in those terms
 	if (R.repair_attempts == 1) Line += TEXT(" The model was asked once to correct its answer.");
 	else if (R.repair_attempts > 1) Line += FString::Printf(TEXT(" The model was asked %d times to correct its answer."), R.repair_attempts);
 	const int32 Built = (Subsystem.IsValid() && Subsystem->GetKernel()) ? (int32)Subsystem->GetKernel()->view().entities().size() : 0;
-	if (Built > 0) Line += FString::Printf(TEXT(" Built coarsely as %d entities you can select and change; nothing measured. %.0f s."), Built, R.seconds_total);
+	if (Built > 0 && R.construction_gate.passed) Line += FString::Printf(TEXT(" Built as %d entities you can select and change; coarse, nothing measured; the construction gate passed. %.0f s."), Built, R.seconds_total);
+	else if (Built > 0) Line += FString::Printf(TEXT(" A coarse concept of %d entities you can select and change; the construction gate is not passed. %.0f s."), Built, R.seconds_total);
 	else Line += FString::Printf(TEXT(" Nothing here is built. %.0f s."), R.seconds_total);
 	return FText::FromString(Line);
 }

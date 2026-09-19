@@ -16,6 +16,8 @@
 #include <cctype>
 #include <cstdlib>
 #include <cstring>
+#include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -31,6 +33,7 @@ struct RequestedPhrase {
   std::string text;      // "ground floor", "natural lighting", "hinges"
   Kind kind = Kind::Uncertain;
   int count = 1;         // "two hinges" -> 2; a count the person stated is kept, never dropped
+  bool count_explicit = false;
 };
 inline const char* name(RequestedPhrase::Kind k) {
   switch (k) {
@@ -46,10 +49,14 @@ struct RequestAnchor {
   std::vector<RequestedPhrase> requested_phrases;   // everything the sentence attached to the thing, classified
   std::vector<std::string> named_components;        // the Component phrases only: "ground floor", "first floor", "hinges"
   bool operates = false;           // the sentence asks to see it work
+  std::optional<int> level_count;  // N7K: a count the sentence states for the thing's stacked heights ("two-storey" -> 2)
 
   nexa::knowledge::Expectations expectations() const {
     nexa::knowledge::Expectations e;
     e.requested_subject = requested_subject; e.requested_head = head; e.operates = operates; e.named_components = named_components;
+    e.requested_level_count = level_count;
+    for (const auto& p : requested_phrases)
+      if (p.kind == RequestedPhrase::Kind::Component && p.count_explicit) e.requested_counts[p.text] = p.count;
     return e;
   }
 };
@@ -116,7 +123,7 @@ inline std::vector<RequestedPhrase> requestedPhrases(const std::string& prompt) 
   std::string s = lower(trim(prompt));
   while (!s.empty() && (s.back() == '.' || s.back() == '!' || s.back() == '?')) s.pop_back();
   static const char* intro[] = {" with ", " using ", " that has ", " that have ", " which has ", " which have ", " having ", " including ",
-                                " containing ", " consisting of ", " made up of ", " comprising "};
+                                " containing ", " consisting of ", " made up of ", " comprising ", " has "};
   static const char* stop[] = {" that ", " which ", " so ", " to ", " for ", " where ", " showing ", " when ", " then ", ";", " - ",
                                " in ", " on ", " at ", " into ", " from ", " while ", " because "};
   static const char* dropped[] = {"a", "an", "the", "its", "their", "some", "several", "many", "few", "each", "both", "all", "every",
@@ -160,13 +167,13 @@ inline std::vector<RequestedPhrase> requestedPhrases(const std::string& prompt) 
           std::string first = piece.substr(0, piece.find(' '));
           const bool digits = !first.empty() && std::all_of(first.begin(), first.end(), [](unsigned char c) { return std::isdigit(c); });
           if (digits) { count = std::atoi(first.c_str()); counted = true; }
-          for (const auto& [w, n] : numberWords) if (first == w && first != "one") { count = n; counted = true; }
+          for (const auto& [w, n] : numberWords) if (first == w) { count = n; counted = true; }
           bool drop = digits;
           for (const char* d : dropped) if (first == d) drop = true;
           if (drop) { piece = first.size() < piece.size() ? trim(piece.substr(first.size())) : ""; again = true; }
         }
         if (piece == subject) continue;
-        RequestedPhrase ph; ph.text = piece; ph.count = std::max(1, count);
+        RequestedPhrase ph; ph.text = piece; ph.count = std::max(1, count); ph.count_explicit = counted;
         if (piece.empty()) { if (counted) { ph.text = std::to_string(count); ph.kind = RequestedPhrase::Kind::Quantity; out.push_back(ph); } continue; }
         const std::string first = piece.substr(0, piece.find(' '));
         const std::string last = piece.substr(piece.rfind(' ') == std::string::npos ? 0 : piece.rfind(' ') + 1);
@@ -214,6 +221,21 @@ inline RequestAnchor anchorFor(const std::string& prompt) {
   }
   if (a.requested_subject.empty()) a.requested_subject = a.head;
   a.operates = anchor_detail::asksToSeeItWork(prompt);
+  // N7K: a count the sentence states for the thing's stacked heights. Read from the person's own words, the same way
+  // retrieval reads it, so the request's own number is available to the validator.
+  {
+    const auto words = nexa::knowledge::detail::wordsOf(prompt);
+    static const std::pair<const char*, int> numbers[] = {{"one", 1}, {"two", 2}, {"three", 3}, {"four", 4}, {"five", 5}, {"six", 6}, {"seven", 7}, {"eight", 8}, {"nine", 9}, {"ten", 10}, {"single", 1}, {"double", 2}};
+    for (std::size_t i = 1; i < words.size(); ++i) {
+      const auto& noun = words[i];
+      if (noun != "storey" && noun != "storeys" && noun != "story" && noun != "stories" && noun != "deck" && noun != "decks" && noun != "level" && noun != "levels") continue;
+      const auto& number = words[i - 1];
+      for (const auto& [word, n] : numbers) if (number == word) a.level_count = n;
+      if (number.size() <= 3 && !number.empty() && std::all_of(number.begin(), number.end(), [](unsigned char c) { return std::isdigit(c); })) {
+        const int n = std::atoi(number.c_str()); if (n > 0) a.level_count = n;
+      }
+    }
+  }
   return a;
 }
 

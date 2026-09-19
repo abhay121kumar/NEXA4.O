@@ -21,10 +21,15 @@ $allowed = @{
   # knowledge: what a local model says about a thing, typed and validated. It stands behind everything and
   # depends on foundation alone, so no world, plan or renderer type can ever leak into the model contract.
   'knowledge'    = @('foundation','third_party','knowledge')
-  # application: the composition root. It knows the model seam (intent) and knowledge, never an adapter -
-  # adapters are handed in by whichever application is running (Studio, CLI, a test).
-  'application'  = @('foundation','intent','knowledge','planning','creation','third_party','application')
+  # application: the understanding pipeline and the world planning service. It knows the model seam (intent),
+  # knowledge and the planning contracts (capability interfaces, physical system plan); it never includes creation -
+  # no concrete provider header - and never an adapter. Providers and adapters are registered by the composition root
+  # of whichever application is running (Studio, CLI, a test). Checkpoint N1 exit gate.
+  'application'  = @('foundation','intent','knowledge','planning','third_party','application')
 }
+# N1: concrete construction providers are creation's own; the application layer and every other module see them only
+# through the registry. Any libs/ module other than creation that includes one has broken the composition boundary.
+$concreteProviderHeaders = @('nexa/creation/procedural/', 'nexa/creation/primitive_concept.hpp', 'nexa/creation/motion_behaviours.hpp', 'nexa/creation/standard_providers.hpp', 'nexa/creation/templates/')
 $externalForbiddenInLibs = @('Engine/', 'CoreMinimal', 'UObject/', 'Slate', 'Unreal', 'openai', 'anthropic', 'llama', 'pxr/', 'PhysX', 'Jolt', 'bullet')
 
 $violations = @(); $scanned = 0
@@ -39,6 +44,7 @@ foreach ($f in $files) {
     if ($l -notmatch '^\s*#\s*include\s*[<"]([^>"]+)[>"]') { continue }
     $inc = $Matches[1]
     foreach ($ext in $externalForbiddenInLibs) { if ($inc -like "*$ext*") { $violations += "$rel`:$($i+1) external include forbidden in libs: $inc" } }
+    if ($module -ne 'creation') { foreach ($ph in $concreteProviderHeaders) { if ($inc -like "$ph*") { $violations += "$rel`:$($i+1) $module includes a concrete provider header: $inc" } } }
     $target = $null
     if ($inc -match '^nexa/([^/]+)/') { $target = $Matches[1] }
     elseif ($inc -eq 'json.hpp' -or $inc -match '^nlohmann/') { $target = 'third_party' }

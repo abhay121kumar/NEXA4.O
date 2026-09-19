@@ -94,6 +94,14 @@ class LlamaCppClient final : public nexa::intent::IStructuredTextModel {
     if (const char* t = std::getenv("NEXA_MODEL_TRANSCRIPT")) if (*t) transcript_dir_ = t;
   }
 
+  /**
+   * Where every request body and raw response is written. NEXA_MODEL_TRANSCRIPT still wins when it is set; otherwise a
+   * composition root names a folder here, so a run through the application leaves the same evidence a bench run does.
+   * Passing an empty string turns recording off.
+   */
+  void setTranscriptDir(const std::string& dir) { if (std::getenv("NEXA_MODEL_TRANSCRIPT") == nullptr) transcript_dir_ = dir; }
+  const std::string& transcriptDirectory() const { return transcript_dir_; }
+
   using nexa::intent::IStructuredTextModel::completeJson;
 
   nexa::intent::ModelResponse completeJson(const std::string& instruction, const std::string& user_prompt) override {

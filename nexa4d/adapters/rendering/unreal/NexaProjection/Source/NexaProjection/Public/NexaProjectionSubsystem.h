@@ -10,13 +10,14 @@
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/runtime/projector.hpp"
 #include "NexaComposition.h"
 #include "NexaProjectionSubsystem.generated.h"
 
 class ANexaEntityActor;
 
 UCLASS()
-class NEXAPROJECTION_API UNexaProjectionSubsystem : public UTickableWorldSubsystem
+class NEXAPROJECTION_API UNexaProjectionSubsystem : public UTickableWorldSubsystem, public nexa::runtime::IWorldProjector
 {
 	GENERATED_BODY()
 public:
@@ -31,8 +32,16 @@ public:
 	bool LoadWorldFile(const FString& Path, FString& OutError);
 	bool SaveWorldFile(const FString& Path, FString& OutError) const;
 	bool HasWorld() const { return Kernel != nullptr; }
-	nexa::runtime::WorldKernel* GetKernel() { return Kernel.get(); }
-	const nexa::runtime::WorldKernel* GetKernel() const { return Kernel.get(); }
+	nexa::runtime::WorldKernel* GetKernel() { return Kernel; }
+	const nexa::runtime::WorldKernel* GetKernel() const { return Kernel; }
+
+	// ---- IWorldProjector (N1): the composition root owns the kernel and holds this projector; the kernel knows neither
+	const char* projectorId() const override { return "unreal-actors"; }
+	void projectAll(const nexa::runtime::WorldKernel& K) override;
+	void projectDelta(const nexa::runtime::WorldKernel& K, const nexa::runtime::Delta& D) override;
+	void clearProjection() override;
+	/** How the last understanding's construction was chosen (Supported / Partial / Unsupported, and why). */
+	const nexa::planning::ProviderSelection& LastConstructionSelection() const { return LastSelection; }
 	uint64 ContentHash() const;
 	int32 EntityCount() const;
 
@@ -142,7 +151,9 @@ private:
 	void Remove(uint64 Entity);
 	void RefreshIsolation();
 
-	std::unique_ptr<nexa::runtime::WorldKernel> Kernel;
+	nexa::runtime::WorldKernel* Kernel = nullptr;   // owned by the composition root (FNexaComposition); this is the projector's view of it
+	nexa::planning::ProviderSelection LastSelection;
+	int32 BuildRevision = 0;   // N3: the plan revision of the last understanding build; previews count
 	FString RecoveryPath;
 	float AutosaveEverySeconds = 3.f, SinceAutosave = 0.f;
 	uint64 HashAtAutosave = 0;
@@ -160,6 +171,9 @@ private:
 	struct FCreation;
 	TSharedPtr<FCreation> Creation;
 	int32 LastBuildEntities = 0; TArray<FString> LastBuildAssumptions, LastBuildLimitations; double LastBuildSeconds = 0.0;
+	// Set when NEXA understood the request but cannot build it. Nothing is drawn in that case: showing shapes that
+	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
+	FString LastRefusal;
 	bool bCreationFinished = false;
 	TSet<uint64> Hidden;
 	void StepCreation();

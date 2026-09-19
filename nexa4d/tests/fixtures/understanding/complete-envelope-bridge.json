@@ -1,0 +1,32 @@
+{
+  "schema": "nexa.physical-graph.v1",
+  "fixture_notice": "Authored integration input. Tests the construction bridge only; never model acceptance or runtime knowledge.",
+  "subject": "small two-storey family home",
+  "requested_subject": "small two-storey family home",
+  "source_prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+  "purpose": "shelter a family",
+  "systems": [{"id":"structure","name":"Structure"},{"id":"envelope","name":"Envelope"}],
+  "parts": [
+    {"id":"foundation","name":"foundation","system":"structure","parent":"","shape":"box","role":"structural_element"},
+    {"id":"ground_floor","name":"ground floor","system":"structure","parent":"foundation","shape":"box","role":"level"},
+    {"id":"first_floor","name":"first floor","system":"structure","parent":"walls","shape":"box","role":"level"},
+    {"id":"walls","name":"external walls","system":"envelope","parent":"ground_floor","shape":"box","role":"structural_element"},
+    {"id":"front_door","name":"front door","system":"envelope","parent":"walls","shape":"box","role":"opening"},
+    {"id":"windows","name":"windows","system":"envelope","parent":"walls","count":4,"shape":"box","role":"opening"},
+    {"id":"staircase","name":"staircase","system":"structure","parent":"ground_floor","shape":"box","role":"circulation"},
+    {"id":"roof","name":"roof","system":"envelope","parent":"walls","shape":"box","role":"structural_element"}
+  ],
+  "relationships": [
+    {"from":"first_floor","type":"above","to":"ground_floor","axis":"z"},
+    {"from":"foundation","type":"supports","to":"ground_floor","axis":"none"},
+    {"from":"ground_floor","type":"supports","to":"walls","axis":"none"},
+    {"from":"walls","type":"supports","to":"first_floor","axis":"none"},
+    {"from":"front_door","type":"opens_through","to":"walls","axis":"none"},
+    {"from":"windows","type":"opens_through","to":"walls","axis":"none"},
+    {"from":"staircase","type":"connects","to":"ground_floor","axis":"none"},
+    {"from":"staircase","type":"connects","to":"first_floor","axis":"none"},
+    {"from":"roof","type":"above","to":"first_floor","axis":"z"}
+  ],
+  "completed": ["systems","outline","hierarchy","relationships","dimensions"],
+  "dimensions": [], "behaviours": [], "uncertainties": ["Dimensions are provider defaults for a coarse envelope; this fixture does not specify room layouts or engineering adequacy."]
+}

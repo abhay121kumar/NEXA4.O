@@ -15,6 +15,7 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <fstream>
 #include <memory>
@@ -23,6 +24,7 @@
 #include <vector>
 
 #include "nexa/foundation/serialization.hpp"
+#include "nexa/knowledge/claims.hpp"
 
 namespace nexa::knowledge {
 
@@ -36,6 +38,8 @@ struct KnowledgeClaim {
   std::string b;            // Relation: the second part
   std::string source;       // corpus name
   std::string licence;      // its licence, as the corpus states it
+  std::string claim_id;     // N4: the normalised claim this candidate came from; stamped onto whatever the model keeps
+  std::string claim_class;  // N7A.2R: what kind of statement it is (candidate_component, taxonomy, provider_default, ...)
 };
 
 inline const char* name(KnowledgeClaim::Kind k) {
@@ -49,6 +53,22 @@ class IKnowledgeSource {
   virtual std::string name() const = 0;
   /** Everything known about a thing whose head noun is `head` ("engine"); `phrase` is the fuller request ("single-cylinder four-stroke engine"). */
   virtual std::vector<KnowledgeClaim> lookup(const std::string& head, const std::string& phrase) const = 0;
+  // ---- N4: what the source is, whether it is there, and what the last lookup can let the validator expect
+  /** A store was named (a path, a file). False for the null source. */
+  virtual bool configured() const { return false; }
+  /** The named store is present and holds claims. A configured-but-missing store is not available: that is an honest coverage failure. */
+  virtual bool available() const { return true; }
+  virtual SourceCapabilities capabilities() const { return {}; }
+  /** Part expectations the last lookup earned (from sources fit for part-whole knowledge). */
+  virtual std::vector<std::string> externalComponents() const { return {}; }
+  /** Structural relation expectations {part, type, part} the last lookup earned (only from sources fit for structural knowledge). */
+  virtual std::vector<std::array<std::string, 3>> externalRelations() const { return {}; }
+  /** Contradictions the last lookup found, in ordinary words; each becomes an uncertainty on the understanding. */
+  virtual std::vector<std::string> conflictNotes() const { return {}; }
+  /** Why nothing external could be checked, when nothing could. */
+  virtual std::string uncheckedReason() const { return "no knowledge store is configured"; }
+  /** The evidence bundle of the last lookup, for the record. */
+  virtual Json evidence() const { return Json{{"store", name()}, {"store_available", false}, {"unchecked_reason", uncheckedReason()}}; }
 };
 
 /** No source. The application behaves exactly as it did before retrieval existed. */
@@ -80,16 +100,23 @@ class FileKnowledgeSource final : public IKnowledgeSource {
   const std::string& licence() const { return licence_; }
   const std::string& problem() const { return problem_; }
   bool loaded() const { return problem_.empty(); }
+  bool configured() const override { return true; }
+  bool available() const override { return loaded(); }
+  /** The one-document format carries components, relations, motions and functions, so it is declared fit for all four kinds. */
+  SourceCapabilities capabilities() const override { return {SourceCapability::PartWhole, SourceCapability::Structural, SourceCapability::Functional, SourceCapability::Behavioural}; }
+  std::vector<std::string> externalComponents() const override { return lastComponents_; }
+  std::string uncheckedReason() const override { return loaded() ? (lastComponents_.empty() ? "the file knows nothing about this thing" : "") : "the configured knowledge file could not be read: " + problem_; }
+  Json evidence() const override { return Json{{"store", name()}, {"store_available", loaded()}, {"store_problems", loaded() ? Json::array() : Json::array({problem_})}, {"external_components", lastComponents_}, {"unchecked_reason", uncheckedReason()}}; }
   std::size_t entries() const { return loaded() ? doc_.at("entries").size() : 0; }
 
   std::vector<KnowledgeClaim> lookup(const std::string& head, const std::string& /*phrase*/) const override {
-    std::vector<KnowledgeClaim> out;
+    std::vector<KnowledgeClaim> out; lastComponents_.clear();
     if (!loaded()) return out;
     const std::string h = lower(head);
     for (const auto& e : doc_.at("entries")) {
       if (!matches(e, h)) continue;
       auto claim = [&](KnowledgeClaim::Kind k) { KnowledgeClaim c; c.kind = k; c.head = e.value("head", h); c.source = source_; c.licence = licence_; return c; };
-      if (e.contains("components")) for (const auto& c : e.at("components")) if (c.is_string()) { auto k = claim(KnowledgeClaim::Kind::Component); k.a = c.get<std::string>(); out.push_back(k); }
+      if (e.contains("components")) for (const auto& c : e.at("components")) if (c.is_string()) { auto k = claim(KnowledgeClaim::Kind::Component); k.a = c.get<std::string>(); k.claim_id = source_ + "/" + h + "/has-part/" + k.a; out.push_back(k); lastComponents_.push_back(k.a); }
       if (e.contains("relations")) for (const auto& r : e.at("relations")) { auto k = claim(KnowledgeClaim::Kind::Relation); k.a = r.value("a", ""); k.relation = r.value("relation", ""); k.b = r.value("b", ""); if (!k.a.empty() && !k.b.empty()) out.push_back(k); }
       if (e.contains("motions")) for (const auto& m : e.at("motions")) { auto k = claim(KnowledgeClaim::Kind::Motion); k.a = m.value("part", ""); k.relation = m.value("kind", ""); if (!k.a.empty()) out.push_back(k); }
       if (e.contains("functions")) for (const auto& f : e.at("functions")) { auto k = claim(KnowledgeClaim::Kind::Function); k.a = f.value("part", ""); k.relation = f.value("does", ""); if (!k.a.empty()) out.push_back(k); }
@@ -107,22 +134,36 @@ class FileKnowledgeSource final : public IKnowledgeSource {
   }
   std::string path_, source_, licence_, problem_;
   nexa::foundation::Json doc_;
+  mutable std::vector<std::string> lastComponents_;
 };
 
 /**
  * Candidates as the model is shown them: grouped by kind, named as candidates, with the source named once. The
  * model may use, refine or ignore them; nothing here is presented as the answer. Empty when there is nothing.
  */
+/**
+ * The candidates as the model is shown them.
+ *
+ * Deduplicated, because one thing can be claimed by several statements and the model should not be shown it several
+ * times. The first diagnostic run of 2026-09-13 sent the 7B sixty-seven lines in which `window`, `door` and `roof`
+ * each appeared three times and `wall` twice: repetition it has to read, pay for and see through. A thing is listed
+ * once, in the order the source's strongest claim for it came in.
+ */
 inline std::string candidatesText(const std::vector<KnowledgeClaim>& claims, KnowledgeClaim::Kind kind) {
-  std::vector<std::string> lines; std::string source;
+  std::vector<std::string> lines; std::set<std::string> seen; std::string source;
+  auto add = [&](std::string line) {
+    std::string key; for (unsigned char c : line) if (std::isalnum(c)) key += static_cast<char>(std::tolower(c));
+    if (key.empty() || !seen.insert(key).second) return;
+    lines.push_back(std::move(line));
+  };
   for (const auto& c : claims) {
     if (c.kind != kind) continue;
     source = c.source;
     switch (kind) {
-      case KnowledgeClaim::Kind::Component: lines.push_back(c.a); break;
-      case KnowledgeClaim::Kind::Relation: lines.push_back(c.a + " " + c.relation + " " + c.b); break;
-      case KnowledgeClaim::Kind::Motion: lines.push_back(c.a + ": " + c.relation); break;
-      case KnowledgeClaim::Kind::Function: lines.push_back(c.a + ": " + c.relation); break;
+      case KnowledgeClaim::Kind::Component: add(c.a); break;
+      case KnowledgeClaim::Kind::Relation: add(c.a + " " + c.relation + " " + c.b); break;
+      case KnowledgeClaim::Kind::Motion: add(c.a + ": " + c.relation); break;
+      case KnowledgeClaim::Kind::Function: add(c.a + ": " + c.relation); break;
     }
   }
   if (lines.empty()) return {};

@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 12 September 2026, sources 7, 8 and 9 added
+**Last updated:** 18 September 2026, source 10 added (sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -33,6 +33,7 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 7 | none - written here | Cesium Vector Tiles and the AI-detected cracks on the Robert Street Bridge, St. Paul (post observed 12 Sep 2026) | ORIGINAL RECORD, not a copy |
 | 8 | none - written here | Plethscape, an Astra-built interactive 3D physiology lab (post observed 12 Sep 2026). Includes the owner-directed transparent-view feature specification for NEXA | ORIGINAL RECORD, not a copy |
 | 9 | none - written here | Astra autonomously building a bat in Blender (post observed 12 Sep 2026). Includes the owner thesis that no external tool or model service sits in the middle of NEXA | ORIGINAL RECORD, not a copy |
+| 10 | none - written here | Shadowmap, sunlight and shadow across a neighbourhood hour by hour (post observed 18 Sep 2026). The deterministic-versus-estimated seam in an answer | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -54,6 +55,9 @@ never in the competitive-awareness note at all. This file gathers all of it.
 10. **Astra builds a bat in Blender**, reposted by Guillermo Flor of AI Market Fit from
     Alix Ollivier's original of about 5 Sep 2026 - reposted about 11 Sep 2026, observed
     12 Sep 2026.
+11. **Shadowmap post** by Domino Mysłowski, on a tool that maps how sunlight and shadows
+    move across a neighbourhood hour by hour - posted about 11 Sep 2026, observed
+    18 Sep 2026.
 
 ## Standing caution that applies to everything below
 
@@ -69,7 +73,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 9 - verbatim copy
+# SOURCE 1 of 10 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -163,7 +167,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 9 - verbatim copy
+# SOURCE 2 of 10 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1158,7 +1162,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 9 - verbatim copy
+# SOURCE 3 of 10 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3371,7 +3375,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 9 - verbatim extract
+# SOURCE 4 of 10 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3397,7 +3401,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 9 - verbatim extracts
+# SOURCE 5 of 10 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3507,7 +3511,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 9 - verbatim extracts
+# SOURCE 6 of 10 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3536,7 +3540,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 9 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 10 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3802,7 +3806,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 9 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 10 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4225,7 +4229,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 9 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 10 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4553,12 +4557,371 @@ no moat.
   correction of the same evening
 
 ---
+
+---
+---
+
+# SOURCE 10 of 10 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 18 September 2026.
+
+## Shadowmap: sunlight and shadow over a neighbourhood, hour by hour (observed 18 September 2026)
+
+### Status and scope
+
+The owner supplied fifteen screenshots (Edge browser, 18 September 2026, 07:49:44 to
+07:52:55 IST) and the full post text. This is a `Q11` external-capability observation
+only. It amends no charter, approves no dependency, adds no interface, closes no
+checkpoint and changes no R0-R8, N0-N7 or nexa4d verdict. The Part 5 correction boundary
+copied in source 2 governs every sentence here.
+
+This section is self-contained. It draws no conclusion from sources 7, 8 or 9 and none
+of its findings should be merged with them.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text the owner supplied;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by Shadowmap's own pages or other material read
+  on 18 September 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### Who posted it
+
+**Domino Mysłowski**, with a LinkedIn verified badge, shown as "• Following" so the
+owner already follows him. Headline: "Non-serious serial founder 🌱 Growth". Posted
+`1w` before capture, so on or about 11 September 2026. His public profile describes a
+serial founder and venture builder in fintech, data and Web3, based in the Katowice
+metropolitan area, educated at the Silesian University of Technology.
+
+He is a growth writer sharing a tool he "came across", not the builder and not a
+customer. The post closes "🌱 Stay with me for more wild growth-mechanisms", which
+places it as content marketing about an interesting mechanism. Nothing in it is a
+technical claim by anyone who built or tested the product. No engagement counts were
+visible in the supplied frames.
+
+The right rail in two frames carries a promoted advertisement for **i-exceed**,
+addressed "Abhay, follow for industry insights and jobs", with "Anand & 3 other
+connections also follow". Footer reads LinkedIn Corporation © 2026. This is
+context only and has nothing to do with the subject.
+
+### What was observed, frame by frame (`SCREENSHOT_OBSERVED`)
+
+The video is a vertical clip with a fixed white caption on a black band across the top:
+
+> **This Map Shows You the Shadows Before You Even Buy the House**
+
+The caption never changes. Underneath it, a rounded-corner map panel plays a continuous
+camera move. The background behind the panel is a blurred, enlarged copy of the map
+itself, the usual vertical-video letterbox treatment.
+
+| Frame | What is on screen |
+|---|---|
+| 1 | The post in the LinkedIn feed at 07:49:44. Map panel shows a wide, slightly tilted view: a large green park at upper left holding an oval running track, a bright cyan lake, and a dense grid of extruded building footprints filling the lower right |
+| 2 | The same view, full-bleed. Labels legible: `CRYSTAL PALACE`, `Athletics Stadium` with a stadium pictogram, `Crystal Palace` with a rail-station pictogram, and a water label reading `Lower Lake` |
+| 3-9 | A slow, continuous zoom toward the built-up area. The park, track and lake stay at upper left and drift out of frame. Buildings render as tan and grey extruded blocks with visible roof faces, so this is a 3D scene viewed obliquely, not a flat map. A green diagonal corridor runs from upper right to lower left through the housing, consistent with a railway embankment. No shadows are visible in any of these frames |
+| 10 | The zoom arrives at street level over a residential block. Street labels legible: `Anerley Park`, `Trenholme Road`, `Trenholme Terrace`, plus two more beginning `Cr...` and `Ch...`. Buildings are tan. **Soft grey shadow pools now sit beside each building.** A green strip with a stippled or dotted texture occupies the lower right. Dashed lines cross the scene, the usual rendering of footpaths or boundaries |
+| 11 | The same block, and the single most informative frame. Shadows are now **long, hard-edged and directional**, thrown consistently across the roadway. Roof faces are split: part of each roof is lit tan, part is grey. Ground between buildings is largely in shade. This is a different time of day on the same geometry |
+| 12 | Shadows shorter than frame 11 and pointing differently. The lit and shaded roof split has changed on every building |
+| 13 | Shadows shorter again and rotated further. Most ground is now lit; shadows are compact pools hugging the north side of each block |
+| 14 | Shadows lengthening once more, sweeping back across the street in the opposite sense to frame 11 |
+| 15 | The post text in full at 07:52:55, with `Shadowmap` rendered as a blue hyperlink |
+
+Two conclusions follow from the frames alone and need no outside source.
+
+1. **The camera move and the time move are separate.** Frames 2 to 9 change viewpoint
+   with no shadows drawn. Frames 10 to 14 hold the viewpoint nearly still and change
+   only the shadows. The product is animating the sun across a fixed scene, which is
+   the whole point being demonstrated.
+2. **Shadow direction and length co-vary correctly.** Long shadows appear with low,
+   raking angles; short shadows appear with the sun high. Roof faces flip between lit
+   and shaded consistently with the ground shadows in the same frame. Whatever the
+   input geometry is worth, the solar geometry behaves the way real sunlight behaves.
+
+**The location is identifiable from the labels.** `Athletics Stadium` beside a lake
+inside a park named `Crystal Palace` is the National Sports Centre in Crystal Palace
+Park, south London. `Anerley Park` and `Trenholme Road` are both streets in Penge and
+Anerley, postcode district SE20, immediately north-west of that park. So the
+neighbourhood shown is real, is in London, and the two views are geographically
+continuous.
+
+**What is not visible in any of the fifteen frames.** No clock, no date, no season
+label, no latitude or longitude, no sun-angle readout, no north arrow, no scale bar, no
+legend, no data-source credit, no accuracy statement, no indication of which buildings
+are surveyed and which are assumed, and no number anywhere. The caption promises
+shadows "before you even buy the house" and the frames show shadows with no stated time
+attached to any of them.
+
+### What the post claims (`POST_ASSERTED`)
+
+The owner supplied the text in full. Its material claims:
+
+1. Shadowmap "maps how sunlight and shadows move across an entire neighborhood, hour by
+   hour".
+2. Instead of visiting a flat once at 2 p.m. and guessing about the rest of the day, you
+   can check direct light "in the morning, afternoon, winter, or summer".
+3. "It works by combining the predictable path of the sun with the 3D shape of nearby
+   buildings."
+4. "You can see whether your future living room gets 8 hours of sunlight... or 30
+   minutes."
+5. Two apartments in the same building can have completely different light depending on
+   orientation, nearby blocks and season.
+
+Claim 3 is the one worth keeping. It states the mechanism in nine words and it is
+accurate: a deterministic input combined with an uncertain one. That distinction is the
+whole of the NEXA learning below.
+
+Claim 4 is a quantity with no method. Eight hours versus thirty minutes is a hundredfold
+difference in the thing being decided, and neither the post nor any observed frame says
+over what date, what threshold counts as "direct light", or what tolerance the number
+carries.
+
+### What the primary sources support (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The product is real and commercial.** Shadowmap is an Austrian company, Vienna-based,
+founded by Georg Molzer, who developed it with Simon Mulser after both worked at the
+healthtech startup kiweno. The about page gives a founding date of 2021 and lists
+roughly eleven team members including a chief executive, a combined chief operating and
+financial officer, a chief strategy officer, a chief technology officer, a head of
+product and a vice-president of customer education. Company coverage records an
+investment from the Austrian angel investor Hansi Hansmann. It ships as a web app and as
+iOS and Android apps, with Light and Pro subscriptions, a free Pro trial, and a separate
+`Shadowmap Studio` product that adds custom 3D model integration. Its stated mission is
+to connect "humanity with the natural benefits of the Sun". Named audiences include
+photographers, event planners, home seekers, homeowners, gardeners, architects, real
+estate professionals and urban planners.
+
+**The data stack is public, layered, and wildly uneven in quality.** Shadowmap's own
+comparison page names its inputs: buildings from OpenStreetMap globally, optional Google
+3D Buildings for selected regions, and high-detail LOD2 building models from sovereign
+open datasets. LOD2 coverage is listed as Switzerland, Vienna, Tokyo, Berlin and Munich,
+"with more regions to follow". Terrain comes from a selectable list including Nextzen,
+Nextzen 2, Mapbox, ESRI and Stadia. Vegetation comes from OpenStreetMap. It also cites
+real solar irradiance and weather data recorded over the past twenty years.
+
+**London is not in the high-detail list.** The neighbourhood in the owner's frames,
+Penge and Anerley in SE20, falls outside the named LOD2 coverage, so on the published
+information the buildings being shadowed there are most likely OpenStreetMap footprints
+with estimated heights. That is `NOT_INDEPENDENTLY_VERIFIED` for this specific clip,
+because the frames carry no data-source credit, but it is what the coverage list implies.
+
+**The error sources in that default path are documented, and they are large.** Building
+heights on OpenStreetMap come from volunteers recording storey counts; buildings nobody
+surveyed default to single storey at roughly three metres. Most buildings are modelled
+with flat roofs, which is wrong for a great many houses, and the terraced and
+semi-detached housing visible in frames 10 to 14 is exactly the pitched-roof stock that
+assumption misfits. Terrain in some areas is sampled every thirty metres with straight-
+line interpolation between samples. Trees and other vegetation are largely absent from
+standard building and elevation models. One independent write-up on this class of tool
+puts it plainly: it is "a model of reality but not the truth", and errors in the default
+data "can vary by several meters".
+
+**Premium data is a different animal.** Where precise measurements from LiDAR and
+photogrammetry surveys exist, building layouts and heights are described as exact to
+within thirty centimetres. So the same product, on the same screen, can be showing an
+answer good to thirty centimetres or an answer built on a volunteer's guess that a house
+is one storey, and nothing in the fifteen observed frames distinguishes the two.
+
+**No accuracy figure is published for Shadowmap itself.** The comparison page quotes
+"high geometric precision" for rival CAD tools and states no quantified tolerance of its
+own. It acknowledges "incomplete data situations" and that "feature availability may
+depend on data sources, modeling effort and configuration", which is honest but is not a
+number and does not appear in the product view.
+
+### The one thing here that nobody else in this file has done
+
+Strip away the marketing and a single property remains, and it is the property NEXA
+exists to deliver.
+
+> Shadowmap does not show you the buildings. It shows you what the buildings **do to
+> you**, over time, at a place you care about, as a quantity you can act on.
+
+Nothing is being modelled for its own sake. The geometry is a means. The output is an
+answer to a human question that the person could not otherwise obtain, because
+obtaining it by hand would require standing in the same room at every hour of every
+season. The product sells the consequence, not the model.
+
+That is a purpose-to-reality shape, and it is the first observation in this file whose
+**purpose is the product** rather than a caption on a demo.
+
+### Why the mechanism matters more than the product
+
+The post's ninth-word mechanism deserves restating, because it is the single most useful
+sentence in this whole observation:
+
+> the predictable path of the sun **combined with** the 3D shape of nearby buildings
+
+Those two inputs are not the same kind of thing at all.
+
+| Input | Character | Uncertainty |
+|---|---|---|
+| Sun position for a given latitude, longitude, date and time | Deterministic. Computable from ephemeris to far better than the precision any shadow needs | Effectively zero |
+| Building footprint, height and roof shape | Surveyed, estimated or defaulted. Volunteer storey counts, flat-roof assumption, absent trees, interpolated terrain | Metres, and unstated |
+
+Every shadow on screen is the product of one input with essentially no error and one
+input with metres of error, and **the rendered shadow shows neither**. A crisp black
+edge on the road in frame 11 is drawn with exactly the same confidence whether the house
+casting it was laser-scanned to thirty centimetres or assumed to be one storey because
+nobody ever walked past it.
+
+This is not a criticism of a nice product. It is the precise location of the gap, and it
+is a gap NEXA has already built the machinery to close.
+
+### The learning for NEXA, and how NEXA uses it
+
+NEXA's current position is relevant and should be stated before the learnings. The
+checkpoint programme stands at N0 to N6 met and N7 failed at 8 of 14 across three runs.
+The creation core reaches a validated concept structure and is honest that geometry is
+not yet in the world. Validation was ruled by the owner to be independent dimensions and
+never a ladder, after a completion claim was found false because a degraded graph read
+as clean. The N7P measurement showed wall time equals completion tokens divided by 3.5,
+and the machine is CPU-only at roughly nine tokens per second. Each learning below is
+written against that, not in the abstract.
+
+1. **Sell the consequence, never the model.** This is the headline learning and it costs
+   nothing to adopt. A person does not want a stool; they want to know whether they can
+   sit on it safely for an hour. NEXA's answer surface should lead with the consequence
+   in the person's own terms and let the geometry be the evidence behind it, exactly as
+   Shadowmap leads with hours of light and treats the 3D city as plumbing. Everything
+   NEXA currently shows leads with the structure.
+
+2. **Separate the deterministic half of an answer from the estimated half, and show the
+   seam.** This is the highest-value idea in the observation and it is the one Shadowmap
+   does not do. Every NEXA answer has the same two-part character: a computed part with
+   near-zero error, and an input part carrying real uncertainty. Gravity, moments,
+   trigonometry and the sun's position are exact; a mass, a material, an assumed
+   dimension or a model-supplied part list is not. NEXA should state which half is
+   which, in the product, next to the number. This maps directly onto the owner's ruling
+   that validation is independent dimensions and never a ladder, because
+   "geometrically computed" and "input trusted" are two separate dimensions and neither
+   implies the other.
+
+3. **A number with no threshold and no date is not an answer.** "Eight hours of sunlight"
+   requires a definition of direct light, a date, and a tolerance. NEXA must never emit a
+   quantity without the three things that make it checkable: what was measured, under
+   what stated condition, and to what tolerance. NEXA already enforces stated tolerances
+   on physical gates; the rule must reach every number the person reads.
+
+4. **Time is the dimension that makes the answer worth having, and it must move real
+   state.** Nobody would pay for a single shadow at 2 p.m., which is precisely the post's
+   argument. The value appears only when the same geometry is evaluated across morning,
+   afternoon, winter and summer. For NEXA the equivalent is that the fourth dimension
+   must move recorded state across a purpose-relevant span, not animate a picture. If a
+   NEXA view offers time, scrubbing it must change what the record says was true then.
+
+5. **Show the quality of the inputs on the thing being drawn.** A building surveyed to
+   thirty centimetres and a building assumed to be one storey must not cast
+   indistinguishable shadows. In NEXA terms, a part whose dimension came from the owner,
+   a part whose dimension was computed, and a part whose dimension the model estimated
+   must be visually and inspectably distinct in the result. NEXA already tracks
+   provenance limited to `estimated` or `unknown` in the structure contract. That field
+   exists and is currently invisible at the point of claim. Surfacing it is small work
+   with a large effect.
+
+6. **Coverage is part of the answer.** Shadowmap names five places with high-detail
+   building data and everywhere else falls back. NEXA should state, for any answer, how
+   much of what it needed it actually had, and what it substituted. The creation core
+   already writes each dropped item into uncertainties; that belongs on the result card,
+   not only in the record.
+
+7. **Two things that look identical can behave completely differently, and that is the
+   sales pitch.** The post's closing observation is that two flats in the same building
+   have different light because of orientation, neighbours and season. That is the
+   general form of the argument for NEXA over a catalogue or a template: identical
+   descriptions, different consequences, and only an evaluation against the actual
+   situation tells them apart. This is a usable framing for what NEXA is for, and it
+   came from outside.
+
+8. **Absent inputs change the answer silently.** Trees are largely missing from the
+   standard models, and a mature tree changes a garden's light more than a neighbour's
+   roof pitch does. NEXA's failure mode is the same: a part the model never listed cannot
+   affect the result, and its absence looks exactly like its irrelevance. The N7 failures
+   and the earlier finding that essential parts go missing are this problem. An answer
+   should state what it did not account for, not only what it did.
+
+9. **The cheap, honest framing is "a model of reality, not the truth".** That sentence
+   comes from an independent writer about this class of tool and it is the right register
+   for a NEXA result card. It is stronger than a disclaimer because it is a description,
+   and it is compatible with the product still being worth money.
+
+### What NEXA must not adopt
+
+- Drawing a hard-edged, fully confident result over inputs known to carry metres of
+  error. The crisp shadow is the honest-looking presentation of an unstated assumption,
+  and it is the exact failure the owner ruled on when a degraded graph read as clean.
+- Quoting a headline quantity, such as eight hours versus thirty minutes, without the
+  date, the threshold and the tolerance that make it checkable.
+- Treating the deterministic half of a calculation as though it certified the whole.
+  Exact trigonometry over an assumed height produces an exact-looking wrong answer.
+- Any dependency here. Shadowmap, OpenStreetMap, Google 3D Buildings, LOD2 datasets,
+  Nextzen, Mapbox, ESRI and Stadia are all named for understanding only. Nothing is
+  approved, nothing is to be fetched, and the standing rule that a source needs owner
+  approval before it is brought onto the machine is unchanged.
+- Reading a growth writer's post as a technical evaluation. Nobody in this observation
+  built the tool, tested it, or checked a shadow against a real wall.
+
+### Sharpened risk, honest
+
+This is a small Vienna company with about eleven people selling a subscription, and it
+has a clearer purpose sentence than NEXA currently has. "Would you buy a house without
+knowing how much sunlight it gets?" names a person, a decision, a stake and a missing
+fact in fourteen words. It then delivers a consequence the person can act on. That is
+the shape NEXA is aiming at, arriving from a completely different direction and already
+in the App Store.
+
+What it does not do is the accountable middle. There is no recorded purpose, no explicit
+gap between what the person needs and what the place offers, no comparison of
+alternatives, no evidence grade on the shadow, no consequence weighed against a stated
+threshold, no authority, no decision or hold, and no reconciliation of what was predicted
+against what the person found when they moved in. It shows the world; it does not help
+anyone be accountable for a choice about it.
+
+The uncomfortable part is narrower than that, though. On the single axis of stating which
+part of an answer is exact and which is estimated, Shadowmap and NEXA currently both
+score zero on screen, and NEXA is the one that has already built the fields to do it.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not install, subscribe to, fetch from or integrate Shadowmap or any of its named data
+sources. Do not add a sunlight or shadow feature to NEXA on the strength of this
+observation. Carry learnings 1, 2, 3 and 5 into the next owner checkpoint as candidate
+acceptance criteria for any NEXA result surface, since all four are close to existing
+fields rather than new capability, and carry learnings 6 and 8 into the open work on
+missing and dropped parts. This observation is not a market census and proves no moat.
+
+### Sources checked (18 September 2026)
+
+- Owner screenshots and the full post text, supplied 18 Sep 2026
+- Domino Mysłowski, profile - <https://pl.linkedin.com/in/dominomyslowski>
+- Shadowmap, about and team - <https://shadowmap.org/about>
+- Shadowmap, shadow analysis tools compared, naming its data sources and coverage -
+  <https://shadowmap.org/learn/shadow-analysis-tools-comparison>
+- Shadowmap, pricing and plans - <https://shadowmap.org/pricing>
+- Shadowmap, web app - <https://app.shadowmap.org/>
+- Shadowmap on the App Store -
+  <https://apps.apple.com/us/app/shadowmap-sunlight-shade/id1566789060>
+- Shadowmap on Google Play -
+  <https://play.google.com/store/apps/details?id=org.shadowmap.android_app>
+- Founding and investment coverage -
+  <https://brutkasten.com/artikel/shadowmap-startup-investment-2022>
+- Bellingcat toolkit entry on Shadowmap -
+  <https://bellingcat.gitbook.io/toolkit/more/all-tools/shadowmap>
+- Sun and shadow maps, models versus reality, on the error sources in this class of tool
+  - <https://tedpiotrowski.svbtle.com/sun-and-shadow-maps-models-vs-reality>
+- OpenStreetMap height key, on how building heights are recorded -
+  <https://wiki.openstreetmap.org/wiki/Key:height>
+- Penge and Anerley, for the location in the frames -
+  <https://en.wikipedia.org/wiki/Penge> and <https://en.wikipedia.org/wiki/Anerley>
+
+---
 ---
 
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 9 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 10 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,

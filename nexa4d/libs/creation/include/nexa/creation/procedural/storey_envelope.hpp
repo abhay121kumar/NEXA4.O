@@ -1,7 +1,10 @@
-// nexa::creation::procedural — the storey-envelope provider: a construction plan becomes a recognisable coarse building.
+// nexa::creation::procedural — the storey-envelope provider: EXPERIMENTAL storeyed-building-envelope capability.
 //
-// This is a construction capability, chosen by the contents of a ConstructionPlan and never by what the thing is
-// called. Given levels with elevations, a footprint, wall runs, hosted openings, stairs and a roof, it raises:
+// Classification (checkpoint N0): an experimental storeyed-building-envelope capability, never "generic synthesis".
+// It is a construction capability chosen by the registry against the capabilities a plan requires - it needs a storey
+// stack and provides slabs, wall runs, hosted openings, stairs and a roof - and never by what the thing is called. Its
+// own layout step (storey_planner.hpp) reads the physical system plan into a ConstructionPlan; then, given levels with
+// elevations, a footprint, wall runs, hosted openings, stairs and a roof, it raises:
 //
 //   - a foundation slab under the lowest storey, when the plan names one
 //   - one floor slab per storey at its elevation
@@ -22,9 +25,13 @@
 #include <string>
 #include <vector>
 
+#include "nexa/creation/procedural/storey_planner.hpp"
+#include "nexa/creation/procedural/storey_solver.hpp"
 #include "nexa/creation/templates.hpp"
 #include "nexa/planning/capability.hpp"
 #include "nexa/planning/construction_plan.hpp"
+#include "nexa/planning/physical_system_plan.hpp"
+#include "nexa/world/origin.hpp"
 
 namespace nexa::creation::procedural {
 
@@ -33,16 +40,167 @@ using nexa::planning::ConstructionPlan;
 using nexa::planning::CreationPlan;
 using nexa::planning::PlannedEntity;
 
-class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabilityProvider {
+class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvider {
  public:
-  nexa::planning::CapabilityDescriptor describe() const override {
-    return {"storey-envelope", "1", {"levels", "slabs", "wall-runs", "openings", "stairs", "roof", "placed-inside"}, false, false};
-  }
-  double suitability(const ConstructionPlan& cp) const override { return cp.hasEnvelope() ? 1.0 : 0.0; }
+  explicit StoreyEnvelopeProvider(SpatialDefaults defaults = {}, SolverOptions solver = {}) : defaults_(defaults), solver_(solver) {}
 
-  nexa::planning::PlanResult build(const ConstructionPlan& cp) override {
+  nexa::planning::CapabilityDescriptor describe() const override {
+    nexa::planning::CapabilityDescriptor d;
+    d.provider_id = "storey-envelope"; d.version = "2";
+    d.features = {"levels", "slabs", "wall-runs", "openings", "stairs", "roof", "layers", "members", "placed-inside"};
+    d.provides = {"concept.part-entity/v1", "assembly.hierarchy/v1", "construction.storey-stack/v1", "construction.foundation/v1", "construction.wall-run/v1",
+                  "assembly.host-opening/v1", "construction.stair-connection/v1", "construction.roof/v1", "assembly.attached-layer/v1",
+                  "assembly.structural-member/v1", "construction.placed-inside/v1", "assembly.relation-adjustment/v1"};
+    d.needs = {"construction.storey-stack/v1"};   // without a storey there is no envelope to raise: not considered
+    d.roles = {"level", "structural_element", "opening", "circulation", "surface", "equipment", "space"};
+    d.relations = {"above", "below", "supports", "opens_through", "attached_to", "connects", "contains"};
+    d.quality = 0.6; d.cost = 3.0;
+    d.degraded_output_kind = "";   // it does not degrade: an envelope is raised whole or not at all
+    return d;
+  }
+
+  /**
+   * The capability path: lay the plan out (storey_planner), solve its constraints (storey_solver), then raise it.
+   * A hard constraint no repair satisfies REFUSES the construction with the reason (N6); a solve that hit its
+   * iteration limit yields the best validated partial result, marked incomplete.
+   */
+  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system) override {
+    ConstructionPlan cp = planConstruction(system, defaults_);
+    if (!cp.hasEnvelope()) { nexa::planning::PlanResult r; r.error_code = "NO_ENVELOPE"; r.detail = cp.limitations.empty() ? "the construction plan has no storey or no footprint" : cp.limitations.front(); return r; }
+    const SolveReport report = solveConstruction(cp, system, solver_);
+    if (!report.hardSatisfied()) {
+      nexa::planning::PlanResult r; r.error_code = "CONSTRAINTS_UNSATISFIED";
+      std::string why; for (const auto& u : report.unsatisfied(true)) { if (!why.empty()) why += "; "; why += u; }
+      r.detail = "construction refused: " + why;
+      return r;
+    }
+    nexa::planning::PlanResult r = raise(cp);
+    if (!r.ok) return r;
+    r.plan.solver_report = report.toJson();
+    int repaired = 0; for (const auto& c : report.constraints) if (!c.repair.empty()) ++repaired;
+    r.plan.assumptions.push_back("solver: " + std::to_string(report.constraints.size()) + " constraints checked in " + std::to_string(report.iterations) + " round(s), " + std::to_string(repaired) + " repaired; every hard constraint holds"
+                                 + (report.trade_offs.empty() ? "" : "; trade-offs: " + std::to_string(report.trade_offs.size())));
+    for (const auto& t : report.trade_offs) r.plan.assumptions.push_back("trade-off: " + t);
+    if (!report.complete) { std::string soft; for (const auto& u : report.unsatisfied(false)) { if (!soft.empty()) soft += "; "; soft += u; } r.plan.limitations.push_back("the solver stopped at its iteration limit: this is the best validated partial result, marked incomplete; still unsatisfied: " + (soft.empty() ? std::string("nothing hard") : soft)); }
+    else for (const auto& u : report.unsatisfied(false)) r.plan.limitations.push_back("soft constraint given up: " + u);
+    // the plan's relations, between the entities that exist, with their provenance
+    auto exists = [&](const std::string& key) { for (const auto& e : r.plan.entities) if (e.key == key) return true; return false; };
+    for (const auto& rel : system.relations)
+      if (exists(rel.from) && exists(rel.to))
+        r.plan.relations.push_back({rel.type, rel.from, rel.to, Json{{"provenance", rel.provenance}, {"source", rel.source}}});
+    return r;
+  }
+
+  /**
+   * What this provider needs of an understanding (N7A.4). Every line is NEXA's own rule, stated in NEXA's name: no
+   * external source says a dwelling must have these, and the pack cannot raise them. The defaults exist so a coarse
+   * envelope can still be raised when something is missing, and a defaulted part never satisfies the gate below.
+   */
+  std::vector<nexa::planning::CompletionSlot> slots(const nexa::planning::PhysicalSystemPlan& g) const override {
+    using nexa::planning::CompletionSlot;
+    std::vector<CompletionSlot> out{
+      {"support_to_ground", "something that carries the lowest level down to the ground",
+       "NEXA provider policy: a raised structure that rests on nothing cannot be built", "foundation", "structural_element"},
+      {"enclosure", "something that encloses the occupied volume and can host an opening",
+       "NEXA provider policy: an envelope with no enclosing element is not an envelope", "wall", "structural_element"},
+      {"access", "an opening a person can pass through",
+       "NEXA provider policy: an occupied volume a person cannot enter is not usable", "door", "opening", "enclosure"},
+      {"daylight_opening", "an opening in the enclosure that is not the way in",
+       "NEXA provider policy: this provider raises a habitable envelope, and it treats an opening for light as part of one", "window", "opening", "enclosure"},
+      {"weather_protection", "something over the topmost level",
+       "NEXA provider policy: an envelope open to the sky is not an envelope", "roof", "structural_element"},
+    };
+    // vertical circulation applies only when there is more than one level to reach
+    if (g.idsWithRole(nexa::planning::SemanticRole::Level).size() >= 2)
+      out.push_back({"vertical_circulation", "something a person can use to reach a level above the one they enter on",
+                     "NEXA provider policy: a level a person is meant to use, above the level they enter on, needs a connection to it. "
+                     "This is NEXA's rule. No source consulted states it, and the staircase below is this provider's default, not a fact",
+                     "staircase", "circulation"});
+    return out;
+  }
+
+  /**
+   * The construction gate for a storeyed dwelling envelope (N7). Judged on what was UNDERSTOOD (the universal plan's
+   * parts, roles and relations), never on the pieces or assumptions this provider adds: an assumed door is not a door
+   * the understanding had. Requirements, each named present or missing:
+   *   foundation · every storey the plan names (at least one) · exterior walls · door · windows · a staircase joining
+   *   two storeys when there are two or more · roof · every opening hosted by a wall · a support path from the top
+   *   storey down to the foundation
+   */
+  nexa::planning::CompletenessGate gate(const nexa::planning::PhysicalSystemPlan& g) const override {
+    using nexa::planning::SemanticRole; namespace voc = nexa::planning::vocabulary;
+    nexa::planning::CompletenessGate out; out.scope = "storeyed dwelling envelope";
+    auto req = [&](bool ok, const std::string& what, const std::string& why, const char* slot = "") {
+      if (ok) out.present.push_back(what);
+      else { out.missing.push_back(what + " (" + why + ")"); out.missing_ids.push_back(slot); }
+    };
+    // N7A.4: a part NEXA assumed for the person's sake is not a part the understanding had. The gate judges only what
+    // was understood - user stated, retrieved, derived from the answer, or the model's own - never a provider default.
+    auto understood = [](const nexa::planning::SemanticPart& p) { return p.provenance != "provider_default"; };
+    const auto levels = g.idsWithRole(SemanticRole::Level);
+    // foundation: below the lowest storey, named as one, or at the bottom of a supports chain that carries a storey
+    std::string foundation;
+    for (const auto& p : g.parts) {
+      if (!understood(p)) continue;
+      if (p.role == SemanticRole::Level || p.role == SemanticRole::Opening || p.role == SemanticRole::Circulation) continue;
+      bool below = false; for (const auto& l : levels) if (g.related(p.id, "below", l) || g.related(l, "above", p.id)) below = true;
+      bool carries = false; for (const auto& t : g.targetsOf(p.id, "supports")) if (std::find(levels.begin(), levels.end(), t) != levels.end()) carries = true;
+      if (below || (carries && g.sourcesOf(p.id, "supports").empty()) || voc::hasWord(p.name + " " + p.id, {"foundation", "foundations", "footing", "footings", "plinth"})) { foundation = p.id; break; }
+    }
+    req(!foundation.empty(), "foundation", "no part is below the lowest storey, named as a foundation, or at the bottom of what carries a storey", "support_to_ground");
+    req(!levels.empty(), levels.size() >= 2 ? std::to_string(levels.size()) + " storeys" : "1 storey", "no part has the role level", "levels");
+    // walls: a structural element something opens through or that carries a storey, or named as walls - but NEVER a
+    // structural member. Joists, beams, trusses, rafters, studs, purlins, columns and posts carry storeys and are not
+    // the walls; the storey planner has excluded them from wall candidates since N1, and the gate must agree, or a
+    // frame of joists reads as an enclosure. (Found by N7A.1: all three 7B acceptance runs reported "exterior walls"
+    // present because 'floor_joists supports first_floor'.)
+    auto isMember = [&](const nexa::planning::SemanticPart& p) { return voc::hasWord(p.name + " " + p.id, {"joist", "joists", "beam", "beams", "truss", "trusses", "rafter", "rafters", "stud", "studs", "purlin", "purlins", "column", "columns", "post", "posts"}); };
+    std::vector<std::string> walls;
+    for (const auto& p : g.parts) {
+      if (!understood(p)) continue;
+      if (p.role != SemanticRole::StructuralElement && p.role != SemanticRole::Unknown) continue;
+      if (isMember(p)) continue;
+      bool wall = !g.sourcesOf(p.id, "opens_through").empty() || voc::hasWord(p.name + " " + p.id, {"wall", "walls"});
+      for (const auto& t : g.targetsOf(p.id, "supports")) if (std::find(levels.begin(), levels.end(), t) != levels.end()) wall = true;
+      if (wall && p.id != foundation) walls.push_back(p.id);
+    }
+    req(!walls.empty(), "exterior walls", "no structural element that is not a member hosts an opening, carries a storey or is named as walls", "enclosure");
+    bool door = false, window = false;
+    for (const auto& p : g.parts) if (p.role == SemanticRole::Opening && understood(p)) { if (voc::hasWord(p.name + " " + p.id, {"door", "doors", "gate", "entrance"})) door = true; if (voc::hasWord(p.name + " " + p.id, {"window", "windows", "skylight", "glazing"})) window = true; }
+    req(door, "door", "no understood opening is a door; an assumed one does not count", "access");
+    req(window, "windows", "no understood opening is a window; assumed ones do not count", "daylight_opening");
+    const auto circulation = g.idsWithRole(SemanticRole::Circulation);
+    if (levels.size() >= 2) {
+      bool joins = false;
+      for (const auto& c : circulation) { const auto* cp = g.part(c); if (cp && !understood(*cp)) continue; int hit = 0; for (const auto& l : levels) if (g.related(c, "connects", l) || g.related(l, "connects", c)) ++hit; if (hit >= 2) joins = true; }
+      req(!circulation.empty() && joins, "staircase joining the storeys", circulation.empty() ? "no part has the role circulation" : "the circulation part is not said to connect two storeys", "vertical_circulation");
+    }
+    std::string roof;
+    for (const auto& p : g.parts) { if (!understood(p) || p.role == SemanticRole::Level || p.id == foundation) continue; bool above = false; for (const auto& l : levels) if (g.related(p.id, "above", l) || g.related(l, "below", p.id)) above = true; if (above || voc::hasWord(p.name + " " + p.id, {"roof", "roofs"})) { roof = p.id; break; } }
+    req(!roof.empty(), "roof", "no part is above the top storey or named as a roof; an assumed roof does not count", "weather_protection");
+    // hosted openings: every opening opens through a wall
+    std::vector<std::string> unhosted;
+    for (const auto& p : g.parts) if (p.role == SemanticRole::Opening && understood(p)) { bool hosted = false; for (const auto& t : g.targetsOf(p.id, "opens_through")) if (std::find(walls.begin(), walls.end(), t) != walls.end()) hosted = true; if (!hosted) unhosted.push_back(p.name); }
+    bool anyOpening = std::any_of(g.parts.begin(), g.parts.end(), [&](const nexa::planning::SemanticPart& p) { return p.role == SemanticRole::Opening && understood(p); });
+    req(anyOpening && unhosted.empty(), "every opening hosted by a wall", anyOpening ? "not said to open through a wall: " + [&] { std::string s; for (const auto& u : unhosted) { if (!s.empty()) s += ", "; s += u; } return s; }() : "no openings", "opening_hosting");
+    // support path: from the top storey, following 'supports' backwards, the foundation is reached
+    bool path = false;
+    if (!levels.empty() && !foundation.empty()) {
+      std::string top = levels.front(); for (const auto& l : levels) for (const auto& m : levels) if (g.related(l, "above", m) && l != top && g.related(l, "above", top)) top = l;
+      // the highest storey is one nothing is above
+      for (const auto& l : levels) if (std::none_of(levels.begin(), levels.end(), [&](const std::string& m) { return g.related(m, "above", l); })) { top = l; break; }
+      std::vector<std::string> frontier{top}; std::set<std::string> seen{top};
+      while (!frontier.empty() && !path) { const std::string n = frontier.back(); frontier.pop_back(); for (const auto& s : g.sourcesOf(n, "supports")) { if (s == foundation) { path = true; break; } if (seen.insert(s).second) frontier.push_back(s); } }
+    }
+    req(path, "support path from the top storey to the foundation", foundation.empty() ? "no foundation to reach" : "no chain of 'supports' leads from the top storey down to the foundation", "load_path");
+    out.passed = out.missing.empty();
+    return out;
+  }
+
+  /** The envelope from a laid-out construction plan. Public so the layout and the raising can be tested apart. */
+  nexa::planning::PlanResult raise(const ConstructionPlan& cp) {
     nexa::planning::PlanResult r;
-    if (!cp.hasEnvelope()) { r.error_code = "NO_ENVELOPE"; r.detail = "the construction plan has no storey or no footprint"; return r; }
+    if (!cp.hasEnvelope()) { r.error_code = "NO_ENVELOPE"; r.detail = cp.limitations.empty() ? "the construction plan has no storey or no footprint" : cp.limitations.front(); return r; }
     CreationPlan plan;
     plan.purpose = "a coarse constructed envelope of " + cp.subject;
     plan.strategy = "storeyed envelope: foundation, floor slabs, wall runs split around their openings, stairs, roof; parts without a layout placed inside their storey";
@@ -294,12 +452,41 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionCapabil
     plan.assumptions.insert(plan.assumptions.begin(), "This is a coarse constructed envelope: slabs, wall runs with openings, stairs and a roof from the understanding's roles and relations. Nothing here was measured.");
     plan.limitations = cp.limitations;
     plan.timeline = Json{{"duration_s", 1.0}, {"states", Json::array({namedState("as understood", 0.0)})}};
+    stampOrigins(plan, cp);
     r.ok = true; r.plan = std::move(plan);
     return r;
   }
 
+  /**
+   * N3: every planned entity says where it came from. A part's own entity IS the semantic part, with the kind its
+   * provenance earns; a copy ("windows#2") is that part too; anything keyed "<part>/..." is a piece this provider
+   * GENERATED to realise that part; anything keyed with "/assumed " is a provider ASSUMPTION the understanding never
+   * named (a door, windows, a roof), attributed to the part or storey it was added for. The root is what the person asked for.
+   */
+  static void stampOrigins(CreationPlan& plan, const ConstructionPlan& cp) {
+    using nexa::world::OriginKind; using nexa::world::OriginRecord;
+    for (auto& e : plan.entities) {
+      OriginRecord o; o.provider_id = "storey-envelope"; o.provider_version = "2"; o.origin_id = o.provider_id + "/" + e.key;
+      const std::string base = e.key.substr(0, e.key.find('/'));
+      const std::string partId = base.substr(0, base.find('#'));
+      if (e.key == "root") { o.kind = OriginKind::UserStated; o.semantic_entity_id = "root"; o.confidence = 1.0; }
+      else if (e.key.find("/assumed ") != std::string::npos) {
+        o.kind = OriginKind::ProviderAssumption; o.semantic_entity_id = partId;
+        o.assumption_id = e.key.find("assumed roof") != std::string::npos ? "assumed-roof" : "assumed-openings";
+        o.confidence = OriginRecord::defaultConfidence(o.kind);
+      } else if (e.key.find('/') == std::string::npos && cp.names.count(partId)) {
+        const std::string prov = cp.provenance.count(partId) ? cp.provenance.at(partId) : "unknown";
+        o.kind = OriginRecord::kindFromProvenance(prov); o.semantic_entity_id = partId; o.confidence = OriginRecord::defaultConfidence(o.kind, prov);
+        if (cp.claim_ids.count(partId)) o.source_claim_ids.push_back(cp.claim_ids.at(partId));
+      } else { o.kind = OriginKind::GeneratedPiece; o.semantic_entity_id = partId; o.confidence = OriginRecord::defaultConfidence(o.kind); }
+      e.components["origin"] = o.toJson();
+    }
+  }
+
  private:
   struct Vec { double x = 0, y = 0, z = 0; };
+  SpatialDefaults defaults_;
+  SolverOptions solver_;
 };
 
 }  // namespace nexa::creation::procedural

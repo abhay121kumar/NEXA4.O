@@ -1,6 +1,9 @@
-// nexa::world — schema versions and migrations. v1 = Phase 1 single-header format; v2 = Phase 1A component model.
+// nexa::world — schema versions and migrations. v1 = Phase 1 single-header format; v2 = Phase 1A component model;
+// v3 (checkpoint N3) = every entity carries an origin component. A v2 entity is migrated to `legacy_unknown`, never to
+// a fabricated origin.
 #pragma once
 #include <cstdint>
+#include <set>
 #include <stdexcept>
 #include <string>
 
@@ -14,6 +17,7 @@ inline std::uint32_t detectVersion(const Json& doc) {
   const std::string f = doc.value("format", std::string{});
   if (f == "nexa-world-v1") return 1;
   if (f == "nexa-world-v2") return 2;
+  if (f == "nexa-world-v3") return 3;
   throw std::invalid_argument("unsupported world format: " + f);
 }
 
@@ -76,10 +80,39 @@ inline Json migrateV1ToV2(const Json& v1) {
   return out;
 }
 
+// v2 -> v3: an origin component for every entity that has none, of kind legacy_unknown with no provider, no semantic
+// entity and confidence 0. Nothing else changes; ids are preserved; new component ids come from next_id.
+inline Json migrateV2ToV3(const Json& v2) {
+  Json out = v2;
+  out["format"] = "nexa-world-v3"; out["schema_version"] = 3;
+  std::uint64_t nextId = v2.at("next_id").get<std::uint64_t>();
+  std::set<std::uint64_t> haveOrigin;
+  for (const Json& c : v2.value("components", Json::array())) if (c.value("type", std::string()) == "origin") haveOrigin.insert(c.at("owner").get<std::uint64_t>());
+  auto str = [](const std::string& v) { return Json{{"t", "string"}, {"v", v}}; };
+  for (Json& e : out["entities"]) {
+    const std::uint64_t id = e.at("id").get<std::uint64_t>();
+    if (haveOrigin.count(id)) continue;
+    Json c; c["id"] = nextId++; c["owner"] = id; c["type"] = "origin"; c["schema_version"] = 1; c["extra"] = Json::object();
+    Json props;
+    props["origin_id"] = str("legacy/" + std::to_string(id)); props["origin_kind"] = str("legacy_unknown"); props["semantic_entity_id"] = str("");
+    props["source_claim_ids"] = Json{{"t", "json"}, {"v", Json::array()}};
+    props["provider_id"] = str(""); props["provider_version"] = str(""); props["assumption_id"] = str("");
+    props["confidence"] = Json{{"t", "double"}, {"v", 0.0}}; props["generation_revision"] = Json{{"t", "int"}, {"v", 0}};
+    c["props"] = props;
+    out["components"].push_back(c);
+    if (!e.contains("components") || !e["components"].is_array()) e["components"] = Json::array();
+    e["components"].push_back(c["id"]);
+  }
+  out["next_id"] = nextId;
+  return out;
+}
+
 inline Json migrateToCurrent(const Json& doc) {
   std::uint32_t v = detectVersion(doc);
-  if (v == 1) return migrateV1ToV2(doc);
-  return doc;
+  Json cur = doc;
+  if (v == 1) { cur = migrateV1ToV2(cur); v = 2; }
+  if (v == 2) { cur = migrateV2ToV3(cur); v = 3; }
+  return cur;
 }
 
 }  // namespace nexa::world::migration

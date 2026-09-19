@@ -1,0 +1,45 @@
+{
+ "frozen_prompt_file": "tests/prompts/CATEGORY-LADDER-FROZEN-v2.json",
+ "frozen_sha256": "117c5d68543079e594210439db5e198360b90c2e278497e17a2a850c2b55b2c4",
+ "expectation_words": [
+  "door",
+  "first floor",
+  "footing",
+  "foundation",
+  "ground floor",
+  "ground storey",
+  "roof",
+  "stair",
+  "staircase",
+  "stairs",
+  "upper floor",
+  "wall",
+  "window"
+ ],
+ "relation_types": [
+  "above",
+  "connects",
+  "opens_through",
+  "supports"
+ ],
+ "scanned": [
+  {
+   "file": "libs/knowledge/include/nexa/knowledge/contracts.hpp",
+   "sha256": "473a85682ec738a2b158b8adc65d3d8a42fb94a2a585646d1bd275a06ca3f1fc"
+  },
+  {
+   "file": "libs/knowledge/include/nexa/knowledge/repair.hpp",
+   "sha256": "e1ba17cdfd6dc161583c268ffee1a47619d88aceea5361aecbf6e73f2a5fec92"
+  },
+  {
+   "file": "libs/application/include/nexa/application/relation_completion.hpp",
+   "sha256": "530e0bca120d8d5ada8b61c7e9bbf07cbbae88c2920eb54fed7d52a56b970107"
+  },
+  {
+   "file": "libs/application/include/nexa/application/nexa_application.hpp",
+   "sha256": "e2ef3bc5d01011ed6dbd7c5bb392cbd6e3d99501139efa4943bebb5e3023c50f"
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

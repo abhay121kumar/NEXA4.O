@@ -31,6 +31,8 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
+#include <optional>
 #include <cctype>
 #include <cmath>
 #include <map>
@@ -40,6 +42,7 @@
 #include <vector>
 
 #include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/relations.hpp"
 
 namespace nexa::knowledge {
 
@@ -86,8 +89,58 @@ inline std::optional<Dimension> dimensionFrom(const std::string& s) {
   return std::nullopt;
 }
 
-enum class Generation { ConceptOnly, GeometryBuilt };
-inline const char* name(Generation g) { return g == Generation::GeometryBuilt ? "GEOMETRY_BUILT" : "CONCEPT_ONLY"; }
+/**
+ * How far a thing actually got (N7A.5). This replaces the old two-value flag, which could say only "concept" or
+ * "GEOMETRY_BUILT" and so made a coarse box of the right size indistinguishable from an engineered object.
+ *
+ *   SEMANTIC_OUTLINE      a subject, its systems and its parts are named. Nothing is complete and nothing is placed
+ *   CONCEPT_COMPLETE      what was understood is complete for the chosen capability's scope: its gate passed
+ *   GEOMETRY_GENERATED    geometry was raised from that understanding
+ *   CONSTRAINTS_SATISFIED the constraints the capability declared are all satisfied, none traded away
+ *   PHYSICALLY_SIMULATED  it was simulated and behaved
+ *   REFERENCE_VALIDATED   it was checked against an independent reference
+ *   ENGINEERING_VERIFIED  an engineering method verified it
+ *
+ * Each level means the ones below it also hold. **NEXA can reach CONSTRAINTS_SATISFIED today and no further**, and the
+ * three above are declared here so that the distance is visible rather than hidden. Two of them can never be settled
+ * by a run of NEXA at all:
+ *
+ *   REFERENCE_VALIDATED is a finding of EVALUATION, and the evaluation separation rule forbids evaluation truth from
+ *   touching run time. A run may never award it to itself; only a separate evaluation may record it.
+ *   ENGINEERING_VERIFIED likewise belongs to an engineering method NEXA does not have.
+ */
+enum class Generation { SemanticOutline, ConceptComplete, GeometryGenerated, ConstraintsSatisfied,
+                        PhysicallySimulated, ReferenceValidated, EngineeringVerified };
+inline const char* name(Generation g) {
+  switch (g) {
+    case Generation::ConceptComplete: return "CONCEPT_COMPLETE";
+    case Generation::GeometryGenerated: return "GEOMETRY_GENERATED";
+    case Generation::ConstraintsSatisfied: return "CONSTRAINTS_SATISFIED";
+    case Generation::PhysicallySimulated: return "PHYSICALLY_SIMULATED";
+    case Generation::ReferenceValidated: return "REFERENCE_VALIDATED";
+    case Generation::EngineeringVerified: return "ENGINEERING_VERIFIED";
+    default: return "SEMANTIC_OUTLINE";
+  }
+}
+inline std::optional<Generation> generationFrom(const std::string& s) {
+  for (int i = 0; i <= static_cast<int>(Generation::EngineeringVerified); ++i)
+    if (s == name(static_cast<Generation>(i))) return static_cast<Generation>(i);
+  if (s == "CONCEPT_ONLY") return Generation::SemanticOutline;   // documents written before N7A.5
+  if (s == "GEOMETRY_BUILT") return Generation::GeometryGenerated;
+  return std::nullopt;
+}
+/** The highest level a run of NEXA may award itself. Above this, only a separate evaluation or an engineer may. */
+inline constexpr Generation kHighestAtRuntime = Generation::ConstraintsSatisfied;
+/** Why a level above what a run may award is not settled here. Empty for the levels a run can reach. */
+inline const char* notAtRuntime(Generation g) {
+  switch (g) {
+    case Generation::PhysicallySimulated: return "nothing in this run simulated it";
+    case Generation::ReferenceValidated: return "a reference check is evaluation, and evaluation never runs inside a NEXA run";
+    case Generation::EngineeringVerified: return "NEXA has no engineering verification method";
+    default: return "";
+  }
+}
+
 
 struct Diagnostic {
   std::string code;       // stable, machine-readable: DUPLICATE_ID, MISSING_PARENT, KINEMATIC_CONFLICT, ...
@@ -100,7 +153,7 @@ struct Diagnostic {
 /** The result. Seven independent facts, never summed into one word. */
 struct Assessment {
   Outcome outcome[kDimensions] = {};   // NotChecked is the first enumerator, so every dimension starts unchecked
-  Generation generation_status = Generation::ConceptOnly;
+  Generation generation_status = Generation::SemanticOutline;
   bool degraded = false;    // invalid information was removed before this assessment; see the validated graph's record
 
   Outcome& of(Dimension d) { return outcome[static_cast<int>(d)]; }
@@ -141,7 +194,7 @@ struct Assessment {
     // files saved before 2026-09-12 evening carried one 'knowledge_completeness' for what is now two dimensions
     if (j.contains("knowledge_completeness") && !j.contains("structural_self_consistency") && j.at("knowledge_completeness").is_string())
       if (auto o = outcomeFrom(j.at("knowledge_completeness").get<std::string>())) { a.of(Dimension::StructuralSelfConsistency) = *o; a.of(Dimension::RequestedContentCoverage) = *o; }
-    if (j.value("generation_status", std::string{}) == "GEOMETRY_BUILT") a.generation_status = Generation::GeometryBuilt;
+    if (auto gs = generationFrom(j.value("generation_status", std::string{}))) a.generation_status = *gs;
     a.degraded = j.value("degraded", false);
     return a;
   }
@@ -153,7 +206,9 @@ struct ValidatedPhysicalGraph {
   std::vector<Diagnostic> diagnostics;            // on the graph as it stands
   std::vector<Diagnostic> original_diagnostics;   // on the model's answer before anything was dropped; empty if nothing was
   std::vector<std::string> removed_information;   // what was dropped, in plain words; empty if nothing was
-  std::vector<std::string> unsupported_capabilities;
+  // Typed, versioned capability requirements no registered provider covers - filled by the application's planning
+  // service after the registry's selection (N1/N2), never here: the validator cannot know what NEXA can build.
+  std::vector<std::string> unsupported_requirements;
 
   /** No reference fault a repair could act on remains. This is the question the repair loop asks; it is not a verdict. */
   bool referencesResolve() const { return std::none_of(diagnostics.begin(), diagnostics.end(), [](const Diagnostic& d) { return d.repairable; }); }
@@ -181,7 +236,18 @@ struct Expectations {
   std::string requested_head;      // its singular head noun: "engine"; empty means the subject is not checked
   std::vector<std::string> named_components;   // components the sentence itself names; each must appear as a part
   std::vector<std::string> external_components; // components a licensed source lists for this kind of thing; empty = no source
+  // N4: structural relations {part, type, part} only a source declared fit for structural knowledge may raise; and whether a
+  // knowledge store was configured and is there. nullopt: nothing was ever configured (NOT_CHECKED, as before);
+  // false: a store was configured and is missing or empty (an honest FAIL); true: consulted.
+  std::vector<std::array<std::string, 3>> external_relations;
+  std::optional<bool> external_source_available;
+  std::string external_unchecked_reason;
   bool operates = false;           // the sentence asks to see the thing work, so behaviour is expected once asked for
+  // N7K: a count the sentence states for the stacked heights of the thing ("two-storey" -> 2). A candidate list may
+  // propose `basement` and `attic` - they are real parts of houses - but if the answer then makes them LEVELS, a
+  // two-storey request has become a four-storey thing, and that must be said rather than pass unnoticed.
+  std::optional<int> requested_level_count;
+  std::map<std::string, int> requested_counts; // exact counts explicitly stated by the user
 };
 
 struct Limits {
@@ -300,6 +366,15 @@ class Validator {
       for (const auto& phrase : expect.external_components)
         if (std::none_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return detail::answersTo(p, phrase); }))
           add("EXTERNAL_PART_MISSING", phrase, "a licensed source lists '" + phrase + "' for this kind of thing; no part answers to it", D::ExternalKnowledgeCoverage, false);
+      // N4: a structural relation a source fit for structural knowledge states, absent from the answer
+      if (g.has(Pass::Relationships))
+        for (const auto& rel : expect.external_relations) {
+          const PhysicalPart* a = nullptr; const PhysicalPart* b = nullptr;
+          for (const auto& p : g.parts) { if (!a && detail::answersTo(p, rel[0])) a = &p; if (!b && detail::answersTo(p, rel[2])) b = &p; }
+          const auto type = relationFrom(rel[1]);
+          const bool present = a && b && type && std::any_of(g.relationships.begin(), g.relationships.end(), [&](const PhysicalRelation& r) { return r.type == *type && r.from == a->id && r.to == b->id; });
+          if (!present) add("EXTERNAL_RELATION_MISSING", rel[0] + " " + rel[1] + " " + rel[2], "a source fit for structural knowledge states '" + rel[0] + " " + rel[1] + " " + rel[2] + "'; the answer does not", D::ExternalKnowledgeCoverage, false);
+        }
       // what the sentence itself names is the person's own knowledge of the thing: an answer without it did not answer
       for (const auto& phrase : expect.named_components)
         if (std::none_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return detail::answersTo(p, phrase); }))
@@ -347,15 +422,22 @@ class Validator {
       if (ends_ok && r.from == r.to) { add("SELF_RELATION", detail::relationWhere(r), "part '" + r.from + "' is related to itself", D::ReferenceIntegrity, true); ends_ok = false; }
       if (ends_ok) pairs[{r.from, r.to}].insert(r.type);
     }
-    // A contains B and B contains A; A slides in B and B slides in A. Containment, sliding and support are one-way.
+    // N7R.1: every ONE-WAY predicate stated both ways between the same two parts is a contradiction, and which
+    // predicates are one-way is said once, in relations.hpp. `above`/`below` are the same edge reversed, so
+    // A above B together with A below B is caught through the canonical orientation as well.
     for (const auto& [ends, types] : pairs) {
       auto reverse = pairs.find({ends.second, ends.first});
       if (reverse == pairs.end()) continue;
-      for (RelationType t : {RelationType::Contains, RelationType::SlidesIn, RelationType::Supports})
-        if (types.count(t) && reverse->second.count(t))
-          add("CONTRADICTORY_RELATION", ends.first + "|" + name(t) + "|" + ends.second,
-              std::string("'") + ends.first + "' and '" + ends.second + "' each " + name(t) + " the other", D::RelationshipConsistency, true);
+      for (const auto& spec : relationSpecs())
+        if (spec.one_way && types.count(spec.type) && reverse->second.count(spec.type))
+          add("CONTRADICTORY_RELATION", ends.first + "|" + std::string(spec.stored) + "|" + ends.second,
+              std::string("'") + ends.first + "' and '" + ends.second + "' each " + spec.stored + " the other; " + spec.stored + " is one-way", D::RelationshipConsistency, true);
+      if ((types.count(RelationType::Above) && reverse->second.count(RelationType::Below)) || (types.count(RelationType::Below) && reverse->second.count(RelationType::Above))) {}   // consistent: the same edge said twice
     }
+    for (const auto& [ends, types] : pairs)
+      if (types.count(RelationType::Above) && types.count(RelationType::Below))
+        add("CONTRADICTORY_RELATION", ends.first + "|above,below|" + ends.second,
+            std::string("'") + ends.first + "' is said to be both above and below '" + ends.second + "'", D::RelationshipConsistency, true);
     if (g.has(Pass::Relationships)) {
       // A contains B, yet B says it is mounted somewhere else entirely.
       for (const auto& r : g.relationships) {
@@ -415,6 +497,28 @@ class Validator {
       }
     }
 
+    if (g.has(Pass::Outline)) for (const auto& [phrase, wanted] : expect.requested_counts) {
+      long long actual = 0;
+      for (const auto& p : g.parts) if (detail::answersTo(p, phrase)) actual += p.count;
+      if (actual != wanted) add("REQUESTED_COUNT_MISMATCH", phrase,
+          "the request specifies " + std::to_string(wanted) + " '" + phrase + "'; the answer contains " + std::to_string(actual), D::RequestedContentCoverage, false);
+    }
+
+    // Exact count: too few levels also fails the user's request.
+    if (expect.requested_level_count && g.has(Pass::Dimensions)) {
+      std::vector<std::string> levels;
+      for (const auto& p : g.parts) if (p.role == PartRole::Level) levels.push_back(p.name.empty() ? p.id : p.name);
+      if (static_cast<int>(levels.size()) > *expect.requested_level_count) {
+        std::string list; for (const auto& l : levels) { if (!list.empty()) list += ", "; list += l; }
+        add("LEVEL_COUNT_EXCEEDED", "levels|" + list,
+            "the request asks for " + std::to_string(*expect.requested_level_count) + " stacked levels and the answer has "
+            + std::to_string(levels.size()) + ": " + list, D::RequestedContentCoverage, true);
+      }
+      if (static_cast<int>(levels.size()) < *expect.requested_level_count)
+        add("LEVEL_COUNT_MISSING", "levels", "the request asks for " + std::to_string(*expect.requested_level_count)
+            + " stacked levels; only " + std::to_string(levels.size()) + " were represented", D::RequestedContentCoverage, false);
+    }
+
     // ---- roles that imply a relation: an opening is an opening in something
     if (g.has(Pass::Dimensions) && g.has(Pass::Relationships)) {
       std::vector<std::string> unhosted;
@@ -431,12 +535,9 @@ class Validator {
       }
     }
 
-    // ---- capability_coverage: what NEXA can actually do right now
-    for (const auto& need : g.required_capabilities)
-      if (std::find(capabilities_.begin(), capabilities_.end(), need) == capabilities_.end()) {
-        out.unsupported_capabilities.push_back(need);
-        add("UNSUPPORTED_CAPABILITY", need, "building this needs '" + need + "', which NEXA cannot do yet", D::CapabilityCoverage, false);
-      }
+    // ---- capability_coverage: a fact about NEXA's registry, not about the answer. Since N2 a model authors no build
+    //      operation; the planning service derives typed requirements and settles this dimension from the selection.
+    //      Here it stays NOT_CHECKED. Operations a model offered anyway are recorded in g.ignored_operations.
 
     // ---- the outcomes: a dimension is FAIL if anything was found against it, PASS if it was checked and clean,
     //      NOT_CHECKED if the pass that would let it be checked has not landed.
@@ -449,13 +550,18 @@ class Validator {
     settle(D::HierarchyIntegrity, g.has(Pass::Hierarchy));
     settle(D::StructuralSelfConsistency, g.has(Pass::Outline));
     settle(D::RequestedContentCoverage, g.has(Pass::Systems) || g.has(Pass::Outline));
-    settle(D::ExternalKnowledgeCoverage, g.has(Pass::Outline) && !expect.external_components.empty());
+    // N4: a configured store that is missing is an honest failure; nothing configured stays NOT_CHECKED; a store that
+    //     answered is checked against what it stated (parts; relations only from a source fit for structure)
+    if (expect.external_source_available.has_value() && !*expect.external_source_available)
+      add("NO_KNOWLEDGE_STORE", "store", expect.external_unchecked_reason.empty() ? "the configured knowledge store is missing; nothing external checked this understanding" : expect.external_unchecked_reason, D::ExternalKnowledgeCoverage, false);
+    settle(D::ExternalKnowledgeCoverage, (expect.external_source_available.has_value() && !*expect.external_source_available)
+                                          || (g.has(Pass::Outline) && (!expect.external_components.empty() || !expect.external_relations.empty())));
     // physical_system_completeness stays NOT_CHECKED: nothing in the graph can prove the decomposition is complete
     settle(D::RelationshipConsistency, g.has(Pass::Relationships));
     // sizes are optional: once the structure is complete, "no number is out of bounds" is a true PASS even with no sizes
     settle(D::DimensionBounds, g.hasStructure());
-    settle(D::CapabilityCoverage, g.has(Pass::Relationships));
-    out.assessment.generation_status = Generation::ConceptOnly;   // nothing here builds anything
+    // capability_coverage: NOT_CHECKED until the planning service has asked the registry (see above)
+    out.assessment.generation_status = Generation::SemanticOutline;   // nothing here builds anything
     return out;
   }
 

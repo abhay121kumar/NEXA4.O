@@ -1,0 +1,8 @@
+{
+  "head" : {
+    "vars" : [ "part", "partLabel", "class", "classLabel" ]
+  },
+  "results" : {
+    "bindings" : [ ]
+  }
+}

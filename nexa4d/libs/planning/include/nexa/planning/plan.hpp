@@ -12,12 +12,14 @@ struct PlannedEntity { std::string key, name, semantic_type, parent_key; Json co
 struct PlannedRelation { std::string type, source_key, target_key; Json properties = Json::object(); };
 struct CreationPlan {
   std::string schema = "nexa.creation-plan.v1", purpose, strategy, provider_id;
+  int revision = 1;   // which build of the plan this is (N3: every entity's origin records it; a rebuild is a new revision)
   std::vector<PlannedEntity> entities;
   std::vector<PlannedRelation> relations;
   Json behaviours = Json::array(), constraints = Json::array(), timeline = Json::object();
   // How one value drives another: [{"source_key","source_path","dependent_key","dependent_path","factor","offset"}].
   // This is what makes "make it taller" move the seat and lengthen the legs in one change.
   Json dependencies = Json::array();
+  Json solver_report = Json::object();   // N6: the constraint solver's report (constraints, trade-offs, complete), when a solver ran
   std::vector<std::string> assumptions, limitations;
   std::vector<std::string> validate() const {
     std::vector<std::string> errors, keys;
@@ -45,9 +47,9 @@ struct CreationPlan {
     Json r = Json::array();
     for (const auto& x : relations)
       r.push_back({{"type", x.type}, {"source_key", x.source_key}, {"target_key", x.target_key}, {"properties", x.properties}});
-    return Json{{"schema", schema}, {"purpose", purpose}, {"strategy", strategy}, {"provider_id", provider_id},
+    return Json{{"schema", schema}, {"purpose", purpose}, {"strategy", strategy}, {"provider_id", provider_id}, {"revision", revision},
                 {"entities", e}, {"relations", r}, {"behaviours", behaviours}, {"constraints", constraints},
-                {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}};
+                {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}, {"solver_report", solver_report}};
   }
 
   static CreationPlan fromJson(const Json& j) {
@@ -56,6 +58,7 @@ struct CreationPlan {
     p.purpose = j.value("purpose", std::string{});
     p.strategy = j.value("strategy", std::string{});
     p.provider_id = j.value("provider_id", std::string{});
+    p.revision = j.value("revision", 1);
     if (j.contains("entities") && j.at("entities").is_array())
       for (const auto& x : j.at("entities"))
         p.entities.push_back({x.value("key", std::string{}), x.value("name", std::string{}),
@@ -70,6 +73,7 @@ struct CreationPlan {
     if (j.contains("constraints")) p.constraints = j.at("constraints");
     if (j.contains("dependencies")) p.dependencies = j.at("dependencies");
     if (j.contains("timeline")) p.timeline = j.at("timeline");
+    if (j.contains("solver_report")) p.solver_report = j.at("solver_report");
     if (j.contains("assumptions") && j.at("assumptions").is_array()) p.assumptions = j.at("assumptions").get<std::vector<std::string>>();
     if (j.contains("limitations") && j.at("limitations").is_array()) p.limitations = j.at("limitations").get<std::vector<std::string>>();
     return p;

@@ -1,25 +1,32 @@
-// From an understanding with roles to a recognisable coarse building, through generic construction concepts.
+// From an understanding with roles to a recognisable coarse building, through the capability path of checkpoint N1.
 //
-// The spatial planner reads roles and relations into a construction plan (levels, footprint, wall runs, hosted
-// openings, stairs, roof); the storey-envelope provider raises it; the selector chooses it over the primitive mapper
-// whenever a storey exists, and falls back otherwise. Nothing in the path knows the word "home": the fixture is a
+// The semantic planner reads the understanding into a physical system plan; the building capability's own layout step
+// (storey_planner) reads roles and relations into a construction plan (levels, footprint, wall runs, hosted openings,
+// stairs, roof); the storey-envelope provider raises it; the registry chooses it because the plan requires a storey
+// stack, and falls back to the primitive concept otherwise. Nothing in the path knows the word "home": the fixture is a
 // scripted storeyed graph, and the same code is what a school or a barn would go through.
 //
 //   argv[1]  result json
+//   argv[2]  the owner's 7B run of 2026-09-12 22:47 (fixture)
+//   argv[3]  the owner's 7B run of 2026-09-13 08:00 (fixture)
 #include <cmath>
 #include <fstream>
 #include <string>
 #include <vector>
 
 #include "../support/harness.hpp"
-#include "nexa/application/mapping/plan_from_understanding.hpp"
+#include "nexa/application/planning_service.hpp"
+#include "nexa/creation/procedural/storey_envelope.hpp"
+#include "nexa/creation/standard_providers.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/transactions/transaction_log.hpp"
 #include "nexa/world/world.hpp"
 
 using namespace nexa::knowledge;
-using namespace nexa::application::mapping;
+using nexa::application::SemanticPlanner;
+using nexa::application::WorldPlanningService;
+using nexa::creation::procedural::planConstruction;
 using nexa::foundation::Json;
 
 namespace {
@@ -88,9 +95,12 @@ int main(int argc, char** argv) {
   Expectations asked; asked.requested_head = "home"; asked.requested_subject = "small two-storey family home";
   const auto u = v.validate(storeyed(), true, asked);
   h.check("C0_the_fixture_understanding_holds", u.assessment.allPass(), u.assessment.summary());
+  SemanticPlanner planner;
+  auto registry = nexa::creation::standardRegistry();
+  WorldPlanningService service(std::make_shared<SemanticPlanner>(), registry);
 
-  // ---- the spatial planner reads roles and relations, not names
-  const auto cp = planConstruction(u);
+  // ---- the layout step reads roles and relations, not names
+  const auto cp = planConstruction(planner.plan(u));
   h.check("C1_two_storeys_ordered_by_above_with_elevations", cp.levels.size() == 2 && cp.levels[0].part_id == "ground_floor" && cp.levels[1].part_id == "first_floor"
           && cp.levels[0].elevation_m == 0.0 && std::abs(cp.levels[1].elevation_m - 2.7) < 1e-9 && std::abs(cp.levels[1].height_m - 2.5) < 1e-9);
   h.check("C1_the_footprint_comes_from_stated_sizes", std::abs(cp.footprint.x_m - 9.0) < 1e-9 && std::abs(cp.footprint.y_m - 7.0) < 1e-9 && cp.hasEnvelope());
@@ -103,29 +113,31 @@ int main(int argc, char** argv) {
   h.check("C1_what_has_no_layout_is_placed_inside_and_said", cp.placed.size() == 1 && cp.placed[0].part_id == "pipes"
           && std::any_of(cp.assumptions.begin(), cp.assumptions.end(), [](const std::string& a) { return a.find("water pipes") != std::string::npos; }));
   { PhysicalGraph g = storeyed(); g.dimensions.clear(); g.relationships.erase(g.relationships.begin());   // no sizes, no 'above'
-    const auto cp2 = planConstruction(v.validate(g, true, asked));
+    // the planner's derivation orders ground/first by their ordinals and says so; strip the ordinals to see the answer-order fallback
+    for (auto& p : g.parts) { if (p.id == "ground_floor") p.name = "kitchen storey"; if (p.id == "first_floor") p.name = "bedroom storey"; }   // no ordinal words
+    const auto cp2 = planConstruction(planner.plan(v.validate(g, true, asked)));
     bool orderSaid = false, sizeSaid = false;
     for (const auto& a : cp2.assumptions) { if (a.find("no 'above' relation ordered them") != std::string::npos) orderSaid = true; if (a.find("footprint") != std::string::npos) sizeSaid = true; }
-    h.check("C2_defaults_are_admitted_never_hidden", cp2.hasEnvelope() && std::abs(cp2.footprint.x_m - 8.0) < 1e-9 && orderSaid && sizeSaid); }
-  { // run 5 of the home: no 'above' at all and the first floor listed before the ground floor - the ordinals in the names order them
+    h.check("C2_defaults_are_admitted_never_hidden", cp2.hasEnvelope() && std::abs(cp2.footprint.x_m - 8.0) < 1e-9 && orderSaid && sizeSaid, cp2.hasEnvelope() ? std::to_string(cp2.footprint.x_m) : "no envelope"); }
+  { // run 5 of the home: no 'above' at all and the first floor listed before the ground floor - the ordinals in the names order them (a derivation)
     PhysicalGraph g = storeyed(); g.relationships.erase(g.relationships.begin());
     std::swap(g.parts[1], g.parts[2]);   // first floor now listed before ground floor
-    const auto cp3 = planConstruction(v.validate(g, true, asked));
-    bool byName = false; for (const auto& a : cp3.assumptions) if (a.find("ordinals in their names") != std::string::npos) byName = true;
-    h.check("C2_ordinal_storey_names_order_the_storeys_when_relations_do_not", cp3.levels.size() == 2 && cp3.levels[0].part_id == "ground_floor" && cp3.levels[1].part_id == "first_floor" && byName); }
-
+    const auto system = planner.plan(v.validate(g, true, asked));
+    const auto cp3 = planConstruction(system);
+    bool derived = false; for (const auto& r : system.relations) if (r.type == "above" && r.from == "first_floor" && r.to == "ground_floor" && r.provenance == "derived") derived = true;
+    h.check("C2_ordinal_storey_names_order_the_storeys_when_relations_do_not", cp3.levels.size() == 2 && cp3.levels[0].part_id == "ground_floor" && cp3.levels[1].part_id == "first_floor" && derived); }
   { // run 4 of the home (19:06): the 3B said the door is attached_to the walls and gave the foundation no role
     PhysicalGraph g = storeyed();
     for (auto& r : g.relationships) if (r.type == RelationType::OpensThrough) r.type = RelationType::AttachedTo;
     for (auto& p : g.parts) if (p.id == "foundation") p.role = PartRole::Unknown;
-    const auto cp3 = planConstruction(v.validate(g, true, asked));
+    const auto cp3 = planConstruction(planner.plan(v.validate(g, true, asked)));
     h.check("C2_an_opening_attached_to_a_structural_element_makes_it_the_wall_and_a_roleless_footing_still_counts",
             cp3.foundation_part_id == "foundation" && !cp3.walls.empty() && cp3.walls[0].part_id == "walls" && cp3.openings.size() == 5 && cp3.openings[0].wall_id.rfind("walls/", 0) == 0); }
 
   // ---- the provider raises the envelope; every entity traces to a graph part
   nexa::creation::procedural::StoreyEnvelopeProvider provider;
-  h.check("C3_the_provider_takes_a_storeyed_plan", provider.suitability(cp) == 1.0);
-  auto r = provider.build(cp);
+  h.check("C3_the_provider_declares_that_it_needs_a_storey_stack", provider.describe().needs.size() == 1 && provider.describe().needs[0] == "construction.storey-stack/v1" && provider.describe().misdeclared().empty());
+  auto r = provider.raise(cp);
   h.check("C3_the_plan_holds", r.ok && r.plan.validate().empty() && r.plan.provider_id == "storey-envelope", r.ok ? (r.plan.validate().empty() ? "" : r.plan.validate().front()) : r.detail);
   const auto& plan = r.plan;
   bool everyPart = true; for (const auto& p : u.graph.parts) if (!entity(plan, p.id)) everyPart = false;
@@ -143,21 +155,24 @@ int main(int argc, char** argv) {
   int pieces = 0, parts = 0; for (const auto& e : plan.entities) { if (e.semantic_type == "understood.piece") ++pieces; if (e.semantic_type == "understood.part") ++parts; }
   h.check("C3_pieces_are_marked_as_pieces_and_parts_as_parts", parts == 9 + 3 && pieces >= 8 + 2);   // 9 parts + 3 extra window copies; 8 runs + 2 roof slopes at least
 
-  // ---- the selector: a storeyed understanding goes to the envelope, anything else to primitives; both build
-  const auto chosen = planFromUnderstanding(u);
-  h.check("C4_the_selector_chooses_the_envelope_for_a_storeyed_understanding", chosen.provider_id == "storey-envelope" && chosen.relations.size() == 8
-          && std::any_of(chosen.assumptions.begin(), chosen.assumptions.end(), [](const std::string& a) { return a.rfind("assessment:", 0) == 0; }));
+  // ---- the registry: a storeyed understanding goes to the envelope, anything else to the primitive concept; both build
+  const auto chosen = service.plan(u);
+  h.check("C4_the_registry_chooses_the_envelope_for_a_storeyed_understanding", chosen.ok && chosen.plan.provider_id == "storey-envelope" && chosen.plan.relations.size() == 8
+          && std::any_of(chosen.plan.assumptions.begin(), chosen.plan.assumptions.end(), [](const std::string& a) { return a.rfind("assessment:", 0) == 0; })
+          && std::any_of(chosen.plan.assumptions.begin(), chosen.plan.assumptions.end(), [](const std::string& a) { return a.rfind("selection: Supported by storey-envelope", 0) == 0; }),
+          chosen.ok ? chosen.construction.reason : chosen.detail);
   { PhysicalGraph g = storeyed(); for (auto& p : g.parts) p.role = PartRole::Unknown;
     for (auto& p : g.parts) { if (p.id == "ground_floor") p.name = "lower slab"; if (p.id == "first_floor") p.name = "upper slab"; }   // no storey by role or by name
-    const auto fallback = planFromUnderstanding(v.validate(g, true, asked));
-    h.check("C4_without_a_storey_by_role_or_name_the_primitive_mapper_is_used_and_says_so", fallback.provider_id == "graph-synthesis" && fallback.validate().empty()); }
+    const auto fallback = service.plan(v.validate(g, true, asked));
+    h.check("C4_without_a_storey_by_role_or_name_the_primitive_concept_is_used_and_says_so", fallback.ok && fallback.plan.provider_id == "primitive-concept" && fallback.plan.validate().empty()
+            && fallback.construction.kind != nexa::planning::ProviderSelection::Kind::Supported, fallback.ok ? fallback.construction.reason : fallback.detail); }
   { PhysicalGraph g = storeyed(); for (auto& p : g.parts) if (p.role == PartRole::Level) p.role = PartRole::StructuralElement;   // the 7B's answer of 2026-09-13
-    const auto byName = planFromUnderstanding(v.validate(g, true, asked));
-    h.check("C4_storeys_named_ground_and_first_floor_raise_the_envelope_whatever_the_role", byName.provider_id == "storey-envelope"); }
-  h.check("C4_the_same_understanding_gives_the_same_plan", planFromUnderstanding(u).toJson() == chosen.toJson());
+    const auto byName = service.plan(v.validate(g, true, asked));
+    h.check("C4_storeys_named_ground_and_first_floor_raise_the_envelope_whatever_the_role", byName.ok && byName.plan.provider_id == "storey-envelope"); }
+  h.check("C4_the_same_understanding_gives_the_same_plan", service.plan(u).plan.toJson() == chosen.plan.toJson());
   {
     LogSink sink; nexa::creation::UserEdits none; nexa::creation::SynthesisState state;
-    nexa::creation::Synthesiser synth(chosen, sink, none);
+    nexa::creation::Synthesiser synth(chosen.plan, sink, none);
     bool allOk = true; std::string why;
     for (const auto& o : synth.runAll(state)) if (!o.ok) { allOk = false; why = std::string(nexa::creation::stageName(o.stage)) + ": " + o.detail; }
     h.check("C5_the_envelope_builds_into_an_ordinary_world", allOk, why);
@@ -168,7 +183,7 @@ int main(int argc, char** argv) {
     for (nexa::foundation::Id cur = door; cur != nexa::foundation::kNoId && w.hasEntity(cur); cur = w.entity(cur).parent) if (cur == walls) doorUnderWalls = true;
     h.check("C5_in_the_world_the_door_hangs_under_the_walls_and_the_floors_differ_in_height", door != nexa::foundation::kNoId && doorUnderWalls
             && first != nexa::foundation::kNoId && ground != nexa::foundation::kNoId && w.entity(first).local.position.z > w.entity(ground).local.position.z + 2.0);
-    h.check("C5_the_world_has_every_planned_entity", w.entities().size() == chosen.entities.size(), std::to_string(w.entities().size()) + " vs " + std::to_string(chosen.entities.size()));
+    h.check("C5_the_world_has_every_planned_entity", w.entities().size() == chosen.plan.entities.size(), std::to_string(w.entities().size()) + " vs " + std::to_string(chosen.plan.entities.size()));
   }
   // ---- the owner's own run (7B, 2026-09-12 22:47, kept unchanged as a fixture): foundation by name, roof by name,
   //      no wall part (the walls belong to the storeys), joists as members under a storey, siding on the walls,
@@ -177,7 +192,7 @@ int main(int argc, char** argv) {
     std::ifstream in(argv[2]); Json j = Json::parse(in); PhysicalGraph g; auto rd = fromJson(j, g);
     Expectations home; home.requested_head = "home"; home.requested_subject = "small two-storey family home";
     const auto uo = v.validate(g, true, home);
-    const auto cpo = planConstruction(uo);
+    const auto cpo = planConstruction(planner.plan(uo));
     auto hostOf = [&](const std::vector<nexa::planning::Attached>& v2, const std::string& id) -> std::string { for (const auto& a : v2) if (a.part_id == id) return a.host_kind + ":" + a.host; return "-"; };
     h.check("C6_the_owners_run_reads_as_a_building", rd.ok && cpo.hasEnvelope() && cpo.levels.size() == 2 && cpo.levels[0].part_id == "ground_floor" && cpo.foundation_part_id == "foundation_2"
             && cpo.roof && cpo.roof->part_id == "roof_trusses" && !cpo.walls.empty() && cpo.walls[0].part_id == "ground_floor"
@@ -185,27 +200,34 @@ int main(int argc, char** argv) {
             && hostOf(cpo.layers, "flooring") == "level:first_floor" && cpo.placed.empty(),
             "foundation=" + cpo.foundation_part_id + " roof=" + (cpo.roof ? cpo.roof->part_id : std::string("-")) + " walls=" + (cpo.walls.empty() ? std::string("-") : cpo.walls[0].part_id)
             + " joists=" + hostOf(cpo.members, "floor_joists") + " siding=" + hostOf(cpo.layers, "siding") + " flooring=" + hostOf(cpo.layers, "flooring") + " placed=" + std::to_string(cpo.placed.size()));
-    auto ro = provider.build(cpo);
+    auto ro = provider.raise(cpo);
     bool assumedDoor = false, roofSlopes = false; for (const auto& e : ro.plan.entities) { if (e.name == "assumed door (assumed)") assumedDoor = true; if (e.key == "roof_trusses/east slope") roofSlopes = true; }
     h.check("C6_the_envelope_gets_an_assumed_door_and_the_named_roof_gets_slopes", ro.ok && ro.plan.validate().empty() && assumedDoor && roofSlopes, ro.ok ? (ro.plan.validate().empty() ? std::string() : ro.plan.validate().front()) : ro.detail);
+    const auto through = service.plan(uo);
+    h.check("C6_through_the_registry_the_owners_run_is_supported_by_the_envelope", through.ok && through.plan.provider_id == "storey-envelope", through.ok ? through.construction.reason : through.detail);
   }
 
   // ---- the owner's run of 2026-09-13 08:00 (7B): both floors came back as structural elements; by their names they
-  //      are storeys, so the envelope is raised; roof deck by name; shingles on it; siding on the walls
+  //      are storeys (a derivation with provenance), so the envelope is raised; roof deck by name; shingles on it; siding on the walls
   if (argc > 3) {
     std::ifstream in(argv[3]); Json j = Json::parse(in); PhysicalGraph g; auto rd = fromJson(j, g);
     Expectations home; home.requested_head = "home"; home.requested_subject = "small two-storey family home";
-    const auto cpo = planConstruction(v.validate(g, true, home));
+    const auto system = planner.plan(v.validate(g, true, home));
+    const auto cpo = planConstruction(system);
     auto hostOf = [&](const std::vector<nexa::planning::Attached>& v2, const std::string& id) -> std::string { for (const auto& a : v2) if (a.part_id == id) return a.host_kind + ":" + a.host; return "-"; };
+    bool saidByName = false; for (const auto& s : system.uncertainty) if (s.find("treated as a storey by its name") != std::string::npos) saidByName = true;
     h.check("C7_storeys_named_as_storeys_raise_the_envelope_even_when_the_model_called_them_structure", rd.ok && cpo.hasEnvelope() && cpo.levels.size() == 2
             && cpo.levels[0].part_id == "ground_floor" && cpo.foundation_part_id == "foundation_2" && cpo.roof && cpo.roof->part_id == "roof_deck"
-            && hostOf(cpo.layers, "shingles") == "roof:roof_deck" && hostOf(cpo.layers, "siding") == "walls:" && hostOf(cpo.members, "floor_joists").rfind("level:", 0) == 0,
+            && hostOf(cpo.layers, "shingles") == "roof:roof_deck" && hostOf(cpo.layers, "siding") == "walls:" && hostOf(cpo.members, "floor_joists").rfind("level:", 0) == 0 && saidByName,
             "levels=" + std::to_string(cpo.levels.size()) + " foundation=" + cpo.foundation_part_id + " roof=" + (cpo.roof ? cpo.roof->part_id : std::string("-")) + " shingles=" + hostOf(cpo.layers, "shingles") + " joists=" + hostOf(cpo.members, "floor_joists"));
   }
 
-  // ---- control: nothing storeyed, no envelope
+  // ---- control: nothing storeyed, no envelope, and the registry never considers the envelope for it
   { PhysicalGraph g; g.subject = "engine"; g.requested_subject = "engine"; PhysicalPart p; p.id = "piston"; p.name = "piston"; p.role = PartRole::Mechanism; g.parts.push_back(p); g.completed = {Pass::Systems, Pass::Outline};
-    const auto none = planConstruction(v.validate(g, true, {}));
-    h.control("F_an_engine_has_no_storey_and_gets_no_envelope", !none.hasEnvelope() && provider.suitability(none) == 0.0 && !none.limitations.empty()); }
+    const auto system = planner.plan(v.validate(g, true, {}));
+    const auto none = planConstruction(system);
+    const auto sel = registry->selectConstruction(system);
+    h.control("F_an_engine_has_no_storey_and_gets_no_envelope", !none.hasEnvelope() && !none.limitations.empty() && sel.provider_id != "storey-envelope"
+              && std::any_of(sel.considered.begin(), sel.considered.end(), [](const std::string& c) { return c.find("storey-envelope: not considered") != std::string::npos; })); }
   return h.finish(result);
 }

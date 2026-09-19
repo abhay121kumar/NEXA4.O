@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa/physical-relationships/v2",
+  "title": "Physical relationships (pass B2)",
+  "description": "How the outline's parts are held together and what acts on what. Version 2 (checkpoint N2) removed the model-authored list of build operations: what NEXA needs in order to build a thing is derived from the structure by NEXA's planner, never authored by a model. Endpoints are enumerated part ids (NEXA fills $defs.partId at run time), so a relationship cannot name a system, the thing itself, or a part that does not exist. At least one relationship, because a set of parts with nothing said about how they connect is a list, not a system; at most forty, so the answer fits a small model's room. Direction matters: 'piston slides_in cylinder', 'connecting_rod rotates_about crankshaft'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationships"
+  ],
+  "properties": {
+    "relationships": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "type",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/partId"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "attached_to",
+              "contains",
+              "supports",
+              "rotates_about",
+              "slides_in",
+              "drives",
+              "seals_against",
+              "conducts_to",
+              "adjacent_to",
+              "above",
+              "below",
+              "intersects",
+              "aligned_with",
+              "opens_through",
+              "connects",
+              "supplies"
+            ]
+          },
+          "to": {
+            "$ref": "#/$defs/partId"
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "x",
+              "y",
+              "z",
+              "none"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "partId": {
+      "type": "string",
+      "enum": [
+        "<part id>"
+      ]
+    }
+  }
+}

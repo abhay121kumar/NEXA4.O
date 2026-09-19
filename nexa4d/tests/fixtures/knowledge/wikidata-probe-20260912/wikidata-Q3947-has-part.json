@@ -1,0 +1,98 @@
+{
+  "head" : {
+    "vars" : [ "part", "partLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35473"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "window"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36794"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "door"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42948"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "wall"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83180"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "roof"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q180516"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "room"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217164"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "floor"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234852"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "basement"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244490"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "attic"
+      }
+    }, {
+      "part" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10858057"
+      },
+      "partLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "majlis"
+      }
+    } ]
+  }
+}

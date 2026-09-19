@@ -13,13 +13,22 @@ coarse envelope cannot pass on names alone. Criteria, each PASS/FAIL with a reas
                                     when the understanding names one; otherwise NOT_APPLICABLE
   nothing_is_flat                   the world's height span is at least two metres and the plan span at least two metres
   constructed_not_placeholder       pieces exist (understood.piece), i.e. the envelope path built it - reported, not required
+  every_entity_has_an_origin        v3 worlds (N3): every entity carries an origin component; NOT_APPLICABLE on a v2 world
+  every_piece_and_assumption_names_a_semantic_part   v3: a generated piece, assumption or default names a semantic entity that exists
+  assumptions_are_distinguishable_by_origin_not_by_name   v3: what is assumed carries origin provider_assumption with an assumption id
   a_second_sentence_can_change_it   optional: pass --modified <world.json> to check exactly one geometry component differs
+
+Versioned: v2-2026-09-13 (checkpoint N3) added the three origin criteria; earlier criteria are unchanged.
 
     python tools/validation/evaluate-world.py <understanding.json> <world.json> [--modified <world2.json>] [--out result.json]
 """
 
 import argparse, json, sys
 from pathlib import Path
+
+EVALUATOR_VERSION = "v2-2026-09-13"
+SEMANTIC_ORIGIN_KINDS = {"user_stated", "retrieved_claim", "model_hypothesis", "validated_derivation"}
+REALISING_ORIGIN_KINDS = {"generated_piece", "provider_assumption", "provider_default"}
 
 
 def typed(v):
@@ -147,6 +156,23 @@ def evaluate(understanding, world, modified=None):
     crit("nothing_is_flat", span_z >= 2.0 and span_xy >= 2.0, f"height span {span_z:.1f} m, plan span {span_xy:.1f} m")
     crit("constructed_not_placeholder", None, f"{len(W.pieces())} construction pieces, {len(W.parts())} part entities (reported, not required)")
 
+    # ---- origins (N3): only a v3 world records them
+    if world.get("format") == "nexa-world-v3":
+        origins = {c.get("owner"): {k: typed(v) for k, v in c.get("props", {}).items()} for c in W.components if c.get("type") == "origin"}
+        without = [e for e in W.entities if e not in origins]
+        crit("every_entity_has_an_origin", not without, ("entities without an origin: " + ", ".join(str(e) for e in without)) if without else f"all {len(W.entities)} entities carry an origin")
+        semantic_ids = {o.get("semantic_entity_id") for o in origins.values() if o.get("origin_kind") in SEMANTIC_ORIGIN_KINDS}
+        dangling = [eid for eid, o in origins.items() if o.get("origin_kind") in REALISING_ORIGIN_KINDS and o.get("semantic_entity_id") not in semantic_ids]
+        crit("every_piece_and_assumption_names_a_semantic_part", not dangling, ("dangling: " + ", ".join(W.entities[e]["name"] for e in dangling if e in W.entities)) if dangling else "every generated piece and assumption points at a semantic part that exists")
+        assumed_by_name = [e for e in W.entities.values() if "(assumed)" in e.get("name", "")]
+        unmarked = [e["name"] for e in assumed_by_name if origins.get(e["id"], {}).get("origin_kind") != "provider_assumption" or not origins.get(e["id"], {}).get("assumption_id")]
+        no_id = [eid for eid, o in origins.items() if o.get("origin_kind") == "provider_assumption" and not o.get("assumption_id")]
+        n_assumed = sum(1 for o in origins.values() if o.get("origin_kind") == "provider_assumption")
+        crit("assumptions_are_distinguishable_by_origin_not_by_name", not unmarked and not no_id, f"{n_assumed} assumed entities carry provider_assumption with an assumption id" if not unmarked and not no_id else f"named assumed but not marked: {unmarked}; assumptions without an id: {no_id}")
+    else:
+        for name in ("every_entity_has_an_origin", "every_piece_and_assumption_names_a_semantic_part", "assumptions_are_distinguishable_by_origin_not_by_name"):
+            crit(name, None, f"world format {world.get('format')}: origins are recorded from nexa-world-v3 on")
+
     if modified is not None:
         M = WorldView(modified)
         def geom_map(V): return {c["owner"]: json.dumps({k: typed(v) for k, v in c.get("props", {}).items()}, sort_keys=True) for c in V.components if c.get("type") == "geometry"}
@@ -166,7 +192,7 @@ def main():
     for c in crits: print(f"{'PASS' if c['pass'] else 'N/A ' if c['pass'] is None else 'FAIL'} {c['name']}: {c['detail']}")
     applicable = [c for c in crits if c["pass"] is not None]
     print(f"{sum(1 for c in applicable if c['pass'])}/{len(applicable)} applicable criteria pass")
-    if a.out: Path(a.out).write_text(json.dumps({"understanding": a.understanding, "world": a.world, "criteria": crits}, indent=1), encoding="utf-8")
+    if a.out: Path(a.out).write_text(json.dumps({"evaluator_version": EVALUATOR_VERSION, "understanding": a.understanding, "world": a.world, "criteria": crits}, indent=1), encoding="utf-8")
     return 0 if all(c["pass"] for c in applicable) else 1
 
 

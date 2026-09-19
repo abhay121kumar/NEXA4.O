@@ -1,0 +1,153 @@
+{
+ "schema": "nexa.local-model-bench.v2",
+ "written_utc": "2026-09-13T09:10:20Z",
+ "path": "nexa understand -> NexaApplication (outline v2, structure, behaviour, field-level repair) -> evaluate-outcome",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "prompts": "tests\\prompts\\CATEGORY-LADDER-FROZEN-v2.json",
+ "models": [
+  {
+   "model": "3b",
+   "weights": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "licence": "Qwen Research (non-commercial)",
+   "load_seconds": 3.8,
+   "cases": [
+    {
+     "id": "home",
+     "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+     "wall_seconds": 274.3,
+     "cli_exit": 0,
+     "log": "builds\\logs\\bench-3b-home.log",
+     "transcript": "builds\\bench\\transcripts\\3b-home",
+     "transcript_calls": 7,
+     "understanding": "builds\\bench\\3b-home.json",
+     "subject": "small two-storey family home",
+     "requested_subject": "small two-storey family home",
+     "systems": 3,
+     "parts": 13,
+     "part_names": [
+      "foundation",
+      "walls",
+      "roof",
+      "windows",
+      "doors",
+      "plumbing fixtures",
+      "pipes",
+      "fixtures",
+      "electrical outlets",
+      "wiring",
+      "light fixtures",
+      "first floor",
+      "ground floor"
+     ],
+     "parented_parts": 10,
+     "relationships": 9,
+     "behaviours": 0,
+     "cycle_stages": 0,
+     "dimensions": 12,
+     "assessment": {
+      "capability_coverage": "NOT_CHECKED",
+      "degraded": false,
+      "dimension_bounds": "PASS",
+      "external_knowledge_coverage": "NOT_CHECKED",
+      "generation_status": "CONCEPT_ONLY",
+      "hierarchy_integrity": "PASS",
+      "physical_system_completeness": "NOT_CHECKED",
+      "reference_integrity": "PASS",
+      "relationship_consistency": "PASS",
+      "requested_content_coverage": "PASS",
+      "schema_integrity": "PASS",
+      "structural_self_consistency": "PASS"
+     },
+     "removed_information": [],
+     "repair_attempts": 2,
+     "field_repairs": 2,
+     "section_reasks": 0,
+     "seconds_to_first_response": 9.317304,
+     "seconds_to_outline": 47.250502,
+     "seconds_total": 274.281715,
+     "tokens_total": 2263,
+     "criteria": [
+      {
+       "name": "subject_names_the_requested_thing",
+       "pass": true,
+       "detail": "subject 'small two-storey family home' vs head 'home'"
+      },
+      {
+       "name": "essential_parts_present",
+       "pass": false,
+       "detail": "missing: staircase|stairs|stair"
+      },
+      {
+       "name": "distinct_ground_and_first",
+       "pass": true,
+       "detail": "ground floor -> ground_floor, first floor -> first_floor"
+      },
+      {
+       "name": "no_system_is_listed_as_a_part",
+       "pass": true,
+       "detail": "none"
+      },
+      {
+       "name": "relation_first_above_ground",
+       "pass": true,
+       "detail": "present"
+      },
+      {
+       "name": "relation_door_opens_through_wall",
+       "pass": true,
+       "detail": "present"
+      },
+      {
+       "name": "relation_window_opens_through_wall",
+       "pass": true,
+       "detail": "present"
+      },
+      {
+       "name": "load_path_first_reaches_foundation",
+       "pass": false,
+       "detail": "supports chain from first_floor visits ['first_floor']; footing ['foundation']"
+      },
+      {
+       "name": "connects_staircase_ground_first",
+       "pass": false,
+       "detail": "missing between ['ground_floor', 'first_floor']"
+      },
+      {
+       "name": "some_part_is_mounted_on_another",
+       "pass": true,
+       "detail": "parented: ['foundation', 'walls', 'roof', 'windows', 'plumbing_fixtures', 'pipes', 'fixtures', 'electrical_outlets', 'wiring', 'light_fixtures']"
+      },
+      {
+       "name": "unsupported_construction_stays_unsupported",
+       "pass": true,
+       "detail": "model-authored operations: []; untyped requirement ids: []; selection left unsupported: []; declared: []"
+      },
+      {
+       "name": "every_pass_landed",
+       "pass": true,
+       "detail": "completed: ['dimensions', 'hierarchy', 'outline', 'relationships', 'systems']; needed: ['hierarchy', 'outline', 'relationships']"
+      },
+      {
+       "name": "semantic_dimensions_pass_without_degradation",
+       "pass": true,
+       "detail": "all 7 PASS; informational: external_knowledge_coverage=NOT_CHECKED, physical_system_completeness=NOT_CHECKED, capability_coverage=NOT_CHECKED"
+      },
+      {
+       "name": "outline_within_target",
+       "pass": false,
+       "detail": "47 s against 30 s"
+      }
+     ],
+     "criteria_passed": 10,
+     "criteria_total": 14,
+     "failing": [
+      "essential_parts_present",
+      "load_path_first_reaches_foundation",
+      "connects_staircase_ground_first",
+      "outline_within_target"
+     ]
+    }
+   ]
+  }
+ ]
+}

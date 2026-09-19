@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nexa/physical-dimensions/v2",
+  "title": "Physical dimensions, materials, shapes, roles and material behaviour (pass B3)",
+  "description": "What the model can suggest about the parts' sizes, materials, nearest primitive shapes, roles, how each material behaves and the precision the thing needs, and what it could not decide. Version 2 (checkpoint N2): material behaviour and precision are semantic needs from which NEXA derives what it must be able to build; the model never names build operations. Asked last, after structure and motion, because a person can look at a hierarchy without sizes but not at sizes without a hierarchy. Every part id is enumerated (NEXA fills $defs.partId at run time). Sizes carry provenance, and a model may only ever say 'estimated' or 'unknown' - it has measured nothing. Bounded so the answer fits a small model's room.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dimensions",
+    "materials",
+    "shapes",
+    "roles",
+    "material_behaviours",
+    "precision",
+    "uncertainties"
+  ],
+  "properties": {
+    "dimensions": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "The sizes that fix the thing's proportions, in SI units, each labelled as an estimate.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "measure",
+          "value",
+          "unit",
+          "provenance"
+        ],
+        "properties": {
+          "part": {
+            "$ref": "#/$defs/partId"
+          },
+          "measure": {
+            "type": "string",
+            "enum": [
+              "length",
+              "width",
+              "height",
+              "diameter",
+              "radius",
+              "thickness",
+              "bore",
+              "stroke",
+              "pitch",
+              "mass",
+              "angle"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "deg",
+              "rad",
+              "kg",
+              "g"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "estimated",
+              "unknown"
+            ],
+            "description": "A model has measured nothing, so these are the only two values it may use."
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "material"
+        ],
+        "properties": {
+          "part": {
+            "$ref": "#/$defs/partId"
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "shapes": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "The nearest primitive for each part, for the day geometry is built from this.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "shape"
+        ],
+        "properties": {
+          "part": {
+            "$ref": "#/$defs/partId"
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "box",
+              "cylinder",
+              "sphere",
+              "cone",
+              "torus",
+              "disc",
+              "tube",
+              "plate",
+              "rod",
+              "profile",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What kind of thing each part is in the construction of the whole: structural_element (a part that carries load or encloses: a chassis rail, a hull plate, a mast), space (a volume people or things occupy: a cabin, a hold), level (one of the stacked heights of a thing: a deck), surface (a finish or covering on another part: paint, cladding), opening (an aperture cut into another part: a hatch, a porthole), circulation (a part people use to move between levels: a ladder, a gangway, a ramp), equipment (fixtures, appliances, pipes, wiring), mechanism (a part that moves or drives), anatomical_structure, or unknown. One entry per part id (NEXA fills the keys at run time), so no part is left without a role; 'unknown' is the honest answer when the model cannot say.",
+      "required": [
+        "<part id>"
+      ],
+      "properties": {
+        "<part id>": {
+          "$ref": "#/$defs/role"
+        }
+      }
+    },
+    "material_behaviours": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How each part's material behaves: rigid (concrete, steel, timber, glass), flexible (a hose, a spring, a cable), soft_tissue (muscle, skin, an organ), fluid (water, oil, air in a duct), granular (soil, gravel, sand), or unknown. One entry per part id (NEXA fills the keys at run time).",
+      "required": [
+        "<part id>"
+      ],
+      "properties": {
+        "<part id>": {
+          "$ref": "#/$defs/material_behaviour"
+        }
+      }
+    },
+    "precision": {
+      "type": "string",
+      "enum": [
+        "coarse",
+        "fitted",
+        "machined",
+        "unknown"
+      ],
+      "description": "The precision the thing as a whole needs to work: coarse (a large structure, a park), fitted (furniture, a bicycle frame), machined (an engine, a gearbox, an instrument), or unknown."
+    },
+    "uncertainties": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "What the model could not decide about how the thing is put together. An empty list is the honest answer when nothing is in doubt.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    }
+  },
+  "$defs": {
+    "partId": {
+      "type": "string",
+      "enum": [
+        "<part id>"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "structural_element",
+        "space",
+        "level",
+        "surface",
+        "opening",
+        "circulation",
+        "equipment",
+        "mechanism",
+        "anatomical_structure",
+        "unknown"
+      ]
+    },
+    "material_behaviour": {
+      "type": "string",
+      "enum": [
+        "rigid",
+        "flexible",
+        "soft_tissue",
+        "fluid",
+        "granular",
+        "unknown"
+      ]
+    }
+  }
+}

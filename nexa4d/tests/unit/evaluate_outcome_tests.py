@@ -140,6 +140,42 @@ class EvaluatorRegression(unittest.TestCase):
         g = good_engine(); g["unsupported_capabilities"] = []
         self.assertIn("unsupported_construction_stays_unsupported", failing(g))
 
+    # ---- v2 (checkpoint N2): the model authors no operation; requirements are NEXA's, typed, and the selection's leftovers are declared
+    def good_engine_v2(self):
+        g = good_engine()
+        g.pop("required_capabilities"); g.pop("unsupported_capabilities")
+        g["capability_requirements"] = [{"id": "concept.part-entity/v1", "because": "7 parts", "hard": True, "for": "construction"},
+                                        {"id": "assembly.kinematic-joint/v1", "because": "piston slides_in cylinder", "hard": True, "for": "construction"}]
+        g["capability_selection"] = {"construction": {"kind": "Partial", "provider_id": "primitive-concept", "missing_requirements": ["assembly.kinematic-joint/v1"]},
+                                     "behaviour": {"kind": "Supported", "missing_requirements": []}}
+        g["unsupported_requirements"] = ["assembly.kinematic-joint/v1"]
+        g["assessment"] = dict(ALL_PASS, capability_coverage="FAIL")
+        return g
+
+    def test_v2_a_derived_typed_selection_passes(self):
+        self.assertNotIn("unsupported_construction_stays_unsupported", failing(self.good_engine_v2()))
+
+    def test_v2_a_model_authored_operation_that_leaked_fails(self):
+        g = self.good_engine_v2(); g["required_capabilities"] = ["gear_teeth"]
+        self.assertIn("unsupported_construction_stays_unsupported", failing(g))
+
+    def test_v2_an_untyped_requirement_id_fails(self):
+        g = self.good_engine_v2(); g["capability_requirements"].append({"id": "thread", "because": "", "hard": True, "for": "construction"})
+        self.assertIn("unsupported_construction_stays_unsupported", failing(g))
+
+    def test_v2_a_selection_leftover_not_declared_fails(self):
+        g = self.good_engine_v2(); g["unsupported_requirements"] = []
+        self.assertIn("unsupported_construction_stays_unsupported", failing(g))
+
+    def test_v2_an_understanding_not_yet_planned_passes_on_its_requirements_alone(self):
+        g = self.good_engine_v2(); g.pop("capability_selection"); g["unsupported_requirements"] = []
+        self.assertNotIn("unsupported_construction_stays_unsupported", failing(g))
+
+    def test_v2_old_files_keep_the_v1_rule(self):
+        g = good_engine()   # pre-N2 shape: model-authored list, declared unsupported
+        self.assertNotIn("unsupported_construction_stays_unsupported", failing(g))
+        self.assertTrue(ev.EVALUATOR_VERSION.startswith("v2"))
+
     def test_latency_over_target_fails(self):
         g = good_engine(); g["seconds_to_outline"] = 45.0
         self.assertIn("outline_within_target", failing(g))

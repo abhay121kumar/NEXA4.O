@@ -43,8 +43,8 @@ struct WorldSnapshot {
 
 class World {
  public:
-  static constexpr const char* kFormat = "nexa-world-v2";
-  static constexpr std::uint32_t kSchemaVersion = 2;
+  static constexpr const char* kFormat = "nexa-world-v3";   // v3 (N3): every entity carries an origin component
+  static constexpr std::uint32_t kSchemaVersion = 3;
   struct Meta { std::uint64_t transaction_number = 0; };
 
   explicit World(std::string name = "world") : name_(std::move(name)) {}

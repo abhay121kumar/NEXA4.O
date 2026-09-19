@@ -29,6 +29,7 @@ class ComponentSchemaRegistry {
       x.add({"geometry", 1, {{"primitive", "string"}}});   // dimensions are quantities; offset*, ref optional
       x.add({"material", 1, {{"name", "string"}}});
       x.add({"asset_ref", 1, {{"uri", "string"}}});
+      x.add({"origin", 1, {{"origin_kind", "string"}}});   // N3: where the entity came from (see origin.hpp)
       return x;
     }();
     return r;

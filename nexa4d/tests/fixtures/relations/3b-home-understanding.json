@@ -1,0 +1,494 @@
+{
+ "assessment": {
+  "capability_coverage": "NOT_CHECKED",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "CONCEPT_ONLY",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "NOT_CHECKED",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "PASS",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "PASS"
+ },
+ "behaviours": [],
+ "capability_requirements": [
+  {
+   "because": "13 understood parts must each become an entity",
+   "for": "construction",
+   "hard": true,
+   "id": "concept.part-entity/v1"
+  },
+  {
+   "because": "parts are mounted in or on other parts or grouped in systems",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.hierarchy/v1"
+  },
+  {
+   "because": "parts with the role level: first_floor, ground_floor",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.storey-stack/v1"
+  },
+  {
+   "because": "parts with the role opening: windows, doors",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.host-opening/v1"
+  },
+  {
+   "because": "structural elements that host openings or carry a storey: walls",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.wall-run/v1"
+  },
+  {
+   "because": "parts with the role surface: roof",
+   "for": "construction",
+   "hard": false,
+   "id": "assembly.attached-layer/v1"
+  },
+  {
+   "because": "windows slides_in walls, roof slides_in walls",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.kinematic-joint/v1"
+  },
+  {
+   "because": "9 relations place parts against one another",
+   "for": "construction",
+   "hard": false,
+   "id": "assembly.relation-adjustment/v1"
+  }
+ ],
+ "capability_selection": {},
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "derived_relations": 3,
+ "diagnostics": [],
+ "dimensions": [
+  {
+   "measure": "diameter",
+   "part": "windows",
+   "provenance": "estimated",
+   "si": 0.5,
+   "unit": "m",
+   "value": 0.5
+  },
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 2.5,
+   "unit": "m",
+   "value": 2.5
+  },
+  {
+   "measure": "length",
+   "part": "windows",
+   "provenance": "estimated",
+   "si": 1.2,
+   "unit": "m",
+   "value": 1.2
+  },
+  {
+   "measure": "length",
+   "part": "doors",
+   "provenance": "estimated",
+   "si": 0.8,
+   "unit": "m",
+   "value": 0.8
+  },
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 3.0,
+   "unit": "m",
+   "value": 3.0
+  },
+  {
+   "measure": "length",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 4.5,
+   "unit": "m",
+   "value": 4.5
+  },
+  {
+   "measure": "length",
+   "part": "windows",
+   "provenance": "estimated",
+   "si": 0.6,
+   "unit": "m",
+   "value": 0.6
+  },
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 2.0,
+   "unit": "m",
+   "value": 2.0
+  },
+  {
+   "measure": "length",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 3.5,
+   "unit": "m",
+   "value": 3.5
+  },
+  {
+   "measure": "length",
+   "part": "windows",
+   "provenance": "estimated",
+   "si": 0.7,
+   "unit": "m",
+   "value": 0.7
+  },
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 2.2,
+   "unit": "m",
+   "value": 2.2
+  },
+  {
+   "measure": "length",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 4.0,
+   "unit": "m",
+   "value": 4.0
+  }
+ ],
+ "field_repairs": 2,
+ "ignored_operations": [],
+ "knowledge_claims": 0,
+ "knowledge_source": "none",
+ "model_identity": {
+  "licence": "Qwen Research (non-commercial)",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 2104932768,
+  "weights_file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:ff6f624bf32dc91f"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Asking again for subject: 1 problem (attempt 1 of 2)",
+  "small two-storey family home: 3 systems",
+  "Asking again for parts: 2 problems (attempt 1 of 2)",
+  "13 parts in 3 systems",
+  "Working out how the parts nest",
+  "Working out how the parts connect",
+  "10 parts mounted on others, 8 connections",
+  "Estimating sizes and materials",
+  "12 estimated sizes",
+  "3 relations derived from the parts' roles and names",
+  "Assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage NOT_CHECKED, generation CONCEPT_ONLY"
+ ],
+ "original_diagnostics": [],
+ "parts": [
+  {
+   "count": 1,
+   "id": "foundation",
+   "material": "concrete",
+   "material_behaviour": "unknown",
+   "name": "foundation",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "unknown",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "walls",
+   "material": "wood",
+   "material_behaviour": "unknown",
+   "name": "walls",
+   "parent": "ground_floor",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "unknown",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "roof",
+   "material": "steel",
+   "material_behaviour": "unknown",
+   "name": "roof",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "unknown",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "windows",
+   "material": "glass",
+   "material_behaviour": "unknown",
+   "name": "windows",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "opening",
+   "shape": "unknown",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "doors",
+   "material": "steel",
+   "material_behaviour": "rigid",
+   "name": "doors",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "opening",
+   "shape": "unknown",
+   "source": "",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "plumbing_fixtures",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "plumbing fixtures",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "plumbing"
+  },
+  {
+   "count": 1,
+   "id": "pipes",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "pipes",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "plumbing"
+  },
+  {
+   "count": 1,
+   "id": "fixtures",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "fixtures",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "plumbing"
+  },
+  {
+   "count": 1,
+   "id": "electrical_outlets",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "electrical outlets",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "electrical"
+  },
+  {
+   "count": 1,
+   "id": "wiring",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "wiring",
+   "parent": "electrical_outlets",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "electrical"
+  },
+  {
+   "count": 1,
+   "id": "light_fixtures",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "light fixtures",
+   "parent": "first_floor",
+   "provenance": "model_inferred",
+   "role": "unknown",
+   "shape": "unknown",
+   "source": "",
+   "system": "electrical"
+  },
+  {
+   "count": 1,
+   "id": "first_floor",
+   "material": "concrete",
+   "material_behaviour": "unknown",
+   "name": "first floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "source": "the request",
+   "system": "structural"
+  },
+  {
+   "count": 1,
+   "id": "ground_floor",
+   "material": "concrete",
+   "material_behaviour": "unknown",
+   "name": "ground floor",
+   "parent": "",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "source": "the request",
+   "system": "structural"
+  }
+ ],
+ "precision": "unknown",
+ "purpose": "",
+ "relationships": [
+  {
+   "axis": "none",
+   "from": "foundation",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "walls",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof",
+   "type": "attached_to"
+  },
+  {
+   "axis": "none",
+   "from": "windows",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: an opening attached to a structural element passes through it",
+   "to": "walls",
+   "type": "opens_through"
+  },
+  {
+   "axis": "none",
+   "from": "doors",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: an opening attached to a structural element passes through it",
+   "to": "walls",
+   "type": "opens_through"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "ground_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "windows",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "slides_in"
+  },
+  {
+   "axis": "none",
+   "from": "roof",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "slides_in"
+  },
+  {
+   "axis": "z",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: storeys named with ordinals stand in that order",
+   "to": "ground_floor",
+   "type": "above"
+  }
+ ],
+ "removed_information": [],
+ "repair_attempts": 2,
+ "requested_subject": "small two-storey family home",
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 9.317304,
+ "seconds_to_outline": 47.250502,
+ "seconds_total": 274.281715,
+ "section_reasks": 0,
+ "source_prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+ "states": [],
+ "subject": "small two-storey family home",
+ "systems": [
+  {
+   "id": "structural",
+   "name": "Structural",
+   "purpose": ""
+  },
+  {
+   "id": "plumbing",
+   "name": "Plumbing",
+   "purpose": ""
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 2263,
+ "uncertainties": [
+  "material_behaviours",
+  "materials",
+  "shapes"
+ ],
+ "unsupported_requirements": []
+}

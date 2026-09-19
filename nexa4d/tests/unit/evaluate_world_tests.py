@@ -35,13 +35,24 @@ def geom(cid, owner, x, y, z):
     return {"id": cid, "owner": owner, "type": "geometry", "props": {"primitive": {"t": "string", "v": "box"}, "x": {"t": "double", "v": x}, "y": {"t": "double", "v": y}, "z": {"t": "double", "v": z}}}
 
 
+def origin(cid, owner, kind, semantic, assumption=""):
+    s = lambda v: {"t": "string", "v": v}
+    return {"id": cid, "owner": owner, "type": "origin", "props": {"origin_id": s(f"storey-envelope/{semantic}/{owner}"), "origin_kind": s(kind), "semantic_entity_id": s(semantic),
+            "provider_id": s("storey-envelope"), "provider_version": s("2"), "assumption_id": s(assumption), "confidence": {"t": "double", "v": 0.5}, "generation_revision": {"t": "int", "v": 1}}}
+
+
 def good_world():
     ents = [ent(1, "two-storey home", "understood.two_storey_home", None, 2.6), ent(2, "foundation", "understood.part", 1, -3.0),
             ent(3, "ground floor", "understood.part", 1, -2.7), ent(4, "first floor", "understood.part", 1, 0.0),
             ent(5, "external walls", "understood.part", 1, 0.0), ent(6, "south wall, storey 1", "understood.piece", 5, -1.25),
-            ent(7, "front door", "understood.part", 6, -0.3), ent(8, "roof", "understood.part", 1, 2.6), ent(9, "east slope of the roof", "understood.piece", 8, 0.8)]
-    comps = [geom(10, 2, 8.4, 6.4, 0.3), geom(11, 3, 8, 6, 0.25), geom(12, 4, 8, 6, 0.25), geom(13, 6, 8, 0.25, 2.7), geom(14, 7, 0.85, 0.08, 2.05), geom(15, 9, 4.6, 6.6, 0.2)]
-    return {"entities": ents, "components": comps}
+            ent(7, "front door", "understood.part", 6, -0.3), ent(8, "roof", "understood.part", 1, 2.6), ent(9, "east slope of the roof", "understood.piece", 8, 0.8),
+            ent(16, "assumed window (assumed)", "understood.piece", 6, 0.2)]
+    comps = [geom(10, 2, 8.4, 6.4, 0.3), geom(11, 3, 8, 6, 0.25), geom(12, 4, 8, 6, 0.25), geom(13, 6, 8, 0.25, 2.7), geom(14, 7, 0.85, 0.08, 2.05), geom(15, 9, 4.6, 6.6, 0.2),
+             origin(20, 1, "user_stated", "root"), origin(21, 2, "model_hypothesis", "foundation"), origin(22, 3, "model_hypothesis", "ground_floor"),
+             origin(23, 4, "model_hypothesis", "first_floor"), origin(24, 5, "model_hypothesis", "walls"), origin(25, 6, "generated_piece", "walls"),
+             origin(26, 7, "model_hypothesis", "front_door"), origin(27, 8, "model_hypothesis", "roof"), origin(28, 9, "generated_piece", "roof"),
+             origin(29, 16, "provider_assumption", "walls", "assumed-openings")]
+    return {"format": "nexa-world-v3", "entities": ents, "components": comps}
 
 
 def by_name(crits):
@@ -51,18 +62,47 @@ def by_name(crits):
 class WorldEvaluatorTests(unittest.TestCase):
     def test_a_well_built_world_passes_every_applicable_criterion(self):
         got = by_name(ev.evaluate(UNDERSTANDING, good_world()))
-        for name in ("every_part_has_an_entity", "every_entity_traces_to_a_part", "storeys_stand_at_different_heights", "openings_are_hosted_by_walls", "structure_reaches_the_ground", "nothing_is_flat"):
+        for name in ("every_part_has_an_entity", "every_entity_traces_to_a_part", "storeys_stand_at_different_heights", "openings_are_hosted_by_walls", "structure_reaches_the_ground", "nothing_is_flat",
+                     "every_entity_has_an_origin", "every_piece_and_assumption_names_a_semantic_part", "assumptions_are_distinguishable_by_origin_not_by_name"):
             self.assertTrue(got[name]["pass"], f"{name}: {got[name]['detail']}")
         self.assertIsNone(got["constructed_not_placeholder"]["pass"])
+
+    # ---- v2 of the evaluator (N3): origins
+    def test_an_entity_without_an_origin_fails(self):
+        w = good_world(); w["components"] = [c for c in w["components"] if not (c["type"] == "origin" and c["owner"] == 6)]
+        self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["every_entity_has_an_origin"]["pass"])
+
+    def test_a_piece_whose_semantic_part_is_missing_fails(self):
+        w = good_world()
+        for c in w["components"]:
+            if c["type"] == "origin" and c["owner"] == 9: c["props"]["semantic_entity_id"] = {"t": "string", "v": "chimney"}
+        self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["every_piece_and_assumption_names_a_semantic_part"]["pass"])
+
+    def test_an_assumed_entity_marked_only_by_its_name_fails(self):
+        w = good_world()
+        for c in w["components"]:
+            if c["type"] == "origin" and c["owner"] == 16: c["props"]["origin_kind"] = {"t": "string", "v": "generated_piece"}
+        self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["assumptions_are_distinguishable_by_origin_not_by_name"]["pass"])
+        w2 = good_world()
+        for c in w2["components"]:
+            if c["type"] == "origin" and c["owner"] == 16: c["props"]["assumption_id"] = {"t": "string", "v": ""}
+        self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w2))["assumptions_are_distinguishable_by_origin_not_by_name"]["pass"])
+
+    def test_a_v2_world_leaves_the_origin_criteria_not_applicable(self):
+        w = good_world(); w["format"] = "nexa-world-v2"; w["components"] = [c for c in w["components"] if c["type"] != "origin"]
+        got = by_name(ev.evaluate(UNDERSTANDING, w))
+        for name in ("every_entity_has_an_origin", "every_piece_and_assumption_names_a_semantic_part", "assumptions_are_distinguishable_by_origin_not_by_name"):
+            self.assertIsNone(got[name]["pass"])
+        self.assertTrue(ev.EVALUATOR_VERSION.startswith("v2"))
 
     def test_a_missing_part_entity_fails(self):
         w = good_world(); w["entities"] = [e for e in w["entities"] if e["name"] != "roof"]
         self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["every_part_has_an_entity"]["pass"])
 
     def test_an_entity_that_traces_to_nothing_fails(self):
-        w = good_world(); w["entities"].append(ent(20, "chandelier", "understood.part", 1, 1.0))
+        w = good_world(); w["entities"].append(ent(30, "chandelier", "understood.part", 1, 1.0))
         self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["every_entity_traces_to_a_part"]["pass"])
-        w2 = good_world(); w2["entities"].append(ent(21, "loose piece", "understood.piece", 1, 1.0))
+        w2 = good_world(); w2["entities"].append(ent(31, "loose piece", "understood.piece", 1, 1.0))
         self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w2))["every_entity_traces_to_a_part"]["pass"])
 
     def test_storeys_at_one_height_fail_and_an_inverted_above_fails(self):

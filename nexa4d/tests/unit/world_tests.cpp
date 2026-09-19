@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
     H.check("world.canonical_round_trip_identical", w2.canonicalDump() == c1 && w2.contentHash() == w.contentHash());
     w2.meta().transaction_number = 99;
     H.check("world.meta_excluded_from_canonical_content", w2.canonicalDump() == c1);
-    H.check("world.format_and_schema_version", World::fromString(w.dump()).dump().find("nexa-world-v2") != std::string::npos && World::kSchemaVersion == 2); }
+    H.check("world.format_and_schema_version", World::fromString(w.dump()).dump().find("nexa-world-v3") != std::string::npos && World::kSchemaVersion == 3); }
 
   // ---- unknown future component types are preserved verbatim
   { World w = smallWorld(); Id b = kNoId; for (auto& [id, e] : w.entities()) if (e.name == "part_b") b = id;

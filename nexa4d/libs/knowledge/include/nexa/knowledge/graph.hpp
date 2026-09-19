@@ -42,21 +42,54 @@ enum class RelationType { AttachedTo, Contains, Supports, RotatesAbout, SlidesIn
                           Above, Below, Intersects, AlignedWith, OpensThrough, Connects, Supplies };
 enum class Motion { Rotate, Translate, OpenClose, StateChange, Flow };
 enum class Measure { Length, Width, Height, Diameter, Radius, Thickness, Bore, Stroke, Pitch, Mass, Angle };
+// Semantic needs (N2): how a part's material behaves, and the precision the whole thing needs. NEXA's planner derives
+// what it must be able to build from these; a model never names build operations.
+enum class MaterialBehaviour { Rigid, Flexible, SoftTissue, Fluid, Granular, Unknown };
+enum class Precision { Coarse, Fitted, Machined, Unknown };
 enum class Unit { M, Cm, Mm, Deg, Rad, Kg, G };
 // The passes, each a bounded question with the known ids enumerated in its contract. Hierarchy, relationships and
 // sizes used to be one 1600-token structure document; a 14-part answer did not fit and the whole pass was lost.
 // Systems is A1 (the subject and its systems, seconds); Outline is A2 (the parts under those systems).
 enum class Pass { Systems, Outline, Hierarchy, Relationships, Dimensions, Behaviour };
 
-struct PhysicalSystem { std::string id, name, purpose; };
+// What a named system turned out to BE (the representation repair of 2026-09-13). Pass A1 asks for "the groupings an
+// engineer names before listing parts", and a model may answer with a functional grouping ("Structural Frame") or with
+// a PHYSICAL AGGREGATE - a thing with extent that is made of parts ("Walls", "Roof", "Foundation"). Pass A2's contract
+// then says a system is never a part, so an aggregate named as a system could never become one, and the thing itself
+// was lost: all three 7B runs of the frozen home named Walls as a system, listed only 'siding' under it, and produced
+// no wall. The three states are kept apart so the gap can be named and, later, filled.
+//
+//   NotPhysical     a functional grouping. It organises parts and is not a thing itself
+//   Materialized    a physical aggregate whose parts include the thing itself
+//   Unmaterialized  a physical aggregate with NOTHING under it that is the thing - the gap that must be filled
+enum class Materialization { NotPhysical, Materialized, Unmaterialized };
+inline const char* name(Materialization m) {
+  switch (m) { case Materialization::Materialized: return "materialized"; case Materialization::Unmaterialized: return "unmaterialized"; default: return "not_physical"; }
+}
+inline std::optional<Materialization> materializationFrom(const std::string& s) {
+  if (s == "materialized") return Materialization::Materialized;
+  if (s == "unmaterialized") return Materialization::Unmaterialized;
+  if (s == "not_physical") return Materialization::NotPhysical;
+  return std::nullopt;
+}
+
+struct PhysicalSystem {
+  std::string id, name, purpose;
+  // Set by classifySystems() (materialization.hpp), never by a model. `note` says in ordinary words how it was decided.
+  Materialization materialization = Materialization::NotPhysical;
+  std::string note;
+  std::vector<std::string> materialised_by;   // the part ids that make the aggregate a thing, when it is one
+};
 
 struct PhysicalPart {
   std::string id, name, system, parent, material;
   int count = 1;
   Shape shape = Shape::Unknown;
   PartRole role = PartRole::Unknown;                   // asked in pass B3; Unknown until then, and a spatial plan needs it
+  MaterialBehaviour material_behaviour = MaterialBehaviour::Unknown;   // asked in pass B3 (N2)
   Provenance provenance = Provenance::ModelInferred;   // RetrievedReference when a licensed source offered this part and the model kept it
   std::string source;                                  // that source's name; empty for the model alone
+  std::string claim_id;                                // N4: the normalised claim it came from, when retrieved
 };
 
 struct PhysicalRelation {
@@ -65,6 +98,7 @@ struct PhysicalRelation {
   Axis axis = Axis::None;
   Provenance provenance = Provenance::ModelInferred;
   std::string source;
+  std::string claim_id;
 };
 
 struct PhysicalDimension {
@@ -92,6 +126,7 @@ struct PhysicalBehaviour {
   std::optional<double> amount, period_s, phase_fraction;
   Provenance provenance = Provenance::ModelInferred;
   std::string source;
+  std::string claim_id;
 };
 
 struct CycleStage { std::string name, describes; double at_fraction = 0.0; };
@@ -106,7 +141,11 @@ struct PhysicalGraph {
   std::vector<PhysicalRelation> relationships;
   std::vector<PhysicalDimension> dimensions;
   std::vector<PhysicalBehaviour> behaviours;
-  std::vector<std::string> states, uncertainties, required_capabilities;
+  std::vector<std::string> states, uncertainties;
+  // Build operations a model offered anyway ("revolve", "gear teeth"): recorded for the person and IGNORED. What NEXA
+  // needs is derived by its planner from roles, relations, motions, material behaviour and precision (N2).
+  std::vector<std::string> ignored_operations;
+  Precision precision = Precision::Unknown;
   std::optional<Cycle> cycle;
   std::set<Pass> completed;
 
@@ -234,6 +273,20 @@ inline const char* name(Measure m) {
     case Measure::Mass: return "mass"; default: return "angle";
   }
 }
+inline std::optional<MaterialBehaviour> materialBehaviourFrom(const std::string& s) {
+  if (s == "rigid") return MaterialBehaviour::Rigid; if (s == "flexible") return MaterialBehaviour::Flexible; if (s == "soft_tissue") return MaterialBehaviour::SoftTissue;
+  if (s == "fluid") return MaterialBehaviour::Fluid; if (s == "granular") return MaterialBehaviour::Granular; if (s == "unknown") return MaterialBehaviour::Unknown;
+  return std::nullopt;
+}
+inline const char* name(MaterialBehaviour m) {
+  switch (m) { case MaterialBehaviour::Rigid: return "rigid"; case MaterialBehaviour::Flexible: return "flexible"; case MaterialBehaviour::SoftTissue: return "soft_tissue";
+               case MaterialBehaviour::Fluid: return "fluid"; case MaterialBehaviour::Granular: return "granular"; default: return "unknown"; }
+}
+inline std::optional<Precision> precisionFrom(const std::string& s) {
+  if (s == "coarse") return Precision::Coarse; if (s == "fitted") return Precision::Fitted; if (s == "machined") return Precision::Machined; if (s == "unknown") return Precision::Unknown;
+  return std::nullopt;
+}
+inline const char* name(Precision p) { switch (p) { case Precision::Coarse: return "coarse"; case Precision::Fitted: return "fitted"; case Precision::Machined: return "machined"; default: return "unknown"; } }
 inline std::optional<Unit> unitFrom(const std::string& s) {
   if (s == "m") return Unit::M;
   if (s == "cm") return Unit::Cm;
@@ -323,7 +376,7 @@ inline ReadOutcome readSubject(const Json& j, PhysicalGraph& g) {
       bool same = false;
       for (const auto& e : g.systems) if (detail::slugify(e.name) == detail::slugify(sysName)) same = true;
       if (same) continue;                                   // the same system named twice is one system
-      g.systems.push_back({detail::uniqueSlug(sysName, used, "system"), sysName, ""});
+      { PhysicalSystem sys; sys.id = detail::uniqueSlug(sysName, used, "system"); sys.name = sysName; g.systems.push_back(sys); }
     }
   g.completed.insert(Pass::Systems);
   r.ok = r.problems.empty();
@@ -391,9 +444,14 @@ inline ReadOutcome readRelationships(const Json& j, PhysicalGraph& g) {
       for (const auto& e : g.relationships) if (e.from == rel.from && e.to == rel.to && e.type == rel.type) same = true;
       if (!same) g.relationships.push_back(rel);
     }
-  g.required_capabilities.clear();
-  detail::strings(j, "required_capabilities", g.required_capabilities);
-  detail::unique(g.required_capabilities);
+  // N2: a model may still offer build operations (an old contract, a stubborn model). They carry no authority: they
+  // are recorded for the person and never become a requirement. The detection control injects "gear_teeth" here.
+  std::vector<std::string> offered; detail::strings(j, "required_capabilities", offered); detail::unique(offered);
+  if (!offered.empty()) {
+    std::string list; for (const auto& o : offered) { if (!list.empty()) list += ", "; list += o; g.ignored_operations.push_back(o); }
+    detail::unique(g.ignored_operations);
+    g.uncertainties.push_back("the answer offered build operations (" + list + "); NEXA ignores them and derives what it needs from the structure");
+  }
   g.completed.insert(Pass::Relationships);
   r.ok = r.problems.empty();
   return r;
@@ -440,6 +498,14 @@ inline ReadOutcome readDimensions(const Json& j, PhysicalGraph& g) {
       if (!p) { r.problems.push_back("roles: part '" + detail::str(ro, "part") + "' was not in the outline"); continue; }
       detail::enumField(ro, "role", p->role, roleFrom, r.problems, "role of " + p->id);
     }
+  if (j.contains("material_behaviours") && j.at("material_behaviours").is_object())   // N2: semantic needs, closed keyed form
+    for (auto it = j.at("material_behaviours").begin(); it != j.at("material_behaviours").end(); ++it) {
+      PhysicalPart* p = partNamed(it.key());
+      if (!p) { r.problems.push_back("material_behaviours: part '" + it.key() + "' was not in the outline"); continue; }
+      if (!it.value().is_string()) { r.problems.push_back("material_behaviours: entry of '" + it.key() + "' is not a string"); continue; }
+      if (auto mb = materialBehaviourFrom(it.value().get<std::string>())) p->material_behaviour = *mb; else r.problems.push_back("material behaviour of " + p->id + ": '" + it.value().get<std::string>() + "' is not a value NEXA knows");
+    }
+  if (j.contains("precision")) detail::enumField(j, "precision", g.precision, precisionFrom, r.problems, "precision");
   detail::strings(j, "uncertainties", g.uncertainties);   // what the model could not decide belongs beside what it did
   g.completed.insert(Pass::Dimensions);
   r.ok = r.problems.empty();
@@ -461,7 +527,7 @@ inline ReadOutcome readBehaviour(const Json& j, PhysicalGraph& g) {
       if (b.contains("period_s") && b.at("period_s").is_number()) beh.period_s = b.at("period_s").get<double>();
       if (b.contains("phase_fraction") && b.at("phase_fraction").is_number()) beh.phase_fraction = b.at("phase_fraction").get<double>();
       if (b.contains("provenance")) detail::enumField(b, "provenance", beh.provenance, provenanceFrom, r.problems, "behaviour of " + beh.part);
-      beh.source = detail::str(b, "source");
+      beh.source = detail::str(b, "source"); beh.claim_id = detail::str(b, "claim_id");
       // the same motion said twice is one motion: a 7B filled a 22-slot list with the same five behaviours four times over
       bool same = false;
       for (const auto& e : g.behaviours) if (e.part == beh.part && e.kind == beh.kind && e.axis == beh.axis) same = true;
@@ -491,16 +557,17 @@ inline Json toJson(const PhysicalGraph& g) {
   j["completed"] = Json::array();
   for (Pass p : g.completed) j["completed"].push_back(name(p));
   j["systems"] = Json::array();
-  for (const auto& s : g.systems) j["systems"].push_back({{"id", s.id}, {"name", s.name}, {"purpose", s.purpose}});
+  for (const auto& s : g.systems) j["systems"].push_back({{"id", s.id}, {"name", s.name}, {"purpose", s.purpose},
+                                                          {"materialization", name(s.materialization)}, {"note", s.note}, {"materialised_by", s.materialised_by}});
   j["parts"] = Json::array();
   for (const auto& p : g.parts)
     j["parts"].push_back({{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent},
-                          {"material", p.material}, {"count", p.count}, {"shape", name(p.shape)}, {"role", name(p.role)},
+                          {"material", p.material}, {"count", p.count}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
                           {"provenance", name(p.provenance)}, {"source", p.source}});
   j["relationships"] = Json::array();
   for (const auto& r : g.relationships)
     j["relationships"].push_back({{"from", r.from}, {"type", name(r.type)}, {"to", r.to}, {"axis", name(r.axis)}, {"note", r.note},
-                                  {"provenance", name(r.provenance)}, {"source", r.source}});
+                                  {"provenance", name(r.provenance)}, {"source", r.source}, {"claim_id", r.claim_id}});
   j["dimensions"] = Json::array();
   for (const auto& d : g.dimensions)
     j["dimensions"].push_back({{"part", d.part}, {"measure", name(d.measure)}, {"value", d.value}, {"unit", name(d.unit)},
@@ -508,13 +575,13 @@ inline Json toJson(const PhysicalGraph& g) {
   j["behaviours"] = Json::array();
   for (const auto& b : g.behaviours) {
     Json x{{"part", b.part}, {"kind", name(b.kind)}, {"axis", name(b.axis)}, {"driven_by", b.driven_by}, {"note", b.note},
-           {"provenance", name(b.provenance)}, {"source", b.source}};
+           {"provenance", name(b.provenance)}, {"source", b.source}, {"claim_id", b.claim_id}};
     if (b.amount) x["amount"] = *b.amount;
     if (b.period_s) x["period_s"] = *b.period_s;
     if (b.phase_fraction) x["phase_fraction"] = *b.phase_fraction;
     j["behaviours"].push_back(x);
   }
-  j["states"] = g.states; j["uncertainties"] = g.uncertainties; j["required_capabilities"] = g.required_capabilities;
+  j["states"] = g.states; j["uncertainties"] = g.uncertainties; j["ignored_operations"] = g.ignored_operations; j["precision"] = name(g.precision);
   if (g.cycle) {
     Json c{{"name", g.cycle->name}, {"duration_s", g.cycle->duration_s}, {"stages", Json::array()}};
     for (const auto& s : g.cycle->stages) c["stages"].push_back({{"name", s.name}, {"at_fraction", s.at_fraction}, {"describes", s.describes}});
@@ -531,7 +598,15 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
   g.source_prompt = detail::str(j, "source_prompt");
   g.subject = detail::str(j, "subject"); g.requested_subject = detail::str(j, "requested_subject"); g.purpose = detail::str(j, "purpose");
   if (j.contains("systems") && j.at("systems").is_array())
-    for (const Json& s : j.at("systems")) g.systems.push_back({detail::str(s, "id"), detail::str(s, "name"), detail::str(s, "purpose")});
+    for (const Json& s : j.at("systems")) {
+      PhysicalSystem sys; sys.id = detail::str(s, "id"); sys.name = detail::str(s, "name"); sys.purpose = detail::str(s, "purpose");
+      sys.note = detail::str(s, "note");
+      // absent in documents written before the repair: such a system is simply unclassified, which is not_physical
+      if (auto m = materializationFrom(detail::str(s, "materialization"))) sys.materialization = *m;
+      if (s.contains("materialised_by") && s.at("materialised_by").is_array())
+        for (const Json& b : s.at("materialised_by")) if (b.is_string()) sys.materialised_by.push_back(b.get<std::string>());
+      g.systems.push_back(sys);
+    }
   if (j.contains("parts") && j.at("parts").is_array())
     for (const Json& p : j.at("parts")) {
       PhysicalPart part;
@@ -540,8 +615,9 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       if (p.contains("count") && p.at("count").is_number_integer()) part.count = p.at("count").get<int>();
       detail::enumField(p, "shape", part.shape, shapeFrom, r.problems, "saved part " + part.id);
       if (p.contains("role")) detail::enumField(p, "role", part.role, roleFrom, r.problems, "saved part " + part.id);
+      if (p.contains("material_behaviour")) detail::enumField(p, "material_behaviour", part.material_behaviour, materialBehaviourFrom, r.problems, "saved part " + part.id);
       if (p.contains("provenance")) detail::enumField(p, "provenance", part.provenance, provenanceFrom, r.problems, "saved part " + part.id);
-      part.source = detail::str(p, "source");
+      part.source = detail::str(p, "source"); part.claim_id = detail::str(p, "claim_id");
       g.parts.push_back(part);
     }
   if (j.contains("relationships") && j.at("relationships").is_array())
@@ -551,7 +627,7 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       detail::enumField(x, "type", rel.type, relationFrom, r.problems, "saved relationship");
       detail::enumField(x, "axis", rel.axis, axisFrom, r.problems, "saved relationship");
       if (x.contains("provenance")) detail::enumField(x, "provenance", rel.provenance, provenanceFrom, r.problems, "saved relationship");
-      rel.source = detail::str(x, "source");
+      rel.source = detail::str(x, "source"); rel.claim_id = detail::str(x, "claim_id");
       g.relationships.push_back(rel);
     }
   if (j.contains("dimensions") && j.at("dimensions").is_array())
@@ -564,8 +640,11 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       detail::enumField(d, "provenance", dim.provenance, provenanceFrom, r.problems, "saved dimension of " + dim.part);
       g.dimensions.push_back(dim);
     }
-  detail::strings(j, "required_capabilities", g.required_capabilities);
-  detail::unique(g.required_capabilities);
+  // a file saved before N2 carries "required_capabilities" the model authored: kept only as ignored operations
+  detail::strings(j, "required_capabilities", g.ignored_operations);
+  detail::strings(j, "ignored_operations", g.ignored_operations);
+  detail::unique(g.ignored_operations);
+  if (j.contains("precision")) detail::enumField(j, "precision", g.precision, precisionFrom, r.problems, "saved precision");
   detail::strings(j, "uncertainties", g.uncertainties);
   Json behaviour = Json::object();
   for (const char* k : {"behaviours", "states", "cycle"}) if (j.contains(k)) behaviour[k] = j.at(k);

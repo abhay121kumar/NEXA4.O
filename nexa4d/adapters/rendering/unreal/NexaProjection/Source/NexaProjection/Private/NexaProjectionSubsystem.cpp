@@ -1,6 +1,6 @@
 #include "NexaProjectionSubsystem.h"
 #include "NexaComposition.h"
-#include "nexa/application/mapping/plan_from_understanding.hpp"
+#include "nexa/application/planning_service.hpp"
 #if PLATFORM_WINDOWS
 #include "Windows/AllowWindowsPlatformTypes.h"
 #include <TlHelp32.h>
@@ -74,12 +74,22 @@ FNexaComposition& UNexaProjectionSubsystem::Compose()
 			if (Parent.IsEmpty() || Parent == Dir) break;
 			Dir = Parent;
 		}
-		Composition = MakeUnique<FNexaComposition>(std::string(TCHAR_TO_UTF8(*Dir)));
+		// the project folder is the reliable anchor for anything shipped beside the source (the knowledge pack): an
+		// editor run's BaseDir is the engine's own folder, which may be on another drive entirely.
+		const FString ProjectDir = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir());
+		Composition = MakeUnique<FNexaComposition>(std::string(TCHAR_TO_UTF8(*Dir)), std::string(TCHAR_TO_UTF8(*ProjectDir)));
+		Composition->SetProjector(this);   // the composition root owns the kernel and knows its projector; the kernel knows neither
 		UE_LOG(LogTemp, Display, TEXT("NexaModel: runtime %s | weights %s | via %s | configured=%s"),
 			UTF8_TO_TCHAR(Composition->ModelConfig().server_exe.string().c_str()),
 			UTF8_TO_TCHAR(Composition->ModelConfig().model_gguf.filename().string().c_str()),
 			UTF8_TO_TCHAR(Composition->ModelConfig().how_resolved.c_str()),
 			Composition->ModelConfigured() ? TEXT("yes") : TEXT("no"));
+		// say which knowledge pack this run found, so a person can see at a glance whether NEXA is running with
+		// its shipped knowledge or unaided
+		UE_LOG(LogTemp, Display, TEXT("NexaKnowledge: %s"),
+			Composition->HasKnowledge() ? UTF8_TO_TCHAR(Composition->KnowledgePack().c_str()) : TEXT("none found - this run answers unaided"));
+		UE_LOG(LogTemp, Display, TEXT("NexaTranscripts: %s"),
+			Composition->Transcripts().empty() ? TEXT("not recorded") : UTF8_TO_TCHAR(Composition->Transcripts().c_str()));
 	}
 	return *Composition;
 }
@@ -90,17 +100,17 @@ void UNexaProjectionSubsystem::Deinitialize()
 	// fast and the worker returns, so the wait below is short rather than minutes.
 	if (Composition) Composition->StopModel();
 	if (UnderstandingFuture.IsValid()) { UnderstandingFuture.Wait(); UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>(); }
-	Composition.Reset();
 	Creation.Reset();
 	Actors.Empty();
-	Kernel.reset();
+	Kernel = nullptr;          // owned by the composition root, which goes next
+	Composition.Reset();
 	Super::Deinitialize();
 }
 
 bool UNexaProjectionSubsystem::NewWorld(const FString& Name)
 {
 	Creation.Reset();
-	Kernel = std::make_unique<WorldKernel>(nexa::world::World(std::string(TCHAR_TO_UTF8(*Name))), 2);
+	Kernel = Compose().ResetKernel(nexa::world::World(std::string(TCHAR_TO_UTF8(*Name))));
 	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
 	Actors.Empty(); ClearQueues(); Hidden.Empty(); SelectedId = 0; IsolatedId = 0; LastAppliedGeneration = Kernel->generation();
 	return true;
@@ -113,9 +123,9 @@ bool UNexaProjectionSubsystem::LoadWorldFile(const FString& Path, FString& OutEr
 	try
 	{
 		nexa::world::World W = nexa::world::World::fromString(std::string(TCHAR_TO_UTF8(*Text)));
-		Kernel = std::make_unique<WorldKernel>(std::move(W), 2);
+		Kernel = Compose().ResetKernel(std::move(W));
 	}
-	catch (const std::exception& Ex) { OutError = FString::Printf(TEXT("PARSE_ERROR: %s"), UTF8_TO_TCHAR(Ex.what())); Kernel.reset(); return false; }
+	catch (const std::exception& Ex) { OutError = FString::Printf(TEXT("PARSE_ERROR: %s"), UTF8_TO_TCHAR(Ex.what())); Kernel = nullptr; Compose().DropKernel(); return false; }
 	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
 	Actors.Empty(); ClearQueues(); SelectedId = 0; IsolatedId = 0; LastAppliedGeneration = 0;
 	ProjectAll();
@@ -239,6 +249,19 @@ void UNexaProjectionSubsystem::ApplyDeltas()
 	if (!Kernel) return;
 	Delta D = Kernel->deltaSince(LastAppliedGeneration);
 	if (!D.complete) { RebuildProjection(); return; }
+	projectDelta(*Kernel, D);
+}
+
+// ---- IWorldProjector: the seam the composition root holds. The kernel never calls this; the tick above does.
+void UNexaProjectionSubsystem::projectAll(const nexa::runtime::WorldKernel& K)
+{
+	if (&K != Kernel) return;   // this projector follows the kernel it was handed; another kernel is not its business
+	ProjectAll();
+}
+
+void UNexaProjectionSubsystem::projectDelta(const nexa::runtime::WorldKernel& K, const Delta& D)
+{
+	if (&K != Kernel) return;
 	for (const DeltaEntry& E : D.entries)
 	{
 		switch (E.kind)
@@ -250,6 +273,12 @@ void UNexaProjectionSubsystem::ApplyDeltas()
 	}
 	LastAppliedGeneration = D.to_generation;
 	if (!D.entries.empty()) RefreshIsolation();
+}
+
+void UNexaProjectionSubsystem::clearProjection()
+{
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
+	Actors.Empty(); ClearQueues();
 }
 
 int32 UNexaProjectionSubsystem::RefineSome(int32 MaxCount, double BudgetMs)
@@ -421,7 +450,7 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(TEXT("spoken"));
 	TSharedPtr<FCreation> C = MakeShared<FCreation>();
 	C->Plan = Planned.plan;
-	C->Sink.Kernel = Kernel.get();
+	C->Sink.Kernel = Kernel;
 	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
 	FString Reply;
 	for (const auto& L : Compiled.document.explanation()) { Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(" "); }
@@ -766,6 +795,9 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	// alive and gives the rest to the work; the rate is restored the moment the answer lands.
 	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(20.f); }
 	const std::string Prompt(TCHAR_TO_UTF8(*Words));
+	// what the person actually typed, verbatim, before anything is done with it. Every run must be readable from the
+	// log alone: the request, each pass as it lands, and what was built from it.
+	UE_LOG(LogTemp, Display, TEXT("NexaPrompt: \"%s\""), *Words);
 	FNexaComposition* Comp = Composition.Get();
 	UnderstandingFuture = Async(EAsyncExecution::Thread, [this, Comp, Prompt]()
 	{
@@ -781,6 +813,21 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 				Preview = MakeShared<nexa::application::UnderstandingResult>();
 				Preview->ok = true; Preview->validated = *P.snapshot; Preview->seconds_total = P.seconds;
 				Preview->narrative.push_back(P.note);
+			}
+			// each pass as it lands: the stage, how long it took, and what the answer holds so far
+			if (P.snapshot)
+			{
+				const auto& G = P.snapshot->graph;
+				FString Systems; for (const auto& Sys : G.systems) { if (!Systems.IsEmpty()) Systems += TEXT(", "); Systems += UTF8_TO_TCHAR(Sys.name.c_str()); }
+				FString Parts; for (const auto& Prt : G.parts) { if (!Parts.IsEmpty()) Parts += TEXT(", "); Parts += UTF8_TO_TCHAR(Prt.name.c_str()); }
+				UE_LOG(LogTemp, Display, TEXT("NexaPass: %.1fs | %s | subject='%s' | %d systems [%s] | %d parts [%s] | %d relations"),
+					P.seconds, UTF8_TO_TCHAR(P.note.c_str()), UTF8_TO_TCHAR(G.subject.c_str()),
+					static_cast<int32>(G.systems.size()), *Systems, static_cast<int32>(G.parts.size()), *Parts,
+					static_cast<int32>(G.relationships.size()));
+			}
+			else
+			{
+				UE_LOG(LogTemp, Display, TEXT("NexaPass: %.1fs | %s"), P.seconds, UTF8_TO_TCHAR(P.note.c_str()));
 			}
 			FScopeLock L(&ProgressLock);
 			ProgressNote = UTF8_TO_TCHAR(P.note.c_str());
@@ -829,25 +876,77 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		// Kept beside the recovery file so a restart can bring it back; the world is untouched, because nothing was built.
 		const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
 		IFileManager::Get().MakeDirectory(*Dir, true);
-		SaveUnderstanding(Dir / TEXT("last.json"));
 		History.record(TCHAR_TO_UTF8(*UnderstandingPrompt), Understanding->narrative, 0, false);
-		BuildFromUnderstanding();
+		BuildFromUnderstanding();   // asks the registry; records the selection and the coverage it settles into the understanding
+		SaveUnderstanding(Dir / TEXT("last.json"));
 	}
 }
 
 void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return;
-	// its own world: a coarse arrangement of what was understood, never on top of whatever happened to be loaded;
-	// a preview replaces the previous preview, so the person watches the same thing grow
-	if (!Kernel || !Kernel->view().entities().empty()) NewWorld(bPreview ? TEXT("understanding so far") : TEXT("understood"));
+	// Planning and admission happen before any world mutation. An incomplete proposal cannot erase the current world.
+	// the composition root's planning service chooses the construction and behaviour providers by what the plan
+	// requires; nothing here names or constructs a provider
+	// A PREVIEW is rebuilt again and again while the model is still working, so it plans only what is understood so
+	// far: fast, and it asks the model nothing. The FINAL build runs grounded completion first (N7A.4 / N7R.2) - it
+	// fills what the chosen capability says is missing from the knowledge store, and asks one bounded question for a
+	// relation nobody stated. That is the same round the CLI runs, so both build the same thing.
+	nexa::application::PlanOutcome Outcome = bPreview
+		? Compose().PlanWorld(Understanding->validated, ++BuildRevision)
+		: Compose().PlanWorldCompleting(Understanding->validated, Understanding->validated.graph.source_prompt, ++BuildRevision);   // each preview and the final build is a new revision (N3)
+	LastSelection = Outcome.construction;
+	const auto Admission = nexa::application::admitConstruction(Understanding->validated, Outcome);
+	nexa::application::NexaApplication::recordSelection(*Understanding, Outcome);
+
+	// NEXA builds only what it can actually make. When no capability covers the request, nothing is drawn: a screen
+	// full of plain boxes reads as "here is your home" when it is not, and that is worse than an empty screen and an
+	// honest sentence. The person is told what was understood, what is missing, and that nothing was built.
+	if (!Admission.accepted)
+	{
+		// Intermediate snapshots remain semantic progress. They are not a final refusal and do not draw proxy cubes.
+		if (bPreview) return;
+		LastRefusal = UTF8_TO_TCHAR(Admission.message().c_str());
+		LastBuildEntities = 0; LastBuildAssumptions.Empty(); LastBuildLimitations.Empty();
+		UE_LOG(LogTemp, Display, TEXT("NexaRefused: %s"), *LastRefusal);
+		UE_LOG(LogTemp, Display, TEXT("NexaRefused:   selection=%s reason=%s"),
+			UTF8_TO_TCHAR(nexa::planning::ProviderSelection::name(Outcome.construction.kind)), UTF8_TO_TCHAR(Outcome.construction.reason.c_str()));
+		return;
+	}
+	LastRefusal.Empty();
+	// the final build, written out in full so a run can be judged from the log alone: what the gate found, what
+	// grounded completion filled or assumed, and what is still missing
+	if (!bPreview)
+	{
+		UE_LOG(LogTemp, Display, TEXT("NexaGate: %s (%s)"),
+			Outcome.gate.passed ? TEXT("PASSED") : TEXT("NOT PASSED"), UTF8_TO_TCHAR(Outcome.gate.scope.c_str()));
+		for (const auto& Present : Outcome.gate.present) UE_LOG(LogTemp, Display, TEXT("NexaGate:   present: %s"), UTF8_TO_TCHAR(Present.c_str()));
+		for (const auto& Missing : Outcome.gate.missing) UE_LOG(LogTemp, Display, TEXT("NexaGate:   MISSING: %s"), UTF8_TO_TCHAR(Missing.c_str()));
+		if (Outcome.completion.is_object() && !Outcome.completion.empty())
+		{
+			UE_LOG(LogTemp, Display, TEXT("NexaCompletion: %s"), UTF8_TO_TCHAR(Outcome.completion.dump().c_str()));
+		}
+		const auto& G = Understanding->validated.graph;
+		for (const auto& U : G.uncertainties) UE_LOG(LogTemp, Display, TEXT("NexaUncertain: %s"), UTF8_TO_TCHAR(U.c_str()));
+		UE_LOG(LogTemp, Display, TEXT("NexaUnderstood: subject='%s' | %d parts | %d relations | level=%s"),
+			UTF8_TO_TCHAR(G.subject.c_str()), static_cast<int32>(G.parts.size()), static_cast<int32>(G.relationships.size()),
+			UTF8_TO_TCHAR(nexa::knowledge::name(Understanding->validated.assessment.generation_status)));
+	}
+	if (!Outcome.ok)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("NexaBuild: nothing built - %s: %s"), UTF8_TO_TCHAR(Outcome.error_code.c_str()), UTF8_TO_TCHAR(Outcome.detail.c_str()));
+		for (const auto& L : Outcome.explanation()) UE_LOG(LogTemp, Display, TEXT("NexaSelection: %s"), UTF8_TO_TCHAR(L.c_str()));
+		return;
+	}
+	for (const auto& L : Outcome.explanation()) UE_LOG(LogTemp, Display, TEXT("NexaSelection: %s"), UTF8_TO_TCHAR(L.c_str()));
+	NewWorld(bPreview ? TEXT("understanding so far") : TEXT("understood"));
 	if (bPreview) ++PreviewsBuilt;
 	TSharedPtr<FCreation> C = MakeShared<FCreation>();
-	C->Plan = nexa::application::mapping::planFromUnderstanding(Understanding->validated);
-	C->Sink.Kernel = Kernel.get();
+	C->Plan = Outcome.plan;
+	C->Sink.Kernel = Kernel;
 	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
 	FString Reply = bPreview ? TEXT("What is understood so far, built coarsely; the model is still working and this will be rebuilt as more lands. ")
-	                         : TEXT("A coarse arrangement of what was understood: primitives placed by hierarchy and relationships, nothing measured. ");
+	                         : TEXT("A coarse arrangement of what was understood, nothing measured. ");
 	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
 	C->Explanation = Reply;
 	Creation = C;
@@ -916,9 +1015,11 @@ void UNexaProjectionSubsystem::LogRuntimeDiagnostics(float DeltaTime)
 FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return FString();
+	if (!LastRefusal.IsEmpty()) return LastRefusal;   // nothing was built, and the reason is what the person gets
 	const FString Thing = UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str());
-	FString Line = FString::Printf(TEXT("Your %s is built: %d parts, %d pieces you can select and change, coarse and unmeasured."),
-	                               *Thing.ToLower(), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
+	// N7: "built" only when the construction gate passed; otherwise the coarse-concept wording, with what is missing
+	FString Line = UTF8_TO_TCHAR(nexa::application::NexaApplication::statusLine(*Understanding).c_str());
+	Line += FString::Printf(TEXT(" %d parts, %d pieces you can select and change, coarse and unmeasured."), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
 	TArray<FString> Assumed;
 	for (const FString& A : LastBuildAssumptions)
 	{

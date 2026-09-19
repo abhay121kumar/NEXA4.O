@@ -30,9 +30,73 @@ add_executable(creation_tests creation_tests.cpp)
 target_link_libraries(creation_tests PRIVATE nexa_creation)
 add_test(NAME unit_creation COMMAND creation_tests ${CMAKE_BINARY_DIR}/results/unit-creation.json)
 
-add_executable(physical_graph_to_plan_tests physical_graph_to_plan_tests.cpp)
-target_link_libraries(physical_graph_to_plan_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
-add_test(NAME unit_physical_graph_to_plan COMMAND physical_graph_to_plan_tests ${CMAKE_BINARY_DIR}/results/unit-physical-graph-to-plan.json)
+add_executable(primitive_concept_tests primitive_concept_tests.cpp)
+target_link_libraries(primitive_concept_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_primitive_concept COMMAND primitive_concept_tests ${CMAKE_BINARY_DIR}/results/unit-primitive-concept.json)
+
+# checkpoint N4: grounded knowledge - claim contract, local store, retrieval, applicability, conflicts, evidence; and the
+# separation of runtime knowledge from frozen evaluation truth
+add_executable(knowledge_pack_tests knowledge_pack_tests.cpp)
+target_link_libraries(knowledge_pack_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_knowledge_pack COMMAND knowledge_pack_tests ${CMAKE_BINARY_DIR}/results/unit-knowledge-pack.json ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/wikidata-probe-20260912 ${CMAKE_BINARY_DIR}/scratch/knowledge ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/bot-0.3.2 ${CMAKE_SOURCE_DIR}/assets/knowledge/dwelling-candidates-20260913)
+
+# representation repair: a system a model names may be a physical aggregate, and the answer's shape says whether the
+# thing itself is present. Fixtures are the three real 7B runs of the frozen home from N7.
+add_executable(materialization_tests materialization_tests.cpp)
+target_link_libraries(materialization_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_materialization COMMAND materialization_tests ${CMAKE_BINARY_DIR}/results/unit-materialization.json ${CMAKE_SOURCE_DIR}/tests/fixtures/understanding)
+
+# N7R.1: relation semantics - one canonical vocabulary, direction documented once, inverse words normalised, one-way
+# contradictions rejected as a pair. Fixtures are raw B2 answers copied unaltered from the evidence folders.
+add_executable(relations_tests relations_tests.cpp)
+target_link_libraries(relations_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_relations COMMAND relations_tests ${CMAKE_BINARY_DIR}/results/unit-relations.json ${CMAKE_SOURCE_DIR}/tests/fixtures/relations)
+
+# N7K: qualify and control retrieval - inheritance noise refused by the source's own taxonomy, duplicates and
+# specialisations dropped, a relevance score, a cap per slot, and a reason for every omission. Fixture: the shipped pack.
+add_executable(candidate_qualification_tests candidate_qualification_tests.cpp)
+target_link_libraries(candidate_qualification_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_candidate_qualification COMMAND candidate_qualification_tests ${CMAKE_BINARY_DIR}/results/unit-candidate-qualification.json ${CMAKE_SOURCE_DIR}/assets/knowledge/dwelling-candidates-20260913)
+
+# N7R.3: no frozen home expectation and no equivalent answer phrase in anything the model is told. Mechanical scan.
+add_test(NAME unit_prompt_leakage COMMAND python ${CMAKE_SOURCE_DIR}/tools/validation/scan-prompt-leakage.py --report ${CMAKE_BINARY_DIR}/results/unit-prompt-leakage.json)
+
+# N7R.2: bounded relation completion - one bounded question per open relation slot, ids as enums from the accepted graph,
+# unknown allowed, one repair at most, provenance on every accepted relation. Fixtures are the diagnostic's real answer.
+add_executable(relation_completion_tests relation_completion_tests.cpp)
+target_link_libraries(relation_completion_tests PRIVATE nexa_application nexa_knowledge)
+add_test(NAME unit_relation_completion COMMAND relation_completion_tests ${CMAKE_BINARY_DIR}/results/unit-relation-completion.json ${CMAKE_SOURCE_DIR}/tests/fixtures/relations)
+
+# N7A.4: grounded semantic completion - a capability's declared needs filled by the strongest evidence, with a
+# provider default marked as NEXA's assumption and refused by the gate. Fixtures are the three real 7B home runs.
+add_executable(completion_tests completion_tests.cpp)
+target_link_libraries(completion_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_completion COMMAND completion_tests ${CMAKE_BINARY_DIR}/results/unit-completion.json ${CMAKE_SOURCE_DIR}/tests/fixtures/understanding ${CMAKE_SOURCE_DIR}/assets/knowledge/dwelling-candidates-20260913)
+
+# checkpoint N7: the construction gate - "built" only when what was understood is complete for the capability's scope
+add_executable(construction_gate_tests construction_gate_tests.cpp)
+target_link_libraries(construction_gate_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_construction_gate COMMAND construction_gate_tests ${CMAKE_BINARY_DIR}/results/unit-construction-gate.json ${CMAKE_BINARY_DIR}/scratch/gate ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/home-understanding-7b-20260913.json)
+
+# checkpoint N6: the storey constraint solver - hard constraints satisfied or construction refused; trade-offs recorded
+add_executable(storey_solver_tests storey_solver_tests.cpp)
+target_link_libraries(storey_solver_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_storey_solver COMMAND storey_solver_tests ${CMAKE_BINARY_DIR}/results/unit-storey-solver.json)
+
+# checkpoint N5: the universal physical system plan represents the home and the engine; invalid graphs are refused
+add_executable(physical_system_plan_tests physical_system_plan_tests.cpp)
+target_link_libraries(physical_system_plan_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_physical_system_plan COMMAND physical_system_plan_tests ${CMAKE_BINARY_DIR}/results/unit-physical-system-plan.json)
+
+# checkpoint N3: provenance and generated lineage - every entity has an origin record; pieces name their semantic part
+add_executable(origin_tests origin_tests.cpp)
+target_link_libraries(origin_tests PRIVATE nexa_application nexa_creation nexa_knowledge nexa_interaction)
+add_test(NAME unit_origin COMMAND origin_tests ${CMAKE_BINARY_DIR}/results/unit-origin.json ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/home-understanding-7b-20260913.json)
+
+# checkpoint N1: composition and dependency repair - the registry chooses, the application constructs no provider
+add_executable(planning_service_tests planning_service_tests.cpp)
+target_link_libraries(planning_service_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_planning_service COMMAND planning_service_tests ${CMAKE_BINARY_DIR}/results/unit-planning-service.json ${CMAKE_SOURCE_DIR}/libs/application)
 
 add_executable(construction_tests construction_tests.cpp)
 target_link_libraries(construction_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
@@ -73,6 +137,9 @@ target_link_libraries(knowledge_tests PRIVATE nexa_knowledge)
 add_test(NAME unit_knowledge COMMAND knowledge_tests ${CMAKE_BINARY_DIR}/results/unit-knowledge.json ${CMAKE_SOURCE_DIR}/schemas/intent ${CMAKE_SOURCE_DIR}/tests/fixtures/knowledge/test-source.json)
 
 add_executable(application_tests application_tests.cpp)
+add_executable(request_bridge_tests request_bridge_tests.cpp)
+target_link_libraries(request_bridge_tests PRIVATE nexa_application)
+add_test(NAME unit_request_bridge COMMAND request_bridge_tests ${CMAKE_BINARY_DIR}/results/unit-request-bridge.json)
 target_link_libraries(application_tests PRIVATE nexa_application)
 # GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
 # the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.
@@ -86,4 +153,6 @@ find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
   add_test(NAME unit_evaluate_outcome COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/unit/evaluate_outcome_tests.py ${CMAKE_BINARY_DIR}/results/unit-evaluate-outcome.json)
   add_test(NAME unit_evaluate_world COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/unit/evaluate_world_tests.py ${CMAKE_BINARY_DIR}/results/unit-evaluate-world.json)
+  # N4: runtime knowledge and frozen evaluation truth stay physically separate
+  add_test(NAME unit_separation COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/validation/check-separation.py --root ${CMAKE_SOURCE_DIR} --out ${CMAKE_BINARY_DIR}/results/unit-separation.json)
 endif()

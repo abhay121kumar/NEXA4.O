@@ -1,0 +1,356 @@
+// nexa::application — the world planning service: from a validated understanding to a creation plan, through the
+// capability registry, without the application ever constructing a provider.
+//
+// Checkpoint N1. Three things live here and nothing else:
+//
+//   IPhysicalPlanner       a validated physical graph -> a PhysicalSystemPlan (planning's own words, plus the typed,
+//                          versioned capability requirements derived deterministically from roles and relations)
+//   SemanticPlanner        the one implementation: applies NEXA's derivations, converts, derives requirements
+//   WorldPlanningService   asks the registry which construction and behaviour providers cover the requirements, has the
+//                          chosen ones build, and returns the plan with the selection and its explanation attached
+//
+// The application includes no concrete provider header. Providers are registered by the composition root (Studio,
+// CLI, a test); this service sees them only as the registry's answer. Requirements are never derived from what the
+// thing is called: a part with the role 'level' requires a storey stack whether the subject is "home" or "xyz".
+#pragma once
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include "nexa/application/derivations.hpp"
+#include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/validator.hpp"
+#include "nexa/application/completion.hpp"
+#include "nexa/planning/capability.hpp"
+#include "nexa/planning/physical_system_plan.hpp"
+#include "nexa/planning/plan.hpp"
+#include "nexa/planning/vocabulary.hpp"
+
+namespace nexa::application {
+
+using nexa::foundation::Json;
+
+class IPhysicalPlanner {
+ public:
+  virtual ~IPhysicalPlanner() = default;
+  virtual nexa::planning::PhysicalSystemPlan plan(const nexa::knowledge::ValidatedPhysicalGraph& understanding) const = 0;
+};
+
+class SemanticPlanner final : public IPhysicalPlanner {
+ public:
+  nexa::planning::PhysicalSystemPlan plan(const nexa::knowledge::ValidatedPhysicalGraph& understanding) const override {
+    using namespace nexa::knowledge;
+    using namespace nexa::planning;
+    // NEXA's own derivations first (storey by name -> role level;
+    // ordinal storeys -> above), on a copy: the saved understanding is not rewritten here, the plan carries the result
+    PhysicalGraph g = understanding.graph;
+    deriveFromRoles(g);
+
+    PhysicalSystemPlan s;
+    s.subject = g.subject.empty() ? g.requested_subject : g.subject;
+    s.subject_type = "understood." + vocabulary::slugify(s.subject.empty() ? "thing" : s.subject);
+    s.purpose = g.purpose;
+    for (const auto& sys : g.systems) s.systems.push_back({sys.id, sys.name, sys.purpose});
+    for (const auto& p : g.parts) {
+      SemanticPart sp; sp.id = p.id; sp.name = p.name; sp.system = p.system; sp.parent = g.part(p.parent) ? p.parent : ""; sp.material = p.material;
+      sp.shape = name(p.shape); sp.count = p.count; sp.role = roleFromName(name(p.role)); sp.material_behaviour = name(p.material_behaviour); sp.provenance = name(p.provenance); sp.source = p.source; sp.claim_id = p.claim_id;
+      for (const auto& d : g.dimensions) if (d.part == p.id) sp.sizes.push_back({name(d.measure), d.si(), name(d.provenance)});
+      s.parts.push_back(sp);
+    }
+    for (const auto& r : g.relationships) {
+      if (!g.part(r.from) || !g.part(r.to)) continue;
+      SemanticRelation sr; sr.from = r.from; sr.to = r.to; sr.type = name(r.type); sr.axis = name(r.axis); sr.provenance = name(r.provenance); sr.source = r.source; sr.note = r.note; sr.claim_id = r.claim_id;
+      s.relations.push_back(sr);
+    }
+    for (const auto& b : g.behaviours) {
+      if (!g.part(b.part)) continue;
+      MotionRequirement m; m.part = b.part; m.driven_by = b.driven_by; m.note = b.note; m.kind = name(b.kind); m.axis = name(b.axis);
+      m.amount = b.amount; m.period_s = b.period_s; m.phase_fraction = b.phase_fraction; m.provenance = name(b.provenance);
+      s.behaviours.push_back(m);
+    }
+    if (g.cycle) { CycleRequirement c; c.name = g.cycle->name; c.duration_s = g.cycle->duration_s; for (const auto& st : g.cycle->stages) c.stages.push_back({st.name, st.describes, st.at_fraction}); s.cycle = c; }
+    s.uncertainty = g.uncertainties;
+    s.named_states = g.states;
+    s.precision = name(g.precision);
+    s.ignored_operations = g.ignored_operations;
+    s.assessment_lines.push_back("assessment: " + understanding.assessment.summary());
+    s.degraded = understanding.assessment.degraded;
+    s.deriveStructure();
+    deriveRequirements(s);
+    deriveUnresolved(s);
+    return s;
+  }
+
+  /** What the planner itself could not settle from the structure - questions, not assumptions. */
+  static void deriveUnresolved(nexa::planning::PhysicalSystemPlan& s) {
+    using namespace nexa::planning;
+    const auto levels = s.idsWithRole(SemanticRole::Level);
+    if (levels.size() >= 2) {
+      for (const auto& l : levels) {
+        bool lowest = std::none_of(s.spatial_constraints.begin(), s.spatial_constraints.end(), [&](const SpatialConstraint& c) { return c.kind == "above" && c.a == l; });
+        bool carried = std::any_of(s.support.edges.begin(), s.support.edges.end(), [&](const GraphEdge& e) { return e.to == l; });
+        if (!lowest && !carried) s.unresolved.push_back("nothing is said to carry '" + s.nameOf(l) + "': the load path from it to the ground is unknown");
+      }
+    }
+    for (const auto& p : s.parts) if (p.role == SemanticRole::Opening && std::none_of(s.interfaces.begin(), s.interfaces.end(), [&](const Interface& i) { return i.kind == "opening" && i.part_a == p.id; }))
+      s.unresolved.push_back("what '" + p.name + "' opens through is not said");
+    for (const auto& b : s.behaviours) if (!b.driven_by.empty() && !s.part(b.driven_by)) s.unresolved.push_back("'" + s.nameOf(b.part) + "' is said to be driven by '" + b.driven_by + "', which is not a part");
+  }
+
+  /**
+   * Typed, versioned capability requirements from roles and relations only. Every requirement says which plan element
+   * made it necessary, so an unsupported one points back to the graph.
+   */
+  static void deriveRequirements(nexa::planning::PhysicalSystemPlan& s) {
+    using namespace nexa::planning;
+    auto joined = [](const std::vector<std::string>& v) { std::string o; for (const auto& x : v) { if (!o.empty()) o += ", "; o += x; } return o; };
+    auto need = [&](const char* id, const std::string& because, bool hard = true) { s.capability_requirements.push_back({id, because, hard}); };
+    auto needB = [&](const char* id, const std::string& because) { s.behaviour_requirements.push_back({id, because, true}); };
+
+    need("concept.part-entity/v1", s.parts.empty() ? "the thing itself" : std::to_string(s.parts.size()) + " understood parts must each become an entity");
+    bool nested = false; for (const auto& p : s.parts) if (!p.parent.empty() || !p.system.empty()) nested = true;
+    if (nested) need("assembly.hierarchy/v1", "parts are mounted in or on other parts or grouped in systems");
+
+    const auto levels = s.idsWithRole(SemanticRole::Level);
+    if (!levels.empty()) need("construction.storey-stack/v1", "parts with the role level: " + joined(levels));
+    const auto openings = s.idsWithRole(SemanticRole::Opening);
+    std::vector<std::string> opensThrough; for (const auto& r : s.relations) if (r.type == "opens_through") opensThrough.push_back(r.from + " opens_through " + r.to);
+    if (!openings.empty() || !opensThrough.empty()) need("assembly.host-opening/v1", openings.empty() ? joined(opensThrough) : "parts with the role opening: " + joined(openings));
+    const auto circulation = s.idsWithRole(SemanticRole::Circulation);
+    const auto spaces = s.idsWithRole(SemanticRole::Space);
+    if (!spaces.empty()) need("spatial.space-layout/v1", "occupied spaces need their own boundaries, placement and access: " + joined(spaces));
+    if (!circulation.empty() && levels.size() >= 2) need("construction.stair-connection/v1", "parts with the role circulation between storeys: " + joined(circulation));
+    if (!levels.empty()) {
+      // walls: a structural element something opens through, or that carries a storey
+      std::vector<std::string> walls;
+      for (const auto& p : s.parts) {
+        if (p.role != SemanticRole::StructuralElement && p.role != SemanticRole::Unknown) continue;
+        bool wall = !s.sourcesOf(p.id, "opens_through").empty();
+        for (const auto& t : s.targetsOf(p.id, "supports")) if (std::find(levels.begin(), levels.end(), t) != levels.end()) wall = true;
+        if (wall) walls.push_back(p.id);
+      }
+      need("construction.wall-run/v1", walls.empty() ? "a storeyed thing is enclosed; no part was named as its walls, so they belong to the storeys" : "structural elements that host openings or carry a storey: " + joined(walls));
+      // foundation: below the lowest storey, or the bottom of a supports chain carrying a storey
+      std::vector<std::string> footing;
+      for (const auto& p : s.parts) {
+        if (p.role == SemanticRole::Level || p.role == SemanticRole::Opening || p.role == SemanticRole::Circulation) continue;
+        bool below = false; for (const auto& l : levels) if (s.related(p.id, "below", l) || s.related(l, "above", p.id)) below = true;
+        bool carries = false; for (const auto& t : s.targetsOf(p.id, "supports")) if (std::find(levels.begin(), levels.end(), t) != levels.end()) carries = true;
+        if (below || (carries && s.sourcesOf(p.id, "supports").empty())) footing.push_back(p.id);
+      }
+      if (!footing.empty()) need("construction.foundation/v1", "structural elements under the storeys: " + joined(footing));
+      // roof: a non-level part above a storey that nothing stands above
+      std::vector<std::string> roofs;
+      for (const auto& p : s.parts) {
+        if (p.role == SemanticRole::Level) continue;
+        bool aboveALevel = false; for (const auto& l : levels) if (s.related(p.id, "above", l) || s.related(l, "below", p.id)) aboveALevel = true;
+        if (aboveALevel && s.sourcesOf(p.id, "above").empty()) roofs.push_back(p.id);
+      }
+      if (!roofs.empty()) need("construction.roof/v1", "parts above the top storey: " + joined(roofs));
+      const auto surfaces = s.idsWithRole(SemanticRole::Surface);
+      if (!surfaces.empty()) need("assembly.attached-layer/v1", "parts with the role surface: " + joined(surfaces), false);
+      std::vector<std::string> members;
+      for (const auto& p : s.parts) if (p.role == SemanticRole::StructuralElement && vocabulary::hasWord(p.name + " " + p.id, {"joist", "joists", "beam", "beams", "truss", "trusses", "rafter", "rafters", "stud", "studs", "purlin", "purlins"})) members.push_back(p.id);
+      if (!members.empty()) need("assembly.structural-member/v1", "structural members under a storey or a roof: " + joined(members), false);
+      std::vector<std::string> other;
+      for (const auto& p : s.parts) if (p.role == SemanticRole::Equipment || p.role == SemanticRole::Space) other.push_back(p.id);
+      if (!other.empty()) need("construction.placed-inside/v1", "parts without a layout of their own (rooms, equipment): " + joined(other), false);
+    }
+    // a mechanism: joints between MOVING parts. A relation word alone is not a joint - the 3B said "windows slides_in
+    // walls" for a house (N2 integration run, 2026-09-13) - so a joint needs a part with the role mechanism or a part
+    // that a motion moves at one of its ends.
+    auto moves = [&](const std::string& id) {
+      const auto* p = s.part(id); if (p && p->role == SemanticRole::Mechanism) return true;
+      return std::any_of(s.behaviours.begin(), s.behaviours.end(), [&](const MotionRequirement& m) { return m.part == id && m.kind != "state_change"; });
+    };
+    std::vector<std::string> joints;
+    for (const auto& r : s.relations) if ((r.type == "rotates_about" || r.type == "slides_in" || r.type == "drives") && (moves(r.from) || moves(r.to))) joints.push_back(r.from + " " + r.type + " " + r.to);
+    const auto mechanisms = s.idsWithRole(SemanticRole::Mechanism);
+    if (!joints.empty() || !mechanisms.empty()) need("assembly.kinematic-joint/v1", joints.empty() ? "parts with the role mechanism: " + joined(mechanisms) : joined(joints));
+    if (!s.relations.empty()) need("assembly.relation-adjustment/v1", std::to_string(s.relations.size()) + " relations place parts against one another", false);
+    // material behaviour (N2): what the parts are made of demands a physics NEXA may not have
+    std::vector<std::string> soft, fluid, flexible, granular;
+    for (const auto& p : s.parts) {
+      if (p.material_behaviour == "soft_tissue") soft.push_back(p.id); else if (p.material_behaviour == "fluid") fluid.push_back(p.id);
+      else if (p.material_behaviour == "flexible") flexible.push_back(p.id); else if (p.material_behaviour == "granular") granular.push_back(p.id);
+    }
+    if (!soft.empty()) need("physics.deformable-tissue/v1", "parts of soft tissue: " + joined(soft));
+    if (!fluid.empty()) need("physics.fluid-volume/v1", "parts that are fluids: " + joined(fluid));
+    if (!flexible.empty()) need("physics.flexible-body/v1", "flexible parts: " + joined(flexible), false);
+    if (!granular.empty()) need("physics.granular-volume/v1", "granular parts: " + joined(granular), false);
+    // precision (N2): what the whole thing needs to work
+    if (s.precision == "machined") need("precision.machined/v1", "the thing needs machined precision to work");
+    else if (s.precision == "fitted") need("precision.fitted/v1", "the thing needs fitted precision to work", false);
+
+    // behaviour requirements, one per motion kind present, and the cycle
+    std::vector<std::string> kinds;
+    for (const auto& b : s.behaviours) if (std::find(kinds.begin(), kinds.end(), b.kind) == kinds.end()) kinds.push_back(b.kind);
+    for (const auto& k : kinds) {
+      std::vector<std::string> parts; for (const auto& b : s.behaviours) if (b.kind == k) parts.push_back(b.part);
+      const std::string id = k == "rotate" ? "behaviour.motion.rotate/v1" : k == "translate" ? "behaviour.motion.translate/v1" : k == "open_close" ? "behaviour.motion.open-close/v1"
+                           : k == "state_change" ? "behaviour.motion.state-change/v1" : "behaviour.motion.flow/v1";
+      needB(id.c_str(), "parts that " + k + ": " + joined(parts));
+    }
+    if (s.cycle) needB("behaviour.cycle/v1", "the " + std::to_string(s.cycle->stages.size()) + "-stage cycle '" + s.cycle->name + "'");
+  }
+};
+
+/** Everything the service decided, for the log, the interface and the tests. */
+struct PlanOutcome {
+  bool ok = false;
+  nexa::planning::PhysicalSystemPlan system;
+  nexa::planning::ProviderSelection construction, behaviour;
+  nexa::planning::CreationPlan plan;
+  std::string error_code, detail;
+  // capability_coverage settled from the selection (N2): the understanding's assessment with that one dimension
+  // filled - PASS when the construction is Supported, FAIL otherwise - and the typed requirements nothing covers
+  nexa::knowledge::Assessment assessment;
+  std::vector<std::string> unsupported_requirements;
+  // the construction gate (N7): whether what was understood is complete for the chosen capability's scope; settles
+  // physical_system_completeness (PASS/FAIL) and generation_status (GEOMETRY_BUILT only when the gate passes and a plan was built)
+  nexa::planning::CompletenessGate gate;
+  // N7A.4: what grounded completion filled, and with what provenance; null when nothing needed filling
+  Json completion = Json();
+  Json toJson() const {
+    return Json{{"ok", ok}, {"error_code", error_code}, {"detail", detail}, {"construction", construction.toJson()}, {"behaviour", behaviour.toJson()},
+                {"assessment", assessment.toJson()}, {"unsupported_requirements", unsupported_requirements}, {"gate", gate.toJson()},
+                {"system", system.toJson()}, {"plan_entities", plan.entities.size()}, {"provider_id", plan.provider_id}};
+  }
+  /** The selection alone, as the understanding file records it. */
+  Json selectionJson() const { return Json{{"construction", construction.toJson()}, {"behaviour", behaviour.toJson()}, {"gate", gate.toJson()}}; }
+  /** What the product may say. */
+  bool built() const { return ok && gate.passed; }
+  /** What a person is told about how this was decided, in order. */
+  std::vector<std::string> explanation() const {
+    std::vector<std::string> lines;
+    lines.push_back("construction: " + std::string(nexa::planning::ProviderSelection::name(construction.kind)) + " - " + construction.reason);
+    for (const auto& c : construction.considered) lines.push_back("  considered " + c);
+    lines.push_back("behaviour: " + std::string(nexa::planning::ProviderSelection::name(behaviour.kind)) + " - " + behaviour.reason);
+    return lines;
+  }
+};
+
+class WorldPlanningService {
+ public:
+  WorldPlanningService(std::shared_ptr<const IPhysicalPlanner> planner, std::shared_ptr<const nexa::planning::ICapabilityRegistry> registry)
+      : planner_(std::move(planner)), registry_(std::move(registry)) {}
+
+  /** `revision`: which build of this understanding this is (1 for the first; a preview or a rebuild after a change is the next). Recorded in every entity's origin. */
+
+  /**
+   * Plan, then fill what the chosen capability said it needs, then plan again (N7A.4). One round, never a loop.
+   *
+   * The first plan asks the capability what it needs and which needs are unmet. Completion fills them from the
+   * strongest evidence there is - the person's words, the answer's own words, a licensed source - and assumes the
+   * capability's default only when there is nothing else, marking it as an assumption the gate refuses to count. The
+   * second plan is over the completed understanding, so the world that gets built contains what was filled.
+   *
+   * `candidates` are what a licensed source proposes; pass none and completion still recovers what the model itself
+   * said. The understanding is CHANGED: added parts carry their provenance, and the report says what happened.
+   */
+  PlanOutcome planWithCompletion(nexa::knowledge::ValidatedPhysicalGraph& understanding,
+                                 const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
+                                 const std::vector<std::string>& request_words,
+                                 CompletionReport& report, int revision = 1) const {
+    PlanOutcome first = plan(understanding, revision);
+    if (first.gate.missing_ids.empty()) return first;
+    auto provider = registry_->construction(first.construction.provider_id);
+    if (!provider) return first;
+    const auto slots = provider->slots(first.system);
+    if (slots.empty()) return first;
+    report = complete(understanding.graph, slots, first.gate.missing_ids, candidates, request_words);
+    if (report.outcomes.empty()) return first;
+    PlanOutcome second = plan(understanding, revision);
+    second.completion = report.toJson();
+    for (const auto& line : report.lines()) second.plan.assumptions.push_back(line);
+    return second;
+  }
+
+  PlanOutcome plan(const nexa::knowledge::ValidatedPhysicalGraph& understanding, int revision = 1) const {
+    using nexa::planning::ProviderSelection;
+    PlanOutcome out;
+    out.assessment = understanding.assessment;
+    out.system = planner_->plan(understanding);
+    const auto systemErrors = out.system.validate();
+    if (!systemErrors.empty()) { out.error_code = "INVALID_PHYSICAL_SYSTEM_PLAN"; out.detail = systemErrors.front(); return out; }
+    out.construction = registry_->selectConstruction(out.system);
+    out.behaviour = registry_->selectBehaviour(out.system);
+    settleCoverage(out);
+    if (!out.construction.usable()) { out.error_code = "CAPABILITY_UNAVAILABLE"; out.detail = out.construction.reason; return out; }
+    auto provider = registry_->construction(out.construction.provider_id);
+    if (!provider) { out.error_code = "PROVIDER_MISSING"; out.detail = "the registry chose " + out.construction.provider_id + " but cannot hand it over"; return out; }
+    out.gate = provider->gate(out.system);
+    out.assessment.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness) = out.gate.passed ? nexa::knowledge::Outcome::Pass : nexa::knowledge::Outcome::Fail;
+    auto built = provider->build(out.system);
+    if (!built.ok) { out.error_code = built.error_code.empty() ? "PROVIDER_FAILED" : built.error_code; out.detail = built.detail; return out; }
+    out.plan = std::move(built.plan);
+    // N7A.5: how far this actually got. The gate settles CONCEPT_COMPLETE; raising the plan settles GEOMETRY_GENERATED;
+    // the capability's own constraint report settles CONSTRAINTS_SATISFIED. Nothing here may award a higher level.
+    out.assessment.generation_status = out.gate.passed ? nexa::knowledge::Generation::ConceptComplete : nexa::knowledge::Generation::SemanticOutline;
+    if (out.gate.passed && !out.plan.entities.empty()) out.assessment.generation_status = nexa::knowledge::Generation::GeometryGenerated;
+    out.plan.assumptions.push_back(std::string("construction gate (") + out.gate.scope + "): " + (out.gate.passed ? "passed" : "not passed"));
+    for (const auto& m : out.gate.missing) out.plan.limitations.push_back("incomplete: " + m);
+    out.plan.provider_id = out.construction.provider_id;
+    out.plan.revision = revision;
+    // behaviour, through its own selection (made above, with the construction's)
+    if (out.behaviour.usable() && !out.behaviour.provider_id.empty()) {
+      if (auto bp = registry_->behaviour(out.behaviour.provider_id)) bp->apply(out.system, out.plan);
+    }
+    // what travels with the plan: the selection, the unsupported requirements, the understanding's own caveats
+    out.plan.assumptions.push_back("selection: " + std::string(ProviderSelection::name(out.construction.kind)) + " by " + out.construction.provider_id + " - " + out.construction.reason);
+    for (const auto& id : out.construction.missing_requirements) out.plan.limitations.push_back("unsupported: " + id + " (" + because(out.system, id) + ")");
+    for (const auto& id : out.behaviour.missing_requirements) out.plan.limitations.push_back("unsupported: " + id + " (" + because(out.system, id) + ")");
+    for (const auto& line : out.system.assessment_lines) out.plan.assumptions.push_back(line);
+    if (out.system.degraded) out.plan.limitations.push_back("part of the understanding could not be made to hold together and was left out; see its uncertainties");
+    if (!out.system.ignored_operations.empty()) { std::string list; for (const auto& o : out.system.ignored_operations) { if (!list.empty()) list += ", "; list += o; } out.plan.assumptions.push_back("the model offered build operations (" + list + "); ignored - NEXA derived what it needs from the structure"); }
+    const auto errors = out.plan.validate();
+    if (!errors.empty()) { out.error_code = "INVALID_CREATION_PLAN"; out.detail = errors.front(); return out; }
+    out.ok = true;
+    return out;
+  }
+
+  const nexa::planning::ICapabilityRegistry& registry() const { return *registry_; }
+
+  /** The typed requirements a planner derives for an understanding, as the understanding file records them. */
+  static Json requirementsJson(const nexa::planning::PhysicalSystemPlan& s) {
+    Json a = Json::array();
+    for (const auto& r : s.capability_requirements) a.push_back({{"id", r.id}, {"because", r.because}, {"hard", r.hard}, {"for", "construction"}});
+    for (const auto& r : s.behaviour_requirements) a.push_back({{"id", r.id}, {"because", r.because}, {"hard", r.hard}, {"for", "behaviour"}});
+    return a;
+  }
+
+  /**
+   * The plan's own words for one requirement id, generated from THIS answer's parts and roles - for example
+   * "parts with the role level: ground_floor, first_floor". Public because the screen must never show a person a
+   * capability id: `construction.storey-stack/v1` means nothing to anyone outside this codebase, while the `because`
+   * describes whatever was actually asked for, in any domain. Both lists are searched, since unsupported_requirements
+   * merges construction and behaviour ids.
+   *
+   * Empty when the id carries no generated reason. Callers that put the text on screen must use this and drop the
+   * empty ones, because there is no sentence a person can read in an identifier. `because` keeps the old sentinel for
+   * logs and records, where a placeholder is better than a blank.
+   */
+  static std::string reasonOrEmpty(const nexa::planning::PhysicalSystemPlan& s, const std::string& id) {
+    for (const auto& r : s.capability_requirements) if (r.id == id) return r.because;
+    for (const auto& r : s.behaviour_requirements) if (r.id == id) return r.because;
+    return {};
+  }
+  static std::string because(const nexa::planning::PhysicalSystemPlan& s, const std::string& id) {
+    const std::string r = reasonOrEmpty(s, id);
+    return r.empty() ? "required by the plan" : r;
+  }
+
+ private:
+  static void settleCoverage(PlanOutcome& out) {
+    using nexa::knowledge::Dimension; using nexa::knowledge::Outcome; using nexa::planning::ProviderSelection;
+    out.unsupported_requirements = out.construction.missing_requirements;
+    for (const auto& id : out.behaviour.missing_requirements) if (std::find(out.unsupported_requirements.begin(), out.unsupported_requirements.end(), id) == out.unsupported_requirements.end()) out.unsupported_requirements.push_back(id);
+    const bool covered = out.construction.kind == ProviderSelection::Kind::Supported && out.behaviour.kind == ProviderSelection::Kind::Supported;
+    out.assessment.of(Dimension::CapabilityCoverage) = covered ? Outcome::Pass : Outcome::Fail;
+  }
+  std::shared_ptr<const IPhysicalPlanner> planner_;
+  std::shared_ptr<const nexa::planning::ICapabilityRegistry> registry_;
+};
+
+}  // namespace nexa::application

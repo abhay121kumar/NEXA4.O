@@ -10,8 +10,10 @@
 //                                                 print the hierarchy, and save the understanding
 //
 // Exit codes: 0 done, 2 the request was refused (the reason is printed in plain words), 1 something went wrong.
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -20,12 +22,19 @@
 #include <vector>
 
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/application/construction_admission.hpp"
+#include "nexa/knowledge/adapters/bot_ontology.hpp"
+#include "nexa/knowledge/adapters/wikidata_sparql.hpp"
+#include "nexa/knowledge/claim_store.hpp"
 #include "nexa/knowledge/knowledge_source.hpp"
 #include "nexa/behaviour/evaluate.hpp"
 #include "nexa/behaviour/states.hpp"
-#include "nexa/application/mapping/plan_from_understanding.hpp"
+#include "nexa/application/planning_service.hpp"
+#include "nexa/creation/mechanism/mechanism_planner.hpp"
+#include "nexa/creation/standard_providers.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/creation/templates/all.hpp"
+#include "nexa/runtime/projector.hpp"
 #include "nexa/intent/compiler.hpp"
 #include "nexa/intent/interpreter.hpp"
 #include "nexa/interaction/conversation.hpp"
@@ -51,6 +60,40 @@ struct LogSink final : nexa::creation::IWorldSink {
 };
 
 void say(const std::string& line) { std::fputs(line.c_str(), stdout); std::fputc('\n', stdout); }
+
+// The CLI's composition root (checkpoint N1): the only place in this program that constructs a provider. The registry
+// holds the templates and creation's standard construction and behaviour providers; the planning service asks it.
+// The CLI draws nothing, so its projector is the null one.
+struct Composition {
+  std::shared_ptr<nexa::planning::CapabilityRegistry> registry = nexa::creation::standardRegistry();
+  nexa::application::WorldPlanningService planning{std::make_shared<nexa::application::SemanticPlanner>(), registry};
+  nexa::runtime::NullProjector projector;
+  Composition() { registry->add(nexa::creation::standardTemplates()); }
+};
+Composition& compose() { static Composition c; return c; }
+
+/** Where this executable lives, so shipped assets are found however the program was launched. Set in main(). */
+std::filesystem::path g_exe_dir;
+
+/**
+ * The knowledge pack NEXA ships with (N7A.4). Looked for beside the executable and above it, then from the working
+ * directory, so a build tree, an install tree and a run from the repository root all find the same pack. Returns ""
+ * when there is none, and the caller then says so rather than pretending knowledge was consulted.
+ */
+std::string shippedKnowledgePack() {
+  const char* kRelative = "assets/knowledge/dwelling-candidates-20260913";
+  std::vector<std::filesystem::path> roots;
+  for (auto base : {g_exe_dir, std::filesystem::current_path()}) {
+    std::error_code ec; auto p = base;
+    for (int up = 0; up < 6 && !p.empty(); ++up) { roots.push_back(p); p = p.parent_path(); }
+  }
+  for (const auto& r : roots) {
+    std::error_code ec;
+    const auto candidate = r / kRelative;
+    if (std::filesystem::is_directory(candidate, ec)) return candidate.string();
+  }
+  return "";
+}
 
 bool readFile(const std::string& path, std::string& out) {
   std::ifstream in(path, std::ios::binary);
@@ -94,9 +137,7 @@ Understood understand(const std::string& sentence) {
     return u;
   }
   u.intent = compiled.document;
-  nexa::planning::CapabilityRegistry registry;
-  registry.add(nexa::creation::standardTemplates());
-  auto planned = registry.createPlan(u.intent);
+  auto planned = compose().registry->createPlan(u.intent);
   if (!planned.ok) {
     say(planned.detail.empty() ? "I cannot make that yet." : planned.detail + ".");
     u.exitCode = 2;
@@ -315,12 +356,32 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
   say("Model: " + id.weights_file + " (" + id.licence + ") " + id.weights_fingerprint);
 
   auto client = std::make_shared<LlamaCppClient>(cfg);
-  // NEXA_KNOWLEDGE_FILE: a licensed local corpus of physical claims, chosen by the owner; none means the model alone
+  // The knowledge store (N4): NEXA_KNOWLEDGE_PACK (a versioned pack or a directory of packs), else the older one-document
+  // NEXA_KNOWLEDGE_FILE, else none. A configured store that cannot be read stays configured, so the understanding
+  // records an honest coverage failure rather than silence.
   std::shared_ptr<nexa::knowledge::IKnowledgeSource> source;
-  if (const char* kf = std::getenv("NEXA_KNOWLEDGE_FILE")) if (*kf) {
+  // N7A.4: NEXA ships its own candidate pack and uses it. The pack proposes and can raise no expectation (N7A.2R), so
+  // switching it on cannot make a gate pass; it only stops the model answering unaided. NEXA_KNOWLEDGE_PACK overrides
+  // the shipped one, and NEXA_KNOWLEDGE_PACK=none turns knowledge off entirely for a comparison run.
+  std::string packPath;
+  if (const char* pk = std::getenv("NEXA_KNOWLEDGE_PACK")) packPath = pk;
+  const bool off = packPath == "none";
+  if (packPath.empty()) {
+    packPath = shippedKnowledgePack();
+    if (packPath.empty()) say("Knowledge: no pack is configured and none was found beside the executable; this run answers unaided.");
+  }
+  if (off) say("Knowledge: switched off by NEXA_KNOWLEDGE_PACK=none; this run answers unaided.");
+  else if (!packPath.empty()) { const char* pk = packPath.c_str(); {
+    auto pack = std::make_shared<nexa::knowledge::KnowledgePackSource>(pk);
+    if (pack->available()) say("Knowledge: pack " + pack->store().describe() + ", " + std::to_string(pack->store().claimCount()) + " claims from " + std::to_string(pack->store().sources().size()) + " source(s)");
+    else { say("Knowledge: the configured pack is not available - " + (pack->store().problems().empty() ? std::string(pk) : pack->store().problems().front())); say("  this run will record an honest coverage failure"); }
+    source = pack;
+  } }
+  if (!source && !off) if (const char* kf = std::getenv("NEXA_KNOWLEDGE_FILE")) if (*kf) {
     auto file = std::make_shared<nexa::knowledge::FileKnowledgeSource>(kf);
-    if (file->loaded()) { say("Knowledge: " + file->name() + " (" + file->licence() + "), " + std::to_string(file->entries()) + " entries"); source = file; }
-    else say("Knowledge: " + file->problem() + "; continuing with the model alone");
+    if (file->loaded()) say("Knowledge: " + file->name() + " (" + file->licence() + "), " + std::to_string(file->entries()) + " entries");
+    else say("Knowledge: " + file->problem() + "; this run will record an honest coverage failure");
+    source = file;
   }
   nexa::application::NexaApplication app(client, {}, source);
   auto result = app.understand(sentence, [](const nexa::application::Progress& p) {
@@ -345,7 +406,18 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
   for (const auto& x : result.validated.removed_information) say("  removed: " + x);
   { char buf[96]; std::snprintf(buf, sizeof buf, "First response %.0f s, outline %.0f s, total %.0f s", result.seconds_to_first_response, result.seconds_to_outline, result.seconds_total); say(buf); }
   say("Knowledge source: " + result.knowledge_source + " (" + std::to_string(result.knowledge_claims) + " candidates, " + std::to_string(result.retrieved_kept) + " kept with provenance)");
+  if (result.evidence.is_object()) {
+    say("  evidence: store " + result.evidence.value("store", std::string("none")) + (result.evidence.value("store_available", false) ? ", available" : ", not available")
+        + ", kept " + std::to_string(result.evidence.value("kept", 0)) + ", dropped " + std::to_string(result.evidence.contains("dropped") ? result.evidence["dropped"].size() : 0)
+        + ", conflicts " + std::to_string(result.evidence.contains("conflicts") ? result.evidence["conflicts"].size() : 0));
+    const std::string why = result.evidence.value("unchecked_reason", std::string());
+    if (!why.empty()) say("  nothing external could be checked: " + why);
+    if (result.evidence.contains("external_components")) { std::string list; for (const auto& c : result.evidence["external_components"]) { if (!list.empty()) list += ", "; list += c.get<std::string>(); } if (!list.empty()) say("  the store lets NEXA expect these parts: " + list); }
+  }
   say("Derived by NEXA from the parts' roles and names: " + std::to_string(result.derived_relations) + " relation(s), marked 'derived'");
+  say("Capability requirements derived from the structure (" + std::to_string(result.capability_requirements.size()) + ", typed and versioned; never authored by the model):");
+  for (const auto& req : result.capability_requirements) say("  " + req.value("id", std::string()) + (req.value("hard", true) ? "" : " (soft)") + " - " + req.value("because", std::string()));
+  if (!result.validated.graph.ignored_operations.empty()) { std::string list; for (const auto& o : result.validated.graph.ignored_operations) { if (!list.empty()) list += ", "; list += o; } say("  the model offered build operations (" + list + "); ignored"); }
   say("Concept structure - geometry not yet constructed.");
   if (!outPath.empty()) {
     if (nexa::application::NexaApplication::save(result, outPath)) say("Saved: " + outPath);
@@ -360,9 +432,55 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
   nexa::application::NexaApplication app(nullptr);
   nexa::application::UnderstandingResult u;
   if (!app.load(understandingPath, u)) { say("That is not an understanding NEXA can read: " + understandingPath); return 1; }
-  const auto plan = nexa::application::mapping::planFromUnderstanding(u.validated);
-  const auto errors = plan.validate();
-  if (!errors.empty()) { say("The plan does not hold: " + errors.front()); return 1; }
+  // N7A.4: fill what the chosen capability needs, from the strongest evidence there is, then plan the completed
+  // understanding. The candidates come from the shipped pack when one is configured; without it, whatever the model
+  // itself said is still recovered.
+  std::vector<nexa::knowledge::KnowledgeClaim> candidates;
+  { const std::string pk = shippedKnowledgePack();
+    if (pk.empty()) say("Knowledge: no pack was found beside the executable; completion will have no retrieved candidates.");
+    else { nexa::knowledge::KnowledgePackSource src(pk);
+           candidates = src.lookup(u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head, u.validated.graph.source_prompt);
+           if (src.available()) say("Knowledge: pack " + src.store().describe() + ", " + std::to_string(src.store().claimCount()) + " claims, offering " + std::to_string(candidates.size()) + " candidates for this thing");
+           else say("Knowledge: the pack at " + pk + " could not be read; completion will have no retrieved candidates."); } }
+  nexa::application::CompletionReport completion;
+  nexa::application::PlanOutcome outcome =
+      compose().planning.planWithCompletion(u.validated, candidates, nexa::planning::vocabulary::wordsOf(u.validated.graph.source_prompt.empty() ? u.validated.graph.requested_subject : u.validated.graph.source_prompt), completion);
+  for (const auto& l : outcome.explanation()) say(l);
+  if (!completion.outcomes.empty()) {
+    say("completion: " + std::to_string(completion.added) + " filled from the request, the answer or a source; "
+        + std::to_string(completion.assumed) + " assumed by the capability; " + std::to_string(completion.unresolved) + " left open");
+    for (const auto& o : completion.outcomes) say("  " + o.slot_id + ": " + o.how);
+  }
+  const auto admission = nexa::application::admitConstruction(u.validated, outcome);
+  nexa::application::NexaApplication::recordSelection(u, outcome);
+  say("construction gate (" + outcome.gate.scope + "): " + (outcome.gate.passed ? "PASSED" : "NOT PASSED"));
+  for (const auto& p : outcome.gate.present) say("  present: " + p);
+  for (const auto& m : outcome.gate.missing) say("  missing: " + m);
+  say(nexa::application::NexaApplication::statusLine(u));
+  // the selection and the coverage it settles, kept beside the world (the understanding file itself is not rewritten)
+  writeFile(outPath + ".selection.json", Json{{"understanding", understandingPath}, {"capability_requirements", u.capability_requirements}, {"capability_selection", u.capability_selection},
+                                              {"unsupported_requirements", u.validated.unsupported_requirements}, {"assessment", u.validated.assessment.toJson()}, {"admission", admission.toJson()}}.dump(1));
+  say("capability_coverage: " + std::string(nexa::knowledge::name(u.validated.assessment.of(nexa::knowledge::Dimension::CapabilityCoverage))) + " (settled by the registry's selection; recorded in " + outPath + ".selection.json)");
+  // N5: the universal plan the providers read, and its mechanism translation when anything moves or is jointed, kept beside the world
+  writeFile(outPath + ".system.json", outcome.system.toJson().dump(1));
+  say("physical system plan " + outcome.system.schema + ": " + std::to_string(outcome.system.parts.size()) + " parts, " + std::to_string(outcome.system.assemblies.size()) + " assemblies, "
+      + std::to_string(outcome.system.interfaces.size()) + " interfaces; containment " + std::to_string(outcome.system.containment.edges.size()) + ", support " + std::to_string(outcome.system.support.edges.size())
+      + ", flow " + std::to_string(outcome.system.flow.edges.size()) + ", kinematic " + std::to_string(outcome.system.kinematic.edges.size()) + " edges; " + std::to_string(outcome.system.spatial_constraints.size())
+      + " spatial constraints, " + std::to_string(outcome.system.state_variables.size()) + " state variables, " + std::to_string(outcome.system.unresolved.size()) + " unresolved -> " + outPath + ".system.json");
+  for (const auto& q : outcome.system.unresolved) say("  unresolved: " + q);
+  if (outcome.plan.solver_report.is_object() && outcome.plan.solver_report.contains("constraints")) {
+    int hardN = 0, softN = 0, unsat = 0; for (const auto& c : outcome.plan.solver_report["constraints"]) { (c.value("hard", true) ? hardN : softN)++; if (!c.value("satisfied", false)) ++unsat; }
+    say("solver: " + std::to_string(hardN) + " hard and " + std::to_string(softN) + " soft constraints, " + std::to_string(unsat) + " unsatisfied (soft only), " + std::to_string(outcome.plan.solver_report.value("iterations", 0)) + " round(s), "
+        + (outcome.plan.solver_report.value("complete", true) ? "complete" : "INCOMPLETE") + "; trade-offs " + std::to_string(outcome.plan.solver_report["trade_offs"].size()));
+    for (const auto& c : outcome.plan.solver_report["constraints"]) say(std::string("  ") + (c.value("satisfied", false) ? "ok   " : "FAIL ") + (c.value("hard", true) ? "hard " : "soft ") + c.value("name", std::string()) + ": " + c.value("explanation", std::string()) + (c.value("repair", std::string()).empty() ? "" : " [repaired: " + c.value("repair", std::string()) + "]"));
+  }
+  const auto mechanism = nexa::creation::mechanism::planMechanism(outcome.system);
+  if (mechanism.hasMechanism()) {
+    writeFile(outPath + ".mechanism.json", mechanism.toJson().dump(1));
+    say("mechanism plan: " + std::to_string(mechanism.links.size()) + " links, " + std::to_string(mechanism.joints.size()) + " joints, " + std::to_string(mechanism.drivers.size()) + " drivers -> " + outPath + ".mechanism.json (no capability builds it yet)");
+  }
+  if (!admission.accepted) { say(admission.message()); return 1; }
+  const auto& plan = outcome.plan;
   LogSink sink;
   nexa::creation::UserEdits none;
   nexa::creation::SynthesisState state;
@@ -374,9 +492,115 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
   for (const auto& a : plan.assumptions) say("Assumed: " + a);
   for (const auto& l : plan.limitations) say("Not done: " + l);
   say("Built " + std::to_string(sink.world.entities().size()) + " entities from the understanding, " + std::to_string(sink.world.behaviours().size()) + " behaviours. Saved to " + outPath);
-  say(plan.provider_id == "storey-envelope" ? "Coarse constructed envelope (storeys, walls with openings, stairs, roof) - nothing measured."
-                                            : "Coarse arrangement - geometry is primitives placed from the understanding, not measured.");
+  say(std::string("Construction ") + nexa::planning::ProviderSelection::name(outcome.construction.kind) + " by " + outcome.construction.provider_id
+      + (outcome.construction.kind == nexa::planning::ProviderSelection::Kind::Partial ? " - " + outcome.construction.degraded_output_kind : std::string()) + ". Nothing measured.");
   return 0;
+}
+
+// ---- N7A.3: an alias records that one word names the same kind of thing as another, WITH the source that says so.
+//      The frozen home prompt says "home"; Wikidata's item Q3947 is "house" and its CC0 aliases are only
+//      "accommodation" and "living house", so a request for a home reaches nothing. An alias is therefore a separate,
+//      recorded, auditable act: the caller must state where it comes from, and that text is written into the pack next
+//      to the aliases. When the source is NEXA itself, the pack says so, and nobody can later mistake it for Wikidata's.
+int cmdPackAlias(const std::string& packPath, const std::string& subject, const std::string& sourceText, const std::vector<std::string>& aliases) {
+  using namespace nexa::knowledge;
+  if (sourceText.empty()) { say("State where the alias comes from: nexa pack-alias <pack.json> house \"wikidata Q3947 also-known-as (CC0)\" accommodation. An alias without a source is refused."); return 2; }
+  std::string text; if (!readFile(packPath, text)) { say("I could not read " + packPath); return 1; }
+  Json j; try { j = Json::parse(text); } catch (...) { say(packPath + " is not JSON"); return 1; }
+  KnowledgePack pack = KnowledgePack::fromJson(j, packPath);
+  if (pack.pack_id.empty()) { for (const auto& p : pack.problems) say("  " + p); say("That is not a knowledge pack."); return 1; }
+  bool known = false; for (const auto& c : pack.claims) if (c.subject == subject) known = true;
+  if (!known) { say("The pack holds no claim about '" + subject + "', so an alias to it would point at nothing. Nothing was written."); return 1; }
+  for (const auto& a : aliases) {
+    auto& list = pack.subject_aliases[subject];
+    if (std::find(list.begin(), list.end(), a) == list.end()) list.push_back(a);
+  }
+  const std::string was = pack.alias_sources.count(subject) ? pack.alias_sources.at(subject) : "";
+  pack.alias_sources[subject] = was.empty() ? sourceText : was + " | " + sourceText;
+  if (!writeFile(packPath, pack.toJson().dump(1))) { say("I could not write " + packPath); return 1; }
+  std::string all; for (const auto& a : pack.subject_aliases[subject]) { if (!all.empty()) all += ", "; all += a; }
+  say("'" + subject + "' is now also reached by: " + all);
+  say("  source of these aliases, as stated by the caller and recorded in the pack: " + pack.alias_sources[subject]);
+  return 0;
+}
+
+// ---- N7A.3: the BOT vocabulary on disk -> a pack of predicate definitions. Version and licence are read out of the
+//      document itself, and nothing is ingested if either is absent.
+int cmdPackBuildBot(const std::string& dir, const std::string& outPath, const std::string& retrievedUtc) {
+  using namespace nexa::knowledge;
+  std::string ttlPath = dir, text;
+  if (std::filesystem::is_directory(dir)) {
+    ttlPath.clear();
+    for (const auto& e : std::filesystem::directory_iterator(dir)) if (e.is_regular_file() && e.path().extension() == ".ttl") { ttlPath = e.path().string(); break; }
+    if (ttlPath.empty()) { say("No .ttl document in " + dir); return 1; }
+  }
+  if (!readFile(ttlPath, text)) { say("I could not read " + ttlPath); return 1; }
+  if (retrievedUtc.empty()) { say("State when the document was retrieved: nexa pack-build bot <dir> <pack.json> 2026-09-13T13:19:41Z. A claim without its retrieved date is refused, so no pack was written."); return 2; }
+  char hashBuf[32]; std::snprintf(hashBuf, sizeof hashBuf, "fnv1a64:%016llx", static_cast<unsigned long long>(nexa::foundation::fnv1a64(text)));
+  adapters::BotOntologyAdapter adapter(hashBuf, retrievedUtc);
+  std::vector<std::string> problems;
+  const auto raw = adapter.readTurtle(text, problems);
+  if (raw.empty()) { for (const auto& p : problems) say("  " + p); say("Nothing was ingested."); return 1; }
+  const auto d = adapter.descriptor();
+  const std::time_t now = std::time(nullptr); char nowBuf[32]; std::strftime(nowBuf, sizeof nowBuf, "%Y-%m-%dT%H:%M:%SZ", std::gmtime(&now));
+  KnowledgePack pack; pack.pack_id = "bot-" + adapter.declaredVersion(); pack.version = "1"; pack.built_utc = nowBuf;
+  pack.built_from = {std::filesystem::path(ttlPath).filename().string()};
+  pack.sources = {d};
+  for (const auto& r : raw) pack.claims.push_back(normalize(r, d));
+  for (const auto& p : problems) pack.problems.push_back(p);
+  if (!writeFile(outPath, pack.toJson().dump(1))) { say("I could not write " + outPath); return 1; }
+  say("Pack " + pack.pack_id + " v" + pack.version + ": " + std::to_string(pack.claims.size()) + " predicate definitions; source bot (" + d.licence + ") version " + d.version + ", " + hashBuf);
+  say("  BOT is a VOCABULARY: every claim is a predicate definition, which can neither propose a part nor fail an answer.");
+  for (const auto& p : pack.problems) say("  note: " + p);
+  say("Saved: " + outPath + ".");
+  return 0;
+}
+
+// ---- N4: the mechanical part of building a knowledge pack from documents already on disk. Deciding to use the result
+//      at run time (NEXA_KNOWLEDGE_PACK) is the owner's; nothing here fetches anything.
+int cmdPackBuild(const std::string& adapterName, const std::string& dir, const std::string& outPath, const std::string& retrievedUtc) {
+  using namespace nexa::knowledge;
+  if (adapterName == "bot") return cmdPackBuildBot(dir, outPath, retrievedUtc);
+  if (adapterName != "wikidata") { say("Known adapters: wikidata (SPARQL result documents saved by the coverage probe), bot (the Building Topology Ontology Turtle file)."); return 2; }
+  std::vector<std::pair<std::string, Json>> documents; std::string all;
+  std::vector<std::filesystem::path> files;
+  for (const auto& e : std::filesystem::directory_iterator(dir)) if (e.is_regular_file() && e.path().extension() == ".json" && e.path().filename().string().rfind("wikidata-", 0) == 0) files.push_back(e.path());
+  std::sort(files.begin(), files.end());
+  for (const auto& f : files) { std::string text; if (!readFile(f.string(), text)) continue; all += f.filename().string() + "\n" + text + "\n"; try { documents.push_back({f.filename().string(), Json::parse(text)}); } catch (...) { say("not JSON, skipped: " + f.string()); } }
+  if (documents.empty()) { say("No wikidata-*.json documents in " + dir); return 1; }
+  const std::string stamp = std::filesystem::path(dir).filename().string();
+  char hashBuf[32]; std::snprintf(hashBuf, sizeof hashBuf, "fnv1a64:%016llx", static_cast<unsigned long long>(nexa::foundation::fnv1a64(all)));
+  // the probe's folder stamp is local time (UTC+05:30 on this machine); the caller may state the UTC instant instead
+  std::string retrieved = retrievedUtc;
+  if (retrieved.empty() && stamp.size() == 15 && std::isdigit(static_cast<unsigned char>(stamp[0]))) retrieved = stamp.substr(0, 4) + "-" + stamp.substr(4, 2) + "-" + stamp.substr(6, 2) + "T" + stamp.substr(9, 2) + ":" + stamp.substr(11, 2) + ":" + stamp.substr(13, 2) + "+05:30";
+  if (retrieved.empty()) { say("The folder name carries no retrieval stamp: state when the documents were retrieved, e.g. nexa pack-build wikidata <dir> <out> 2026-09-12T13:38:49Z. A claim without its retrieved date is refused, so no pack was written."); return 2; }
+  adapters::WikidataSparqlAdapter adapter("coverage probe " + stamp, hashBuf, retrieved);
+  const std::time_t now = std::time(nullptr); char nowBuf[32]; std::strftime(nowBuf, sizeof nowBuf, "%Y-%m-%dT%H:%M:%SZ", std::gmtime(&now));
+  KnowledgePack pack = buildPack(adapter, documents, "wikidata-" + stamp, "1", nowBuf);
+  if (!writeFile(outPath, pack.toJson().dump(1))) { say("I could not write " + outPath); return 1; }
+  say("Pack " + pack.pack_id + " v" + pack.version + ": " + std::to_string(pack.claims.size()) + " claims from " + std::to_string(documents.size()) + " documents; source " + adapter.descriptor().name + " (" + adapter.descriptor().licence + "), " + hashBuf);
+  std::string caps; for (auto c : adapter.descriptor().capabilities) { if (!caps.empty()) caps += ", "; caps += nexa::knowledge::name(c); }
+  say("  declared fit for: " + caps + " - it can raise part expectations and NO structural gate");
+  for (const auto& p : pack.problems) say("  note: " + p);
+  say("Saved: " + outPath + ". This pack is NOT used at run time until NEXA_KNOWLEDGE_PACK names it; that is the owner's decision.");
+  return 0;
+}
+
+int cmdPackShow(const std::string& path, const std::string& head) {
+  using namespace nexa::knowledge;
+  LocalClaimStore store(path);
+  say("Store: " + store.describe() + (store.available() ? " (available)" : " (NOT available)") + ", " + std::to_string(store.claimCount()) + " claims");
+  for (const auto& p : store.problems()) say("  problem: " + p);
+  for (const auto& s : store.sources()) { std::string caps; for (auto c : s.capabilities) { if (!caps.empty()) caps += ", "; caps += nexa::knowledge::name(c); } say("  source " + s.name + " | " + s.licence + " | " + s.version + " | " + s.hash + " | retrieved " + s.retrieved_utc + " | fit for: " + caps); }
+  if (!head.empty()) {
+    RequestContext ctx; ctx.head = head; ctx.phrase = head;
+    const EvidenceBundle b = gatherEvidence(store, ctx);
+    say("About '" + head + "': kept " + std::to_string(b.kept.size()) + ", dropped " + std::to_string(b.dropped.size()) + ", conflicts " + std::to_string(b.conflicts.size()) + (b.unchecked_reason.empty() ? "" : "; " + b.unchecked_reason));
+    for (const auto& c : b.kept) say("  " + c.claim_id + "  " + c.subject + " " + c.predicate + " " + c.object + "  [" + c.scope + ", " + std::to_string(c.confidence).substr(0, 4) + "]");
+    std::string parts; for (const auto& p : b.externalComponents()) { if (!parts.empty()) parts += ", "; parts += p; } say("  part expectations it may raise: " + (parts.empty() ? std::string("none") : parts));
+    say("  structural relation expectations it may raise: " + std::to_string(b.externalRelations().size()) + (b.externalRelations().empty() ? " (a parts-only source raises none)" : ""));
+  }
+  return store.available() ? 0 : 1;
 }
 
 int usage() {
@@ -388,12 +612,17 @@ int usage() {
   say("nexa migrate <old.json> <new.json>");
   say("nexa understand \"<sentence>\" [graph.json]");
   say("nexa build   <graph.json> <world.json>");
+  say("nexa pack-build wikidata <probe-dir> <pack.json> [retrieved-utc]   (N4: documents on disk -> a knowledge pack; nothing is fetched)");
+  say("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
+  say("nexa pack-show  <pack.json|dir> [head]                           (what a store holds and what it may let NEXA expect)");
+  say("nexa pack-alias <pack.json> <subject> \"<where it comes from>\" <alias>...  (N7A.3: one word reaches another, with its source recorded)");
   return 1;
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
+  { std::error_code ec; g_exe_dir = std::filesystem::absolute(std::filesystem::path(argv[0]), ec).parent_path(); }
   if (argc < 2) return usage();
   const std::string cmd = argv[1];
   if (cmd == "create" && argc >= 4) return cmdCreate(argv[2], argv[3]);
@@ -404,5 +633,8 @@ int main(int argc, char** argv) {
   if (cmd == "migrate" && argc >= 4) return cmdMigrate(argv[2], argv[3]);
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
+  if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
+  if (cmd == "pack-show" && argc >= 3) return cmdPackShow(argv[2], argc >= 4 ? argv[3] : "");
+  if (cmd == "pack-alias" && argc >= 6) { std::vector<std::string> aliases; for (int i = 5; i < argc; ++i) aliases.push_back(argv[i]); return cmdPackAlias(argv[2], argv[3], argv[4], aliases); }
   return usage();
 }

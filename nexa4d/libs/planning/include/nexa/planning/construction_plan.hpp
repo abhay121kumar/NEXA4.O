@@ -71,6 +71,8 @@ struct ConstructionPlan {
   std::string subject, subject_type;         // "small two-storey family home", "understood.small_two_storey_family_home"
   std::map<std::string, std::string> names;  // part id -> the name a person reads, for every part the plan mentions
   std::map<std::string, std::string> materials;   // part id -> material the understanding gave, where it did
+  std::map<std::string, std::string> provenance;  // part id -> where the part came from (user_stated, model_inferred, derived, ...), for the origin records (N3)
+  std::map<std::string, std::string> claim_ids;   // part id -> the retrieved claim it came from, when it did (N4)
   Footprint footprint;
   std::vector<Level> levels;                 // ordered by index
   std::vector<WallRun> walls;

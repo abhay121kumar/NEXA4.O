@@ -5,7 +5,10 @@
   "description": "Asked only when the thing operates, moves or changes - a classroom is never asked. Which parts move, how, what drives them, and the named stages of one complete cycle. Part ids and drivers are enumerated (NEXA fills $defs.partId and $defs.driverId at run time), so a behaviour cannot belong to a part that does not exist or be driven by a system. Version 2 replaced a pattern-typed driver whose grammar forced a literal '^' before every id. Bounded so the answer fits a small model's room. This is what makes a result 4D rather than a still model.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["behaviours", "cycle"],
+  "required": [
+    "behaviours",
+    "cycle"
+  ],
   "properties": {
     "behaviours": {
       "type": "array",
@@ -14,15 +17,52 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["part", "kind", "axis"],
+        "required": [
+          "part",
+          "kind",
+          "axis"
+        ],
         "properties": {
-          "part": { "$ref": "#/$defs/partId" },
-          "kind": { "type": "string", "enum": ["rotate", "translate", "open_close", "state_change", "flow"] },
-          "axis": { "type": "string", "enum": ["x", "y", "z", "none"] },
-          "amount": { "type": "number", "description": "Degrees for a rotation, metres for a translation." },
-          "period_s": { "type": "number", "exclusiveMinimum": 0 },
-          "phase_fraction": { "type": "number", "minimum": 0, "maximum": 1, "description": "Where in the cycle it starts, so the parts of one mechanism stay in step." },
-          "driven_by": { "$ref": "#/$defs/driverId", "description": "The part whose motion causes this one; empty for a prime mover." }
+          "part": {
+            "$ref": "#/$defs/partId"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "rotate",
+              "translate",
+              "open_close",
+              "state_change",
+              "flow"
+            ]
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "x",
+              "y",
+              "z",
+              "none"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Degrees for a rotation, metres for a translation."
+          },
+          "period_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "phase_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Where in the cycle it starts, so the parts of one mechanism stay in step."
+          },
+          "driven_by": {
+            "$ref": "#/$defs/driverId",
+            "description": "The part whose motion causes this one; empty for a prime mover."
+          }
         }
       }
     },
@@ -30,16 +70,31 @@
       "type": "array",
       "maxItems": 12,
       "description": "Named conditions the thing can be in, if any: open, closed, running, cold.",
-      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
     },
     "cycle": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "duration_s", "stages"],
+      "required": [
+        "name",
+        "duration_s",
+        "stages"
+      ],
       "description": "One complete operating cycle, stage by stage and in order.",
       "properties": {
-        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "stages": {
           "type": "array",
           "minItems": 1,
@@ -47,11 +102,25 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "at_fraction"],
+            "required": [
+              "name",
+              "at_fraction"
+            ],
             "properties": {
-              "name": { "type": "string", "minLength": 1, "maxLength": 60 },
-              "at_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
-              "describes": { "type": "string", "maxLength": 120 }
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "at_fraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "describes": {
+                "type": "string",
+                "maxLength": 120
+              }
             }
           }
         }
@@ -59,7 +128,18 @@
     }
   },
   "$defs": {
-    "partId": { "type": "string", "enum": ["<part id>"] },
-    "driverId": { "type": "string", "enum": ["", "<part id>"] }
+    "partId": {
+      "type": "string",
+      "enum": [
+        "<part id>"
+      ]
+    },
+    "driverId": {
+      "type": "string",
+      "enum": [
+        "",
+        "<part id>"
+      ]
+    }
   }
 }

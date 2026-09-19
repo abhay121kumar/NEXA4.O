@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/relations.hpp"
 #include "nexa/knowledge/validator.hpp"
 
 namespace nexa::knowledge {
@@ -46,7 +47,7 @@ inline RepairFamily familyOf(const std::string& code) {
       {"INVALID_RELATION_ENDPOINT", RepairFamily::Relationships}, {"SELF_RELATION", RepairFamily::Relationships},
       {"CONTRADICTORY_RELATION", RepairFamily::Relationships}, {"KINEMATIC_CONFLICT", RepairFamily::Relationships},
       {"MOVING_SUPPORT", RepairFamily::Relationships}, {"NESTING_CONFLICT", RepairFamily::Relationships}, {"ISOLATED_PARTS", RepairFamily::Relationships},
-      {"OPENING_WITHOUT_HOST", RepairFamily::Relationships},
+      {"OPENING_WITHOUT_HOST", RepairFamily::Relationships}, {"LEVEL_COUNT_EXCEEDED", RepairFamily::Dimensions},
       {"BEHAVIOUR_UNKNOWN_PART", RepairFamily::Behaviours}, {"NON_POSITIVE_PERIOD", RepairFamily::Behaviours}, {"PHASE_OUT_OF_RANGE", RepairFamily::Behaviours},
       {"DIMENSION_UNKNOWN_PART", RepairFamily::Dimensions}, {"ESTIMATE_PRESENTED_AS_FACT", RepairFamily::Dimensions},
       {"NON_FINITE_VALUE", RepairFamily::Dimensions}, {"NEGATIVE_DIMENSION", RepairFamily::Dimensions}, {"IMPLAUSIBLE_MAGNITUDE", RepairFamily::Dimensions}};
@@ -85,9 +86,8 @@ inline std::string partsText(const PhysicalGraph& g) {
 }
 inline Json enumOf(const std::vector<std::string>& values) { Json e = Json::array(); for (const auto& v : values) e.push_back(v); return Json{{"type", "string"}, {"enum", e}}; }
 inline Json enumOfAll(const char* const* first, std::size_t n) { Json e = Json::array(); for (std::size_t i = 0; i < n; ++i) e.push_back(first[i]); return Json{{"type", "string"}, {"enum", e}}; }
-inline const char* const kRelationTypes[] = {"attached_to", "contains", "supports", "rotates_about", "slides_in", "drives", "seals_against", "conducts_to", "adjacent_to",
-                                             "above", "below", "intersects", "aligned_with", "opens_through", "connects", "supplies"};
-constexpr std::size_t kRelationTypeCount = 16;
+// N7R.1: the relation names are not listed here a second time; they come from relations.hpp, the one table
+inline Json relationTypeEnum() { Json e = Json::array(); for (const auto& n : storedRelationNames()) e.push_back(n); return Json{{"type", "string"}, {"enum", e}}; }
 inline const char* const kMotions[] = {"rotate", "translate", "open_close", "state_change", "flow"};
 inline const char* const kAxes[] = {"x", "y", "z", "none"};
 inline const char* const kMeasures[] = {"length", "width", "height", "diameter", "radius", "thickness", "bore", "stroke", "pitch", "mass", "angle"};
@@ -172,7 +172,7 @@ inline RepairRequest composeFieldRepair(RepairFamily family, const std::vector<D
       std::size_t slots = wheres.size();
       if (!isolated.empty()) {
         slots = slots - 1 + isolated.size();
-        m += "These parts are connected to nothing (an opening must pass through something: use opens_through). For each, give one relationship that holds it or that it acts on: ";
+        m += "These parts are connected to nothing. A part with the role opening is an aperture in some other part: say which part it is cut into, or leave it out if you cannot tell. For each part listed, give one relationship that holds it or that it acts on: ";
         for (std::size_t i = 0; i < isolated.size(); ++i) { if (i) m += ", "; m += isolated[i]; }
         m += ".\n";
       }
@@ -180,7 +180,7 @@ inline RepairRequest composeFieldRepair(RepairFamily family, const std::vector<D
         m += "Replace the relationships named in the problems with ones that hold, using only the ids listed. Leave out any that cannot be said with these ids.\n";
       m += "Give at most " + std::to_string(slots) + ".\n";
       Json item{{"type", "object"}, {"additionalProperties", false}, {"required", Json::array({"from", "type", "to"})},
-                {"properties", Json{{"from", detail::enumOf(ids)}, {"type", detail::enumOfAll(detail::kRelationTypes, detail::kRelationTypeCount)}, {"to", detail::enumOf(ids)},
+                {"properties", Json{{"from", detail::enumOf(ids)}, {"type", detail::relationTypeEnum()}, {"to", detail::enumOf(ids)},
                                     {"axis", detail::enumOfAll(detail::kAxes, 4)}}}};
       r.schema = Json{{"type", "object"}, {"additionalProperties", false}, {"required", Json::array({"relationships"})},
                       {"properties", Json{{"relationships", Json{{"type", "array"}, {"minItems", 0}, {"maxItems", static_cast<int>(slots)}, {"items", item}}}}}};
@@ -308,6 +308,14 @@ inline bool applyFieldRepair(RepairFamily family, const Json& reply, const std::
  * is only visible once motion is known, and the document in hand is the behaviour document, so the fix lands in the
  * graph the structure pass already gave. Faulty relationships go; the reply's take their place.
  */
+inline bool applyRelationshipRepairToGraph(const Json& reply, const std::vector<Diagnostic>& findings, PhysicalGraph& g);
+namespace repair_detail_n7r1 {
+/** After a repair lands, the whole set is normalised again: a repair may re-introduce a contradiction. */
+inline void renormalise(PhysicalGraph& g) {
+  const auto rep = normalizeRelations(g.relationships);
+  for (const auto& c : rep.contradictions) g.uncertainties.push_back("rejected as contradictory: " + c);
+}
+}  // namespace repair_detail_n7r1
 inline bool applyRelationshipRepairToGraph(const Json& reply, const std::vector<Diagnostic>& findings, PhysicalGraph& g) {
   if (!reply.is_object() || !reply.contains("relationships") || !reply.at("relationships").is_array()) return false;
   std::set<std::string> wheres;
@@ -322,6 +330,7 @@ inline bool applyRelationshipRepairToGraph(const Json& reply, const std::vector<
     kept.push_back(rel);
   }
   g.relationships = kept;
+  repair_detail_n7r1::renormalise(g);
   return true;
 }
 

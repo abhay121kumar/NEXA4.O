@@ -39,12 +39,16 @@
 #include <vector>
 
 #include "nexa/application/derivations.hpp"
+#include "nexa/application/planning_service.hpp"
+#include "nexa/application/relation_completion.hpp"
 #include "nexa/application/request_anchor.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/intent/model_provider.hpp"
 #include "nexa/knowledge/contracts.hpp"
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/knowledge_source.hpp"
+#include "nexa/knowledge/materialization.hpp"
+#include "nexa/knowledge/relations.hpp"
 #include "nexa/knowledge/repair.hpp"
 #include "nexa/knowledge/validator.hpp"
 
@@ -86,8 +90,18 @@ struct UnderstandingResult {
   Json model_identity = Json::object();  // recorded by the caller that knows the runtime; opaque here
   std::vector<std::string> narrative;    // what happened, in order, for the log and the screen
   std::string knowledge_source;          // the retrieval source consulted ("none" when there was none)
+  std::string protocol_version;          // N7R.3: which model-instruction protocol produced this ("v1" for evidence before 2026-09-17, "v2" after)
   int knowledge_claims = 0;              // candidates it offered for this thing
+  // N7R.2: the bounded relation-completion round - every open relation slot asked once, what came back, what stays open
+  Json relation_completion = Json::object();
   int retrieved_kept = 0;                // parts, relationships and motions the model kept that a source had offered
+  // N2: the typed, versioned capability requirements NEXA's planner derived from the understanding (never authored by
+  // the model), and - once a composition root's registry has been asked - which provider was selected and why
+  Json capability_requirements = Json::array();
+  Json capability_selection = Json::object();
+  nexa::planning::CompletenessGate construction_gate;   // N7: settled by the chosen capability after planning; never passed by default
+  // N4: the evidence bundle the knowledge source produced for this understanding (store, kept claims, dropped, conflicts, sources)
+  Json evidence = Json::object();
 };
 
 struct ApplicationConfig {
@@ -103,6 +117,11 @@ struct ApplicationConfig {
   int subject_tokens = 120, parts_tokens = 420, hierarchy_tokens_per_part = 14, hierarchy_tokens_min = 120, field_repair_tokens = 400;
   int tokens_per_relationship = 22, tokens_per_dimension = 28, tokens_per_material_or_shape = 16, tokens_per_behaviour = 30, tokens_per_stage = 20, tokens_per_uncertainty = 35;
   int list_overhead_tokens = 60;
+  // N7R.2: after the passes, every relation slot the answer leaves open is asked as one bounded question (ids as enums,
+  // unknown allowed), with at most one repair. A single relation is ~30 tokens; a chain of four is ~60.
+  bool ask_relation_completion = true;
+  int relation_completion_tokens = 160;
+  int relation_completion_repairs = 1;
 };
 
 class NexaApplication {
@@ -112,8 +131,10 @@ class NexaApplication {
    * the knowledge source: a licensed local corpus the owner chose, or none - never a template for a particular thing.
    */
   NexaApplication(std::shared_ptr<nexa::intent::IStructuredTextModel> model, ApplicationConfig config = {},
-                  std::shared_ptr<nexa::knowledge::IKnowledgeSource> source = nullptr)
-      : model_(std::move(model)), config_(std::move(config)), validator_(config_.capabilities),
+                  std::shared_ptr<nexa::knowledge::IKnowledgeSource> source = nullptr,
+                  std::shared_ptr<const nexa::knowledge::Validator> validator = nullptr)
+      : model_(std::move(model)), config_(std::move(config)),
+        validator_(validator ? std::move(validator) : std::make_shared<const nexa::knowledge::Validator>(config_.capabilities)),
         source_(source ? std::move(source) : std::make_shared<nexa::knowledge::NullKnowledgeSource>()) {}
 
   bool hasModel() const { return model_ != nullptr; }
@@ -130,7 +151,7 @@ class NexaApplication {
       Progress p; p.stage = s; p.note = note; p.seconds = elapsed();
       const bool milestone = s == Progress::Stage::SystemsReady || s == Progress::Stage::OutlineReady || s == Progress::Stage::StructureReady
                           || s == Progress::Stage::SizesReady || s == Progress::Stage::BehaviourReady;
-      if (milestone && live && liveExpect) p.snapshot = std::make_shared<ValidatedPhysicalGraph>(validator_.validate(*live, true, *liveExpect));
+      if (milestone && live && liveExpect) p.snapshot = std::make_shared<ValidatedPhysicalGraph>(validator_->validate(*live, true, *liveExpect));
       progress(p);
     };
 
@@ -147,10 +168,20 @@ class NexaApplication {
     Degradation deg;
 
     // ---- what a licensed local source knows about this kind of thing: candidates the model may use, correct or ignore
-    const std::vector<KnowledgeClaim> claims = source_->lookup(out.anchor.head, out.anchor.requested_subject);
+    const std::vector<KnowledgeClaim> claims = source_->lookup(out.anchor.head, prompt);
     out.knowledge_source = source_->name();
     out.knowledge_claims = static_cast<int>(claims.size());
+    out.evidence = source_->evidence();
+    // N4: what the source lets the validator expect - parts from any source fit for part-whole knowledge, relations only
+    //     from one fit for structure - and whether a configured store was there at all
+    if (source_->configured()) {
+      expect.external_source_available = source_->available();
+      expect.external_unchecked_reason = source_->uncheckedReason();
+      if (source_->available()) { expect.external_components = source_->externalComponents(); expect.external_relations = source_->externalRelations(); }
+    }
+    for (const auto& note : source_->conflictNotes()) g.uncertainties.push_back("sources disagree: " + note);
     if (!claims.empty()) tell(Progress::Stage::Understanding, std::to_string(claims.size()) + " candidates from " + source_->name());
+    else if (source_->configured() && !source_->available()) tell(Progress::Stage::Understanding, "the knowledge store is not available: " + source_->uncheckedReason());
 
     // ---- A1. the subject and its systems: the first thing shown, in seconds
     tell(Progress::Stage::Understanding, "Understanding the request");
@@ -158,22 +189,24 @@ class NexaApplication {
     if (!runPass(contracts::subjectInstruction(), prompt, contracts::subjectSchema(), Pass::Systems, g, out, tell, expect, deg)) {
       out.ok = false; return out;
     }
+    out.protocol_version = nexa::knowledge::contracts::kModelProtocolVersion;
     out.seconds_to_first_response = elapsed();
     tell(Progress::Stage::SystemsReady, g.subject + ": " + std::to_string(g.systems.size()) + " systems");
 
     // ---- A2. the essential parts, under those systems
     model_->setMaxTokens(config_.parts_tokens);
-    std::string systemsText = "The thing: " + g.subject + ". Its systems, by id:\n";
+    const std::string requestText = "Original user request (preserve its counts, requirements and uncertainties):\n" + prompt + "\n";
+    std::string systemsText = requestText + "The thing: " + g.subject + ". Its systems, by id:\n";
     for (const auto& sys : g.systems) systemsText += "  " + sys.id + " (" + sys.name + ")\n";
     if (!runPass(contracts::partsInstruction(), systemsText + candidatesText(claims, KnowledgeClaim::Kind::Component), contracts::partsSchema(g), Pass::Outline, g, out, tell, expect, deg)) {
       out.ok = false; return out;
     }
     out.seconds_to_outline = elapsed();
     out.ok = true;
+    stampRequested(g, out.anchor.requested_phrases);   // the person's own words first: they are never overwritten by a source
     stampParts(g, claims, out);
-    stampRequested(g, out.anchor.requested_phrases);
     tell(Progress::Stage::OutlineReady, std::to_string(g.parts.size()) + " parts in " + std::to_string(g.systems.size()) + " systems");
-    const std::string partsText = "The thing: " + g.subject + ". Its systems and parts, by id:\n" + idList(g);
+    const std::string partsText = requestText + "The thing: " + g.subject + ". Its systems and parts, by id:\n" + idList(g);
     const std::string relationCandidates = candidatesText(claims, KnowledgeClaim::Kind::Relation) + candidatesText(claims, KnowledgeClaim::Kind::Function);
     const std::string motionCandidates = candidatesText(claims, KnowledgeClaim::Kind::Motion);
 
@@ -210,20 +243,70 @@ class NexaApplication {
       tell(Progress::Stage::Sizing, "Estimating sizes and materials");
       const Json dimSchema = contracts::dimensionsSchema(g);
       model_->setMaxTokens(config_.list_overhead_tokens * 2 + config_.tokens_per_dimension * contracts::listBound(dimSchema, "dimensions")
-                           + config_.tokens_per_material_or_shape * (contracts::listBound(dimSchema, "materials") + contracts::listBound(dimSchema, "shapes") + static_cast<int>(g.parts.size()))
+                           + config_.tokens_per_material_or_shape * (contracts::listBound(dimSchema, "materials") + contracts::listBound(dimSchema, "shapes") + 2 * static_cast<int>(g.parts.size())) + 12
                            + config_.tokens_per_uncertainty * contracts::listBound(dimSchema, "uncertainties"));
       if (runPass(contracts::dimensionsInstruction(), partsText, dimSchema, Pass::Dimensions, g, out, tell, expect, deg))
         tell(Progress::Stage::SizesReady, std::to_string(g.dimensions.size()) + " estimated sizes");
-      // what the roles make certain: an opening attached to a structural element passes through it; ordinal storeys stand in order
+      // what the roles make certain: ordinal storeys stand in order; a part named as a storey is a storey
       out.derived_relations = deriveFromRoles(g);
       if (out.derived_relations > 0) tell(Progress::Stage::SizesReady, std::to_string(out.derived_relations) + " relation" + (out.derived_relations == 1 ? "" : "s") + " derived from the parts' roles and names");
+
+      // N7R.2: what the answer leaves OPEN is asked, one bounded question per slot, never guessed. Tokens are counted
+      // only for answers that came back; a model that cannot answer leaves the question open and says so.
+      if (config_.ask_relation_completion) {
+        auto ask = [&](const BoundedRelationRequest& req) -> std::optional<Json> {
+          model_->setMaxTokens(config_.relation_completion_tokens);
+          const auto resp = model_->completeJson(req.instruction, req.user_message, req.schema);
+          if (!resp.ok) return std::nullopt;
+          out.tokens_total += model_->lastTokens();
+          try { return Json::parse(resp.text); } catch (const std::exception&) { return std::nullopt; }
+        };
+        const RelationCompletionReport rc = completeRelations(g, ask, config_.relation_completion_repairs);
+        out.relation_completion = rc.toJson();
+        if (rc.asked > 0) tell(Progress::Stage::StructureReady, std::to_string(rc.asked) + " open relation" + (rc.asked == 1 ? "" : "s") + " asked as bounded questions: "
+                                                                + std::to_string(rc.accepted) + " answered, " + std::to_string(rc.unresolved + rc.unanswered) + " left open");
+      }
     }
 
-    out.validated = validator_.validate(g, true, expect);
+    // What each system turned out to be. A model may name a physical aggregate ("Walls") where the contract expects a
+    // grouping, and pass A2 then forbids it from becoming a part; this records which systems are things NEXA has not
+    // got, so the gap is named instead of lost. It reads the answer only: no part is added, removed or renamed here.
+    { std::vector<std::string> candidateNames;
+      for (const auto& c : claims) if (c.kind == KnowledgeClaim::Kind::Component) candidateNames.push_back(c.a);
+      nexa::knowledge::classifySystems(g, candidateNames);
+      for (const auto* s : nexa::knowledge::unmaterializedSystems(g))
+        g.uncertainties.push_back("'" + s->name + "' is named as a system of this thing, and " + s->note + ".");
+    }
+
+    out.validated = validator_->validate(g, true, expect);
     if (!deg.original.empty() || !deg.removed.empty()) out.validated.markDegraded(deg.original, deg.removed);
+    // N2: what NEXA must be able to build, derived from the structure - typed, versioned, with the element that caused each
+    out.capability_requirements = WorldPlanningService::requirementsJson(SemanticPlanner().plan(out.validated));
     out.seconds_total = elapsed();
     tell(Progress::Stage::Finished, "Assessment: " + out.validated.assessment.summary());
     return out;
+  }
+
+  /** After a composition root's planning service has asked its registry: the selection and the coverage it settles. */
+  static void recordSelection(UnderstandingResult& r, const PlanOutcome& outcome) {
+    r.capability_selection = outcome.selectionJson();
+    r.capability_requirements = WorldPlanningService::requirementsJson(outcome.system);
+    r.validated.unsupported_requirements = outcome.unsupported_requirements;
+    r.validated.assessment.of(nexa::knowledge::Dimension::CapabilityCoverage) = outcome.assessment.of(nexa::knowledge::Dimension::CapabilityCoverage);
+    // N7: the construction gate settles completeness for the chosen capability's scope, and whether anything may be called built
+    r.validated.assessment.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness) = outcome.assessment.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness);
+    r.validated.assessment.generation_status = outcome.assessment.generation_status;
+    r.construction_gate = outcome.gate;
+  }
+  /** Ordinary words for the result's status: "built" only when the construction gate passed. */
+  static std::string statusLine(const UnderstandingResult& r) {
+    const std::string thing = r.validated.graph.subject.empty() ? std::string("thing") : r.validated.graph.subject;
+    const auto level = r.validated.assessment.generation_status;
+    if (r.construction_gate.passed && level >= nexa::knowledge::Generation::GeometryGenerated)
+      return "Your " + thing + " reached " + nexa::knowledge::name(level) + ": the construction gate for a "
+           + r.construction_gate.scope + " passed and geometry was raised. It is not simulated, not checked against a reference and not engineering-verified.";
+    std::string missing; for (const auto& m : r.construction_gate.missing) { if (!missing.empty()) missing += "; "; missing += m; }
+    return "A coarse " + thing + " concept is ready. Structure and geometry remain incomplete" + (missing.empty() ? "." : ": missing " + missing + ".");
   }
 
   // ---- persistence: the understanding is saved as its own document, never as a world
@@ -238,13 +321,17 @@ class NexaApplication {
     j["diagnostics"] = diagnostics(r.validated.diagnostics);
     j["original_diagnostics"] = diagnostics(r.validated.original_diagnostics);
     j["removed_information"] = r.validated.removed_information;
-    j["unsupported_capabilities"] = r.validated.unsupported_capabilities;
+    j["unsupported_requirements"] = r.validated.unsupported_requirements;
+    j["capability_requirements"] = r.capability_requirements; j["capability_selection"] = r.capability_selection;
+    j["evidence"] = r.evidence;
     j["repair_attempts"] = r.repair_attempts; j["field_repairs"] = r.field_repairs; j["section_reasks"] = r.section_reasks;
     j["seconds_total"] = r.seconds_total; j["seconds_to_outline"] = r.seconds_to_outline; j["seconds_to_first_response"] = r.seconds_to_first_response; j["tokens_total"] = r.tokens_total;
     j["model_identity"] = r.model_identity;
     j["narrative"] = r.narrative;
     j["knowledge_source"] = r.knowledge_source; j["knowledge_claims"] = r.knowledge_claims; j["retrieved_kept"] = r.retrieved_kept;
     j["derived_relations"] = r.derived_relations;
+    j["relation_completion"] = r.relation_completion;
+    j["protocol_version"] = r.protocol_version;
     if (!r.error_code.empty()) { j["last_error_code"] = r.error_code; j["last_error_detail"] = r.detail; }
     const std::string temp = path + ".partial";
     { std::ofstream o(temp, std::ios::binary | std::ios::trunc); if (!o) return false; o << j.dump(1); if (!o) return false; }
@@ -272,7 +359,7 @@ class NexaApplication {
     if (!g.requested_subject.empty()) r.anchor.requested_subject = g.requested_subject;
     nexa::knowledge::Expectations expect = r.anchor.expectations();
     expect.operates = expect.operates && g.has(nexa::knowledge::Pass::Behaviour);
-    r.validated = validator_.validate(g, true, expect);
+    r.validated = validator_->validate(g, true, expect);
     std::vector<Diagnostic> original; std::vector<std::string> removed;
     if (j.contains("original_diagnostics") && j.at("original_diagnostics").is_array())
       for (const Json& d : j.at("original_diagnostics")) {
@@ -293,12 +380,39 @@ class NexaApplication {
     r.seconds_to_first_response = j.value("seconds_to_first_response", 0.0);
     r.tokens_total = j.value("tokens_total", 0);
     r.knowledge_source = j.value("knowledge_source", std::string("none")); r.knowledge_claims = j.value("knowledge_claims", 0); r.retrieved_kept = j.value("retrieved_kept", 0);
+    if (j.contains("evidence") && j.at("evidence").is_object()) r.evidence = j.at("evidence");
     r.derived_relations = j.value("derived_relations", 0);
+    if (j.contains("relation_completion") && j.at("relation_completion").is_object()) r.relation_completion = j.at("relation_completion");
+    r.protocol_version = j.value("protocol_version", std::string("v1 (saved before the protocol was versioned)"));
     if (j.contains("narrative") && j.at("narrative").is_array()) for (const Json& s : j.at("narrative")) if (s.is_string()) r.narrative.push_back(s.get<std::string>());
+    // N2: requirements are re-derived from the graph (never trusted from the file); a recorded selection is history
+    r.capability_requirements = WorldPlanningService::requirementsJson(SemanticPlanner().plan(r.validated));
+    if (j.contains("capability_selection") && j.at("capability_selection").is_object()) {
+      r.capability_selection = j.at("capability_selection");
+      if (r.capability_selection.contains("gate") && r.capability_selection["gate"].is_object()) {
+        const Json& gj = r.capability_selection["gate"]; r.construction_gate.passed = gj.value("passed", false); r.construction_gate.scope = gj.value("scope", std::string());
+        if (gj.contains("present")) for (const auto& s : gj["present"]) if (s.is_string()) r.construction_gate.present.push_back(s.get<std::string>());
+        if (gj.contains("missing")) for (const auto& s : gj["missing"]) if (s.is_string()) r.construction_gate.missing.push_back(s.get<std::string>());
+        if (saved.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness) != nexa::knowledge::Outcome::NotChecked) r.validated.assessment.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness) = saved.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness);
+        r.validated.assessment.generation_status = saved.generation_status;
+      }
+      if (j.contains("unsupported_requirements") && j.at("unsupported_requirements").is_array()) for (const Json& s : j.at("unsupported_requirements")) if (s.is_string()) r.validated.unsupported_requirements.push_back(s.get<std::string>());
+      if (saved.of(nexa::knowledge::Dimension::CapabilityCoverage) != nexa::knowledge::Outcome::NotChecked) r.validated.assessment.of(nexa::knowledge::Dimension::CapabilityCoverage) = saved.of(nexa::knowledge::Dimension::CapabilityCoverage);
+    }
+    // N4: the external coverage a source settled when the understanding was made is history; a reload without the
+    // source keeps it (and the diagnostics that explain it) rather than pretending nothing was ever checked
+    if (saved.of(nexa::knowledge::Dimension::ExternalKnowledgeCoverage) != nexa::knowledge::Outcome::NotChecked) {
+      r.validated.assessment.of(nexa::knowledge::Dimension::ExternalKnowledgeCoverage) = saved.of(nexa::knowledge::Dimension::ExternalKnowledgeCoverage);
+      if (j.contains("diagnostics") && j.at("diagnostics").is_array())
+        for (const Json& d : j.at("diagnostics")) if (d.value("dimension", "") == "external_knowledge_coverage") {
+          Diagnostic x; x.code = d.value("code", ""); x.where = d.value("where", ""); x.detail = d.value("detail", ""); x.repairable = false; x.dimension = nexa::knowledge::Dimension::ExternalKnowledgeCoverage;
+          r.validated.diagnostics.push_back(x);
+        }
+    }
     return true;
   }
 
-  const nexa::knowledge::Validator& validator() const { return validator_; }
+  const nexa::knowledge::Validator& validator() const { return *validator_; }
 
  private:
   using Pass = nexa::knowledge::Pass;
@@ -347,9 +461,11 @@ class NexaApplication {
     return !claimed.empty();
   }
   static void stampParts(PhysicalGraph& g, const std::vector<nexa::knowledge::KnowledgeClaim>& claims, UnderstandingResult& out) {
-    for (auto& p : g.parts)
+    for (auto& p : g.parts) {
+      if (p.provenance == nexa::knowledge::Provenance::UserStated) continue;   // "first floor" is the person's; a source's "floor" is not its origin
       for (const auto& c : claims)
-        if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Component && namesIt(p.name, p.id, c.a)) { p.provenance = nexa::knowledge::Provenance::RetrievedReference; p.source = c.source; ++out.retrieved_kept; break; }
+        if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Component && namesIt(p.name, p.id, c.a)) { p.provenance = nexa::knowledge::Provenance::RetrievedReference; p.source = c.source; p.claim_id = c.claim_id; ++out.retrieved_kept; break; }
+    }
   }
   // a part the sentence itself named is the person's own statement, whatever the model said about it
   static void stampRequested(PhysicalGraph& g, const std::vector<RequestedPhrase>& phrases) {
@@ -367,7 +483,7 @@ class NexaApplication {
       if (!a || !b) continue;
       for (const auto& c : claims)
         if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Relation && c.relation == nexa::knowledge::name(r.type) && namesIt(a->name, a->id, c.a) && namesIt(b->name, b->id, c.b)) {
-          r.provenance = nexa::knowledge::Provenance::RetrievedReference; r.source = c.source; ++out.retrieved_kept; break;
+          r.provenance = nexa::knowledge::Provenance::RetrievedReference; r.source = c.source; r.claim_id = c.claim_id; ++out.retrieved_kept; break;
         }
     }
   }
@@ -377,7 +493,7 @@ class NexaApplication {
       if (!p) continue;
       for (const auto& c : claims)
         if (c.kind == nexa::knowledge::KnowledgeClaim::Kind::Motion && c.relation == nexa::knowledge::name(b.kind) && namesIt(p->name, p->id, c.a)) {
-          b.provenance = nexa::knowledge::Provenance::RetrievedReference; b.source = c.source; ++out.retrieved_kept; break;
+          b.provenance = nexa::knowledge::Provenance::RetrievedReference; b.source = c.source; b.claim_id = c.claim_id; ++out.retrieved_kept; break;
         }
     }
   }
@@ -392,7 +508,14 @@ class NexaApplication {
       case Pass::Systems: rd = nexa::knowledge::readSubject(doc, trial); break;
       case Pass::Outline: rd = nexa::knowledge::readParts(doc, trial); break;
       case Pass::Hierarchy: rd = nexa::knowledge::readHierarchy(doc, trial); break;
-      case Pass::Relationships: rd = nexa::knowledge::readRelationships(doc, trial); break;
+      case Pass::Relationships: {
+        rd = nexa::knowledge::readRelationships(doc, trial);
+        // N7R.1: the stored form is canonical. A one-way predicate stated both ways is rejected as a pair and named
+        // as a problem the model can be asked about; a duplicate is one edge. Nothing is flipped on a guess.
+        const auto rep = nexa::knowledge::normalizeRelations(trial.relationships);
+        for (const auto& c : rep.contradictions) { rd.problems.push_back("contradictory relations: " + c); trial.uncertainties.push_back("rejected as contradictory: " + c); }
+        for (const auto& u : rep.unknown_words) rd.problems.push_back(u);
+        break; }
       case Pass::Dimensions: rd = nexa::knowledge::readDimensions(doc, trial); break;
       case Pass::Behaviour: rd = nexa::knowledge::readBehaviour(doc, trial); break;
     }
@@ -442,7 +565,7 @@ class NexaApplication {
       std::vector<std::string> readProblems;
       PhysicalGraph candidate = g;
       const bool readable = apply(pass, doc, candidate, readProblems);
-      ValidatedPhysicalGraph v = validator_.validate(candidate, readable, expect);
+      ValidatedPhysicalGraph v = validator_->validate(candidate, readable, expect);
       // findings this pass can act on: unreadable values and every repairable diagnostic within its reach
       std::vector<Diagnostic> findings;
       for (const auto& p : readProblems) findings.push_back({"UNREADABLE_FIELD", "document", p, Dimension::SchemaIntegrity, true});
@@ -514,7 +637,7 @@ class NexaApplication {
 
   std::shared_ptr<nexa::intent::IStructuredTextModel> model_;
   ApplicationConfig config_;
-  nexa::knowledge::Validator validator_;
+  std::shared_ptr<const nexa::knowledge::Validator> validator_;   // owned by the composition root when it hands one in (N1); else made here from the config
   std::shared_ptr<nexa::knowledge::IKnowledgeSource> source_;
 };
 

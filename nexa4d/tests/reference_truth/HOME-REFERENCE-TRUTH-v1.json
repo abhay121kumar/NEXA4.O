@@ -1,0 +1,43 @@
+{
+  "schema": "nexa.reference-truth.v1",
+  "written_utc": "2026-09-13T10:30:00Z",
+  "purpose": "EVALUATION ONLY (checkpoint N4, EVALUATION-SEPARATION-RULE-v1). Externally sourced facts the frozen home acceptance expects, each with its public source. Read by evaluators and tests under tests/ and tools/validation/; never by libs/, adapters/, apps/, a prompt, or a runtime knowledge pack. A runtime pack that contains a claim citing this file is circular and is rejected.",
+  "subject": "house",
+  "aliases": ["home", "dwelling", "two-storey family home"],
+  "facts": [
+    {"claim_id": "ref-house-has-part-wall", "subject": "house", "predicate": "has_part", "object": "wall", "scope": "typical residential building",
+     "applicability": [], "source": "Wikidata Q3947 (house), property P527 has part(s)", "source_url": "https://www.wikidata.org/wiki/Q3947", "source_version": "as retrieved 2026-09-12 19:08 UTC+5:30 (tests/fixtures/knowledge/wikidata-probe-20260912/wikidata-Q3947-has-part.json)",
+     "licence": "CC0 1.0", "retrieved_utc": "2026-09-12T13:38:00Z", "confidence": 0.9, "known_limitations": ["a part-whole statement only; says nothing about how the wall carries load or hosts openings"]},
+    {"claim_id": "ref-house-has-part-roof", "subject": "house", "predicate": "has_part", "object": "roof", "scope": "typical residential building",
+     "applicability": [], "source": "Wikidata Q3947 (house), property P527", "source_url": "https://www.wikidata.org/wiki/Q3947", "source_version": "as retrieved 2026-09-12", "licence": "CC0 1.0", "retrieved_utc": "2026-09-12T13:38:00Z", "confidence": 0.9, "known_limitations": ["part-whole only"]},
+    {"claim_id": "ref-house-has-part-door", "subject": "house", "predicate": "has_part", "object": "door", "scope": "typical residential building",
+     "applicability": [], "source": "Wikidata Q3947 (house), property P527", "source_url": "https://www.wikidata.org/wiki/Q3947", "source_version": "as retrieved 2026-09-12", "licence": "CC0 1.0", "retrieved_utc": "2026-09-12T13:38:00Z", "confidence": 0.9, "known_limitations": ["part-whole only"]},
+    {"claim_id": "ref-house-has-part-window", "subject": "house", "predicate": "has_part", "object": "window", "scope": "typical residential building",
+     "applicability": [], "source": "Wikidata Q3947 (house), property P527", "source_url": "https://www.wikidata.org/wiki/Q3947", "source_version": "as retrieved 2026-09-12", "licence": "CC0 1.0", "retrieved_utc": "2026-09-12T13:38:00Z", "confidence": 0.9, "known_limitations": ["part-whole only"]},
+    {"claim_id": "ref-house-has-part-floor", "subject": "house", "predicate": "has_part", "object": "floor", "scope": "typical residential building",
+     "applicability": [], "source": "Wikidata Q3947 (house), property P527", "source_url": "https://www.wikidata.org/wiki/Q3947", "source_version": "as retrieved 2026-09-12", "licence": "CC0 1.0", "retrieved_utc": "2026-09-12T13:38:00Z", "confidence": 0.9, "known_limitations": ["'floor' here is the surface or the storey; Wikidata does not say which"]},
+    {"claim_id": "ref-building-has-storeys", "subject": "building", "predicate": "has_part", "object": "storey", "scope": "a multi-storey building",
+     "applicability": ["storeys >= 2"], "source": "buildingSMART IFC4.3, IfcBuildingStorey (a building is decomposed into storeys)", "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBuildingStorey.htm", "source_version": "IFC4.3 ADD2 (ISO 16739-1:2024)",
+     "licence": "specification text CC BY-ND 4.0; cited, not transformed", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.95, "known_limitations": ["a schema concept, not a measurement"]},
+    {"claim_id": "ref-storeys-are-ordered-vertically", "subject": "building", "predicate": "relation:above", "object": "storey(n+1) above storey(n)", "scope": "a multi-storey building",
+     "applicability": ["storeys >= 2"], "source": "IFC4.3 IfcBuildingStorey.Elevation orders storeys by elevation", "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBuildingStorey.htm", "source_version": "IFC4.3 ADD2",
+     "licence": "CC BY-ND 4.0; cited", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.95, "known_limitations": []},
+    {"claim_id": "ref-opening-hosted-by-wall", "subject": "building", "predicate": "relation:opens_through", "object": "door or window opens through a wall", "scope": "openings in external walls",
+     "applicability": [], "source": "IFC4.3 IfcRelVoidsElement (an IfcOpeningElement voids a wall) and IfcRelFillsElement (a door or window fills the opening)", "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelVoidsElement.htm", "source_version": "IFC4.3 ADD2",
+     "licence": "CC BY-ND 4.0; cited", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.95, "known_limitations": ["roof lights and floor hatches open through other elements; the frozen home asks only about walls"]},
+    {"claim_id": "ref-stair-connects-storeys", "subject": "building", "predicate": "relation:connects", "object": "a stair connects two storeys", "scope": "a multi-storey building",
+     "applicability": ["storeys >= 2"], "source": "IFC4.3 IfcStair: vertical passageway allowing occupants to walk from one floor level to another", "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcStair.htm", "source_version": "IFC4.3 ADD2",
+     "licence": "CC BY-ND 4.0; cited", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.95, "known_limitations": ["a lift or a ramp also connects storeys; the frozen home expects a staircase"]},
+    {"claim_id": "ref-load-path-to-foundation", "subject": "building", "predicate": "relation:supports", "object": "the load of an upper floor reaches the foundation through a chain of supporting elements", "scope": "any structure",
+     "applicability": [], "source": "Load path (structural engineering): the route a load takes through the structure to the ground", "source_url": "https://en.wikipedia.org/wiki/Load_path", "source_version": "as cited 2026-09-13",
+     "licence": "CC BY-SA 4.0; cited", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.85, "known_limitations": ["which elements carry the load (walls, columns, beams) depends on the structural system; the frozen home accepts any chain of 'supports'"]},
+    {"claim_id": "ref-foundation-under-lowest-storey", "subject": "building", "predicate": "relation:below", "object": "the foundation lies below the lowest storey and supports it", "scope": "any building on ground",
+     "applicability": [], "source": "IFC4.3 IfcFooting: part of the foundation of a structure, transferring loads to the ground", "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFooting.htm", "source_version": "IFC4.3 ADD2",
+     "licence": "CC BY-ND 4.0; cited", "retrieved_utc": "2026-09-13T10:30:00Z", "confidence": 0.95, "known_limitations": []}
+  ],
+  "not_in_any_probed_source": {
+    "note": "Read-only probe of 2026-09-12 (docs/results/KNOWLEDGE-COVERAGE-PROBE-20260912-190849.json): Wikidata CC0 lists 6 of the 7 home parts (no staircase) and none of the 4 structural relations; ConceptNet answered 502. The structural facts above are therefore cited from a specification and an encyclopaedia, not retrieved from a data API. A runtime pack built from Wikidata alone declares part_whole only and cannot satisfy structural gates.",
+    "missing_parts": ["staircase"],
+    "missing_relations": ["floor ordering", "load path", "opening hosted by wall", "staircase connects levels"]
+  }
+}

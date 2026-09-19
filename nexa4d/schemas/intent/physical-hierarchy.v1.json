@@ -5,19 +5,36 @@
   "description": "For every part of the outline, the part it is mounted in or on, or the empty string for a part mounted on the thing itself. Ids are enumerated: NEXA fills $defs.partId and $defs.parentId from the outline at run time and lists one property per part, so an answer cannot name a part that does not exist, cannot name a system, and cannot name the thing itself. This template carries placeholders; contracts::hierarchySchema(graph) instantiates it. A part must not be its own parent or its own descendant - that is checked after reading.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["parents"],
+  "required": [
+    "parents"
+  ],
   "properties": {
     "parents": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["<part id>"],
+      "required": [
+        "<part id>"
+      ],
       "properties": {
-        "<part id>": { "$ref": "#/$defs/parentId" }
+        "<part id>": {
+          "$ref": "#/$defs/parentId"
+        }
       }
     }
   },
   "$defs": {
-    "partId": { "type": "string", "enum": ["<part id>"] },
-    "parentId": { "type": "string", "enum": ["", "<part id>"] }
+    "partId": {
+      "type": "string",
+      "enum": [
+        "<part id>"
+      ]
+    },
+    "parentId": {
+      "type": "string",
+      "enum": [
+        "",
+        "<part id>"
+      ]
+    }
   }
 }

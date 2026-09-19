@@ -1,0 +1,440 @@
+{
+ "built_from": [
+  "bot.ttl"
+ ],
+ "built_utc": "2026-09-13T15:11:06Z",
+ "claims": [
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-adjacent-zone/zone/bot:adjacentZone/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relationship between two zones that share a common interface, but do not intersect."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "zone",
+   "object_id": "bot:adjacentZone",
+   "part_a": "zone",
+   "predicate": "relation:adjacent_zone",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-intersects-zone/zone/bot:intersectsZone/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relationship between two zones whose 3D extent intersect. For example, a stairwell intersects different storeys."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "zone",
+   "object_id": "bot:intersectsZone",
+   "part_a": "zone",
+   "predicate": "relation:intersects_zone",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-contains-zone/zone/bot:containsZone/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relationship to the subzones of a major zone. A space zone could for instance be contained in a storey zone which is further contained in a building zone. bot:containsZone is a transitive property. This implies that in the previous example a bot:containsZone relationship holds between the space zone and the building zone."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "zone",
+   "object_id": "bot:containsZone",
+   "part_a": "zone",
+   "predicate": "relation:contains_zone",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-has-building/site/bot:hasBuilding/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation to buildings contained in a zone. The typical domains of bot:hasBuilding are instances of bot:Site."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "building",
+   "object_id": "bot:hasBuilding",
+   "part_a": "site",
+   "predicate": "relation:has_building",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-has-storey/building/bot:hasStorey/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation to storeys contained in a zone. The typical domains of bot:hasStorey are instances of bot:Building."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "storey",
+   "object_id": "bot:hasStorey",
+   "part_a": "building",
+   "predicate": "relation:has_storey",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-has-space/storey/bot:hasSpace/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation to spaces contained in a zone. The typical domains of bot:hasSpace are instances of bot:Storey or bot:Building."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "space",
+   "object_id": "bot:hasSpace",
+   "part_a": "storey",
+   "predicate": "relation:has_space",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-has-sub-element/element/bot:hasSubElement/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation between two building elements, either one element hosting another (e.g. a wall hosts a window) or a subcomposition of a building element into smaller parts (e.g. an air handling unit has as a part a fan)."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "element",
+   "object_id": "bot:hasSubElement",
+   "part_a": "element",
+   "predicate": "relation:has_sub_element",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-has-element/zone/bot:hasElement/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Links a Zone to an Element that is either contained in, adjacent to or intersecting with the Zone. The intended use of this relationship is not to be stated explicitly, but to be inferred from its sub-properties. It will, for example, allow one to query for all the doors of a building given that they have an adjacency to spaces of the building."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "element",
+   "object_id": "bot:hasElement",
+   "part_a": "zone",
+   "predicate": "relation:has_element",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-adjacent-element/thing/bot:adjacentElement/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation between a zone and its adjacent building elements, bounding the zone."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "thing",
+   "object_id": "bot:adjacentElement",
+   "part_a": "thing",
+   "predicate": "relation:adjacent_element",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-contains-element/thing/bot:containsElement/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation to a building element contained in a zone."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "thing",
+   "object_id": "bot:containsElement",
+   "part_a": "thing",
+   "predicate": "relation:contains_element",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-intersecting-element/thing/bot:intersectingElement/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relation between a Zone and a building Element that intersects it."
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "thing",
+   "object_id": "bot:intersectingElement",
+   "part_a": "thing",
+   "predicate": "relation:intersecting_element",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  },
+  {
+   "applicability": [],
+   "basis": "",
+   "claim_class": "predicate_definition",
+   "claim_id": "bot/x/relation-interface-of/interface/bot:interfaceOf/definition",
+   "confidence": 0.95,
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested",
+    "a definition of a relation, not a statement about any kind of thing",
+    "BOT 0.3.2 defines it as: Relationship between an interface and another thing (building zone, element or owl:Thing)"
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "negated": false,
+   "object": "thing",
+   "object_id": "bot:interfaceOf",
+   "part_a": "interface",
+   "predicate": "relation:interface_of",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "scope": "definition",
+   "source": "bot",
+   "source_capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "source_hash": "fnv1a64:c6a745973f52f31e",
+   "source_url": "https://w3id.org/bot-0.3.2",
+   "source_version": "0.3.2",
+   "subject": "*",
+   "subject_id": "",
+   "value": null
+  }
+ ],
+ "pack_id": "bot-0.3.2",
+ "schema": "nexa.knowledge-pack.v1",
+ "sources": [
+  {
+   "capabilities": [
+    "spatial",
+    "structural"
+   ],
+   "hash": "fnv1a64:c6a745973f52f31e",
+   "known_limitations": [
+    "BOT is a vocabulary: it defines what a relation means and states NO fact about any kind of thing",
+    "it says nothing about a dwelling, a wall, a door or a window, and can never make a completeness gate pass",
+    "bot:hasSubElement conflates hosting (a wall hosts a window) with subcomposition (a unit has a fan as a part)",
+    "bot:hostsElement was deprecated in favour of bot:hasSubElement and is not ingested"
+   ],
+   "licence": "https://creativecommons.org/licenses/by/1.0/",
+   "name": "bot",
+   "retrieved_utc": "2026-09-13T13:19:41Z",
+   "url": "https://w3id.org/bot",
+   "version": "0.3.2"
+  }
+ ],
+ "subjects": [],
+ "version": "1"
+}

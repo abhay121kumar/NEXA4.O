@@ -54,7 +54,6 @@ PhysicalGraph goodEngine() {
   Cycle c; c.name = "four-stroke"; c.duration_s = 1.0;
   c.stages = {{"intake", "", 0.0}, {"compression", "", 0.25}, {"power", "", 0.5}, {"exhaust", "", 0.75}};
   g.cycle = c;
-  g.required_capabilities = {"revolve"};
   g.completed = {Pass::Systems, Pass::Outline, Pass::Hierarchy, Pass::Relationships, Pass::Dimensions, Pass::Behaviour};
   return g;
 }
@@ -92,10 +91,10 @@ int main(int argc, char** argv) {
   auto good = v.validate(goodEngine(), true, engineAsked());
   h.check("K1_correct_graph_passes_every_dimension", good.assessment.allPass(), good.assessment.summary());
   h.check("K1_correct_graph_has_no_diagnostics", good.diagnostics.empty());
-  h.check("K1_nothing_is_built_so_generation_is_concept_only", good.assessment.generation_status == Generation::ConceptOnly && !good.assessment.degraded);
+  h.check("K1_nothing_is_built_so_the_level_is_only_a_semantic_outline", good.assessment.generation_status == Generation::SemanticOutline && !good.assessment.degraded);
   { const std::string s = good.assessment.summary(); bool all = true;
     for (int i = 0; i < kDimensions; ++i) if (s.find(name(static_cast<Dimension>(i))) == std::string::npos) all = false;
-    h.check("K1_summary_names_all_ten_dimensions", all && s.find("CONCEPT_ONLY") != std::string::npos, s); }
+    h.check("K1_summary_names_all_ten_dimensions", all && s.find("SEMANTIC_OUTLINE") != std::string::npos, s); }
 
   // ---- the frozen faults. Each must go red, be caught by name, and land in its own dimension.
   { auto g = goodEngine(); g.parts.push_back(g.parts[1]); auto r = v.validate(g, true, engineAsked());
@@ -203,10 +202,12 @@ int main(int argc, char** argv) {
   { auto g = goodEngine(); std::string prev = "crankshaft";
     for (int i = 0; i < 14; ++i) { PhysicalPart p; p.id = "n" + std::to_string(i); p.name = "n"; p.system = "crank"; p.parent = prev; g.parts.push_back(p); prev = p.id; }
     auto r = v.validate(g, true, engineAsked()); h.control("F_graph_too_deep", has(r, "GRAPH_TOO_DEEP") && of(r, D::HierarchyIntegrity) == Outcome::Fail); }
-  { auto g = goodEngine(); g.required_capabilities.push_back("gear teeth"); auto r = v.validate(g, true, engineAsked());
-    h.control("F_unsupported_capability_fails_coverage_and_nothing_else", has(r, "UNSUPPORTED_CAPABILITY") && of(r, D::CapabilityCoverage) == Outcome::Fail
-              && of(r, D::ReferenceIntegrity) == Outcome::Pass && of(r, D::HierarchyIntegrity) == Outcome::Pass && of(r, D::RelationshipConsistency) == Outcome::Pass
-              && r.unsupported_capabilities.size() == 1 && r.unsupported_capabilities[0] == "gear teeth" && !r.assessment.allPass()); }
+  { // N2 detection control: a build operation the model offers carries no authority - recorded, ignored, coverage untouched
+    auto g = goodEngine(); Json rels = Json::parse(R"({"relationships":[{"from":"piston","type":"slides_in","to":"cylinder"},{"from":"connecting_rod","type":"rotates_about","to":"crankshaft"}],"required_capabilities":["gear_teeth"]})");
+    auto rd = readRelationships(rels, g); auto r = v.validate(g, true, engineAsked());
+    bool said = false; for (const auto& u : g.uncertainties) if (u.find("gear_teeth") != std::string::npos && u.find("ignores") != std::string::npos) said = true;
+    h.control("F_a_build_operation_the_model_offers_is_ignored_not_authoritative", rd.ok && g.ignored_operations.size() == 1 && g.ignored_operations[0] == "gear_teeth" && said
+              && of(r, D::CapabilityCoverage) == Outcome::NotChecked && !has(r, "UNSUPPORTED_CAPABILITY") && r.unsupported_requirements.empty()); }
   { auto g = goodEngine(); g.dimensions[0].provenance = Provenance::UserStated; auto r = v.validate(g, true, engineAsked());
     h.control("F_estimate_presented_as_fact", has(r, "ESTIMATE_PRESENTED_AS_FACT") && of(r, D::DimensionBounds) == Outcome::Fail); }
   { auto g = goodEngine(); g.behaviours.clear(); auto r = v.validate(g, true, engineAsked());
@@ -217,9 +218,9 @@ int main(int argc, char** argv) {
     h.control("F_schema_invalid_fails_schema_integrity_and_checks_nothing_else", of(r, D::SchemaIntegrity) == Outcome::Fail && othersUnchecked); }
 
   // ---- the dimensions are independent: one failing leaves the others exactly as they were
-  { auto g = goodEngine(); g.dimensions[0].value = std::numeric_limits<double>::quiet_NaN(); g.required_capabilities.push_back("weld");
+  { auto g = goodEngine(); g.dimensions[0].value = std::numeric_limits<double>::quiet_NaN();
     auto r = v.validate(g, true, engineAsked());
-    h.check("K2_dimensions_are_independent", of(r, D::DimensionBounds) == Outcome::Fail && of(r, D::CapabilityCoverage) == Outcome::Fail
+    h.check("K2_dimensions_are_independent", of(r, D::DimensionBounds) == Outcome::Fail && of(r, D::CapabilityCoverage) == Outcome::NotChecked
             && of(r, D::ReferenceIntegrity) == Outcome::Pass && of(r, D::HierarchyIntegrity) == Outcome::Pass
             && of(r, D::StructuralSelfConsistency) == Outcome::Pass && of(r, D::RequestedContentCoverage) == Outcome::Pass && of(r, D::RelationshipConsistency) == Outcome::Pass, r.assessment.summary()); }
   { PhysicalGraph g; readSubject(Json::parse(R"({"subject":"door","systems":["Frame"]})"), g);
@@ -266,7 +267,7 @@ int main(int argc, char** argv) {
     Json parentsOk = Json::parse(R"({"parents":{"leaf":"","hinge":"leaf","door_handle":"leaf"}})");
     h.check("K5a_hierarchy_pass_reads", readHierarchy(parentsOk, g).ok && g.has(Pass::Hierarchy) && g.part("hinge")->parent == "leaf");
     Json rels = Json::parse(R"({"relationships":[{"from":"hinge","type":"attached_to","to":"leaf","axis":"none"}],"required_capabilities":["revolve"]})");
-    h.check("K5a_relationships_pass_reads", readRelationships(rels, g).ok && g.hasStructure() && g.relationships.size() == 1 && g.required_capabilities.size() == 1); }
+    h.check("K5a_relationships_pass_reads", readRelationships(rels, g).ok && g.hasStructure() && g.relationships.size() == 1 && g.ignored_operations.size() == 1); }
   { PhysicalGraph g;
     readSubject(Json::parse(R"({"subject":"engine","systems":["Intake","Compression"]})"), g);
     auto rd = readParts(Json::parse(R"({"parts":[{"system":"intake","name":"Intake valve"},{"system":"intake","name":"Cylinder"},{"system":"compression","name":"Cylinder"},{"system":"compression","name":"Piston"}]})"), g);
@@ -279,10 +280,13 @@ int main(int argc, char** argv) {
     auto rs = readDimensions(bad, g);
     h.control("F_unknown_enum_string_is_reported_not_defaulted", !rs.ok); }
   { PhysicalGraph g; g.parts.push_back({"x", "X", "", "", "", 1, Shape::Unknown});
-    Json s = Json::parse(R"({"dimensions":[{"part":"x","measure":"length","value":2,"unit":"m","provenance":"estimated"}],"materials":[{"part":"x","material":"steel"}],"shapes":[{"part":"x","shape":"box"}],"uncertainties":["exact size"]})");
+    Json s = Json::parse(R"({"dimensions":[{"part":"x","measure":"length","value":2,"unit":"m","provenance":"estimated"}],"materials":[{"part":"x","material":"steel"}],"shapes":[{"part":"x","shape":"box"}],"material_behaviours":{"x":"soft_tissue"},"precision":"machined","uncertainties":["exact size"]})");
     auto rs = readDimensions(s, g);
     h.check("K5b_sizes_materials_shapes_and_uncertainties_arrive_with_the_dimensions_pass", rs.ok && g.has(Pass::Dimensions) && g.dimensions.size() == 1
-            && g.parts[0].material == "steel" && g.parts[0].shape == Shape::Box && g.uncertainties.size() == 1 && g.uncertainties[0] == "exact size"); }
+            && g.parts[0].material == "steel" && g.parts[0].shape == Shape::Box && g.uncertainties.size() == 1 && g.uncertainties[0] == "exact size"
+            && g.parts[0].material_behaviour == MaterialBehaviour::SoftTissue && g.precision == Precision::Machined);
+    Json bad = Json::parse(R"({"dimensions":[],"materials":[],"shapes":[],"material_behaviours":{"x":"jelly"},"precision":"coarse","uncertainties":[]})");
+    h.control("F_an_unknown_material_behaviour_is_reported_not_defaulted", !readDimensions(bad, g).ok); }
 
   { PhysicalGraph g = goodEngine();
     Json rels = Json::parse(R"({"relationships":[{"from":"piston","type":"slides_in","to":"cylinder"},{"from":"piston","type":"slides_in","to":"cylinder"},{"from":"connecting_rod","type":"rotates_about","to":"crankshaft"}],"required_capabilities":[]})");
@@ -400,8 +404,8 @@ int main(int argc, char** argv) {
     const std::pair<const char*, Json> pairs[] = {{"physical-subject.v1.json", contracts::subjectSchema()},
                                                   {"physical-parts.v1.json", contracts::partsTemplate()},
                                                   {"physical-hierarchy.v1.json", contracts::hierarchyTemplate()},
-                                                  {"physical-relationships.v1.json", contracts::relationshipsTemplate()},
-                                                  {"physical-dimensions.v1.json", contracts::dimensionsTemplate()},
+                                                  {"physical-relationships.v2.json", contracts::relationshipsTemplate()},
+                                                  {"physical-dimensions.v2.json", contracts::dimensionsTemplate()},
                                                   {"physical-behaviour.v2.json", contracts::behaviourTemplate()}};
     for (const auto& [file, embedded] : pairs) {
       const std::string text = readAll(schemasDir + "/" + file);
