@@ -215,10 +215,15 @@ public:
 	const nexa::models::LlamaCppConfig& ModelConfig() const { return Config; }
 	nexa::models::ModelIdentity Identity() const { return nexa::models::identify(Config.model_gguf, Config.server_exe); }
 
-	/** Blocking: minutes on this machine. Call it from a worker thread and marshal the result back. */
-	nexa::application::UnderstandingResult Understand(const std::string& Prompt, const nexa::application::ProgressFn& Progress)
+	/**
+	 * Blocking: minutes on this machine. Call it from a worker thread and marshal the result back.
+	 * `Cancel` is the request's stop switch. Cancelling it makes the worker return at the next pass boundary instead
+	 * of running to the end for an answer nobody will read.
+	 */
+	nexa::application::UnderstandingResult Understand(const std::string& Prompt, const nexa::application::ProgressFn& Progress,
+	                                                  nexa::foundation::CancellationTokenPtr Cancel = nullptr)
 	{
-		auto R = App->understand(Prompt, Progress);
+		auto R = App->understand(Prompt, Progress, std::move(Cancel));
 		R.model_identity = Identity().toJson();
 		return R;
 	}

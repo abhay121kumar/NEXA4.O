@@ -89,8 +89,12 @@ const char* kBehaviourRodSlides = R"({"behaviours":[{"part":"crankshaft","kind":
  {"part":"connecting_rod","kind":"translate","axis":"z","period_s":0.5,"phase_fraction":0,"driven_by":"crankshaft"}],
  "cycle":{"name":"four-stroke","duration_s":1.0,"stages":[{"name":"intake","at_fraction":0},{"name":"compression","at_fraction":0.25},{"name":"power","at_fraction":0.5},{"name":"exhaust","at_fraction":0.75}]}})";
 // B3
-const char* kDims = R"({"dimensions":[{"part":"cylinder","measure":"bore","value":70,"unit":"mm","provenance":"estimated"}],
- "materials":[{"part":"piston","material":"aluminium"}],"shapes":[{"part":"cylinder","shape":"tube"},{"part":"piston","shape":"cylinder"}],"roles":{"piston":"mechanism"},"uncertainties":[]})";
+// Protocol v4 asks B3 as two documents. Split here exactly as the contract splits them, so these tests exercise the
+// real shape of the exchange: what must exist before anything can be built, then what it is made of.
+const char* kSizes = R"({"dimensions":[{"part":"cylinder","measure":"bore","value":70,"unit":"mm","provenance":"estimated"}],
+ "roles":{"piston":"mechanism"},"precision":"machined"})";
+const char* kMaterials = R"({"materials":[{"part":"piston","material":"aluminium"}],
+ "shapes":[{"part":"cylinder","shape":"tube"},{"part":"piston","shape":"cylinder"}],"uncertainties":[]})";
 
 bool hasCode(const std::vector<kn::Diagnostic>& ds, const char* code) { for (const auto& d : ds) if (d.code == code) return true; return false; }
 
@@ -131,14 +135,17 @@ int main(int argc, char** argv) {
   // ---- the happy path: six bounded questions, one real-world fault repaired by asking for the one field that failed
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParents, kRelationsBroken, kRelationFix, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelationsBroken, kRelationFix, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     std::vector<Progress> seen;
     auto r = app.understand(kPrompt, [&](const Progress& p) { seen.push_back(p); });
     h.check("A1_understanding_succeeds", r.ok, r.error_code + ": " + r.detail);
     h.check("A1_the_subject_and_systems_are_shown_first_then_the_parts", seen.size() > 3 && seen[1].stage == Progress::Stage::SystemsReady && seen[1].note.find("2 systems") != std::string::npos
             && seen[2].stage == Progress::Stage::OutlineReady && seen[2].note.find("5 parts") == 0 && r.seconds_to_first_response <= r.seconds_to_outline, seen.size() > 2 ? seen[1].note + " / " + seen[2].note : "");
-    h.check("A1_six_questions_plus_one_field_repair", r.repair_attempts == 1 && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 7);
+    // seven bounded questions in protocol v4: subject, parts, parents, relations, behaviour, sizes+roles, materials.
+    // It was six until B3 was split in two; the extra question is the split, not a new round of repair.
+    h.check("A1_seven_questions_plus_one_field_repair", r.repair_attempts == 1 && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 8,
+            std::to_string(model->prompts_seen.size()) + " questions");
     h.check("A1_the_parts_contract_enumerates_the_systems_and_every_later_contract_the_parts", model->schemas_seen[1]["$defs"]["systemId"]["enum"].size() == 2
             && model->schemas_seen[2]["$defs"]["parentId"]["enum"].size() == 6 && model->schemas_seen[3]["$defs"]["partId"]["enum"].size() == 5
             && model->schemas_seen[5]["$defs"]["driverId"]["enum"][0] == "" && model->schemas_seen[6]["$defs"]["partId"]["enum"].size() == 5);
@@ -157,7 +164,7 @@ int main(int argc, char** argv) {
             && r.validated.graph.part("cylinder")->shape == kn::Shape::Tube && r.validated.graph.dimensions.size() == 1);
     h.check("A1_every_dimension_passes_with_these_capabilities", r.validated.assessment.allPass() && !r.validated.assessment.degraded, r.validated.assessment.summary());
     h.check("A1_subject_is_the_one_asked_for", r.validated.graph.subject == "single-cylinder four-stroke engine" && r.validated.graph.requested_subject == "single-cylinder four-stroke engine");
-    h.check("A1_tokens_are_summed_across_calls", r.tokens_total == 7 * 40);
+    h.check("A1_tokens_are_summed_across_calls", r.tokens_total == 8 * 40, std::to_string(r.tokens_total));
 
     // ---- save, load, re-assess
     const std::string path = scratch + "/engine-understanding.json";
@@ -172,7 +179,7 @@ int main(int argc, char** argv) {
   // ---- the model will not fix itself: the valid portion is kept, the rest is explained, and the loss is never hidden
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParents, kRelationsBroken, kRelationStillBroken, kRelationStillBroken, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelationsBroken, kRelationStillBroken, kRelationStillBroken, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     h.check("A3_still_succeeds_after_repair_is_exhausted", r.ok);
@@ -204,7 +211,7 @@ int main(int argc, char** argv) {
     NexaApplication app(model, cfg);
     auto r = app.understand("Create a classroom for thirty children.");
     h.check("A4_classroom_gets_no_behaviour_question", r.ok && r.validated.graph.hasStructure() && r.validated.graph.has(kn::Pass::Dimensions)
-            && !r.validated.graph.has(kn::Pass::Behaviour) && model->prompts_seen.size() == 7 && !r.anchor.operates);
+            && !r.validated.graph.has(kn::Pass::Behaviour) && model->prompts_seen.size() == 8 && !r.anchor.operates);
     h.check("A4_the_flat_classroom_fails_hierarchy_honestly", r.validated.assessment.of(D::HierarchyIntegrity) == O::Fail
             && r.validated.assessment.of(D::ReferenceIntegrity) == O::PassAfterDroppingData && r.validated.assessment.degraded, r.validated.assessment.summary());
   }
@@ -212,10 +219,10 @@ int main(int argc, char** argv) {
   // ---- the packaged fault: every parent is the thing itself. Six findings of one family are one cheap question.
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParentsEngine, kParents, kRelations, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParentsEngine, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
-    h.check("A5_five_wrong_parents_are_one_field_question", r.ok && r.repair_attempts == 1 && r.field_repairs == 1 && model->prompts_seen.size() == 7, r.error_code + ": " + r.detail);
+    h.check("A5_five_wrong_parents_are_one_field_question", r.ok && r.repair_attempts == 1 && r.field_repairs == 1 && model->prompts_seen.size() == 8, r.error_code + ": " + r.detail);
     h.check("A5_the_question_lists_the_parts_and_what_a_parent_may_be", model->prompts_seen[3].find("Parts: cylinder, piston, intake_valve, connecting_rod, crankshaft") != std::string::npos
             && model->prompts_seen[3].find("mounted on the thing itself") != std::string::npos);
     { const Json& s = model->schemas_seen[3]; bool selfExcluded = true, emptyAllowed = false;
@@ -231,7 +238,7 @@ int main(int argc, char** argv) {
   {
     const char* drifted = R"({"subject":"Operating cycle","systems":["Combustion system","Crank system"]})";
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {drifted, R"({"subject":"Single-cylinder four-stroke petrol engine"})", kParts, kParents, kRelations, kBehaviour, kDims};
+    model->answers = {drifted, R"({"subject":"Single-cylinder four-stroke petrol engine"})", kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     h.check("A6_subject_drift_is_sent_back_as_one_question_before_the_parts", r.ok && r.repair_attempts == 1 && r.field_repairs == 1
@@ -240,7 +247,7 @@ int main(int argc, char** argv) {
     h.check("A6_a_refinement_that_names_the_engine_is_accepted", r.validated.graph.subject == "Single-cylinder four-stroke petrol engine" && r.validated.assessment.allPass(), r.validated.assessment.summary());
 
     auto stubborn = std::make_shared<ScriptedModel>();
-    stubborn->answers = {drifted, R"({"subject":"Operating cycle"})", R"({"subject":"The cycle"})", kParts, kParents, kRelations, kBehaviour, kDims};
+    stubborn->answers = {drifted, R"({"subject":"Operating cycle"})", R"({"subject":"The cycle"})", kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app2(stubborn, cfg);
     auto r2 = app2.understand(kPrompt);
     bool noted = false; for (const auto& u : r2.validated.graph.uncertainties) if (u.find("The cycle") != std::string::npos) noted = true;
@@ -253,7 +260,7 @@ int main(int argc, char** argv) {
     auto model = std::make_shared<ScriptedModel>();
     model->answers = {kSubject, R"({"parts":[{"system":"combustion_system","name":"Cylinder"},{"system":"combustion_system","name":"Piston"},{"system":"combustion_system","name":"Fuel System"},
                                   {"system":"crank_system","name":"Connecting rod"},{"system":"crank_system","name":"Crankshaft"}]})",
-                      kParts, kParents, kRelations, kBehaviour, kDims};
+                      kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     h.check("A7_a_system_listed_as_a_part_sends_the_small_parts_question_again", r.ok && r.repair_attempts == 1 && r.section_reasks == 1 && r.field_repairs == 0
@@ -264,7 +271,7 @@ int main(int argc, char** argv) {
   //      fixed by asking for the relationships alone, and the fix lands in the graph the relationships pass gave.
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParents, kRelationsInverted, kBehaviourRodSlides, kRotationFix, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelationsInverted, kBehaviourRodSlides, kRotationFix, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     bool fixed = false;
@@ -281,12 +288,12 @@ int main(int argc, char** argv) {
       {"part":"intake_valve","kind":"open_close","axis":"z","driven_by":"combustion"}],
       "cycle":{"name":"four-stroke","duration_s":1.0,"stages":[{"name":"intake","at_fraction":0},{"name":"compression","at_fraction":0.25},{"name":"power","at_fraction":0.5},{"name":"exhaust","at_fraction":0.75}]}})";
     const char* behavioursFix = R"({"behaviours":[{"part":"crankshaft","kind":"rotate","axis":"y","driven_by":""},{"part":"piston","kind":"translate","axis":"z","driven_by":"crankshaft"},{"part":"intake_valve","kind":"open_close","axis":"z","driven_by":"crankshaft"}]})";
-    model->answers = {kSubject, kParts, kParentsFlat, kParentsFlat, kParentsFlat, kRelations, behavioursDrivenBySystems, behavioursFix, kDims};
+    model->answers = {kSubject, kParts, kParentsFlat, kParentsFlat, kParentsFlat, kRelations, behavioursDrivenBySystems, behavioursFix, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     int nestNotes = 0; for (const auto& x : r.validated.removed_information) if (x.find("nest") != std::string::npos) ++nestNotes;
     h.check("A9_behaviours_survive_a_hierarchy_already_given_up_on", r.ok && r.validated.graph.behaviours.size() == 3 && r.field_repairs == 3 && r.section_reasks == 0
-            && model->prompts_seen.size() == 9 && model->prompts_seen[7].find("BEHAVIOUR_UNKNOWN_PART") != std::string::npos, r.error_code + ": " + r.detail);
+            && model->prompts_seen.size() == 10 && model->prompts_seen[7].find("BEHAVIOUR_UNKNOWN_PART") != std::string::npos, r.error_code + ": " + r.detail);
     h.check("A9_the_hierarchy_fault_is_recorded_once_and_stays_failed", nestNotes == 1 && r.validated.assessment.of(D::HierarchyIntegrity) == O::Fail && r.validated.assessment.degraded, r.validated.assessment.summary());
   }
 
@@ -296,7 +303,7 @@ int main(int argc, char** argv) {
     const char* badBoth = R"({"behaviours":[{"part":"crankshaft","kind":"rotate","axis":"y","driven_by":"engine"},{"part":"piston","kind":"translate","axis":"z","driven_by":"engine"}],
       "cycle":{"name":"four-stroke","duration_s":1.0,"stages":[{"name":"intake","at_fraction":0},{"name":"power","at_fraction":0.5},{"name":"compression","at_fraction":0.25},{"name":"exhaust","at_fraction":0.75}]}})";
     const char* behavioursFix = R"({"behaviours":[{"part":"crankshaft","kind":"rotate","axis":"y","driven_by":""},{"part":"piston","kind":"translate","axis":"z","driven_by":"crankshaft"}]})";
-    model->answers = {kSubject, kParts, kParents, kRelations, badBoth, behavioursFix, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelations, badBoth, behavioursFix, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     h.check("A10_field_first_then_the_bounded_behaviour_question_again_for_the_cycle", r.ok && r.field_repairs == 1 && r.section_reasks == 1 && r.validated.graph.behaviours.size() == 2
@@ -306,7 +313,7 @@ int main(int argc, char** argv) {
   // ---- the 7B bench fault: an answer that names a part the outline never had cannot be read; the same question is asked again
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, R"({"parents":{"cylinder":"","piston":"cylinder","knee_joint":""}})", kParents, kRelations, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, R"({"parents":{"cylinder":"","piston":"cylinder","knee_joint":""}})", kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
     h.check("A11_an_unreadable_answer_gets_the_same_bounded_question_again", r.ok && r.section_reasks == 1 && r.field_repairs == 0
@@ -317,10 +324,10 @@ int main(int argc, char** argv) {
   //      of every list question follows the part count
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParents, "<cut off>", kRelations, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, "<cut off>", kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
-    h.check("A12_a_cut_off_answer_is_asked_again_with_double_the_room", r.ok && r.section_reasks == 1 && r.field_repairs == 0 && model->prompts_seen.size() == 7
+    h.check("A12_a_cut_off_answer_is_asked_again_with_double_the_room", r.ok && r.section_reasks == 1 && r.field_repairs == 0 && model->prompts_seen.size() == 8
             && model->ceilings_seen[4] == 2 * model->ceilings_seen[3] && r.validated.graph.relationships.size() == 3 && r.validated.assessment.allPass(), r.validated.assessment.summary());
     h.check("A12_list_budgets_follow_the_part_count", model->ceilings_seen[3] == 60 + 22 * 15 + 180 && model->ceilings_seen[2] == 120 && model->ceilings_seen[0] == 120, std::to_string(model->ceilings_seen[3]));
   }
@@ -330,10 +337,10 @@ int main(int argc, char** argv) {
     auto model = std::make_shared<ScriptedModel>();
     const char* sparse = R"({"relationships":[{"from":"piston","type":"slides_in","to":"cylinder"}],"required_capabilities":["revolve"]})";   // crankshaft joined to nothing
     const char* forCrank = R"({"relationships":[{"from":"connecting_rod","type":"rotates_about","to":"crankshaft"}]})";
-    model->answers = {kSubject, kParts, kParents, sparse, forCrank, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, sparse, forCrank, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg);
     auto r = app.understand(kPrompt);
-    h.check("A13_a_part_joined_to_nothing_is_asked_about_by_name", r.ok && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 7
+    h.check("A13_a_part_joined_to_nothing_is_asked_about_by_name", r.ok && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 8
             && model->prompts_seen[4].find("ISOLATED_PARTS") != std::string::npos && model->prompts_seen[4].find("connected to nothing: crankshaft") != std::string::npos
             && model->schemas_seen[4]["properties"]["relationships"]["maxItems"] == 1, r.error_code + ": " + r.detail);
     h.check("A13_the_answer_joins_it_and_every_dimension_passes", r.validated.graph.relationships.size() == 2 && r.validated.assessment.allPass(), r.validated.assessment.summary());
@@ -353,7 +360,7 @@ int main(int argc, char** argv) {
     model->answers = {homeSubject, noFloors, theFloors, homeParents, homeRelations, homeDims};
     NexaApplication app(model, cfg);
     auto r = app.understand(homePrompt);
-    h.check("A15_a_component_the_sentence_names_is_asked_for_by_its_own_words", r.ok && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 6
+    h.check("A15_a_component_the_sentence_names_is_asked_for_by_its_own_words", r.ok && r.field_repairs == 1 && r.section_reasks == 0 && model->prompts_seen.size() == 7
             && model->prompts_seen[2].find("REQUESTED_PART_MISSING") != std::string::npos && model->prompts_seen[2].find("ground floor") != std::string::npos
             && model->schemas_seen[2]["properties"]["parts"]["required"] == Json::array({"first floor", "ground floor"})
             && model->schemas_seen[2]["properties"]["parts"]["properties"]["ground floor"]["properties"]["system"]["enum"] == Json::array({"structural_system"})
@@ -422,7 +429,7 @@ int main(int argc, char** argv) {
     auto model = std::make_shared<ScriptedModel>();
     const char* behaviourWithValve = R"({"behaviours":[{"part":"crankshaft","kind":"rotate","axis":"y"},{"part":"piston","kind":"translate","axis":"z","driven_by":"crankshaft"},{"part":"intake_valve","kind":"open_close","axis":"z"}],
       "cycle":{"name":"four-stroke","duration_s":1.0,"stages":[{"name":"intake","at_fraction":0},{"name":"compression","at_fraction":0.25},{"name":"power","at_fraction":0.5},{"name":"exhaust","at_fraction":0.75}]}})";
-    model->answers = {kSubject, kParts, kParents, kRelations, behaviourWithValve, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelations, behaviourWithValve, kSizes, kMaterials};
     NexaApplication app(model, cfg, std::make_shared<ScriptedSource>());
     auto r = app.understand(kPrompt);
     h.check("A14_candidates_reach_the_model_as_candidates_not_answers", r.ok && model->prompts_seen[0].find("Candidates") == std::string::npos
@@ -439,7 +446,7 @@ int main(int argc, char** argv) {
     h.check("A14_provenance_survives_save_and_load", NexaApplication::save(r, path) && app.load(path, back) && back.validated.graph.part("piston")->provenance == kn::Provenance::RetrievedReference
             && back.validated.graph.part("piston")->source == "test-source" && back.knowledge_source == "test-source" && back.retrieved_kept == 5 && back.seconds_to_first_response >= 0.0);
     auto alone = std::make_shared<ScriptedModel>();
-    alone->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kDims};
+    alone->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app2(alone, cfg);
     auto r2 = app2.understand(kPrompt);
     h.control("F_without_a_source_no_candidate_is_ever_shown", r2.ok && alone->prompts_seen[1].find("Candidates") == std::string::npos && r2.knowledge_source == "none"
@@ -475,7 +482,7 @@ int main(int argc, char** argv) {
   // ---- N4: a configured knowledge store that is missing is an honest coverage failure, recorded in the evidence and saved
   {
     auto model = std::make_shared<ScriptedModel>();
-    model->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kDims};
+    model->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication app(model, cfg, std::make_shared<kn::KnowledgePackSource>(scratch + "/no-such-pack.json"));
     auto r = app.understand(kPrompt);
     bool said = false; for (const auto& d : r.validated.diagnostics) if (d.code == "NO_KNOWLEDGE_STORE") said = true;
@@ -486,7 +493,7 @@ int main(int argc, char** argv) {
     UnderstandingResult back;
     h.check("A18_the_evidence_record_survives_save_and_load", NexaApplication::save(r, path) && app.load(path, back) && back.evidence.value("store_available", true) == false);
     // and with no store configured at all, the dimension stays NOT_CHECKED, as N0 recorded
-    auto alone = std::make_shared<ScriptedModel>(); alone->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kDims};
+    auto alone = std::make_shared<ScriptedModel>(); alone->answers = {kSubject, kParts, kParents, kRelations, kBehaviour, kSizes, kMaterials};
     NexaApplication none(alone, cfg);
     auto r2 = none.understand(kPrompt);
     h.check("A18_with_nothing_configured_external_coverage_stays_not_checked", r2.ok && r2.validated.assessment.of(kn::Dimension::ExternalKnowledgeCoverage) == kn::Outcome::NotChecked && r2.evidence.value("store", std::string()) == "none");

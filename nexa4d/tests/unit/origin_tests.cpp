@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
     const Id seg = byName(w, "segment 1 of the south wall"); const Id walls = byName(w, "external walls"); const Id ground = byName(w, "ground floor"); const Id root = byName(w, "small two-storey home");
     auto so = nexa::world::originOf(w, seg); auto wo = nexa::world::originOf(w, walls); auto go = nexa::world::originOf(w, ground);
     h.check("O3_a_generated_wall_segment_points_to_its_semantic_wall_and_the_provider_revision", seg != kNoId && so && so->kind == OriginKind::GeneratedPiece && so->semantic_entity_id == "walls"
-            && so->provider_id == "storey-envelope" && so->provider_version == "2" && so->generation_revision == 7, so ? so->toJson().dump() : "no origin");
+            && so->provider_id == "storey-envelope" && so->provider_version == "3" && so->generation_revision == 7, so ? so->toJson().dump() : "no origin");
     h.check("O3_the_semantic_wall_is_the_models_hypothesis_and_the_storey_the_person_named_is_user_stated", wo && wo->kind == OriginKind::ModelHypothesis && wo->semantic_entity_id == "walls" && wo->confidence == 0.5
             && go && go->kind == OriginKind::UserStated && go->confidence == 1.0);
     (void)root;

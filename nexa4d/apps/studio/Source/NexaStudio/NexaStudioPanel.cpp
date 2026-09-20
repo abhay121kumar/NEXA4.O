@@ -332,7 +332,16 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 	{
 		// the run finished: say so in words, and leave the steps up, all ticked, until the person says something new
 		const bool U = Subsystem->IsUnderstanding();
-		if (bWasUnderstanding && !U && Subsystem->HasUnderstanding()) { bStepsDone = true; Reply = Subsystem->BuildAcknowledgement(); bReplyIsARefusal = false; }
+		// The reply was only ever set on this one transition - a live run finishing - so a loaded or rebuilt
+		// understanding never produced one and the refusal went to the log alone. The block on the card reads the
+		// refusal directly and does not depend on this. Here, only the colour is corrected: a refusal was being
+		// painted as an ordinary reply because the flag was hard-coded false.
+		if (bWasUnderstanding && !U && Subsystem->HasUnderstanding())
+		{
+			bStepsDone = true;
+			Reply = Subsystem->BuildAcknowledgement();
+			bReplyIsARefusal = !Subsystem->RefusalText().IsEmpty();
+		}
 		bWasUnderstanding = U;
 	}
 	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
@@ -1423,6 +1432,9 @@ void SNexaStudioPanel::OnFoundSelected(TSharedPtr<FNexaListRow> Item, ESelectInf
 // missed. The moment geometry exists for these parts, this card is the wrong one and the object card takes over.
 TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 {
+	// The title, the state banner and the reason it was not built are pinned at the top of the card and never scroll:
+	// they are the part a person must not have to go looking for. Everything below them scrolls, because it used to be
+	// clipped with no scrolling at all and anything past the bottom edge was simply gone.
 	return Surface(
 		SNew(SVerticalBox)
 
@@ -1450,6 +1462,27 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 				                                : TEXT("Concept structure - geometry not yet constructed"));
 			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
 		]
+		// Why it was not built, in the words the planner generated from this very request. AutoHeight on purpose: the
+		// two lists below share the remaining height and can be squeezed to nothing, and this is the one thing the
+		// person most needs to read. Hidden entirely when there is nothing to explain.
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 7))
+			.Visibility_Lambda([this]() { return Subsystem.IsValid() && !Subsystem->RefusalText().IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
+			[
+				SNew(STextBlock).Font(Font(11)).ColorAndOpacity(Bright).AutoWrapText(true).LineHeightPercentage(1.25f)
+					.Text_Lambda([this]() { return Subsystem.IsValid() ? FText::FromString(Subsystem->RefusalText()) : FText::GetEmpty(); })
+			]
+		]
+
+		// everything from here down scrolls inside whatever height the card has left
+		+ SVerticalBox::Slot().FillHeight(1.f)
+		[
+			SNew(SScrollBox)
+			+ SScrollBox::Slot()
+			[
+			SNew(SVerticalBox)
+
 		// while the model still works, one line: what has landed so far is what is shown and built below
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
 		[
@@ -1458,24 +1491,35 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 			.Text(FText::FromString(TEXT("So far - the steps above are still running; the world is rebuilt after each one.")))
 		]
 
-		+ SVerticalBox::Slot().FillHeight(3.f).Padding(0, 10, 0, 0)
+		// Explicit heights, from the number of rows. These were FillHeight(3) and FillHeight(2) competing for whatever
+		// the auto-height content left over; when that ran out both lists were squeezed to nothing and Slate drew them
+		// on top of each other - "Entrance opens through walls" printed over "Foundation [structural_element]".
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
 		[
+			SNew(SBox).HeightOverride_Lambda([this]() { return FOptionalSize(FMath::Clamp(ConceptRows.Num() * 19.f + 6.f, 19.f, 430.f)); })
+			[
 			SAssignNew(ConceptList, SListView<TSharedPtr<FNexaHierarchyRow>>)
 				.ListViewStyle(ListStyle())
 				.ListItemsSource(&ConceptRows).OnGenerateRow(this, &SNexaStudioPanel::MakeRow).SelectionMode(ESelectionMode::None)
+			]
 		]
 
 		+ SVerticalBox::Slot().AutoHeight() [ Rule(10.f, 6.f) ]
 
-		+ SVerticalBox::Slot().FillHeight(2.f)
+		+ SVerticalBox::Slot().AutoHeight()
 		[
+			SNew(SBox).HeightOverride_Lambda([this]() { return FOptionalSize(FMath::Clamp(ConceptNotes.Num() * 19.f + 6.f, 1.f, 260.f)); })
+			[
 			SAssignNew(ConceptNoteList, SListView<TSharedPtr<FNexaListRow>>)
 				.ListViewStyle(ListStyle())
 				.ListItemsSource(&ConceptNotes).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow).SelectionMode(ESelectionMode::None)
+			]
 		]
 
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::ConceptVerdict).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+			]
+		]
 	, 16.f);
 }
 

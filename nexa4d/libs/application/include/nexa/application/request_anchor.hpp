@@ -24,6 +24,7 @@
 #include "nexa/intent/compiler.hpp"
 #include "nexa/intent/interpreter.hpp"
 #include "nexa/knowledge/validator.hpp"
+#include "nexa/planning/vocabulary.hpp"
 
 namespace nexa::application {
 
@@ -49,7 +50,23 @@ struct RequestAnchor {
   std::vector<RequestedPhrase> requested_phrases;   // everything the sentence attached to the thing, classified
   std::vector<std::string> named_components;        // the Component phrases only: "ground floor", "first floor", "hinges"
   bool operates = false;           // the sentence asks to see it work
-  std::optional<int> level_count;  // N7K: a count the sentence states for the thing's stacked heights ("two-storey" -> 2)
+  // ---- stacked levels, as three separate facts, because they are three separate things -------------------------
+  //
+  // "three-storey home with a ground floor, a first floor and a second floor" states a TOTAL (three) and names three
+  // IDENTITIES (ground, first, second). "the second floor" on its own names one identity and says nothing about how
+  // many there are. Collapsing these into one number is how a sentence ends up with a level count taken from the last
+  // number that happened to sit next to the word "floor".
+  std::optional<int> explicit_total_levels;         // a stated total: "two-storey", "3 storeys"
+  std::vector<std::string> named_level_ordinals;    // identities the sentence names, in the order stated
+  std::string level_conflict;                       // why the total and the identities cannot both be true; empty when they can
+
+  // The total to build to: stated if the sentence stated one, otherwise implied by the identities it named. Left unset
+  // when the sentence says nothing about levels. It is set even when there is a conflict, so the validator can still
+  // report against something - but nothing may be GENERATED from it while `level_conflict` is non-empty.
+  std::optional<int> level_count;
+
+  /** A level requirement may be acted on only when a total is known and nothing in the sentence contradicts it. */
+  bool levelRequirementIsResolved() const { return level_count.has_value() && level_conflict.empty(); }
 
   nexa::knowledge::Expectations expectations() const {
     nexa::knowledge::Expectations e;
@@ -226,13 +243,49 @@ inline RequestAnchor anchorFor(const std::string& prompt) {
   {
     const auto words = nexa::knowledge::detail::wordsOf(prompt);
     static const std::pair<const char*, int> numbers[] = {{"one", 1}, {"two", 2}, {"three", 3}, {"four", 4}, {"five", 5}, {"six", 6}, {"seven", 7}, {"eight", 8}, {"nine", 9}, {"ten", 10}, {"single", 1}, {"double", 2}};
+    auto isLevelNoun = [](const std::string& w) {
+      return w == "storey" || w == "storeys" || w == "story" || w == "stories" || w == "floor" || w == "floors"
+          || w == "level" || w == "levels" || w == "deck" || w == "decks";
+    };
+    std::set<int> totals;                       // every DISTINCT total the sentence states
     for (std::size_t i = 1; i < words.size(); ++i) {
-      const auto& noun = words[i];
-      if (noun != "storey" && noun != "storeys" && noun != "story" && noun != "stories" && noun != "deck" && noun != "decks" && noun != "level" && noun != "levels") continue;
-      const auto& number = words[i - 1];
-      for (const auto& [word, n] : numbers) if (number == word) a.level_count = n;
-      if (number.size() <= 3 && !number.empty() && std::all_of(number.begin(), number.end(), [](unsigned char c) { return std::isdigit(c); })) {
-        const int n = std::atoi(number.c_str()); if (n > 0) a.level_count = n;
+      if (!isLevelNoun(words[i])) continue;
+      const std::string& before = words[i - 1];
+
+      // An ordinal beside the noun names ONE level; it is not a count of them. "the second floor" says a second floor
+      // exists, not that the building has two. Recorded as an identity, never as a total. Collapsing the two is how a
+      // sentence ends up with a level count taken from whatever number last sat beside the word "floor".
+      const bool bareDigits = !before.empty() && std::all_of(before.begin(), before.end(), [](unsigned char c) { return std::isdigit(c); });
+      if (!bareDigits && nexa::planning::vocabulary::storeyOrdinal(before + " " + words[i])) {
+        const std::string named = before + " " + words[i];
+        if (std::find(a.named_level_ordinals.begin(), a.named_level_ordinals.end(), named) == a.named_level_ordinals.end())
+          a.named_level_ordinals.push_back(named);
+        continue;
+      }
+      for (const auto& [word, n] : numbers) if (before == word) totals.insert(n);
+      if (bareDigits && before.size() <= 3) {
+        const int n = std::atoi(before.c_str()); if (n > 0) totals.insert(n);   // "3 storeys" is a count, "3rd floor" is not
+      }
+    }
+
+    if (totals.size() > 1) {
+      std::string list; for (int n : totals) { if (!list.empty()) list += " and "; list += std::to_string(n); }
+      a.level_conflict = "the request states " + list + " stacked levels in the same sentence";
+      a.explicit_total_levels = *totals.rbegin();
+      a.level_count = a.explicit_total_levels;
+    } else if (totals.size() == 1) {
+      a.explicit_total_levels = *totals.begin();
+      a.level_count = a.explicit_total_levels;
+    }
+
+    // Identities the sentence named. They IMPLY a total only when none was stated; they never override one.
+    const int named = static_cast<int>(a.named_level_ordinals.size());
+    if (named > 0) {
+      if (!a.explicit_total_levels) a.level_count = named;
+      else if (named > *a.explicit_total_levels && a.level_conflict.empty()) {
+        std::string list; for (const auto& n : a.named_level_ordinals) { if (!list.empty()) list += ", "; list += n; }
+        a.level_conflict = "the request states " + std::to_string(*a.explicit_total_levels) + " stacked levels but names "
+                         + std::to_string(named) + ": " + list;
       }
     }
   }

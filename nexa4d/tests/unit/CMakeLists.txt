@@ -140,6 +140,22 @@ add_executable(application_tests application_tests.cpp)
 add_executable(request_bridge_tests request_bridge_tests.cpp)
 target_link_libraries(request_bridge_tests PRIVATE nexa_application)
 add_test(NAME unit_request_bridge COMMAND request_bridge_tests ${CMAKE_BINARY_DIR}/results/unit-request-bridge.json)
+
+add_executable(cancellation_tests cancellation_tests.cpp)
+target_link_libraries(cancellation_tests PRIVATE nexa_application)
+add_test(NAME unit_cancellation COMMAND cancellation_tests ${CMAKE_BINARY_DIR}/results/unit-cancellation.json)
+
+add_executable(level_completion_tests level_completion_tests.cpp)
+target_link_libraries(level_completion_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_level_completion COMMAND level_completion_tests ${CMAKE_BINARY_DIR}/results/unit-level-completion.json)
+
+add_executable(protocol_v4_tests protocol_v4_tests.cpp)
+target_link_libraries(protocol_v4_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_protocol_v4 COMMAND protocol_v4_tests ${CMAKE_BINARY_DIR}/results/unit-protocol-v4.json)
+
+add_executable(space_layout_tests space_layout_tests.cpp)
+target_link_libraries(space_layout_tests PRIVATE nexa_creation)
+add_test(NAME unit_space_layout COMMAND space_layout_tests ${CMAKE_BINARY_DIR}/results/unit-space-layout.json)
 target_link_libraries(application_tests PRIVATE nexa_application)
 # GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
 # the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.

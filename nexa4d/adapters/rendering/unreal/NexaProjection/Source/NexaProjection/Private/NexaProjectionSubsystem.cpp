@@ -94,12 +94,33 @@ FNexaComposition& UNexaProjectionSubsystem::Compose()
 	return *Composition;
 }
 
+void UNexaProjectionSubsystem::CancelUnderstanding(const FString& Reason)
+{
+	if (!CancelToken || CancelToken->cancelled()) return;   // nothing in flight, or somebody already stopped it
+	FString Note; int32 Stage = -1;
+	{ FScopeLock L(&ProgressLock); Note = ProgressNote; Stage = ProgressStage; }
+	// what was abandoned, and where. A run that simply stops logging explains nothing afterwards.
+	UE_LOG(LogTemp, Display, TEXT("NexaCancel: stop requested - %s (was at stage=%d \"%s\")"), *Reason, Stage, *Note);
+	CancelToken->cancel(TCHAR_TO_UTF8(*Reason));
+}
+
 void UNexaProjectionSubsystem::Deinitialize()
 {
-	// A model call in flight cannot be cancelled, but the runtime it is talking to can be stopped; the call then fails
-	// fast and the worker returns, so the wait below is short rather than minutes.
+	// Order matters, and this order is the fix for what the 2026-09-20 log shows. Raise the stop flag FIRST: the
+	// worker reads it at every pass boundary and before every model call, so from this instant no new question is
+	// asked. Only then stop the runtime, which makes a call already in flight fail fast instead of running on for
+	// minutes. Waiting comes last, and is then short, because nothing can start up behind it.
+	// Before this, closing the window left the pipeline running for 4.2 s past PreExit and it asked one more question.
+	CancelUnderstanding(TEXT("the window was closed"));
 	if (Composition) Composition->StopModel();
-	if (UnderstandingFuture.IsValid()) { UnderstandingFuture.Wait(); UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>(); }
+	if (UnderstandingFuture.IsValid())
+	{
+		const double StoppedAt = FPlatformTime::Seconds();
+		UnderstandingFuture.Wait();
+		UE_LOG(LogTemp, Display, TEXT("NexaCancel: the worker stopped %.2fs after the stop was raised"), FPlatformTime::Seconds() - StoppedAt);
+		UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>();
+	}
+	CancelToken.reset();
 	Creation.Reset();
 	Actors.Empty();
 	Kernel = nullptr;          // owned by the composition root, which goes next
@@ -799,11 +820,20 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	// log alone: the request, each pass as it lands, and what was built from it.
 	UE_LOG(LogTemp, Display, TEXT("NexaPrompt: \"%s\""), *Words);
 	FNexaComposition* Comp = Composition.Get();
-	UnderstandingFuture = Async(EAsyncExecution::Thread, [this, Comp, Prompt]()
+	// one switch per request: the worker holds a copy, so cancelling this one can never stop a later request
+	CancelToken = std::make_shared<nexa::foundation::CancellationToken>();
+	nexa::foundation::CancellationTokenPtr Cancel = CancelToken;
+	UnderstandingFuture = Async(EAsyncExecution::Thread, [this, Comp, Prompt, Cancel]()
 	{
 		nexa::application::UnderstandingResult R;
 		const nexa::models::ModelError Started = Comp->StartModel();
 		if (!Started.ok()) { R.ok = false; R.error_code = Started.code; R.detail = Started.detail; return R; }
+		// starting the runtime takes time of its own; if the window closed during it, do not go on to ask anything
+		if (Cancel->cancelled())
+		{
+			R.ok = false; R.cancelled = true; R.error_code = "CANCELLED"; R.detail = Cancel->reason();
+			return R;
+		}
 		return Comp->Understand(Prompt, [this](const nexa::application::Progress& P)
 		{
 			// a milestone brings the graph as it stands; the game thread builds it as a preview on its next tick
@@ -833,7 +863,7 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 			ProgressNote = UTF8_TO_TCHAR(P.note.c_str());
 			ProgressStage = static_cast<int32>(P.stage);
 			if (Preview) PendingPreview = Preview;
-		});
+		}, Cancel);
 	});
 	OutReply = C.ModelRunning()
 		? TEXT("I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.")
@@ -848,6 +878,12 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 	{
 		TSharedPtr<nexa::application::UnderstandingResult> Preview;
 		{ FScopeLock L(&ProgressLock); Preview = PendingPreview; PendingPreview.Reset(); }
+		// a snapshot that landed just as the stop was raised is still a snapshot of abandoned work
+		if (Preview.IsValid() && nexa::foundation::stopRequested(CancelToken))
+		{
+			UE_LOG(LogTemp, Display, TEXT("NexaCancel: a preview arrived after the stop and was discarded; the world is unchanged"));
+			return;
+		}
 		if (Preview.IsValid())
 		{
 			Understanding = Preview;
@@ -871,6 +907,14 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		Understanding->ok ? 1 : 0, (int32)Understanding->validated.graph.parts.size(), (int32)Understanding->validated.graph.relationships.size(),
 		(int32)Understanding->validated.graph.behaviours.size(), UTF8_TO_TCHAR(Understanding->validated.assessment.summary().c_str()),
 		Understanding->repair_attempts, Understanding->seconds_to_outline, Understanding->seconds_total, Understanding->tokens_total);
+	if (Understanding->cancelled)
+	{
+		// Not a failure of the model and not an answer. Say so plainly, keep the world as it was, and build nothing.
+		UE_LOG(LogTemp, Display, TEXT("NexaCancel: understanding stopped after %.1fs at %d parts - %s. Nothing was built; the world is unchanged."),
+			Understanding->seconds_total, (int32)Understanding->validated.graph.parts.size(), UTF8_TO_TCHAR(Understanding->detail.c_str()));
+		CancelToken.reset();
+		return;
+	}
 	if (Understanding->ok)
 	{
 		// Kept beside the recovery file so a restart can bring it back; the world is untouched, because nothing was built.
@@ -885,6 +929,12 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return;
+	if (Understanding->cancelled || nexa::foundation::stopRequested(CancelToken))
+	{
+		UE_LOG(LogTemp, Display, TEXT("NexaCancel: build refused for a stopped request (%s); the world is unchanged"),
+			*FString(UTF8_TO_TCHAR(nexa::foundation::stopReason(CancelToken).c_str())));
+		return;
+	}
 	// Planning and admission happen before any world mutation. An incomplete proposal cannot erase the current world.
 	// the composition root's planning service chooses the construction and behaviour providers by what the plan
 	// requires; nothing here names or constructs a provider
@@ -896,7 +946,7 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 		? Compose().PlanWorld(Understanding->validated, ++BuildRevision)
 		: Compose().PlanWorldCompleting(Understanding->validated, Understanding->validated.graph.source_prompt, ++BuildRevision);   // each preview and the final build is a new revision (N3)
 	LastSelection = Outcome.construction;
-	const auto Admission = nexa::application::admitConstruction(Understanding->validated, Outcome);
+	const auto Admission = nexa::application::admitConstruction(Understanding->validated, Outcome, CancelToken);
 	nexa::application::NexaApplication::recordSelection(*Understanding, Outcome);
 
 	// NEXA builds only what it can actually make. When no capability covers the request, nothing is drawn: a screen
@@ -905,7 +955,21 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 	if (!Admission.accepted)
 	{
 		// Intermediate snapshots remain semantic progress. They are not a final refusal and do not draw proxy cubes.
-		if (bPreview) return;
+		if (bPreview)
+		{
+			// ...but they must not be silent. A preview was planned, refused, and nothing was written anywhere, so a
+			// run that shows an empty viewport gave no way to tell whether it was refused, crashed or never tried.
+			// Logged once per distinct reason: a preview is rebuilt on every pass and would otherwise fill the log.
+			FString Why;
+			for (const auto& Reason : Admission.reasons) { if (!Why.IsEmpty()) Why += TEXT("; "); Why += UTF8_TO_TCHAR(Reason.c_str()); }
+			if (Why != LastPreviewRefusal)
+			{
+				LastPreviewRefusal = Why;
+				UE_LOG(LogTemp, Display, TEXT("NexaPreviewRefused: %d parts so far, nothing drawn yet - %s"),
+					(int32)Understanding->validated.graph.parts.size(), Why.IsEmpty() ? TEXT("no reason given") : *Why);
+			}
+			return;
+		}
 		LastRefusal = UTF8_TO_TCHAR(Admission.message().c_str());
 		LastBuildEntities = 0; LastBuildAssumptions.Empty(); LastBuildLimitations.Empty();
 		UE_LOG(LogTemp, Display, TEXT("NexaRefused: %s"), *LastRefusal);

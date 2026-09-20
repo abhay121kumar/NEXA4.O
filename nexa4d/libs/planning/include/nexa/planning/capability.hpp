@@ -87,6 +87,30 @@ struct CompletionSlot {
   Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}}; }
 };
 
+/**
+ * A repeated need, resolved for one request. A CompletionSlot says what a capability requires; it cannot say HOW MANY,
+ * because the number belongs to the request, not to the capability. So the provider computes a demand per request and
+ * the application resolves it.
+ *
+ * `source_constraint_id` names where the number came from ("request.constraint.level_count"), so every instance the
+ * completion creates can point at the constraint that justified it rather than claiming the person named it.
+ */
+struct CompletionDemand {
+  std::string slot_id;                 // "levels"
+  std::string need, basis;             // the same ordinary words a CompletionSlot carries
+  int required = 0, represented = 0;   // what the request asks for, and what the answer already has
+  std::string role;                    // the semantic role each created instance takes
+  std::string fills_with;              // the provider's word for one of them ("level")
+  std::vector<std::string> names;      // names the request itself gave, in order; empty when it named none
+  std::string source_constraint_id;
+  int missing() const { return required > represented ? required - represented : 0; }
+  Json toJson() const {
+    return Json{{"slot", slot_id}, {"need", need}, {"basis", basis}, {"required", required}, {"represented", represented},
+                {"missing", missing()}, {"role", role}, {"fills_with", fills_with}, {"names", names},
+                {"source_constraint_id", source_constraint_id}};
+  }
+};
+
 struct CompletenessGate {
   bool passed = false;
   std::string scope;                        // "storeyed dwelling envelope"
@@ -108,6 +132,12 @@ class IConstructionProvider {
    */
   virtual std::vector<CompletionSlot> slots(const PhysicalSystemPlan&) const { return {}; }
   /** A capability that declares no gate never passes one: a coarse concept is all it can honestly claim. */
+  /**
+   * Repeated needs whose number this request fixes. Empty for a capability with no repeated parts, which is the same
+   * behaviour as before. Asked only of the SELECTED provider, so a provider must first be made eligible by a
+   * requirement the plan derives from the request.
+   */
+  virtual std::vector<CompletionDemand> demands(const PhysicalSystemPlan&) const { return {}; }
   virtual CompletenessGate gate(const PhysicalSystemPlan&) const { CompletenessGate g; g.scope = describe().provider_id + " declares no completeness gate"; g.missing = {"a completeness gate for this capability"}; return g; }
 };
 

@@ -229,4 +229,87 @@ inline CompletionReport complete(PhysicalGraph& g,
   return report;
 }
 
+/**
+ * Resolve the repeated needs a provider declared for THIS request - today, the stacked levels.
+ *
+ * Two things happen here, in this order, and the order matters.
+ *
+ * 1. An aggregate is normalised. A model may answer one part called "Floors" with count 2 and the role level. A
+ *    construction level is an individually identifiable instance: one thing cannot be two storeys. So the aggregate
+ *    is split into instances before anything is counted, otherwise one aggregate plus one added level reads as two
+ *    and a two-storey request quietly becomes three.
+ *
+ * 2. What is still missing is created, one instance per index, each with its own outcome record.
+ *
+ * Provenance is `Derived`, never `UserStated`. The person stated a COUNT; they did not state these parts, their
+ * names or the order they stand in. Those are NEXA's deterministic derivations FROM a user-stated count, and each
+ * instance records the constraint it came from. A derivation from an explicit request may satisfy the gate - that is
+ * what makes it different from a provider's guess - but it must never be described as the person's own words.
+ */
+inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::CompletionDemand>& demands, CompletionReport& report) {
+  using nexa::knowledge::PhysicalPart;
+  using nexa::knowledge::Provenance;
+  for (const auto& d : demands) {
+    if (d.role != "level") continue;   // the only repeated need any capability declares today
+    const auto role = completion_detail::roleFrom(d.role);
+
+    // ---- 1. normalise an aggregate into instances
+    for (std::size_t i = 0; i < g.parts.size(); ++i) {
+      if (g.parts[i].role != role || g.parts[i].count <= 1) continue;
+      const PhysicalPart aggregate = g.parts[i];
+      const int n = aggregate.count;
+      g.parts.erase(g.parts.begin() + static_cast<long>(i));
+      for (int k = 0; k < n; ++k) {
+        PhysicalPart inst = aggregate;
+        inst.count = 1;
+        inst.name = aggregate.name + " " + std::to_string(k + 1);
+        inst.id = completion_detail::uniqueId(g, inst.name);
+        inst.provenance = Provenance::Derived;
+        inst.source = "normalised from '" + aggregate.name + "'";
+        g.parts.push_back(inst);
+      }
+      SlotOutcome o;
+      o.slot_id = d.slot_id + "#aggregate";
+      o.need = d.need; o.basis = d.basis;
+      o.provenance = Provenance::Derived;
+      o.how = "'" + aggregate.name + "' was one part standing for " + std::to_string(n) + " levels; a construction level "
+              "is an individually identifiable instance, so it was separated into " + std::to_string(n) + " of them";
+      o.satisfies_gate = true;
+      report.outcomes.push_back(o);
+      break;   // one aggregate per demand; a second would be a contradiction, not a normalisation
+    }
+
+    // ---- 2. create what is still missing
+    int have = 0; for (const auto& p : g.parts) if (p.role == role) ++have;
+    const std::string system = g.systems.empty() ? std::string() : g.systems.front().id;
+    for (int k = have; k < d.required; ++k) {
+      PhysicalPart np;
+      // the person's own word for this level when they gave one; otherwise the provider's, numbered
+      const bool named = k < static_cast<int>(d.names.size());
+      np.name = named ? d.names[static_cast<std::size_t>(k)] : (d.fills_with.empty() ? "level" : d.fills_with) + " " + std::to_string(k + 1);
+      np.id = completion_detail::uniqueId(g, np.name);
+      np.role = role;
+      np.system = system;
+      np.count = 1;
+      np.provenance = Provenance::Derived;
+      np.source = d.source_constraint_id;
+      g.parts.push_back(np);
+
+      SlotOutcome o;
+      o.slot_id = d.slot_id + "#" + std::to_string(k);
+      o.need = d.need; o.basis = d.basis;
+      o.filled_with = np.id;
+      o.provenance = Provenance::Derived;
+      o.added = true;
+      o.satisfies_gate = true;   // derived from a count the person stated, not guessed by a provider
+      o.source = d.source_constraint_id;
+      o.how = "level " + std::to_string(k + 1) + " of " + std::to_string(d.required) + " derived from the count the request states ("
+            + d.source_constraint_id + "); " + (named ? "named by the request" : "named by " + std::string("provider policy"))
+            + ". The person stated how many, not which parts or what they are called.";
+      report.outcomes.push_back(o);
+      ++report.added;
+    }
+  }
+}
+
 }  // namespace nexa::application

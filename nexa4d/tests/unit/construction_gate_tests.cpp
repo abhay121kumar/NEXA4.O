@@ -183,8 +183,22 @@ int main(int argc, char** argv) {
     auto graph = complete(); PhysicalPart room; room.id = "bedroom"; room.name = "bedroom"; room.system = "structure";
     room.parent = "first_floor"; room.role = PartRole::Space; graph.parts.push_back(room);
     auto u = v.validate(graph, true, asked); auto o = service.plan(u);
-    h.check("B3_room_requires_layout_not_a_placed_cube", o.system.requiresCapability("spatial.space-layout/v1")
-        && !nexa::application::admitConstruction(u, o).accepted);
+    // Until storey-envelope v3 this case proved the defect: a room demanded spatial.space-layout/v1, nothing in the
+    // repository supplied it, and the request was refused. The demand is still right; what changed is that it can now
+    // be met. So the check is no longer "is it refused" but "is the room actually a room" - it must have its own
+    // region with real floor area and a door, and it must NOT have fallen back to a placed primitive.
+    h.check("B3_a_room_still_requires_a_space_layout_capability", o.system.requiresCapability("spatial.space-layout/v1"));
+    const auto room_admission = nexa::application::admitConstruction(u, o);
+    h.check("B3_a_room_can_now_be_admitted", room_admission.accepted, room_admission.message());
+    const auto& space_layout = o.plan.solver_report.contains("space_layout") ? o.plan.solver_report.at("space_layout") : Json::object();
+    h.check("B3_the_room_was_laid_out", space_layout.value("complete", false), o.plan.solver_report.dump());
+    h.check("B3_the_room_has_floor_area_and_a_way_in", [&] {
+      if (!space_layout.contains("regions")) return false;
+      for (const auto& region : space_layout.at("regions"))
+        if (region.value("part_id", std::string()) == "bedroom")
+          return region.value("area_m2", 0.0) > 1.0 && !region.value("access_wall_id", std::string()).empty();
+      return false;
+    }(), space_layout.dump());
   }
   {
     PhysicalGraph graph; graph.subject = "home"; graph.systems = {{"structure", "Structure", ""}}; graph.completed = {Pass::Systems};

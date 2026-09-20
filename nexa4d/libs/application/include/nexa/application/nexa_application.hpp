@@ -42,6 +42,7 @@
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/relation_completion.hpp"
 #include "nexa/application/request_anchor.hpp"
+#include "nexa/foundation/cancellation.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/intent/model_provider.hpp"
 #include "nexa/knowledge/contracts.hpp"
@@ -78,6 +79,9 @@ using ProgressFn = std::function<void(const Progress&)>;
 
 struct UnderstandingResult {
   bool ok = false;                       // false only when even the outline could not be had
+  // Somebody stopped this request part-way (the window closed, a new prompt replaced it). Not a failure of the model
+  // and not a result: a cancelled understanding must never reach a world. `detail` carries the reason in plain words.
+  bool cancelled = false;
   ValidatedPhysicalGraph validated;
   RequestAnchor anchor;                  // what the sentence asked for, fixed before the model spoke
   std::string error_code, detail;        // when !ok, or the last pass that failed to land
@@ -139,8 +143,18 @@ class NexaApplication {
 
   bool hasModel() const { return model_ != nullptr; }
 
-  UnderstandingResult understand(const std::string& prompt, const ProgressFn& progress = {}) {
+  /**
+   * `cancel` is this request's stop switch, checked before every model call and at every pass boundary. Passing none
+   * means nothing can interrupt the run. Cancelling never produces a usable answer: `ok` stays false and `cancelled`
+   * is set, so no caller can mistake a half-finished understanding for a result.
+   */
+  UnderstandingResult understand(const std::string& prompt, const ProgressFn& progress = {},
+                                 nexa::foundation::CancellationTokenPtr cancel = nullptr) {
     using namespace nexa::knowledge;
+    // understand() is single-flight by contract: a caller runs one request at a time (Studio refuses a second while
+    // one is in the air; the CLI is sequential). The token is held here so the pass helpers can see it without
+    // threading an extra argument through nine signatures.
+    cancel_ = std::move(cancel);
     UnderstandingResult out;
     const auto t0 = std::chrono::steady_clock::now();
     auto elapsed = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); };
@@ -154,7 +168,21 @@ class NexaApplication {
       if (milestone && live && liveExpect) p.snapshot = std::make_shared<ValidatedPhysicalGraph>(validator_->validate(*live, true, *liveExpect));
       progress(p);
     };
+    // Checked at every pass boundary. Whoever cancelled is no longer waiting, so the run stops where it stands: the
+    // remaining passes are not sent, nothing is derived from a partial answer, and `ok` stays false so no world can
+    // be built from it. The stage that was abandoned is named, because a log that ends mid-run explains nothing.
+    auto stopped = [&](const char* nextStep) {
+      if (!nexa::foundation::stopRequested(cancel_)) return false;
+      out.ok = false;
+      out.cancelled = true;
+      out.error_code = "CANCELLED";
+      out.detail = nexa::foundation::stopReason(cancel_);
+      out.seconds_total = elapsed();
+      tell(Progress::Stage::Failed, std::string("Stopped before ") + nextStep + ": " + out.detail);
+      return true;
+    };
 
+    if (stopped("anything was asked of the model")) return out;
     if (!model_) { out.error_code = "NO_MODEL"; out.detail = "No local model is connected, so NEXA can only make what it already knows how to make."; return out; }
 
     // ---- what was asked for, before anything is asked of the model
@@ -192,6 +220,7 @@ class NexaApplication {
     out.protocol_version = nexa::knowledge::contracts::kModelProtocolVersion;
     out.seconds_to_first_response = elapsed();
     tell(Progress::Stage::SystemsReady, g.subject + ": " + std::to_string(g.systems.size()) + " systems");
+    if (stopped("listing the parts")) return out;
 
     // ---- A2. the essential parts, under those systems
     model_->setMaxTokens(config_.parts_tokens);
@@ -206,6 +235,7 @@ class NexaApplication {
     stampRequested(g, out.anchor.requested_phrases);   // the person's own words first: they are never overwritten by a source
     stampParts(g, claims, out);
     tell(Progress::Stage::OutlineReady, std::to_string(g.parts.size()) + " parts in " + std::to_string(g.systems.size()) + " systems");
+    if (stopped("working out how the parts nest")) return out;
     const std::string partsText = requestText + "The thing: " + g.subject + ". Its systems and parts, by id:\n" + idList(g);
     const std::string relationCandidates = candidatesText(claims, KnowledgeClaim::Kind::Relation) + candidatesText(claims, KnowledgeClaim::Kind::Function);
     const std::string motionCandidates = candidatesText(claims, KnowledgeClaim::Kind::Motion);
@@ -214,6 +244,8 @@ class NexaApplication {
     tell(Progress::Stage::Structuring, "Working out how the parts nest");
     model_->setMaxTokens(std::max(config_.hierarchy_tokens_min, config_.hierarchy_tokens_per_part * static_cast<int>(g.parts.size())));
     const bool nested = runPass(contracts::hierarchyInstruction(), partsText, contracts::hierarchySchema(g), Pass::Hierarchy, g, out, tell, expect, deg);
+
+    if (stopped("working out how the parts connect")) return out;
 
     // ---- B2. relationships
     tell(Progress::Stage::Structuring, "Working out how the parts connect");
@@ -225,6 +257,8 @@ class NexaApplication {
       int parented = 0; for (const auto& p : g.parts) if (!p.parent.empty() && g.part(p.parent)) ++parented;
       tell(Progress::Stage::StructureReady, std::to_string(parented) + " parts mounted on others, " + std::to_string(g.relationships.size()) + " connections");
     }
+
+    if (stopped("the remaining passes")) return out;
 
     // ---- C. behaviour, only for a thing that operates
     expect.operates = config_.ask_for_behaviour && (out.anchor.operates || looksLikeItOperates(g));
@@ -238,27 +272,49 @@ class NexaApplication {
       }
     }
 
-    // ---- B3. sizes, materials and shapes, last: a person can look at a structure without sizes
+    // ---- B3. Asked last, and asked as two documents (protocol v4).
+    //
+    // B3a is what must exist before anything can be built: each part's role - which is what makes the planner
+    // require a capability at all - its size, and the precision the thing needs. The world is raised the moment it
+    // lands. B3b is what the thing is made of, which refines a world that already stands.
+    //
+    // Measured on 2026-09-20: asked as one document this pass was given 1260 tokens and was still generating after
+    // 305 s, two thirds of the entire run, with nothing on screen until it finished.
+    if (stopped("estimating sizes and materials")) return out;
     if (config_.ask_for_dimensions) {
-      tell(Progress::Stage::Sizing, "Estimating sizes and materials");
-      const Json dimSchema = contracts::dimensionsSchema(g);
-      model_->setMaxTokens(config_.list_overhead_tokens * 2 + config_.tokens_per_dimension * contracts::listBound(dimSchema, "dimensions")
-                           + config_.tokens_per_material_or_shape * (contracts::listBound(dimSchema, "materials") + contracts::listBound(dimSchema, "shapes") + 2 * static_cast<int>(g.parts.size())) + 12
-                           + config_.tokens_per_uncertainty * contracts::listBound(dimSchema, "uncertainties"));
-      if (runPass(contracts::dimensionsInstruction(), partsText, dimSchema, Pass::Dimensions, g, out, tell, expect, deg))
-        tell(Progress::Stage::SizesReady, std::to_string(g.dimensions.size()) + " estimated sizes");
+      tell(Progress::Stage::Sizing, "Working out what each part is and how big");
+      const Json sizeSchema = contracts::sizesSchema(g);
+      model_->setMaxTokens(config_.list_overhead_tokens + config_.tokens_per_dimension * contracts::listBound(sizeSchema, "dimensions")
+                           + config_.tokens_per_material_or_shape * static_cast<int>(g.parts.size()) + 12);
+      const bool sized = runPass(contracts::sizesInstruction(), partsText, sizeSchema, Pass::Dimensions, g, out, tell, expect, deg);
+      if (sized) tell(Progress::Stage::SizesReady, std::to_string(g.dimensions.size()) + " estimated sizes, every part's role settled");
+
+      // Materials and shapes refine what already stands. A stop here leaves a complete, buildable answer behind.
+      if (sized && !stopped("the materials")) {
+        tell(Progress::Stage::Sizing, "Estimating materials and shapes");
+        const Json matSchema = contracts::materialsSchema(g);
+        model_->setMaxTokens(config_.list_overhead_tokens + config_.tokens_per_material_or_shape * (contracts::listBound(matSchema, "materials") + contracts::listBound(matSchema, "shapes") + static_cast<int>(g.parts.size()))
+                             + config_.tokens_per_uncertainty * contracts::listBound(matSchema, "uncertainties"));
+        if (runPass(contracts::materialsInstruction(), partsText, matSchema, Pass::Dimensions, g, out, tell, expect, deg)) {
+          int named = 0; for (const auto& part : g.parts) if (!part.material.empty()) ++named;
+          tell(Progress::Stage::SizesReady, std::to_string(named) + " of " + std::to_string(g.parts.size()) + " parts given a material");
+        }
+        else
+          out.narrative.push_back("the materials did not land; the world stands on its sizes and roles, with provider defaults for what it is made of");
+      }
       // what the roles make certain: ordinal storeys stand in order; a part named as a storey is a storey
       out.derived_relations = deriveFromRoles(g);
       if (out.derived_relations > 0) tell(Progress::Stage::SizesReady, std::to_string(out.derived_relations) + " relation" + (out.derived_relations == 1 ? "" : "s") + " derived from the parts' roles and names");
 
       // N7R.2: what the answer leaves OPEN is asked, one bounded question per slot, never guessed. Tokens are counted
       // only for answers that came back; a model that cannot answer leaves the question open and says so.
-      if (config_.ask_relation_completion) {
+      // The 2026-09-20 run sent this question 4.2 s after the engine had begun shutting down. It is the last thing
+      // that talks to the model, so it is the last thing that must be stopped.
+      if (config_.ask_relation_completion && !stopped("asking the open relation questions")) {
         auto ask = [&](const BoundedRelationRequest& req) -> std::optional<Json> {
           model_->setMaxTokens(config_.relation_completion_tokens);
-          const auto resp = model_->completeJson(req.instruction, req.user_message, req.schema);
+          const auto resp = askModel(req.instruction, req.user_message, req.schema, out);
           if (!resp.ok) return std::nullopt;
-          out.tokens_total += model_->lastTokens();
           try { return Json::parse(resp.text); } catch (const std::exception&) { return std::nullopt; }
         };
         const RelationCompletionReport rc = completeRelations(g, ask, config_.relation_completion_repairs);
@@ -278,6 +334,7 @@ class NexaApplication {
         g.uncertainties.push_back("'" + s->name + "' is named as a system of this thing, and " + s->note + ".");
     }
 
+    if (stopped("settling the answer")) return out;
     out.validated = validator_->validate(g, true, expect);
     if (!deg.original.empty() || !deg.removed.empty()) out.validated.markDegraded(deg.original, deg.removed);
     // N2: what NEXA must be able to build, derived from the structure - typed, versioned, with the element that caused each
@@ -540,20 +597,40 @@ class NexaApplication {
     return best;
   }
 
+  /**
+   * Every question NEXA asks the model goes through here, so there is exactly one place that can refuse to ask one.
+   * A cancelled request returns without touching the runtime: the answer would be thrown away, and on this machine
+   * asking anyway costs minutes of CPU that the person has already walked away from.
+   *
+   * Tokens are added for whatever came back, including a failed call (which reports zero), so the count matches the
+   * number of calls actually made.
+   */
+  nexa::intent::ModelResponse askModel(const std::string& instruction, const std::string& user_prompt,
+                                       const Json& schema, UnderstandingResult& out) {
+    if (nexa::foundation::stopRequested(cancel_)) {
+      nexa::intent::ModelResponse stop;
+      stop.ok = false;
+      stop.error_code = "CANCELLED";
+      stop.detail = nexa::foundation::stopReason(cancel_);
+      return stop;
+    }
+    auto response = model_->completeJson(instruction, user_prompt, schema);
+    out.tokens_total += model_->lastTokens();
+    return response;
+  }
+
   /** One bounded question, with bounded repair. Returns true when the pass landed in `g` (possibly reduced to its valid portion). */
   bool runPass(const char* instruction, const std::string& userMessage, const Json& schema, Pass pass, PhysicalGraph& g,
                UnderstandingResult& out, const Tell& tell, const nexa::knowledge::Expectations& expect, Degradation& deg) {
     using namespace nexa::knowledge;
-    auto response = model_->completeJson(instruction, userMessage, schema);
-    out.tokens_total += model_->lastTokens();
+    auto response = askModel(instruction, userMessage, schema, out);
     if (!response.ok && response.error_code == "BAD_RESPONSE" && response.detail.find("ran out of room") != std::string::npos) {
       // A cut-off document is not a document. Once, with double the room: the 3B filled every slot of an eight-part
       // relationships contract and stopped mid-word at 800 tokens; the whole pass was lost for want of a second try.
       out.repair_attempts++; out.section_reasks++;
       tell(Progress::Stage::Repairing, "The answer was cut off; asking once more with more room");
       model_->setMaxTokens(2 * std::max(1, model_->maxTokens()));
-      response = model_->completeJson(instruction, userMessage, schema);
-      out.tokens_total += model_->lastTokens();
+      response = askModel(instruction, userMessage, schema, out);
     }
     if (!response.ok) { out.error_code = response.error_code; out.detail = response.detail; tell(Progress::Stage::Failed, response.detail); return false; }
     Json doc;
@@ -599,8 +676,7 @@ class NexaApplication {
         model_->setMaxTokens(config_.field_repair_tokens);
         tell(Progress::Stage::Repairing, "Asking again for " + std::string(name(family)) + ": " + std::to_string(chosen.size()) + " problem" + (chosen.size() == 1 ? "" : "s") + attemptText);
         const RepairRequest req = composeFieldRepair(family, chosen, candidate, attempt + 1);
-        auto again = model_->completeJson(req.instruction, req.user_message, req.schema);
-        out.tokens_total += model_->lastTokens();
+        auto again = askModel(req.instruction, req.user_message, req.schema, out);
         if (!again.ok) return repairCallFailed(again, pass, readable, candidate, findings, g, out, tell, deg);
         try {
           const Json reply = Json::parse(again.text);
@@ -613,8 +689,7 @@ class NexaApplication {
         out.section_reasks++;
         tell(Progress::Stage::Repairing, "Asking the question again: " + std::to_string(findings.size()) + " problem" + (findings.size() == 1 ? "" : "s") + attemptText);
         const RepairRequest req = composeSectionRepair(readable ? doc : Json::object(), findings, candidate, attempt + 1);
-        auto again = model_->completeJson(req.instruction, req.user_message, schema);
-        out.tokens_total += model_->lastTokens();
+        auto again = askModel(req.instruction, req.user_message, schema, out);
         if (!again.ok) return repairCallFailed(again, pass, readable, candidate, findings, g, out, tell, deg);
         try { doc = Json::parse(again.text); } catch (...) { /* keep the previous document; the loop will run out of attempts */ }
       }
@@ -636,6 +711,8 @@ class NexaApplication {
   }
 
   std::shared_ptr<nexa::intent::IStructuredTextModel> model_;
+  // This request's stop switch, set by understand() and read by askModel(). Null when nothing can interrupt.
+  nexa::foundation::CancellationTokenPtr cancel_;
   ApplicationConfig config_;
   std::shared_ptr<const nexa::knowledge::Validator> validator_;   // owned by the composition root when it hands one in (N1); else made here from the config
   std::shared_ptr<nexa::knowledge::IKnowledgeSource> source_;

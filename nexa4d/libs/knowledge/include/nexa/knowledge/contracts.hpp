@@ -377,6 +377,51 @@ inline Json relationshipsSchema(const PhysicalGraph& g) {
   return s;
 }
 inline Json dimensionsSchema(const PhysicalGraph& g) { return withIds(dimensionsTemplate(), g.partIds()); }
+
+// ---- protocol v4: pass B3 split in two --------------------------------------------------------------------------
+//
+// B3 asked for sizes, roles, materials, shapes, material behaviour, precision and uncertainties in one document. On
+// the owner's run of 2026-09-20 that document was given a ceiling of 1260 tokens and the call was still generating
+// after 305 s - two thirds of the whole run, in one pass, with nothing on screen until it landed.
+//
+// The two halves are not equally urgent. ROLES decide what NEXA must be able to build: a part whose role is `space`
+// is what makes the planner require spatial.space-layout/v1, and dimensions fix the proportions. Nothing can be
+// built without them. Materials, nearest shapes and material behaviour change how the thing LOOKS and what physics
+// it needs; a provider default covers them, and the world stands without them.
+//
+// So B3a asks for what must exist before anything can be built, and the world is raised the moment it lands. B3b
+// refines it afterwards. Both halves are cut from the same template, so every field keeps the exact definition it
+// had in v3 - the split changes when a field is asked for, never what it means.
+inline Json sizesTemplate() {
+  Json t = dimensionsTemplate();
+  t["$id"] = "nexa/physical-sizes/v1";
+  t["title"] = "Sizes and roles (pass B3a)";
+  t["description"] = "What each part IS in the construction, and how big it is. Asked first of the two halves of B3 "
+                     "because nothing can be built without it: a part's role decides which construction capability "
+                     "NEXA must have, and the sizes fix the proportions. Every part id is enumerated.";
+  t["required"] = Json::array({"dimensions", "roles", "precision"});
+  for (const char* k : {"materials", "shapes", "material_behaviours", "uncertainties"}) t["properties"].erase(k);
+  t["$defs"].erase("material_behaviour");
+  return t;
+}
+inline Json materialsTemplate() {
+  Json t = dimensionsTemplate();
+  t["$id"] = "nexa/physical-materials/v1";
+  t["title"] = "Materials, shapes and material behaviour (pass B3b)";
+  t["description"] = "What each part is MADE OF and the nearest primitive to its shape, with what the model could "
+                     "not decide. Asked after the world has already been raised from B3a: every field here refines "
+                     "something that already stands, and a provider default covers any of it that does not arrive.";
+  t["required"] = Json::array({"materials", "shapes", "material_behaviours", "uncertainties"});
+  for (const char* k : {"dimensions", "roles", "precision"}) t["properties"].erase(k);
+  t["$defs"].erase("role");
+  return t;
+}
+inline Json sizesSchema(const PhysicalGraph& g) { return withIds(sizesTemplate(), g.partIds()); }
+// withIds already caps materials and shapes to one entry per part, so nothing more is needed here. (An earlier
+// version of this function capped them again, on my mistaken belief that the template's flat 40 reached the model.
+// It never did: the measured 1260-token ceiling is 336 for dimensions + 512 for materials, shapes, roles and
+// behaviours + 280 for uncertainties + 132 overhead, which is the capped arithmetic, not the uncapped.)
+inline Json materialsSchema(const PhysicalGraph& g) { return withIds(materialsTemplate(), g.partIds()); }
 inline Json behaviourSchema(const PhysicalGraph& g) { return withIds(behaviourTemplate(), g.partIds()); }
 
 // ---- what the model is told, per pass. Short, because every token of instruction is a token the person waits for.
@@ -386,7 +431,7 @@ inline Json behaviourSchema(const PhysicalGraph& g) { return withIds(behaviourTe
 // "use opens_through"). v2 defines what each predicate and role MEANS and takes any example from a category the frozen
 // evaluation does not cover. Scores measured under v1 (the N7 runs and the N7A diagnostic) and under v2 are answers to
 // different questions and are NOT directly comparable; every run records which it used.
-inline const char* kModelProtocolVersion = "v3-request-context";
+inline const char* kModelProtocolVersion = "v4-split-b3";
 
 inline const char* subjectInstruction() {
   return "Name the thing the request asks for, as an engineer names the thing itself - not what it does - and its major "
@@ -429,6 +474,25 @@ inline const char* dimensionsInstruction() {
          "Anything you could not decide goes in uncertainties. Use only the ids you are given. Reply with the "
          "JSON document and nothing else.";
 }
+inline const char* sizesInstruction() {
+  return "You are given the parts of a physical thing, by id. For every part by id, give its role in the "
+         "construction: structural_element (a part that carries load or encloses, such as a chassis rail or a hull "
+         "plate), space (a volume people or things occupy, such as a cabin), level (one of the stacked heights of a "
+         "thing, such as a deck of a ship), surface (a finish or covering on another part, such as paint or "
+         "cladding), opening (an aperture cut into another part, such as a hatch or a porthole), circulation (a part "
+         "people use to move between levels, such as a ladder or a gangway), equipment (fixtures, pipes, wiring, "
+         "appliances), mechanism (a part that moves or drives), anatomical_structure, or unknown. Suggest the sizes "
+         "that fix the thing's proportions, in SI units, marked as estimates. Give the precision the thing as a "
+         "whole needs: coarse (a large structure), fitted (furniture, a bicycle frame), machined (an engine, an "
+         "instrument), or unknown. Use only the ids you are given. Reply with the JSON document and nothing else.";
+}
+inline const char* materialsInstruction() {
+  return "You are given the parts of a physical thing, by id. Give the material of each part where you know it; the "
+         "nearest primitive shape of each part; and, for every part by id, how its material behaves: rigid, "
+         "flexible, soft_tissue, fluid, granular or unknown. Anything you could not decide goes in uncertainties. "
+         "Use only the ids you are given. Reply with the JSON document and nothing else.";
+}
+
 inline const char* behaviourInstruction() {
   return "You are given the parts of a physical thing that operates, by id. Say which parts move and how - rotate, "
          "translate, open and close - what drives each, and the named stages of one complete operating cycle in "

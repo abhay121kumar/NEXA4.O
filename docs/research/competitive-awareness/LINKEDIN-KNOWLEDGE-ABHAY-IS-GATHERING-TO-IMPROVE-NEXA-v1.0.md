@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 18 September 2026, source 10 added (sources 7, 8 and 9 added 12 September 2026)
+**Last updated:** 20 September 2026, source 11 added (source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -34,6 +34,7 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 8 | none - written here | Plethscape, an Astra-built interactive 3D physiology lab (post observed 12 Sep 2026). Includes the owner-directed transparent-view feature specification for NEXA | ORIGINAL RECORD, not a copy |
 | 9 | none - written here | Astra autonomously building a bat in Blender (post observed 12 Sep 2026). Includes the owner thesis that no external tool or model service sits in the middle of NEXA | ORIGINAL RECORD, not a copy |
 | 10 | none - written here | Shadowmap, sunlight and shadow across a neighbourhood hour by hour (post observed 18 Sep 2026). The deterministic-versus-estimated seam in an answer | ORIGINAL RECORD, not a copy |
+| 11 | none - written here | Backflip AI "Drawing to CAD" (post observed 20 Sep 2026). Thirteen comments from eleven named engineers, checked against Backflip's own Section 2.3 and against the CAD literature; the industry gap register; and a closing section combining sources 7 to 11 | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -58,6 +59,9 @@ never in the competitive-awareness note at all. This file gathers all of it.
 11. **Shadowmap post** by Domino Mysłowski, on a tool that maps how sunlight and shadows
     move across a neighbourhood hour by hour - posted about 11 Sep 2026, observed
     18 Sep 2026.
+12. **Backflip AI "Drawing to CAD" launch**, posted by the Backflip AI company page, with
+    a comment thread in which four named engineers raise data-custody and
+    contradictory-input objections - posted about 17 Sep 2026, observed 20 Sep 2026.
 
 ## Standing caution that applies to everything below
 
@@ -73,7 +77,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 10 - verbatim copy
+# SOURCE 1 of 11 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -167,7 +171,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 10 - verbatim copy
+# SOURCE 2 of 11 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1162,7 +1166,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 10 - verbatim copy
+# SOURCE 3 of 11 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3375,7 +3379,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 10 - verbatim extract
+# SOURCE 4 of 11 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3401,7 +3405,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 10 - verbatim extracts
+# SOURCE 5 of 11 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3511,7 +3515,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 10 - verbatim extracts
+# SOURCE 6 of 11 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3540,7 +3544,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 10 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 11 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3806,7 +3810,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 10 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 11 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4229,7 +4233,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 10 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 11 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4561,7 +4565,7 @@ no moat.
 ---
 ---
 
-# SOURCE 10 of 10 - ORIGINAL RECORD, written directly in this file
+# SOURCE 10 of 11 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 18 September 2026.
 
@@ -4916,12 +4920,837 @@ missing and dropped parts. This observation is not a market census and proves no
   <https://en.wikipedia.org/wiki/Penge> and <https://en.wikipedia.org/wiki/Anerley>
 
 ---
+
+---
+---
+
+# SOURCE 11 of 11 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 20 September 2026.
+
+## Backflip AI "Drawing to CAD", and the custody question its own customers asked (observed 20 September 2026)
+
+### Status and scope
+
+The owner supplied six screenshots (Edge browser, 20 September 2026, 22:08:21 to
+22:09:50 IST) and asked for the usual extraction, a search-backed check, and the NEXA
+learning, with particular attention to the privacy and proprietary-data concerns raised
+in the comments. The owner then supplied three further frames of the same thread
+(22:19:38 to 22:20:03 IST) carrying nine more comments, with the instruction that these
+are genuine industry-level questions, that they must be preserved here, and that NEXA
+must eventually close every gap they expose. Both batches are recorded below, and the
+`industry gap register` section is the answer to that second instruction. This is a `Q11`
+external-capability observation only. It amends no
+charter, approves no dependency, adds no interface, closes no checkpoint and changes no
+R0-R8, N0-N7 or nexa4d verdict. The Part 5 correction boundary copied in source 2
+governs every sentence here.
+
+This section is self-contained. It states its own findings first. It then has one
+clearly marked closing section that deliberately combines this observation with sources
+7 to 10, because the owner asked how the old and new findings together improve NEXA.
+Nothing outside that marked section borrows from another source.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the Backflip post text;
+- `COMMENTER_ASSERTED`: stated by a named commenter, who is a third party and not the
+  vendor;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by Backflip's own legal or product pages, or by
+  trade press, read on 20 September 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here.
+
+### Who posted it
+
+**Backflip AI**, posting as a company page, not a person. Marked `3d • Edited`, so
+published on or about 17 September 2026 and edited since. A `+ Follow` button is shown,
+so the owner does not follow the page. Engagement at capture: **243 reactions, 18
+comments, 17 reposts**.
+
+This is a vendor launch announcement. Every claim in the post body is the vendor's own.
+The value in this observation is not the announcement; it is the comment thread beneath
+it, where four named engineers pushed back in public and the vendor, in the frames
+supplied, did not answer.
+
+### What the post says, verbatim (`POST_ASSERTED`)
+
+> Today we're launching Drawing to CAD: an AI tool for our CAD copilot that turns 2D
+> engineering drawings into parametric 3D models with native, editable feature trees.
+> It's live now in Autodesk Fusion and on our web app.
+>
+> For many factories, an engineering drawing is the only record documenting the geometry
+> of much of their manufacturing equipment and repair parts. But the modern manufacturing
+> stack runs on 3D CAD, so when they need to create a replacement an engineer first has
+> to rebuild the drawing in 3D.
+>
+> Drawing to CAD does this in 5 to 30 minutes for $10 or less, depending on part
+> complexity. Reconstructions run in parallel, so an entire drawing archive can be
+> converted at once, rather than one part at a time, in an emergency, after something has
+> already broken.
+>
+> The CAD output has a real feature tree, built while reconstructing the geometry from
+> the drawing. You can work with that history in Fusion and continue editing — change a
+> hole diameter, adjust a pattern, revise a mounting interface, or start building brand
+> new features.
+>
+> We're also releasing Photo to CAD, which reconstructs a part from a few phone photos
+> and one known dimension for scale. Together with our existing Scan to CAD, there's now
+> three easy ways to create an editable CAD model in Backflip from an existing part or
+> drawing.
+>
+> Try them out today at backflip.ai
+
+### What was observed in the product screenshot (`SCREENSHOT_OBSERVED`)
+
+The attached media is a screen capture of **Autodesk Fusion on macOS**, on an orange and
+peach gradient backdrop. Read across frames 2 and 3:
+
+**The Fusion host application.** Document title `hydraulic manifold*`, the asterisk
+marking unsaved changes. Ribbon tabs: `DESIGN`, `SOLID`, `SURFACE`, `MESH`,
+`SHEET METAL`, `PLASTIC`, `MANAGE`, `UTILITIES`. Toolbar groups beneath: `CREATE`,
+`MODIFY`, `ASSEMBLE`, `CONSTRUCT`, `INSPECT`, `INSERT`, `SELECT`. The left `BROWSER`
+tree shows `hydraulic manifold` with `Document Settings`, `Units: mm`, `Named Views`,
+`Origin`, and in the later frame a `Bodies` node. A ViewCube sits top right. Along the
+bottom: a `COMMENTS` bar, the Fusion timeline, and `TEXT COMMANDS`.
+
+**The Backflip panel, docked inside Fusion on the right.** Header reads `BACKFLIP.AI`
+with the Backflip wordmark, the label **`Unlimited credits`**, and a circular user
+avatar marked `H`. Below that: the document name `hydraulic manifold`, the line
+`Part · Edited 10m ago`, and a placeholder `Add a description`. A `Files` section with
+an `Attach Files` button holds two thumbnails side by side — the left one is plainly a
+**multi-view 2D engineering drawing**, the right one a **grey 3D solid** — captioned
+`doc / hydraulic mani...` and `cad / CAD - hydrauli...`. In frame 3 the panel shows the
+action line `Generate an editable CAD model` against `D - hydrauli...`, two buttons
+reading `CAD` and `Fusion`, a progress state, and `Hit ESC to abort`. Bottom navigation:
+`Library`, `Jobs`, `Settings`, with a `Close` control.
+
+**The part itself.** Frame 3 shows the reconstructed model in the viewport: a grey
+machined **hydraulic manifold** with multiple cylindrical bores of differing diameters,
+a large central boss, side ports, a stepped mounting foot and several flat machined
+faces. It is a realistic production part, not a demo cube.
+
+**The single most important visual detail.** Along the bottom of the Fusion window in
+frame 3 there is a **long, dense row of small feature icons** in the timeline — dozens
+of them, in the varied colours Fusion uses for sketches, extrudes, holes, fillets and
+patterns. That row is the feature tree. It is visible, populated, and consistent with
+the post's claim that the output carries a real design history rather than a dumb solid.
+On this one point the screenshot supports the marketing.
+
+**Other context in the frames.** Browser tabs across the session include `Gemini`,
+`Explain project status` and `Feed | LinkedIn`. The right rail carries a promoted
+advertisement for `Piraeus`, addressed "Abhay, Get the latest on Piraeus News, Jobs, and
+More!", with "Trishneet & 8 other connections also follow". Footer reads LinkedIn
+Corporation © 2026. The Windows taskbar shows Unreal Engine running. None of this bears
+on the subject and is recorded only so the frames are fully accounted for.
+
+### The comment thread, first batch (`COMMENTER_ASSERTED`)
+
+This is the substance of the observation. Across both batches, **eleven named
+professionals, none of them the vendor, raised twelve distinct classes of objection.**
+The first four are below, sorted by `Most relevant`; the remaining nine follow in the
+next section.
+
+---
+
+**Comment 1 — Jakub Lisiecki**, 3rd-degree, posted 2 days before capture. Headline:
+`Advanced Engineering & Additive Manufacturing & Manager CAD CAE ...`. **4 reactions, 1
+reply.**
+
+> Backflip looks genuinely impressive, and I'd really like to use it professionally. But
+> after reading the Terms and Privacy Policy, I still have a few important questions
+> before uploading proprietary CAD or client IP.
+>
+> Could the Backflip team clarify:
+>
+> 1. Which plan guarantees that prompts, CAD files, geometry, and outputs are excluded
+> from AI training/model development?
+> 2. Which plan guarantees that outputs are never added to a shared library/database,
+> distributed, disclosed, or sublicensed to other users or third parties?
+> 3. Which subprocessors / third-party AI providers can receive customer prompts or
+> files, where are they processed, and is a current subprocessor list + DPA available?
+> 4. What are the retention periods for uploaded content, outputs, backups, logs, and
+> derived data?
+> 5. If an EU customer exercises their GDPR right to deletion, does it also cover
+> backups, training datasets and derived copies — and how does that interact with the
+> surviving licenses in Section 2.3 of the Terms?
+>
+> This isn't criticism — the product looks extremely useful. But for companies working
+> with unreleased products, proprietary engineering data, or customer IP, privacy and
+> data isolation are fundamental requirements, not optional features for us.
+
+Note that this is not a vague worry. He has read the Terms, cites **Section 2.3** by
+number, and uses the phrase **"surviving licenses"**, which means he has noticed that
+the grant outlasts the account. He asks "which plan", not "do you", because he has
+already worked out that the answer is tier-dependent.
+
+---
+
+**Comment 2 — Ockert Pretorius**, verified, 3rd-degree, 2 days. Headline:
+`Commercial Systems Consultant | Helping B2B Organisations ...`. A reply to Jakub.
+
+> Jakub Lisiecki I agree. Not sure if a company would share their IP   I have serious
+> concerns here
+
+---
+
+**Comment 3 — Roberts Šakarnis**, verified, 2nd-degree, 1 day. Headline:
+`Every solution is a small innovation!`. **1 reaction, 1 reply.**
+
+> How about we actually train and educate actual new engineers, so that they have the
+> capacity to make such 3d models and have the ability to do revisions later, which this
+> tool will not do most likely. I like the idea of AI tools, but it stops at beeing a
+> tool, not a replacement for actual humans/new engineers to start learning and earning
+> experience.
+
+**Reply — Shaw Kaake**, 2nd-degree, 17 hours. Headline:
+`meta-design & Parametric Architecture for Head-Borne ...`.
+
+> Roberts Šakarnis "never skilling"
+
+---
+
+**Comment 4 — Christian Wauben**, 3rd-degree, 2 days. Headline:
+`Technical Innovation Director (TID): bouwt AI-software voor het MKB | ...`. **2
+reactions.**
+
+> A drawing from decades ago often no longer matches the part that is actually in the
+> machine. A hole got opened up during a repair, a revision only exists as a pencil note
+> on the shop copy. For older equipment, Photo to CAD with one known dimension might turn
+> out to be the more honest input. Does Drawing to CAD flag views or dimensions that
+> contradict each other, or does it pick one and build the feature tree on that?
+
+This last comment is the sharpest technical question in the entire thread, and it is the
+one this record cares about most. It is examined on its own below.
+
+**No vendor reply to any of the four appears in the supplied frames.** That is an
+observation about these screenshots, not proof that Backflip never answered anywhere.
+
+### The comment thread, second batch (three further frames, 22:19:38 to 22:20:03 IST)
+
+The owner returned with three more frames of the same thread. A `See 5 more comments`
+control is visible at the bottom of one frame, and the post header counts 18 comments, so
+even the two batches together are not the whole thread. Nine further comments were
+captured. They are recorded here in the order they appear on the page, top to bottom.
+
+---
+
+**Comment 5 — name not captured**, partially obscured in the frame. The commenter quotes
+Backflip's own product copy back at them and asks where the floor is:
+
+> "Drawing to CAD inspects the geometry and dimensions in an engineering drawing and
+> reconstructs it a[s a parametric] 3D model." What are the minimal requirements for the
+> Drawi[ng to CAD ... a] 2D polyline which represents a pipe in real?
+
+The square brackets mark text hidden behind the floating `New posts` button. The question
+survives the occlusion: what is the minimum a drawing must contain before the tool can
+work, and what happens when the "drawing" is a single 2D polyline that a human would read
+as a pipe?
+
+---
+
+**Comment 6 — Justin Hunt**, verified, 2nd-degree, 2 days. Headline:
+`Mechanical Designer | 2D Drafter`. **2 reactions.**
+
+> I am curious to see how it handles design intention and sketch constraint behavior. I
+> have seen these magic buttons actually make more work for us than if we had just
+> manually modeled it. I hope this is different :) I will be hopeful. Thanks!!
+
+---
+
+**Comment 7 — Robertas Celiesius**, verified, 3rd-degree, 2 days. Headline:
+`Founder @ Bulk | Using AI to transform Manufacturing`. **1 reaction.**
+
+> Nice. The mismatch between the old drawing and the part after years of repairs is
+> usually the first surprise.
+
+Note that this is a second, independent statement of Christian Wauben's point, from
+someone who builds AI for manufacturing. Two people in one thread named the same failure
+without prompting.
+
+---
+
+**Comment 8 — Jake K.**, verified, 3rd-degree, 3 days. Headline:
+`Additive Manufacturing | Defence`. **1 reaction.**
+
+> Before I get too excited, how do you think Backflip AI would handle the reverse
+> engineering of a 3D scanned hirth joint?
+
+---
+
+**Comment 9 — Adam Muller**, LinkedIn premium badge, 3rd-degree, 1 day. Headline:
+`Product Development Manager, Atlas Copco Industrial Assembly ...`.
+
+> How consistent is the process?  If given the same input file does it produce the same
+> output?  If it's given a family of parts can it be prompted to make highly similar cad
+> files?
+
+---
+
+**Comment 10 — Roberto Ciarloni**, verified, 3rd-degree, 1 day. Headline:
+`Senior Consultant CAD/CAM`. **1 reaction.** Profile slug visible in the browser status
+bar as `/roberto-ciarloni-b171978/`.
+
+> few photos... there is a theorem that tells that at least 3 ortogonal views are needed
+> for defining an object. And if the object has internal features like threaded holes also
+> this would not work... Mathematics is hard to beat even with superintelligence
+
+---
+
+**Comment 11 — P Suresh Kumar (Ph.D Student)**, verified, 3rd-degree, 2 days. Headline:
+`Automation Specialist- Digital Engineering | Agentic AI | Gen AI | AI ...`.
+
+> Is it parametric model with fulfilling all the design intent. If dump solid then this is
+> same as regular automation.
+
+---
+
+**Comment 12 — Donatas Galkus**, 3rd-degree, 2 days. Headline:
+`Co-Founder , CEO at MB "Digital Design Studio" CAD Designer Solidwor...`.
+
+> If I upload a photo of an iconic, design-patented piece of furniture and your AI
+> generates a precise, production-ready 3D model, who assumes legal liability for IP and
+> design patent infringement—the platform enabling the reverse-engineering, or the end
+> user?
+
+---
+
+**Comment 13 — Manuel Reinhard**, verified, 3rd-degree, 3 days. Headline:
+`Systematic Product Development | Multiphysics Simulation | 4 Patents | ...`.
+
+> A technical question regarding export formats and geometry processing:
+> Is the generated feature tree strictly bound to Autodesk Fusion via API scripts, or do
+> you export neutral parametric formats and native scripts for CAD environments like
+> Siemens NX or PTC Creo?
+
+---
+
+Again, **no vendor reply to any of these appears in the supplied frames.**
+
+### Checking the technical claims in the thread (`PRIMARY_SOURCE_SUPPORTED`)
+
+These are not idle comments. Four of them make checkable technical claims, and the claims
+hold up.
+
+**Roberto Ciarloni on orthographic views is right in substance.** Standard drafting
+practice is that three orthographic views, front, top and right side, with hidden detail
+shown as dashed lines, are usually sufficient to define a part. The literature on solid
+reconstruction from orthographic views is explicit that this is not a guarantee: two-
+dimensional views "cannot represent all intrinsic three-dimensional shapes", ambiguity is
+a known problem, and section views are introduced specifically to remove it. His second
+point about internal features such as threaded holes is the strong one. Hidden detail and
+sections are exactly how internal geometry is communicated on a drawing, and a handful of
+phone photographs carries neither. He is describing a limit on the information in the
+input, not a limit on the cleverness of the model, which is why "mathematics is hard to
+beat even with superintelligence" is a fair sentence rather than a dismissive one.
+
+**And there is a detail in that literature that matters more to NEXA than to Backflip.**
+Published reconstruction methods handle the ambiguity by building a reasoning engine that
+picks "the most reasonable interpretation when ambiguities are generated". That is the
+academically respectable name for the exact behaviour Christian Wauben warned about:
+choosing one reading of a contradictory input and building confidently on top of it. The
+field's standard answer to underdetermined input is a silent, plausible guess.
+
+**Jake K. chose a genuinely hard test.** A Hirth joint, also called a Hirth serration or
+face spline coupling, is a shaft connection whose end face carries radial tapered teeth,
+typically at 60 or 90 degree profile angles, which mesh to give a self-centring joint with
+zero backlash once an axial load is applied. It is used in rotary indexing tables, turbine
+shaft joints and satellite antenna pointing mechanisms. Its entire function lives in a
+fine, repeated, precisely angled tooth geometry, and a small error in tooth profile or
+pitch destroys the self-centring and the zero-backlash behaviour that is the reason to use
+one. A reconstruction that looks right and is slightly wrong is useless here, and a
+scanned surface is exactly where that error arises.
+
+**Manuel Reinhard's question has a known industry answer, and it is unflattering.**
+Neutral exchange formats such as STEP and IGES carry precise geometry but arrive in the
+receiving system as a dumb solid with no construction history. STEP AP242 improves matters
+by carrying semantic product and manufacturing information, which lets downstream software
+read annotated design intent, but it does not carry a feature tree. Proprietary formats do
+carry geometry, feature history and parameters, and are editable only in the originating
+system and version-locked within it. So on today's standards there is no widely adopted
+neutral parametric format that preserves a feature tree. The consequence for this product
+is direct: if the tree exists only through Fusion scripting, then "editable" means
+"editable in Fusion", and the archive a factory just converted is now bound to one
+vendor's environment. He asked the question in one sentence and it goes to the heart of
+whether the offer is liberation or lock-in.
+
+**Justin Hunt's scepticism is supported by how CAD actually fails.** Design intent is the
+arrangement of sketches, constraints, dimensions and features such that the model accepts
+future modification predictably. Many CAD failures are design-intent failures: weak
+relationships, over-projection, poorly constrained sketches and undefined parameters look
+fine until the first change, and then the model breaks. These problems surface later, when
+a design is reused, handed to someone else, or revised under time pressure, and at that
+point the engineer must reverse-engineer how the model works or rebuild it. That is
+precisely the "magic buttons make more work" experience. A feature tree that exists but is
+badly constrained is not neutral; it is worse than no tree, because it carries an implicit
+promise of editability that fails on the first edit.
+
+**Donatas Galkus's liability question is legally live and unresolved.** Patent law imposes
+strict liability, and whether a design was conceived by a human or generated by a model is
+immaterial to whether it infringes. Commentary on AI and intellectual property notes that
+exposure may attach both to users who deploy AI outputs and to the companies that design,
+train and commercialise the engines, and that when neither side can say what was in the
+training data, conventional freedom-to-operate and clearance analysis becomes harder.
+Reverse engineering to understand a product is generally permitted; selling something that
+falls within valid claims is not. So his question does not have a settled public answer,
+and he asked the vendor for one because the vendor is the party that would know.
+
+### What the company is (`PRIMARY_SOURCE_SUPPORTED`)
+
+Backflip is a San Francisco company founded in late 2024 by **Greg Mark** and **David
+Benhaim**, who previously built the composite and metal 3D-printing company Markforged
+before its 2021 public listing. It raised a **$30 million Series A led by Andreessen
+Horowitz and NEA**, with angel investment including Microsoft chief technology officer
+Kevin Scott and Android co-founder Rich Miner.
+
+The product line is a "CAD copilot" built on a foundation model that converts meshes and
+now drawings and photos into parametric CAD with feature trees: `Scan to CAD` (launched
+around August 2026), `Drawing to CAD` and `Photo to CAD` (this launch, at Autodesk
+University 2026), plus `Idea to Mesh` for text or image prompts. It ships as an Autodesk
+Fusion add-in and as a web app. The company states it cuts the cost of digitising a
+physical part from roughly **$1,500 to about $10**. Chief executive Greg Mark is quoted:
+"Imagine how much more efficient the world would be if every factory had a complete, 3D
+catalog of their parts ready to manufacture."
+
+The trade coverage repeats the vendor's time and cost figures and the feature-tree claim.
+Across the articles read, **no accuracy metric, no verification procedure, no success
+rate, no published limitation, and nothing about how contradictory drawings are handled**
+appears anywhere. The one thing the owner's own screenshot independently supports is the
+populated feature tree.
+
+### The custody findings, checked against Backflip's own legal text
+
+The owner asked specifically that NEXA take care of this. Backflip's Terms of Service and
+Privacy Policy were read on 20 September 2026. The commenter's suspicion is correct, and
+the detail is worse than his questions assumed.
+
+**The default licence in Section 2.3 is broad and it is permanent.**
+
+> "you grant Backflip a non-exclusive, transferable, worldwide, fully-paid, royalty-free
+> right ... to use ... Your Content to train, develop, enhance and improve the Service and
+> the underlying artificial intelligence models"
+
+That right applies "both during and after the term of this Agreement".
+
+**Outputs may be pooled and passed on.**
+
+> "to use, create derivative works of, display, distribute and otherwise exploit your
+> Output, including by maintaining a 3D model database that may contain Outputs from you
+> and other users, to be shared or sublicensed with other users or otherwise made
+> available to third parties"
+
+**The escapes are paid features, not defaults.** Two named modes exist, each available to
+"eligible subscribers only":
+
+| Mode | What it disapplies | Effect |
+|---|---|---|
+| `Privacy Mode` | Section 2.3(a)(ii) | Backflip may not use Your Content to train or develop the underlying AI models |
+| `Private Library Mode` | Section 2.3(a)(iii) | Backflip may not share your Content with others or otherwise exploit it |
+
+**The licences outlive the relationship.** They "survive any termination of your Account,
+this Agreement and/or your access to the Service."
+
+**The Privacy Policy does not close the remaining gaps.** It confirms collection of "text
+or image prompts and other content such as photos, videos, documents" and refers to
+"data collected through the process of training Backflip machine learning algorithms". It
+names **no subprocessors or third-party AI providers**. It states **no retention periods**,
+only that data is kept "as long as is necessary". It grants EU residents deletion rights
+but **does not say whether deletion reaches backups, derived copies or training datasets**,
+which is precisely the interaction with the surviving licences that Jakub asked about.
+
+**There is a stronger promise, but it lives in marketing rather than in the binding text.**
+Backflip's site states it encrypts customer data in transit and at rest, separates access
+by organisation, never uses enterprise data to train its models, and is working towards a
+SOC 2 Type II audit. That is a good posture. It is also not the document the customer
+signs, and it is scoped to "enterprise".
+
+**So the five questions, answered from the sources:**
+
+| # | Question | Answer found |
+|---|---|---|
+| 1 | Which plan excludes content from training? | `Privacy Mode`, eligible subscribers only |
+| 2 | Which plan keeps outputs out of a shared library? | `Private Library Mode`, eligible subscribers only |
+| 3 | Which subprocessors, where, DPA? | **Not published** |
+| 4 | Retention periods? | **Not published** |
+| 5 | Does GDPR deletion reach backups and training sets, given surviving licences? | **Not published**; the surviving licences he cites are real |
+
+Three of five questions have no public answer, and the two that do resolve to "pay more".
+The structural point stands on its own: **for the default user, the price of the tool
+includes the customer's geometry.**
+
+### The question Christian Wauben asked, and why it is the best question in the thread
+
+Restated plainly: the drawing in the archive is a **record**. The part in the machine is
+**reality**. Decades of repairs, field modifications and pencil annotations mean the two
+have drifted apart. A tool that reads the drawing reconstructs the record, not the part.
+And when the drawing disagrees with itself, which old drawings routinely do, there are
+only two possible behaviours: **surface the contradiction, or silently pick one and build
+on it.**
+
+Nothing in the post, the product screenshot, or any article read here says which one
+Drawing to CAD does. That is `NOT_INDEPENDENTLY_VERIFIED`.
+
+His observation that Photo to CAD "might turn out to be the more honest input" is exactly
+right in kind, and it names a general principle worth keeping: **an observation of the
+thing outranks a document about the thing, and when they conflict the conflict is the
+finding.** His parenthetical about "one known dimension for scale" is the same idea from
+the other side — a single trusted anchor from which everything else is derived, which
+means the trustworthiness of the whole model is bounded by that one measurement.
+
+This is the same failure NEXA has already committed once and recorded: in the R2 pen
+session two observations disagreed and the product hid the disagreement. A stranger on
+LinkedIn, with no knowledge of NEXA, independently identified it as the question to ask a
+reconstruction product. That is external confirmation that the charter's separation of
+recorded reality from reality is load-bearing, not academic.
+
+### The deskilling objection, recorded honestly
+
+Roberts Šakarnis's point, sharpened to two words by Shaw Kaake as "never skilling", is
+that a tool which produces the model removes the path by which a junior engineer would
+have learned to produce it, and he doubts the tool can do the later revisions that make
+someone competent.
+
+This is not a technical objection and it cannot be dismissed as one. It is recorded here
+because NEXA will meet the identical objection, and NEXA's honest answer is different
+from Backflip's. A tool that emits a finished artefact teaches nothing. A system that
+shows the purpose it understood, the gap it found, the options it compared, the evidence
+grades it assigned and the reason it chose or held is legible work, and a person can
+learn from reading it. Whether that is true of NEXA today is a fair test and NEXA does not
+pass it yet. It is worth treating as a design requirement rather than a talking point.
+
+### The industry gap register
+
+The owner's instruction on seeing the second batch was that these are genuine
+industry-level questions, that they should be preserved, and that NEXA must eventually
+fill every gap they expose. This section is that register. It is the most reusable thing
+in this record.
+
+Thirteen comments from eleven named professionals, none of whom knows NEXA exists, form a
+de facto acceptance test for any system that claims to turn a description of a thing into
+a usable model of that thing. Grouped by what they are actually asking:
+
+| # | Theme | Who raised it | The question, in plain terms |
+|---|---|---|---|
+| 1 | Custody | Jakub Lisiecki, Ockert Pretorius | Where does my proprietary geometry go, who can see it, and does it train your model? |
+| 2 | Legal exposure | Donatas Galkus | If the output infringes someone's design, who is liable, you or me? |
+| 3 | Real parametrics | P Suresh Kumar, Justin Hunt | Is this a model with design intent, or a dumb solid with a history bolted on? |
+| 4 | Editability under change | Justin Hunt | Will it survive the first edit, or make more work than modelling it by hand? |
+| 5 | Portability | Manuel Reinhard | Does the result live outside your chosen host, in NX or Creo or a neutral format? |
+| 6 | Reproducibility | Adam Muller | Same input, same output? And can a family of parts come out consistent? |
+| 7 | Input sufficiency | Roberto Ciarloni, comment 5 | Can what I gave you determine what I asked for, in principle? |
+| 8 | Unobservable features | Roberto Ciarloni | What about internal geometry no view or photo can see, like threaded holes? |
+| 9 | Hard geometry | Jake K. | What happens on a part where function lives in fine, precise features? |
+| 10 | Record versus reality | Christian Wauben, Robertas Celiesius | The drawing no longer matches the part. Do you notice? |
+| 11 | Contradiction handling | Christian Wauben | When the inputs disagree, do you flag it or silently pick one? |
+| 12 | People | Roberts Šakarnis, Shaw Kaake | If the tool does it, how does anyone learn to do it? |
+
+**What NEXA must be able to answer, item by item.** None of these is a feature request
+copied from Backflip. Each is a property NEXA must have to be taken seriously by the
+people who would actually buy it.
+
+1. **Custody.** NEXA answers this today and does not say so. The creation core runs a
+   local model on the owner's machine, with no cloud or paid API and nothing downloaded.
+   The requirement is to put that on the result as a checkable line, and to make it
+   provable by test rather than by assertion, which is the open R6 containment work.
+
+2. **Legal exposure.** NEXA must record what a result was derived from, so the question
+   "where did this come from" has an answer. Beyond that, NEXA must be able to recognise
+   when a request is reproduction of an existing protected design rather than creation,
+   and say so before producing anything. This is a new requirement and it has no home in
+   the current checkpoint programme.
+
+3. **Real parametrics.** A result must expose its own construction logic: what depends on
+   what, what is driven by a parameter, what is free, and what is merely fixed. If NEXA
+   cannot state the dependency structure, the result is labelled as unparameterised rather
+   than being presented as a model. The existing validator ladder already has the right
+   shape for this; `Constructible` must mean constructible and changeable, not merely
+   geometrically closed.
+
+4. **Editability under change, and this is the strongest new idea in the thread.** A
+   system that claims a result is editable should prove it by editing it. Before NEXA
+   declares a result editable, it should apply a stated change, re-derive, and confirm the
+   result still holds together. An editability claim that has never survived an edit is an
+   unverified claim, and the CAD industry's own failure literature says that is exactly
+   where auto-generated models break. This is a concrete, cheap, testable acceptance
+   criterion and NEXA should adopt it.
+
+5. **Portability.** The result must be readable and re-derivable without NEXA. This
+   reinforces the rule already recorded from source 7, that open versioned interchange is
+   what separates a premium product from a trap, and it now has a second witness from a
+   different industry. The industry's own position is that no widely adopted neutral format
+   carries a feature tree, so a system that solves this honestly has something nobody else
+   is offering.
+
+6. **Reproducibility.** Same input, same output, or a published variance with a stated
+   reason. This is already a NEXA rule from source 9 in the form that a run must stop on a
+   completion criterion rather than a budget; Adam Muller extends it to determinism across
+   runs and consistency across a family. NEXA's local models are the place this has to be
+   measured, and the existing bench is the place to measure it.
+
+7. **Input sufficiency, and this is the deepest requirement here.** Before producing
+   anything, NEXA should establish whether the input can determine the answer at all. If
+   the input is underdetermined, NEXA says so and names what is missing: which view, which
+   dimension, which section. This is a gate that belongs before the existing validator
+   ladder, because everything on that ladder assumes there is a determinate answer to
+   validate. The reconstruction literature's habit of picking "the most reasonable
+   interpretation" is precisely what this gate exists to prevent.
+
+8. **Unobservable features are never invented.** If nothing in the input can see inside
+   the part, NEXA does not produce inside geometry and represent it as known. It marks the
+   region as unobserved. The existing practice of writing every dropped item into
+   uncertainties is the right mechanism; the requirement is that absence is stated on the
+   result rather than being indistinguishable from irrelevance.
+
+9. **Hard geometry.** Where a part's function lives in fine, repeated or precisely angled
+   features, NEXA must state the tolerance its result carries and whether that tolerance is
+   compatible with the function. A Hirth joint reconstructed to the wrong tooth angle looks
+   correct and does not work. This is the existing stated-tolerance rule applied to
+   function rather than to a single dimension.
+
+10. **Record versus reality.** A drawing, a specification, a prior model, a photograph and
+    a measurement are five different evidence classes about the same part, and NEXA's world
+    model must carry which one it holds. Where NEXA has only a document, it says so.
+    Evidence about the thing outranks a document about the thing.
+
+11. **Contradiction handling.** When inputs disagree, NEXA presents both, marks the
+    conflict, and asks or holds. It never picks one silently. This is a re-confirmation of
+    the R2 correction, now independently demanded by two working engineers, and reinforced
+    by the finding that the academic field's default behaviour is the opposite.
+
+12. **People.** NEXA's answer is that it shows the purpose it understood, the gap it found,
+    the options it compared, the evidence it graded and the reason it chose or held. That
+    is legible work a person can read and learn from, as opposed to an artefact that
+    appears. Whether NEXA passes this today is a fair test and it does not yet.
+
+**Where these land against the existing programme.** Items 1, 3, 6, 8, 10 and 11 are
+properties NEXA already holds or has already written a field for, and the work is to make
+them visible and provable. Items 4, 7 and 9 are new acceptance criteria that can be added
+to the existing gates cheaply. Items 2, 5 and 12 are genuinely new scope with no current
+home, and should be recorded as open rather than quietly assumed.
+
+**The strategic reading.** Not one person in this thread asked whether the geometry was
+good enough. Eleven professionals looked at a well-funded product that does something
+genuinely difficult, and every single objection was about trust, provenance, determinism,
+portability, sufficiency of evidence, or what happens to people. That is the accountable
+middle, described from the outside by the people who would pay for it, and it is the
+ground NEXA has claimed from the beginning.
+
+### The learning for NEXA, from this observation alone
+
+1. **Custody is a product requirement, and the buyers say so unprompted.** Two
+   professionals in one thread said they cannot upload proprietary geometry, and one had
+   read the Terms closely enough to cite a section number. This is not a compliance
+   checkbox; it is a purchase blocker for the exact customers who most need the product.
+   For NEXA this is unusually good news, because NEXA already runs a local model on the
+   owner's own machine with no cloud or paid API and nothing downloaded. **NEXA should
+   state that as a product property, in the product.** What is currently an engineering
+   fact recorded in a results document should be a line a person reads on screen.
+
+2. **A custody statement belongs on the result, not in a policy page.** The concrete
+   version: every NEXA result should be able to answer, on screen, "what left this
+   machine?" with the honest answer being nothing. That single line is worth more than a
+   privacy policy, because it is checkable and it is attached to the specific piece of
+   work rather than to the company.
+
+3. **The promise and the binding text must be the same document.** Backflip's strongest
+   assurance is on its website and its actual grant is in Section 2.3, and they do not say
+   the same thing. NEXA must never develop that gap. If a NEXA surface says data stays
+   local, the enforcement must be in the code path and provable by a test, not in a
+   sentence.
+
+4. **A default that costs the user something must be stated as a default.** "Privacy
+   Mode" and "Private Library Mode" are opt-in and paid. That is a legitimate commercial
+   choice, and it is also the thing the customer did not expect. Any NEXA behaviour whose
+   default disadvantages the user must be visible at the point of use.
+
+5. **Contradictory inputs must be surfaced, never silently resolved.** This is the
+   Wauben question and it is now a hard rule. When two inputs to a NEXA result disagree,
+   NEXA presents both, marks the conflict, and asks or holds. It must never choose one and
+   build a confident structure on top of it. NEXA has already failed this once at R2, so
+   this is a re-confirmation of an existing correction rather than a new idea.
+
+6. **Distinguish a record of a thing from the thing.** A drawing, a specification, a
+   prior model and a photograph are not equivalent evidence about a part, and a NEXA
+   world model must carry which one it is looking at. Evidence about reality outranks a
+   document about reality, and where NEXA has only the document it should say so.
+
+7. **Name the single anchor a whole model depends on.** Photo to CAD scales everything
+   from one known dimension. If that one number is wrong the entire model is wrong by the
+   same ratio, silently. Wherever a NEXA result has a load-bearing single input of this
+   kind, it should be named on the result, because its uncertainty is the model's
+   uncertainty.
+
+8. **An editable history is the deliverable, not a picture of one.** The one vendor claim
+   the screenshot genuinely supports is the populated feature tree, and it is the claim
+   engineers actually care about, because it means the result can be changed later rather
+   than admired. NEXA's equivalent obligation is that what it produces must be openable,
+   changeable and re-derivable, with its construction history intact.
+
+9. **A costed, timed claim invites verification, and that is a strength.** "5 to 30
+   minutes for $10 or less" and "$1,500 down to about $10" are falsifiable and specific.
+   They are also unaccompanied by any accuracy figure, which is the gap. NEXA should make
+   claims this concrete and then do the thing Backflip has not: publish what fraction came
+   back correct, against what test.
+
+### What NEXA must not adopt
+
+- Any licence, default or architecture in which the user's material improves the vendor's
+  model. The owner's standing thesis that no external tool or model service sits in the
+  middle of NEXA already forbids this; this observation supplies the commercial reason.
+- Selling confidentiality as a tier. If NEXA ever has tiers, custody is not one of the
+  things that varies between them.
+- Any assurance that lives only in marketing copy.
+- Publishing time and cost figures without an accuracy figure beside them.
+- Building a confident structure on an input set that contradicts itself.
+- Any dependency here. Backflip, Autodesk Fusion, the Fusion add-in, and every named
+  investor and platform are recorded for understanding only. Nothing is approved, nothing
+  is to be fetched, and the standing rule that a source needs owner approval before it is
+  brought onto the machine is unchanged.
+
+### Sharpened risk, honest
+
+A team with Markforged behind it and thirty million dollars in front of it is converting
+physical parts and paper drawings into editable parametric CAD for about ten dollars, and
+shipping it inside Autodesk Fusion where the engineers already are. On raw capability that
+is far ahead of anything NEXA can show today, and the feature tree in the screenshot is
+real.
+
+What the thread demonstrates is that capability was not the blocker for the people who
+wanted to buy it. Two of the four public objections were about custody, one was about
+whether the tool tells you when its inputs disagree, and one was about what happens to the
+humans. Nobody asked whether the geometry was good enough.
+
+That is the most useful fact in this record. NEXA's honest position is weak on capability
+and unusually strong on exactly the three axes the thread complained about: it runs
+locally with nothing leaving the machine, its charter already requires disagreement to be
+surfaced rather than hidden, and its whole design is to show the reasoning rather than
+emit an artefact. None of that is visible in the product today. Making it visible is
+cheaper than closing the capability gap and it addresses the objections that actually
+stopped these buyers.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`.
+
+Do not install, subscribe to, upload to or integrate Backflip, its Fusion add-in, or any
+component named here. Do not add a drawing-to-CAD or photo-to-CAD capability to NEXA on
+the strength of this observation.
+
+Carry learnings 1, 2 and 5 into the next owner checkpoint as candidate acceptance
+criteria, since all three are close to properties NEXA already has and does not display.
+Carry learning 3 into the open R6 containment work as a statement that must be provable
+by test. Record learning 6 against the existing recorded-reality position and learning 5
+against the R2 correction, as confirmations rather than new requirements.
+
+This observation is not a market census and proves no moat.
+
+---
+
+### Closing section: how sources 7 to 11 combine
+
+**This is the only part of this record that draws on other sources, and it does so because
+the owner asked how the old and new findings together improve NEXA.** Nothing above this
+line depends on it.
+
+Five observations now exist, from five unrelated products, none of which was built with
+NEXA in mind. Each contributed a rule. Laid side by side they specify a single thing: what
+a NEXA result should look like when a person reads it.
+
+| From | Product | The rule it contributed |
+|---|---|---|
+| Source 7 | Cesium, bridge cracks | A finding must be anchored to a named subject at a stated scope, and the machine nominates while a qualified human confirms |
+| Source 8 | Plethscape, PPG lab | A permanent status overline at the point of claim, a `What changed` explanation after every change, and time controls that move real state |
+| Source 9 | Astra in Blender | Stop on a completion criterion and never a budget, the verifier is never the actor, the deliverable is the openable thing, and superseded work is archived rather than deleted |
+| Source 10 | Shadowmap | Lead with the consequence rather than the model, show the seam between the deterministic half of an answer and the estimated half, and give every number a threshold, a date and a tolerance |
+| Source 11 | Backflip | State custody on the result, surface contradictions instead of silently resolving them, distinguish a record of a thing from the thing, and name the single input the whole model hangs on |
+
+**Composed, that is one result card.** A NEXA answer, read top to bottom, would carry:
+
+1. the consequence in the person's own words, first (source 10);
+2. a permanent status overline saying what class of claim this is (source 8);
+3. the subject it is anchored to, and the scope of that anchoring (source 7);
+4. the split between what was computed exactly and what was estimated, with the estimated
+   inputs named (source 10);
+5. every number with its threshold, date and tolerance (source 10);
+6. any contradiction among the inputs, shown rather than resolved (source 11);
+7. what NEXA did not account for, and what it dropped (sources 10 and 11);
+8. the single load-bearing input, if there is one (source 11);
+9. a `What changed` line after any change, naming the mechanism (source 8);
+10. an independent check by a disjoint actor, and its verdict (source 9);
+11. the history, with superseded versions retained (source 9);
+12. a custody line: what left this machine, the answer being nothing (source 11);
+13. and a completion criterion that was satisfied, or an honest hold (source 9).
+
+**The trajectory across the five is worth naming.** Sources 7 to 10 were all about
+**honesty of presentation** — anchor it, label it, explain it, separate the exact from the
+estimated. Source 11 adds a different axis entirely: **custody and conflict**. It is the
+first of the five in which the objections came from named buyers rather than from this
+record's own analysis, and the first in which the complaint was not about the quality of
+the output at all.
+
+That changes the reading of the whole set. Four products were assessed here and found to
+present more confidence than their records support. The fifth was assessed by its own
+market and found wanting on trust, not on quality. NEXA's position is the mirror image on
+both counts: weaker output, stronger record, and a custody story it already has and does
+not tell.
+
+None of the thirteen items above is new capability. Every one is a property NEXA either
+already holds or has already written a field for. That is the improvement path these five
+observations point at, and it is a presentation and disclosure programme, not a research
+programme.
+
+### Sources checked (20 September 2026)
+
+- Owner screenshots and the comment thread, supplied 20 Sep 2026
+- Backflip AI - <https://www.backflip.ai/>
+- Backflip Terms of Service, including Section 2.3, Privacy Mode and Private Library Mode
+  - <https://www.backflip.ai/legal/terms-of-service>
+- Backflip Privacy Policy - <https://www.backflip.ai/legal/privacy-policy>
+- DEVELOP3D, Backflip now converts 2D engineering drawings directly into CAD -
+  <https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad>
+- TCT Magazine, Backflip AI launches Drawing to CAD tool -
+  <https://www.tctmagazine.com/backflip-ai-launches-drawing-to-cad-tool/>
+- Businesswire, Backflip AI launches CAD copilot -
+  <https://www.businesswire.com/news/home/20260803007022/en/Backflip-AI-Launches-CAD-Copilot-That-Transforms-3D-Scans-Into-Engineer-Quality-Editable-CAD-Models>
+- Autodesk Fusion blog, the Backflip add-in -
+  <https://www.autodesk.com/products/fusion-360/blog/backflip-add-in-autodesk-fusion/>
+- 3D Printing Industry, on the scan-to-CAD model and the founders -
+  <https://3dprintingindustry.com/news/new-ai-model-from-backflip-accelerates-3d-scan-to-cad-237055/>
+- Crunchbase company profile, founders and funding -
+  <https://www.crunchbase.com/organization/backflip-ai>
+
+Added for the second batch of comments (20 Sep 2026):
+
+- 3D solid reconstruction from 2D orthographic views, on the sufficiency of three views
+  and the ambiguity that remains - <https://www.intechopen.com/chapters/72385>
+- Solid reconstruction from orthographic views using two-stage extrusion -
+  <https://www.sciencedirect.com/science/article/abs/pii/S0010448500000798>
+- Hirth joint, geometry and applications - <https://en.wikipedia.org/wiki/Hirth_joint>
+- Hirth couplings and serrations, tooth profile angles -
+  <http://www.moderncnc.com/v-tooth/hirthcouplings.html>
+- STEP AP242 and PMI explained, on what neutral formats do and do not carry -
+  <https://dac.digital/step-ap242-and-pmi-explained-the-file-format-behind-model-based-manufacturing/>
+- CAD data interoperability around Creo, on neutral formats arriving as dumb solids with
+  no construction history - <https://www.cadinterop.com/en/formats/cad-systems/creo.html>
+- Best STEP file to use, AP203 versus AP214 versus AP242 -
+  <https://www.capvidia.com/blog/best-step-file-to-use-ap203-vs-ap214-vs-ap242>
+- Design intent in CAD, on models that change predictably -
+  <https://www.autodesk.com/blogs/design-and-manufacturing/design-intent-cad-autodesk-inventor/>
+- How to unlock adaptive CAD models with design intent, on design-intent failure modes -
+  <https://www.engineersrule.com/how-to-unlock-adaptive-cad-models-with-design-intent/>
+- CAD is not enough, on the messiness of captured geometry and absent design intent -
+  <https://pshdesign.com/cad-is-not-enough-product-development-needs-dedicated-reverse-engineering-software/>
+- AI and intellectual property, risk, infringement and innovation -
+  <https://inventorsdigest.com/ai-intellectual-property-infringement-innovation>
+- Reverse engineering and patent infringement -
+  <https://www.upcounsel.com/reverse-engineering-patent-infringement>
+
+---
 ---
 
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 10 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 11 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,

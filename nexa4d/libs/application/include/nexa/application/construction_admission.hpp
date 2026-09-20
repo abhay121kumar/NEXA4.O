@@ -4,6 +4,7 @@
 
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/request_anchor.hpp"
+#include "nexa/foundation/cancellation.hpp"
 
 namespace nexa::application {
 
@@ -19,13 +20,25 @@ struct ConstructionAdmission {
   Json toJson() const { return Json{{"accepted", accepted}, {"reasons", reasons}}; }
 };
 
-inline ConstructionAdmission admitConstruction(const nexa::knowledge::ValidatedPhysicalGraph& understanding, PlanOutcome& outcome) {
+/**
+ * `cancel` makes this the last line of defence for a stopped request. Callers are expected to stop earlier, but this
+ * is the one function both the CLI and Studio must pass through to change a world, so a cancelled request is refused
+ * here even if a caller forgets. Admission is the only place allowed to say yes; it must never say yes to work
+ * nobody is waiting for.
+ */
+inline ConstructionAdmission admitConstruction(const nexa::knowledge::ValidatedPhysicalGraph& understanding, PlanOutcome& outcome,
+                                               const nexa::foundation::CancellationTokenPtr& cancel = nullptr) {
   using namespace nexa::knowledge;
   using nexa::planning::ProviderSelection;
   ConstructionAdmission result;
   auto reject = [&](const std::string& why) {
     if (!why.empty() && std::find(result.reasons.begin(), result.reasons.end(), why) == result.reasons.end()) result.reasons.push_back(why);
   };
+  if (nexa::foundation::stopRequested(cancel)) {
+    reject("This request was stopped before it finished: " + nexa::foundation::stopReason(cancel));
+    outcome.assessment.generation_status = Generation::SemanticOutline;
+    return result;   // nothing else is worth checking, and nothing may be published
+  }
   if (!outcome.ok) reject(outcome.detail.empty() ? "No valid construction plan is available" : outcome.detail);
   if (outcome.construction.kind != ProviderSelection::Kind::Supported || outcome.behaviour.kind != ProviderSelection::Kind::Supported) {
     for (const auto& id : outcome.unsupported_requirements) reject(WorldPlanningService::reasonOrEmpty(outcome.system, id));

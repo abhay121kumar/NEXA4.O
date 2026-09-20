@@ -151,6 +151,28 @@ struct CapabilityRequirement {
   bool hard = true;        // a hard requirement unmet means the construction is not what was asked for
 };
 
+/**
+ * What the REQUEST itself constrains, carried into planning so a capability can be required by something the person
+ * asked for and not only by something the answer happens to contain. Filled by the application from the request
+ * anchor; planning reads it and never parses a sentence itself.
+ *
+ * A total and a named identity are separate facts. "three-storey" states a total; "the second floor" names one level
+ * and says nothing about how many there are. `conflict` is non-empty when they cannot both be true, and NOTHING may
+ * be generated from a constraint that carries a conflict - it may only be reported.
+ */
+struct RequestConstraints {
+  std::optional<int> level_count;                 // the total to build to, stated or implied by the identities named
+  std::vector<std::string> named_level_ordinals;  // "ground floor", "first floor" - in the order the sentence named them
+  std::string level_conflict;
+
+  bool levelRequirementIsResolved() const { return level_count.has_value() && level_conflict.empty(); }
+  Json toJson() const {
+    Json j{{"named_level_ordinals", named_level_ordinals}, {"level_conflict", level_conflict}};
+    if (level_count) j["level_count"] = *level_count; else j["level_count"] = nullptr;
+    return j;
+  }
+};
+
 struct PhysicalSystemPlan {
   std::string schema = "nexa.physical-system-plan.v1";   // v1: checkpoint N5
   std::string subject, subject_type, purpose;
@@ -167,6 +189,7 @@ struct PhysicalSystemPlan {
   std::vector<SpatialConstraint> spatial_constraints;
   std::vector<StateVariable> state_variables;
   std::vector<std::string> named_states;                          // states the understanding named for the thing as a whole
+  RequestConstraints request;                                   // what the person asked for, typed; never parsed here
   std::vector<CapabilityRequirement> capability_requirements;   // construction.* and assembly.* : for construction providers
   std::vector<CapabilityRequirement> behaviour_requirements;    // behaviour.* : for behaviour providers
   std::vector<std::string> uncertainty;                          // carried from the understanding, for the person

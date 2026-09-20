@@ -22,6 +22,7 @@
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/application/completion.hpp"
+#include "nexa/application/request_anchor.hpp"
 #include "nexa/planning/capability.hpp"
 #include "nexa/planning/physical_system_plan.hpp"
 #include "nexa/planning/plan.hpp"
@@ -48,6 +49,14 @@ class SemanticPlanner final : public IPhysicalPlanner {
     deriveFromRoles(g);
 
     PhysicalSystemPlan s;
+    // What the sentence itself constrains, typed once here and carried with the plan. Planning never parses a
+    // sentence: the anchor does that, and this copies the result so a requirement can be derived from the request.
+    {
+      const RequestAnchor anchor = anchorFor(g.source_prompt);
+      s.request.level_count = anchor.level_count;
+      s.request.named_level_ordinals = anchor.named_level_ordinals;
+      s.request.level_conflict = anchor.level_conflict;
+    }
     s.subject = g.subject.empty() ? g.requested_subject : g.subject;
     s.subject_type = "understood." + vocabulary::slugify(s.subject.empty() ? "thing" : s.subject);
     s.purpose = g.purpose;
@@ -112,8 +121,19 @@ class SemanticPlanner final : public IPhysicalPlanner {
     bool nested = false; for (const auto& p : s.parts) if (!p.parent.empty() || !p.system.empty()) nested = true;
     if (nested) need("assembly.hierarchy/v1", "parts are mounted in or on other parts or grouped in systems");
 
+    // Stacking is required by whichever of these is true: the answer contains levels, or the REQUEST asked for them.
+    //
+    // The second is what breaks an architectural cycle. A provider that builds storeys declares it needs
+    // construction.storey-stack/v1; the registry will not consider a provider whose needs the plan does not require;
+    // and until now the plan required stacking only when a level part already existed. So an answer with no level
+    // could never reach the one provider able to give it levels, and completion - which runs only for the SELECTED
+    // provider - never ran. Requiring it from the request makes that provider eligible without inventing a part:
+    // nothing is created here, and a request whose level count contradicts itself is reported, never acted on.
     const auto levels = s.idsWithRole(SemanticRole::Level);
     if (!levels.empty()) need("construction.storey-stack/v1", "parts with the role level: " + joined(levels));
+    else if (s.request.levelRequirementIsResolved() && *s.request.level_count > 0)
+      need("construction.storey-stack/v1", "the request asks for " + std::to_string(*s.request.level_count)
+                                           + " stacked levels and the answer represents none");
     const auto openings = s.idsWithRole(SemanticRole::Opening);
     std::vector<std::string> opensThrough; for (const auto& r : s.relations) if (r.type == "opens_through") opensThrough.push_back(r.from + " opens_through " + r.to);
     if (!openings.empty() || !opensThrough.empty()) need("assembly.host-opening/v1", openings.empty() ? joined(opensThrough) : "parts with the role opening: " + joined(openings));
@@ -254,12 +274,43 @@ class WorldPlanningService {
                                  const std::vector<std::string>& request_words,
                                  CompletionReport& report, int revision = 1) const {
     PlanOutcome first = plan(understanding, revision);
-    if (first.gate.missing_ids.empty()) return first;
     auto provider = registry_->construction(first.construction.provider_id);
     if (!provider) return first;
+
+    // A repeated need the REQUEST fixes the number of - the stacked levels - is resolved first. It has to come before
+    // the slot round: the slots a provider declares depend on how many levels there are (vertical circulation is only
+    // needed when there are two), and the gate cannot report on levels that do not exist yet.
+    const auto demands = provider->demands(first.system);
+    bool changed = false;
+    for (const auto& d : demands) if (d.missing() > 0) changed = true;
+    if (changed) {
+      completeDemands(understanding.graph, demands, report);
+      understanding = revalidate(understanding);
+      first = plan(understanding, revision);
+      provider = registry_->construction(first.construction.provider_id);
+      if (!provider) return first;
+    }
+
+    if (first.gate.missing_ids.empty()) {
+      if (!changed) return first;
+      PlanOutcome settled = plan(understanding, revision);
+      settled.completion = report.toJson();
+      for (const auto& line : report.lines()) settled.plan.assumptions.push_back(line);
+      return settled;
+    }
     const auto slots = provider->slots(first.system);
-    if (slots.empty()) return first;
-    report = complete(understanding.graph, slots, first.gate.missing_ids, candidates, request_words);
+    if (slots.empty() && !changed) return first;
+    if (!slots.empty()) {
+      // Merge, never replace. The demand round has already written one outcome per level it created; assigning the
+      // slot round's report over the top would erase that record and leave the completion looking as though the
+      // levels appeared from nowhere.
+      CompletionReport slotReport = complete(understanding.graph, slots, first.gate.missing_ids, candidates, request_words);
+      report.outcomes.insert(report.outcomes.end(), slotReport.outcomes.begin(), slotReport.outcomes.end());
+      report.added += slotReport.added;
+      report.assumed += slotReport.assumed;
+      report.unresolved += slotReport.unresolved;
+      report.placed += slotReport.placed;
+    }
     if (report.outcomes.empty()) return first;
     PlanOutcome second = plan(understanding, revision);
     second.completion = report.toJson();
@@ -331,6 +382,16 @@ class WorldPlanningService {
    * empty ones, because there is no sentence a person can read in an identifier. `because` keeps the old sentinel for
    * logs and records, where a placeholder is better than a blank.
    */
+  /**
+   * Validate the graph again after completion has changed it. A saved assessment describes the answer as it was; once
+   * levels have been added the counts, references and hierarchy are different facts and must be established afresh
+   * rather than inherited. Admission checks this too, but the plan must not be built from a stale assessment first.
+   */
+  static nexa::knowledge::ValidatedPhysicalGraph revalidate(const nexa::knowledge::ValidatedPhysicalGraph& u) {
+    auto expected = anchorFor(u.graph.source_prompt).expectations();
+    return nexa::knowledge::Validator().validate(u.graph, true, expected);
+  }
+
   static std::string reasonOrEmpty(const nexa::planning::PhysicalSystemPlan& s, const std::string& id) {
     for (const auto& r : s.capability_requirements) if (r.id == id) return r.because;
     for (const auto& r : s.behaviour_requirements) if (r.id == id) return r.because;

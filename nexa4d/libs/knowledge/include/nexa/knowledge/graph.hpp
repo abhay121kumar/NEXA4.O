@@ -457,11 +457,18 @@ inline ReadOutcome readRelationships(const Json& j, PhysicalGraph& g) {
   return r;
 }
 
-/** Pass B3. Sizes with provenance, materials, nearest shapes, and what the model could not decide. */
+/**
+ * Pass B3. Sizes with provenance, materials, nearest shapes, and what the model could not decide.
+ *
+ * Every field is optional here, and that is deliberate: protocol v4 asks B3 as two documents (B3a sizes and roles,
+ * B3b materials and shapes) and both are read by this one function. A document carrying only half the fields must
+ * leave the other half exactly as it was - which is why the sizes are cleared only when new sizes have arrived. It
+ * read `g.dimensions.clear()` unconditionally, so the second half of a split pass would have erased the first.
+ */
 inline ReadOutcome readDimensions(const Json& j, PhysicalGraph& g) {
   ReadOutcome r;
   if (!j.is_object()) { r.problems.push_back("dimensions: not an object"); return r; }
-  g.dimensions.clear();
+  if (j.contains("dimensions") && j.at("dimensions").is_array()) g.dimensions.clear();
   if (j.contains("dimensions") && j.at("dimensions").is_array())
     for (const Json& d : j.at("dimensions")) {
       PhysicalDimension dim;

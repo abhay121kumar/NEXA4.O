@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/creation/procedural/space_layout.hpp"
 #include "nexa/creation/procedural/storey_planner.hpp"
 #include "nexa/creation/procedural/storey_solver.hpp"
 #include "nexa/creation/templates.hpp"
@@ -46,11 +47,16 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
   nexa::planning::CapabilityDescriptor describe() const override {
     nexa::planning::CapabilityDescriptor d;
-    d.provider_id = "storey-envelope"; d.version = "2";
-    d.features = {"levels", "slabs", "wall-runs", "openings", "stairs", "roof", "layers", "members", "placed-inside"};
+    // v3 adds spatial.space-layout/v1. Until it did, the planner demanded that capability for any part with the role
+    // Space and nothing in the repository supplied it, so every request naming rooms was refused whatever the model
+    // answered. The registry picks ONE construction provider that covers every hard requirement, so a separate
+    // layout provider could never be chosen alongside this one: the capability has to be declared here and the
+    // reusable solver lives on its own in space_layout.hpp.
+    d.provider_id = "storey-envelope"; d.version = "3";
+    d.features = {"levels", "slabs", "wall-runs", "openings", "stairs", "roof", "layers", "members", "placed-inside", "space-layout"};
     d.provides = {"concept.part-entity/v1", "assembly.hierarchy/v1", "construction.storey-stack/v1", "construction.foundation/v1", "construction.wall-run/v1",
                   "assembly.host-opening/v1", "construction.stair-connection/v1", "construction.roof/v1", "assembly.attached-layer/v1",
-                  "assembly.structural-member/v1", "construction.placed-inside/v1", "assembly.relation-adjustment/v1"};
+                  "assembly.structural-member/v1", "construction.placed-inside/v1", "assembly.relation-adjustment/v1", "spatial.space-layout/v1"};
     d.needs = {"construction.storey-stack/v1"};   // without a storey there is no envelope to raise: not considered
     d.roles = {"level", "structural_element", "opening", "circulation", "surface", "equipment", "space"};
     d.relations = {"above", "below", "supports", "opens_through", "attached_to", "connects", "contains"};
@@ -67,6 +73,30 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
   nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system) override {
     ConstructionPlan cp = planConstruction(system, defaults_);
     if (!cp.hasEnvelope()) { nexa::planning::PlanResult r; r.error_code = "NO_ENVELOPE"; r.detail = cp.limitations.empty() ? "the construction plan has no storey or no footprint" : cp.limitations.front(); return r; }
+
+    // ---- the occupied spaces: divided into enclosed regions off a circulation spine, not dropped in as blocks.
+    // A space that cannot be given its area, its door or its place is refused here with the reason in words. Drawing
+    // it smaller, or as a loose primitive, would be pretending to have built something nobody asked for.
+    const std::vector<nexa::planning::RequestedSpace> programme = spaceProgramme(system, cp);
+    nexa::planning::LayoutPlan layout;
+    if (!programme.empty()) {
+      layout = layoutSpaces(programme, cp.levels, cp.footprint, defaults_.wall_thickness_m);
+      if (!layout.complete()) {
+        nexa::planning::PlanResult r; r.error_code = "SPACES_NOT_LAID_OUT";
+        std::string why; for (const auto& u : layout.unresolved) { if (!why.empty()) why += "; "; why += u; }
+        r.detail = why.empty() ? "the spaces asked for could not be laid out" : why;
+        return r;
+      }
+      // They have a layout now, so they are no longer parts "the plan could not lay out".
+      cp.placed.erase(std::remove_if(cp.placed.begin(), cp.placed.end(), [&](const nexa::planning::PlacedInside& p) {
+                        for (const auto& want : programme) if (want.part_id == p.part_id) return true;
+                        return false;
+                      }), cp.placed.end());
+      // Partitions and doors join the envelope's own runs and openings, so one piece of machinery raises them all.
+      cp.walls.insert(cp.walls.end(), layout.partitions.begin(), layout.partitions.end());
+      cp.openings.insert(cp.openings.end(), layout.doors.begin(), layout.doors.end());
+      for (const auto& a : layout.assumptions) cp.assumptions.push_back(a);
+    }
     const SolveReport report = solveConstruction(cp, system, solver_);
     if (!report.hardSatisfied()) {
       nexa::planning::PlanResult r; r.error_code = "CONSTRAINTS_UNSATISFIED";
@@ -76,7 +106,28 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     }
     nexa::planning::PlanResult r = raise(cp);
     if (!r.ok) return r;
+    // Each space becomes a floor region of its own size, on its own storey, named and selectable. It is the semantic
+    // part, not a piece generated for it, so a person can pick "Bedroom 2" and change it.
+    for (const auto& region : layout.regions) {
+      const auto L = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& l) { return l.index == region.level; });
+      const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
+      PlannedEntity e;
+      e.key = region.id;
+      e.name = region.name;
+      e.semantic_type = "understood.part";
+      e.parent_key = level.part_id;
+      e.components = Json{{"geometry", box(region.width_m(), region.depth_m(), 0.02)},
+                          {"material", material(cp.materialOf(region.part_id, "plaster"))},
+                          {"state", Json{{"space_on", level.part_id}, {"area_m2", region.area_m2()}, {"reached_through", region.access_wall_id}, {"adjacent", region.adjacent}}},
+                          {"placement", placement((region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, level.elevation_m + 0.01)}};
+      r.plan.entities.push_back(std::move(e));
+    }
     r.plan.solver_report = report.toJson();
+    if (!programme.empty()) {
+      r.plan.solver_report["space_layout"] = layout.toJson();
+      r.plan.assumptions.push_back("space layout: " + std::to_string(layout.regions.size()) + " space(s) enclosed off a circulation spine, each with one door; every region checked for containment, overlap, requested count and access");
+      r.plan.limitations.push_back("space layout: rectilinear regions on horizontal storeys only - curved, open-plan, split-level and nested spaces are not laid out");
+    }
     int repaired = 0; for (const auto& c : report.constraints) if (!c.repair.empty()) ++repaired;
     r.plan.assumptions.push_back("solver: " + std::to_string(report.constraints.size()) + " constraints checked in " + std::to_string(report.iterations) + " round(s), " + std::to_string(repaired) + " repaired; every hard constraint holds"
                                  + (report.trade_offs.empty() ? "" : "; trade-offs: " + std::to_string(report.trade_offs.size())));
@@ -96,6 +147,35 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
    * external source says a dwelling must have these, and the pack cannot raise them. The defaults exist so a coarse
    * envelope can still be raised when something is missing, and a defaulted part never satisfies the gate below.
    */
+  /**
+   * The levels this request asks for, as a demand rather than a slot: a slot says what the capability needs, and the
+   * number of them belongs to the request. Declared only when the request states a total that does not contradict
+   * itself - a contradictory one is reported by the validator and nothing is generated from it.
+   *
+   * Honest scope: this is a stacked BUILDING-LEVEL demand. The request vocabulary reads storey, story, floor, level
+   * and deck; a ship's deck, a rack's shelf or a rocket's stage would each need their own provider's semantics and
+   * constraints. Nothing here is a general repeated-part mechanism.
+   */
+  std::vector<nexa::planning::CompletionDemand> demands(const nexa::planning::PhysicalSystemPlan& g) const override {
+    std::vector<nexa::planning::CompletionDemand> out;
+    if (!g.request.levelRequirementIsResolved()) return out;
+    const int want = *g.request.level_count;
+    if (want <= 0) return out;
+    nexa::planning::CompletionDemand d;
+    d.slot_id = "levels";
+    d.need = "the stacked heights the request asks for";
+    d.basis = "NEXA provider policy: a storeyed thing is raised level by level, so each level the request asks for "
+              "must be an identity of its own before anything can stand on it";
+    d.required = want;
+    d.represented = static_cast<int>(g.idsWithRole(nexa::planning::SemanticRole::Level).size());
+    d.role = "level";
+    d.fills_with = "level";
+    d.names = g.request.named_level_ordinals;   // the person's own words win over any name this provider would choose
+    d.source_constraint_id = "request.constraint.level_count";
+    out.push_back(d);
+    return out;
+  }
+
   std::vector<nexa::planning::CompletionSlot> slots(const nexa::planning::PhysicalSystemPlan& g) const override {
     using nexa::planning::CompletionSlot;
     std::vector<CompletionSlot> out{
@@ -458,6 +538,42 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
   }
 
   /**
+   * What occupied spaces this understanding asks for, as data. Quantity is the part's own count, so "three bedrooms"
+   * recorded as one part with count 3 comes out as three regions. The storey comes from the part's parent when that
+   * parent is a storey, or from a storey that contains it; -1 leaves the choice to the layout, which records that it
+   * chose rather than presenting it as something the person asked for. An area is used only when one was given.
+   *
+   * Nothing here names a kind of room. A space is a part with the role Space, whatever it happens to be called.
+   */
+  static std::vector<nexa::planning::RequestedSpace> spaceProgramme(const nexa::planning::PhysicalSystemPlan& system,
+                                                                    const ConstructionPlan& cp) {
+    std::vector<nexa::planning::RequestedSpace> programme;
+    auto levelIndexOf = [&](const std::string& part_id) {
+      for (const auto& l : cp.levels) if (l.part_id == part_id) return l.index;
+      return -1;
+    };
+    for (const auto& p : system.parts) {
+      if (p.role != nexa::planning::SemanticRole::Space) continue;
+      nexa::planning::RequestedSpace want;
+      want.part_id = p.id;
+      want.name = p.name.empty() ? p.id : p.name;
+      want.quantity = std::max(1, p.count);
+      want.provenance = p.provenance;
+      want.level = levelIndexOf(p.parent);
+      if (want.level < 0)
+        for (const auto& holder : system.sourcesOf(p.id, "contains")) { const int idx = levelIndexOf(holder); if (idx >= 0) { want.level = idx; break; } }
+      double length = 0.0, width = 0.0;
+      for (const auto& size : p.sizes) {
+        if (size.measure == "length") length = size.si;
+        else if (size.measure == "width") width = size.si;
+      }
+      if (length > 0.0 && width > 0.0) want.min_area_m2 = length * width;
+      programme.push_back(want);
+    }
+    return programme;
+  }
+
+  /**
    * N3: every planned entity says where it came from. A part's own entity IS the semantic part, with the kind its
    * provenance earns; a copy ("windows#2") is that part too; anything keyed "<part>/..." is a piece this provider
    * GENERATED to realise that part; anything keyed with "/assumed " is a provider ASSUMPTION the understanding never
@@ -466,7 +582,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
   static void stampOrigins(CreationPlan& plan, const ConstructionPlan& cp) {
     using nexa::world::OriginKind; using nexa::world::OriginRecord;
     for (auto& e : plan.entities) {
-      OriginRecord o; o.provider_id = "storey-envelope"; o.provider_version = "2"; o.origin_id = o.provider_id + "/" + e.key;
+      OriginRecord o; o.provider_id = "storey-envelope"; o.provider_version = "3"; o.origin_id = o.provider_id + "/" + e.key;
       const std::string base = e.key.substr(0, e.key.find('/'));
       const std::string partId = base.substr(0, base.find('#'));
       if (e.key == "root") { o.kind = OriginKind::UserStated; o.semantic_entity_id = "root"; o.confidence = 1.0; }

@@ -10,6 +10,7 @@
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/foundation/cancellation.hpp"
 #include "nexa/runtime/projector.hpp"
 #include "NexaComposition.h"
 #include "NexaProjectionSubsystem.generated.h"
@@ -85,6 +86,18 @@ public:
 	// made of, check every reference, repair what can be repaired, and show the result as a concept structure -
 	// honestly labelled, never drawn as boxes. Runs on a worker thread; the model takes minutes on this machine.
 	bool BeginUnderstanding(const FString& Words, FString& OutReply);
+	/**
+	 * Stop the request in flight. Safe to call when there is none, and safe to call twice. The worker stops at its
+	 * next pass boundary; nothing half-understood may then reach the world.
+	 */
+	void CancelUnderstanding(const FString& Reason);
+
+	/**
+	 * Why NEXA understood the request but did not build it, in the plan's own generated words. Empty when there is
+	 * nothing to explain. This existed and was written on every refusal, and until now nothing read it: the reasons
+	 * went to the log and the person was shown a generic line instead.
+	 */
+	const FString& RefusalText() const { return LastRefusal; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
 	const nexa::application::UnderstandingResult* GetUnderstanding() const { return Understanding.Get(); }
@@ -174,6 +187,8 @@ private:
 	// Set when NEXA understood the request but cannot build it. Nothing is drawn in that case: showing shapes that
 	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
 	FString LastRefusal;
+	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
+	FString LastPreviewRefusal;
 	bool bCreationFinished = false;
 	TSet<uint64> Hidden;
 	void StepCreation();
@@ -187,6 +202,9 @@ private:
 	TUniquePtr<FNexaComposition> Composition;
 	FNexaComposition& Compose();
 	TFuture<nexa::application::UnderstandingResult> UnderstandingFuture;
+	// The stop switch for the request now in flight. Raised when the window closes or the person cancels; the worker
+	// then stops at its next pass boundary and nothing it had half-built may reach the world.
+	nexa::foundation::CancellationTokenPtr CancelToken;
 	TSharedPtr<nexa::application::UnderstandingResult> Understanding;
 	mutable FCriticalSection ProgressLock;
 	FString ProgressNote;
