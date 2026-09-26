@@ -125,6 +125,8 @@ class IConstructionProvider {
   virtual ~IConstructionProvider() = default;
   virtual CapabilityDescriptor describe() const = 0;
   virtual PlanResult build(const PhysicalSystemPlan&) = 0;
+  /** Build honouring the provider's own provisional design. Defaults to ignoring it, so an existing provider is untouched. */
+  virtual PlanResult build(const PhysicalSystemPlan& plan, const ProvisionalDesign&) { return build(plan); }
   /**
    * What this capability needs of an understanding before it can build (N7A.4). Declared as data so the completion
    * stage can try to fill a need without knowing which capability asked for it. A capability that declares no slots
@@ -138,6 +140,40 @@ class IConstructionProvider {
    * requirement the plan derives from the request.
    */
   virtual std::vector<CompletionDemand> demands(const PhysicalSystemPlan&) const { return {}; }
+  /**
+   * Settle what the request left open, by CHOOSING among candidates the plan already carries (`open_relations`).
+   * Returned by value: nothing is written into the plan, nothing into the understanding. Every choice is a
+   * DesignDecision with provider, version, reason, alternatives and revision, and every implied edge carries
+   * provenance "provider_assumption". A provider that has nothing to choose returns an empty design.
+   */
+  virtual ProvisionalDesign propose(const PhysicalSystemPlan&, int /*revision*/) const { return {}; }
+  /**
+   * The DESIGN verdict: would this capability's own gate pass if the design's edges were true? Evaluated over a COPY
+   * of the plan with the design's relations appended, so the evidence gate is untouched and the two verdicts stay
+   * separate. Every provider gets this for free; one with a finer notion of feasibility may override it.
+   */
+  virtual DesignFeasibility feasibility(const PhysicalSystemPlan& plan, const ProvisionalDesign& design) const {
+    DesignFeasibility f;
+    // Two gates, and the difference between them IS the attribution. The evidence gate reads the plan as it stands.
+    // The design gate reads a copy with the provider's proposed edges appended and the provider's own default parts
+    // counted (in the evidence verdict a default is not understood; in the design verdict it is the provider's own
+    // matter and IS counted). An item present in both was established by the understanding; an item present only in
+    // the second was made true by a provider choice, and is reported as exactly that - never as understood.
+    const CompletenessGate evidence = gate(plan);
+    PhysicalSystemPlan with = plan;
+    for (const auto& r : design.relations) with.relations.push_back(r);
+    for (auto& p : with.parts)
+      if (p.provenance == "provider_default") { p.provenance = "provider_assumption"; f.depends_on_assumptions.push_back(p.id); }
+    const CompletenessGate design_gate = gate(with);
+    f.holds_under_decisions = design_gate.passed;
+    for (const auto& item : design_gate.present) {
+      const bool byEvidence = std::find(evidence.present.begin(), evidence.present.end(), item) != evidence.present.end();
+      (byEvidence ? f.satisfied_by_evidence : f.satisfied_under_decisions).push_back(item);
+    }
+    f.unresolved = design_gate.missing;
+    for (const auto& d : design.decisions) f.depends_on_decisions.push_back(d.id);
+    return f;
+  }
   virtual CompletenessGate gate(const PhysicalSystemPlan&) const { CompletenessGate g; g.scope = describe().provider_id + " declares no completeness gate"; g.missing = {"a completeness gate for this capability"}; return g; }
 };
 

@@ -28,6 +28,11 @@ struct Level {
   int index = 0;                   // 0 = lowest
   double elevation_m = 0.0;        // finished-floor height above the ground plane
   double height_m = 2.7;           // floor to the next floor (or to the roof)
+  // The structural part that REALISES this level, when the plan states one (level --realized_by--> part). A level is
+  // a spatial identity and owns no solid; the slab is that part's geometry. Empty when nothing is stated, and the
+  // provider then raises a slab as its own explicit assumption, never as the level itself.
+  std::string realized_by;
+  bool realized_by_design = false;   // true when the realiser came from the provider's own design, not from a stated edge
 };
 
 struct WallRun {

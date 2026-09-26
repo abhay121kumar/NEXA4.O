@@ -39,7 +39,7 @@ enum class Axis { X, Y, Z, None };
 // Functional: attached_to, contains, supports, rotates_about, slides_in, drives, seals_against, conducts_to, connects,
 // supplies. Spatial: adjacent_to, above, below, intersects, aligned_with, opens_through (a door through a wall).
 enum class RelationType { AttachedTo, Contains, Supports, RotatesAbout, SlidesIn, Drives, SealsAgainst, ConductsTo, AdjacentTo,
-                          Above, Below, Intersects, AlignedWith, OpensThrough, Connects, Supplies };
+                          Above, Below, Intersects, AlignedWith, OpensThrough, Connects, Supplies, RealizedBy };
 enum class Motion { Rotate, Translate, OpenClose, StateChange, Flow };
 enum class Measure { Length, Width, Height, Diameter, Radius, Thickness, Bore, Stroke, Pitch, Mass, Angle };
 // Semantic needs (N2): how a part's material behaves, and the precision the whole thing needs. NEXA's planner derives
@@ -107,6 +107,9 @@ struct PhysicalDimension {
   double value = 0.0;
   Unit unit = Unit::M;
   Provenance provenance = Provenance::Unknown;
+  // Who stated the number, when it was not the model: "the request", or a person's amendment quoted. Empty for the
+  // model's own numbers - which is why a user_stated size WITHOUT a source is caught as an estimate dressed as fact.
+  std::string source;
   // Every dimension is stored in metres, kilograms or degrees as well, so nothing downstream converts twice.
   double si() const {
     switch (unit) {
@@ -227,7 +230,8 @@ inline std::optional<RelationType> relationFrom(const std::string& s) {
     {"rotates_about", RelationType::RotatesAbout}, {"slides_in", RelationType::SlidesIn}, {"drives", RelationType::Drives},
     {"seals_against", RelationType::SealsAgainst}, {"conducts_to", RelationType::ConductsTo}, {"adjacent_to", RelationType::AdjacentTo},
     {"above", RelationType::Above}, {"below", RelationType::Below}, {"intersects", RelationType::Intersects}, {"aligned_with", RelationType::AlignedWith},
-    {"opens_through", RelationType::OpensThrough}, {"connects", RelationType::Connects}, {"supplies", RelationType::Supplies}};
+    {"opens_through", RelationType::OpensThrough}, {"connects", RelationType::Connects}, {"supplies", RelationType::Supplies},
+    {"realized_by", RelationType::RealizedBy}};
   for (const auto& [k, v] : table) if (s == k) return v;
   return std::nullopt;
 }
@@ -240,6 +244,7 @@ inline const char* name(RelationType r) {
     case RelationType::Above: return "above"; case RelationType::Below: return "below"; case RelationType::Intersects: return "intersects";
     case RelationType::AlignedWith: return "aligned_with"; case RelationType::OpensThrough: return "opens_through";
     case RelationType::Connects: return "connects"; case RelationType::Supplies: return "supplies";
+    case RelationType::RealizedBy: return "realized_by";
     default: return "adjacent_to";
   }
 }
@@ -578,7 +583,7 @@ inline Json toJson(const PhysicalGraph& g) {
   j["dimensions"] = Json::array();
   for (const auto& d : g.dimensions)
     j["dimensions"].push_back({{"part", d.part}, {"measure", name(d.measure)}, {"value", d.value}, {"unit", name(d.unit)},
-                               {"provenance", name(d.provenance)}, {"si", d.si()}});
+                               {"provenance", name(d.provenance)}, {"source", d.source}, {"si", d.si()}});
   j["behaviours"] = Json::array();
   for (const auto& b : g.behaviours) {
     Json x{{"part", b.part}, {"kind", name(b.kind)}, {"axis", name(b.axis)}, {"driven_by", b.driven_by}, {"note", b.note},
@@ -645,6 +650,7 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       detail::enumField(d, "measure", dim.measure, measureFrom, r.problems, "saved dimension of " + dim.part);
       detail::enumField(d, "unit", dim.unit, unitFrom, r.problems, "saved dimension of " + dim.part);
       detail::enumField(d, "provenance", dim.provenance, provenanceFrom, r.problems, "saved dimension of " + dim.part);
+      dim.source = detail::str(d, "source");
       g.dimensions.push_back(dim);
     }
   // a file saved before N2 carries "required_capabilities" the model authored: kept only as ignored operations

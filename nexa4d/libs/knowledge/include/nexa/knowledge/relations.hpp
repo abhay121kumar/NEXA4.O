@@ -69,6 +69,17 @@ inline const std::vector<RelationSpec>& relationSpecs() {
     {RelationType::OpensThrough, "opens_through", "opening",     "host",       false, true,  "the opening is an aperture in the host; the host holds it and is cut by it"},
     {RelationType::Connects,     "connects",      "connector",   "endpoint",   true,  false, "the first part joins the second to somewhere else; a connector is stated once per endpoint"},
     {RelationType::Supplies,     "supplies",      "supplier",    "consumer",   false, true,  "the first part provides what the second consumes"},
+    // A storey is WHERE things are, not WHAT carries them. The saved 7B answer of 2026-09-20 routed load
+    // foundation -> structural_frame -> floors -> rooms: the frame carries the building, and a level is a spatial
+    // identity that the frame and its slabs realise. Requiring `level_1 supports level_2` conflates the two and
+    // asserts a load path that answer contradicts. This predicate keeps them apart: the level says which structural
+    // assembly stands for it, and the load path is then walked through THAT element, which is a part that can
+    // actually carry something.
+    {RelationType::RealizedBy,   "realized_by",   "spatial region", "structural assembly", false, true,
+     "the part's matter CONSTITUTES the region's physical extent: the region exists as a place because the part exists as a "
+     "thing (a storey's floor is the slab; a cabin's boundary is the deck plate and bulkhead). Not association, not adjacency, not containment "
+     "(which is the region holding the part inside it), not support (which is load). A beam under a room supports it and "
+     "does not realise it; a bulkhead realises a cabin's boundary and the cabin does not contain the bulkhead"},
   };
   return specs;
 }
@@ -107,6 +118,8 @@ inline const std::vector<RelationAlias>& relationAliases() {
     {"contains", RelationType::Contains, false}, {"encloses", RelationType::Contains, false}, {"houses", RelationType::Contains, false},
     {"contained_in", RelationType::Contains, true}, {"inside", RelationType::Contains, true}, {"within", RelationType::Contains, true},
     // vertical order: both stored forms exist; each is its own canonical name, and the other is its inverse
+    {"realized_by", RelationType::RealizedBy, false}, {"realised_by", RelationType::RealizedBy, false},
+    {"realizes", RelationType::RealizedBy, true}, {"realises", RelationType::RealizedBy, true},
     {"above", RelationType::Above, false}, {"over", RelationType::Above, false}, {"on_top_of", RelationType::Above, false},
     {"below", RelationType::Below, false}, {"under", RelationType::Below, false}, {"beneath", RelationType::Below, false}, {"underneath", RelationType::Below, false},
     // kinematics and flow
@@ -261,7 +274,7 @@ inline SupportChain supportChain(const PhysicalGraph& g, const std::string& from
  * (N7R.2), never answered by NEXA on the model's behalf.
  */
 struct RelationQuestion {
-  enum class Kind { Hosting, LoadPath };
+  enum class Kind { Hosting, LoadPath, Realisation };
   Kind kind = Kind::Hosting;
   std::string subject;                       // the opening, or the load source
   std::vector<std::string> allowed_ids;      // hosts it may name, or intermediates it may pass through
@@ -313,6 +326,23 @@ inline std::vector<RelationQuestion> openRelationQuestions(const PhysicalGraph& 
       q.why = "the chain of what carries '" + p.name + "' stops at " + (c.frontier.empty() ? c.path.back() : c.frontier.front()) + " and does not reach '" + bottom + "', the lowest thing the answer says carries anything";
       out.push_back(q);
     }
+  }
+  // 3. levels nothing is said to realise. A level is a place, not a thing; the open question is WHICH THING constitutes
+  //    its floor. The candidates are exactly what the role rule admits - every structural element - in the order the
+  //    answer named them, and nothing more. This layer does NOT rank them: "carries the rooms" is a load fact, and
+  //    ordering by it here would be a back door to deriving constitution from support, which was ruled out. Whoever
+  //    answers - the model from these ids, a person, or a provider applying a named design policy and recording it -
+  //    is accountable for the answer, and the provenance says which.
+  for (const auto& p : g.parts) {
+    if (p.role != PartRole::Level) continue;
+    bool realised = false;
+    for (const auto& r : g.relationships) if (r.type == RelationType::RealizedBy && r.from == p.id) realised = true;
+    if (realised) continue;
+    RelationQuestion q; q.kind = RelationQuestion::Kind::Realisation; q.subject = p.id;
+    for (const auto& x : g.parts) if (x.role == PartRole::StructuralElement) q.allowed_ids.push_back(x.id);
+    q.why = "'" + p.name + "' is a level and nothing is said to realise it: which structural part constitutes its floor is open ("
+          + std::to_string(q.allowed_ids.size()) + " structural part(s) could)";
+    if (!q.allowed_ids.empty()) out.push_back(q);
   }
   return out;
 }

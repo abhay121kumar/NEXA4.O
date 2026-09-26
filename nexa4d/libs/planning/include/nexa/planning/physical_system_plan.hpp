@@ -173,6 +173,82 @@ struct RequestConstraints {
   }
 };
 
+/**
+ * A choice the selected provider made because the request did not settle it — which structural assembly stands for a
+ * storey, which storey a room goes on, what a staircase joins. These are DESIGN decisions, not evidence. They live in
+ * the plan and never in the understanding, so a provider's choice can never come back looking like something the
+ * person said or the model proposed.
+ *
+ * Without them an application cannot answer an ordinary sentence at all: every underspecified request would refuse.
+ * With them, the person is shown what was assumed, can change it, and a stated preference overrides it as a hard
+ * request constraint.
+ */
+struct DesignDecision {
+  std::string id;                        // "structure.realises-level/level_1"
+  std::string provider_id, provider_version;
+  std::string decision;                  // what was chosen, in ordinary words
+  std::string reason;                    // why this one
+  int generation_revision = 0;
+  bool user_requested = false;           // true only when the request itself asked for this
+  std::vector<std::string> alternatives; // other choices that were open, when there were any
+  Json toJson() const {
+    return Json{{"id", id}, {"provider_id", provider_id}, {"provider_version", provider_version}, {"decision", decision},
+                {"reason", reason}, {"generation_revision", generation_revision}, {"user_requested", user_requested},
+                {"alternatives", alternatives}};
+  }
+};
+
+/**
+ * A relation the understanding leaves OPEN, with the ids that may answer it, ranked best first. Computed by the
+ * knowledge layer, carried here as data so a provider can CHOOSE among candidates without ever computing them: the
+ * layering forbids `creation` from including `knowledge`, and that is deliberate - the provider must not become the
+ * semantic reasoner. kind: "hosting" | "load_path" | "realisation".
+ */
+struct OpenRelation {
+  std::string kind, subject;
+  std::vector<std::string> candidates;   // best first
+  std::string required_destination;      // load_path only
+  std::string why;
+  Json toJson() const { return Json{{"kind", kind}, {"subject", subject}, {"candidates", candidates}, {"required_destination", required_destination}, {"why", why}}; }
+};
+
+/**
+ * What the selected provider CHOSE because the request did not settle it, as a whole: the decisions and the edges
+ * they imply. Returned by value from propose(); consumed by feasibility() and build(). It never enters the
+ * understanding and never enters the universal plan - U5 and C4 hold because nothing here is written back.
+ */
+struct ProvisionalDesign {
+  std::vector<DesignDecision> decisions;
+  std::vector<SemanticRelation> relations;   // provenance "provider_assumption" on every one
+  int revision = 0;
+  bool empty() const { return decisions.empty() && relations.empty(); }
+  Json toJson() const {
+    Json d = Json::array(); for (const auto& x : decisions) d.push_back(x.toJson());
+    Json r = Json::array(); for (const auto& x : relations) r.push_back({{"from", x.from}, {"type", x.type}, {"to", x.to}, {"provenance", x.provenance}, {"source", x.source}, {"note", x.note}});
+    return Json{{"decisions", d}, {"relations", r}, {"revision", revision}};
+  }
+};
+
+/**
+ * The DESIGN verdict, kept apart from the EVIDENCE verdict (CompletenessGate). Evidence asks what the understanding
+ * establishes and may never consume a provider's choice. Feasibility asks whether the provider's design, choices
+ * included, satisfies the same requirements - and names the decisions it leans on, so nobody can mistake a feasible
+ * design for an established fact.
+ */
+struct DesignFeasibility {
+  bool holds_under_decisions = false;                 // NOT evidence-backed constructability: the design holds IF its choices are taken as true
+  std::vector<std::string> satisfied_by_evidence;     // met by the understanding alone - the evidence gate would say the same
+  std::vector<std::string> satisfied_under_decisions; // met only once the provider's choices are taken as true
+  std::vector<std::string> unresolved;                // met by neither
+  std::vector<std::string> depends_on_decisions;      // choices among parts that exist (which part plays a role, what a part joins)
+  std::vector<std::string> depends_on_assumptions;    // parts that exist only because the provider supplied them
+  Json toJson() const {
+    return Json{{"holds_under_decisions", holds_under_decisions}, {"satisfied_by_evidence", satisfied_by_evidence},
+                {"satisfied_under_decisions", satisfied_under_decisions}, {"unresolved", unresolved},
+                {"depends_on_decisions", depends_on_decisions}, {"depends_on_assumptions", depends_on_assumptions}};
+  }
+};
+
 struct PhysicalSystemPlan {
   std::string schema = "nexa.physical-system-plan.v1";   // v1: checkpoint N5
   std::string subject, subject_type, purpose;
@@ -190,6 +266,8 @@ struct PhysicalSystemPlan {
   std::vector<StateVariable> state_variables;
   std::vector<std::string> named_states;                          // states the understanding named for the thing as a whole
   RequestConstraints request;                                   // what the person asked for, typed; never parsed here
+  std::vector<OpenRelation> open_relations;                     // what the understanding leaves open, with ranked candidates
+  std::vector<DesignDecision> design_decisions;                 // what the provider chose because the request did not say
   std::vector<CapabilityRequirement> capability_requirements;   // construction.* and assembly.* : for construction providers
   std::vector<CapabilityRequirement> behaviour_requirements;    // behaviour.* : for behaviour providers
   std::vector<std::string> uncertainty;                          // carried from the understanding, for the person

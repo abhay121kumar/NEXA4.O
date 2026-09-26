@@ -1,0 +1,25 @@
+{
+  "schema": "nexa.physical-graph.v1",
+  "fixture_notice": "Authored integration input for the second-category vertical slice (2026-09-25): a stool, written in the shape of a small model's answer to the prompt below - two parts, one relation, sizes for the seat only, none for the legs. It proves the generic path (anchor, planning, selection, gate, amendment, re-plan, world) on a thing that is not a building. It is never model acceptance, never runtime knowledge, and its prompt is NOT the frozen ladder prompt for the stool category, which has not been frozen yet.",
+  "subject": "wooden stool",
+  "requested_subject": "wooden stool",
+  "source_prompt": "Make a wooden stool with four legs.",
+  "purpose": "seat one person",
+  "systems": [
+    { "id": "structure", "name": "Structure" }
+  ],
+  "parts": [
+    { "id": "seat", "name": "seat", "system": "structure", "parent": "", "shape": "disc", "role": "structural_element", "material": "wood", "count": 1, "provenance": "model_inferred" },
+    { "id": "legs", "name": "legs", "system": "structure", "parent": "", "shape": "rod", "role": "structural_element", "material": "wood", "count": 4, "provenance": "model_inferred" }
+  ],
+  "relationships": [
+    { "from": "legs", "type": "supports", "to": "seat", "axis": "z", "provenance": "model_inferred" }
+  ],
+  "dimensions": [
+    { "part": "seat", "measure": "diameter", "value": 32.0, "unit": "cm", "provenance": "estimated" },
+    { "part": "seat", "measure": "thickness", "value": 3.0, "unit": "cm", "provenance": "estimated" }
+  ],
+  "behaviours": [],
+  "uncertainties": [],
+  "completed": ["systems", "outline", "hierarchy", "relationships", "dimensions"]
+}

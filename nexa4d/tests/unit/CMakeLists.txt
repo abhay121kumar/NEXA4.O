@@ -145,6 +145,19 @@ add_executable(cancellation_tests cancellation_tests.cpp)
 target_link_libraries(cancellation_tests PRIVATE nexa_application)
 add_test(NAME unit_cancellation COMMAND cancellation_tests ${CMAKE_BINARY_DIR}/results/unit-cancellation.json)
 
+add_executable(realisation_tests realisation_tests.cpp)
+target_link_libraries(realisation_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_realisation COMMAND realisation_tests ${CMAKE_BINARY_DIR}/results/unit-realisation.json ${CMAKE_SOURCE_DIR}/tests/fixtures/relations/7b-two-storey-no-levels-20260920.json)
+
+add_executable(world_geometry_tests world_geometry_tests.cpp)
+target_link_libraries(world_geometry_tests PRIVATE nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_world_geometry COMMAND world_geometry_tests ${CMAKE_BINARY_DIR}/results/unit-world-geometry.json)
+
+# the second-category vertical slice (2026-09-25): a stool through the same path as the home, with no stool code on it
+add_executable(vertical_slice_tests vertical_slice_tests.cpp)
+target_link_libraries(vertical_slice_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_vertical_slice COMMAND vertical_slice_tests ${CMAKE_BINARY_DIR}/results/unit-vertical-slice.json ${CMAKE_SOURCE_DIR}/tests/fixtures/understanding/stool-four-legs-fixture.json)
+
 add_executable(level_completion_tests level_completion_tests.cpp)
 target_link_libraries(level_completion_tests PRIVATE nexa_application nexa_creation)
 add_test(NAME unit_level_completion COMMAND level_completion_tests ${CMAKE_BINARY_DIR}/results/unit-level-completion.json)

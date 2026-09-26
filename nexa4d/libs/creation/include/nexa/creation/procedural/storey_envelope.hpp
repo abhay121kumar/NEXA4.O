@@ -70,8 +70,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
    * A hard constraint no repair satisfies REFUSES the construction with the reason (N6); a solve that hit its
    * iteration limit yields the best validated partial result, marked incomplete.
    */
-  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system) override {
-    ConstructionPlan cp = planConstruction(system, defaults_);
+  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system) override { return build(system, nexa::planning::ProvisionalDesign{}); }
+  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system, const nexa::planning::ProvisionalDesign& design) override {
+    ConstructionPlan cp = planConstruction(system, defaults_, design.relations);
     if (!cp.hasEnvelope()) { nexa::planning::PlanResult r; r.error_code = "NO_ENVELOPE"; r.detail = cp.limitations.empty() ? "the construction plan has no storey or no footprint" : cp.limitations.front(); return r; }
 
     // ---- the occupied spaces: divided into enclosed regions off a circulation spine, not dropped in as blocks.
@@ -119,7 +120,10 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       e.components = Json{{"geometry", box(region.width_m(), region.depth_m(), 0.02)},
                           {"material", material(cp.materialOf(region.part_id, "plaster"))},
                           {"state", Json{{"space_on", level.part_id}, {"area_m2", region.area_m2()}, {"reached_through", region.access_wall_id}, {"adjacent", region.adjacent}}},
-                          {"placement", placement((region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, level.elevation_m + 0.01)}};
+                          // relative to the level container, which stands at the level's elevation. This used to add the
+                          // elevation again, putting every upper-storey room at twice its height; never observed, because
+                          // nothing with rooms had ever been admitted to a world.
+                          {"placement", placement((region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, 0.01)}};
       r.plan.entities.push_back(std::move(e));
     }
     r.plan.solver_report = report.toJson();
@@ -156,6 +160,88 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
    * and deck; a ship's deck, a rack's shelf or a rocket's stage would each need their own provider's semantics and
    * constraints. Nothing here is a general repeated-part mechanism.
    */
+  /**
+   * Choose what the request left open - and only choose. The candidates and their ranking come from the knowledge
+   * layer on the plan (`open_relations`); this provider computes none of them. It applies one construction fact it
+   * alone knows: a part already serving as the envelope's walls, foundation or roof cannot also be a floor slab. Every
+   * choice is a DesignDecision (ProviderAssumption) with the alternatives it passed over, and every implied edge is
+   * marked "provider_assumption". Nothing is written into the plan or the understanding; the caller receives a value.
+   *
+   * Two things are chosen today:
+   *   - which structural part REALISES each level nothing is said to realise (the first usable candidate)
+   *   - what this provider's own default staircase CONNECTS (the two lowest levels), when the answer names no
+   *     circulation and the slot supplied one. Its connection can only ever be this provider's decision.
+   */
+  nexa::planning::ProvisionalDesign propose(const nexa::planning::PhysicalSystemPlan& plan, int revision) const override {
+    using nexa::planning::SemanticRole;
+    nexa::planning::ProvisionalDesign out; out.revision = revision;
+    const ConstructionPlan cp = planConstruction(plan, defaults_);   // only to learn which parts the envelope already uses
+    std::set<std::string> taken; for (const auto& w : cp.walls) taken.insert(w.part_id);
+    if (!cp.foundation_part_id.empty()) taken.insert(cp.foundation_part_id);
+    if (cp.roof) taken.insert(cp.roof->part_id);
+    const std::string me = describe().provider_id + "/" + describe().version;
+
+    // The ranking is this provider's DESIGN POLICY, named so it can be seen, argued with and replaced. It is not
+    // knowledge: the knowledge layer hands over every structural element in answer order and ranks nothing, because
+    // "carries the rooms" is a load fact and ordering by it there would derive constitution from support by the back
+    // door. Here it is a preference a building designer would state out loud, and the decision records it by name.
+    static const char* kRealiserPolicy = "storey-envelope realiser policy v1 - a preference of this provider for choosing among valid candidates, asserting no physical fact: prefer the structural element that carries the region's occupants, then one that carries the region, then the answer's order; never a part already serving as walls, foundation or roof";
+    auto carries = [&](const std::string& part, auto predicate) {
+      for (const auto& r : plan.relations) if (r.type == "supports" && r.from == part && predicate(r.to)) return true;
+      return false;
+    };
+    for (const auto& q : plan.open_relations) {
+      if (q.kind != "realisation") continue;
+      const auto* level = plan.part(q.subject);
+      if (!level || level->role != SemanticRole::Level) continue;
+      std::vector<std::string> ranked;
+      for (int tier = 0; tier < 3; ++tier)
+        for (const auto& id : q.candidates) {
+          if (taken.count(id) || std::find(ranked.begin(), ranked.end(), id) != ranked.end()) continue;
+          const bool occupants = carries(id, [&](const std::string& to) { const auto* t = plan.part(to); return t && t->role == SemanticRole::Space; });
+          const bool region = carries(id, [&](const std::string& to) { return to == level->id; });
+          if ((tier == 0 && occupants) || (tier == 1 && region) || tier == 2) ranked.push_back(id);
+        }
+      if (ranked.empty()) continue;   // nothing usable: the level gets an assumed slab, listed as an assumption
+      const std::string chosen = ranked.front();
+      std::vector<std::string> passedOver; for (std::size_t i = 1; i < ranked.size(); ++i) passedOver.push_back(plan.nameOf(ranked[i]));
+      std::string excluded; for (const auto& id : q.candidates) if (taken.count(id)) excluded += (excluded.empty() ? "" : ", ") + plan.nameOf(id);
+      nexa::planning::SemanticRelation rel; rel.from = level->id; rel.to = chosen; rel.type = "realized_by";
+      rel.provenance = "provider_assumption"; rel.source = me; rel.note = q.why;
+      out.relations.push_back(rel);
+      nexa::planning::DesignDecision d;
+      d.id = "structure.realises-level/" + level->id; d.provider_id = describe().provider_id; d.provider_version = describe().version;
+      d.decision = "'" + level->name + "' is realised by '" + plan.nameOf(chosen) + "' (provisional)";
+      d.reason = q.why + ". Chosen by " + kRealiserPolicy + (excluded.empty() ? "" : ". Not considered: " + excluded + " (already serving as walls, foundation or roof)");
+      d.generation_revision = revision; d.user_requested = false; d.alternatives = passedOver;
+      out.decisions.push_back(d);
+    }
+
+    // What a circulation part joins, when nothing says: a decision for ANY such part - the provider's own default
+    // staircase or a part the answer named. A stated connection is never touched: a part that already connects
+    // anything is skipped, so a person's "the lift joins the ground and first floors" wins by simply being there.
+    const auto levels = plan.idsWithRole(SemanticRole::Level);
+    if (levels.size() >= 2)
+      for (const auto& p : plan.parts) {
+        if (p.role != SemanticRole::Circulation) continue;
+        bool connectsSomething = false; for (const auto& r : plan.relations) if (r.type == "connects" && (r.from == p.id || r.to == p.id)) connectsSomething = true;
+        if (connectsSomething) continue;
+        // the two lowest storeys, by the plan's own ordering; both ends stated, as the connects predicate requires
+        std::vector<std::string> ends{cp.levels.size() >= 2 ? cp.levels[0].part_id : levels[0], cp.levels.size() >= 2 ? cp.levels[1].part_id : levels[1]};
+        for (const auto& e : ends) { nexa::planning::SemanticRelation r; r.from = p.id; r.to = e; r.type = "connects"; r.provenance = "provider_assumption"; r.source = me; r.note = "this provider's default staircase; what it joins is its decision"; out.relations.push_back(r); }
+        nexa::planning::DesignDecision d;
+        d.id = "circulation.connects/" + p.id; d.provider_id = describe().provider_id; d.provider_version = describe().version;
+        d.decision = "'" + p.name + "' joins '" + plan.nameOf(ends[0]) + "' and '" + plan.nameOf(ends[1]) + "' (provisional)";
+        d.reason = p.provenance == "provider_default"
+            ? "the answer named no circulation, so this provider supplied a staircase (an assumption); what it connects is this provider's decision, never something the answer said"
+            : "the answer names '" + p.name + "' but not what it joins; joining the two lowest storeys is this provider's decision, and a stated connection would have replaced it";
+        d.generation_revision = revision; d.user_requested = false;
+        for (std::size_t i = 2; i < cp.levels.size(); ++i) d.alternatives.push_back(plan.nameOf(cp.levels[i].part_id));
+        out.decisions.push_back(d);
+      }
+    return out;
+  }
+
   std::vector<nexa::planning::CompletionDemand> demands(const nexa::planning::PhysicalSystemPlan& g) const override {
     std::vector<nexa::planning::CompletionDemand> out;
     if (!g.request.levelRequirementIsResolved()) return out;
@@ -269,7 +355,14 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       std::string top = levels.front(); for (const auto& l : levels) for (const auto& m : levels) if (g.related(l, "above", m) && l != top && g.related(l, "above", top)) top = l;
       // the highest storey is one nothing is above
       for (const auto& l : levels) if (std::none_of(levels.begin(), levels.end(), [&](const std::string& m) { return g.related(m, "above", l); })) { top = l; break; }
-      std::vector<std::string> frontier{top}; std::set<std::string> seen{top};
+      // A storey is a spatial identity; it carries nothing. The walk therefore starts from whatever structural part
+      // REALISES the top storey, and from the storey itself only when nothing realises it yet. That keeps the load
+      // path running through parts that can actually carry a load - a frame, a slab, walls - which is how the answer
+      // itself routes it (foundation -> structural_frame -> floors). Requiring the storey to be supported directly
+      // would demand a fact that contradicts that chain.
+      std::vector<std::string> frontier; std::set<std::string> seen;
+      for (const auto& realiser : g.targetsOf(top, "realized_by")) { frontier.push_back(realiser); seen.insert(realiser); }
+      if (frontier.empty()) { frontier.push_back(top); seen.insert(top); }
       while (!frontier.empty() && !path) { const std::string n = frontier.back(); frontier.pop_back(); for (const auto& s : g.sourcesOf(n, "supports")) { if (s == foundation) { path = true; break; } if (seen.insert(s).second) frontier.push_back(s); } }
     }
     req(path, "support path from the top storey to the foundation", foundation.empty() ? "no foundation to reach" : "no chain of 'supports' leads from the top storey down to the foundation", "load_path");
@@ -310,13 +403,36 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
     // ---- one slab per storey
     std::map<int, std::string> levelKey;
+    std::vector<std::string> assumedSlabs;
     for (const auto& L : cp.levels) {
       levelKey[L.index] = L.part_id;
       // an upper slab reaches 0.15 m past the walls, so the storeys read as storeys from outside
       const double reach = L.index > 0 ? 0.15 : 0.0;
+      // Option A (2026-09-24). A level is a spatial identity: a container with extent and NO solid of its own. The
+      // slab belongs to the structural part the plan says REALISES the level, keyed as that part, so the load chain
+      // the answer states (foundation -> frame -> floors) lands on real geometry instead of on 0.3 m cubes. Where no
+      // part realises a level, a slab is still raised - a storey nobody can stand on is not a storey - but as this
+      // provider's ASSUMPTION: keyed "/assumed slab", attributed ProviderAssumption, listed. Never as the level.
       add(L.part_id, L.name, "understood.part", "root",
-          Json{{"geometry", box(X + 2 * reach, Y + 2 * reach, slabT)}, {"material", material(cp.materialOf(L.part_id, "concrete"))}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}},
-          Vec{0, 0, L.elevation_m - slabT / 2.0});
+          Json{{"bounding", {{"x", X}, {"y", Y}, {"z", L.height_m}}}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}, {"realized_by", L.realized_by}},
+          Vec{0, 0, L.elevation_m});
+      const Json slabGeometry = box(X + 2 * reach, Y + 2 * reach, slabT);
+      const Vec slabAt{0, 0, L.elevation_m - slabT / 2.0};
+      if (!L.realized_by.empty()) {
+        int realises = 0; for (const auto& other : cp.levels) if (other.realized_by == L.realized_by) ++realises;
+        Json state{{"realizes", L.part_id}, {"by_design", L.realized_by_design}};
+        if (L.realized_by_design) state["design_decision"] = "structure.realises-level/" + L.part_id;   // the choice that put this slab here
+        if (realises == 1)
+          add(L.realized_by, cp.nameOf(L.realized_by), "understood.part", L.part_id,
+              Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.realized_by, "concrete"))}, {"state", state}}, slabAt);
+        else   // one part standing for every floor: a slab piece per storey, each attributed to that part
+          add(L.realized_by + "/" + L.name + " slab", cp.nameOf(L.realized_by) + " (" + L.name + ")", "understood.piece", L.part_id,
+              Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.realized_by, "concrete"))}, {"state", state}}, slabAt);
+      } else {
+        add(L.part_id + "/assumed slab", L.name + " slab (assumed)", "understood.piece", L.part_id,
+            Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.part_id, "concrete"))}, {"state", Json{{"realizes", L.part_id}}}}, slabAt);
+        assumedSlabs.push_back("assumed: a slab under '" + L.name + "' - the understanding names no structural part that realises this storey, so this provider raised one; an assumption, not the level and not an understood part");
+      }
     }
 
     // ---- wall parts (containers), their runs, and the openings in them
@@ -529,6 +645,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     }
 
     plan.assumptions = cp.assumptions;
+    for (const auto& a : assumedSlabs) plan.assumptions.push_back(a);
     plan.assumptions.insert(plan.assumptions.begin(), "This is a coarse constructed envelope: slabs, wall runs with openings, stairs and a roof from the understanding's roles and relations. Nothing here was measured.");
     plan.limitations = cp.limitations;
     plan.timeline = Json{{"duration_s", 1.0}, {"states", Json::array({namedState("as understood", 0.0)})}};
@@ -588,7 +705,8 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       if (e.key == "root") { o.kind = OriginKind::UserStated; o.semantic_entity_id = "root"; o.confidence = 1.0; }
       else if (e.key.find("/assumed ") != std::string::npos) {
         o.kind = OriginKind::ProviderAssumption; o.semantic_entity_id = partId;
-        o.assumption_id = e.key.find("assumed roof") != std::string::npos ? "assumed-roof" : "assumed-openings";
+        o.assumption_id = e.key.find("assumed roof") != std::string::npos ? "assumed-roof"
+                        : e.key.find("assumed slab") != std::string::npos ? "assumed-slab" : "assumed-openings";
         o.confidence = OriginRecord::defaultConfidence(o.kind);
       } else if (e.key.find('/') == std::string::npos && cp.names.count(partId)) {
         const std::string prov = cp.provenance.count(partId) ? cp.provenance.at(partId) : "unknown";

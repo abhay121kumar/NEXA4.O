@@ -140,11 +140,25 @@ int main(int argc, char** argv) {
     const auto o2 = service.plan(v.validate(w, true, asked));
     h.check("G7_a_real_wall_that_carries_a_storey_still_counts", anyContains(o2.gate.present, "exterior walls")); }
 
-  // ---- the primitive concept declares no gate, so an engine can never be called built
+  // ---- a capability that declares no gate can never be called built; and the primitive concept, which since the
+  //      vertical slice of 2026-09-25 declares one, refuses an unsized piston by its own scope rather than by default
   { PhysicalGraph e; e.subject = "engine"; e.requested_subject = "engine"; PhysicalSystem s; s.id = "core"; s.name = "Core"; e.systems.push_back(s);
     PhysicalPart p; p.id = "piston"; p.name = "piston"; p.system = "core"; p.role = PartRole::Mechanism; e.parts.push_back(p); e.completed = {Pass::Systems, Pass::Outline, Pass::Hierarchy, Pass::Relationships};
-    const auto o = service.plan(v.validate(e, true, {}));
-    h.check("G4_a_capability_without_a_gate_never_passes_one", o.ok && !o.gate.passed && !o.built() && o.assessment.generation_status == Generation::SemanticOutline && anyContains(o.gate.missing, "completeness gate")); }
+    struct Gateless final : nexa::planning::IConstructionProvider {
+      nexa::planning::CapabilityDescriptor describe() const override { nexa::planning::CapabilityDescriptor d; d.provider_id = "gateless"; d.version = "1"; d.provides = {"concept.part-entity/v1", "assembly.hierarchy/v1"}; d.quality = 0.9; d.degraded_output_kind = "one box, for the test"; return d; }
+      nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& g) override {
+        nexa::planning::PlanResult r; r.ok = true; r.plan.purpose = "a test"; r.plan.strategy = "one box";
+        r.plan.entities.push_back({"root", g.subject, g.subject_type, "", Json{{"bounding", {{"x", 1.0}, {"y", 1.0}, {"z", 1.0}}}}});
+        r.plan.timeline = Json{{"duration_s", 1.0}, {"states", Json::array({Json{{"name", "as understood"}, {"t", 0.0}}})}};
+        return r; }
+    };
+    auto gateless = std::make_shared<nexa::planning::CapabilityRegistry>(); gateless->addConstruction(std::make_shared<Gateless>());
+    WorldPlanningService without(planner, gateless);
+    const auto o = without.plan(v.validate(e, true, {}));
+    h.check("G4_a_capability_without_a_gate_never_passes_one", o.ok && !o.gate.passed && !o.built() && o.assessment.generation_status == Generation::SemanticOutline && anyContains(o.gate.missing, "completeness gate"), o.ok ? o.gate.toJson().dump() : o.detail);
+    const auto p2 = service.plan(v.validate(e, true, {}));
+    h.check("G4_the_primitive_concept_refuses_an_unsized_part_by_its_own_gate", p2.ok && p2.construction.provider_id == "primitive-concept" && !p2.gate.passed && !p2.built()
+            && anyContains(p2.gate.missing, "piston") && anyContains(p2.gate.missing, "size") && !anyContains(p2.gate.missing, "completeness gate"), p2.ok ? p2.gate.toJson().dump() : p2.detail); }
 
   // ---- save and reload: the same semantic graph, an equivalent generated world, the gate remembered
   { const auto u = v.validate(complete(), true, asked); const PlanOutcome o = service.plan(u, 1);

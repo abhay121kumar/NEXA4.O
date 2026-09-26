@@ -63,7 +63,14 @@ int main(int argc, char** argv) {
     bool everyAliasLands = true, storedSelfMap = true;
     for (const auto& a : relationAliases()) { if (!specNamed(specOf(a.type).stored)) everyAliasLands = false; }
     for (const auto& n : names) { auto c = canonicalRelation(n); if (!c || std::string(specOf(c->first).stored) != n || c->second) storedSelfMap = false; }
-    h.check("R1_sixteen_stored_names_each_round_trip_and_alias_to_themselves_without_a_swap", names.size() == 16 && unique.size() == 16 && roundTrip && everyAliasLands && storedSelfMap);
+    // Seventeen since realized_by was added: a spatial region is realised by a structural part. It is the predicate
+    // that stops a storey being treated as a load-bearing thing, which is what asking "what supports level_1" did.
+    h.check("R1_seventeen_stored_names_each_round_trip_and_alias_to_themselves_without_a_swap",
+            names.size() == 17 && unique.size() == 17 && roundTrip && everyAliasLands && storedSelfMap, std::to_string(names.size()));
+    h.check("R1b_realized_by_separates_a_spatial_region_from_the_structure_that_carries_it",
+            std::string(specOf(RelationType::RealizedBy).subject_role) == "spatial region"
+            && std::string(specOf(RelationType::RealizedBy).object_role) == "structural assembly"
+            && specOf(RelationType::RealizedBy).one_way && !specOf(RelationType::RealizedBy).symmetric);
     h.check("R2_direction_is_documented_once_supporter_first_opening_first",
             std::string(specOf(RelationType::Supports).subject_role) == "supporter" && std::string(specOf(RelationType::Supports).object_role) == "supported"
             && std::string(specOf(RelationType::OpensThrough).subject_role) == "opening" && std::string(specOf(RelationType::OpensThrough).object_role) == "host"
@@ -175,8 +182,12 @@ int main(int argc, char** argv) {
     for (auto& p : g.parts) { if (p.id == "front_door") p.role = PartRole::Opening; if (p.id == "walls") p.role = PartRole::StructuralElement; if (p.id.find("floor") != std::string::npos) p.role = PartRole::Level; }
     g.relationships = {rel("front_door", RelationType::AttachedTo, "walls"), rel("first_floor", RelationType::Above, "ground_floor")};
     const auto qs = openRelationQuestions(g);
-    const bool onlyHosting = qs.size() == 1 && qs[0].kind == RelationQuestion::Kind::Hosting && qs[0].subject == "front_door";
-    h.check("R9b_with_no_supports_edge_there_is_no_bottom_and_no_load_path_question_is_invented", onlyHosting, std::to_string(qs.size()) + " questions");
+    // No load-path question, and the door's hosting IS asked. The two storeys also raise realisation questions (which
+    // thing is each one's floor) - those are independent of load and are meant to be here; the old "only hosting"
+    // assertion was broader than this check's name and would have forbidden them.
+    bool loadPathAsked = false, hostingAsked = false;
+    for (const auto& q : qs) { if (q.kind == RelationQuestion::Kind::LoadPath) loadPathAsked = true; if (q.kind == RelationQuestion::Kind::Hosting && q.subject == "front_door") hostingAsked = true; }
+    h.check("R9b_with_no_supports_edge_there_is_no_bottom_and_no_load_path_question_is_invented", !loadPathAsked && hostingAsked, std::to_string(qs.size()) + " questions");
   }
 
   // ---- R9c: a stray relation that makes a level carry something must not make it the bottom of the structure

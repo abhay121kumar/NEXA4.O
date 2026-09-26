@@ -14,6 +14,7 @@
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -23,6 +24,7 @@
 
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/construction_admission.hpp"
+#include "nexa/application/understanding_amendment.hpp"
 #include "nexa/knowledge/adapters/bot_ontology.hpp"
 #include "nexa/knowledge/adapters/wikidata_sparql.hpp"
 #include "nexa/knowledge/claim_store.hpp"
@@ -81,6 +83,16 @@ std::filesystem::path g_exe_dir;
  * when there is none, and the caller then says so rather than pretending knowledge was consulted.
  */
 std::string shippedKnowledgePack() {
+  // The same rule as the Studio composition root, so a person testing either gets the same knowledge:
+  // NEXA_KNOWLEDGE_PACK names a pack (or directory of packs) to use instead of the shipped one, and
+  // NEXA_KNOWLEDGE_PACK=none turns knowledge off for a comparison run. Until 2026-09-25 the CLI ignored the variable
+  // and a "no pack" run was silently a with-pack run - a result was read from it before that was noticed.
+  if (const char* env = std::getenv("NEXA_KNOWLEDGE_PACK")) {
+    const std::string wanted = env;
+    if (wanted == "none") return "";
+    std::error_code ec;
+    if (!wanted.empty() && std::filesystem::is_directory(wanted, ec)) return wanted;
+  }
   const char* kRelative = "assets/knowledge/dwelling-candidates-20260913";
   std::vector<std::filesystem::path> roots;
   for (auto base : {g_exe_dir, std::filesystem::current_path()}) {
@@ -428,10 +440,7 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
 
 // A saved understanding becomes a coarse world: every part a primitive placed by hierarchy and relationships, every
 // motion a behaviour, the cycle a timeline. Nothing here needs a model; it is the same plan the Studio builds.
-int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
-  nexa::application::NexaApplication app(nullptr);
-  nexa::application::UnderstandingResult u;
-  if (!app.load(understandingPath, u)) { say("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+int buildLoaded(nexa::application::UnderstandingResult& u, const std::string& understandingPath, const std::string& outPath) {
   // N7A.4: fill what the chosen capability needs, from the strongest evidence there is, then plan the completed
   // understanding. The candidates come from the shipped pack when one is configured; without it, whatever the model
   // itself said is still recovered.
@@ -456,6 +465,21 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
   say("construction gate (" + outcome.gate.scope + "): " + (outcome.gate.passed ? "PASSED" : "NOT PASSED"));
   for (const auto& p : outcome.gate.present) say("  present: " + p);
   for (const auto& m : outcome.gate.missing) say("  missing: " + m);
+  // the DESIGN verdict beside the EVIDENCE verdict, on every run - a refused one most of all, because that is when the
+  // difference between "nobody said it" and "the design does not work" is the thing a person needs to know
+  for (const auto& d : outcome.design.decisions) {
+    std::string alts; for (const auto& a : d.alternatives) { if (!alts.empty()) alts += ", "; alts += a; }
+    say("Design decision: " + d.decision + " - " + d.provider_id + "/" + d.provider_version + ", revision " + std::to_string(d.generation_revision)
+        + (alts.empty() ? "" : "; alternatives: " + alts));
+  }
+  if (!outcome.design.empty()) {
+    const auto& f = outcome.feasibility;
+    say(std::string("Provisional design: ") + (f.holds_under_decisions ? "holds" : "does NOT hold") + " under " + std::to_string(f.depends_on_decisions.size())
+        + " provider decision(s) and " + std::to_string(f.depends_on_assumptions.size()) + " provider assumption(s). This is not evidence-backed constructability: the evidence gate is "
+        + (outcome.gate.passed ? "passed" : "NOT passed") + ".");
+    for (const auto& x : f.satisfied_under_decisions) say("  true only under the provider's choices: " + x);
+    for (const auto& x : f.unresolved) say("  open even under the provider's choices: " + x);
+  }
   say(nexa::application::NexaApplication::statusLine(u));
   // the selection and the coverage it settles, kept beside the world (the understanding file itself is not rewritten)
   writeFile(outPath + ".selection.json", Json{{"understanding", understandingPath}, {"capability_requirements", u.capability_requirements}, {"capability_selection", u.capability_selection},
@@ -495,6 +519,38 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
   say(std::string("Construction ") + nexa::planning::ProviderSelection::name(outcome.construction.kind) + " by " + outcome.construction.provider_id
       + (outcome.construction.kind == nexa::planning::ProviderSelection::Kind::Partial ? " - " + outcome.construction.degraded_output_kind : std::string()) + ". Nothing measured.");
   return 0;
+}
+
+int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
+  nexa::application::NexaApplication app(nullptr);
+  nexa::application::UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  return buildLoaded(u, understandingPath, outPath);
+}
+
+// An ordinary sentence changes what is KNOWN, with the person recorded as its source, and the thing is planned again
+// from the changed understanding (vertical slice, 2026-09-25). Nothing is patched on a world: the world that follows,
+// when one is asked for, is whatever the amended understanding now builds - or the refusal it now earns. The amended
+// understanding is saved as its own file; the original is not rewritten.
+int cmdAmend(const std::string& understandingPath, const std::string& sentence, const std::string& outPath, const std::string& worldPath) {
+  nexa::application::NexaApplication app(nullptr);
+  nexa::application::UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  const auto a = nexa::application::amendUnderstanding(u.validated.graph, sentence);
+  if (!a.understood || !a.applied) { say((a.problem.empty() ? std::string("I could not change that") : a.problem) + "."); return 2; }
+  for (const auto& l : a.explanation) say(l);
+  say("  " + a.part_id + "." + a.measure + " = " + std::to_string(a.value_m) + " m, provenance " + a.provenance);
+  {
+    const auto before = u.validated;
+    u.validated = nexa::application::WorldPlanningService::revalidate(before);
+    if (before.assessment.degraded) u.validated.markDegraded(before.original_diagnostics, before.removed_information);
+  }
+  u.narrative.push_back("amended: " + sentence);
+  for (const auto& d : u.validated.diagnostics) say("  " + d.code + " [" + nexa::knowledge::name(d.dimension) + "]: " + d.detail);
+  if (!nexa::application::NexaApplication::save(u, outPath)) { say("Could not save to " + outPath); return 1; }
+  say("Saved the amended understanding: " + outPath);
+  if (worldPath.empty()) return 0;
+  return buildLoaded(u, outPath, worldPath);
 }
 
 // ---- N7A.3: an alias records that one word names the same kind of thing as another, WITH the source that says so.
@@ -612,6 +668,7 @@ int usage() {
   say("nexa migrate <old.json> <new.json>");
   say("nexa understand \"<sentence>\" [graph.json]");
   say("nexa build   <graph.json> <world.json>");
+  say("nexa amend   <graph.json> \"<sentence>\" <graph-out.json> [world.json]   (a sentence changes what is KNOWN, with you as its source; then planned again)");
   say("nexa pack-build wikidata <probe-dir> <pack.json> [retrieved-utc]   (N4: documents on disk -> a knowledge pack; nothing is fetched)");
   say("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
   say("nexa pack-show  <pack.json|dir> [head]                           (what a store holds and what it may let NEXA expect)");
@@ -633,6 +690,7 @@ int main(int argc, char** argv) {
   if (cmd == "migrate" && argc >= 4) return cmdMigrate(argv[2], argv[3]);
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
+  if (cmd == "amend" && argc >= 5) return cmdAmend(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
   if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
   if (cmd == "pack-show" && argc >= 3) return cmdPackShow(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "pack-alias" && argc >= 6) { std::vector<std::string> aliases; for (int i = 5; i < argc; ++i) aliases.push_back(argv[i]); return cmdPackAlias(argv[2], argv[3], argv[4], aliases); }

@@ -72,6 +72,14 @@ class SemanticPlanner final : public IPhysicalPlanner {
       SemanticRelation sr; sr.from = r.from; sr.to = r.to; sr.type = name(r.type); sr.axis = name(r.axis); sr.provenance = name(r.provenance); sr.source = r.source; sr.note = r.note; sr.claim_id = r.claim_id;
       s.relations.push_back(sr);
     }
+    // What the understanding leaves open, with candidates ranked by the knowledge layer. Carried as data so the
+    // provider can choose without reasoning: it may not include knowledge, and must not become the semantic reasoner.
+    for (const auto& q : openRelationQuestions(g)) {
+      OpenRelation o;
+      o.kind = q.kind == RelationQuestion::Kind::Hosting ? "hosting" : q.kind == RelationQuestion::Kind::LoadPath ? "load_path" : "realisation";
+      o.subject = q.subject; o.candidates = q.allowed_ids; o.required_destination = q.required_destination; o.why = q.why;
+      s.open_relations.push_back(o);
+    }
     for (const auto& b : g.behaviours) {
       if (!g.part(b.part)) continue;
       MotionRequirement m; m.part = b.part; m.driven_by = b.driven_by; m.note = b.note; m.kind = name(b.kind); m.axis = name(b.axis);
@@ -230,6 +238,11 @@ struct PlanOutcome {
   // the construction gate (N7): whether what was understood is complete for the chosen capability's scope; settles
   // physical_system_completeness (PASS/FAIL) and generation_status (GEOMETRY_BUILT only when the gate passes and a plan was built)
   nexa::planning::CompletenessGate gate;
+  // The provider's provisional design and its verdict, kept apart from the gate: the gate is EVIDENCE (what the
+  // understanding establishes), feasibility is DESIGN (what the provider chose and whether it works). Admission reads
+  // the gate; the person is shown both.
+  nexa::planning::ProvisionalDesign design;
+  nexa::planning::DesignFeasibility feasibility;
   // N7A.4: what grounded completion filled, and with what provenance; null when nothing needed filling
   Json completion = Json();
   Json toJson() const {
@@ -238,7 +251,8 @@ struct PlanOutcome {
                 {"system", system.toJson()}, {"plan_entities", plan.entities.size()}, {"provider_id", plan.provider_id}};
   }
   /** The selection alone, as the understanding file records it. */
-  Json selectionJson() const { return Json{{"construction", construction.toJson()}, {"behaviour", behaviour.toJson()}, {"gate", gate.toJson()}}; }
+  Json selectionJson() const { return Json{{"construction", construction.toJson()}, {"behaviour", behaviour.toJson()}, {"gate", gate.toJson()},
+                                           {"design", design.toJson()}, {"feasibility", feasibility.toJson()}}; }
   /** What the product may say. */
   bool built() const { return ok && gate.passed; }
   /** What a person is told about how this was decided, in order. */
@@ -331,9 +345,14 @@ class WorldPlanningService {
     if (!out.construction.usable()) { out.error_code = "CAPABILITY_UNAVAILABLE"; out.detail = out.construction.reason; return out; }
     auto provider = registry_->construction(out.construction.provider_id);
     if (!provider) { out.error_code = "PROVIDER_MISSING"; out.detail = "the registry chose " + out.construction.provider_id + " but cannot hand it over"; return out; }
+    // Three things, kept apart. The provider CHOOSES what the request left open (design, by value, written nowhere).
+    // The gate judges the EVIDENCE alone - it never sees the design. Feasibility judges the DESIGN. Construction
+    // honours the design; admission still reads the gate, so a provisional design cannot slip through as a fact.
+    out.design = provider->propose(out.system, revision);
     out.gate = provider->gate(out.system);
+    out.feasibility = provider->feasibility(out.system, out.design);
     out.assessment.of(nexa::knowledge::Dimension::PhysicalSystemCompleteness) = out.gate.passed ? nexa::knowledge::Outcome::Pass : nexa::knowledge::Outcome::Fail;
-    auto built = provider->build(out.system);
+    auto built = provider->build(out.system, out.design);
     if (!built.ok) { out.error_code = built.error_code.empty() ? "PROVIDER_FAILED" : built.error_code; out.detail = built.detail; return out; }
     out.plan = std::move(built.plan);
     // N7A.5: how far this actually got. The gate settles CONCEPT_COMPLETE; raising the plan settles GEOMETRY_GENERATED;

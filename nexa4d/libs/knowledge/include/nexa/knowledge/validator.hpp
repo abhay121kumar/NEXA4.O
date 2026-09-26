@@ -438,6 +438,23 @@ class Validator {
       if (types.count(RelationType::Above) && types.count(RelationType::Below))
         add("CONTRADICTORY_RELATION", ends.first + "|above,below|" + ends.second,
             std::string("'") + ends.first + "' is said to be both above and below '" + ends.second + "'", D::RelationshipConsistency, true);
+    // realized_by is typed: the subject is a REGION (level, space - a "where"), the object is MATTER (a structural
+    // element - a "what"). This is the generic contract, the same for a storey and a slab as for a cabin and a deck
+    // plate; cardinality is not constrained here - a wall realises the boundary of two rooms, a floor assembly may
+    // realise several storeys - and anything narrower belongs to the provider that builds it.
+    for (const auto& r : g.relationships) {
+      if (r.type != RelationType::RealizedBy || !ids.count(r.from) || !ids.count(r.to)) continue;
+      const PhysicalPart* region = g.part(r.from); const PhysicalPart* matter = g.part(r.to);
+      if (!region || !matter) continue;
+      const bool regionOk = region->role == PartRole::Level || region->role == PartRole::Space;
+      const bool matterOk = matter->role == PartRole::StructuralElement;
+      if (regionOk && matterOk) continue;
+      // one diagnostic per bad edge, naming each wrong end (an edge stated backwards is wrong at both ends and is still one fault)
+      std::string why;
+      if (!regionOk) why = "'" + region->name + "' is not a region (a level or a space), so nothing can realise it";
+      if (!matterOk) why += std::string(why.empty() ? "" : "; ") + "'" + matter->name + "' is not a structural element, so it cannot constitute a region's extent";
+      add("REALIZED_BY_ROLE", detail::relationWhere(r), "realized_by runs from a place to the thing that constitutes it: " + why, D::RelationshipConsistency, true);
+    }
     if (g.has(Pass::Relationships)) {
       // A contains B, yet B says it is mounted somewhere else entirely.
       for (const auto& r : g.relationships) {
@@ -473,8 +490,10 @@ class Validator {
     // ---- dimension_bounds: numbers, and honesty about where they came from
     for (const auto& dim : g.dimensions) {
       if (!ids.count(dim.part)) add("DIMENSION_UNKNOWN_PART", dim.part, "a size is given for '" + dim.part + "', which is not a part", D::ReferenceIntegrity, true);
-      if (dim.provenance == Provenance::UserStated || dim.provenance == Provenance::RetrievedReference)
-        add("ESTIMATE_PRESENTED_AS_FACT", dim.part, "a size of '" + dim.part + "' claims to be " + name(dim.provenance) + ", which a model cannot know", D::DimensionBounds, true);
+      // A model's number can only ever be an estimate. A size may be user_stated or retrieved only when it names who
+      // said it (the request, a person's amendment, a source) - the model's own reader never sets a source.
+      if ((dim.provenance == Provenance::UserStated || dim.provenance == Provenance::RetrievedReference) && dim.source.empty())
+        add("ESTIMATE_PRESENTED_AS_FACT", dim.part, "a size of '" + dim.part + "' claims to be " + name(dim.provenance) + " but names no source, which a model cannot know", D::DimensionBounds, true);
       if (!std::isfinite(dim.value)) add("NON_FINITE_VALUE", dim.part, "a size of '" + dim.part + "' is not a number", D::DimensionBounds, true);
       else if (dim.measure != Measure::Angle && dim.value <= 0.0) add("NEGATIVE_DIMENSION", dim.part, "the " + std::string(name(dim.measure)) + " of '" + dim.part + "' is not positive", D::DimensionBounds, true);
       else if (dim.measure == Measure::Mass && dim.si() > limits_.max_mass_kg) add("IMPLAUSIBLE_MAGNITUDE", dim.part, "'" + dim.part + "' would weigh more than a thousand tonnes", D::DimensionBounds, true);

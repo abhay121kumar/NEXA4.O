@@ -53,7 +53,8 @@ namespace voc = nexa::planning::vocabulary;
 inline bool hasWord(const SemanticPart& p, std::initializer_list<const char*> words) { return voc::hasWord(p.name + " " + p.id, words); }
 }  // namespace storey_detail
 
-inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::PhysicalSystemPlan& g, const SpatialDefaults& d = {}) {
+inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::PhysicalSystemPlan& g, const SpatialDefaults& d = {},
+                                                          const std::vector<nexa::planning::SemanticRelation>& proposed = {}) {
   using namespace storey_detail;
   using nexa::planning::ConstructionPlan;
   ConstructionPlan cp;
@@ -103,6 +104,29 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     if (h >= d.min_storey_m && h <= d.max_storey_m) L.height_m = h; else { L.height_m = d.storey_height_m; defaultHeight = true; }
     z += L.height_m;
     cp.levels.push_back(L);
+  }
+  // ---- what realises each level. Only a STATED edge counts (level --realized_by--> part): nothing is chosen here.
+  // The target must be a structural element the plan has, and one part realises at most one level. Where the edge
+  // came from travels with it in the note, because a realisation the person stated and one a design step proposed
+  // are different kinds of fact and must stay tellable apart.
+  // A stated edge first; the provider's own proposed edge only where nothing is stated. One part may realise several
+  // levels (the answer's "Floors" is one part standing for every floor slab) - it then gets one slab per level. The
+  // note says where the edge came from, so a realisation the answer stated and one this provider chose stay apart.
+  {
+    auto honour = [&](nexa::planning::Level& L, const nexa::planning::SemanticRelation& r, bool design) {
+      const auto* target = g.part(r.to);
+      if (!target || target->role != nexa::planning::SemanticRole::StructuralElement) return false;
+      L.realized_by = r.to; L.realized_by_design = design;
+      // a STATED realisation is noted here; a design one is already a DesignDecision in the provisional design and is
+      // not written again as if it were an assumption - a choice among existing parts adds no matter
+      if (!design) cp.assumptions.push_back("'" + L.name + "' is realised by '" + target->name + "' (" + r.provenance + "): the slab is that part's geometry; the level owns no solid");
+      return true;
+    };
+    for (auto& L : cp.levels) {
+      bool done = false;
+      for (const auto& r : g.relations) if (r.type == "realized_by" && r.from == L.part_id && honour(L, r, false)) { done = true; break; }
+      if (!done) for (const auto& r : proposed) if (r.type == "realized_by" && r.from == L.part_id && honour(L, r, true)) break;
+    }
   }
   if (defaultHeight) cp.assumptions.push_back("storey height " + std::to_string(d.storey_height_m).substr(0, 3) + " m where the understanding stated none");
 
@@ -266,6 +290,7 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
 
   // ---- everything else is placed inside its storey
   std::set<std::string> consumed(levelIds); for (const auto& w : wallParts) consumed.insert(w); if (!foundation.empty()) consumed.insert(foundation); if (!roof.empty()) consumed.insert(roof);
+  for (const auto& L : cp.levels) if (!L.realized_by.empty()) consumed.insert(L.realized_by);   // it IS the slab, not a loose block
   for (const auto& id : attachedIds) consumed.insert(id);
   for (const auto& o : cp.openings) consumed.insert(o.part_id.substr(0, o.part_id.find('#')));
   for (const auto& s : cp.stairs) consumed.insert(s.part_id);

@@ -151,6 +151,11 @@ inline CompletionReport complete(PhysicalGraph& g,
     // 2. a part already in the answer answers to it (the gate rejected it for another reason, so say that and stop)
     const PhysicalPart* already = nullptr;
     for (const auto& p : g.parts) if (cd::answersTo(p.name + " " + p.id, word)) { already = &p; break; }
+    // A slot for circulation is answered by ANY circulation part the answer has - a lift, a ramp, a ladder - not only
+    // by one named like the provider's default. Matching by name alone would add a default staircase beside a stated
+    // lift and let a provider default stand next to a person's contradicting words.
+    if (!already && slot.role == "circulation")
+      for (const auto& p : g.parts) if (p.role == PartRole::Circulation) { already = &p; break; }
     if (already) {
       o.filled_with = already->id; o.provenance = already->provenance; o.satisfies_gate = true;
       o.how = "'" + already->name + "' is already in the answer and answers to " + slot.need + "; the capability still reports the need unmet, so the reason is not a missing part";

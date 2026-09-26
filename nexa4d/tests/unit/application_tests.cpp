@@ -399,7 +399,10 @@ int main(int argc, char** argv) {
     const auto questions = kn::openRelationQuestions(r.validated.graph);
     bool boundedToWalls = std::any_of(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting && q.subject == "front_door" && q.allowed_ids == std::vector<std::string>{"walls"}; });
     h.check("A16_attachment_is_kept_as_stated_hosting_becomes_a_bounded_question_and_storey_order_is_still_derived",
-            r.ok && r.derived_relations == 1 && doorStillAttached && !doorRewritten && above && rels.size() == 3 && questionRaised && boundedToWalls && questions.size() == 1,
+            r.ok && r.derived_relations == 1 && doorStillAttached && !doorRewritten && above && rels.size() == 3 && questionRaised && boundedToWalls
+            // exactly one HOSTING question; the two storeys also raise realisation questions (which thing is each one's
+            // floor), which are independent of hosting and are meant to be here
+            && std::count_if(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting; }) == 1,
             r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations) + " questions=" + std::to_string(questions.size()));
     nexa::application::UnderstandingResult back; const std::string path = (std::filesystem::path(result).parent_path() / "a16-home.json").string();   // beside the result file, on D:
     h.check("A16_derived_relations_survive_save_and_load", nexa::application::NexaApplication::save(r, path) && app.load(path, back) && back.derived_relations == 1

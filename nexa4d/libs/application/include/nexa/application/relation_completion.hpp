@@ -57,7 +57,9 @@ inline Json enumOf(const std::vector<std::string>& ids, bool with_unknown) {
   return Json{{"type", "string"}, {"enum", e}};
 }
 inline std::string list(const std::vector<std::string>& ids) { std::string s; for (const auto& id : ids) { if (!s.empty()) s += ", "; s += id; } return s; }
-inline const char* kindName(RelationQuestion::Kind k) { return k == RelationQuestion::Kind::Hosting ? "hosting" : "load path"; }
+inline const char* kindName(RelationQuestion::Kind k) {
+  return k == RelationQuestion::Kind::Hosting ? "hosting" : k == RelationQuestion::Kind::LoadPath ? "load path" : "realisation";
+}
 
 }  // namespace relation_completion_detail
 
@@ -194,6 +196,11 @@ inline RelationCompletionReport completeRelations(PhysicalGraph& g, const std::f
   RelationCompletionReport report;
   const auto questions = nexa::knowledge::openRelationQuestions(g);
   for (const auto& q : questions) {
+    // Which thing constitutes a storey's floor is not asked of the model here. It is carried on the plan as a ranked
+    // question and settled by the selected provider as a recorded ProviderAssumption (or, one day, stated by the
+    // person). Sending it through this round would have composed it as a load-path question - a different question -
+    // and recorded the answer as the model's understanding. Neither is true, so it is not asked.
+    if (q.kind == RelationQuestion::Kind::Realisation) continue;
     ++report.asked;
     Json record{{"kind", relation_completion_detail::kindName(q.kind)}, {"subject", q.subject}, {"allowed", q.allowed_ids}, {"destination", q.required_destination}, {"why", q.why}, {"attempts", Json::array()}};
     std::string problem; bool settled = false;
