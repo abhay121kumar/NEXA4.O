@@ -1,0 +1,69 @@
+// nexa::models — where the local runtime and its weights are, and how it is run.
+//
+// Resolution order, first hit wins:
+//   1. environment       NEXA_LLAMA_SERVER, NEXA_MODEL_GGUF, NEXA_MODEL_PORT
+//   2. a file            nexa-model.json beside the executable  {"server": "...", "model": "..."}
+//   3. the machine's own toolchain, at the path it has lived at since NEXA-3
+//
+// Nothing here downloads anything. If the runtime or the weights are not where these say, the answer is an error a
+// person can read, and the search that found them is written into that error so it can be fixed.
+#pragma once
+
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <string>
+
+#include "nexa/foundation/log_paths.hpp"
+#include "nexa/foundation/logger.hpp"
+#include "nexa/foundation/serialization.hpp"
+
+namespace nexa::models {
+
+struct LlamaCppConfig {
+  std::filesystem::path server_exe;
+  std::filesystem::path model_gguf;
+  std::string host = "127.0.0.1";
+  int port = 8099;
+  int threads = 8;
+  int context_tokens = 4096;        // half the KV cache: these passes never approach 4k, and memory here is shared with the GPU
+  int ready_timeout_s = 240;        // the 7B takes ~30 s to load on this machine; a cold disk can triple that
+  int request_timeout_s = 900;      // a full structure pass at 3.6 tok/s can run past five minutes
+  std::filesystem::path log_dir;    // where the server's own output goes; empty means <repo>/logs/model (log_paths.hpp)
+  std::string how_resolved;         // for the error message and the diagnostic record
+
+  static LlamaCppConfig resolve(const std::filesystem::path& executable_dir = {}) {
+    LlamaCppConfig c;
+    if (const char* s = std::getenv("NEXA_LLAMA_SERVER")) { c.server_exe = s; c.how_resolved = "environment"; }
+    if (const char* m = std::getenv("NEXA_MODEL_GGUF")) { c.model_gguf = m; c.how_resolved = "environment"; }
+    if (const char* p = std::getenv("NEXA_MODEL_PORT")) { const int port = std::atoi(p); if (port > 0 && port < 65536) c.port = port; }
+
+    if ((c.server_exe.empty() || c.model_gguf.empty()) && !executable_dir.empty()) {
+      const auto file = executable_dir / "nexa-model.json";
+      std::ifstream in(file);
+      if (in) {
+        try {
+          const auto j = nexa::foundation::Json::parse(in);
+          if (c.server_exe.empty() && j.contains("server")) c.server_exe = j.at("server").get<std::string>();
+          if (c.model_gguf.empty() && j.contains("model")) c.model_gguf = j.at("model").get<std::string>();
+          if (j.contains("port")) c.port = j.at("port").get<int>();
+          if (j.contains("threads")) c.threads = j.at("threads").get<int>();
+          c.how_resolved = c.how_resolved.empty() ? file.string() : c.how_resolved + " + " + file.string();
+        } catch (...) { /* an unreadable file is the same as no file */ }
+      }
+    }
+
+    // The runtime and weights this machine already had before NEXA-4 existed. Machine-specific, and named as such.
+    if (c.server_exe.empty()) { c.server_exe = R"(D:\personal project\NEXA-3\.toolchain\llama.cpp\llama-server.exe)"; c.how_resolved += (c.how_resolved.empty() ? "" : " + ") + std::string("NEXA-3 toolchain default"); }
+    if (c.model_gguf.empty()) { c.model_gguf = R"(D:\personal project\NEXA-3\.toolchain\models\qwen2.5-7b-instruct-q4_k_m.gguf)"; }
+    // owner rule 2026-09-27: every log under one folder; the executable's folder is the hint that finds the repository
+    // named here, created by the process that starts the runtime: naming must not make folders, or an editor run
+    // whose executable lives on another drive leaves an empty logs\model there before the real path is chosen
+    if (c.log_dir.empty()) c.log_dir = nexa::foundation::logRoot(executable_dir) / "model";
+    return c;
+  }
+
+  std::string baseUrl() const { return "http://" + host + ":" + std::to_string(port); }
+};
+
+}  // namespace nexa::models

@@ -1,0 +1,1747 @@
+#include "NexaStudioPanel.h"
+#include "NexaLog.h"
+
+#include "Brushes/SlateColorBrush.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Framework/Application/SlateApplication.h"
+#include "NexaCameraPawn.h"
+#include "NexaEntityActor.h"
+#include "NexaIcon.h"
+#include "NexaProjectionSubsystem.h"
+#include "NexaRenderModel.h"
+#include "nexa/application/nexa_application.hpp"
+#include "Styling/CoreStyle.h"
+#include "Styling/SlateTypes.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Input/SSlider.h"
+#include "Widgets/Images/SImage.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SSpacer.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+#include "Widgets/Views/STableRow.h"
+
+// ---------------------------------------------------------------------------------------------------------------
+// The look
+//
+// One dark, cool palette. The created world is the only bright thing on the screen; every surface here is a dark
+// translucent pane with a hairline edge, so the interface reads as glass laid over the world rather than as panels
+// competing with it. Colour carries meaning and nothing else: blue is what you can do, green is what is alive or
+// done, red-orange is a refusal, and three weights of grey say how much a piece of text matters.
+// ---------------------------------------------------------------------------------------------------------------
+namespace NexaLook
+{
+	// The room is white, so the interface is light: dark text on pale glass. This palette was dark until the owner
+	// asked for a white background, and a dark palette over a white room is unreadable - pale text on pale ground.
+	// Surfaces are still glass rather than solid cards; only which side of the contrast they sit on has changed.
+	static const FLinearColor Glass       (1.000f, 1.000f, 1.000f, 0.78f);   // floating cards
+	static const FLinearColor GlassDeep   (1.000f, 1.000f, 1.000f, 0.88f);   // the command bar, which must stay legible
+	static const FLinearColor Sunken      (0.000f, 0.000f, 0.000f, 0.045f);  // wells inside a card
+	static const FLinearColor Raised      (0.000f, 0.000f, 0.000f, 0.055f);  // a hovered surface
+	static const FLinearColor Edge        (0.000f, 0.000f, 0.000f, 0.100f);  // a hairline, not a border
+	static const FLinearColor EdgeLit     (0.000f, 0.000f, 0.000f, 0.180f);
+	static const FLinearColor Clear       (0.000f, 0.000f, 0.000f, 0.000f);
+
+	// Blue is the accent, so it is spent in three places only: the thing you are pointing with, the thing you press
+	// to send, and the small mark on whatever is currently selected. Everywhere else is grey.
+	static const FLinearColor Accent      (0.114f, 0.400f, 0.906f, 1.000f);
+	static const FLinearColor AccentWash  (0.114f, 0.400f, 0.906f, 0.120f);
+	static const FLinearColor AccentEdge  (0.114f, 0.400f, 0.906f, 0.420f);
+	static const FLinearColor AliveGreen  (0.086f, 0.596f, 0.318f, 1.000f);  // live, and finished steps
+	static const FLinearColor Refusal     (0.784f, 0.239f, 0.153f, 1.000f);
+
+	static const FLinearColor Bright      (0.078f, 0.098f, 0.129f, 1.000f);  // headings and answers
+	static const FLinearColor Plain       (0.286f, 0.325f, 0.380f, 1.000f);  // ordinary text
+	static const FLinearColor Quiet       (0.404f, 0.443f, 0.502f, 1.000f);  // labels and things not yet reached
+
+	/**
+	 * A rounded, optionally outlined brush, kept for the life of the application.
+	 *
+	 * Owning these means the interface never depends on a style asset that a packaged build might not carry, and
+	 * the cache means a card rebuilt on every refresh does not allocate a brush each time.
+	 */
+	static const FSlateBrush* Round(const FLinearColor& Fill, float Radius, const FLinearColor& Outline = Clear, float Width = 0.f)
+	{
+		struct FKept { FLinearColor Fill, Outline; float Radius, Width; TUniquePtr<FSlateRoundedBoxBrush> Brush; };
+		static TArray<TUniquePtr<FKept>> Cache;
+		for (const TUniquePtr<FKept>& K : Cache)
+		{
+			if (K->Fill.Equals(Fill) && K->Outline.Equals(Outline) && K->Radius == Radius && K->Width == Width)
+				return K->Brush.Get();
+		}
+		TUniquePtr<FKept> K = MakeUnique<FKept>();
+		K->Fill = Fill; K->Outline = Outline; K->Radius = Radius; K->Width = Width;
+		K->Brush = MakeUnique<FSlateRoundedBoxBrush>(Fill, Radius, Outline, Width);
+		const FSlateBrush* Out = K->Brush.Get();
+		Cache.Add(MoveTemp(K));
+		return Out;
+	}
+
+	/**
+	 * Lists on glass. Slate's core list style paints a dark recessed well behind every list - right for the editor,
+	 * wrong inside a white card, where it read as a black box. These keep the core style's behaviour and remove its
+	 * paint: the list shows the card through it, and a row is only text until it is selected.
+	 */
+	static const FTableViewStyle* ListStyle()
+	{
+		static FTableViewStyle Style = FTableViewStyle(FCoreStyle::Get().GetWidgetStyle<FTableViewStyle>("ListView"))
+			.SetBackgroundBrush(FSlateNoResource());
+		return &Style;
+	}
+	static const FTableRowStyle* RowStyle()
+	{
+		static FTableRowStyle Style = FTableRowStyle(FCoreStyle::Get().GetWidgetStyle<FTableRowStyle>("TableView.Row"))
+			.SetEvenRowBackgroundBrush(FSlateNoResource()).SetOddRowBackgroundBrush(FSlateNoResource())
+			.SetEvenRowBackgroundHoveredBrush(FSlateNoResource()).SetOddRowBackgroundHoveredBrush(FSlateNoResource())
+			.SetActiveBrush(FSlateNoResource()).SetActiveHoveredBrush(FSlateNoResource())
+			.SetInactiveBrush(FSlateNoResource()).SetInactiveHoveredBrush(FSlateNoResource())
+			.SetSelectorFocusedBrush(FSlateNoResource())
+			.SetTextColor(FSlateColor(Plain)).SetSelectedTextColor(FSlateColor(Accent));
+		return &Style;
+	}
+
+	/** Text. Sizes are absolute here: this is a desktop application read at arm's length, not a developer overlay. */
+	static FSlateFontInfo Font(int32 Size, bool bBold = false)
+	{
+		return FCoreStyle::GetDefaultFontStyle(bBold ? "Bold" : "Regular", Size);
+	}
+
+	/** A button that is a rounded surface: quiet at rest, a shade lighter under the pointer, no border shouting. */
+	static const FButtonStyle* Button(const FLinearColor& Fill, const FLinearColor& Hover, float Radius,
+	                                  const FLinearColor& Outline = Clear, float Width = 0.f)
+	{
+		struct FKept { FLinearColor Fill, Hover, Outline; float Radius, Width; TUniquePtr<FButtonStyle> Style; };
+		static TArray<TUniquePtr<FKept>> Cache;
+		for (const TUniquePtr<FKept>& K : Cache)
+		{
+			if (K->Fill.Equals(Fill) && K->Hover.Equals(Hover) && K->Outline.Equals(Outline)
+			    && K->Radius == Radius && K->Width == Width) return K->Style.Get();
+		}
+		FLinearColor Down = Hover; Down.A = FMath::Min(1.f, Down.A * 1.6f + 0.05f);
+		TUniquePtr<FKept> K = MakeUnique<FKept>();
+		K->Fill = Fill; K->Hover = Hover; K->Outline = Outline; K->Radius = Radius; K->Width = Width;
+		K->Style = MakeUnique<FButtonStyle>();
+		K->Style->SetNormal(*Round(Fill, Radius, Outline, Width))
+		        .SetHovered(*Round(Hover, Radius, Outline, Width))
+		        .SetPressed(*Round(Down, Radius, Outline, Width))
+		        .SetDisabled(*Round(Fill, Radius, Outline, Width))
+		        .SetNormalPadding(FMargin(0))
+		        .SetPressedPadding(FMargin(0));
+		const FButtonStyle* Out = K->Style.Get();
+		Cache.Add(MoveTemp(K));
+		return Out;
+	}
+
+	/** A text box with no chrome of its own: it lives inside a surface that has already been drawn. */
+	static const FEditableTextBoxStyle* TextBox(int32 Size)
+	{
+		struct FKept { int32 Size; TUniquePtr<FEditableTextBoxStyle> Style; };
+		static TArray<TUniquePtr<FKept>> Cache;
+		for (const TUniquePtr<FKept>& K : Cache) if (K->Size == Size) return K->Style.Get();
+		TUniquePtr<FKept> K = MakeUnique<FKept>();
+		K->Size = Size;
+		K->Style = MakeUnique<FEditableTextBoxStyle>();
+		K->Style->SetBackgroundImageNormal(*Round(Clear, 0.f))
+		        .SetBackgroundImageHovered(*Round(Clear, 0.f))
+		        .SetBackgroundImageFocused(*Round(Clear, 0.f))
+		        .SetBackgroundImageReadOnly(*Round(Clear, 0.f))
+		        .SetFont(Font(Size))
+		        .SetForegroundColor(Bright)
+		        .SetFocusedForegroundColor(Bright)
+		        .SetPadding(FMargin(0, 2));
+		const FEditableTextBoxStyle* Out = K->Style.Get();
+		Cache.Add(MoveTemp(K));
+		return Out;
+	}
+
+	/** A hairline rule. */
+	static TSharedRef<SWidget> Rule(float Above = 12.f, float Below = 12.f)
+	{
+		return SNew(SBox).HeightOverride(1.f).Padding(FMargin(0, Above, 0, Below))
+			[ SNew(SImage).Image(Round(Edge, 0.f)) ];
+	}
+
+	/**
+	 * A kind, said the way a person would say it.
+	 *
+	 * Categories are dotted machine paths - furniture.part.foot_ring, machine.part - and listing them raw told a
+	 * person who asked for a stool that it was made of "14 x Machine.part" and "1 x Furniture.part.seat". The last
+	 * segment is the useful word, except when that word is just "part", where the one before it carries the meaning.
+	 */
+	static FString PlainKind(const FString& Category)
+	{
+		TArray<FString> Segments;
+		Category.ParseIntoArray(Segments, TEXT("."), true);
+		if (Segments.Num() == 0) return Category;
+		FString Word = Segments.Last();
+		if (Word.Equals(TEXT("part"), ESearchCase::IgnoreCase) && Segments.Num() > 1)
+			Word = Segments[Segments.Num() - 2] + TEXT(" part");
+		Word = Word.Replace(TEXT("_"), TEXT(" ")).TrimStartAndEnd();
+		if (!Word.IsEmpty()) Word[0] = FChar::ToUpper(Word[0]);
+		return Word;
+	}
+
+	/** A word a person can read, from an identifier a machine wrote: connecting_rod_1 becomes "Connecting rod 1". */
+	static FString Human(const FString& Raw)
+	{
+		FString Out = Raw.Replace(TEXT("_"), TEXT(" ")).Replace(TEXT("-"), TEXT(" ")).TrimStartAndEnd();
+		if (Out.IsEmpty()) return Out;
+		Out[0] = FChar::ToUpper(Out[0]);
+		return Out;
+	}
+}
+
+using namespace NexaLook;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Composition
+//
+// Everything floats over the world in one overlay, pinned to an edge and given generous room. Nothing is docked,
+// nothing fills the middle, and the two big cards appear only when they have something to say.
+// ---------------------------------------------------------------------------------------------------------------
+void SNexaStudioPanel::Construct(const FArguments& InArgs)
+{
+	CardArrival = FCurveSequence(0.f, 0.22f, ECurveEaseFunction::CubicOut);
+	Subsystem = InArgs._Subsystem;
+	Camera = InArgs._Camera;
+	RefreshDetails();
+
+	// The panel covers the whole viewport, and a widget that covers the whole viewport at the default visibility is
+	// hit-testable across all of it: Slate then owns every press, and a drag over the empty middle never reaches the
+	// camera. SelfHitTestInvisible makes this overlay a pane of glass - its children still take input, the space
+	// between them does not - which is what lets a person grab the world itself and turn it.
+	ChildSlot
+	[
+		SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+
+		// The world, underneath everything. Slate offers an event to the topmost widget first, so every control
+		// above takes its own input and only what nobody wanted reaches the world. This is what makes the middle of
+		// the screen something a person can grab and turn.
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+		[
+			SNew(SNexaWorldSurface)
+				.Camera(InArgs._Camera)
+				.Tool_Lambda([this]() { return Tool; })
+				.OnPick(InArgs._OnPick)
+		]
+
+		// who this is, and the window
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top)
+		[ BuildTopBar() ]
+
+		// The left column: what NEXA is doing (the steps, while the model works) ABOVE what it has worked out so far
+		// (the concept card, filling in as passes land). One column, stacked, so neither card can ever hide the other.
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
+		[
+			// the steps card at its own height, the concept card in whatever is left, its lists scrolling inside it;
+			// no outer scrolling, so the column can never be pushed out of view
+			SNew(SVerticalBox)
+			// at most 440 px for the steps (they scroll inside if the window is short), so the concept card below always
+			// keeps room for its title and rows instead of being clipped to a sliver (owner's screenshot, 2026-09-27)
+			+ SVerticalBox::Slot().AutoHeight().MaxHeight(440.f).Padding(0, 0, 0, 10)
+			[ SNew(SBox).WidthOverride(340).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ SNew(SScrollBox) + SScrollBox::Slot() [ BuildCreationCard() ] ] ]
+			+ SVerticalBox::Slot().FillHeight(1.f)
+			[ SNew(SBox).WidthOverride(340).Clipping(EWidgetClipping::ClipToBounds).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
+		]
+
+		// the parts of the thing, opened from the object card and closed again
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
+		[ SNew(SBox).WidthOverride(300).Visibility(this, &SNexaStudioPanel::DrawerVisibility) [ BuildPartsDrawer() ] ]
+
+		// what the person has selected
+		// The card is given a region rather than a position, and scrolls inside it. On a short window it stops
+		// above the command bar instead of sliding underneath it.
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Fill).Padding(0, 70, 104, 166)
+		[
+			// It fades up and settles the last few pixels into place, driven from Tick. A card that blinks into
+			// existence is the difference between an application reacting and a thing arriving.
+			SAssignNew(ObjectCardBox, SBox).WidthOverride(304).Visibility(this, &SNexaStudioPanel::ObjectVisibility)
+			[
+				// The scroll box fills the region, so the card is bounded by it; an auto-height slot would let the
+				// card take its full desired height and slide under the command bar again.
+				SNew(SScrollBox)
+				+ SScrollBox::Slot() [ BuildObjectCard() ]
+			]
+		]
+
+		// what the person is pointing with
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 84, 16, 0)
+		[ BuildToolRail() ]
+
+		// the answer to the last thing said
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 162)
+		[
+			// What NEXA said back. It is a remark, not an alert: narrow, quiet, and it goes away when clicked or
+			// when the next thing is said. A wide bar of text across the middle of the world is not a conversation.
+			SNew(SBox).MinDesiredWidth(440.f).MaxDesiredWidth(620.f).Visibility(this, &SNexaStudioPanel::ReplyVisibility)   // a reply is a line of text, never a narrow column
+			[
+				SNew(SButton).ButtonStyle(Button(GlassDeep, Raised, 12.f, Edge, 1.f)).ContentPadding(FMargin(16, 9))
+					.ToolTipText(FText::FromString(TEXT("Dismiss.")))
+					.OnClicked_Lambda([this]() { Reply.Empty(); return FReply::Handled(); })
+				[
+					SNew(STextBlock).Text(this, &SNexaStudioPanel::ReplyLabel).Font(Font(11))
+						.ColorAndOpacity(this, &SNexaStudioPanel::ReplyColour).AutoWrapText(true)
+						.LineHeightPercentage(1.28f)
+				]
+			]
+		]
+
+		// the one box you talk to
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 88)
+		[ BuildCommandBar() ]
+
+		// time
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(26, 0, 0, 36)
+		[ BuildTimeline() ]
+
+		// how the world is being looked at
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0, 0, 26, 36)
+		[ BuildModeButtons() ]
+
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom)
+		[ BuildFooter() ]
+	];
+
+	RefreshHierarchy(); RefreshInventory(); RefreshHistory();
+}
+
+// The size the interface is actually laid out in, reported once. If this is larger than the window, everything
+// pinned right or bottom is drawn off the screen, which is exactly what it looks like.
+void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
+{
+	SCompoundWidget::Tick(AllottedGeometry, InCurrentTime, InDeltaTime);
+	// The card arrives when a selection appears and resets when it goes, so the next one arrives too.
+	const uint64 SelectedNow = Subsystem.IsValid() ? Subsystem->SelectedEntity() : 0;
+	if (SelectedNow != LastSelected)
+	{
+		LastSelected = SelectedNow;
+		if (SelectedNow != 0) CardArrival.Play(SharedThis(this));
+		else CardArrival.JumpToStart();
+	}
+	if (ObjectCardBox.IsValid())
+	{
+		const float T = CardArrival.GetLerp();
+		ObjectCardBox->SetRenderOpacity(SelectedNow != 0 ? T : 0.f);
+		ObjectCardBox->SetRenderTransform(FSlateRenderTransform(FVector2D(FMath::Lerp(16.f, 0.f, T), 0.f)));
+	}
+
+	if (Subsystem.IsValid())
+	{
+		// the run finished: say so in words, and leave the steps up, all ticked, until the person says something new
+		const bool U = Subsystem->IsUnderstanding();
+		// the stopwatch: when a run starts, when each step starts, and when the model last said anything
+		NowSeconds = InCurrentTime;
+		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime; }
+		if (U)
+		{
+			const int32 Now = CurrentStepIndex();
+			if (Now != StepTimed)
+			{
+				if (StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed)) StepSeconds[StepTimed] = InCurrentTime - StepStartedAt;
+				StepTimed = Now; StepStartedAt = InCurrentTime;
+			}
+			const FString Note = Subsystem->UnderstandingProgress();
+			if (Note != LastNoteSeen) { LastNoteSeen = Note; LastNoteChangeAt = InCurrentTime; }
+		}
+		else if (bWasUnderstanding && StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed)) { StepSeconds[StepTimed] = InCurrentTime - StepStartedAt; }
+		// The reply was only ever set on this one transition - a live run finishing - so a loaded or rebuilt
+		// understanding never produced one and the refusal went to the log alone. The block on the card reads the
+		// refusal directly and does not depend on this. Here, only the colour is corrected: a refusal was being
+		// painted as an ordinary reply because the flag was hard-coded false.
+		if (bWasUnderstanding && !U && Subsystem->HasUnderstanding())
+		{
+			bStepsDone = true;
+			Reply = Subsystem->BuildAcknowledgement();
+			bReplyIsARefusal = !Subsystem->RefusalText().IsEmpty();
+		}
+		bWasUnderstanding = U;
+	}
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
+	{
+		const int32 Parts = static_cast<int32>(Subsystem->GetUnderstanding()->validated.graph.parts.size());
+		if (Parts != ConceptShownForParts) { ConceptShownForParts = Parts; RefreshConcept(); }
+		// the rows carry each part's built size, which only exists once the geometry stage has run: refresh once more
+		// when the building settles (the first refresh read the 1 m stand-ins and showed "x 1 m, y 1 m, z 1 m")
+		const bool Busy = Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork();
+		if (Busy) bConceptRefreshWhenIdle = true;
+		else if (bConceptRefreshWhenIdle) { bConceptRefreshWhenIdle = false; RefreshConcept(); }
+	}
+	else if (ConceptShownForParts != -1) { ConceptShownForParts = -1; RefreshConcept(); }
+
+	if (bReportedSize) return;
+	const FVector2D Size = AllottedGeometry.GetLocalSize();
+	if (Size.X < 1.f) return;
+	bReportedSize = true;
+	NEXA_UE_LOG(Display, TEXT("NexaPanel: laid out in %.0fx%.0f, scale %.2f"),
+		Size.X, Size.Y, AllottedGeometry.Scale);
+}
+
+// ---- the top bar -----------------------------------------------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::BuildTopBar()
+{
+	// A strip of labels. Only the chip inside it is a surface; the rest must not swallow a drag.
+	return SNew(SBox).HeightOverride(58.f).Visibility(EVisibility::SelfHitTestInvisible)
+	[
+		SNew(SHorizontalBox)
+
+		// the name. Roboto has no letter-spacing control, so the tracking the mark wants is set by hand.
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("N E X A"))).Font(Font(17, true)).ColorAndOpacity(Bright) ]
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(18, 1, 0, 0)
+		[
+			SNew(STextBlock).Text(FText::FromString(TEXT("Create. Explore. Change. See it live.")))
+				.Font(Font(11)).ColorAndOpacity(Quiet)
+		]
+
+		+ SHorizontalBox::Slot().FillWidth(1.f) [ SNew(SSpacer) ]
+
+		// live, and which world is loaded. The window's own title bar carries minimise, maximise and close, so this
+		// row does not draw a second set of them.
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 24, 0)
+		[
+			SNew(SBorder).BorderImage(Round(Glass, 15.f, Edge, 1.f)).Padding(FMargin(14, 6))
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(SNexaIcon).Icon(ENexaIcon::Live).Size(11.f).Thickness(2.2f).Colour(AliveGreen) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(7, 0, 0, 0)
+				[ SNew(STextBlock).Text(this, &SNexaStudioPanel::LiveLabel).Font(Font(11)).ColorAndOpacity(Bright) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(13, 0, 13, 0)
+				[ SNew(SBox).WidthOverride(1.f).HeightOverride(14.f) [ SNew(SImage).Image(Round(EdgeLit, 0.f)) ] ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(STextBlock).Text(this, &SNexaStudioPanel::WorldLabel).Font(Font(11)).ColorAndOpacity(Plain) ]
+			]
+		]
+
+	];
+}
+
+
+// ---- what NEXA is doing ------------------------------------------------------------------------------------------
+//
+// Seven plain-language steps stand in front of the nine real synthesis stages. Nothing is invented and nothing is
+// hidden: several real stages are simply grouped under one step a person can read.
+TSharedRef<SWidget> SNexaStudioPanel::BuildCreationCard()
+{
+	return Surface(
+		SNew(SVerticalBox)
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ SNew(SNexaIcon).Icon(ENexaIcon::Ring).Size(20.f).Thickness(2.0f).Colour(Accent) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12, 0, 0, 0)
+			[
+				SNew(STextBlock).Text(this, &SNexaStudioPanel::CreationTitle).Font(Font(14, true))
+					.ColorAndOpacity(Bright).AutoWrapText(true)
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Naming the thing and its systems")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Listing the parts")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("How the parts nest")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("How the parts connect")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Sizes, materials and roles")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Motion, if it operates")) ]
+		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Built as a coarse world")) ]
+
+		+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::WorkingLine).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+	);
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::StepRow(ENexaStep Step, const FString& Label)
+{
+	const int32 Index = static_cast<int32>(Step);
+
+	auto Mark = [this, Index]() -> ENexaIcon
+	{
+		const int32 Now = CurrentStepIndex();
+		if (Now < 0 || Index < Now) return ENexaIcon::Check;
+		return Index == Now ? ENexaIcon::Current : ENexaIcon::Ring;
+	};
+	auto MarkColour = [this, Index]() -> FSlateColor
+	{
+		const int32 Now = CurrentStepIndex();
+		if (Now < 0 || Index < Now) return FSlateColor(AliveGreen);
+		return Index == Now ? FSlateColor(Accent) : FSlateColor(Quiet);
+	};
+	auto TextColour = [this, Index]() -> FSlateColor
+	{
+		const int32 Now = CurrentStepIndex();
+		return (Now < 0 || Index <= Now) ? FSlateColor(Plain) : FSlateColor(Quiet);
+	};
+	// A finished step is a green disc with a check inside it; the disc is the ring drawn heavily.
+	auto Disc = [Mark]() { return Mark() == ENexaIcon::Check ? ENexaIcon::Ring : ENexaIcon::None; };
+
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(2, 6, 0, 6)
+		[
+			SNew(SBox).WidthOverride(18.f).HeightOverride(18.f)
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot()
+				[ SNew(SNexaIcon).Icon_Lambda(Disc).Size(17.f).Thickness(1.7f).Colour(AliveGreen) ]
+				+ SOverlay::Slot()
+				[
+					SNew(SNexaIcon).Icon_Lambda([Mark]() { return Mark() == ENexaIcon::Check ? ENexaIcon::None : Mark(); })
+						.Size(17.f).Thickness(1.7f).Colour_Lambda(MarkColour)
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(SNexaIcon).Icon_Lambda([Mark]() { return Mark() == ENexaIcon::Check ? ENexaIcon::Check : ENexaIcon::None; })
+						.Size(11.f).Thickness(1.9f).Colour(AliveGreen)
+				]
+			]
+		]
+		+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12, 6, 0, 6)
+		[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(12)).ColorAndOpacity_Lambda(TextColour).AutoWrapText(true) ]
+		// the stopwatch: seconds so far against what this step usually takes here; a finished step keeps its time
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8, 6, 4, 6)
+		[ SNew(STextBlock).Text_Lambda([this, Index]() { return StepTimeLabel(Index); }).Font(Font(10)).ColorAndOpacity(Quiet) ];
+}
+
+// ---- what the person has selected ---------------------------------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::BuildObjectCard()
+{
+	return Surface(
+		SNew(SVerticalBox)
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(38.f).HeightOverride(38.f)
+				[
+					SNew(SBorder).BorderImage(Round(AccentWash, 10.f, AccentEdge, 1.f))
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(ENexaIcon::Cube).Size(18.f).Thickness(1.5f).Colour(Accent) ]
+				]
+			]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(14, 0, 0, 0)
+			[
+				SNew(STextBlock).Text(this, &SNexaStudioPanel::SelectedName).Font(Font(17, true))
+					.ColorAndOpacity(Bright).AutoWrapText(true)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top)
+			[
+				SNew(SBox).WidthOverride(30.f).HeightOverride(26.f)
+				[
+					SNew(SButton).ButtonStyle(Button(Clear, Raised, 7.f)).ContentPadding(FMargin(0))
+						.ToolTipText(FText::FromString(TEXT("The engineering detail behind this, when you want it.")))
+						.OnClicked_Lambda([this]() { bTechnical = !bTechnical; RefreshDetails(); return FReply::Handled(); })
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(ENexaIcon::Dots).Size(15.f).Thickness(1.5f).Colour(Quiet) ]
+				]
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 11, 0, 0)
+		[
+			SNew(STextBlock).Text(this, &SNexaStudioPanel::SelectedSentence).Font(Font(12))
+				.ColorAndOpacity(Plain).AutoWrapText(true).LineHeightPercentage(1.25f)
+		]
+
+		+ SVerticalBox::Slot().AutoHeight() [ Rule(12.f, 2.f) ]
+
+		+ SVerticalBox::Slot().AutoHeight() [ FactRow(0) ]
+		+ SVerticalBox::Slot().AutoHeight() [ FactRow(1) ]
+		+ SVerticalBox::Slot().AutoHeight() [ FactRow(2) ]
+		+ SVerticalBox::Slot().AutoHeight() [ FactRow(3) ]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 0)
+		[ CardAction(TEXT("play"),  TEXT("Show how it works"), [this] { ShowHowItWorks(); }) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[ CardAction(TEXT("parts"), TEXT("Explore parts"),     [this] { ExploreParts(); }) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[ CardAction(TEXT("grow"),  TEXT("Make it bigger"),    [this] { AskToChange(TEXT("make it bigger")); }) ]
+
+		// the engineering detail, only when it has been asked for
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SVerticalBox).Visibility(this, &SNexaStudioPanel::TechnicalVisibility)
+			+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SBox).MaxDesiredHeight(92.f)
+				[
+					SNew(SScrollBox)
+					+ SScrollBox::Slot()
+					[ SAssignNew(Details, STextBlock).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+				]
+			]
+		]
+	);
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::FactRow(int32 Which)
+{
+	auto Shown = [this, Which]() { return Facts[Which].IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; };
+	return SNew(SHorizontalBox).Visibility_Lambda(Shown)
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 5, 0, 0)
+		[
+			SNew(SBox).WidthOverride(84.f)
+			[
+				SNew(STextBlock).Text_Lambda([this, Which]() { return FText::FromString(FactKeys[Which]); })
+					.Font(Font(11)).ColorAndOpacity(Quiet)
+			]
+		]
+		+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Top).Padding(8, 5, 0, 0)
+		[
+			SNew(STextBlock).Text_Lambda([this, Which]() { return FText::FromString(Facts[Which]); })
+				.Font(Font(11)).ColorAndOpacity(Bright).AutoWrapText(true)
+		];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::CardAction(const FString& Glyph, const FString& Label, TFunction<void()> Fn)
+{
+	const ENexaIcon Icon = Glyph == TEXT("play") ? ENexaIcon::Play
+	                     : Glyph == TEXT("parts") ? ENexaIcon::Parts : ENexaIcon::Grow;
+	return SNew(SBox).HeightOverride(37.f)
+	[
+		SNew(SButton).ButtonStyle(Button(Sunken, Raised, 10.f, Edge, 1.f)).ContentPadding(FMargin(13, 0))
+			.OnClicked_Lambda([Fn]() { Fn(); return FReply::Handled(); })
+			.HAlign(HAlign_Fill).VAlign(VAlign_Center)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ SNew(SNexaIcon).Icon(Icon).Size(16.f).Thickness(1.5f).Colour(Plain) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(13, 0, 0, 0)
+			[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(12)).ColorAndOpacity(Bright) ]
+		]
+	];
+}
+
+// ---- the tool rail --------------------------------------------------------------------------------------------
+//
+// Measure has no capability behind it anywhere in the system. It is shown, and shown unavailable: the alternative
+// is a control that looks alive and does nothing, which is worse than an honest absence.
+TSharedRef<SWidget> SNexaStudioPanel::BuildToolRail()
+{
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Select,    TEXT("cursor"),    TEXT("Select"),  true) ]
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Pan,       TEXT("hand"),      TEXT("Pan"),     true) ]
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Orbit,     TEXT("orbit"),     TEXT("Orbit"),   true) ]
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Zoom,      TEXT("magnifier"), TEXT("Zoom"),    true) ]
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Measure,   TEXT("ruler"),     TEXT("Measure"), false) ];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::ToolButton(ENexaTool Which, const FString& Glyph, const FString& Label, bool bAvailable)
+{
+	const ENexaIcon Icon = Glyph == TEXT("cursor") ? ENexaIcon::Cursor
+	                     : Glyph == TEXT("hand")   ? ENexaIcon::Hand
+	                     : Glyph == TEXT("orbit")  ? ENexaIcon::Orbit
+	                     : Glyph == TEXT("magnifier") ? ENexaIcon::Magnifier : ENexaIcon::Ruler;
+
+	auto Chosen  = [this, Which]() { return Tool == Which; };
+	auto Ink     = [this, Which, bAvailable]() -> FSlateColor
+	{
+		if (!bAvailable) return FSlateColor(FLinearColor(Quiet.R, Quiet.G, Quiet.B, 0.45f));
+		return Tool == Which ? FSlateColor(Accent) : FSlateColor(Plain);
+	};
+	auto Word    = [this, Which, bAvailable]() -> FSlateColor
+	{
+		if (!bAvailable) return FSlateColor(FLinearColor(Quiet.R, Quiet.G, Quiet.B, 0.45f));
+		return Tool == Which ? FSlateColor(Bright) : FSlateColor(Quiet);
+	};
+	auto Ground  = [this, Which, bAvailable]() -> const FSlateBrush*
+	{
+		if (Tool == Which && bAvailable) return Round(AccentWash, 23.f, AccentEdge, 1.1f);
+		return Round(Glass, 23.f, Edge, 1.f);
+	};
+
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 5)
+		[
+			SNew(SBox).WidthOverride(46.f).HeightOverride(46.f)
+			[
+				SNew(SButton).ButtonStyle(Button(Clear, Clear, 23.f)).ContentPadding(FMargin(0))
+					.IsEnabled(bAvailable)
+					.ToolTipText(FText::FromString(bAvailable
+						? FString::Printf(TEXT("%s the world."), *Label)
+						: TEXT("Measuring is not built yet. Nothing in NEXA can measure a part, so this stays off.")))
+					.OnClicked_Lambda([this, Which]() { ChooseTool(Which); return FReply::Handled(); })
+					.HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+				[
+					SNew(SBorder).BorderImage_Lambda(Ground).HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(Icon).Size(19.f).Thickness(1.5f).Colour_Lambda(Ink) ]
+				]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 16)
+		[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(10)).ColorAndOpacity_Lambda(Word) ];
+}
+
+// ---- the box you talk to ------------------------------------------------------------------------------------
+//
+// This is the primary interaction in the product, so it is the widest single thing on the screen and sits where the
+// eye lands after the world itself. One surface for creating and for changing: NEXA does not have two modes.
+//
+// The microphone and the picture button are drawn because the composition needs them and shown unavailable because
+// nothing behind them exists: NEXA has no speech input and no image input. A control that looks alive and does
+// nothing is worse than one that says plainly it is not ready.
+TSharedRef<SWidget> SNexaStudioPanel::BuildCommandBar()
+{
+	// Wide, because this is the primary interaction, but never so wide that it crowds the cards either side of it.
+	auto Width = [this]() { return FMath::Clamp(GetCachedGeometry().GetLocalSize().X * 0.46f, 380.f, 720.f); };
+	return SNew(SBox).WidthOverride_Lambda(Width).HeightOverride(62.f)
+	[
+		SNew(SBorder).BorderImage(Round(GlassDeep, 31.f, Edge, 1.f)).Padding(FMargin(9, 0))
+		[
+			SNew(SHorizontalBox)
+
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(44.f).HeightOverride(44.f)
+				[
+					SNew(SButton).ButtonStyle(Button(AccentWash, AccentWash, 22.f, AccentEdge, 1.f))
+						.ContentPadding(FMargin(0)).IsEnabled(false)
+						.ToolTipText(FText::FromString(TEXT("Speaking to NEXA is not built yet. Type instead.")))
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(ENexaIcon::Mic).Size(19.f).Thickness(1.5f).Colour(Accent) ]
+				]
+			]
+
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(18, 0, 12, 0)
+			[
+				SAssignNew(InstructionBox, SEditableTextBox)
+					.Style(TextBox(13))
+					.HintText(FText::FromString(TEXT("What would you like to create or change?")))
+					.ClearKeyboardFocusOnCommit(false)
+					.OnTextCommitted(this, &SNexaStudioPanel::OnInstruction)
+			]
+
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)
+			[
+				SNew(SBox).WidthOverride(34.f).HeightOverride(34.f)
+				[
+					SNew(SButton).ButtonStyle(Button(Clear, Raised, 17.f)).ContentPadding(FMargin(0)).IsEnabled(false)
+						.ToolTipText(FText::FromString(TEXT("Showing NEXA a picture is not built yet.")))
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(ENexaIcon::Picture).Size(18.f).Thickness(1.4f).Colour(Quiet) ]
+				]
+			]
+
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(44.f).HeightOverride(44.f)
+				[
+					SNew(SButton).ButtonStyle(Button(Accent, FLinearColor(0.28f, 0.55f, 1.0f, 1.f), 22.f))
+						.ContentPadding(FMargin(0))
+						.ToolTipText(FText::FromString(TEXT("Send. Enter does the same.")))
+						.OnClicked_Lambda([this]() { Submit(); return FReply::Handled(); })
+						.HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[ SNew(SNexaIcon).Icon(ENexaIcon::Send).Size(19.f).Thickness(1.8f).Colour(FLinearColor::White) ]
+				]
+			]
+		]
+	];
+}
+
+// ---- time ------------------------------------------------------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
+{
+	return SNew(SBox).Visibility(this, &SNexaStudioPanel::TimelineVisibility)
+	[
+		SNew(SHorizontalBox)
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+		[
+			SNew(SBox).WidthOverride(38.f).HeightOverride(38.f)
+			[
+				SNew(SButton).ButtonStyle(Button(Glass, Raised, 19.f, Edge, 1.f)).ContentPadding(FMargin(0))
+					.ToolTipText(FText::FromString(TEXT("Play the world through time. Space does the same.")))
+					.OnClicked_Lambda([this]()
+					{
+						if (Subsystem.IsValid()) { Subsystem->IsPlaying() ? Subsystem->Pause() : Subsystem->Play(); }
+						return FReply::Handled();
+					})
+					.HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SNew(SNexaIcon)
+						.Icon_Lambda([this]() { return Subsystem.IsValid() && Subsystem->IsPlaying() ? ENexaIcon::Pause : ENexaIcon::Play; })
+						.Size(14.f).Thickness(1.8f).Colour(Bright)
+				]
+			]
+		]
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14, 0, 0, 0)
+		[
+			SNew(SBox).WidthOverride(48.f)
+			[ SNew(STextBlock).Text(this, &SNexaStudioPanel::TimeLabel).Font(Font(11)).ColorAndOpacity(Plain) ]
+		]
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+		[
+			SNew(SBox).WidthOverride(430.f)
+			[
+				SNew(SSlider).Value(this, &SNexaStudioPanel::GetTimelineValue)
+					.OnValueChanged(this, &SNexaStudioPanel::OnTimelineChanged)
+					.SliderBarColor(FLinearColor(1.f, 1.f, 1.f, 0.14f)).SliderHandleColor(Bright)
+					.ToolTipText(FText::FromString(TEXT("Move through time. The world changes with it.")))
+			]
+		]
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14, 0, 0, 0)
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::DurationLabel).Font(Font(11)).ColorAndOpacity(Quiet) ]
+	];
+}
+
+// ---- how the world is being looked at -----------------------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::BuildModeButtons()
+{
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth() [ ModeButton(ENexaMode::RealView, TEXT("cube"),   TEXT("Real View")) ]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(9, 0, 0, 0) [ ModeButton(ENexaMode::Explode,  TEXT("layers"), TEXT("Explode")) ]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(9, 0, 0, 0) [ ModeButton(ENexaMode::Timeline, TEXT("clock"),  TEXT("Timeline")) ];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::ModeButton(ENexaMode Which, const FString& Glyph, const FString& Label)
+{
+	const ENexaIcon Icon = Glyph == TEXT("cube") ? ENexaIcon::Cube
+	                     : Glyph == TEXT("layers") ? ENexaIcon::Layers : ENexaIcon::Clock;
+	auto Ink    = [this, Which]() { return Mode == Which ? FSlateColor(Bright) : FSlateColor(Quiet); };
+	auto Ground = [this, Which]() -> const FSlateBrush*
+	{
+		return Mode == Which ? Round(AccentWash, 10.f, AccentEdge, 1.2f) : Round(Glass, 10.f, Edge, 1.f);
+	};
+
+	return SNew(SBox).HeightOverride(40.f)
+	[
+		SNew(SButton).ButtonStyle(Button(Clear, Clear, 10.f)).ContentPadding(FMargin(0))
+			.ToolTipText(FText::FromString(
+				Which == ENexaMode::RealView ? TEXT("The world as it is.")
+				: Which == ENexaMode::Explode ? TEXT("Pull the parts away from each other, to see inside.")
+				: TEXT("Bring time forward: play the world and watch it change.")))
+			.OnClicked_Lambda([this, Which]() { ChooseMode(Which); return FReply::Handled(); })
+		[
+			SNew(SBorder).BorderImage_Lambda(Ground).Padding(FMargin(16, 0)).VAlign(VAlign_Center)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(SNexaIcon).Icon(Icon).Size(16.f).Thickness(1.4f).Colour_Lambda(Ink) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+				[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(11)).ColorAndOpacity_Lambda(Ink) ]
+			]
+		]
+	];
+}
+
+// ---- the footer: quiet confidence, never a dashboard ----------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::BuildFooter()
+{
+	return SNew(SBox).HeightOverride(28.f).Visibility(EVisibility::HitTestInvisible)
+	[
+		SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("NEXA"))).Font(Font(9, true)).ColorAndOpacity(Quiet) ]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("|"))).Font(Font(9)).ColorAndOpacity(FLinearColor(Quiet.R, Quiet.G, Quiet.B, 0.5f)) ]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("A more human way to create the physical world."))).Font(Font(9)).ColorAndOpacity(Quiet) ]
+
+		+ SHorizontalBox::Slot().FillWidth(1.f) [ SNew(SSpacer) ]
+
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 26, 0)
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::StatusLabel).Font(Font(9)).ColorAndOpacity(Quiet) ]
+	];
+}
+
+// ---- the parts drawer -------------------------------------------------------------------------------------------
+//
+// Not permanently on screen. It opens from "Explore parts" and closes again, so the interface never settles into a
+// technical sidebar. Everything the previous interface could do lives here.
+TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
+{
+	return Surface(
+		SNew(SVerticalBox)
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ SNew(SNexaIcon).Icon(ENexaIcon::Parts).Size(17.f).Thickness(1.5f).Colour(Accent) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12, 0, 0, 0)
+			[ SNew(STextBlock).Text(FText::FromString(TEXT("Parts"))).Font(Font(15, true)).ColorAndOpacity(Bright) ]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				// a button a person can find: the word, not a 12 px glyph in the quiet colour (owner's screenshot, 2026-09-27)
+				SNew(SButton).ButtonStyle(Button(Sunken, Raised, 8.f, Edge, 1.f)).ContentPadding(FMargin(12, 6))
+					.ToolTipText(FText::FromString(TEXT("Close this and go back to the world.")))
+					.OnClicked_Lambda([this]() { bDrawerOpen = false; return FReply::Handled(); })
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center) [ SNew(SNexaIcon).Icon(ENexaIcon::Close).Size(11.f).Thickness(1.6f).Colour(Plain) ]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8, 0, 0, 0) [ SNew(STextBlock).Text(FText::FromString(TEXT("Close"))).Font(Font(11)).ColorAndOpacity(Plain) ]
+				]
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(Sunken, 9.f, Edge, 1.f)).Padding(FMargin(12, 8))
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(SNexaIcon).Icon(ENexaIcon::Search).Size(14.f).Thickness(1.4f).Colour(Quiet) ]
+				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+				[
+					SAssignNew(SearchBox, SEditableTextBox).Style(TextBox(11))
+						.HintText(FText::FromString(TEXT("Find a part")))
+						.OnTextChanged(this, &SNexaStudioPanel::OnSearchChanged)
+				]
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[
+			SNew(SBox).MaxDesiredHeight(120.f).Visibility(this, &SNexaStudioPanel::FoundVisibility)
+			[
+				SAssignNew(FoundList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
+					.ListItemsSource(&Found).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
+					.OnSelectionChanged(this, &SNexaStudioPanel::OnFoundSelected).SelectionMode(ESelectionMode::Single)
+			]
+		]
+
+		+ SVerticalBox::Slot().FillHeight(1.f).Padding(0, 10, 0, 0)
+		[
+			SAssignNew(List, SListView<TSharedPtr<FNexaHierarchyRow>>)
+				.ListViewStyle(ListStyle())
+				.ListItemsSource(&Rows).OnGenerateRow(this, &SNexaStudioPanel::MakeRow)
+				.OnSelectionChanged(this, &SNexaStudioPanel::OnRowSelected).SelectionMode(ESelectionMode::Single)
+		]
+
+		+ SVerticalBox::Slot().AutoHeight() [ Rule(10.f, 8.f) ]
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[ QuietAction(TEXT("Only this"), TEXT("Hide everything except the part you picked."), [this]
+				{ if (Subsystem.IsValid() && Subsystem->SelectedEntity()) Subsystem->Isolate(Subsystem->SelectedEntity()); }) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(8, 0, 0, 0)
+			[ QuietAction(TEXT("Show all"), TEXT("Bring the whole thing back."), [this]
+				{ if (Subsystem.IsValid()) Subsystem->ClearIsolation(); }) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(8, 0, 0, 0)
+			[ QuietAction(TEXT("Go to"), TEXT("Move the view to the part you picked."), [this] { FrameSelected(); }) ]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("What it is made of"))).Font(Font(11, true)).ColorAndOpacity(Quiet) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SBox).MaxDesiredHeight(96.f)
+			[
+				SAssignNew(KindList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
+					.ListItemsSource(&Kinds).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
+					.SelectionMode(ESelectionMode::None)
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 0)
+		[ SNew(STextBlock).Text(FText::FromString(TEXT("What you asked for"))).Font(Font(11, true)).ColorAndOpacity(Quiet) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SBox).MaxDesiredHeight(96.f)
+			[
+				SAssignNew(HistoryList, SListView<TSharedPtr<FNexaListRow>>)
+					.ListViewStyle(ListStyle())
+					.ListItemsSource(&History).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow)
+					.SelectionMode(ESelectionMode::None)
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f)
+			[ QuietAction(TEXT("Take back"), TEXT("Undo the last change."), [this]
+				{ if (Subsystem.IsValid()) { bReplyIsARefusal = !Subsystem->UndoInstruction(Reply);
+				  RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); } }) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(8, 0, 0, 0)
+			[ QuietAction(TEXT("Put back"), TEXT("Redo the change you took back."), [this]
+				{ if (Subsystem.IsValid()) { bReplyIsARefusal = !Subsystem->RedoInstruction(Reply);
+				  RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); } }) ]
+		]
+	, 16.f);
+}
+
+// ---- shared pieces ------------------------------------------------------------------------------------------
+TSharedRef<SWidget> SNexaStudioPanel::Surface(TSharedRef<SWidget> Body, float Radius)
+{
+	return SNew(SBorder).BorderImage(Round(Glass, Radius, Edge, 1.f)).Padding(FMargin(18, 15))[ Body ];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::QuietAction(const FString& Label, const FString& Explanation, TFunction<void()> Fn)
+{
+	return SNew(SBox).HeightOverride(32.f)
+	[
+		SNew(SButton).ButtonStyle(Button(Sunken, Raised, 8.f, Edge, 1.f)).ContentPadding(FMargin(6, 0))
+			.ToolTipText(FText::FromString(Explanation))
+			.OnClicked_Lambda([Fn]() { Fn(); return FReply::Handled(); })
+			.HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(10)).ColorAndOpacity(Plain) ]
+	];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::DrawerCard(const FString& HeadingText, TSharedRef<SWidget> Body, bool bFill)
+{
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
+		[ SNew(STextBlock).Text(FText::FromString(HeadingText)).Font(Font(11, true)).ColorAndOpacity(Quiet) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0) [ Body ];
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// What the interface reads back from the world
+//
+// Every one of these is a question asked of the projection subsystem or of the kernel's read-only view. Nothing
+// here holds world state and nothing here writes to it.
+// ---------------------------------------------------------------------------------------------------------------
+
+void SNexaStudioPanel::RefreshHierarchy()
+{
+	Rows.Reset();
+	if (Subsystem.IsValid() && Subsystem->GetKernel())
+	{
+		const nexa::world::World& W = Subsystem->GetKernel()->view();
+		TFunction<void(uint64, int32)> Walk = [&](uint64 Id, int32 Depth) {
+			const nexa::world::Entity& E = W.entity(Id);
+			TSharedPtr<FNexaHierarchyRow> R = MakeShared<FNexaHierarchyRow>(); R->Entity = Id; R->Depth = Depth;
+			R->Label = FString::ChrN(Depth * 3, TEXT(' ')) + Human(UTF8_TO_TCHAR(E.name.c_str()));
+			Rows.Add(R);
+			for (uint64 C : E.children) if (W.hasEntity(C)) Walk(C, Depth + 1);
+		};
+		for (uint64 Root : W.roots()) Walk(Root, 0);
+	}
+	if (List) List->RequestListRefresh();
+}
+
+void SNexaStudioPanel::RefreshInventory()
+{
+	Kinds.Reset();
+	if (Subsystem.IsValid())
+		for (const auto& Row : Subsystem->Inventory())
+		{
+			TSharedPtr<FNexaListRow> R = MakeShared<FNexaListRow>();
+			R->Label = FString::Printf(TEXT("%d x %s"), Row.Count, *PlainKind(Row.Kind));
+			R->Entity = Row.Example;
+			Kinds.Add(R);
+		}
+	if (KindList) KindList->RequestListRefresh();
+}
+
+void SNexaStudioPanel::RefreshHistory()
+{
+	History.Reset();
+	if (Subsystem.IsValid())
+		for (const FString& Line : Subsystem->HistoryLines())
+		{
+			TSharedPtr<FNexaListRow> R = MakeShared<FNexaListRow>(); R->Label = Line; History.Add(R);
+		}
+	if (HistoryList) HistoryList->RequestListRefresh();
+}
+
+// The object card, rebuilt from the world's own view. The plain-language sentence and the four facts are read
+// straight from the entity; identifiers never reach the card unless the technical detail has been asked for.
+void SNexaStudioPanel::RefreshDetails()
+{
+	for (int32 i = 0; i < 4; ++i) { Facts[i].Empty(); FactKeys[i].Empty(); }
+	Sentence.Empty();
+
+	if (Details && Subsystem.IsValid())
+		Details->SetText(FText::FromString(Subsystem->Inspect(Subsystem->SelectedEntity(), true)));
+
+	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return;
+	const uint64 Selected = Subsystem->SelectedEntity();
+	if (!Selected) return;
+
+	const nexa::world::World& W = Subsystem->GetKernel()->view();
+	if (!W.hasEntity(Selected)) return;
+	const nexa::world::Entity& E = W.entity(Selected);
+
+	auto Number = [](double V)
+	{
+		FString S = FString::Printf(TEXT("%.3f"), V);
+		while (S.Len() > 1 && S.EndsWith(TEXT("0"))) S.LeftChopInline(1);
+		if (S.EndsWith(TEXT("."))) S.LeftChopInline(1);
+		return S;
+	};
+
+	// the sentence
+	TArray<FString> Said;
+	const FString Name = Human(UTF8_TO_TCHAR(E.name.c_str()));
+	const int32 Children = static_cast<int32>(E.children.size());
+	if (E.parent != nexa::foundation::kNoId && W.hasEntity(E.parent))
+		Said.Add(FString::Printf(TEXT("%s, part of the %s."), *Name,
+			*Human(UTF8_TO_TCHAR(W.entity(E.parent).name.c_str())).ToLower()));
+	else
+		Said.Add(FString::Printf(TEXT("%s."), *Name));
+	if (Children > 0)
+		Said.Add(FString::Printf(TEXT("It is built from %d %s."), Children, Children == 1 ? TEXT("part") : TEXT("parts")));
+	for (const auto& Pair : W.behaviours())
+	{
+		if (Pair.second.target != Selected) continue;
+		Said.Add(Pair.second.enabled
+			? FString::Printf(TEXT("It moves over time: its %s changes."), UTF8_TO_TCHAR(Pair.second.state_var.c_str()))
+			: FString(TEXT("It can move, though that is switched off at the moment.")));
+		break;
+	}
+	Sentence = FString::Join(Said, TEXT(" "));
+
+	// the facts
+	int32 At = 0;
+	auto Add = [&](const FString& Key, const FString& Value)
+	{
+		if (At >= 4 || Value.IsEmpty()) return;
+		FactKeys[At] = Key; Facts[At] = Value; ++At;
+	};
+
+	// A category is a dotted machine path such as "furniture.part.foot ring". Its last segment repeats the part's
+	// own name, which is already the heading, so the card shows the family the part belongs to instead.
+	if (!E.category.empty())
+	{
+		TArray<FString> Segments;
+		FString(UTF8_TO_TCHAR(E.category.c_str())).ParseIntoArray(Segments, TEXT("."), true);
+		if (Segments.Num() > 1) Segments.Pop();
+		Add(TEXT("Type"), Human(FString::Join(Segments, TEXT(" "))));
+	}
+	if (Children > 0) Add(TEXT("Parts"), FString::FromInt(Children));
+
+	FString Materials;
+	for (uint64 C : W.componentsOf(Selected, "material"))
+	{
+		const auto* MaterialName = W.component(C).props.get<std::string>("name");
+		if (!MaterialName || MaterialName->empty()) continue;
+		if (!Materials.IsEmpty()) Materials += TEXT(", ");
+		Materials += Human(UTF8_TO_TCHAR(MaterialName->c_str()));
+	}
+	Add(TEXT("Material"), Materials);
+
+	for (uint64 C : W.componentsOf(Selected, "geometry"))
+	{
+		const auto& Component = W.component(C);
+		const auto* Primitive = Component.props.get<std::string>("primitive");
+		FString Shape = Primitive ? Human(UTF8_TO_TCHAR(Primitive->c_str())) : FString(TEXT("Shape"));
+		TArray<FString> Sizes;
+		for (const char* Key : {"x", "y", "z", "radius", "height", "major_radius", "minor_radius"})
+		{
+			const auto* P = Component.props.find(Key);
+			if (!P) continue;
+			double V = 0.0;
+			if (nexa::foundation::propertyNumber(*P, V)) Sizes.Add(Number(V) + TEXT(" m"));
+		}
+		Add(TEXT("Size"), Sizes.Num() ? Shape + TEXT(", ") + FString::Join(Sizes, TEXT(" x ")) : Shape);
+		break;
+	}
+}
+
+// ---- creation progress ------------------------------------------------------------------------------------------
+//
+// The nine real synthesis stages, grouped into the seven steps a person reads. Understanding and planning are shown
+// finished the moment synthesis begins, because by then they genuinely are: the intent has been parsed and the plan
+// has been built before the first stage runs.
+int32 SNexaStudioPanel::CurrentStepIndex() const
+{
+	if (!Subsystem.IsValid()) return -1;
+	if (bStepsDone && !Subsystem->IsUnderstanding() && !Subsystem->IsCreating()) return -1;   // every step ticked
+	// While the local model works, the seven steps track its passes instead of the synthesis stages: the outline is
+	// "understanding" and "planning", the structure is "assemblies" and "components", behaviour is "behaviour".
+	if (Subsystem->IsUnderstanding())
+	{
+		using S = nexa::application::Progress::Stage;
+		// the steps are the passes; a repair belongs to the pass being repaired, so the last real pass is kept
+		int32 Step = LastPassStep;
+		switch (static_cast<S>(Subsystem->UnderstandingStage()))
+		{
+		case S::Understanding: Step = static_cast<int32>(ENexaStep::Understanding); break;
+		// the outline pass starts the instant the systems land, so "systems ready" IS the listing step: otherwise the
+		// stopwatch charged the outline's minute to the naming step and "Listing the parts" never showed a time
+		case S::SystemsReady: case S::OutlineReady: Step = static_cast<int32>(ENexaStep::Planning); break;
+		case S::Structuring: Step = LastPassStep < static_cast<int32>(ENexaStep::Assemblies) ? static_cast<int32>(ENexaStep::Assemblies) : static_cast<int32>(ENexaStep::Components); break;
+		case S::StructureReady: Step = static_cast<int32>(ENexaStep::Components); break;
+		case S::Sizing: case S::SizesReady: Step = static_cast<int32>(ENexaStep::Materials); break;
+		case S::Animating: Step = static_cast<int32>(ENexaStep::Behaviour); break;
+		case S::BehaviourReady: case S::Finished: Step = static_cast<int32>(ENexaStep::Finalizing); break;
+		case S::Repairing: default: break;
+		}
+		if (Step < 0) Step = static_cast<int32>(ENexaStep::Understanding);
+		LastPassStep = Step;
+		return Step;
+	}
+	const int32 Done = Subsystem->CreationStagesDone();
+	if (Done < 0) return -1;
+	if (Done <= 1) return static_cast<int32>(ENexaStep::Assemblies);
+	if (Done <= 3) return static_cast<int32>(ENexaStep::Components);
+	if (Done <= 4) return static_cast<int32>(ENexaStep::Materials);
+	if (Done <= 7) return static_cast<int32>(ENexaStep::Behaviour);
+	return static_cast<int32>(ENexaStep::Finalizing);
+}
+
+FText SNexaStudioPanel::CreationTitle() const
+{
+	if (bStepsDone && Subsystem.IsValid() && !Subsystem->IsUnderstanding() && !Subsystem->IsCreating() && Subsystem->HasUnderstanding())
+	{
+		// N7: "built" only when the construction gate passed; otherwise a coarse concept, and said so
+		const auto* U = Subsystem->GetUnderstanding();
+		const FString Thing = Human(UTF8_TO_TCHAR(U->validated.graph.subject.c_str())).ToLower();
+		return FText::FromString(U->construction_gate.passed ? TEXT("Done - your ") + Thing + TEXT(" is built") : TEXT("Done - a coarse ") + Thing + TEXT(" concept is ready; structure and geometry remain incomplete"));
+	}
+	if (Subsystem.IsValid() && Subsystem->IsUnderstanding())
+	{
+		const FString Note = Subsystem->UnderstandingProgress();
+		return FText::FromString(Note.IsEmpty() ? TEXT("Understanding your request...") : Note + TEXT("..."));
+	}
+	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::FromString(TEXT("Creating..."));
+	const nexa::world::World& W = Subsystem->GetKernel()->view();
+	for (uint64 Root : W.roots())
+	{
+		if (!W.hasEntity(Root)) continue;
+		return FText::FromString(FString::Printf(TEXT("Creating your %s..."),
+			*Human(UTF8_TO_TCHAR(W.entity(Root).name.c_str())).ToLower()));
+	}
+	return FText::FromString(TEXT("Creating..."));
+}
+
+EVisibility SNexaStudioPanel::CreationVisibility() const
+{
+	if (!Subsystem.IsValid()) return EVisibility::Collapsed;
+	if (bDrawerOpen) return EVisibility::Collapsed;   // the drawer takes the left column; two cards on top of each other read as neither
+	const double Now = FPlatformTime::Seconds();
+	// the steps stay up for the whole run; the concept card fills in below them, never on top of them
+	if (Subsystem->IsUnderstanding()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
+	if (Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork()) { LastCreationSeen = Now; return EVisibility::HitTestInvisible; }
+	// a finished run leaves every step ticked until the next sentence; a template creation fades after a moment
+	if (bStepsDone) return EVisibility::HitTestInvisible;
+	return (LastCreationSeen > 0.0 && Now - LastCreationSeen < 1.6) ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+}
+
+EVisibility SNexaStudioPanel::ObjectVisibility() const
+{
+	return (Subsystem.IsValid() && Subsystem->SelectedEntity() != 0) ? EVisibility::Visible : EVisibility::Collapsed;
+}
+
+EVisibility SNexaStudioPanel::DrawerVisibility() const { return bDrawerOpen ? EVisibility::Visible : EVisibility::Collapsed; }
+EVisibility SNexaStudioPanel::TechnicalVisibility() const { return bTechnical ? EVisibility::Visible : EVisibility::Collapsed; }
+EVisibility SNexaStudioPanel::TimelineVisibility() const { return EVisibility::Visible; }
+EVisibility SNexaStudioPanel::ReplyVisibility() const { return Reply.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; }
+EVisibility SNexaStudioPanel::FoundVisibility() const { return Found.Num() ? EVisibility::Visible : EVisibility::Collapsed; }
+
+FText SNexaStudioPanel::SelectedName() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::GetEmpty();
+	const uint64 Selected = Subsystem->SelectedEntity();
+	const nexa::world::World& W = Subsystem->GetKernel()->view();
+	if (!Selected || !W.hasEntity(Selected)) return FText::GetEmpty();
+	return FText::FromString(Human(UTF8_TO_TCHAR(W.entity(Selected).name.c_str())));
+}
+
+FText SNexaStudioPanel::SelectedSentence() const { return FText::FromString(Sentence); }
+FText SNexaStudioPanel::SelectedFact(int32 Which) const { return FText::FromString(Facts[FMath::Clamp(Which, 0, 3)]); }
+FText SNexaStudioPanel::SelectedFactKey(int32 Which) const { return FText::FromString(FactKeys[FMath::Clamp(Which, 0, 3)]); }
+FText SNexaStudioPanel::ReplyLabel() const { return FText::FromString(Reply); }
+FSlateColor SNexaStudioPanel::ReplyColour() const { return bReplyIsARefusal ? FSlateColor(Refusal) : FSlateColor(Bright); }
+
+FText SNexaStudioPanel::LiveLabel() const
+{
+	return FText::FromString(Subsystem.IsValid() && Subsystem->HasWorld() ? TEXT("Live") : TEXT("Idle"));
+}
+
+// Which world is loaded, said plainly. There is nothing to choose between, so this is a label and not a menu.
+FText SNexaStudioPanel::WorldLabel() const
+{
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding() && (!Subsystem->GetKernel() || Subsystem->GetKernel()->view().entities().empty()))
+		return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())));
+	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::FromString(TEXT("4D World"));
+	const nexa::world::World& W = Subsystem->GetKernel()->view();
+	for (uint64 Root : W.roots())
+	{
+		if (W.hasEntity(Root)) return FText::FromString(Human(UTF8_TO_TCHAR(W.entity(Root).name.c_str())));
+	}
+	return FText::FromString(TEXT("4D World"));
+}
+
+// The footer. Local and private are facts about this build: everything runs on this machine and nothing is sent
+// anywhere. The last word is the only one that moves.
+FText SNexaStudioPanel::StatusLabel() const
+{
+	const bool bBusy = Subsystem.IsValid() && (Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork());
+	return FText::FromString(bBusy ? TEXT("Local  |  Private  |  Working") : TEXT("Local  |  Private  |  Ready"));
+}
+
+FText SNexaStudioPanel::TimeLabel() const
+{
+	return FText::FromString(FString::Printf(TEXT("%.2fs"), Subsystem.IsValid() ? Subsystem->GetTime() : 0.0));
+}
+
+FText SNexaStudioPanel::DurationLabel() const
+{
+	return FText::FromString(FString::Printf(TEXT("%.1fs"), Subsystem.IsValid() ? Subsystem->GetDuration() : 0.0));
+}
+
+FText SNexaStudioPanel::PlayGlyph() const { return FText::GetEmpty(); }
+
+float SNexaStudioPanel::GetTimelineValue() const
+{
+	if (!Subsystem.IsValid()) return 0.f;
+	const double Duration = Subsystem->GetDuration();
+	return Duration > 0.0 ? static_cast<float>(Subsystem->GetTime() / Duration) : 0.f;
+}
+
+void SNexaStudioPanel::OnTimelineChanged(float V)
+{
+	if (Subsystem.IsValid()) Subsystem->SetTime(V * Subsystem->GetDuration());
+}
+
+// ---- what the person does ---------------------------------------------------------------------------------------
+
+void SNexaStudioPanel::OnInstruction(const FText& Text, ETextCommit::Type Commit)
+{
+	if (Commit != ETextCommit::OnEnter) return;
+	Submit();
+}
+
+void SNexaStudioPanel::Submit()
+{
+	if (!Subsystem.IsValid() || !InstructionBox.IsValid()) return;
+	const FString Words = InstructionBox->GetText().ToString().TrimStartAndEnd();
+	if (Words.IsEmpty()) return;
+	bStepsDone = false;
+	bReplyIsARefusal = !Subsystem->Say(Words, Reply);
+	InstructionBox->SetText(FText::GetEmpty());
+	RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory();
+}
+
+void SNexaStudioPanel::AskToChange(const FString& Words)
+{
+	if (!Subsystem.IsValid()) return;
+	bReplyIsARefusal = !Subsystem->Say(Words, Reply);
+	RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory();
+}
+
+// Behaviour and time. If the selection has nothing that moves, that is said rather than mimed.
+void SNexaStudioPanel::ShowHowItWorks()
+{
+	if (!Subsystem.IsValid()) return;
+	if (Subsystem->GetDuration() <= 0.0)
+	{
+		Reply = TEXT("This does not move yet. Nothing in it changes over time, so there is nothing to play.");
+		bReplyIsARefusal = true;
+		return;
+	}
+	Mode = ENexaMode::Timeline;
+	Subsystem->SetTime(0.0);
+	Subsystem->Play();
+	Reply = TEXT("Playing. Move the timeline to look at any moment.");
+	bReplyIsARefusal = false;
+}
+
+void SNexaStudioPanel::ExploreParts()
+{
+	bDrawerOpen = true;
+	RefreshHierarchy(); RefreshInventory(); RefreshHistory();
+}
+
+void SNexaStudioPanel::ChooseTool(ENexaTool Which) { Tool = Which; }
+
+void SNexaStudioPanel::ChooseMode(ENexaMode Which)
+{
+	Mode = Which;
+	if (!Subsystem.IsValid()) return;
+	switch (Which)
+	{
+	case ENexaMode::RealView:
+		ExplodeValue = 0.f;
+		Subsystem->SetExplode(0.f);
+		break;
+	case ENexaMode::Explode:
+		ExplodeValue = 0.55f;
+		Subsystem->SetExplode(ExplodeValue);
+		break;
+	case ENexaMode::Timeline:
+		if (Subsystem->GetDuration() > 0.0 && !Subsystem->IsPlaying()) Subsystem->Play();
+		break;
+	}
+}
+
+void SNexaStudioPanel::FrameSelected()
+{
+	if (!Camera.IsValid() || !Subsystem.IsValid()) return;
+	const uint64 Selected = Subsystem->SelectedEntity();
+	if (!Selected) return;
+	if (const ANexaEntityActor* Actor = Subsystem->ActorFor(Selected))
+		Camera->FrameEntity(Actor->GetComponentsBoundingBox(true));
+}
+
+
+
+
+void SNexaStudioPanel::FocusInstructionBox()
+{
+	if (InstructionBox.IsValid()) FSlateApplication::Get().SetKeyboardFocus(InstructionBox, EFocusCause::SetDirectly);
+}
+
+bool SNexaStudioPanel::IsTyping() const
+{
+	return (InstructionBox.IsValid() && InstructionBox->HasKeyboardFocus())
+	    || (SearchBox.IsValid() && SearchBox->HasKeyboardFocus());
+}
+
+// ---- rows in the drawer -----------------------------------------------------------------------------------------
+
+void SNexaStudioPanel::OnSearchChanged(const FText& Text)
+{
+	Found.Reset();
+	if (Subsystem.IsValid() && !Text.IsEmpty())
+		for (const auto& Hit : Subsystem->Search(Text.ToString(), 12))
+		{
+			TSharedPtr<FNexaListRow> R = MakeShared<FNexaListRow>();
+			R->Label = Human(Hit.Name); R->Entity = Hit.Entity;
+			Found.Add(R);
+		}
+	if (FoundList) FoundList->RequestListRefresh();
+}
+
+TSharedRef<ITableRow> SNexaStudioPanel::MakeRow(TSharedPtr<FNexaHierarchyRow> Item, const TSharedRef<STableViewBase>& Owner)
+{
+	// a concept row stands for no entity (0); with nothing selected in the world it must not look selected too
+	const bool bChosen = Subsystem.IsValid() && Item.IsValid() && Item->Entity != 0 && Subsystem->SelectedEntity() == Item->Entity;
+	return SNew(STableRow<TSharedPtr<FNexaHierarchyRow>>, Owner).Style(RowStyle()).Padding(FMargin(2, 3))
+	[
+		SNew(STextBlock).Text(FText::FromString(Item.IsValid() ? Item->Label : FString()))
+			.Font(Font(11, bChosen)).ColorAndOpacity(bChosen ? FSlateColor(Accent) : FSlateColor(Plain)).AutoWrapText(true)
+	];
+}
+
+TSharedRef<ITableRow> SNexaStudioPanel::MakeListRow(TSharedPtr<FNexaListRow> Item, const TSharedRef<STableViewBase>& Owner)
+{
+	return SNew(STableRow<TSharedPtr<FNexaListRow>>, Owner).Style(RowStyle()).Padding(FMargin(2, 3))
+	[
+		SNew(STextBlock).Text(FText::FromString(Item.IsValid() ? Item->Label : FString()))
+			.Font(Font(10)).ColorAndOpacity(Plain).AutoWrapText(true)
+	];
+}
+
+void SNexaStudioPanel::OnRowSelected(TSharedPtr<FNexaHierarchyRow> Item, ESelectInfo::Type Info)
+{
+	if (!Item.IsValid() || !Subsystem.IsValid()) return;
+	Subsystem->Select(Item->Entity);
+	RefreshDetails();
+}
+
+void SNexaStudioPanel::OnFoundSelected(TSharedPtr<FNexaListRow> Item, ESelectInfo::Type Info)
+{
+	if (!Item.IsValid() || !Subsystem.IsValid()) return;
+	Subsystem->Select(Item->Entity);
+	RefreshDetails();
+	FrameSelected();
+}
+
+
+// ---- the concept card -------------------------------------------------------------------------------------------
+//
+// The validated hierarchy from the local model. It is honest about what it is: a structure NEXA understood and
+// checked, not a thing NEXA built. Nothing on this card is in the world, and it says so at the top where it cannot be
+// missed. The moment geometry exists for these parts, this card is the wrong one and the object card takes over.
+TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
+{
+	// The title, the state banner and the reason it was not built are pinned at the top of the card and never scroll:
+	// they are the part a person must not have to go looking for. Everything below them scrolls, because it used to be
+	// clipped with no scrolling at all and anything past the bottom edge was simply gone.
+	return Surface(
+		SNew(SVerticalBox)
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ SNew(SNexaIcon).Icon(ENexaIcon::Parts).Size(17.f).Thickness(1.5f).Colour(Accent) ]
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12, 0, 0, 0)
+			[ SNew(STextBlock).Text(this, &SNexaStudioPanel::ConceptTitle).Font(Font(15, true)).ColorAndOpacity(Bright).AutoWrapText(true) ]
+		]
+
+		// the label that keeps this honest
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 5))
+			[ SNew(STextBlock).Text_Lambda([this]() -> FText {
+				// the world beside this card is built from it, coarsely, or nothing is built yet: say which
+				const bool bBuilt = Subsystem.IsValid() && Subsystem->GetKernel() && !Subsystem->GetKernel()->view().entities().empty();
+				const auto* U = Subsystem.IsValid() ? Subsystem->GetUnderstanding() : nullptr;
+				if (bBuilt && U && U->construction_gate.passed) return FText::FromString(TEXT("Construction gate passed (") + FString(UTF8_TO_TCHAR(U->construction_gate.scope.c_str())) + TEXT(") - coarse geometry, nothing measured"));
+				if (bBuilt && U) { FString Missing; for (const auto& M : U->construction_gate.missing) { if (!Missing.IsEmpty()) Missing += TEXT("; "); Missing += UTF8_TO_TCHAR(M.c_str()); }
+					return FText::FromString(TEXT("Coarse concept - the construction gate is not passed") + (Missing.IsEmpty() ? FString() : TEXT(": missing ") + Missing)); }
+				return FText::FromString(bBuilt ? TEXT("Coarse construction from this understanding - roles and relations placed, nothing measured")
+				                                : TEXT("Concept structure - geometry not yet constructed"));
+			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
+		]
+		// Why it was not built, in the words the planner generated from this very request. AutoHeight on purpose: the
+		// two lists below share the remaining height and can be squeezed to nothing, and this is the one thing the
+		// person most needs to read. Hidden entirely when there is nothing to explain.
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 7))
+			.Visibility_Lambda([this]() { return Subsystem.IsValid() && !Subsystem->RefusalText().IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
+			[
+				SNew(STextBlock).Font(Font(11)).ColorAndOpacity(Bright).AutoWrapText(true).LineHeightPercentage(1.25f)
+					.Text_Lambda([this]() { return Subsystem.IsValid() ? FText::FromString(Subsystem->RefusalText()) : FText::GetEmpty(); })
+			]
+		]
+
+		// everything from here down scrolls inside whatever height the card has left
+		+ SVerticalBox::Slot().FillHeight(1.f)
+		[
+			SNew(SScrollBox)
+			+ SScrollBox::Slot()
+			[
+			SNew(SVerticalBox)
+
+		// while the model still works, one line: what has landed so far is what is shown and built below
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+		[
+			SNew(STextBlock).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true)
+			.Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->IsUnderstanding() ? EVisibility::Visible : EVisibility::Collapsed; })
+			.Text(FText::FromString(TEXT("So far - the steps above are still running; the world is rebuilt after each one.")))
+		]
+
+		// Explicit heights, from the number of rows. These were FillHeight(3) and FillHeight(2) competing for whatever
+		// the auto-height content left over; when that ran out both lists were squeezed to nothing and Slate drew them
+		// on top of each other - "Entrance opens through walls" printed over "Foundation [structural_element]".
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+		[
+			SNew(SBox).HeightOverride_Lambda([this]() { return FOptionalSize(FMath::Clamp(ConceptRows.Num() * 19.f + 6.f, 19.f, 430.f)); })
+			[
+			SAssignNew(ConceptList, SListView<TSharedPtr<FNexaHierarchyRow>>)
+				.ListViewStyle(ListStyle())
+				.ListItemsSource(&ConceptRows).OnGenerateRow(this, &SNexaStudioPanel::MakeRow).SelectionMode(ESelectionMode::None)
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight() [ Rule(10.f, 6.f) ]
+
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SBox).HeightOverride_Lambda([this]() { return FOptionalSize(FMath::Clamp(ConceptNotes.Num() * 19.f + 6.f, 1.f, 260.f)); })
+			[
+			SAssignNew(ConceptNoteList, SListView<TSharedPtr<FNexaListRow>>)
+				.ListViewStyle(ListStyle())
+				.ListItemsSource(&ConceptNotes).OnGenerateRow(this, &SNexaStudioPanel::MakeListRow).SelectionMode(ESelectionMode::None)
+			]
+		]
+
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::ConceptVerdict).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+			]
+		]
+	, 16.f);
+}
+
+EVisibility SNexaStudioPanel::ConceptVisibility() const
+{
+	// The card stays beside the coarse world built from it: the world is primitives placed from this understanding, and
+	// the assessment here is the only honest statement of how far the understanding got. The drawer replaces it.
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding() || bDrawerOpen) return EVisibility::Collapsed;
+	return EVisibility::Visible;
+}
+
+FText SNexaStudioPanel::ConceptTitle() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding()) return FText::GetEmpty();
+	return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())));
+}
+
+FText SNexaStudioPanel::ConceptVerdict() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding()) return FText::GetEmpty();
+	const auto& R = *Subsystem->GetUnderstanding();
+	const auto& A = R.validated.assessment;
+	using nexa::knowledge::Dimension; using nexa::knowledge::Outcome;
+	// Ten independent checks, named in a person's words. Nothing here is summed into one verdict, because the checks
+	// cannot prove more than they check: "plausible" was once written here on the strength of finite positive sizes.
+	auto Word = [](Dimension D) -> FString {
+		switch (D)
+		{
+		case Dimension::SchemaIntegrity: return TEXT("the answer's form");
+		case Dimension::ReferenceIntegrity: return TEXT("references");
+		case Dimension::HierarchyIntegrity: return TEXT("how the parts nest");
+		case Dimension::StructuralSelfConsistency: return TEXT("whether it holds together");
+		case Dimension::RequestedContentCoverage: return TEXT("what you asked for");
+		case Dimension::RelationshipConsistency: return TEXT("how the parts relate");
+		case Dimension::DimensionBounds: return TEXT("sizes");
+		case Dimension::ExternalKnowledgeCoverage: return TEXT("what a source lists");
+		case Dimension::PhysicalSystemCompleteness: return TEXT("completeness (not judged here)");
+		default: return TEXT("what NEXA can build");
+		}
+	};
+	TArray<FString> Failing;
+	for (int32 i = 0; i < nexa::knowledge::kDimensions; ++i)
+		if (A.of(static_cast<Dimension>(i)) == Outcome::Fail) Failing.Add(Word(static_cast<Dimension>(i)));
+	FString Line = Failing.Num() == 0 ? TEXT("Checked: every check holds.") : TEXT("Checked. Not holding: ") + FString::Join(Failing, TEXT(", ")) + TEXT(".");
+	if (A.degraded)
+	{
+		const int32 N = (int32)R.validated.removed_information.size();
+		Line += FString::Printf(TEXT(" %d piece%s of the answer %s left out so the rest holds."), N, N == 1 ? TEXT("") : TEXT("s"), N == 1 ? TEXT("was") : TEXT("were"));
+	}
+	if (!R.validated.unsupported_requirements.empty())
+	{
+		FString Needs;
+		for (const auto& C : R.validated.unsupported_requirements) { if (!Needs.IsEmpty()) Needs += TEXT(", "); Needs += UTF8_TO_TCHAR(C.c_str()); }
+		Line += TEXT(" Building it needs ") + Needs + TEXT(", which no NEXA capability provides yet.");
+	}
+	// repair_attempts counts rounds, not references: say what happened in those terms
+	if (R.repair_attempts == 1) Line += TEXT(" The model was asked once to correct its answer.");
+	else if (R.repair_attempts > 1) Line += FString::Printf(TEXT(" The model was asked %d times to correct its answer."), R.repair_attempts);
+	const int32 Built = (Subsystem.IsValid() && Subsystem->GetKernel()) ? (int32)Subsystem->GetKernel()->view().entities().size() : 0;
+	if (Built > 0 && R.construction_gate.passed) Line += FString::Printf(TEXT(" Built as %d entities you can select and change; coarse, nothing measured; the construction gate passed. %.0f s."), Built, R.seconds_total);
+	else if (Built > 0) Line += FString::Printf(TEXT(" A coarse concept of %d entities you can select and change; the construction gate is not passed. %.0f s."), Built, R.seconds_total);
+	else Line += FString::Printf(TEXT(" Nothing here is built. %.0f s."), R.seconds_total);
+	return FText::FromString(Line);
+}
+
+// The tree: systems, then each part under its parent. A part whose parent is a system, or has none, sits under its
+// system; a part mounted on another part sits under that part. Names, never ids.
+void SNexaStudioPanel::RefreshConcept()
+{
+	ConceptRows.Reset(); ConceptNotes.Reset();
+	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
+	{
+		const nexa::knowledge::PhysicalGraph& G = Subsystem->GetUnderstanding()->validated.graph;
+		auto Row = [&](const FString& Label, int32 Depth) {
+			TSharedPtr<FNexaHierarchyRow> R = MakeShared<FNexaHierarchyRow>(); R->Depth = Depth;
+			R->Label = FString::ChrN(Depth * 3, TEXT(' ')) + Label; ConceptRows.Add(R);
+		};
+		// the size the built world gave the part, read from its entity's own card: "Shape: box, x 10 m, y 10 m, z 0.5 m"
+		auto SizeOf = [&](const nexa::knowledge::PhysicalPart& P) -> FString {
+			if (!Subsystem->GetKernel()) return FString();
+			const nexa::world::World& W = Subsystem->GetKernel()->view();
+			for (const auto& Pair : W.entities())
+			{
+				if (Pair.second.category != "understood.part" || Pair.second.name != P.name) continue;
+				const FString Card = Subsystem->Inspect(Pair.first, false);
+				int32 At = Card.Find(TEXT("Shape: ")); if (At < 0) return FString();
+				FString Line = Card.Mid(At + 7); int32 End = Line.Find(TEXT("\n")); if (End >= 0) Line = Line.Left(End);
+				Line = Line.Replace(TEXT("box, "), TEXT("")).Replace(TEXT("cylinder, "), TEXT("")).TrimEnd();
+				if (Line.EndsWith(TEXT("."))) Line.LeftChopInline(1);
+				// "0.277778 m" is a stand-in size printed raw; two decimals is what a person reads
+				FString Rounded; FString Number;
+				auto Flush = [&]() {
+					if (Number.IsEmpty()) return;
+					FString F = FString::Printf(TEXT("%.2f"), FCString::Atof(*Number));
+					if (F.Contains(TEXT("."))) { while (F.EndsWith(TEXT("0"))) F.LeftChopInline(1); if (F.EndsWith(TEXT("."))) F.LeftChopInline(1); }
+					Rounded += F; Number.Empty();
+				};
+				for (TCHAR C : Line) { if (FChar::IsDigit(C) || (C == TEXT('.') && !Number.IsEmpty())) Number.AppendChar(C); else { Flush(); Rounded.AppendChar(C); } }
+				Flush();
+				return Rounded;
+			}
+			return FString();
+		};
+		TFunction<void(const nexa::knowledge::PhysicalPart&, int32)> AddPart = [&](const nexa::knowledge::PhysicalPart& P, int32 Depth) {
+			FString Label = Human(UTF8_TO_TCHAR(P.name.c_str()));
+			if (P.count > 1) Label += FString::Printf(TEXT("  x%d"), P.count);
+			if (P.role != nexa::knowledge::PartRole::Unknown) Label += TEXT("  [") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(P.role))).Replace(TEXT("_"), TEXT(" ")) + TEXT("]");
+			if (!P.material.empty()) Label += TEXT("  (") + Human(UTF8_TO_TCHAR(P.material.c_str())).ToLower() + TEXT(")");
+			const FString Size = SizeOf(P); if (!Size.IsEmpty()) Label += TEXT("  ") + Size;
+			Row(Label, Depth);
+			for (const auto& Child : G.parts) if (Child.parent == P.id) AddPart(Child, Depth + 1);
+		};
+		for (const auto& S : G.systems)
+		{
+			Row(Human(UTF8_TO_TCHAR(S.name.c_str())), 0);
+			for (const auto& P : G.parts)
+				if (P.system == S.id && (P.parent.empty() || P.parent == S.id || !G.part(P.parent))) AddPart(P, 1);
+		}
+		for (const auto& P : G.parts) if (!G.system(P.system) && P.parent.empty()) AddPart(P, 0);
+
+		auto Note = [&](const FString& L) { TSharedPtr<FNexaListRow> R = MakeShared<FNexaListRow>(); R->Label = L; ConceptNotes.Add(R); };
+		for (const auto& Rel : G.relationships)
+		{
+			const auto* A = G.part(Rel.from); const auto* B = G.part(Rel.to);
+			Note(Human(UTF8_TO_TCHAR((A ? A->name : Rel.from).c_str())) + TEXT("  ") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(Rel.type))).Replace(TEXT("_"), TEXT(" "))
+			     + TEXT("  ") + Human(UTF8_TO_TCHAR((B ? B->name : Rel.to).c_str())).ToLower());
+		}
+		if (G.cycle)
+		{
+			FString Stages;
+			for (const auto& St : G.cycle->stages) { if (!Stages.IsEmpty()) Stages += TEXT(" > "); Stages += UTF8_TO_TCHAR(St.name.c_str()); }
+			Note(TEXT("One cycle: ") + Stages);
+		}
+		for (const auto& B : G.behaviours)
+		{
+			const auto* P = G.part(B.part);
+			Note(Human(UTF8_TO_TCHAR((P ? P->name : B.part).c_str())) + TEXT(" ") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(B.kind))).Replace(TEXT("_"), TEXT(" ")) + TEXT("s"));
+		}
+		for (const auto& D : G.dimensions)
+		{
+			const auto* P = G.part(D.part);
+			Note(FString::Printf(TEXT("%s %s about %g %s (estimate)"), *Human(UTF8_TO_TCHAR((P ? P->name : D.part).c_str())),
+				UTF8_TO_TCHAR(nexa::knowledge::name(D.measure)), D.value, UTF8_TO_TCHAR(nexa::knowledge::name(D.unit))));
+		}
+		for (const auto& U : G.uncertainties) Note(TEXT("Not known: ") + FString(UTF8_TO_TCHAR(U.c_str())));
+	}
+	if (ConceptList) ConceptList->RequestListRefresh();
+	if (ConceptNoteList) ConceptNoteList->RequestListRefresh();
+}
+
+// ---- the stopwatch --------------------------------------------------------------------------------------------------
+
+namespace
+{
+FString Clock(double Seconds)
+{
+	const int32 S = FMath::Max(0, FMath::RoundToInt(Seconds));
+	return S < 60 ? FString::Printf(TEXT("%d s"), S) : FString::Printf(TEXT("%d m %02d s"), S / 60, S % 60);
+}
+}
+
+// What each step usually takes on this machine with the 7B (measured: protocol v4 on 2026-09-20 and the runs of
+// 2026-09-27 - A1 16-24 s, A2 59-67 s, B1 39-53 s plus its repairs, B2 73-76 s, B3 126-183 s per half; a cut-off answer
+// is asked once more with double the room). Estimates for the eye, not promises: the line says so when a step runs over.
+float SNexaStudioPanel::ExpectedSecondsFor(int32 Index)
+{
+	switch (static_cast<ENexaStep>(Index))
+	{
+		case ENexaStep::Understanding: return 60.f;    // plus the model load when it is not running yet: 20 s to 4 min here
+		case ENexaStep::Planning: return 90.f;
+		case ENexaStep::Assemblies: return 120.f;
+		case ENexaStep::Components: return 90.f;
+		case ENexaStep::Materials: return 540.f;        // sizes (4 min here, then 4 more when the answer is cut off and asked again) then materials
+		case ENexaStep::Behaviour: return 60.f;
+		default: return 30.f;
+	}
+}
+
+FText SNexaStudioPanel::StepTimeLabel(int32 Index) const
+{
+	const bool bRunning = Subsystem.IsValid() && Subsystem->IsUnderstanding();
+	if (bRunning && Index == StepTimed)
+		return FText::FromString(FString::Printf(TEXT("%s / ~%s"), *Clock(NowSeconds - StepStartedAt), *Clock(ExpectedSecondsFor(Index))));
+	if (StepSeconds.IsValidIndex(Index) && StepSeconds[Index] > 0.0) return FText::FromString(Clock(StepSeconds[Index]));
+	if (bRunning) return FText::FromString(FString::Printf(TEXT("~%s"), *Clock(ExpectedSecondsFor(Index))));
+	return FText::GetEmpty();
+}
+
+FText SNexaStudioPanel::WorkingLine() const
+{
+	if (!Subsystem.IsValid() || !Subsystem->IsUnderstanding())
+		return FText::FromString(TEXT("The local model works for minutes on this machine. Each pass shows here as it lands, the card fills in, and a coarse preview is redrawn after every pass."));
+	const float Expected = StepTimed >= 0 ? ExpectedSecondsFor(StepTimed) : 30.f;
+	const double InStep = NowSeconds - StepStartedAt;
+	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 10 to 16 minutes for a home. The model last answered %s ago."),
+		*Clock(NowSeconds - RunStartedAt), *Clock(Expected), *Clock(NowSeconds - LastNoteChangeAt));
+	if (StepTimed == static_cast<int32>(ENexaStep::Understanding) && !Subsystem->UnderstandingProgress().Contains(TEXT("systems"))) Line += TEXT(" The first step includes starting the local model, 20 s to 4 min on this machine.");
+	if (InStep > Expected) Line += TEXT(" Longer than usual for this step: the model is still answering, nothing is stuck while these seconds move.");
+	return FText::FromString(Line);
+}

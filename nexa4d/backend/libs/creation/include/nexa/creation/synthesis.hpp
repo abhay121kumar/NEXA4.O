@@ -1,0 +1,596 @@
+// nexa::creation — progressive synthesis: a creation plan becomes world content in stages, coarse first.
+//
+// Three rules hold throughout and are what the stages are shaped around:
+//   1. Identity is created once. A part gets its id in the stage that creates it and keeps that id for ever; later
+//      stages only add to it or change its properties. Refinement never deletes and re-adds.
+//   2. The person outranks the machine. Anything they changed while generation was still running is protected, and
+//      a later stage skips it instead of overwriting it.
+//   3. A failed stage costs only that stage. Each stage is one transaction, so a failure leaves everything already
+//      built untouched, records why, and the run can be resumed from the recorded state.
+//
+// Creation hands change sets to a sink and never mentions the runtime kernel, so the same synthesiser drives a plain
+// transaction log in a test and a live kernel in the application.
+#pragma once
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <exception>
+#include <map>
+#include <set>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "nexa/foundation/errors.hpp"
+#include "nexa/foundation/logger.hpp"
+#include "nexa/foundation/ids.hpp"
+#include "nexa/foundation/properties.hpp"
+#include "nexa/foundation/serialization.hpp"
+#include "nexa/foundation/units.hpp"
+#include "nexa/planning/plan.hpp"
+#include "nexa/world/origin.hpp"
+#include "nexa/transactions/changeset.hpp"
+#include "nexa/transactions/transaction_log.hpp"
+
+namespace nexa::creation {
+
+using nexa::foundation::Id;
+using nexa::foundation::Json;
+using nexa::foundation::kNoId;
+using nexa::foundation::PropertyBag;
+using nexa::planning::CreationPlan;
+using nexa::planning::PlanProgress;
+using nexa::transactions::AppliedChange;
+using nexa::transactions::ChangeOp;
+using nexa::transactions::WorldChangeSet;
+
+enum class Stage {
+  Bounding,        // 1. something visible immediately: one coarse box per top-level thing
+  Systems,         // 2. major systems and assemblies, the direct children of a top-level thing
+  SemanticParts,   // 3. the remaining named parts, and the links between them
+  Geometry,        // 4. real shapes replace the coarse boxes
+  Materials,       // 5. materials
+  Constraints,     // 6. limits on what values are allowed
+  Behaviour,       // 7. motion as a function of time
+  TimeModel,       // 8. the state variables that behaviour drives, and their starting values
+  Detail           // 9. remaining detail properties
+};
+
+inline const char* stageName(Stage s) {
+  switch (s) {
+    case Stage::Bounding: return "bounding";
+    case Stage::Systems: return "systems";
+    case Stage::SemanticParts: return "semantic-parts";
+    case Stage::Geometry: return "geometry";
+    case Stage::Materials: return "materials";
+    case Stage::Constraints: return "constraints";
+    case Stage::Behaviour: return "behaviour";
+    case Stage::TimeModel: return "time-model";
+    default: return "detail";
+  }
+}
+
+inline const std::vector<Stage>& allStages() {
+  static const std::vector<Stage> v = {Stage::Bounding, Stage::Systems, Stage::SemanticParts, Stage::Geometry,
+                                       Stage::Materials, Stage::Constraints, Stage::Behaviour, Stage::TimeModel,
+                                       Stage::Detail};
+  return v;
+}
+
+struct StageOutcome {
+  Stage stage = Stage::Bounding;
+  bool ok = false;
+  bool skipped_empty = false;          // the plan asked for nothing at this stage
+  std::string error_code, detail;
+  std::size_t created = 0, updated = 0, protected_skipped = 0;
+};
+
+// Where change sets go.
+class IWorldSink {
+ public:
+  virtual ~IWorldSink() = default;
+  virtual nexa::foundation::Result<AppliedChange> submit(const WorldChangeSet& changes) = 0;
+};
+
+// Properties the person changed while generation was still running, named the way constraints name values:
+// "component:geometry.x", "state.rpm", "frame.position.x".
+class UserEdits {
+ public:
+  void record(Id entity, std::string path) { paths_.insert({entity, std::move(path)}); }
+  bool isProtected(Id entity, const std::string& path) const { return paths_.count({entity, path}) != 0; }
+  std::size_t size() const { return paths_.size(); }
+  void clear() { paths_.clear(); }
+
+ private:
+  std::set<std::pair<Id, std::string>> paths_;
+};
+
+// Everything needed to carry on where a run stopped.
+struct SynthesisState {
+  std::map<std::string, Id> ids;        // plan key -> entity id
+  std::set<std::string> relations_done; // "source|type|target" for links already written
+  PlanProgress progress;
+  std::vector<StageOutcome> outcomes;
+  std::size_t next_stage = 0;
+  bool failed = false;
+  std::string failure_code;
+
+  bool done() const { return next_stage >= allStages().size(); }
+  bool created(const std::string& key) const { return ids.count(key) != 0; }
+
+  Json toJson() const {
+    Json ids_json = Json::object();
+    for (const auto& [k, v] : ids) ids_json[k] = v;
+    Json stages = Json::array();
+    for (const auto& o : outcomes)
+      stages.push_back({{"stage", stageName(o.stage)}, {"ok", o.ok}, {"skipped_empty", o.skipped_empty},
+                        {"error_code", o.error_code}, {"created", o.created}, {"updated", o.updated},
+                        {"protected_skipped", o.protected_skipped}});
+    return Json{{"ids", ids_json}, {"relations_done", relations_done}, {"progress", progress.toJson()},
+                {"stages", stages}, {"next_stage", next_stage}, {"failed", failed}, {"failure_code", failure_code}};
+  }
+
+  static SynthesisState fromJson(const Json& j) {
+    SynthesisState s;
+    if (j.contains("ids") && j.at("ids").is_object())
+      for (auto it = j.at("ids").begin(); it != j.at("ids").end(); ++it) s.ids[it.key()] = it.value().get<Id>();
+    if (j.contains("relations_done") && j.at("relations_done").is_array())
+      for (const auto& t : j.at("relations_done")) s.relations_done.insert(t.get<std::string>());
+    if (j.contains("progress")) s.progress = PlanProgress::fromJson(j.at("progress"));
+    s.next_stage = j.value("next_stage", std::size_t{0});
+    s.failed = j.value("failed", false);
+    s.failure_code = j.value("failure_code", std::string{});
+    return s;
+  }
+};
+
+class Synthesiser {
+ public:
+  Synthesiser(const CreationPlan& plan, IWorldSink& sink, const UserEdits& edits)
+      : plan_(plan), sink_(sink), edits_(edits) {}
+
+  // Runs the next stage that has not run.
+  //
+  // A stage is made of one or two transactions, each atomic. Two are needed where the second depends on identity the
+  // first creates: a link between two parts cannot be written until both parts have ids. A stage that stops part way
+  // is not marked done, and re-running it repeats nothing, because both steps skip what already exists.
+  StageOutcome runNext(SynthesisState& state) const {
+    StageOutcome out;
+    if (state.done()) { out.ok = true; out.skipped_empty = true; return out; }
+    const Stage stage = allStages()[state.next_stage];
+    out.stage = stage;
+
+    WorldChangeSet changes;
+    changes.description = std::string("synthesis: ") + stageName(stage);
+    std::vector<std::string> creating;                 // plan keys created by this stage, in op order
+    // A plan can be malformed: it may come from a language model. A bad plan is a rejected stage, never a crash.
+    try {
+      build(stage, state, changes, creating, out);
+    } catch (const std::exception& e) {
+      return recordFailure(state, out, "INVALID_PLAN_CONTENT", e.what(), creating);
+    }
+
+    bool didAnything = false;
+    if (!changes.ops.empty()) {
+      auto applied = sink_.submit(changes);
+      if (!applied.ok()) return recordFailure(state, out, applied.error().code, applied.error().detail, creating);
+      // Created entity ids come back in op order, so plan keys bind to real identity here and never move again.
+      const auto& made = applied.value().created_entities;
+      for (std::size_t i = 0; i < creating.size() && i < made.size(); ++i) {
+        state.ids[creating[i]] = made[i];
+        state.progress.created_keys.push_back(creating[i]);
+      }
+      out.created += made.size();
+      didAnything = true;
+    }
+
+    // starting values for parts that got identity in this stage: a second transaction, because a value cannot be
+    // set on an id that does not exist until the first transaction lands
+    if (stage == Stage::Bounding || stage == Stage::Systems || stage == Stage::SemanticParts) {
+      WorldChangeSet initial;
+      initial.description = "synthesis: starting values";
+      for (const auto& key : creating) {
+        auto id = state.ids.find(key);
+        if (id == state.ids.end()) continue;
+        for (const auto& e : plan_.entities) if (e.key == key) stateOps(e, id->second, initial);
+      }
+      if (!initial.ops.empty()) {
+        auto applied = sink_.submit(initial);
+        if (!applied.ok()) return recordFailure(state, out, applied.error().code, applied.error().detail, {});
+        out.updated += initial.ops.size();
+        didAnything = true;
+      }
+    }
+
+    if (stage == Stage::SemanticParts) {
+      WorldChangeSet links;
+      links.description = "synthesis: links between parts";
+      std::vector<std::string> tags;
+      for (const auto& r : plan_.relations) {
+        const std::string tag = r.source_key + "|" + r.type + "|" + r.target_key;
+        if (state.relations_done.count(tag)) continue;
+        auto a = state.ids.find(r.source_key), b = state.ids.find(r.target_key);
+        if (a == state.ids.end() || b == state.ids.end()) continue;
+        links.ops.push_back(nexa::transactions::ops::addRelation(nexa::world::RelationType::Custom, a->second, b->second, {{"kind", r.type}}));
+        tags.push_back(tag);
+      }
+      if (!links.ops.empty()) {
+        auto applied = sink_.submit(links);
+        if (!applied.ok()) return recordFailure(state, out, applied.error().code, applied.error().detail, {});
+        for (const auto& tag : tags) state.relations_done.insert(tag);
+        out.updated += tags.size();
+        didAnything = true;
+      }
+    }
+
+    out.ok = true;
+    out.skipped_empty = !didAnything;
+    state.failed = false; state.failure_code.clear();
+    state.outcomes.push_back(out);
+    state.progress.steps_completed++;
+    // Deeper parts wait for their parents' identity: the parts stage runs again while something was created and
+    // parts remain. A round that created nothing advances regardless, so a plan can never spin here.
+    if (stage == Stage::SemanticParts && didAnything && partsRemain(state)) return out;
+    state.next_stage++;
+    return out;
+  }
+
+  // Runs every remaining stage, stopping at the first failure so nothing built is put at risk.
+  std::vector<StageOutcome> runAll(SynthesisState& state) const {
+    std::vector<StageOutcome> results;
+    while (!state.done()) {
+      StageOutcome o = runNext(state);
+      if (o.ok) NEXA_LOG_INFO(std::string("Synthesis stage '") + stageName(o.stage) + "' done : " + std::to_string(o.created) + " entities created, " + std::to_string(o.updated) + " updated"
+                              + (o.skipped_empty ? " (the plan asked for nothing here)" : ""));
+      else NEXA_LOG_ERROR(std::string("Synthesis stage '") + stageName(o.stage) + "' FAILED : " + o.error_code + " - " + o.detail);
+      results.push_back(o);
+      if (!o.ok) break;
+    }
+    return results;
+  }
+
+ private:
+  StageOutcome& recordFailure(SynthesisState& state, StageOutcome& out, std::string code, std::string detail,
+                              const std::vector<std::string>& attempted) const {
+    out.ok = false; out.error_code = std::move(code); out.detail = std::move(detail);
+    state.outcomes.push_back(out);
+    state.failed = true; state.failure_code = out.error_code;
+    for (const auto& key : attempted) state.progress.failed_keys.push_back(key);
+    return out;                                        // next_stage is not advanced: the stage can be retried
+  }
+
+  // ---- plan shape helpers. Structural only: nothing here asks what kind of thing is being built.
+
+  bool isRoot(const nexa::planning::PlannedEntity& e) const { return e.parent_key.empty(); }
+  bool partsRemain(const SynthesisState& state) const {
+    for (const auto& e : plan_.entities) if (!isRoot(e) && !state.created(e.key)) return true;
+    return false;
+  }
+
+  int depth(const std::string& key, int guard = 0) const {
+    if (guard > 64) return guard;
+    for (const auto& e : plan_.entities)
+      if (e.key == key) return e.parent_key.empty() ? 0 : 1 + depth(e.parent_key, guard + 1);
+    return 0;
+  }
+
+  // Plans are written in plain JSON, the way a capability provider or a language model naturally emits them:
+  // {"primitive": "box", "x": 0.5}. The stored property form is tagged, {"t": "double", "v": 0.5}, and decoding one
+  // as the other throws. Both are accepted here, plus {"value": 0.5, "unit": "m"} for a measurement.
+  static nexa::foundation::Property plainToProperty(const Json& v) {
+    if (v.is_boolean()) return nexa::foundation::Property{v.get<bool>()};
+    if (v.is_number_integer()) return nexa::foundation::Property{v.get<std::int64_t>()};
+    if (v.is_number()) return nexa::foundation::Property{v.get<double>()};
+    if (v.is_string()) return nexa::foundation::Property{v.get<std::string>()};
+    if (v.is_object() && v.contains("t") && v.contains("v")) return nexa::foundation::propertyFromJson(v);
+    if (v.is_object() && v.contains("value") && v.at("value").is_number()) {
+      const double n = v.at("value").get<double>();
+      const std::string unit = v.value("unit", std::string("m"));
+      if (unit == "m" || unit == "metre" || unit == "metres") return nexa::foundation::Property{nexa::foundation::metres(n)};
+      if (unit == "mm") return nexa::foundation::Property{nexa::foundation::millimetres(n)};
+      if (unit == "deg" || unit == "degrees") return nexa::foundation::Property{nexa::foundation::degrees(n)};
+      if (unit == "s" || unit == "seconds") return nexa::foundation::Property{nexa::foundation::seconds(n)};
+      if (unit == "kg") return nexa::foundation::Property{nexa::foundation::kilograms(n)};
+      return nexa::foundation::Property{n};
+    }
+    if (v.is_array() && v.size() == 3 && v[0].is_number() && v[1].is_number() && v[2].is_number())
+      return nexa::foundation::Property{nexa::foundation::Vec3{v[0].get<double>(), v[1].get<double>(), v[2].get<double>()}};
+    return nexa::foundation::Property{v};   // other nested objects and arrays are preserved as they are
+  }
+
+  static PropertyBag bagFrom(const Json& j) {
+    PropertyBag b;
+    if (!j.is_object()) return b;
+    for (auto it = j.begin(); it != j.end(); ++it) b.set(it.key(), plainToProperty(it.value()));
+    return b;
+  }
+
+  // The components an entity is born with: the coarse stand-in, and (N3) its origin record with this plan's revision
+  std::vector<std::pair<std::string, PropertyBag>> initialComponents(const nexa::planning::PlannedEntity& e) const {
+    std::vector<std::pair<std::string, PropertyBag>> out{{"geometry", coarseBox(e.components)}};
+    if (e.components.is_object() && e.components.contains("origin"))
+      if (auto r = nexa::world::OriginRecord::fromJson(e.components.at("origin"))) { r->generation_revision = plan_.revision; out.push_back({nexa::world::OriginRecord::kComponentType, r->toProps()}); }
+    return out;
+  }
+
+  bool hasPlannedChildren(const std::string& key) const {
+    for (const auto& e : plan_.entities) if (e.parent_key == key) return true;
+    return false;
+  }
+
+  bool anyChildCreated(const std::string& key, const SynthesisState& state) const {
+    for (const auto& e : plan_.entities) if (e.parent_key == key && state.created(e.key)) return true;
+    return false;
+  }
+
+  // Where the plan says to put a part, and how it is turned. Absent means the parent's origin, unturned.
+  // placement: {"x","y","z"} metres, optional "rotation": [x, y, z] degrees (applied x, then y, then z, world axes)
+  static nexa::foundation::Transform placementOf(const Json& components) {
+    nexa::foundation::Transform t;
+    if (!components.is_object() || !components.contains("placement") || !components.at("placement").is_object()) return t;
+    const Json& p = components.at("placement");
+    t.position.x = p.value("x", 0.0); t.position.y = p.value("y", 0.0); t.position.z = p.value("z", 0.0);
+    if (p.contains("rotation") && p.at("rotation").is_array() && p.at("rotation").size() == 3) {
+      t.rotation_deg.x = p.at("rotation")[0].get<double>();
+      t.rotation_deg.y = p.at("rotation")[1].get<double>();
+      t.rotation_deg.z = p.at("rotation")[2].get<double>();
+    }
+    return t;
+  }
+
+  // Starting values a part carries from the plan: components["state"] = {"height_m": 0.45}
+  static void stateOps(const nexa::planning::PlannedEntity& e, Id id, WorldChangeSet& changes) {
+    if (!e.components.is_object() || !e.components.contains("state") || !e.components.at("state").is_object()) return;
+    for (auto it = e.components.at("state").begin(); it != e.components.at("state").end(); ++it)
+      changes.ops.push_back(nexa::transactions::ops::setState(id, it.key(), plainToProperty(it.value())));
+  }
+
+  // A coarse stand-in so there is something to look at before real geometry exists.
+  static PropertyBag coarseBox(const Json& components) {
+    PropertyBag b;
+    double x = 1.0, y = 1.0, z = 1.0;
+    if (components.is_object() && components.contains("bounding") && components.at("bounding").is_object()) {
+      const Json& bb = components.at("bounding");
+      x = bb.value("x", 1.0); y = bb.value("y", 1.0); z = bb.value("z", 1.0);
+    }
+    b.set("primitive", std::string("box"));
+    b.set("x", nexa::foundation::metres(x));
+    b.set("y", nexa::foundation::metres(y));
+    b.set("z", nexa::foundation::metres(z));
+    b.set("coarse", true);
+    return b;
+  }
+
+  // The starting value the plan gave for a state variable: the part's own planned state first, then any behaviour
+  // that declares one, else zero. Overwriting a planned value with zero here once tripped the limit being added.
+  double initialFor(const std::string& target_key, const std::string& var) const {
+    for (const auto& e : plan_.entities)
+      if (e.key == target_key && e.components.is_object() && e.components.contains("state") && e.components.at("state").is_object() &&
+          e.components.at("state").contains(var) && e.components.at("state").at(var).is_number())
+        return e.components.at("state").at(var).get<double>();
+    if (!plan_.behaviours.is_array()) return 0.0;
+    for (const Json& b : plan_.behaviours) {
+      if (!b.is_object()) continue;
+      if (b.value("target_key", std::string{}) == target_key && b.value("state_var", std::string{}) == var)
+        return b.value("initial", 0.0);
+    }
+    return 0.0;
+  }
+
+  const Json* componentOf(const nexa::planning::PlannedEntity& e, const char* type) const {
+    if (!e.components.is_object() || !e.components.contains(type)) return nullptr;
+    const Json& c = e.components.at(type);
+    return c.is_object() ? &c : nullptr;
+  }
+
+  // Adds or refines one component, honouring protected properties. Returns ops appended.
+  void applyComponent(const std::string& type, Id entity, const Json& props, bool entityHadIt,
+                      WorldChangeSet& changes, StageOutcome& out) const {
+    PropertyBag bag = bagFrom(props);
+    PropertyBag allowed;
+    for (const auto& [key, value] : bag.items()) {
+      const std::string path = "component:" + type + "." + key;
+      if (edits_.isProtected(entity, path)) { out.protected_skipped++; continue; }
+      allowed.set(key, value);
+    }
+    if (allowed.empty()) return;
+    if (entityHadIt) {
+      // the component already exists (a coarse stand-in): change its properties, keeping the same component, and
+      // erase what the stand-in carried that the real shape does not (a cylinder has no width, depth or height box)
+      for (const auto& [key, value] : allowed.items())
+        changes.ops.push_back(nexa::transactions::ops::setComponentPropertyByType(entity, type, key, value));
+      for (const char* stale : {"coarse", "x", "y", "z", "radius", "height", "major_radius", "minor_radius"})
+        if (!allowed.has(stale) && !edits_.isProtected(entity, "component:" + type + "." + stale))
+          changes.ops.push_back(nexa::transactions::ops::eraseComponentPropertyByType(entity, type, stale));
+      out.updated++;
+    } else {
+      changes.ops.push_back(nexa::transactions::ops::addComponent(entity, type, allowed));
+      out.updated++;
+    }
+  }
+
+  void build(Stage stage, const SynthesisState& state, WorldChangeSet& changes,
+             std::vector<std::string>& creating, StageOutcome& out) const {
+    switch (stage) {
+      case Stage::Bounding:
+        for (const auto& e : plan_.entities) {
+          if (!isRoot(e) || state.created(e.key)) continue;
+          ChangeOp op = nexa::transactions::ops::addEntityWith(e.name, e.semantic_type, kNoId, initialComponents(e));
+          op.transform = placementOf(e.components);
+          changes.ops.push_back(std::move(op));
+          creating.push_back(e.key);
+        }
+        break;
+
+      case Stage::Systems:
+      case Stage::SemanticParts: {
+        const bool wantDepthOne = (stage == Stage::Systems);
+        // parents first, so a child never asks for an id that does not exist yet
+        std::vector<const nexa::planning::PlannedEntity*> ordered;
+        for (const auto& e : plan_.entities) {
+          if (isRoot(e) || state.created(e.key)) continue;
+          const bool depthOne = depth(e.key) == 1;
+          if (depthOne != wantDepthOne) continue;
+          ordered.push_back(&e);
+        }
+        std::stable_sort(ordered.begin(), ordered.end(),
+                         [this](const nexa::planning::PlannedEntity* a, const nexa::planning::PlannedEntity* b) {
+                           return depth(a->key) < depth(b->key);
+                         });
+        for (const auto* e : ordered) {
+          // A part whose parent has no identity yet waits for the next round of this stage: ids come back only when
+          // a transaction lands, so a grandchild can never be created in the same transaction as its parent.
+          auto parent = state.ids.find(e->parent_key);
+          if (parent == state.ids.end()) continue;
+          const Id parentId = parent->second;
+          ChangeOp op = nexa::transactions::ops::addEntityWith(e->name, e->semantic_type, parentId, initialComponents(*e));
+          op.transform = placementOf(e->components);
+          changes.ops.push_back(std::move(op));
+          creating.push_back(e->key);
+        }
+        break;   // links are written after this stage's parts have identity, in runNext
+      }
+
+      case Stage::Geometry:
+      case Stage::Materials: {
+        const char* type = stage == Stage::Geometry ? "geometry" : "material";
+        for (const auto& e : plan_.entities) {
+          auto it = state.ids.find(e.key);
+          if (it == state.ids.end()) continue;
+          const Json* props = componentOf(e, type);
+          // A thing that holds other things and has no shape of its own is a container. Its coarse stand-in existed
+          // only so there was something to see immediately; once its contents exist the stand-in hides them, so it
+          // is retired here. Without this the first thing anyone sees of a finished world is a solid block.
+          if (stage == Stage::Geometry && !props && hasPlannedChildren(e.key) && anyChildCreated(e.key, state)) {
+            changes.ops.push_back(nexa::transactions::ops::removeComponentByType(it->second, "geometry"));
+            out.updated++;
+            continue;
+          }
+          if (!props) continue;
+          // every entity was given a coarse geometry when it was created, so geometry refines and material is new
+          applyComponent(type, it->second, *props, stage == Stage::Geometry, changes, out);
+        }
+        break;
+      }
+
+      case Stage::Constraints:
+        if (plan_.constraints.is_array())
+          for (const Json& c : plan_.constraints) {
+            if (!c.is_object()) continue;
+            auto it = state.ids.find(c.value("entity_key", std::string{}));
+            if (it == state.ids.end()) continue;
+            nexa::world::Constraint k;
+            k.type = nexa::world::constraintTypeFromName(c.value("type", std::string("Range")));
+            k.entity_a = it->second;
+            k.path_a = c.value("path", std::string{});
+            if (c.contains("min")) k.min = c.at("min").get<double>();
+            if (c.contains("max")) k.max = c.at("max").get<double>();
+            if (c.contains("fixed")) k.fixed = c.at("fixed").get<double>();
+            k.message = c.value("message", std::string{});
+            if (k.path_a.empty()) continue;
+            // A limit on a value that does not exist yet is a violation the moment it is added, which would reject
+            // the whole stage. So the value it names is brought into existence first, at its planned starting value.
+            if (k.path_a.rfind("state.", 0) == 0) {
+              const std::string var = k.path_a.substr(6);
+              const std::string statePath = "state." + var;
+              if (!edits_.isProtected(it->second, statePath))
+                changes.ops.push_back(nexa::transactions::ops::setState(it->second, var, initialFor(c.value("entity_key", std::string{}), var)));
+            }
+            changes.ops.push_back(nexa::transactions::ops::addConstraint(k));
+          }
+        if (plan_.dependencies.is_array())
+          for (const Json& r : plan_.dependencies) {
+            if (!r.is_object()) continue;
+            auto src = state.ids.find(r.value("source_key", std::string{}));
+            auto dep = state.ids.find(r.value("dependent_key", std::string{}));
+            if (src == state.ids.end() || dep == state.ids.end()) continue;
+            nexa::world::DependencyRule rule;
+            rule.source_entity = src->second; rule.source_path = r.value("source_path", std::string{});
+            rule.dependent_entity = dep->second; rule.dependent_path = r.value("dependent_path", std::string{});
+            rule.factor = r.value("factor", 1.0); rule.offset = r.value("offset", 0.0);
+            if (rule.source_path.empty() || rule.dependent_path.empty()) continue;
+            changes.ops.push_back(nexa::transactions::ops::addDependency(rule));
+            out.updated++;
+          }
+        break;
+
+      case Stage::Behaviour:
+        if (plan_.behaviours.is_array())
+          for (const Json& b : plan_.behaviours) {
+            if (!b.is_object()) continue;
+            auto it = state.ids.find(b.value("target_key", std::string{}));
+            if (it == state.ids.end()) continue;
+            const std::string var = b.value("state_var", std::string{});
+            if (var.empty()) continue;
+            std::map<std::string, double> params;
+            if (b.contains("params") && b.at("params").is_object())
+              for (auto p = b.at("params").begin(); p != b.at("params").end(); ++p)
+                if (p.value().is_number()) params[p.key()] = p.value().get<double>();
+            changes.ops.push_back(nexa::transactions::ops::addBehaviour(
+                it->second, nexa::world::behaviourTypeFromName(b.value("type", std::string("Rotate"))), var, params));
+          }
+        break;
+
+      case Stage::TimeModel:
+        // named states and the span of time they occupy, so the thing can be inspected at the moments that matter
+        if (plan_.timeline.is_object()) {
+          const double duration = plan_.timeline.value("duration_s", 0.0);
+          if (duration > 0.0) changes.ops.push_back(nexa::transactions::ops::setTimelineDuration(duration));
+          if (plan_.timeline.contains("states") && plan_.timeline.at("states").is_array())
+            for (const Json& s : plan_.timeline.at("states")) {
+              if (!s.is_object() || !s.contains("name")) continue;
+              Id target = kNoId;
+              if (s.contains("target_key")) {
+                auto it = state.ids.find(s.at("target_key").get<std::string>());
+                if (it != state.ids.end()) target = it->second;
+              }
+              changes.ops.push_back(nexa::transactions::ops::addNamedState(s.value("t", 0.0), s.at("name").get<std::string>(), target));
+              out.updated++;
+            }
+          // keyframes: [{"target_key","t","var","value"}], the values a part's state passes through over time
+          if (plan_.timeline.contains("keys") && plan_.timeline.at("keys").is_array())
+            for (const Json& k : plan_.timeline.at("keys")) {
+              if (!k.is_object() || !k.contains("target_key") || !k.contains("var")) continue;
+              auto it = state.ids.find(k.at("target_key").get<std::string>());
+              if (it == state.ids.end()) continue;
+              const std::string var = k.at("var").get<std::string>();
+              if (edits_.isProtected(it->second, "state." + var)) { out.protected_skipped++; continue; }
+              changes.ops.push_back(nexa::transactions::ops::addKeyframe(it->second, k.value("t", 0.0), var,
+                                                                          plainToProperty(k.contains("value") ? k.at("value") : Json(0.0))));
+              out.updated++;
+            }
+        }
+        // the variables behaviour drives, with their starting values, so the world has a state at t = 0
+        if (plan_.behaviours.is_array())
+          for (const Json& b : plan_.behaviours) {
+            if (!b.is_object()) continue;
+            auto it = state.ids.find(b.value("target_key", std::string{}));
+            if (it == state.ids.end()) continue;
+            const std::string var = b.value("state_var", std::string{});
+            if (var.empty()) continue;
+            const std::string path = "state." + var;
+            if (edits_.isProtected(it->second, path)) { out.protected_skipped++; continue; }
+            changes.ops.push_back(nexa::transactions::ops::setState(it->second, var, b.value("initial", 0.0)));
+            out.updated++;
+          }
+        break;
+
+      case Stage::Detail:
+        for (const auto& e : plan_.entities) {
+          auto it = state.ids.find(e.key);
+          if (it == state.ids.end()) continue;
+          const Json* props = componentOf(e, "detail");
+          if (!props) continue;
+          applyComponent("detail", it->second, *props, false, changes, out);
+        }
+        break;
+    }
+  }
+
+  const CreationPlan& plan_;
+  IWorldSink& sink_;
+  const UserEdits& edits_;
+};
+
+}  // namespace nexa::creation

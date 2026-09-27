@@ -69,14 +69,18 @@ stool/.run-tmp/
 /tmp/
 
 # ---- nexa4d (generic 4D creation app) build output and compiler temporaries ----
-nexa4d/.build/
 nexa4d/builds/
+nexa4d/logs/
+# the AI agent's own testing output (pictures, harness logs, scratch, evidence); only its README and harness scripts are kept
+nexa4d/third_party/ai_agent_debugging/*
+!nexa4d/third_party/ai_agent_debugging/README.md
+!nexa4d/third_party/ai_agent_debugging/harness/
 # Unreal writes these beside the project and plugin files and cannot be told to put them elsewhere (owner-accepted exception)
-nexa4d/apps/studio/Binaries/
-nexa4d/apps/studio/Intermediate/
-nexa4d/apps/studio/Saved/
-nexa4d/apps/studio/DerivedDataCache/
-nexa4d/apps/studio/.vs/
-nexa4d/apps/studio/*.sln
-nexa4d/adapters/rendering/unreal/NexaProjection/Binaries/
-nexa4d/adapters/rendering/unreal/NexaProjection/Intermediate/
+nexa4d/frontend/studio/Binaries/
+nexa4d/frontend/studio/Intermediate/
+nexa4d/frontend/studio/Saved/
+nexa4d/frontend/studio/DerivedDataCache/
+nexa4d/frontend/studio/.vs/
+nexa4d/frontend/studio/*.sln
+nexa4d/frontend/rendering/unreal/NexaProjection/Binaries/
+nexa4d/frontend/rendering/unreal/NexaProjection/Intermediate/
