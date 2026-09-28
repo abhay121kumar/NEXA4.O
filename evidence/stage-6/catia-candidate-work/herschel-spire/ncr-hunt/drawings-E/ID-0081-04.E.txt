@@ -1,15 +1,0 @@
-HERSCHEL                                                 Drawing Change List
-29.01.2009             HP-2-ASED-ID-0081-04-0E: Cryostat Harness CVV External CCH & SIH
-
-Related                                                               Actual Status                           Previous Status
-   Drawing                                                                Issue E                                   Issue D
-       Section
-                                                                                                                        -
-                                                        Grid                                                            -
-                                                            location
-            Objective
-
-main view  updated     A/B 8                                          PACS re routing acc. HP-2-ASED-NC-1772
-main view  updated                                                    LOU Baffle Harness implemented
-main view  added                                                      LOU Connector bracket discription
-

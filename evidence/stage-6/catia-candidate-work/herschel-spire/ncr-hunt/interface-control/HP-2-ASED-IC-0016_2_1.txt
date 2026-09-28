@@ -1,277 +1,0 @@
-
-SPIRE-AST-DOC-002178
-
-EADS Astrium                                                    EPLM SPIRE SIH EICD PFM
-                                                                                                                                                   Herschel
-
-
-Issue                Date                Sheet            Description of Change                                                                                      Release
-1.0                  04.05.04            All              Release of the document
-
-       1.0           10.11.04                             Redlined Version of issue 1.0 according to SPIRE IIDB issue 3.2
-  Redlined
-   Version
-2.0                  11.03.05            All              Update Pin Allocation List SPIRE incl. SVM part
-                                                          Implementation of                      HP-2-ASED-DC-0017 issue 1.0
-                                                                                                 HP-2-ASED-DC-0028 issue 1.0
-
-2.1                  03.08.06            All                     Implementation of :
-
-                                                                 HP-121432-CASA-NC-0895
-                                                          -            Error in SPIRE CVV Internal Harness definition
-
-                                                                 HP-121432-CASA-NC-0912
-                                                          -            Discrepancy in SPIRE Harness Definition Shielding of
-                                                                       GND Wires
-
-                                                                 HP-121432-CASA-NC-0941
-                                                          -            SPIRE SIH Double Pin Allocation Pin 7 Bundle C3 (PFM
-                                                                       & EQM)
-
-                                                                 HP-121432-CASA-NC-1146
-                                                          -            Difference between EQM & PFM SVM SPIRE SIH
-                                                                       Bundle 11
-
-                                                                 HP-121432-CASA-NC-2112
-                                                          -            Change Backshell List in SPIRE SVM PFM Harness
-
-
-                                                                 Update Pin Allocation List according current development
-                                                                 status
-                                                          -            streamlining and review w.r.t located typos
-                                                          -            set NC summary for each connector
-
-
-
-
-
-
-
-
-
-Doc. No:         HP-2-ASED-IC-0016                                                                                                                       Page         2
-Issue:           2.1
-Date:            03.08.2006                               File: HP-2-ASED-IC-0016_2_1.doc
-
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           Table of Content
-           1                 Scope                                                                                                                         6
-           2                 Documents                                                                                                                     7
-           2.1               Applicable Documents                                                                                                          7
-           2.2               Reference Documents                                                                                                           7
-           3                 EPLM SPIRE SIH PFM Pin Allocation List Harness                                                                                8
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     3
-Issue:         2.1
-Date:           03.08.2006                          File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           Table of Figures
-
-           -
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     4
-Issue:         2.1
-Date:           03.08.2006                          File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           List of Tables
-
-           -
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     5
-Issue:         2.1
-Date:           03.08.2006                          File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                                  EPLM SPIRE SIH EICD PFM
-                                                                                                                                                    Herschel
-
-            1              Scope
-            This Interface Control Document (ICD) describes the electrical interfaces of the HERSCHEL EPLM
-            SPIRE SIH PFM Harness Pin Allocation.
-            It is also referenced in the overall HERSCHEL EPLM electrical ICD HP-2-ASED-IC-0001 [AD1]as Sub
-            ICD.
-            Therefore all common information about the used harness and connector types are described in ICD
-            HP-2-ASED-IC-0001 [AD1].
-            The SPIRE scientific instrument harness (SPIRE-SIH) is designed to interconnect the SPIRE
-            instrument units at the FPU with the SPIRE instrument units at SVM and all other necessary
-            supporting units.
-            For information management a database (ACCESS based) called CAIE (Computer Aided Interface
-            Engineering) will be used. The HEPLM CAIE Data Base contents provides all the necessary
-            information for supporting the automated verification of the electrical interfaces with (IDAS) an
-            Integrated Data Acquisition System
-            This document summarised the Harness Pin Allocation for SPIRE EPLM Scientific Instrument Harness
-            PFM.
-
-
-
-
-
-
-
-
-
-
-Doc. No:         HP-2-ASED-IC-0016                                                                                                                       Page
-                                                                                                                                                                      6
-Issue:           2.1
-Date:            03.08.2006                               File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           3             EPLM SPIRE SIH PFM Pin Allocation List Harness
-
-           All changes in pin allocation and the appropriate data are identified in the change log sheet of this
-           document.
-           The comment column belongs to the source connector shown in the header of the page and
-           respectively the corresponding cable and pin on the left side of the table.
-           Those comments have to be seen as an additional information source.
-           The following abbreviations are used in the comment column.
-
-           CS-xxxxx               Cable Shield (CS) for cable xxxxx; where “xxxxx” is normally referenced to the “Ch.ID”
-
-           If there is more than one cable per Channel, this reference is especially addressed to the cable code.
-
-           All common information about the used harness and connector types are described in ICD
-           HP-2-ASED-IC-0001 [AD1].
-
-           The related Data Base is SPIRE_PFM_4_6_20060731_1529.mdb.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     8
-Issue:         2.1
-Date:           03.08.2006                          File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-
-                                                         E N D   O F   D O C U M E N T
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                   665
-Issue:         2.1
-Date:           03.08.2006                          File: HP-2-ASED-IC-0016_2_1.doc
-
-
-EADS Astrium                                             EPLM SPIRE SIH EICD PFM
-                                                                                                                                         Herschel
-
-
-
-
-              Name                                            Dep./Comp.                         Name                                           Dep./Comp.
-              Alberti von Mathias Dr.                         AOE22                      x       Wietbrock Walter                               AET12
-     x        Barlage Bernhard                                AED11                              Wöhler Hans                                    AOE22
-     x        Bayer Thomas                                    AOA52
-              Fehringer Alexander                             AOE13
-              Geiger Hermann                                  AOA52
-     x        Gerner Willi                                    AED11
-     x        Grasl Andreas                                   OTN/AET52
-              Grasshoff Brigitte                              AET12
-              Hauser Armin                                    AOE22
-     x        Hendry David                                    Terma Resid.               x       Alcatel                                        ASP
-              Hinger Jürgen                                   AOE22                      x       ESA/ESTEC                                      ESA
-     x        Hohn Rüdiger                                    AED65
-              Huber Johann                                    AOA52                              Instruments:
-     x        Hund Walter                                     ASE442                             MPE (PACS)                                     MPE
-     x        Idler Siegmund                                  AED432                     x       RAL (SPIRE)                                    RAL
-              Ivády von András                                FAE22                              SRON (HIFI)                                    SRON
-              Jahn Gerd Dr.                                   AOE22
-              Kalde Clemens                                   APE3                               Subcontractors:
-     x        Kameter Rudolf                                  OTN/AET52                          Air Liquide, Space Department                  AIR
-              Kettner Bernhard                                AET42                              Air Liquide, Space Department                  AIRS
-     x        Knoblauch August                                AET32                              Air Liquide, Orbital System                    AIRT
-     x        Koelle Markus                                   AOA53                              Alcatel Bell Space                             ABSP
-     x        Kroeker Jürgen                                  AED65                              Astrium Sub-Subsyst. & Equipment ASSE
-              Kunz Oliver Dr.                                 AOE22                              Austrian Aerospace                             AAE
-              Lamprecht Ernst                                 OTN/ASI21                          Austrian Aerospace                             AAEM
-     x        Lang Jürgen                                     ASE442                             APCO Technologies S. A.                        APCO
-              Langfermann Michael                             AOA51                              Bieri Engineering B. V.                        BIER
-              Mack Paul                                       OTN/AET52                          BOC Edwards                                    BOCE
-              Müller Jörg                                     AOA52                              Dutch Space Solar Arrays                       DSSA
-     x        Pastorino Michel                                ASPI Resid.                x       EADS CASA Espacio                              CASA
-              Peltz Heinz-Willi                               AOE13                              EADS CASA Espacio                              ECAS
-              Pietroboni Karin                                AED65                              EADS Space Transportation                      ASIP
-              Platzer Wilhelm                                 AED22                              Eurocopter                                     ECD
-              Rebholz Reinhold                                AOA51                              HTS AG Zürich                                  HTSZ
-              Reuß Friedhelm                                  AED62                              Linde                                          LIND
-     x        Rühe Wolfgang                                   AED65                              Patria New Technologies Oy                     PANT
-              Runge Axel                                      OTN/AET52                          Phoenix, Volkmarsen                            PHOE
-              Sachsse Bernt                                   AED21                              Prototech AS                                   PROT
-              Schink Dietmar                                  AED44                              QMC Instruments Ltd.                           QMC
-     x        Schlosser Christian                             OTN/AET52                          Rembe, Brilon                                  REMB
-              Schmidt Rudolf                                  FAE22                              Rosemount Aerospace GmbH                       ROSE
-              Schweickert Gunn                                AOE22                              RYMSA, Radiación y Microondas S.A. RYM
-     x        Steininger Eric                                 AED44                              SENER Ingenieria SA                            SEN
-     x        Stritter Rene                                   AED11                              Stöhr, Königsbrunn                             STOE
-              Tenhaeff Dieter                                 AOE22                              Terma A/S, Herlev                              TER
-              Thörmer Klaus-Horst Dr.                         OTN/AED65
-              Wagner Klaus                                    AOE22
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                             Page
-                                                                                                                                                         666
-Issue:          2.1
-Date:           03.08.2006                            File: HP-2-ASED-IC-0016_2_1.doc
-
-
-

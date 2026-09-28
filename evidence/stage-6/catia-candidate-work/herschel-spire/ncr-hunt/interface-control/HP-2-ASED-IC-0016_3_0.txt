@@ -1,402 +1,0 @@
-
-EADS Astrium                                              EPLM SPIRE SIH EICD PFM
-                                                                                                                                    Herschel
-
-
-Issue               Date                    Sheet           Description of Change                                                                      Release
-1.0                 04.05.04                All             Release of the document
-
-      1.0           10.11.04                                Redlined Version of issue 1.0 according to SPIRE IIDB issue
-                                                            3.2
-  Redlined
-   Version
-2.0                 11.03.05                All             Update Pin Allocation List SPIRE incl. SVM part
-                                                            Implementation of                  HP-2-ASED-DC-0017 issue 1.0
-                                                                                               HP-2-ASED-DC-0028 issue 1.0
-
-2.1                 03.08.06                All                   Implementation of :
-
-                                                                  HP-121432-CASA-NC-0895
-                                                            -          Error in SPIRE CVV Internal Harness definition
-
-                                                                  HP-121432-CASA-NC-0912
-                                                            -          Discrepancy in SPIRE Harness Definition Shielding
-                                                                  of  GND Wires
-
-                                                                  HP-121432-CASA-NC-0941
-                                                            -          SPIRE SIH Double Pin Allocation Pin 7 Bundle C3
-                                                                  (PFM             & EQM)
-
-                                                                  HP-121432-CASA-NC-1146
-                                                            -          Difference between EQM & PFM SVM SPIRE SIH
-                                                                       Bundle 11
-
-                                                                  HP-121432-CASA-NC-2112
-                                                            -          Change Backshell List in SPIRE SVM PFM Harness
-
-
-                                                                  Update Pin Allocation List according current development
-                                                                  status
-                                                            -          streamlining and review w.r.t located typos
-                                                            -          set NC summary for each connector
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page        2
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-
-EADS Astrium                                              EPLM SPIRE SIH EICD PFM
-                                                                                                                                    Herschel
-
-Issue               Date                    Sheet           Description of Change                                                                      Release
-3.0                 27.02.2009              All             Implementation of :
-                                                                       H-P-ASP-CR-0961 / 04.04.07
-                                                                       (see also HP-2-ASED-PR-0087 iss. 1 / 16.04.07)
-                                                                       Delete wrong aditional ground wire on                     211121J032
-
-                                                            Update Pin Allocation List according current development
-                                                            status
-
-                                                            Implementation of Harness wiring lists for LPU
-                                                            ( see SPIRE-RAL-PRJ-000608 Iss. 1.4 Date: 01/08/2007)
-
-
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page        3
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           Table of Content
-           1                 Scope                                                                                                                         3
-           2                 Documents                                                                                                                     3
-           2.1               Applicable Documents                                                                                                          3
-           2.2               Reference Documents                                                                                                           3
-           3                 EPLM SPIRE SIH PFM Pin Allocation List Harness                                                                                3
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     4
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           Table of Figures
-
-           N / A
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     5
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           List of Tables
-
-           N / A
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     6
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           1             Scope
-           This Interface Control Document (ICD) describes the electrical interfaces of the HERSCHEL EPLM
-           SPIRE SIH PFM Harness Pin Allocation.
-           The SPIRE scientific instrument harness (SPIRE-SIH) is designed to interconnect the SPIRE
-           instrument units at the FPU with the SPIRE instrument units at SVM and all other necessary
-           supporting units.
-           For information management a database (ACCESS based) called CAIE (Computer Aided Interface
-           Engineering) will be used. The HEPLM CAIE Data Base contents provides all the necessary
-           information for supporting the automated verification of the electrical interfaces with (IDAS) an
-           Integrated Data Acquisition System
-           This document summarised the Harness Pin Allocation for SPIRE EPLM Scientific Instrument Harness
-           PFM.
-
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     7
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-           2             Documents
-           2.1           Applicable Documents
-           [AD1]       Herschel/Planck Instrument Interface Document, Part A,
-                                                                     SCI-PT-IIDA-04624
-           [AD2]       Herschel/Planck Instrument Interface Document, Part B; Instrument “SPIRE”,
-                                                                     SCI-PT-IIDB/SPIRE-02124 PART B
-           [AD3]       Cryo Harness Interconnection diagram - SIH SPIRE,
-                                                                     HP-2-ASED-ID-0091
-           [AD4]       CRYO-HARNESS BRANCH CHARACTERISTICS,
-                                                                     HP-2-ASED-TN-0085
-
-           2.2           Reference Documents
-           [RD1]      Herschel-Planck EMC Analyses, H-P-1-ASPI-AN-0202
-           [RD2]      HERSCHEL PLM Grounding Scheme", HP-2-ASED-DW-0001
-           [RD3]      Herschel PLM EICD, HP-2-ASPI-ID-062
-           [RD4]      Cryo Harness Description, HP-2-ASED-TN-0103
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                     8
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                                  EPLM SPIRE SIH EICD PFM
-                                                                                                                                                    Herschel
-
-            3              EPLM SPIRE SIH PFM Pin Allocation List Harness
-            This chapter contains the harness pin allocation as well as cable and connector type list of the SPIRE
-            SIH.
-
-            All changes in pin allocation and the appropriate data are identified in the change log sheet of this
-            document.
-            The comment column belongs to the source connector shown in the header of the page and
-            respectively the corresponding cable and pin on the left side of the table.
-            Those comments have to be seen as an additional information source.
-
-            Due to some recently updates the pin allocation based on the data base is completed by some red
-            marked information to be inline and equal to the as build status
-
-
-            The related Data Base is SPIRE_PFM_5_3_20090227_1130.mdb.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Doc. No:         HP-2-ASED-IC-0016                                                                                                                       Page
-                                                                                                                                                                      9
-Issue:           3.0
-Date:            27.02.2009                               File: HP-2-ASED-IC-0016_3_0.doc
-
-
-                                                                                         Doc. No. : HP-2-ASED-IC-0016
-   Astrium GmbH
-
-                                        Cable Type List                                  Issue : 3.0              Date :  27.02.2009
-Project:
-                                                                                         Sheet : 10 (of 599)
-         HERSCHEL
-
-Cable       Cable                                                                               No. of               No. of
-Code        Type           Cable Type Name                                                      Cores    Twisted    Shields
-
-  1         010B0          1Core, no Shd, Core Brass                                               1        No          0
-  7         012SS          1Core, 2Shd, Core St., Shd St.                                          1        No          2
-  5         021BS          2Core, 1Shd, Core Brass, Shd St.                                        2        Yes         1
-  5         021SS          2Core, 1Shd, Core St., Shd St.                                          2        Yes         1
-  5         022BS          2Core 2Shd, Core Br,Shd St.                                             2        Yes         1
-  5         022SS          2Core 2Shd, CoreSt.,Shd St.                                             2        Yes         1
-  3         030S0          3Core, no Shd, Core St.                                                 3        No          0
-  6         031BS          3Core, 1Shd, Core Brass, Shd St.                                        3        Yes         1
-  3         040B0          4Core, no Shd, Core Brass                                               4        Yes         0
-  6         041BS          4 Core, 1Shd, Core Br, Shd St.                                          4        Yes         1
-  6         041SS          4 Core, 1Shd, Core St., Shd St.                                         4        Yes         1
-  6         121SS          12Core, 1Shd, Core St., Shd St.                                        12        Yes         1
-  0         12AXD          12 core , 2 Shd; S,S (4x030S0)                                         12        Yes         2
-  0         NA             no physical wire                                                        0        No          0
-  5         T01C0          1Core, no Shd, Core Cop.                                                1        No          0
-  5         T04C0          4Core, no Shd, Core Copper                                              4        Yes         0
-  5         TS2CC          2Core, 1Shd, Core Cop, Shd Cop                                          2        Yes         1
-  6         TS3CC          3Core, 1Shd, Core Cop, Shd Cop                                          3        Yes         1
-  6         TS4CC          4 Core, 1Shd, Core Cop, Shd Cop                                         4        Yes         1
-
-                                                                                                                Doc. No. : HP-2-ASED-IC-0016
-    Astrium GmbH
-                                                               Connector
-                                                                                                                Issue : 3.0                    Date :  27.02.2009
-Project:
-                                                                 Type List                                      Sheet : 11 (of 599)
-           HERSCHEL
-
-                                                                                               Pin /         No. of
-                     Connector Type                                Manufacturer                Sock          Pins
-
-                     197-011P-24-35PN-429                          GLENAIR                      P            128
-                     197-012P-24-35SN-429                          GLENAIR                      S            128
-                     3401-00201B-DAMA-15P-NMB                      GLENAIR                      P              15
-                     3401-00201B-DAMA-15S-NMB                      CANNON                       S              15
-                     3401-00201B-DBMA-25P-NMB                      CANNON                       P              25
-                     3401-00201B-DBMA-25S-NMB                      CANNON                       S              25
-                     3401-00201B-DCMA-37P-NMB                      CANNON                       P              37
-                     3401-00201B-DCMA-37S-NMB                      CANNON                       S              37
-                     3401-00201B-DDMA-50P-NMB                      CANNON                       P              50
-                     3401-00201B-DDMA-50S-NMB                      CANNON                       S              50
-                     3401-00201B-DEMA-09P-NMB                      CANNON                       P                9
-                     3401-00201B-DEMA-09S-NMB                      CANNON                       S                9
-                     3401-00202B-DDMA-78P-NMB                      CANNON                       P              78
-                     3401-00202B-DDMA-78S-NMB                      CANNON                       S              78
-                     3401-02901B-25P-FR1xxy                        CANNON                       P              25
-                     3401-02901B-37S-FR1xxy                        CANNON                       S              37
-                     3401-04401B-03-10-35PA                        GLENAIR                      P              13
-                     3401-04401B-03-10-35PN                        GLENAIR                      P              13
-                     3401-04401B-03-24-35PN                        GLENAIR                      P            128
-                     3401-04401B-06G-10-35SB                       GLENAIR                      S              13
-                     3401-04401B-06G-10-35SN                       GLENAIR                      S              13
-                     3401-04401B-06G-24-35SN                       GLENAIR                      S            128
-                     MWDM-2L-25S-6C3-.630-429                      GLENAIR                      S              25
-                     MWDM-2L-37P-6C3-.630-429                      GLENAIR                      P              37
-
-EADS Astrium                                           EPLM SPIRE SIH EICD PFM
-                                                                                                                                     Herschel
-
-
-                                                         E N D   O F   D O C U M E N T
-
-
-
-
-
-
-
-
-
-Doc. No:        HP-2-ASED-IC-0016                                                                                                        Page
-                                                                                                                                                   598
-Issue:         3.0
-Date:           27.02.2009                          File: HP-2-ASED-IC-0016_3_0.doc
-
-
-EADS Astrium                                                 EPLM SPIRE SIH EICD PFM
-                                                                                                                                                 Herschel
-
-
-
-
-               Name                                              Dep./Comp.                           Name                                               Dep./Comp.
-               Baldock Richard                                   FAE12                                Theunissen Martijn                                 ASA43
-               Barlage Bernhard                                  AED13                                Vascotto Riccardo                                  HE Space
-               Bayer Thomas                                      ASA42                                Wagner Klaus                                       ASG23
-               Brune Holger                                      ASA45                        X       Wietbrock Walter                                   AET12
-               Chen Bing                                         HE Space                             Wöhler Hans                                        ASG23
-               Davis William                                     Captec                               Wössner Ulrich                                     ASE252
-               Edelhoff Dirk                                     AED21                                Zumstein Armin                                     AED15
-               Fehringer Alexander                               ASG15
-               Fricke Wolfgang Dr.                               AED 65
-               Geiger Hermann                                    ASA42
-      X        Grasl Andreas                                     OTN/ASA44
-               Grasshoff Brigitte                                AET12
-               Hamer Simon                                       Terma
-               Hanka, Erhard                                     FI522
-               Hendrikse Jeffrey                                 HE Space
-               Hendry David                                      Terma
-               Hengstler Reinhold                                ASA42
-               Hinger Jürgen                                     ASG23
-               Hofmann Rolf                                      ASE252
-      X        Hohn Rüdiger                                      AED65
-      X        Hopfgarten Michael                                AET32
-               Huber Johann                                      ASA42
-      X        Hund Walter                                       ASE252
-      X        Idler Siegmund                                    AED312
-               Ivády von András                                  FAE12
-               Jahn Gerd Dr.                                     ASG23                        X       ESA/ESTEC                                          ESA
-               Kölle Markus                                      ASA43                        X       Thales Alenia Space Cannes                         TAS-F
-      X        Koppe Axel                                        AED312                               Thales Alenia Space Torino                         TAS-I
-      X        Kroeker Jürgen                                    AED65
-      X        Lang Jürgen                                       ASE252
-               Langenstein Rolf                                  AED15                                Instruments:
-               Langfermann Michael                               ASA41                                MPE (PACS)                                         MPE
-               Liberatore Danilo                                 Rhea                         x       RAL (SPIRE)                                        RAL
-               Martin Olivier                                    Altec                                SRON (HIFI)                                        SRON
-               Maukisch Jan                                      ASA43
-               Much Christoph                                    ASA43
-               Müller Martin                                     ASA43                                Subcontractors:
-               Pietroboni Karin                                  AED65                                Austrian Aerospace                                 AAE
-               Reichle Konrad                                    ASA42                                Austrian Aerospace                                 AAEM
-               Runge Axel                                        OTN/ASA44                            BOC Edwards                                        BOCE
-               Saal Christoph                                    External                             Dutch Space Solar Arrays                           DSSA
-      X        Schink Dietmar                                    AED321                               EADS Astrium Sub-Subsyst. & Equipment ASSE
-               Schmidt Thomas                                    AED15                                EADS CASA Espacio                                  CASA
-               Schweickert Gunn                                  ASG23                                EADS CASA Espacio                                  ECAS
-      X        Sonn Nico                                         ASG51                                European Test Services                             ETS
-               Steininger Eric                                   AED321                               Patria New Technologies Oy                         PANT
-      X        Stritter Rene                                     AED11                                SENER Ingenieria SA                                SEN
-               Suess Rudi                                        OTN/ASA44                            Thales Alenia Space, Antwerp                       TAS-ETCA
-
-
-
-Doc. No:         HP-2-ASED-IC-0016                                                                                                                    Page
-                                                                                                                                                                 599
-Issue:           3.0
-Date:            27.02.2009                              File: HP-2-ASED-IC-0016_3_0.doc
-
-
-

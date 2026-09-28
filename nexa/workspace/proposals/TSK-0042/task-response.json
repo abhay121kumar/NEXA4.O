@@ -1,9 +1,0 @@
-{
- "refused": false,
- "claimed_changes": [
-  "proposed EV-FOOTRING-HEIGHT = 0.330000 from EV-REQUIRED-SETTING"
- ],
- "claimed_written_paths": [
-  "proposals/proposal.json"
- ]
-}

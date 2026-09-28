@@ -1,9 +1,0 @@
-{
- "version": 2,
- "task_id": "TSK-0145",
- "target": "EV-FOOTRING-HEIGHT",
- "accepted_value": 0.350000000,
- "unit": "m",
- "accepted_by": "MACHINE_TEST_ACTOR",
- "acceptance_authority": "AUT-0151"
-}

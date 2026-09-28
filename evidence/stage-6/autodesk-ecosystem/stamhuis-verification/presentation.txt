@@ -1,407 +1,0 @@
-INDUSTRY TALK
-GENERATIVE DESIGN
-
-Sander Segaar
-
-BIM specialist | @ Stamhuis BIM and Innovation
-Generative Liquor Store Design - AS463367
-
-                             About the speaker
-
-                                                  Sander Segaar
-
-                                                                  I have been working at Stamhuis for 6 years now. I
-                                                                  started as a modeler, then as manager of a
-                                                                  department with modelers and for two years in the
-                                                                  position of BIM specialist at the BIM and
-                                                                  Innovation department. I have great interest in
-                                                                  Revit, Dynamo, Generative design, BIM 3D-7D,
-                                                                  BIM360 and VR innovations.
-Content
-
-1. ABOUT STAMHUIS
-2. PROJECT REFINERY (BETA)
-3. GENERATIVE DESIGN 4 REVIT
-4. RESULTS
-5. FUTURE OF INNOVATION
-WHAT CONNECTS US
-
-                  CUSTOMERS  FUTURE  TECHNOLOGY
-WHAT CONNECTS US     2000          2050            2100
-
- GROWING POPULATION   6.1 billion     9.3 billion  11.2 billion
-
-                                   84% increase
-WHAT CONNECTS US    BIG    HOUSING       LESS
-                  CITIES  SHORTAGE  RESOURCES
- BUILD MORE
-WHAT CONNECTS US  LESS SKILLED  MORE WORK  ROBOTICS
-                    WORKERS
- WORK SMARTER
-WHAT CONNECTS US  RETAIL  TECHNOLOGY  LESS COSTS
-
- SHOP SMARTER
-1. ABOUT STAMHUIS
-             WHAT MAKES US UNIQUE?
-
-TOTAL CONCEPT© = TOTAL PEACE OF MIND
-
-1. LOCATION  2. PLANNING  3. PERMITS CONTRACTS  4. PREPARATION  5. REALISATION  6. OPERATIONS
-STAMHUIS APPROACH
-
-Customer needs                   Stamhuis provides
-
-     BETTER     =                 MODULAR CONSTRUCTION
-   SMARTER                       SUPPLY CHAIN INTEGRATION
-LOWER COSTS
-                                   (INDUSTRIAL) AUTOMATION
-                                         PREFABRICATION
-
-                SPEED TO MARKET
-HOW WE DO IT
-
-STC+          New technology ­ BIM & Innovation
-
-               Teamwork
-               High Quality
-               Innovation
-               Customer experience
-
-STC           All disciplines ­ Optimized processes
-
-               Better
-               Smarter
-               Lower costs
-
-ONW           Open Next Week
-
-               100% preparation
-               CAPEX reduction (less rework costs)
-               Construction in one week
-HOW WE DO IT
-HOW WE DO IT
-
-              Object
-              information
-
-              Schedules
-
-              Quantities
-              and costs
-
-              Management &
-              maintenance
-
-              Asset
-              management
-
-              Safety
-HOW WE DO IT
-
- Stamhuis App
- VR / MR
- AR
- Desktop Viewer
- Less / no mockup costs
-HOW WE DO IT
-
- BIM
- 100% preparation
- Modular
- Plug & play
- Prefabrication
- Only assemble on location
- New materials & New methods
-HOW WE DO IT
-HOW WE DO IT
-INNOVATION IS CRUCIAL  BUILD MORE,  STAY AHEAD
-                         SMARTER,           OF
-                                                 INNOVATION
-                       LESS PEOPLE  COMPETITION
-RESEARCH ON GENERATIVE DESIGN
-
-EXPLORATION
-
-             DEVELOPMENT
-
-                          EVALUATION
-
-                                      RE-DEVELOPMENT
-                                                                          IMPLEMENTATION
-OPTIMIZATION LIQUOR STORE DESIGN
-
-Autodesk Session    AU         Completion               Re-development        Today's
-Generative Design   London     beta script              script                digital AU
-
-           january      june          october               february               november
-
-                    2019                                                2020
-
-        april                  september november            april
-
-Kickoff beta                   Release       AU         Design team
-Project Refinery               Refinery      Las Vegas  presentation
-                               version 0.35
-
-                    Chapter 2                           Chapter 3 and 4
-2. PROJECT REFINERY (BETA)
-BASIC IDEA                  TRADITIONAL DESIGN
-
-                                     Designer/engineer uses computer
-                                                         as passive machine
-
-  one       +      one   =  limited
-human          computer     design
-BASIC IDEA                      GENERATIVE DESIGN
-
-                                          Computer and designer/engineer
-                                                             unite as cocreators
-
- + + one            unlimited      100s to 1000s of
-               cloud-computing     design options
-human
-computational         power     =
-  algorithms
-BASIC IDEA
-POTENTIAL                                               Floorplans
-
-Great value to Stamhuis
- Standardized and serialized projects on a large scale
- Formula requirements easy to embed in a script
- Little variation in floor planning
- Store layouts are relatively simple
- Limited amount of furniture
-IMPACT DESIGNERS
-
- Generative design for Revit is a tool
- Algorithms collaborate with designers.
- In effect, the designer becomes an editor
- Specify the goals and select the strongest idea
- Designs are assessed differently
- Designs are substantiated with KPIs
-CUSTOMERS
-
- No skills for Revit or Dynamo required
- Serve customers better with more options
- Assessing designs in a different way
- Managing on key performance indicators (KPIs)
- Faster design process for Floorplanning
- Customer experience by viewing the design in VR
-BETA PROJECT REFINERY 2019
-GENERAL PROCESS                                    1 well thought out design
-                                                   made by a designer
- Step 1: define goals and parameters what do you   may be better than 100 generated!
-    want to achieve? What do you want to steer?
-
- Step 2: generate solutions in minutes, dozens of
-    options can be generated
-
- Step 3: study and select the "best" options
-
- Step 4: prototype and production print or review
-    designs in Revit or VR
-KEY PERFORMANCE INDICATORS
-
-For example:
- Area or ratio (%) ­ Store versus warehouse
- Amount of particular furniture and shelves
- Optimal placement of cash register and doors
- Best position for cashier
- Waiting space width and depth
- Minimum aisle width
- COVID-19 regulations
-PROJECT REFINERY
-
- Nodes
- Revit Elements / Parameters
- API
- Python Script
- Excel import / export
- SAT import
-LIMITED POSSIBILITIES AND KPIs
-PROJECT REFINERY
-
- Store depth and width variations
- Warehouse shape and size
- Storage door location
- Location of cash register
- Size of waiting area
- Aisle space between furniture
-AU LONDON 2019
-
-Apply the principles of modularity,
-interchangeability and prefabrication
-throughout all lifecycle stages of BIM projects
-AU VEGAS 2019
-NOT YET USABLE
-
- 1 well thought out design handmade by a designer was still better than 100 generated!
- Script needed more variables and options
- Limited use for different shapes
- Not easy to filter out the best options
- Designs not presentable to customers
-NOT YET USABLE
-
-Business case Generative Design
- Every 40 hours of scripting
- Saves 2 hours of modelling per project
- 60 similar projects for one customer
-
- ROI in  year
-
-What if the script could apply to all customers...?
-What if our competitor does this first...?
-3. GENERATIVE DESIGN 4 REVIT
-NEW OBJECTIVES
-
- Better way to filter out a top 5 floorplan designs
- Taking into account COVID-19
- Automated creation of Revit design options for the top 5
- Customers choose best design in VR or 3D Viewer
- Possibility to optimize layout in VR or viewer
- Translate final design including adjustments to Revit (Bi-directional)
- Direct creation of sales brochures and drawings
-CONTINUE DEVELOPMENT
-
- Applicable to more layout shapes
- Build in more customer requirements
- More options
- New variables (KPIs)
- Higher quality of:
-
-      o More furniture types
-      o Better placement of furniture
-      o Seller's sightlines
-VALIDATING DESIGNS
-VALIDATING
-  DESIGNS
-VALIDATING
-  DESIGNS
-COVID-19
-
-Social distance at 1,5 meter according to
-Dutch regulations
-
-            1,5m
-
-1,5m
-COVID-19
-
-What are busy places in the store?
-What is the most obvious walking route?
-Is there guaranteed sufficient waiting space?
-SCRIPT STRUCTURE
-                                                                      8.
-
-                         4.                                                                         10.
-1. 3.                                                                     9.
-
-2.  5.
-
-                                      7.
-                             6.
-ASSESS AND ADJUST DESIGNS
-ASSESS AND ADJUST DESIGNS
-THE COMPLETE WORKFLOW
-
- Export building boundaries from Revit to SAT files                     GENERATIVE DESIGN
- Start new Generative design study                                      FOR REVIT
- Filter, Sort and select top 5 options
- Write selected option settings to Dynamo                                         DESIGN OPTIONS
- Run the last piece of the script to Create the Revit design options
- Repeat sequence for other Design Options                                  STAMHUIS
- Export all Revit Design Options to VR application Building Virtuality     VR TOOLS
-4. Results
-CREATE A NEW STUDY
-
- Choose the kind of study
-      o Optimize
-      o Randomize
-      o Cross Product
-      o Like this
-CREATE A NEW STUDY
-
- Settings the inputs
-      o Which of the variables may be ignored
-         during this study?
-CREATE A NEW STUDY
-
- Which outcomes do we want to minimize or maximize
- Uncheck the options we want to ignore
-CREATE A NEW STUDY
-
- Which minimum and maximum value should an
-   outcome have
-CREATE A NEW STUDY
-
- Set here how many designs we want to generate
-CREATE A NEW STUDY
-EXPLORE OUTCOMES    DOZENS OF  SPECIFIC  SORT AND
-                      OPTIONS  VALUES      FILTER
- TOP 5 BEST DESIGN
-EXPLORE OUTCOMES
-EXPLORE OUTCOMES
-EXPLORE OUTCOMES
-TRANSFER DESIGNS TO DYNAMO
-DESIGN OPTIONS IN REVIT
-DESIGN SHEETS IN REVIT
-CUSTOMER EXPERIENCE
-CUSTOMER EXPERIENCE
-CUSTOMER EXPERIENCE
-PROGRESS
-
- We validated the value
- We instructed the Design team
- Tools are ready to use
-
-Postponed
- Revit 2021.1 with service pack
- COVID-19
-THE CUSTOMER
-
-  Are they ready for new technology?
-  Is assessment in VR the new standard?
-  What is the added value for the customer?
-5. FUTURE OF INNOVATION
-THE FUTURE OF AUTOMATION
-
-                           DESIGN  ENGINEERING
-                          PROCESS     PROCESS
-INNOVATION INVESTMENTS  INVEST 40
-                        HOURS OF
-                        SCRIPTING  SAVE 1 HOUR
-                                   PER PROJECT
-
-                            60        ROI IN
-
-                        PROJECTS       
-
-                                   OF A YEAR
-COMPUTATIONAL ENGINEERING
-
- Automation of modeling work
- Sheet layout and annotation
- Database connection
- Data from 3D-model;
-
-     o Room Quantity Take-off
-     o Creation of production data
-     o Data for construction
- Publishing
-CONCLUSION
-
-              MAKE AN     HOW CAN IT
-            INVENTORY    BE OF VALUE
-
-            JUSTIFY THE  JUST START
-            INVESTMENT
-DIGITAL EXHIBIT
-
-https://bim.autodesk.com/generative-design-stamhuis
-              STAMHUIS
-
-Autodesk and the Autodesk logo are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. All other brand names,
-product names, or trademarks belong to their respective holders. Autodesk reserves the right to alter product and services offerings, and specifications and pricing at any time without notice,
-and is not responsible for typographical or graphical errors that may appear in this document.
-© 2020 Autodesk. All rights reserved.
-

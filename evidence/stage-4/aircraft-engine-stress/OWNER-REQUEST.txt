@@ -1,7 +1,0 @@
-Owner instruction recorded 8 August 2026:
-
-Use an aircraft-engine example as an additional stress sample across Stages 1-4.
-Do not replace the existing charter, roadmap, anchor cases, or accepted findings.
-Use the sample to expose and fill real gaps, retest the affected assumptions, logic,
-mathematics, physics, authority, identity, change propagation, and evaluation rules,
-and preserve proof and failed history. The sample is not a product-domain choice.
