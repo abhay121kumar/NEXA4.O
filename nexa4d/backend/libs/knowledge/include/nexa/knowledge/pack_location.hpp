@@ -1,0 +1,97 @@
+// The one rule for which knowledge pack a running NEXA uses. The CLI and the Studio both call it (board cell W0-BE,
+// 2026-09-30).
+//
+// Until then each program kept its own copy of the pack's path. The restructure of 2026-09-26 moved the pack to
+// backend/assets and updated only the CLI's copy, so every Studio run afterwards answered unaided and said so in
+// logs/app ("NexaKnowledge: none found - this run answers unaided"). Now the path is written once, here.
+//
+// The rule, in order:
+//   NEXA_KNOWLEDGE_PACK=none          knowledge is switched off, for a comparison run
+//   NEXA_KNOWLEDGE_PACK=<anything>    that pack (a pack file or a folder of packs), used as given: when it cannot be
+//                                     read the run records an honest coverage failure, it never falls back to another
+//   unset or empty                    the shipped pack, found by walking up from each anchor in the caller's order
+//                                     (the Studio's project folder, the executable's folder, the working directory)
+//   nothing found                     none, and the log line says where it looked
+#pragma once
+
+#include <filesystem>
+#include <string>
+#include <system_error>
+#include <vector>
+
+#include "nexa/knowledge/claim_store.hpp"
+
+namespace nexa::knowledge {
+
+/** Where the shipped pack sits below the repository (or install) root. The only place in NEXA this path is written. */
+inline constexpr const char* kShippedPackRelative = "backend/assets/knowledge/dwelling-candidates-20260913";
+
+/** How many folders above an anchor are searched: frontend/studio is two below the root, the CLI's builds/windows-x64/release/bin four. */
+inline constexpr int kPackSearchLevels = 8;
+
+struct PackChoice {
+  enum class Basis { Named, SwitchedOff, Shipped, NotFound };
+  Basis basis = Basis::NotFound;
+  std::string path;                   ///< the pack to load; empty when SwitchedOff or NotFound
+  std::vector<std::string> searched;  ///< the anchors that were walked, named in the NotFound line
+};
+
+/**
+ * `environment` is the value of NEXA_KNOWLEDGE_PACK, nullptr when it is not set. `anchors` are searched in order and an
+ * empty anchor is skipped. Nothing is loaded here; the caller loads `path` and passes the result to describePackChoice.
+ */
+inline PackChoice choosePack(const char* environment, const std::vector<std::filesystem::path>& anchors) {
+  PackChoice choice;
+  const std::string named = environment ? environment : "";
+  if (named == "none") { choice.basis = PackChoice::Basis::SwitchedOff; return choice; }
+  if (!named.empty()) { choice.basis = PackChoice::Basis::Named; choice.path = named; return choice; }
+  for (const auto& anchor : anchors) {
+    if (anchor.empty()) continue;
+    choice.searched.push_back(anchor.string());
+    std::filesystem::path at = anchor;
+    for (int up = 0; up < kPackSearchLevels; ++up) {
+      std::error_code ec;
+      const std::filesystem::path candidate = at / kShippedPackRelative;
+      if (std::filesystem::is_directory(candidate, ec)) {
+        choice.basis = PackChoice::Basis::Shipped;
+        choice.path = candidate.lexically_normal().string();
+        return choice;
+      }
+      if (!at.has_parent_path() || at.parent_path() == at) break;
+      at = at.parent_path();
+    }
+  }
+  return choice;
+}
+
+/**
+ * The words both programs log, after "Knowledge: " (CLI) or "NexaKnowledge: " (Studio). `loaded` is the source the
+ * caller built from `choice.path`, or nullptr when there was nothing to load. It states the fact only; each caller adds
+ * what the fact means for its own run ("this run answers unaided", "completion will have no retrieved candidates").
+ */
+inline std::string describePackChoice(const PackChoice& choice, const KnowledgePackSource* loaded) {
+  switch (choice.basis) {
+    case PackChoice::Basis::SwitchedOff:
+      return "none (switched off by NEXA_KNOWLEDGE_PACK=none)";
+    case PackChoice::Basis::NotFound: {
+      std::string where;
+      for (const auto& s : choice.searched) where += (where.empty() ? "" : ", ") + s;
+      return std::string("none (NEXA_KNOWLEDGE_PACK is not set, and ") + kShippedPackRelative + " was not found within "
+             + std::to_string(kPackSearchLevels) + " folders above " + (where.empty() ? std::string("any anchor") : where) + ")";
+    }
+    case PackChoice::Basis::Named:
+    case PackChoice::Basis::Shipped:
+      break;
+  }
+  const std::string basis = choice.basis == PackChoice::Basis::Named ? "named by NEXA_KNOWLEDGE_PACK" : "shipped";
+  if (loaded && loaded->available()) {
+    const LocalClaimStore& store = loaded->store();
+    return "loaded " + choice.path + " (" + basis + "; " + store.describe() + ", " + std::to_string(store.claimCount())
+           + " claims from " + std::to_string(store.sources().size()) + " source(s))";
+  }
+  std::string why = "it could not be read";
+  if (loaded && !loaded->store().problems().empty()) why = loaded->store().problems().front();
+  return "not available " + choice.path + " (" + basis + "; " + why + ")";
+}
+
+}  // namespace nexa::knowledge

@@ -36,7 +36,7 @@ namespace
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaCoreHasNoUnrealDependency, "NexaStudio.Projection.P3_1_CoreHasNoUnrealDependency", NexaFlags)
 bool FNexaCoreHasNoUnrealDependency::RunTest(const FString&)
 {
-	TArray<FString> Files; IFileManager::Get().FindFilesRecursive(Files, *(FString(TEXT(NEXA4D_ROOT)) / TEXT("libs")), TEXT("*.hpp"), true, false);
+	TArray<FString> Files; IFileManager::Get().FindFilesRecursive(Files, *(FString(TEXT(NEXA4D_ROOT)) / TEXT("backend/libs")), TEXT("*.hpp"), true, false);
 	TestTrue(TEXT("core headers found"), Files.Num() >= 15);
 	int32 Hits = 0;
 	for (const FString& F : Files)
@@ -44,7 +44,7 @@ bool FNexaCoreHasNoUnrealDependency::RunTest(const FString&)
 		FString Text; FFileHelper::LoadFileToString(Text, *F);
 		if (Text.Contains(TEXT("CoreMinimal.h")) || Text.Contains(TEXT("#include \"Engine/")) || Text.Contains(TEXT("UObject/")) || Text.Contains(TEXT("SlateCore")) || Text.Contains(TEXT("GENERATED_BODY"))) { Hits++; AddError(FString::Printf(TEXT("Unreal include in core: %s"), *F)); }
 	}
-	TestEqual(TEXT("no Unreal headers inside libs/"), Hits, 0);
+	TestEqual(TEXT("no Unreal headers inside backend/libs/"), Hits, 0);
 	return true;
 }
 

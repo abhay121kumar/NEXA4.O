@@ -4,7 +4,8 @@
 // constructs a planner, a provider, a model or a client. This root owns:
 //
 //   model runtime          LlamaCppProcess / LlamaCppClient, started lazily on the first request that needs it
-//   knowledge sources      a licensed local corpus when NEXA_KNOWLEDGE_FILE names one, else none
+//   knowledge sources      the shipped knowledge pack, chosen by the rule the CLI shares (nexa/knowledge/pack_location.hpp);
+//                          NEXA_KNOWLEDGE_PACK overrides it, NEXA_KNOWLEDGE_FILE is the older one-document fallback
 //   validator              the ten-dimension Validator, handed to the application
 //   planner                SemanticPlanner: validated graph -> PhysicalSystemPlan with typed capability requirements
 //   capability registry    CapabilityRegistry, filled from creation's standard providers - the ONLY place they are constructed
@@ -36,6 +37,7 @@
 #include "nexa/intent/interpreter.hpp"
 #include "nexa/knowledge/claim_store.hpp"
 #include "nexa/knowledge/knowledge_source.hpp"
+#include "nexa/knowledge/pack_location.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/planning/capability.hpp"
 #include "nexa/runtime/kernel.hpp"
@@ -61,30 +63,18 @@ class FNexaComposition
 {
 public:
 	/**
-	 * The knowledge pack NEXA ships with. Looked for beside the running binary and above it, so Studio behaves exactly
-	 * as the CLI does and no environment variable is needed. NEXA_KNOWLEDGE_PACK overrides it; NEXA_KNOWLEDGE_PACK=none
-	 * turns knowledge off for a comparison run. Returns "" when there is none, and the caller then runs unaided.
+	 * Which knowledge pack this run uses: the same rule and the same path as the CLI (nexa/knowledge/pack_location.hpp).
+	 * Until 2026-09-30 this class kept its own copy of the path, the 2026-09-26 restructure left it pointing at the old
+	 * place, and every Studio run from then on answered unaided.
 	 */
-	static std::string ShippedKnowledgePack(const std::string& ExecutableDir, const std::string& ProjectDir = {})
+	static nexa::knowledge::PackChoice ChooseKnowledgePack(const std::string& ExecutableDir, const std::string& ProjectDir = {})
 	{
-		// ProjectDir is the anchor that actually works in Studio: an editor run's executable lives in the ENGINE's
+		// ProjectDir first: it is the anchor that works in Studio. An editor run's executable lives in the ENGINE's
 		// folder on another drive, so walking up from it never reaches this repository. The project folder is
-		// apps/studio, and the pack is two levels above it.
-		const char* Relative = "assets/knowledge/dwelling-candidates-20260913";
+		// frontend/studio, two levels below the repository root.
 		std::error_code Ec;
-		for (std::filesystem::path Base : { std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) })
-		{
-			if (Base.empty()) continue;
-			std::filesystem::path P = Base;
-			for (int Up = 0; Up < 8 && !P.empty(); ++Up)
-			{
-				const std::filesystem::path Candidate = P / Relative;
-				if (std::filesystem::is_directory(Candidate, Ec)) return Candidate.string();
-				if (!P.has_parent_path() || P.parent_path() == P) break;
-				P = P.parent_path();
-			}
-		}
-		return {};
+		return nexa::knowledge::choosePack(std::getenv("NEXA_KNOWLEDGE_PACK"),
+			{ std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) });
 	}
 	explicit FNexaComposition(const std::string& ExecutableDir, const std::string& ProjectDir = {})
 		: Config(nexa::models::LlamaCppConfig::resolve(ExecutableDir))
@@ -105,15 +95,20 @@ public:
 		// the knowledge store (N4): a versioned pack (or directory of packs) the owner points NEXA_KNOWLEDGE_PACK at, else the
 		// older one-document file at NEXA_KNOWLEDGE_FILE, else none. A configured store that cannot be read is kept as a
 		// configured-but-unavailable source, so the understanding records an honest coverage failure instead of silence.
-		std::string PackPath;
-		if (const char* Pack = std::getenv("NEXA_KNOWLEDGE_PACK")) PackPath = Pack;
-		const bool KnowledgeOff = PackPath == "none";
-		if (PackPath.empty() && !KnowledgeOff) PackPath = ShippedKnowledgePack(ExecutableDir, ProjectDir);
-		std::shared_ptr<nexa::knowledge::IKnowledgeSource> Source;
-		if (!KnowledgeOff && !PackPath.empty()) Source = std::make_shared<nexa::knowledge::KnowledgePackSource>(PackPath);
+		const nexa::knowledge::PackChoice Choice = ChooseKnowledgePack(ExecutableDir, ProjectDir);
+		const bool KnowledgeOff = Choice.basis == nexa::knowledge::PackChoice::Basis::SwitchedOff;
+		std::shared_ptr<nexa::knowledge::KnowledgePackSource> PackSource;
+		if (!Choice.path.empty()) PackSource = std::make_shared<nexa::knowledge::KnowledgePackSource>(Choice.path);
+		std::shared_ptr<nexa::knowledge::IKnowledgeSource> Source = PackSource;
 		if (!Source && !KnowledgeOff) if (const char* KnowledgeFile = std::getenv("NEXA_KNOWLEDGE_FILE")) if (*KnowledgeFile) Source = std::make_shared<nexa::knowledge::FileKnowledgeSource>(KnowledgeFile);
 		Knowledge = Source;
-		KnowledgePackPath = PackPath;
+		KnowledgePackPath = Choice.path;
+		bKnowledgeSwitchedOff = KnowledgeOff;
+		// the words the log shows, the same as the CLI's; the older one-document file has its own line
+		KnowledgeLine = (!PackSource && Source)
+			? (Source->available() ? "loaded the knowledge file " + Source->name() + " (named by NEXA_KNOWLEDGE_FILE)"
+			                       : "not available " + Source->name() + " (named by NEXA_KNOWLEDGE_FILE)")
+			: nexa::knowledge::describePackChoice(Choice, PackSource.get());
 		nexa::application::ApplicationConfig AppConfig{};
 		Validator = std::make_shared<const nexa::knowledge::Validator>(AppConfig.capabilities);
 		App = std::make_unique<nexa::application::NexaApplication>(Client, AppConfig, Source, Validator);
@@ -176,6 +171,12 @@ public:
 	/** Which knowledge pack this run is using, for the screen and the log; empty when none was found. */
 	const std::string& KnowledgePack() const { return KnowledgePackPath; }
 	bool HasKnowledge() const { return static_cast<bool>(Knowledge); }
+	/** True when a knowledge source loaded with at least one claim. */
+	bool KnowledgeAvailable() const { return Knowledge && Knowledge->available(); }
+	/** True when NEXA_KNOWLEDGE_PACK=none switched knowledge off on purpose. */
+	bool KnowledgeSwitchedOff() const { return bKnowledgeSwitchedOff; }
+	/** What this run's knowledge is, in the words the CLI also prints: "loaded <path> (...)", "none (...)", "not available <path> (...)". */
+	const std::string& KnowledgeStatus() const { return KnowledgeLine; }
 	const nexa::planning::ICapabilityRegistry& Capabilities() const { return *Registry; }
 
 	// ---- the world kernel and its projector
@@ -241,6 +242,8 @@ private:
 	std::shared_ptr<nexa::models::LlamaCppClient> Client;
 	std::shared_ptr<nexa::knowledge::IKnowledgeSource> Knowledge;
 	std::string KnowledgePackPath;
+	std::string KnowledgeLine;
+	bool bKnowledgeSwitchedOff = false;
 	std::string TranscriptDir;
 	std::unique_ptr<nexa::application::NexaApplication> App;
 	std::unique_ptr<nexa::runtime::WorldKernel> WorldKernel;

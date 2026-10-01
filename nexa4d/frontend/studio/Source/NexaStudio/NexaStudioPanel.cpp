@@ -12,6 +12,7 @@
 #include "NexaProjectionSubsystem.h"
 #include "NexaRenderModel.h"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/application/understanding_amendment.hpp"
 #include "Styling/CoreStyle.h"
 #include "Styling/SlateTypes.h"
 #include "Widgets/Input/SButton.h"
@@ -337,13 +338,21 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		const bool U = Subsystem->IsUnderstanding();
 		// the stopwatch: when a run starts, when each step starts, and when the model last said anything
 		NowSeconds = InCurrentTime;
-		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime; }
+		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime;
+			LastPassStep = -1; StructuringPassesSeen = 0; LastStructuringNote.Empty();   // a second request in the same session starts its steps afresh
+			NEXA_UE_LOG(Display, TEXT("NexaSteps: a run started; the step stopwatch is reset")); }
 		if (U)
 		{
 			const int32 Now = CurrentStepIndex();
 			if (Now != StepTimed)
 			{
-				if (StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed)) StepSeconds[StepTimed] = InCurrentTime - StepStartedAt;
+				// every step change is logged, so what the card shows can be checked against the log afterwards
+				if (StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed))
+				{
+					StepSeconds[StepTimed] = InCurrentTime - StepStartedAt;
+					NEXA_UE_LOG(Display, TEXT("NexaSteps: step %d took %.1f s; now step %d"), StepTimed, StepSeconds[StepTimed], Now);
+				}
+				else NEXA_UE_LOG(Display, TEXT("NexaSteps: timing starts at step %d (previous %d)"), Now, StepTimed);
 				StepTimed = Now; StepStartedAt = InCurrentTime;
 			}
 			const FString Note = Subsystem->UnderstandingProgress();
@@ -565,7 +574,12 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildObjectCard()
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
 		[ CardAction(TEXT("parts"), TEXT("Explore parts"),     [this] { ExploreParts(); }) ]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
-		[ CardAction(TEXT("grow"),  TEXT("Make it bigger"),    [this] { AskToChange(TEXT("make it bigger")); }) ]
+		// The card is about the selected part, so the sentence names it. "make it bigger" meant the whole thing to every
+		// reader, and since 2026-09-27 the understanding path refused it ("say which part"); fixed 2026-10-02.
+		[ CardAction(TEXT("grow"),  TEXT("Make it bigger"),    [this] {
+			const FString Part = Subsystem.IsValid() ? Subsystem->UnderstoodPartOf(Subsystem->SelectedEntity()) : FString();
+			AskToChange(Part.IsEmpty() ? FString(TEXT("make it bigger")) : TEXT("make the ") + Part.ToLower() + TEXT(" bigger"));
+		}) ]
 
 		// the engineering detail, only when it has been asked for
 		+ SVerticalBox::Slot().AutoHeight()
@@ -1164,13 +1178,24 @@ int32 SNexaStudioPanel::CurrentStepIndex() const
 		using S = nexa::application::Progress::Stage;
 		// the steps are the passes; a repair belongs to the pass being repaired, so the last real pass is kept
 		int32 Step = LastPassStep;
-		switch (static_cast<S>(Subsystem->UnderstandingStage()))
+		FString Note; int32 StageNow = -1;
+		Subsystem->UnderstandingNoteAndStage(Note, StageNow);   // one lock: the note always belongs to this stage
+		switch (static_cast<S>(StageNow))
 		{
 		case S::Understanding: Step = static_cast<int32>(ENexaStep::Understanding); break;
 		// the outline pass starts the instant the systems land, so "systems ready" IS the listing step: otherwise the
 		// stopwatch charged the outline's minute to the naming step and "Listing the parts" never showed a time
 		case S::SystemsReady: case S::OutlineReady: Step = static_cast<int32>(ENexaStep::Planning); break;
-		case S::Structuring: Step = LastPassStep < static_cast<int32>(ENexaStep::Assemblies) ? static_cast<int32>(ENexaStep::Assemblies) : static_cast<int32>(ENexaStep::Components); break;
+		// Both structure passes report "structuring"; each starts with its own note ("... how the parts nest", then
+		// "... how the parts connect"), and a repair in between reports "repairing". So a new pass is a new note under
+		// this stage. Until 2026-10-01 the rule was "before nesting -> nesting, else connecting", which is not the same
+		// answer twice: this function runs many times a frame, the second call already saw "nesting" as the last step,
+		// and the whole nesting time was charged to "How the parts connect" (run 1 of the Week-0 baseline: nest blank,
+		// connect 3 m 55 s = hierarchy + its two repairs + relationships + its repair).
+		case S::Structuring:
+			if (Note != LastStructuringNote) { LastStructuringNote = Note; ++StructuringPassesSeen; }
+			Step = StructuringPassesSeen <= 1 ? static_cast<int32>(ENexaStep::Assemblies) : static_cast<int32>(ENexaStep::Components);
+			break;
 		case S::StructureReady: Step = static_cast<int32>(ENexaStep::Components); break;
 		case S::Sizing: case S::SizesReady: Step = static_cast<int32>(ENexaStep::Materials); break;
 		case S::Animating: Step = static_cast<int32>(ENexaStep::Behaviour); break;
@@ -1612,6 +1637,23 @@ FText SNexaStudioPanel::ConceptVerdict() const
 
 // The tree: systems, then each part under its parent. A part whose parent is a system, or has none, sits under its
 // system; a part mounted on another part sits under that part. Names, never ids.
+// Who said it, in the words the card shows (board cell C1-W2-FE): what the person said, what their request said, what
+// the model or the knowledge pack said, and what NEXA only assumed, so a coarse concept never hides whose claim a part is.
+static FString OriginWords(nexa::knowledge::Provenance P, const std::string& Source)
+{
+	using nexa::knowledge::Provenance;
+	switch (P)
+	{
+		case Provenance::UserStated: return Source.rfind(nexa::application::kSaidByThePerson, 0) == 0 ? TEXT("said by you") : TEXT("from your request");
+		case Provenance::ModelInferred: return TEXT("from the model");
+		case Provenance::RetrievedReference: return TEXT("from the knowledge pack");
+		case Provenance::ProviderDefault: return TEXT("NEXA's assumption");
+		case Provenance::Derived: return TEXT("worked out by NEXA");
+		case Provenance::Estimated: return TEXT("estimate");
+		default: return FString();
+	}
+}
+
 void SNexaStudioPanel::RefreshConcept()
 {
 	ConceptRows.Reset(); ConceptNotes.Reset();
@@ -1654,6 +1696,7 @@ void SNexaStudioPanel::RefreshConcept()
 			if (P.role != nexa::knowledge::PartRole::Unknown) Label += TEXT("  [") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(P.role))).Replace(TEXT("_"), TEXT(" ")) + TEXT("]");
 			if (!P.material.empty()) Label += TEXT("  (") + Human(UTF8_TO_TCHAR(P.material.c_str())).ToLower() + TEXT(")");
 			const FString Size = SizeOf(P); if (!Size.IsEmpty()) Label += TEXT("  ") + Size;
+			const FString Origin = OriginWords(P.provenance, P.source); if (!Origin.IsEmpty()) Label += TEXT("  - ") + Origin;
 			Row(Label, Depth);
 			for (const auto& Child : G.parts) if (Child.parent == P.id) AddPart(Child, Depth + 1);
 		};
@@ -1670,7 +1713,8 @@ void SNexaStudioPanel::RefreshConcept()
 		{
 			const auto* A = G.part(Rel.from); const auto* B = G.part(Rel.to);
 			Note(Human(UTF8_TO_TCHAR((A ? A->name : Rel.from).c_str())) + TEXT("  ") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(Rel.type))).Replace(TEXT("_"), TEXT(" "))
-			     + TEXT("  ") + Human(UTF8_TO_TCHAR((B ? B->name : Rel.to).c_str())).ToLower());
+			     + TEXT("  ") + Human(UTF8_TO_TCHAR((B ? B->name : Rel.to).c_str())).ToLower()
+			     + (OriginWords(Rel.provenance, Rel.source).IsEmpty() ? FString() : TEXT("  - ") + OriginWords(Rel.provenance, Rel.source)));
 		}
 		if (G.cycle)
 		{
@@ -1686,10 +1730,15 @@ void SNexaStudioPanel::RefreshConcept()
 		for (const auto& D : G.dimensions)
 		{
 			const auto* P = G.part(D.part);
-			Note(FString::Printf(TEXT("%s %s about %g %s (estimate)"), *Human(UTF8_TO_TCHAR((P ? P->name : D.part).c_str())),
-				UTF8_TO_TCHAR(nexa::knowledge::name(D.measure)), D.value, UTF8_TO_TCHAR(nexa::knowledge::name(D.unit))));
+			// a size the person stated is theirs, not an estimate (until 2026-10-01 every size was labelled "(estimate)")
+			const bool bStated = D.provenance == nexa::knowledge::Provenance::UserStated || D.provenance == nexa::knowledge::Provenance::Derived;
+			const FString Whose = bStated ? OriginWords(D.provenance, D.source) : FString(TEXT("estimate"));
+			Note(FString::Printf(TEXT("%s %s %s%g %s (%s)"), *Human(UTF8_TO_TCHAR((P ? P->name : D.part).c_str())),
+				UTF8_TO_TCHAR(nexa::knowledge::name(D.measure)), bStated ? TEXT("") : TEXT("about "), D.value, UTF8_TO_TCHAR(nexa::knowledge::name(D.unit)), *Whose));
 		}
-		for (const auto& U : G.uncertainties) Note(TEXT("Not known: ") + FString(UTF8_TO_TCHAR(U.c_str())));
+		// a correction NEXA made to the model's answer is not an unknown: it is said as what it is (2026-10-02)
+		for (const auto& U : G.uncertainties)
+			Note((U.rfind("The model put ", 0) == 0 ? TEXT("Corrected: ") : TEXT("Not known: ")) + FString(UTF8_TO_TCHAR(U.c_str())));
 	}
 	if (ConceptList) ConceptList->RequestListRefresh();
 	if (ConceptNoteList) ConceptNoteList->RequestListRefresh();
@@ -1706,19 +1755,22 @@ FString Clock(double Seconds)
 }
 }
 
-// What each step usually takes on this machine with the 7B (measured: protocol v4 on 2026-09-20 and the runs of
-// 2026-09-27 - A1 16-24 s, A2 59-67 s, B1 39-53 s plus its repairs, B2 73-76 s, B3 126-183 s per half; a cut-off answer
-// is asked once more with double the room). Estimates for the eye, not promises: the line says so when a step runs over.
+// The longest each step took on this machine with the 7B, protocol v4 and the shipped knowledge pack: four runs of the
+// frozen home prompt on 2026-09-30/10-01 (the owner's and the three Week-0 baseline runs, docs/results/cycle-1/week-0/).
+// Per step, model seconds: naming 14-16 plus a warm model load of about 18; listing 52-57; nesting 118-139 (the
+// hierarchy and its two repairs); connecting 66-96 (the relations and its repair); sizes and materials 280-421 (421 when
+// the sizes answer is cut off and asked again). Re-measure when the protocol, the pack, the model or the machine
+// changes. Estimates for the eye, not promises: the line says so when a step runs over.
 float SNexaStudioPanel::ExpectedSecondsFor(int32 Index)
 {
 	switch (static_cast<ENexaStep>(Index))
 	{
-		case ENexaStep::Understanding: return 60.f;    // plus the model load when it is not running yet: 20 s to 4 min here
-		case ENexaStep::Planning: return 90.f;
-		case ENexaStep::Assemblies: return 120.f;
-		case ENexaStep::Components: return 90.f;
-		case ENexaStep::Materials: return 540.f;        // sizes (4 min here, then 4 more when the answer is cut off and asked again) then materials
-		case ENexaStep::Behaviour: return 60.f;
+		case ENexaStep::Understanding: return 35.f;    // with the model already on disk cache; a cold first load here takes 20 s to 4 min more
+		case ENexaStep::Planning: return 60.f;
+		case ENexaStep::Assemblies: return 140.f;
+		case ENexaStep::Components: return 100.f;
+		case ENexaStep::Materials: return 425.f;
+		case ENexaStep::Behaviour: return 60.f;        // not measured: a home has no motion pass
 		default: return 30.f;
 	}
 }
@@ -1739,7 +1791,7 @@ FText SNexaStudioPanel::WorkingLine() const
 		return FText::FromString(TEXT("The local model works for minutes on this machine. Each pass shows here as it lands, the card fills in, and a coarse preview is redrawn after every pass."));
 	const float Expected = StepTimed >= 0 ? ExpectedSecondsFor(StepTimed) : 30.f;
 	const double InStep = NowSeconds - StepStartedAt;
-	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 10 to 16 minutes for a home. The model last answered %s ago."),
+	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 10 to 13 minutes for a home. The model last answered %s ago."),
 		*Clock(NowSeconds - RunStartedAt), *Clock(Expected), *Clock(NowSeconds - LastNoteChangeAt));
 	if (StepTimed == static_cast<int32>(ENexaStep::Understanding) && !Subsystem->UnderstandingProgress().Contains(TEXT("systems"))) Line += TEXT(" The first step includes starting the local model, 20 s to 4 min on this machine.");
 	if (InStep > Expected) Line += TEXT(" Longer than usual for this step: the model is still answering, nothing is stuck while these seconds move.");

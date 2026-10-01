@@ -8,6 +8,12 @@
 #include "NexaLog.h"
 #include "nexa/foundation/log_paths.hpp"
 
+// The one logger every module writes through (see NexaLog.h): this DLL's Logger::instance(), which StartupModule opens.
+void NexaLogLine(nexa::foundation::LogLevel Level, const char* File, const char* Function, int Line, const std::string& Message)
+{
+	nexa::foundation::Logger::instance().log(Level, File, Function, Line, Message);
+}
+
 class FNexaProjectionModule : public IModuleInterface
 {
 public:

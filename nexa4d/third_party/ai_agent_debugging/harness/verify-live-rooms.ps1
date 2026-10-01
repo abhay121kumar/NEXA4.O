@@ -9,7 +9,11 @@
 # readback crashed D3D12 once and must not be repeated.
 param(
   [int]$DelaySeconds = 480,
-  [string]$Sentence = 'Create a two-storey family home with three bedrooms, a kitchen and two bathrooms.'
+  [string]$Sentence = 'Create a two-storey family home with three bedrooms, a kitchen and two bathrooms.',
+  # 2026-10-01 (C1-W2-DO): sentences said after the request is understood, separated by '|'; each step is photographed
+  [string]$Conversation = '',
+  # how long the application may run before the watchdog stops it; 0 = the camera delay plus 300 s
+  [int]$WatchdogSeconds = 0
 )
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
@@ -39,10 +43,11 @@ Log "app log  : $gameLog"
 
 $args = @("`"$Proj`"", '-game', '-windowed', '-resx=1600', '-resy=900', '-ForceRes', '-RenderOffScreen', '-nosplash', '-unattended',
           "-NexaSay=`"$Sentence`"", "-NexaUiShot=`"$shotDir`"", "-NexaUiShotDelay=$DelaySeconds", "-abslog=`"$gameLog`"")
+if ($Conversation) { $args += "-NexaConversation=`"$Conversation`""; Log "conversation: $Conversation" }
 $p = Start-Process -FilePath "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $args -PassThru -WindowStyle Minimized
 Log "started pid $($p.Id)"
 
-$deadline = (Get-Date).AddSeconds($DelaySeconds + 300)
+$deadline = (Get-Date).AddSeconds($(if ($WatchdogSeconds -gt 0) { $WatchdogSeconds } else { $DelaySeconds + 300 }))
 while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 15 }
 if (-not $p.HasExited) { Log 'watchdog: stopping the application'; Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 3 }
 else { Log "the application exited with code $($p.ExitCode)" }
@@ -53,7 +58,7 @@ foreach ($s in $shots) { Log "picture: $($s.Name)  $([math]::Round($s.Length / 1
 
 # The lines that say whether the thing being verified actually happened.
 $text = if (Test-Path -LiteralPath $gameLog) { Get-Content -LiteralPath $gameLog -Raw -Encoding UTF8 } else { '' }
-foreach ($pat in @('NexaPrompt: [^\r\n]*', 'NexaUnderstood: [^\r\n]*', 'NexaUnderstanding: [^\r\n]*',
+foreach ($pat in @('NexaConversation: [^\r\n]*', 'NexaPrompt: [^\r\n]*', 'NexaUnderstood: [^\r\n]*', 'NexaUnderstanding: [^\r\n]*',
                    'NexaBuild: [^\r\n]*', 'NexaSelection: [^\r\n]*', 'NexaGate: [^\r\n]*', 'NexaCancel: [^\r\n]*',
                    'space.layout[^\r\n]*', 'SPACES_NOT_LAID_OUT[^\r\n]*', 'Fatal error[^\r\n]*', 'Assertion failed[^\r\n]*')) {
   foreach ($m in [regex]::Matches($text, $pat)) { Log "log: $($m.Value.Substring(0, [math]::Min(230, $m.Value.Length)))" }

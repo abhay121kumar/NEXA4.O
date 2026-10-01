@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 20 September 2026, source 11 added (source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
+**Last updated:** 1 October 2026, source 12 added (source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -35,6 +35,7 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 9 | none - written here | Astra autonomously building a bat in Blender (post observed 12 Sep 2026). Includes the owner thesis that no external tool or model service sits in the middle of NEXA | ORIGINAL RECORD, not a copy |
 | 10 | none - written here | Shadowmap, sunlight and shadow across a neighbourhood hour by hour (post observed 18 Sep 2026). The deterministic-versus-estimated seam in an answer | ORIGINAL RECORD, not a copy |
 | 11 | none - written here | Backflip AI "Drawing to CAD" (post observed 20 Sep 2026). Thirteen comments from eleven named engineers, checked against Backflip's own Section 2.3 and against the CAD literature; the industry gap register; and a closing section combining sources 7 to 11 | ORIGINAL RECORD, not a copy |
+| 12 | none - written here | Starlix CAD AI, an LLM workbench inside FreeCAD by Atharv Ugale (post observed 1 Oct 2026), and the owner's wider question whether any company has already implemented the NEXA vision: nothing public exists for Starlix; prior art dated from Jan 2024; a clause-by-clause landscape of CAD copilots, world models, mesh generators and generative physics; H8 held | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -62,6 +63,9 @@ never in the competitive-awareness note at all. This file gathers all of it.
 12. **Backflip AI "Drawing to CAD" launch**, posted by the Backflip AI company page, with
     a comment thread in which four named engineers raise data-custody and
     contradictory-input objections - posted about 17 Sep 2026, observed 20 Sep 2026.
+13. **Starlix CAD AI post** by Atharv Ugale, an LLM wired into FreeCAD 1.1.3 as a workbench,
+    one part from a prompt or a template; the owner asked whether this, or anyone, has already
+    built the NEXA vision - posted about 30 Sep 2026, observed 1 Oct 2026.
 
 ## Standing caution that applies to everything below
 
@@ -77,7 +81,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 11 - verbatim copy
+# SOURCE 1 of 12 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -171,7 +175,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 11 - verbatim copy
+# SOURCE 2 of 12 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1166,7 +1170,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 11 - verbatim copy
+# SOURCE 3 of 12 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3379,7 +3383,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 11 - verbatim extract
+# SOURCE 4 of 12 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3405,7 +3409,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 11 - verbatim extracts
+# SOURCE 5 of 12 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3515,7 +3519,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 11 - verbatim extracts
+# SOURCE 6 of 12 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3544,7 +3548,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 11 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 12 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3810,7 +3814,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 11 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 12 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4233,7 +4237,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 11 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 12 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4565,7 +4569,7 @@ no moat.
 ---
 ---
 
-# SOURCE 10 of 11 - ORIGINAL RECORD, written directly in this file
+# SOURCE 10 of 12 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 18 September 2026.
 
@@ -4924,7 +4928,7 @@ missing and dropped parts. This observation is not a market census and proves no
 ---
 ---
 
-# SOURCE 11 of 11 - ORIGINAL RECORD, written directly in this file
+# SOURCE 11 of 12 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 20 September 2026.
 
@@ -5744,13 +5748,465 @@ Added for the second batch of comments (20 Sep 2026):
 - Reverse engineering and patent infringement -
   <https://www.upcounsel.com/reverse-engineering-patent-infringement>
 
+# SOURCE 12 of 12 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 1 October 2026.
+
+## Starlix CAD AI, an LLM workbench inside FreeCAD, and the owner's wider question: has anyone already implemented the NEXA vision? (observed 1 October 2026)
+
+### Status and scope
+
+The owner supplied five screenshots (Edge browser, 1 October 2026, 23:00:32 to 23:02:05
+IST, two frames cropped without the clock) and the post text pasted verbatim, and asked
+for a search-backed check, a reading of the NEXA vision, and a reality check, because
+"same thing also i am trying to build". While the check ran the owner widened it: "don't
+think about this linkedin post is the only truth, just check this idea already
+implemented or not; if other company already implemented then also my nexa is waste".
+So this record has two halves: the Starlix observation, and a landscape check of the
+whole vision sentence, clause by clause, against every public system found on
+1 October 2026. This is a `Q11` external-capability observation only. It amends no
+charter, approves no dependency, adds no interface, closes no checkpoint and changes no
+R0-R8, N0-N13 or nexa4d verdict. The Part 5 correction boundary copied in source 2
+governs every sentence here.
+
+The trigger is the same one that produced source 1 (Shapr3D, 29 August 2026: "is the
+research goal now useless?"). That note's method is reused: observe, check the web,
+classify against the charter, say honestly where the risk sharpened.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the post text, by the author about his own project;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by a public repository, the GitHub API, an arXiv
+  paper, vendor documentation or trade press, read on 1 October 2026;
+- `SEARCH_SUMMARY`: taken from a search engine's summary of a page that was not itself
+  opened (used for products whose pages did not load); weaker than the class above;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by anything inspected here;
+- `OWNER_STATED`: the owner's own words in the request.
+
+### Who posted it
+
+**Atharv Ugale**, a person, not a company page. Headline at capture: "Building AI-native
+engineering software | Starlix CAD AI | Cloud • Devops ...". Marked `Yesterday • Edited`
+at 23:00 IST on 1 October 2026, so published on or about 30 September 2026. Shown as
+`3rd+` with a `+ Follow` button, so not in the owner's network. Engagement at capture:
+**28 reactions, 4 comments**. Reached the owner as `Suggested`, not through a connection.
+
+### What the post says, verbatim (`POST_ASSERTED`)
+
+> In July 2026, I shut down a project I'd spent over two months building alone.
+>
+> It was called CodeCAM: a CAD engine built entirely from scratch. Over 100,000 lines of
+> code. No team, no existing kernel, no shortcuts.
+>
+> It never shipped. Building a CAD engine from zero — the geometry kernel, the constraint
+> solver, the rendering pipeline — is a multi-year problem even for a well-resourced
+> team. Solo, it wasn't a matter of effort. It was a matter of math.
+>
+> So I stepped back and asked a sharper question: what if the bottleneck in CAD was
+> never the engine — it was the interface between intent and geometry?
+>
+> Engineers don't lose time to CAD software itself. They lose time translating what they
+> already know — a shaft, a bracket, a flange — into menus, clicks, and constraint trees.
+> That translation layer is where the hours disappear.
+>
+> I stopped building a CAD engine and started building on top of one instead.
+>
+> I chose FreeCAD 1.1.3, running on the OpenCASCADE kernel — the same geometry engine
+> behind serious industrial CAD tooling and wired a large language model directly into
+> it as a native, in-process workbench. Not a plugin bolted on the side. Not a separate
+> app talking over IPC. Inside the same process, inside the same viewport.
+>
+> The project became Starlix CAD AI.
+>
+> What v1 does: → Converts a natural language prompt into a real, editable, parametric
+> CAD solid — not a mesh, not a rendered image → Converts a 2D engineering drawing —
+> PDF, scan, or a phone photo — into the same native parametric geometry
+>
+> What v2 is built toward: → Fully automatic CAM — from parametric model to machining
+> program, inside the same environment
+>
+> Every generated script is schema-validated before it touches the CAD kernel. Every
+> blueprint is checked before a single API call fires.
+>
+> In engineering software, a silent wrong dimension isnt a bug — its a liability. That
+> constraint shaped the architecture from day one, not after.
+>
+> I didn't come into this with a background in LLM orchestration or computational
+> geometry. I built the competency alongside the product — architecture and system
+> design worked through with Claude, implementation handled through Claude Code,
+> Antigravity, and DeepSeek depending on the task.
+>
+> Starlix CAD AI v1 now sits at 32,000+ lines of code — fully tested, running natively
+> inside FreeCAD, ready for release.
+>
+> The repository and a full technical research paper go public alongside v2.
+> If youre building technology that solves real-world problems, Id be glad to connect
+> and exchange ideas. Looking forward to it. #ArtificialIntelligence #CAD #Manufacturing
+
+### What was observed, screenshot by screenshot (`SCREENSHOT_OBSERVED`)
+
+| # | Clock (IST) | Frame | What is visible |
+|---|---|---|---|
+| 1 | 23:00:32 | feed, top of the post | Author, headline, `Yesterday • Edited`, the post body from "In July 2026" to "Inside the same process, inside the same viewport." A promoted Aramco card beside it. |
+| 2 | 23:01:06 | end of the post and image 1 of 4 | The last three paragraphs and hashtags. Image card headed **"Describe it. Get a part."** with the subtitle "Prompt in plain English or pick a template." Two panels: **AI Assistant** - "Understands mechanical rules & DFM / Generates real CAD geometry from plain text"; **Prompt & Templates** - "Type what you need in plain English / Or pick: Gear · Shaft · Bracket · Flange · Plate". A phone-proportioned panel titled "Starlix AI Assistant" with a model selector whose legible text includes **"Gemini 2.6 Flash"**, a welcome message that (at the resolution captured) lists Parametric Modeling "using FreeCAD's Python API", Engineering Consultation, Calculations ("pitch diameters for gears, bolt hole patterns"), and Workflow Automation, then quick buttons reading Gear, Shaft, Bracket, Flange, Plate, Bearing Cover, Pipe Fitting, and an input "Describe a part... (Ctrl+Enter to send)". Counter: 28 reactions, 4 comments. |
+| 3 | not in frame | image 2 of 4 | Headed **"3D solid parts."**, "Generated in the FreeCAD viewport." Panel **Solid Geometry** - "Ready to inspect and use immediately / Real 3D solid with boundary faces / Rotate, zoom, and inspect in real time". A viewport titled "FreeCAD 3D Viewport - SpurGear" showing one grey spur gear, nothing else. |
+| 4 | not in frame | image 3 of 4 | Headed **"Real parametric CAD."**, "Editable feature tree." A Model Tree: SpurGear > Part_001 > Origin; Body_001 > Origin; **op_gear_01** (highlighted). Panel **Feature Tree** - "Every dimension stays editable in FreeCAD / Body_001: Standard FreeCAD PartDesign body / op_gear_01: Parametric tooth profile operation / Change any parameter in Property view / Export directly to STEP, DXF, or drawings". |
+| 5 | 23:02:05 | image 4 of 4, a video poster frame | Caption **"CAD takes too much time."**, "Manual modeling slows you down." over a dimmed FreeCAD window titled "FreeCAD 1.1.3 - StarlixModel" with a ring or flange-like part, a model tree holding several features, and an assistant panel docked on the right. The video itself was not played. |
+
+What the four images together show: **one part at a time** (a spur gear, a flange-like
+ring), from a prompt or from a seven-item template list, as a FreeCAD PartDesign body
+with one feature, inside FreeCAD, with a cloud model selected. No assembly, no second
+part, no behaviour, no time, no conversation after the part appears, no ordinary-person
+prompt. The "2D drawing to parametric" claim and the "schema validation" claim have no
+image.
+
+### What primary sources support about Starlix (`PRIMARY_SOURCE_SUPPORTED`), and what nothing supports
+
+**On Starlix itself: nothing public exists.** Checked 1 October 2026:
+
+- GitHub repository search for `starlix cad`: **0 results** (GitHub API).
+- GitHub repository search for `codecam cad`: one unrelated 2021 hackathon repo.
+- Two web searches for "Starlix CAD AI" and one for "Atharv Ugale" with CodeCAM or
+  Starlix: **no page about the project** on any site other than LinkedIn. The results
+  that came back were other FreeCAD AI workbenches (listed below).
+- The post itself says the repository and paper "go public alongside v2".
+
+So every figure and claim about Starlix (100,000 lines of CodeCAM, 32,000+ lines,
+"fully tested", "ready for release", schema validation, drawing-to-parametric, in-process
+rather than IPC) is `NOT_INDEPENDENTLY_VERIFIED`. The screenshots support only: a
+FreeCAD 1.1.3 window, a workbench panel, a spur gear body with one feature, and a Gemini
+model selector. That is consistent with the claims; it does not prove them.
+
+**On the idea: it is prior art, and the dates are public.** "Plain-English prompt in,
+editable parametric part out, by an LLM driving an existing kernel" is not new in 2026,
+not new to FreeCAD, and not new to one-person projects:
+
+| Date | Who | What | Evidence |
+|---|---|---|---|
+| January 2024 | Zoo (formerly KittyCAD) | Text-to-CAD alpha, prompt to an editable parametric model imported into its own modeller | trade press 14-15 Jan 2024 |
+| 2 January 2025 | Artifex (islamnurdin) | "Your CAD Copilot", natural-language-driven design inside **FreeCAD** | GitHub API `created_at`; 64 stars |
+| December 2024 | CAD-Assistant (arXiv 2412.13810) | tool-augmented vision-language model whose actions run on a Python interpreter with **FreeCAD**, re-planning on the evolving CAD state | arXiv |
+| August 2025 | arXiv 2508.00843 | LLM generates **FreeCAD** scripts from natural language, executed and refined on error feedback | arXiv |
+| 20 February 2026 | freecad-ai (ghbalf) | "AI-powered assistant workbench for **FreeCAD** — generate 3D models from natural language"; an in-process workbench; 39 pre-validated tools plus sandboxed Python with static validation and error-correction loops; 21 LLM providers including local Ollama | GitHub API; **533 stars**, 632 commits, pushed 28 Sep 2026 |
+| 6 August 2026 | tspi.at blog | ChatGPT and Codex driving **FreeCAD** | blog post |
+| 3 August 2026 | Backflip AI | CAD copilot in Autodesk Fusion; 17 September 2026 "Drawing to CAD" (2D drawing to a parametric feature tree, 5-30 minutes, under $10) | source 11 of this file |
+| 16 September 2026 | FreeCADTool (Graphene-Lab) | **FreeCAD** tool for AI agents over a local RPC bridge | GitHub API |
+| 2026 | Adam (Y Combinator), Leo AI, CADAgent, CADScribe, Mancer Labs, OpenOrion CQAsk | text to a part, as STL with sliders, as STEP, or inside Fusion with feature history | trade press and the January 2024 landscape article; YC page timed out, details `SEARCH_SUMMARY` |
+| July 2026 | ASSEMCAD (arXiv 2607.05123) | natural language to a production-ready CAD **assembly**, beyond single parts | arXiv |
+
+Two consequences follow. First, the architecture the post describes as its insight
+(LLM inside FreeCAD, validated script, OpenCASCADE does the geometry) is the public,
+533-star freecad-ai architecture, which was already seven months old when Starlix is
+said to have started; freecad-ai is also an in-process workbench, also validates before
+executing, and also runs local models. Second, the second claimed capability
+(engineering drawing to parametric geometry) is what Backflip shipped commercially in
+September 2026 with a funded team, and source 11 already records what eleven engineers
+said about that.
+
+**What is genuinely new in the post, stated precisely:** nothing in capability. What is
+worth respect is the craft decision and its honesty: the author spent two months writing
+a kernel, measured that it was "a matter of math", stopped, and built on OpenCASCADE.
+That is exactly the decision NEXA's programme plan already records as Q5: "adopt a
+kernel, never write one" (`nexa4d/docs/roadmap/NEXA-PROGRAMME-PLAN-2026-09-29.md`,
+line 30). The post is independent confirmation that Q5 is right, from someone who paid
+for the lesson.
+
+### The owner's words (`OWNER_STATED`)
+
+> NEXA is a generic real-time 4D creation system. A normal person should be able to
+> describe any physical thing in natural language, see it created immediately, explore
+> every part of it, change it conversationally, and observe how it behaves and changes
+> through time. NEXA is not supposed to become a better building generator or a
+> collection of domain-specific templates. The long-term goal is a system that can
+> replace traditional engineering/design tools like CATIA and AutoCAD by letting people
+> work with physical systems through understanding + conversation.
+
+and: "my nexa vision get distroyed as this person already build this because same think
+also i am trying to build ... i am getting feard claude give the reality check to me",
+then: "if other company already implemented then also my nexa is waste only".
+
+### The wider check: has any company implemented the vision? (`PRIMARY_SOURCE_SUPPORTED` unless marked)
+
+The vision sentence has eight clauses. The check below asks, for every public system
+found on 1 October 2026, which clauses it occupies. The clauses are:
+
+- **C1** a normal person (not an engineer who already knows the part);
+- **C2** any physical thing (not one category or a template list);
+- **C3** described in natural language;
+- **C4** created immediately and persistently (T1: saved, reloaded, selected, changed);
+- **C5** explore every part (parts with roles and relations, not a segmented mesh);
+- **C6** change it conversationally after it exists;
+- **C7** behaves and changes through time (T7: scrubbable, deterministic state);
+- **C8** through understanding (the thing is understood and validated before geometry;
+  T4), with the long goal of replacing CATIA/AutoCAD for that reason.
+
+| System | Shipped? | What it does from a sentence | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Zoo Zookeeper** (Zoo Design Studio) | yes, 26 Jan 2026 | describe, the agent researches, proposes constraints and a plan, writes KCL, hands back a parametric solid with a feature tree; iterate on existing designs by conversation | no | no (parts) | yes | yes | one part | **yes** | no | no (the plan is about geometry, not the thing) | Digital Engineering; zoo.dev docs |
+| **Adam** (YC) | yes, 2026 | text to a part as STL with parametric sliders; a copilot for Onshape and Fusion | partly | no (parts) | yes | shallow | one part | partly | no | no | adam.new; texocad survey (`SEARCH_SUMMARY`) |
+| **Backflip AI** | yes, Aug and Sep 2026 | scan or drawing to a feature tree in Fusion; not from a sentence | no | no | **no** | yes | one part | no | no | no | source 11 |
+| **Starlix CAD AI** (this post) | claimed, nothing public | prompt or template to one FreeCAD part | no | no (7 templates) | yes | yes | one part | not shown | no | no | this record; all `NOT_INDEPENDENTLY_VERIFIED` |
+| **freecad-ai, Artifex, CADAgent, CADScribe, FreeCADTool** | yes, open source | prompt to one part inside FreeCAD or Fusion, or as STEP/STL | no | no (parts) | yes | yes | one part | some | no | no | GitHub API; texocad survey |
+| **Autodesk**: Fusion Assistant (tech preview), **Neural CAD** (announced AU 2025, no date), Forma | preview / announced | executes modelling commands from text; a foundation model for text-to-geometry for products and buildings, "commercially available at some point in the future" | no | buildings and products, by product | yes | yes | one part | partly | no | no | DEVELOP3D; Digital Engineering 24/7 |
+| **Dassault AURA** (SolidWorks 2026, 3DEXPERIENCE) | yes, late 2025 | command suggestions, knowledge retrieval, assembly-structure suggestions, drawing generation; an assistant inside CAD, not a thing from a sentence | no | no | partly | n/a | n/a | partly | no | no | texocad survey; superkind comparison (`SEARCH_SUMMARY`) |
+| **Siemens** NX AI chat (in development), Solid Edge 2026 | partly | conversational help and design assistance inside the modeller | no | no | partly | n/a | n/a | partly | no | no | `SEARCH_SUMMARY` |
+| **PTC**: Onshape AI Advisor (Oct 2025), FeatureScript MCP Server (13 Aug 2026), Creo 13 AI Assistant (Jun 2026) | yes | documentation Q&A; custom features from natural language; guidance chat | no | no | yes (features) | yes | n/a | partly | no | no | engineering.com; ARC Advisory |
+| **Google Project Genie / Genie 3** | yes, to AI Ultra subscribers in the US, Jan 2026 | a playable world from a prompt at 24 frames per second, consistent for minutes | **yes** | environments | yes | **no** (a video model: no file, no part to select) | no | prompt-driven events only | frames, not deterministic state | no | The Register, 29 Jan 2026; Wikipedia |
+| **World Labs Marble** | yes, first commercial world generator | persistent 3D worlds from a prompt, image or video; edit scenes in real time; export meshes | **yes** | environments | yes | yes (a scene file) | regions of a scene, not parts with roles | partly | no | no | `SEARCH_SUMMARY`; marble.worldlabs.ai did not render |
+| **Tencent HY World 2.0 / Hunyuan 3D Studio** | yes, open source, Dec 2025 | interactive 3D environments and editable meshes from text, image or video, for Unity and Unreal | **yes** | environments and objects as meshes | yes | yes (mesh) | segmented geometry, no roles | partly | no | no | `SEARCH_SUMMARY` |
+| **Meshy 3D Agent** (beta 4 Jun 2026), **Neural4D-2o**, Tripo, Sloyd | yes | conversational generation and plain-language editing of a textured mesh for anyone | **yes** | **yes** (as a mesh) | yes | yes (mesh) | no (one mesh, no parts) | **yes** | no | no | vendor pages (`SEARCH_SUMMARY`) |
+| **Meta WorldGen** | research, Nov 2025 | walkable 3D worlds from a prompt | yes | environments | yes | mesh | no | no | no | no | Meta blog; arXiv 2511.16825 |
+| **Genesis** (consortium of 20+ labs) | engine open since Dec 2024 (v0.3.0 Aug 2025); "now live" Jun 2026; generative natural-language features "rolled out gradually" | a generative physics engine: natural language to scenes, motion and simulated 4D worlds, for robotics training | no (Python, robotics) | scenes for robots | yes (announced) | as code | no | no | **yes** (physics) | no | GitHub; trade press (`SEARCH_SUMMARY` on the Jun 2026 status) |
+| **NVIDIA Cosmos 3** (Jun 2026) + Omniverse, Physis-Lang (Sep 2026) | yes | world foundation models that generate future world states as video from multimodal prompts with physics accuracy, for physical-AI training; Omniverse holds the digital twin | no | scenes | yes | video, not an editable thing | no | no | **yes** (video) | no | NVIDIA technical report; HPCwire |
+| **Research**: LLMR (Sep 2023, real-time prompting of interactive Unity worlds), Proc3D (Jan 2026, procedural generation with parametric editing by LLM), SceneLM (ACL 2026), ParSEL (2024), ASSEMCAD (Jul 2026) | papers | each takes one or two clauses further than the products above | varies | varies | yes | code | partly | partly | LLMR only | no | arXiv, ACL |
+| **Agent-built things** (source 9: Astra builds a bat in Blender; source 8: Plethscape) | demos | an agent drives a DCC tool or writes an app from a sentence | yes | yes | yes | yes | no roles | yes | sometimes | no | sources 8 and 9 |
+
+**Reading the table honestly.**
+
+- **No system occupies all eight clauses.** None was found that takes an ordinary
+  person's sentence about an arbitrary physical thing, understands it as parts with
+  roles and relations, raises a persistent editable thing from that understanding,
+  lets the person change it by conversation, and shows its state through time. H8
+  stands: the NEXA-level system remains unbuilt by anyone observed.
+- **Every clause is occupied by someone.** C3+C4 (sentence to a persistent editable
+  thing) is a crowded, funded, open-source commodity: Zoo, Adam, Backflip, Autodesk,
+  the FreeCAD workbenches, and for meshes Meshy, Tripo, Hunyuan. C6 (conversational
+  change) is shipped by Zookeeper for parts and by Meshy and Neural4D for meshes.
+  C1+C2 (anyone, anything) is the mesh and world generators' ground. C7 (time) is the
+  world models' and Genesis's ground, from the physics side, with no editable parts.
+  Nothing occupies C5 or C8 as NEXA defines them.
+- **The two ends are closing in.** From the top, world models (Genie, Marble, HY World,
+  Cosmos) give anyone a world from a sentence, with time, but no parts, no roles, no
+  file an engineer could use. From the bottom, CAD (Zookeeper, Neural CAD, AURA) gives
+  an engineer a part from a sentence, persistent and exact, but no ordinary person, no
+  whole thing, no time. NEXA's sentence sits in the middle: the understanding of a whole
+  thing as parts, from which both a coarse world and, after Q5, exact geometry can be
+  raised. That middle is empty today. It will not stay empty; Autodesk's Neural CAD and
+  Zoo's "research then plan then build" agent are the two most likely to move into it.
+- **"Empty" cuts both ways.** A clause nobody occupies may be unoccupied because it is
+  hard and valuable, or because nobody wants it. The owner's thesis is the first. The
+  only thing that can settle it is a stranger running NEXA on their own sentence, which
+  is the standing rule in this file: framework tests are not product proof.
+
+### Classification of Starlix against the vision contract (`NEXA-VISION-CONTRACT-v1.md`)
+
+Taking the owner's sentence clause by clause, against what the screenshots and post show:
+
+| Vision clause | Starlix, as shown | Shared? |
+|---|---|---|
+| a normal person | engineers who already know "a shaft, a bracket, a flange" (post, paragraph 5); the assistant computes pitch diameters and bolt patterns | no |
+| any physical thing | one mechanical part; a seven-item pick list (Gear, Shaft, Bracket, Flange, Plate, Bearing Cover, Pipe Fitting) | no |
+| describe in natural language | yes, a prompt box | **yes** |
+| see it created immediately | one part appears in the FreeCAD viewport | **yes, for one part** |
+| explore every part of it | one body, one feature; nothing to explore between parts | no |
+| change it conversationally | not shown; the editing shown is FreeCAD's own Property view | no |
+| behaves and changes through time | absent entirely | no |
+| not a collection of domain-specific templates | the first image card is literally "or pick a template" | **it is the thing the vision forbids** |
+| replace CATIA/AutoCAD through understanding + conversation | it lives inside a CAD tool and makes that tool faster for its existing users | no; it is "better CAD", the framing the vision guardrail of 16 August 2026 forbids for NEXA |
+
+One clause of eight is shared ("describe in natural language, see a thing"), and that
+clause is the commodity layer with at least nine public or funded occupants in the
+prior-art table. T2, T4, T6 and T7 of the contract have no counterpart in Starlix: there
+is no understanding of the thing, only a script about it; validation is of the script's
+schema, not of whether the parts, roles, relations and sizes are those of a real gear in
+a real machine; nothing is 4D.
+
+Honest credit where the screenshots earn it: Starlix satisfies T1 for a part better
+than NEXA does for a home today. A PartDesign body with a feature tree, exportable to
+STEP, is a persistent editable solid from a real kernel. NEXA's standing coarse world is
+boxes raised in Unreal from a validated graph; the graph is the richer object, the
+geometry is the poorer one. That asymmetry is Q5, and Q5 is deliberately after N13.
+
+### The learning for NEXA, from this observation alone
+
+1. **The diagnosis in the post is NEXA's diagnosis.** "The bottleneck was never the
+   engine, it was the interface between intent and geometry" is charter P3 in other
+   words (the human as translator, recorded in source 1). Two people reached it
+   independently. The post then stops at the first rung (sentence to script); NEXA's
+   claim is that understanding sits between the sentence and the geometry. That claim is
+   what nothing in either table above attempts, so it is still where NEXA's ground is.
+2. **Prompt-to-part is now a two-month, one-person, AI-assisted build.** The author says
+   32,000 lines in about two months with Claude Code and others; freecad-ai reached 533
+   stars as an open workbench. Any layer that can be rebuilt in weeks cannot be a moat.
+   Source 1 concluded the same for geometry UI ("if NEXA's demonstrations ever amount to
+   a model you can view and edit smoothly, it loses"). This observation extends it:
+   **if NEXA's demonstrations ever amount to "a sentence became a shape", it loses.**
+   The demo must show the understanding (parts, roles, relations, the refusal and its
+   reasons), the conversational change, and the state through time, on screen.
+3. **The speed gap is real and measured on NEXA's side.** Starlix shows a gear from a
+   cloud model (seconds, by implication; not measured here); Zookeeper and Meshy answer
+   in seconds to minutes on cloud hardware. NEXA's frozen baseline of 1 October 2026 is
+   9.4 to 12.1 minutes of model time per run on CPU, outline at 66-72 seconds against a
+   30-second criterion, final admission refused in four of four runs
+   (`docs/results/cycle-1/week-0/BASELINE-V4.md`). That gap is owned by N10 under
+   decision D1 and mitigated by the 27 September ruling that previews draw while the
+   model works. This observation does not change either; it says why they matter.
+4. **Q5 is confirmed, not advanced.** When NEXA's audience includes an engineer, a
+   coarse box world will not satisfy them; a B-rep exit path (STEP) through an adopted
+   kernel will be needed. The author's two lost months are the evidence. Timing stays
+   after N13.
+5. **Zookeeper is the system to watch, not Starlix.** It is the only shipped product
+   in the table that researches, plans, builds and then iterates by conversation. It
+   does so for an engineer's part, about geometry. If Zoo ever points that loop at "a
+   whole thing for anyone", it is in NEXA's middle. Record it at Q11 and re-read it at
+   each cooldown.
+6. **Interaction candidate only, never architecture:** the post's "describe or pick"
+   front door shows that a first-time user wants a worked example in front of them.
+   NEXA may show *example sentences* for things it already understands well. It may not
+   show a pick list of things, because then the thing was never understood from a
+   sentence.
+
+### What NEXA must not adopt
+
+- A template library of things as the product, or a category pick list in the Studio
+  (the owner's sentence; T2 and T3 of the contract).
+- Mechanical-part-only scope, or an engineer-only audience.
+- A cloud model as the shippable path (contract section 4; the screenshot shows Gemini).
+- Script validity as understanding. A schema-valid script that builds the wrong thing is
+  exactly the "silent wrong dimension" the post warns about; T4 validates the thing.
+- A mesh as the result (the Meshy, Tripo, Hunyuan path). A mesh satisfies C1-C4 for
+  anyone in seconds and makes C5, C6 and C8 impossible afterwards; T1 and T7 forbid it.
+- A video world model as the result (the Genie, Cosmos path). Frames are not state;
+  T1 and T7 forbid it.
+- "Ready for release" said about something no one outside has run. Framework tests are
+  not product proof; this file's standing caution applies to the post and to NEXA alike.
+- Any claim that NEXA's vision is now the same as, ahead of, or behind Starlix. The
+  comparison table has one shared clause; the rest is a different product.
+
+### Sharpened risk, honest
+
+- The fear in the request has a false premise: that there is one slot and someone took
+  it. Prompt-to-part had at least nine occupants before this post, the first in January
+  2024, before NEXA existed. If that slot destroyed the vision, it was destroyed
+  twenty-one months ago. It was not, because the vision's other seven clauses are not in
+  that slot, and the wider check found no system in all eight.
+- The real risk is the one the owner did not name. Starlix has, by its author's account,
+  a thing a stranger could run; Zookeeper, Meshy and Marble have things strangers do
+  run; NEXA, by its own contract, has nothing "built" under its own definition
+  (contract section 3), N7 FAILED at 8/14 three times, and the week-0 baseline refuses
+  its own home four times out of four because nothing says the staircase connects two
+  storeys. **A small claim with a runnable thing beats a large claim with none, every
+  time, in public.** The programme adopted on 29 September 2026 is the answer: cycle 1
+  is the one sentence that settles the staircase, a standing coarse home, and a
+  picture. That is the work; this post changes none of it.
+- The window is real but not open-ended. Both ends of the table are funded (Google,
+  NVIDIA, Autodesk, Tencent, Zoo) and both are moving toward the middle. NEXA's claim
+  to the middle has to be shown, not stated, before one of them arrives: the
+  understanding graph visible on screen (parts, roles, relations, provenance, the
+  refusal), one conversational change that lands, and one state that changes through
+  time. Until then NEXA will be read as a slower, blockier Starlix.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. Q11 awareness only. H8 unchanged: no system
+observed, including this one, builds understanding of a physical thing from an ordinary
+person's sentence and carries it through parts, conversation and time. Q5 unchanged
+(adopt a kernel after N13, never write one). No checkpoint, cycle cell, interface or
+dependency changes. The owner's vision sentence stands as written. Zoo Zookeeper is
+added to the standing Q11 watch list. The one action this record recommends is already
+on the board: ship cycle 1.
+
+### Sources checked (1 October 2026)
+
+Starlix and FreeCAD prior art:
+
+- GitHub API, repository search `starlix cad` (0 results) and `codecam cad` (1 unrelated)
+  - <https://api.github.com/search/repositories?q=starlix+cad>
+- GitHub API, `ghbalf/freecad-ai` (created 2026-02-20, 533 stars, pushed 2026-09-28) -
+  <https://github.com/ghbalf/freecad-ai>
+- GitHub API, `islamnurdin/Artifex` (created 2025-01-02, 64 stars) -
+  <https://github.com/islamnurdin/Artifex/>
+- GitHub API, `Graphene-Lab/FreeCADTool` (created 2026-09-16) -
+  <https://github.com/Graphene-Lab/FreeCADTool>
+- CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers (Dec 2024) -
+  <https://arxiv.org/abs/2412.13810v1>
+- Generative AI for CAD Automation: LLMs for 3D Modelling with FreeCAD (Aug 2025) -
+  <https://arxiv.org/html/2508.00843v1>
+- ASSEMCAD: Production-Ready CAD Assembly Generation from Natural Language (Jul 2026) -
+  <https://arxiv.org/pdf/2607.05123>
+- Artificial Intelligence doing CAD: ChatGPT, Codex and FreeCAD (6 Aug 2026) -
+  <https://www.tspi.at/2026/08/06/llmfreecad.html>
+- OSArch thread, "We made an AI CAD tool with FreeCAD, would love feedback" -
+  <https://community.osarch.org/discussion/3412/we-made-an-ai-cad-tool-with-freecad-would-love-feedback>
+
+Text-to-CAD products and the incumbents:
+
+- Text to 3D CAD is coming: who's building it (14 Jan 2024; Zoo, Mancer Labs, OpenOrion,
+  Leo) - <https://thebuiltfuture.substack.com/p/text-to-3d-cad-is-coming-whos-building>
+- Zoo Text-to-CAD alpha, 15 Jan 2024 (Japanese trade press) -
+  <https://atmarkit.itmedia.co.jp/ait/articles/2401/15/news090.html>
+- Zoo Design Studio, Text-to-CAD and Zookeeper page - <https://zoo.dev/text-to-cad>
+- Digital Engineering 24/7, Zoo introduces Zookeeper agent for CAD design (26 Jan 2026) -
+  <https://www.digitalengineering247.com/article/zoo-introduces-zookeeper-agent-for-cad-design/products>
+- DEVELOP3D, Zoo ecosystem and Text-to-CAD -
+  <https://develop3d.com/cad/zoo-ecosystem-lays-foundation-for-modern-hardware-design-toolkit/>
+- Adam, open-source text-to-CAD and the Onshape/Fusion copilot - <https://adam.new/opensource>,
+  <https://adam.new/copilot> (YC company page timed out on 1 Oct 2026)
+- Backflip AI, Drawing to CAD and the CAD copilot - see source 11 of this file
+- Leo AI, open-source text-to-CAD tools overview -
+  <https://www.getleo.ai/blog/open-source-text-to-cad-tools-free>
+- AI CAD software in 2026: the full picture (vendor-by-vendor survey; "the integration
+  gap is the real bottleneck") - <https://blog.texocad.ai/posts/ai-cad-software-2026>
+- The best AI tools for mechanical design and CAD in 2026 (AURA, LEO, Onshape, Creo) -
+  <https://superkind.ai/blog/ai-cad-tools>
+- DEVELOP3D, Autodesk's AI blueprint for CAD (Neural CAD, AU 2025, no availability date) -
+  <https://develop3d.com/featured/autodesks-ai-blueprint-for-cad/>
+- Digital Engineering 24/7, Autodesk doubles down on AI -
+  <https://www.digitalengineering247.com/article/autodesk-doubles-down-on-ai>
+- Engineering.com, PTC adds natural language tools for Onshape CAD automation -
+  <https://www.engineering.com/ptc-adds-natural-language-tools-for-onshape-cad-automation/>
+- ARC Advisory, PTC launches Onshape FeatureScript MCP Server (13 Aug 2026) -
+  <https://www.arcweb.com/blog/ptc-launches-onshape-featurescript-mcp-server-ai-assisted-cad-automation>
+
+World models, mesh generators and physics from a sentence:
+
+- The Register, Google's Project Genie turns prompts into interactive worlds (29 Jan 2026) -
+  <https://www.theregister.com/2026/01/29/googles_project_genie_ai>
+- Wikipedia, World model (artificial intelligence): Genie 3, Marble, HY World entries -
+  <https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)>
+- Meta, Research update: WorldGen, text to immersive 3D worlds (Nov 2025) -
+  <https://www.meta.com/blog/worldgen-3d-world-generation-reality-labs-generative-ai-research/>
+- WorldGen: From Text to Traversable and Interactive 3D Worlds -
+  <https://ar5iv.labs.arxiv.org/html/2511.16825>
+- LLMR: Real-time Prompting of Interactive Worlds using Large Language Models (Sep 2023) -
+  <https://arxiv.org/pdf/2309.12276>
+- Neural4D-2o, conversational editing of a generated 3D model -
+  <https://www.neural4d.com/features/neural4d-2o>
+- AI CAD and 3D model tools compared in 2026 (Meshy 3D Agent beta, 4 Jun 2026) -
+  <https://prompt2cad.com/best-ai-3d-model-generation-tools-2026>
+- Proc3D: Procedural 3D Generation and Parametric Editing with LLMs (Jan 2026) -
+  <https://arxiv.org/html/2601.12234v1>
+- ParSEL: Parameterized Shape Editing with Language (2024) -
+  <https://arxiv.org/html/2405.20319v1>
+- SceneLM: 3D-aware language models for editable scenes (ACL 2026) -
+  <https://aclanthology.org/2026.findings-acl.2116.pdf>
+- Genesis, generative physics engine, repository (v0.3.0, Aug 2025) -
+  <https://github.com/lszformal/Genesis>
+- Genesis project status, June 2026 (consortium announcement, phased release) -
+  <https://kingy.ai/news/announcing-the-genesis-project-ultra-fast-generative-physics-simulation-engine-sets-new-standard-for-robotics-and-ai/>
+- NVIDIA, Cosmos 3: Omnimodal World Models for Physical AI, technical report (Jun 2026) -
+  <https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf>
+- HPCwire, NVIDIA launches Cosmos 3 (1 Jun 2026) -
+  <https://www.hpcwire.com/aiwire/2026/06/01/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai/>
+- MarkTechPost, Physis-Lang (30 Sep 2026) -
+  <https://www.marktechpost.com/2026/09/30/nvidia-researchers-introduce-physis-lang-self-evolving-physical-language-that-lifts-cosmos-3-past-veo-3-1-on-physics-benchmarks/>
+
+NEXA's own records read for this entry:
+
+- NEXA vision contract - `nexa4d/docs/baseline/NEXA-VISION-CONTRACT-v1.md`
+- NEXA programme plan, Q5 - `nexa4d/docs/roadmap/NEXA-PROGRAMME-PLAN-2026-09-29.md`
+- NEXA week-0 baseline v4 - `nexa4d/docs/results/cycle-1/week-0/BASELINE-V4.md`
+- The LinkedIn post itself is behind login and was not fetched; the text above is the
+  owner's verbatim paste and the owner's screenshots.
+
 ---
 ---
 
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 11 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 12 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,

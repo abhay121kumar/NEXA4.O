@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/relations.hpp"
 #include "nexa/knowledge/validator.hpp"
@@ -56,6 +57,26 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
       if ((r.type == RelationType::Above || r.type == RelationType::Below) && ((r.from == a && r.to == b) || (r.from == b && r.to == a))) return true;
     return false;
   };
+  // A MODEL statement that puts the storeys in the opposite order of their own names is removed (2026-10-02, root cause
+  // of homes built upside down: the 7B wrote {"from":"ground_floor","to":"first_floor","type":"above"} in 3 of 5 runs,
+  // and the rule above treated ANY order statement as settling the pair). What the names mean is knowledge and outranks
+  // the model's guess (evidence wins); a statement the PERSON made is never overridden. The removal is said in plain words.
+  auto nameOf = [&](const std::string& id) { const auto* p = g.part(id); return p ? p->name : id; };
+  for (std::size_t i = 1; i < ordered.size(); ++i) {
+    if (ordered[i].first == ordered[i - 1].first) continue;
+    const std::string& lower = ordered[i - 1].second; const std::string& upper = ordered[i].second;
+    for (auto it = g.relationships.begin(); it != g.relationships.end();) {
+      const bool inverted = (it->type == RelationType::Above && it->from == lower && it->to == upper)
+                         || (it->type == RelationType::Below && it->from == upper && it->to == lower);
+      if (inverted && it->provenance != Provenance::UserStated) {
+        g.uncertainties.push_back("The model put '" + nameOf(lower) + "' above '" + nameOf(upper) + "'. A '" + nameOf(lower) + "' is below a '"
+                                  + nameOf(upper) + "', so NEXA corrected the order.");
+        NEXA_LOG_WARNING("Floor order corrected : the model put '" + nameOf(lower) + "' above '" + nameOf(upper) + "'; by what the names mean it is the lower one, so the model's statement is removed");
+        it = g.relationships.erase(it); ++changed; continue;
+      }
+      ++it;
+    }
+  }
   for (std::size_t i = 1; i < ordered.size(); ++i) {
     const std::string& lower = ordered[i - 1].second; const std::string& upper = ordered[i].second;
     if (ordered[i].first == ordered[i - 1].first || orderedAlready(lower, upper)) continue;

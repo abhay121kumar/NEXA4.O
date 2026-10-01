@@ -1,2 +1,6 @@
 ﻿# stool track: hash-frozen artifacts - bytes must never be rewritten by EOL conversion
 stool/** -text
+# Week-0 baseline (2026-10-01): hash-frozen answers and their evidence - bytes must never be rewritten by EOL conversion
+nexa4d/qa/tests/fixtures/baseline-v4-20261001/** -text
+nexa4d/docs/results/cycle-1/** -text
+nexa4d/qa/tests/fixtures/live-variants-20261001/** -text

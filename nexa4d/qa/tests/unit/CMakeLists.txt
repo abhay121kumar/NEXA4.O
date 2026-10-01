@@ -160,6 +160,16 @@ find_package(Threads REQUIRED)
 target_link_libraries(logger_tests PRIVATE Threads::Threads)
 add_test(NAME unit_logger COMMAND logger_tests ${CMAKE_BINARY_DIR}/results/unit-logger.json ${CMAKE_BINARY_DIR}/scratch/logger)
 
+# a person's sentence states how understood parts relate, on the four frozen Week-0 answers (2026-10-01, cell C1-W2-BE)
+add_executable(relation_amendment_tests relation_amendment_tests.cpp)
+target_link_libraries(relation_amendment_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_relation_amendment COMMAND relation_amendment_tests ${CMAKE_BINARY_DIR}/results/unit-relation-amendment.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261001)
+
+# one rule for which knowledge pack the CLI and the Studio use (2026-09-30, board cell W0-BE)
+add_executable(pack_location_tests pack_location_tests.cpp)
+target_link_libraries(pack_location_tests PRIVATE nexa_knowledge)
+add_test(NAME unit_pack_location COMMAND pack_location_tests ${CMAKE_BINARY_DIR}/results/unit-pack-location.json ${CMAKE_BINARY_DIR}/scratch/pack-location ${CMAKE_SOURCE_DIR})
+
 # the second-category vertical slice (2026-09-25): a stool through the same path as the home, with no stool code on it
 add_executable(vertical_slice_tests vertical_slice_tests.cpp)
 target_link_libraries(vertical_slice_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)

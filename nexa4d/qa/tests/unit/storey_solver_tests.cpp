@@ -100,7 +100,12 @@ int main(int argc, char** argv) {
     h.check("S4_a_stated_size_that_cannot_stand_is_rejected_and_recorded_not_believed", rep.hardSatisfied() && storeyOk && heightRecorded && rep.find("opening_in_wall_bounds")->satisfied, [&] { std::string t; for (const auto& x : rep.trade_offs) t += x + " | "; return t; }()); }
 
   // ---- a contradiction no arrangement satisfies: construction is refused with the reason
-  { PhysicalGraph g = storeyed(); g.relationships.push_back({"ground_floor", "first_floor", "", RelationType::Above, Axis::Z});   // each storey above the other
+  // The floors carry names with no order in them, so NEXA cannot work out which is lower and must refuse (owner ruling
+  // 2026-10-02: resolve what the evidence settles, refuse or ask only when it genuinely cannot). With the names "ground
+  // floor" / "first floor" NEXA's knowledge settles the order and removes the model's opposite statement instead.
+  { PhysicalGraph g = storeyed();
+    for (auto& p : g.parts) { if (p.id == "ground_floor") p.name = "level a"; if (p.id == "first_floor") p.name = "level b"; }
+    g.relationships.push_back({"ground_floor", "first_floor", "", RelationType::Above, Axis::Z});   // each storey above the other
     const auto s = planner.plan(v.validate(g, true, asked)); auto cp = planConstruction(s);
     const auto rep = solveConstruction(cp, s);
     h.check("S5_a_contradiction_leaves_a_hard_constraint_unsatisfied_with_an_explanation", !rep.hardSatisfied() && !rep.unsatisfied(true).empty() && rep.unsatisfied(true)[0].find("level_ordering") != std::string::npos, rep.unsatisfied(true).empty() ? "" : rep.unsatisfied(true)[0]);

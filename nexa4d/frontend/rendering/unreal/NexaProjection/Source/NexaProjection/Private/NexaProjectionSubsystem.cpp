@@ -86,10 +86,14 @@ FNexaComposition& UNexaProjectionSubsystem::Compose()
 			UTF8_TO_TCHAR(Composition->ModelConfig().model_gguf.filename().string().c_str()),
 			UTF8_TO_TCHAR(Composition->ModelConfig().how_resolved.c_str()),
 			Composition->ModelConfigured() ? TEXT("yes") : TEXT("no"));
-		// say which knowledge pack this run found, so a person can see at a glance whether NEXA is running with
-		// its shipped knowledge or unaided
-		NEXA_UE_LOG(Display, TEXT("NexaKnowledge: %s"),
-			Composition->HasKnowledge() ? UTF8_TO_TCHAR(Composition->KnowledgePack().c_str()) : TEXT("none found - this run answers unaided"));
+		// say which knowledge this run uses, in the words the CLI prints too (nexa/knowledge/pack_location.hpp), so a
+		// person can see at a glance whether NEXA is running with its shipped knowledge or unaided. Running unaided
+		// without having asked for it is a Warning: that is how the 2026-09-26 path break should have been noticed.
+		if (Composition->KnowledgeAvailable() || Composition->KnowledgeSwitchedOff())
+			NEXA_UE_LOG(Display, TEXT("NexaKnowledge: %s%s"), UTF8_TO_TCHAR(Composition->KnowledgeStatus().c_str()),
+				Composition->KnowledgeAvailable() ? TEXT("") : TEXT("; this run answers unaided"));
+		else
+			NEXA_UE_LOG(Warning, TEXT("NexaKnowledge: %s; this run answers unaided"), UTF8_TO_TCHAR(Composition->KnowledgeStatus().c_str()));
 		NEXA_UE_LOG(Display, TEXT("NexaTranscripts: %s"),
 			Composition->Transcripts().empty() ? TEXT("not recorded") : UTF8_TO_TCHAR(Composition->Transcripts().c_str()));
 	}
@@ -166,6 +170,31 @@ bool UNexaProjectionSubsystem::SaveWorldFile(const FString& Path, FString& OutEr
 
 uint64 UNexaProjectionSubsystem::ContentHash() const { return Kernel ? Kernel->view().contentHash() : 0; }
 int32 UNexaProjectionSubsystem::EntityCount() const { return Kernel ? static_cast<int32>(Kernel->view().entities().size()) : 0; }
+FString UNexaProjectionSubsystem::UnderstoodPartOf(uint64 Entity) const
+{
+	// the selection itself when it is an understood part, else the nearest understood part above it: a wall segment
+	// belongs to the walls. Generated pieces carry names like "Segment 1 of the south wall", which a sentence cannot
+	// name (the reader takes the "1" for an amount), so a card action must never paste a piece's name into a sentence.
+	if (!Kernel) return FString();
+	const auto& All = Kernel->view().entities();
+	nexa::foundation::Id At = static_cast<nexa::foundation::Id>(Entity);
+	for (int Guard = 0; At != nexa::foundation::kNoId && Guard < 64; ++Guard)
+	{
+		const auto It = All.find(At);
+		if (It == All.end()) break;
+		if (It->second.category == "understood.part") return FString(UTF8_TO_TCHAR(It->second.name.c_str()));
+		At = It->second.parent;
+	}
+	return FString();
+}
+
+FString UNexaProjectionSubsystem::EntityName(uint64 Entity) const
+{
+	if (!Kernel || Entity == 0) return FString();
+	const auto& All = Kernel->view().entities();
+	const auto It = All.find(static_cast<nexa::foundation::Id>(Entity));
+	return It == All.end() ? FString() : FString(UTF8_TO_TCHAR(It->second.name.c_str()));
+}
 
 void UNexaProjectionSubsystem::Tick(float DeltaTime)
 {
@@ -524,8 +553,11 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		}
 		// understood, refused for a reason the person should hear (which measure, no size known yet, which part) -
 		// unless the sentence was simply not about the understanding, which the world-level conversation may still take
-		if (A.understood && A.problem.find("nothing in the understanding is called") == std::string::npos
-		    && A.problem.find("changes how the thing is shown") == std::string::npos)
+		// A sentence that states a relation is always about the understanding: its refusal (which part, which one of
+		// several) is the answer. It must never fall through to the world-level conversation, which on 2026-10-01 replied
+		// 'I do not know the word "the" as something to do' to "the staircase connects the ground floor and the first floor".
+		if (A.understood && (!A.relation.empty() || (A.problem.find("nothing in the understanding is called") == std::string::npos
+		    && A.problem.find("changes how the thing is shown") == std::string::npos)))
 		{
 			OutReply = UTF8_TO_TCHAR(A.problem.c_str());
 			History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
@@ -1171,6 +1203,7 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 
 FString UNexaProjectionSubsystem::UnderstandingProgress() const { FScopeLock L(&ProgressLock); return ProgressNote; }
 int32 UNexaProjectionSubsystem::UnderstandingStage() const { FScopeLock L(&ProgressLock); return ProgressStage; }
+void UNexaProjectionSubsystem::UnderstandingNoteAndStage(FString& OutNote, int32& OutStage) const { FScopeLock L(&ProgressLock); OutNote = ProgressNote; OutStage = ProgressStage; }
 
 bool UNexaProjectionSubsystem::UnderstandingJustFinished()
 {

@@ -31,6 +31,7 @@
 #include "nexa/knowledge/adapters/wikidata_sparql.hpp"
 #include "nexa/knowledge/claim_store.hpp"
 #include "nexa/knowledge/knowledge_source.hpp"
+#include "nexa/knowledge/pack_location.hpp"
 #include "nexa/behaviour/evaluate.hpp"
 #include "nexa/behaviour/states.hpp"
 #include "nexa/application/planning_service.hpp"
@@ -86,33 +87,16 @@ Composition& compose() { static Composition c; return c; }
 std::filesystem::path g_exe_dir;
 
 /**
- * The knowledge pack NEXA ships with (N7A.4). Looked for beside the executable and above it, then from the working
- * directory, so a build tree, an install tree and a run from the repository root all find the same pack. Returns ""
- * when there is none, and the caller then says so rather than pretending knowledge was consulted.
+ * Which knowledge pack this run uses (N7A.4): the one rule the Studio follows too, in nexa/knowledge/pack_location.hpp.
+ * NEXA_KNOWLEDGE_PACK names a pack to use instead of the shipped one, NEXA_KNOWLEDGE_PACK=none turns knowledge off for
+ * a comparison run, and otherwise the shipped pack is looked for above the executable, then above the working
+ * directory, so a build tree, an install tree and a run from the repository root all find the same pack.
+ * Until 2026-09-25 the CLI ignored the variable and a "no pack" run was silently a with-pack run; until 2026-09-30 the
+ * CLI and the Studio kept separate copies of the pack's path, and the restructure broke the Studio's copy.
  */
-std::string shippedKnowledgePack() {
-  // The same rule as the Studio composition root, so a person testing either gets the same knowledge:
-  // NEXA_KNOWLEDGE_PACK names a pack (or directory of packs) to use instead of the shipped one, and
-  // NEXA_KNOWLEDGE_PACK=none turns knowledge off for a comparison run. Until 2026-09-25 the CLI ignored the variable
-  // and a "no pack" run was silently a with-pack run - a result was read from it before that was noticed.
-  if (const char* env = std::getenv("NEXA_KNOWLEDGE_PACK")) {
-    const std::string wanted = env;
-    if (wanted == "none") return "";
-    std::error_code ec;
-    if (!wanted.empty() && std::filesystem::is_directory(wanted, ec)) return wanted;
-  }
-  const char* kRelative = "backend/assets/knowledge/dwelling-candidates-20260913";
-  std::vector<std::filesystem::path> roots;
-  for (auto base : {g_exe_dir, std::filesystem::current_path()}) {
-    std::error_code ec; auto p = base;
-    for (int up = 0; up < 6 && !p.empty(); ++up) { roots.push_back(p); p = p.parent_path(); }
-  }
-  for (const auto& r : roots) {
-    std::error_code ec;
-    const auto candidate = r / kRelative;
-    if (std::filesystem::is_directory(candidate, ec)) return candidate.string();
-  }
-  return "";
+nexa::knowledge::PackChoice knowledgePack() {
+  std::error_code ec;
+  return nexa::knowledge::choosePack(std::getenv("NEXA_KNOWLEDGE_PACK"), {g_exe_dir, std::filesystem::current_path(ec)});
 }
 
 bool readFile(const std::string& path, std::string& out) {
@@ -391,20 +375,15 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
   // N7A.4: NEXA ships its own candidate pack and uses it. The pack proposes and can raise no expectation (N7A.2R), so
   // switching it on cannot make a gate pass; it only stops the model answering unaided. NEXA_KNOWLEDGE_PACK overrides
   // the shipped one, and NEXA_KNOWLEDGE_PACK=none turns knowledge off entirely for a comparison run.
-  std::string packPath;
-  if (const char* pk = std::getenv("NEXA_KNOWLEDGE_PACK")) packPath = pk;
-  const bool off = packPath == "none";
-  if (packPath.empty()) {
-    packPath = shippedKnowledgePack();
-    if (packPath.empty()) say_line("Knowledge: no pack is configured and none was found beside the executable; this run answers unaided.");
-  }
-  if (off) say_line("Knowledge: switched off by NEXA_KNOWLEDGE_PACK=none; this run answers unaided.");
-  else if (!packPath.empty()) { const char* pk = packPath.c_str(); {
-    auto pack = std::make_shared<nexa::knowledge::KnowledgePackSource>(pk);
-    if (pack->available()) say_line("Knowledge: pack " + pack->store().describe() + ", " + std::to_string(pack->store().claimCount()) + " claims from " + std::to_string(pack->store().sources().size()) + " source(s)");
-    else { say_line("Knowledge: the configured pack is not available - " + (pack->store().problems().empty() ? std::string(pk) : pack->store().problems().front())); say_line("  this run will record an honest coverage failure"); }
-    source = pack;
-  } }
+  const nexa::knowledge::PackChoice packChoice = knowledgePack();
+  const bool off = packChoice.basis == nexa::knowledge::PackChoice::Basis::SwitchedOff;
+  std::shared_ptr<nexa::knowledge::KnowledgePackSource> pack;
+  if (!packChoice.path.empty()) pack = std::make_shared<nexa::knowledge::KnowledgePackSource>(packChoice.path);
+  const std::string packLine = "Knowledge: " + nexa::knowledge::describePackChoice(packChoice, pack.get());
+  if (pack && pack->available()) say_line(packLine);
+  else if (pack) say_line(packLine + "; this run will record an honest coverage failure");
+  else say_line(packLine + "; this run answers unaided");
+  source = pack;
   if (!source && !off) if (const char* kf = std::getenv("NEXA_KNOWLEDGE_FILE")) if (*kf) {
     auto file = std::make_shared<nexa::knowledge::FileKnowledgeSource>(kf);
     if (file->loaded()) say_line("Knowledge: " + file->name() + " (" + file->licence() + "), " + std::to_string(file->entries()) + " entries");
@@ -462,12 +441,12 @@ int buildLoaded(nexa::application::UnderstandingResult& u, const std::string& un
   // understanding. The candidates come from the shipped pack when one is configured; without it, whatever the model
   // itself said is still recovered.
   std::vector<nexa::knowledge::KnowledgeClaim> candidates;
-  { const std::string pk = shippedKnowledgePack();
-    if (pk.empty()) say_line("Knowledge: no pack was found beside the executable; completion will have no retrieved candidates.");
-    else { nexa::knowledge::KnowledgePackSource src(pk);
+  { const nexa::knowledge::PackChoice packChoice = knowledgePack();
+    if (packChoice.path.empty()) say_line("Knowledge: " + nexa::knowledge::describePackChoice(packChoice, nullptr) + "; completion will have no retrieved candidates.");
+    else { nexa::knowledge::KnowledgePackSource src(packChoice.path);
            candidates = src.lookup(u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head, u.validated.graph.source_prompt);
-           if (src.available()) say_line("Knowledge: pack " + src.store().describe() + ", " + std::to_string(src.store().claimCount()) + " claims, offering " + std::to_string(candidates.size()) + " candidates for this thing");
-           else say_line("Knowledge: the pack at " + pk + " could not be read; completion will have no retrieved candidates."); } }
+           if (src.available()) say_line("Knowledge: " + nexa::knowledge::describePackChoice(packChoice, &src) + ", offering " + std::to_string(candidates.size()) + " candidates for this thing");
+           else say_line("Knowledge: " + nexa::knowledge::describePackChoice(packChoice, &src) + "; completion will have no retrieved candidates."); } }
   nexa::application::CompletionReport completion;
   nexa::application::PlanOutcome outcome =
       compose().planning.planWithCompletion(u.validated, candidates, nexa::planning::vocabulary::wordsOf(u.validated.graph.source_prompt.empty() ? u.validated.graph.requested_subject : u.validated.graph.source_prompt), completion);

@@ -86,6 +86,15 @@ private:
 	FString WorldPathUsed;
 	FString ThenSentence, ThenReply;
 	bool bThenApplied = false;
+	// -NexaConversation="s1|s2|...": once a spoken request has been understood and everything it built has landed, say
+	// each sentence in turn through Say() and photograph every step (board cell C1-W2-DO). The picture sequence of
+	// -NexaUiShot waits until the conversation is over. Harness only: without the flag nothing here runs.
+	TArray<FString> ConversationSentences;
+	int32 ConversationStep = 0;            // sentences said so far
+	float ConversationWait = 0.f;          // seconds the screen has been settled
+	bool bConversationShotTaken = false;   // the picture of the current step is taken
+	bool bConversationDone = true;
+	void StepConversation(float DeltaSeconds);
 	bool bRecovered = false;
 	void DumpActors(const TCHAR* When);
 	uint64 HashAtLoad = 0;

@@ -535,6 +535,13 @@ void ANexaStudioGameMode::BeginPlay()
 	}
 	FString Sentence; const bool bSpoken = !bRecovered && FParse::Value(FCommandLine::Get(), TEXT("NexaSay="), Sentence) && !Sentence.IsEmpty();
 	FParse::Value(FCommandLine::Get(), TEXT("NexaThen="), ThenSentence);
+	FString Conversation;
+	if (FParse::Value(FCommandLine::Get(), TEXT("NexaConversation="), Conversation) && !Conversation.IsEmpty())
+	{
+		Conversation.ParseIntoArray(ConversationSentences, TEXT("|"), true);
+		bConversationDone = ConversationSentences.Num() == 0;
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: %d sentence(s) to say once the request is understood"), ConversationSentences.Num());
+	}
 	if (P && bSpoken)
 	{
 		// the product loop: a sentence typed by a person becomes the thing on screen
@@ -675,8 +682,40 @@ void ANexaStudioGameMode::DumpActors(const TCHAR* When)
 // see it: that component photographs the 3D scene alone. A screenshot request with the UI included captures the
 // composited frame, which is what a person actually looks at. Doing it in-engine also means no part of the review
 // ever photographs the desktop.
+void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
+{
+	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	if (!P) return;
+	// a step is settled when the model has answered and every build it started has landed
+	const bool bSettled = P->HasUnderstanding() && !P->IsUnderstanding() && !P->IsCreating() && !P->HasPendingProjectionWork();
+	if (!bSettled) { ConversationWait = 0.f; return; }
+	ConversationWait += DeltaSeconds;
+	if (!bConversationShotTaken)
+	{
+		if (ConversationWait < 3.0f) return;   // let the card lay out first
+		const FString Name = FString::Printf(TEXT("conversation-%d"), ConversationStep);
+		if (bUiShot) FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, Name + TEXT(".png")), true, false);
+		const FString State = P->RefusalText().IsEmpty() ? FString::Printf(TEXT("admitted, %d entities in the world"), P->EntityCount()) : TEXT("refused: ") + P->RefusalText();
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s"), ConversationStep, *Name, *State);
+		bConversationShotTaken = true;
+		return;
+	}
+	if (ConversationWait < 4.5f) return;       // one more moment for the picture's readback
+	if (ConversationStep < ConversationSentences.Num())
+	{
+		const FString Sentence = ConversationSentences[ConversationStep].TrimStartAndEnd();
+		FString Reply; const bool bDone = P->Say(Sentence, Reply);
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d said \"%s\" -> %s%s"), ConversationStep + 1, *Sentence, bDone ? TEXT("") : TEXT("(refused) "), *Reply);
+		++ConversationStep; ConversationWait = 0.f; bConversationShotTaken = false;
+		return;
+	}
+	NEXA_UE_LOG(Display, TEXT("NexaConversation: done after %d sentence(s); the picture sequence continues"), ConversationSentences.Num());
+	bConversationDone = true;
+}
+
 void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 {
+	if (!bConversationDone) return;   // the conversation's own pictures come first
 	UiShotSeconds += DeltaSeconds;
 	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
 	if (!P) return;
@@ -772,6 +811,7 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 void ANexaStudioGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (!bConversationDone) StepConversation(DeltaSeconds);
 	if (bUiShot) StepUiShot(DeltaSeconds);
 	if (bCameraTest && !CameraTestDone) StepCameraTest(DeltaSeconds);
 	if (bUnderstandTest) StepUnderstandTest(DeltaSeconds);

@@ -43,6 +43,15 @@ inline void NexaForwardToUnrealLog(nexa::foundation::LogLevel Level, const std::
 	}
 }
 
+/**
+ * The application's one logger, owned by this module. In the editor build every Unreal module is its own DLL, and the
+ * header-only Logger::instance() is a function-local static, so each DLL had its OWN logger: only this module's was
+ * ever opened. From 2026-09-27 to 2026-10-01 every NEXA_UE_LOG in the NexaStudio module (the game mode, the panel, the
+ * player controller - 30 calls, e.g. NexaLight, NexaFrame, NexaShot) went to an unopened logger and reached no file.
+ * Every module now logs through this one exported function, so every line lands in the same file.
+ */
+NEXAPROJECTION_API void NexaLogLine(nexa::foundation::LogLevel Level, const char* File, const char* Function, int Line, const std::string& Message);
+
 #define NEXA_UE_LOG(Verbosity, Format, ...) \
-	::nexa::foundation::Logger::instance().log(NexaLogLevelFor(ELogVerbosity::Verbosity), __FILE__, __func__, __LINE__, \
-	                                          std::string(TCHAR_TO_UTF8(*FString::Printf(Format, ##__VA_ARGS__))))
+	NexaLogLine(NexaLogLevelFor(ELogVerbosity::Verbosity), __FILE__, __func__, __LINE__, \
+	            std::string(TCHAR_TO_UTF8(*FString::Printf(Format, ##__VA_ARGS__))))

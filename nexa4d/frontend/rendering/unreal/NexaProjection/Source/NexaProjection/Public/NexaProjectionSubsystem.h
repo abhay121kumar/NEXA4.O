@@ -103,6 +103,7 @@ public:
 	const nexa::application::UnderstandingResult* GetUnderstanding() const { return Understanding.Get(); }
 	FString UnderstandingProgress() const;                      // the last progress note, for the interface
 	int32 UnderstandingStage() const;                           // nexa::application::Progress::Stage as an int, -1 when idle
+	void UnderstandingNoteAndStage(FString& OutNote, int32& OutStage) const;   // both at once, under one lock, so they always belong together
 	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
 	FString BuildAcknowledgement() const;                       // "Your two storey family home is built: ..." after the final build
 	bool SaveUnderstanding(const FString& Path) const;
@@ -128,6 +129,8 @@ public:
 	struct FFound { uint64 Entity = 0; FString Name, Kind; double Score = 0.0; };
 	TArray<FFound> Search(const FString& Query, int32 Limit = 20) const;
 	FString Inspect(uint64 Entity, bool bTechnical) const;
+	FString EntityName(uint64 Entity) const;   // the entity's own name, "" when there is none
+	FString UnderstoodPartOf(uint64 Entity) const;   // the understood part an entity is or belongs to, "" when none
 	struct FInventoryRow { FString Kind; int32 Count = 0; uint64 Example = 0; };
 	TArray<FInventoryRow> Inventory() const;
 	FString ProgressLine() const;                    // what is being built, for the progressive indicator

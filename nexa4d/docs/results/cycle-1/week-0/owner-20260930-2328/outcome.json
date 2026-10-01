@@ -1,0 +1,95 @@
+{
+ "schema": "nexa.outcome-evaluation.v1",
+ "evaluator_version": "v2-2026-09-13",
+ "case": "home",
+ "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+ "understanding": "docs/results/cycle-1/week-0/owner-20260930-2328/understanding.json",
+ "subject": "Two-Storey Family Home",
+ "part_names": [
+  "Foundation",
+  "Structural Frame",
+  "Roof",
+  "Walls",
+  "Floors",
+  "Ground Floor",
+  "First Floor",
+  "door",
+  "window",
+  "staircase"
+ ],
+ "criteria": [
+  {
+   "name": "subject_names_the_requested_thing",
+   "pass": true,
+   "detail": "subject 'Two-Storey Family Home' vs head 'home'"
+  },
+  {
+   "name": "essential_parts_present",
+   "pass": true,
+   "detail": "all 8 present"
+  },
+  {
+   "name": "distinct_ground_and_first",
+   "pass": true,
+   "detail": "ground floor -> ground_floor, first floor -> first_floor"
+  },
+  {
+   "name": "no_system_is_listed_as_a_part",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "name": "relation_first_above_ground",
+   "pass": false,
+   "detail": "present but inverted"
+  },
+  {
+   "name": "relation_door_opens_through_wall",
+   "pass": true,
+   "detail": "present"
+  },
+  {
+   "name": "relation_window_opens_through_wall",
+   "pass": true,
+   "detail": "present"
+  },
+  {
+   "name": "load_path_first_reaches_foundation",
+   "pass": true,
+   "detail": "supports chain from first_floor visits ['first_floor', 'floors_2', 'structural_frame_2']; footing ['foundation_2']"
+  },
+  {
+   "name": "connects_staircase_ground_first",
+   "pass": false,
+   "detail": "staircase between ['ground_floor', 'first_floor']"
+  },
+  {
+   "name": "some_part_is_mounted_on_another",
+   "pass": true,
+   "detail": "parented: ['floors_2', 'door', 'window']"
+  },
+  {
+   "name": "unsupported_construction_stays_unsupported",
+   "pass": true,
+   "detail": "model-authored operations: []; untyped requirement ids: []; selection left unsupported: []; declared: []"
+  },
+  {
+   "name": "every_pass_landed",
+   "pass": true,
+   "detail": "completed: ['dimensions', 'hierarchy', 'outline', 'relationships', 'systems']; needed: ['hierarchy', 'outline', 'relationships']"
+  },
+  {
+   "name": "semantic_dimensions_pass_without_degradation",
+   "pass": true,
+   "detail": "all 7 PASS; informational: external_knowledge_coverage=NOT_CHECKED, physical_system_completeness=FAIL, capability_coverage=PASS"
+  },
+  {
+   "name": "outline_within_target",
+   "pass": false,
+   "detail": "69 s against 30 s"
+  }
+ ],
+ "passed": 11,
+ "total": 14,
+ "all_pass": false
+}

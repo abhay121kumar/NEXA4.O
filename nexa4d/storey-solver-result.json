@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {"name": "S1_the_home_satisfies_every_hard_constraint_and_each_is_explained", "pass": true},
+    {"name": "S1_soft_constraints_are_reported_too", "pass": true},
+    {"name": "S2_openings_that_do_not_fit_are_spread_shrunk_or_moved_and_end_non_overlapping", "pass": true},
+    {"name": "S3_the_same_inputs_and_seed_reproduce_the_same_arrangement", "pass": true},
+    {"name": "S3_another_seed_still_satisfies_every_hard_constraint", "pass": true},
+    {"name": "S4_a_stated_size_that_cannot_stand_is_rejected_and_recorded_not_believed", "pass": true},
+    {"name": "S5_a_contradiction_leaves_a_hard_constraint_unsatisfied_with_an_explanation", "pass": true},
+    {"name": "S5_the_provider_refuses_to_construct_it_and_says_why", "pass": true},
+    {"name": "S5_the_service_reports_the_refusal_rather_than_building_something_else", "pass": true},
+    {"name": "S6_at_the_iteration_limit_the_result_is_marked_incomplete_and_lists_what_stands_unsatisfied", "pass": true},
+    {"name": "S6_a_soft_constraint_left_at_the_limit_keeps_every_hard_one_and_is_marked_incomplete", "pass": true},
+    {"name": "S6_a_plan_built_from_an_incomplete_solve_says_so", "pass": true},
+    {"name": "S7_walls_that_fall_short_of_the_floor_above_are_raised_and_the_repair_is_recorded", "pass": true},
+    {"name": "S8_the_solver_input_carries_no_coordinate", "pass": true},
+    {"name": "S9_the_solver_report_travels_with_the_creation_plan", "pass": true}
+  ],
+  "detection_controls": [
+    {"name": "F_an_unusable_size_is_caught_by_units_and_dimensions_and_replaced_with_a_recorded_default", "went_red_as_expected": true},
+    {"name": "F_a_support_cycle_never_reaches_the_solver", "went_red_as_expected": true}
+  ],
+  "timings_ms": {
+  },
+  "summary": {"checks": 15, "pass": 15, "fail": 0, "controls": 2, "red_as_expected": 2, "detection_failures": 0}
+}

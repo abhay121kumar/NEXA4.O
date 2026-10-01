@@ -257,7 +257,11 @@ bool FNexaUnderstandingBuildsAWorld::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
-	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("tests/fixtures/knowledge/home-understanding-3b-20260912.json");
+	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/knowledge/home-understanding-3b-20260912.json");
+	// The refusal IS the behaviour under test. NEXA logs every refusal reason at Error level (debug-log rule 2026-09-27),
+	// and the automation runner fails a test on any Error it was not told to expect, so these lines are declared.
+	AddExpectedError(TEXT("Admission : refused"), EAutomationExpectedErrorFlags::Contains, 0);
+	AddExpectedError(TEXT("Admission refused because"), EAutomationExpectedErrorFlags::Contains, 0);
 	FString reply;
 	P->NewWorld(TEXT("existing"));
 	P->Say(TEXT("Make me a three-legged wooden stool about 45 cm high."), reply);
@@ -280,7 +284,7 @@ bool FNexaAdmittedUnderstanding::RunTest(const FString&)
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
 	FString reply;
-	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("tests/fixtures/understanding/complete-envelope-bridge.json");
+	const FString Fixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/understanding/complete-envelope-bridge.json");
 	TestTrue(TEXT("authored bridge fixture loads"), P->LoadUnderstanding(Fixture, reply));
 	int32 guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && guard++ < 400) P->Tick(0.016f);

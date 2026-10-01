@@ -108,6 +108,8 @@ private:
 	// ---- what the interface reads back
 	int32 CurrentStepIndex() const;
 	mutable int32 LastPassStep = -1;   // the pass a repair belongs to
+	mutable int32 StructuringPassesSeen = 0;   // 1 while the parts nest, 2 once they connect (see CurrentStepIndex)
+	mutable FString LastStructuringNote;       // the note of the structure pass being timed
 	// The stopwatch beside every step (owner rule 2026-09-27): seconds so far against what the step usually takes on
 	// this machine, and how long since the model last answered - so a person can see time moving and nothing stuck.
 	FText StepTimeLabel(int32 Index) const;
