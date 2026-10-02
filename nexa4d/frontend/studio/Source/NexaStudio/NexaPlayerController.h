@@ -22,6 +22,8 @@ public:
 	virtual void SetupInputComponent() override;
 	virtual void Tick(float DeltaSeconds) override;
 	void ShowPanel();
+	/** The panel, for the conversation harness, which sends its sentences through the command bar as a person does. */
+	TSharedPtr<SNexaStudioPanel> GetPanel() const { return Panel; }
 
 private:
 	void PickAt(FVector2D ScreenPosition);

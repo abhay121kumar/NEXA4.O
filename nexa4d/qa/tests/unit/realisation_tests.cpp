@@ -12,6 +12,11 @@
 //   - the EVIDENCE gate never sees the choice; the DESIGN verdict does; admission still reads the gate
 //   - the chosen part owns the slab geometry, in the built world, one slab per storey it realises
 //
+// Owner ruling 2026-10-02 (evidence wins), which changed the staircase checks below and nothing else: with exactly two
+// floors, what a staircase joins is NEXA's own knowledge, worked out and written with provenance derived
+// (derivations.hpp rule 3), never a provider decision and never a question. The provider still decides what a way
+// between floors joins when NEXA cannot tell - three floors (Q6b') - and it still writes nothing anywhere.
+//
 //   argv[1] result json      argv[2] the 7B fixture
 #include <cmath>
 #include <fstream>
@@ -123,7 +128,8 @@ int main(int argc, char** argv) {
     int realisations = 0, stair = 0;
     for (const auto& d : out.design.decisions) { if (d.id.rfind("structure.realises-level/", 0) == 0) ++realisations; if (d.id.rfind("circulation.connects/", 0) == 0) ++stair; }
     h.check("P1_one_realisation_decision_per_level", realisations == 2, std::to_string(realisations));
-    h.check("P1_the_default_staircase_connection_is_a_decision_too", stair == 1, std::to_string(stair));
+    { int derivedJoins = 0; for (const auto& r : u.graph.relationships) if (r.type == RelationType::Connects && r.from == "staircase" && r.provenance == Provenance::Derived) ++derivedJoins;
+      h.check("P1_with_two_floors_what_the_staircase_joins_is_worked_out_by_nexa_not_decided", stair == 0 && derivedJoins == 2, std::to_string(stair) + " decisions, " + std::to_string(derivedJoins) + " derived joins"); }
     h.check("P2_every_decision_names_provider_version_and_revision", [&] {
       for (const auto& d : out.design.decisions) if (d.provider_id != "storey-envelope" || d.provider_version != "3" || d.generation_revision != 1 || d.user_requested) return false;
       return !out.design.decisions.empty();
@@ -144,15 +150,19 @@ int main(int argc, char** argv) {
     }());
     h.check("P3_every_proposed_edge_is_marked_provider_assumption", [&] {
       for (const auto& r : out.design.relations) if (r.provenance != "provider_assumption") return false;
-      return out.design.relations.size() == 4;   // 2 realized_by + 2 connects (one per staircase end)
+      return out.design.relations.size() == 2;   // 2 realized_by; the staircase's joins are NEXA's own (P1)
     }(), std::to_string(out.design.relations.size()));
-    h.check("P4_the_understanding_was_not_written_to", Edges(u.graph, RelationType::RealizedBy) == 0 && Edges(u.graph, RelationType::Connects) == 0);
-    h.check("P5_the_universal_plan_was_not_written_to", [&] {
-      for (const auto& r : out.system.relations) if (r.type == "realized_by" || r.type == "connects") return false;
+    // the provider wrote nothing into the understanding: no realisation, and every join there is NEXA's derivation
+    h.check("P4_the_provider_wrote_nothing_into_the_understanding", Edges(u.graph, RelationType::RealizedBy) == 0 && [&] {
+      for (const auto& r : u.graph.relationships) if (r.type == RelationType::Connects && (r.provenance != Provenance::Derived || r.source.rfind("derived:", 0) != 0)) return false;
+      return true;
+    }());
+    h.check("P5_the_universal_plan_was_not_written_to_by_the_provider", [&] {
+      for (const auto& r : out.system.relations) if (r.type == "realized_by" || r.provenance == "provider_assumption" || (r.type == "connects" && r.provenance != "derived")) return false;
       return out.system.toJson() == SemanticPlanner().plan(u).toJson();
     }());
     h.check("P6_the_built_relations_carry_no_provider_edge", [&] {
-      for (const auto& r : out.plan.relations) if (r.type == "realized_by" || r.type == "connects") return false;
+      for (const auto& r : out.plan.relations) if (r.type == "realized_by" || r.properties.value("provenance", std::string()) == "provider_assumption") return false;
       return true;
     }());
   }
@@ -160,18 +170,19 @@ int main(int argc, char** argv) {
   // ---- 3. two verdicts, kept apart; admission unchanged
   {
     h.check("V1_the_evidence_gate_still_fails_nothing_was_stated", !out.gate.passed);
-    h.check("V1_and_it_still_names_the_support_path_and_the_staircase", Has(out.gate.missing, "support path") && Has(out.gate.missing, "staircase"));
+    h.check("V1_and_it_still_names_the_support_path_but_not_the_staircase_nexa_joined", Has(out.gate.missing, "support path") && !Has(out.gate.missing, "staircase"));
     const auto& f = out.feasibility;
     h.check("V2_the_design_holds_under_the_providers_decisions", f.holds_under_decisions, [&] { std::string s; for (const auto& x : f.unresolved) s += x + "; "; return s; }());
     // the assumptions leaned on are EXACTLY the parts the provider supplied (provenance provider_default) - counted from
     // the graph, not assumed by this test; with no knowledge pack in this run the door and window are among them
     std::vector<std::string> supplied; for (const auto& p : u.graph.parts) if (p.provenance == Provenance::ProviderDefault) supplied.push_back(p.id);
-    h.check("V2_the_verdict_leans_on_three_decisions", f.depends_on_decisions.size() == 3 && Has(f.depends_on_decisions, "structure.realises-level/level_1")
-            && Has(f.depends_on_decisions, "structure.realises-level/level_2") && Has(f.depends_on_decisions, "circulation.connects/staircase"), std::to_string(f.depends_on_decisions.size()));
-    h.check("V2_the_assumptions_leaned_on_are_exactly_the_parts_the_provider_supplied", [&] {
+    h.check("V2_the_verdict_leans_on_the_two_realisation_decisions_only", f.depends_on_decisions.size() == 2 && Has(f.depends_on_decisions, "structure.realises-level/level_1")
+            && Has(f.depends_on_decisions, "structure.realises-level/level_2") && !Has(f.depends_on_decisions, "circulation.connects/"), std::to_string(f.depends_on_decisions.size()));
+    h.check("V2_the_assumptions_leaned_on_are_exactly_the_parts_the_provider_supplied_and_the_staircase_is_not_one", [&] {
       if (f.depends_on_assumptions.size() != supplied.size()) return false;
       for (const auto& id : supplied) if (std::find(f.depends_on_assumptions.begin(), f.depends_on_assumptions.end(), id) == f.depends_on_assumptions.end()) return false;
-      return Has(supplied, "staircase");
+      const PhysicalPart* st = u.graph.part("staircase");
+      return !Has(supplied, "staircase") && st && st->provenance == Provenance::Derived;
     }(), std::to_string(f.depends_on_assumptions.size()) + " vs " + std::to_string(supplied.size()) + " supplied");
     // attribution invariants: "by evidence" is exactly what the evidence gate itself reports present; "under decisions"
     // is exactly what it does not - the two verdicts cannot disagree about the same item
@@ -188,8 +199,8 @@ int main(int argc, char** argv) {
     }());
     h.check("V2_the_support_path_is_satisfied_only_under_the_realisation_decision",
             Has(f.satisfied_under_decisions, "support path") && !Has(f.satisfied_by_evidence, "support path"));
-    h.check("V2_the_staircase_is_satisfied_only_under_the_providers_assumption_and_decision",
-            Has(f.satisfied_under_decisions, "staircase") && !Has(f.satisfied_by_evidence, "staircase"));
+    h.check("V2_the_staircase_is_satisfied_by_evidence_nexa_worked_out_not_by_a_decision",
+            Has(f.satisfied_by_evidence, "staircase") && !Has(f.satisfied_under_decisions, "staircase"));
     h.check("V2_nothing_is_left_unresolved_under_the_design", f.unresolved.empty());
     const auto admission = nexa::application::admitConstruction(u, out);
     h.check("V3_admission_still_reads_the_evidence_and_refuses", !admission.accepted);
@@ -246,7 +257,10 @@ int main(int argc, char** argv) {
     h.check("G8_a_design_realisation_is_not_written_as_an_assumption", !Has(out.plan.assumptions, "is realised by"));
     h.check("G8_the_saved_understanding_carries_no_provider_edge", [&] {
       const Json saved = toJson(u.graph);
-      for (const auto& r : saved.value("relationships", Json::array())) { const std::string t = r.value("type", ""); if (t == "realized_by" || t == "connects") return false; }
+      for (const auto& r : saved.value("relationships", Json::array())) {
+        const std::string t = r.value("type", ""), prov = r.value("provenance", "");
+        if (t == "realized_by" || prov == "provider_assumption" || (t == "connects" && prov != "derived")) return false;
+      }
       return true;
     }());
   }
@@ -291,10 +305,25 @@ int main(int argc, char** argv) {
         addEdge(v, "first_floor", RelationType::Above, "ground_floor", Provenance::ModelInferred);
       });
       h.check("Q6b_a_stated_lift_without_a_stated_connection_still_gets_no_default_staircase_beside_it", !defaultCirculation(uv));
-      h.check("Q6b_what_the_lift_joins_becomes_one_decision_about_the_lift", circulationDecisions(ov) == 1 && [&] { for (const auto& d : ov.design.decisions) if (d.id == "circulation.connects/lift" && d.reason.find("answer names") != std::string::npos) return true; return false; }());
-      h.check("Q6b_the_evidence_gate_still_says_it_is_not_said_to_connect", Has(ov.gate.missing, "not said to connect"));
+      // two floors: NEXA joins the lift to both itself (owner ruling 2026-10-02) - no decision, and the evidence holds
+      int derivedJoins = 0; for (const auto& r : uv.graph.relationships) if (r.type == RelationType::Connects && r.from == "lift" && r.provenance == Provenance::Derived) ++derivedJoins;
+      h.check("Q6b_with_two_floors_nexa_joins_the_lift_to_both_and_no_decision_is_made", circulationDecisions(ov) == 0 && derivedJoins == 2 && Has(ov.gate.present, "staircase joining the storeys"),
+              std::to_string(circulationDecisions(ov)) + " decisions, " + std::to_string(derivedJoins) + " derived joins");
       // the lift is the person's; the provider supplied no circulation of its own, whatever else it had to supply
       h.check("Q6b_the_design_holds_and_leans_on_no_circulation_assumption", ov.feasibility.holds_under_decisions && !Has(ov.feasibility.depends_on_assumptions, "staircase") && !Has(ov.feasibility.depends_on_assumptions, "lift"));
+    }
+    // (b') three floors: which two the lift joins is a real question NEXA cannot answer - a decision, and only a decision
+    {
+      auto [uv, ov] = variant([&](PhysicalGraph& v) {
+        addPart(v, "ground_floor", "ground floor", PartRole::Level, Provenance::ModelInferred);
+        addPart(v, "first_floor", "first floor", PartRole::Level, Provenance::ModelInferred);
+        addPart(v, "second_floor", "second floor", PartRole::Level, Provenance::ModelInferred);
+        addPart(v, "lift", "lift", PartRole::Circulation, Provenance::UserStated);
+        addEdge(v, "first_floor", RelationType::Above, "ground_floor", Provenance::ModelInferred);
+        addEdge(v, "second_floor", RelationType::Above, "first_floor", Provenance::ModelInferred);
+      });
+      h.check("Q6b'_with_three_floors_what_the_lift_joins_becomes_one_decision_about_the_lift", circulationDecisions(ov) == 1 && [&] { for (const auto& d : ov.design.decisions) if (d.id == "circulation.connects/lift" && d.reason.find("answer names") != std::string::npos) return true; return false; }());
+      h.check("Q6b'_the_evidence_gate_still_says_it_is_not_said_to_connect", Has(ov.gate.missing, "not said to connect"));
     }
     // (c) a STATED realiser that the policy would not have chosen: honoured as stated, no decision for that level
     {

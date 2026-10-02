@@ -10,7 +10,15 @@
 param(
   [Parameter(Mandatory = $true)][string]$Understanding,
   [string]$Label = 'construction',
-  [string]$Then = ''   # a sentence said after the understanding is built, photographed as capturefter.png
+  [string]$Then = '',   # a sentence said after the understanding is built, photographed as capturefter.png
+  # 2026-10-02: several sentences, "s1|s2|s3", said one after another once each build has settled; the game mode's
+  # -NexaConversation photographs every step as conversation-<k>.png (k = 0 before the first sentence)
+  [string]$Conversation = '',
+  [int]$WatchdogSeconds = 240,
+  # 2026-10-02: the owner's window is 1920x1080 and scaled; at 1600x900 a card that fell off their screen fitted mine.
+  # Pictures are judged at the owner's size as well as the harness default.
+  [int]$ResX = 1600,
+  [int]$ResY = 900
 )
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
@@ -37,12 +45,13 @@ $env:LOCALAPPDATA = "$Out\profile\LocalAppData"; $env:APPDATA = "$Out\profile\Ap
 Log "understanding: $Understanding"
 Log "pictures     : $shotDir"
 
-$args = @("`"$Proj`"", '-game', '-windowed', '-resx=1600', '-resy=900', '-ForceRes', '-RenderOffScreen', '-nosplash', '-unattended',
+$args = @("`"$Proj`"", '-game', '-windowed', "-resx=$ResX", "-resy=$ResY", '-ForceRes', '-RenderOffScreen', '-nosplash', '-unattended',
           "-NexaUnderstanding=`"$Understanding`"", "-NexaUiShot=`"$shotDir`"", "-abslog=`"$gameLog`"")
 if ($Then) { $args += @("-NexaCapture=`"$shotDir\capture`"", "-NexaThen=`"$Then`""); Log "then         : $Then" }
+if ($Conversation) { $args += "-NexaConversation=`"$Conversation`""; Log "conversation : $Conversation" }
 $p = Start-Process -FilePath "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $args -PassThru -WindowStyle Minimized
 Log "started pid $($p.Id)"
-$deadline = (Get-Date).AddSeconds(240)
+$deadline = (Get-Date).AddSeconds($WatchdogSeconds)
 while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }
 if (-not $p.HasExited) { Log 'watchdog: stopping'; Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
 else { Log "exited with code $($p.ExitCode)" }
@@ -50,7 +59,7 @@ else { Log "exited with code $($p.ExitCode)" }
 $shots = @(Get-ChildItem -LiteralPath $shotDir -Filter *.png -ErrorAction SilentlyContinue)
 Log "$($shots.Count) picture(s)"
 $text = if (Test-Path -LiteralPath $gameLog) { Get-Content -LiteralPath $gameLog -Raw -Encoding UTF8 } else { '' }
-foreach ($pat in @('NexaUnderstandingLoaded: [^\r\n]*', 'NexaBuild: [^\r\n]*', 'NexaSelection: [^\r\n]*',
+foreach ($pat in @('NexaUnderstandingLoaded: [^\r\n]*', 'NexaBuild: [^\r\n]*', 'NexaSelection: [^\r\n]*', 'NexaConversation: [^\r\n]*', 'NexaQuestion[^\r\n]*', 'NexaThen: [^\r\n]*',
                    'NexaRefus[^\r\n]*', 'NexaGate: [^\r\n]*', 'NexaCancel: [^\r\n]*', 'NexaEntities[^\r\n]*',
                    'space.layout[^\r\n]*', 'SPACES_NOT_LAID_OUT[^\r\n]*', 'storey-envelope[^\r\n]*',
                    'Fatal error[^\r\n]*', 'Assertion failed[^\r\n]*')) {

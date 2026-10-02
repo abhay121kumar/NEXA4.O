@@ -1,0 +1,128 @@
+[05:53:32] sentence : Create a small two-storey family home with a ground floor and a first floor.
+[05:53:32] pictures : D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-055331  (camera held off for 480 s)
+[05:53:32] app log  : D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\live-verify-20261002-055331.log
+[05:53:32] conversation: add four windows in the walls|put a chimney on the roof|add a kitchen on the ground floor
+[05:53:32] started pid 4100
+[06:13:02] the application exited with code 0
+[06:13:02] picture: assembled.png  656 KB
+[06:13:02] picture: conversation-0.png  655 KB
+[06:13:02] picture: conversation-1.png  658 KB
+[06:13:02] picture: conversation-2.png  658 KB
+[06:13:02] picture: conversation-3.png  659 KB
+[06:13:02] picture: creating.png  657 KB
+[06:13:02] picture: from-above.png  659 KB
+[06:13:02] picture: from-below.png  667 KB
+[06:13:02] picture: from-front.png  645 KB
+[06:13:02] picture: resting.png  658 KB
+[06:13:02] picture: selected.png  641 KB
+[06:13:02] log: NexaConversation: 3 sentence(s) to say once the request is understood
+[06:13:02] log: NexaConversation: step 0 settled (conversation-0) - admitted, 41 entities in the world
+[06:13:02] log: NexaConversation: step 1 said "add four windows in the walls" -> Added 4 windows in the Walls. There are now 5 windows. The thing will be planned again from this. 
+[06:13:02] log: NexaConversation: step 1 settled (conversation-1) - admitted, 61 entities in the world
+[06:13:02] log: NexaConversation: step 2 said "put a chimney on the roof" -> Added a chimney on the Roof. The thing will be planned again from this. 
+[06:13:02] log: NexaConversation: step 2 settled (conversation-2) - admitted, 62 entities in the world
+[06:13:02] log: NexaConversation: step 3 said "add a kitchen on the ground floor" -> Added a kitchen on the Ground Floor. The thing will be planned again from this. 
+[06:13:02] log: NexaConversation: step 3 settled (conversation-3) - admitted, 69 entities in the world
+[06:13:02] log: NexaConversation: done after 3 sentence(s); the picture sequence continues
+[06:13:02] log: NexaPrompt: "Create a small two-storey family home with a ground floor and a first floor."
+[06:13:02] log: NexaUnderstood: subject='Two-Storey Family Home' | 10 parts | 11 relations | level=GEOMETRY_GENERATED
+[06:13:02] log: NexaUnderstood: subject='Two-Storey Family Home' | 10 parts | 11 relations | level=GEOMETRY_GENERATED
+[06:13:02] log: NexaUnderstood: subject='Two-Storey Family Home' | 11 parts | 12 relations | level=GEOMETRY_GENERATED
+[06:13:02] log: NexaUnderstood: subject='Two-Storey Family Home' | 12 parts | 13 relations | level=GEOMETRY_GENERATED
+[06:13:02] log: NexaUnderstanding: ok=1 parts=7 relations=7 behaviours=0 assessment=[schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consis
+[06:13:02] log: NexaBuild: 41 planned entities from the understanding of 'Two-Storey Family Home' (provider storey-envelope)
+[06:13:02] log: NexaBuild: 61 planned entities from the understanding of 'Two-Storey Family Home' (provider storey-envelope)
+[06:13:02] log: NexaBuild: 62 planned entities from the understanding of 'Two-Storey Family Home' (provider storey-envelope)
+[06:13:02] log: NexaBuild: 69 planned entities from the understanding of 'Two-Storey Family Home' (provider storey-envelope)
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, assembly.relation-adjustment/v1
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (5 of 5), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 5 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, assembly.relation-adjustment/v1
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (5 of 5), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 5 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, assembly.relation-adjustment/v1
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (5 of 5), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 5 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, assembly.relation-adjustment/v1
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (5 of 5), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 5 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, cons
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, cons
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, cons
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, cons
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, cons
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, spatial.space-layout/v1, construction.
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (9 of 9), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 9 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, spatial.space-layout/v1, construction.
+[06:13:02] log: NexaSelection:   considered storey-envelope: provides every hard requirement (9 of 9), quality 0.60, cost 3.00
+[06:13:02] log: NexaSelection:   considered primitive-concept: provides 3 of 9 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[06:13:02] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[06:13:02] log: NexaGate: PASSED (storeyed dwelling envelope)
+[06:13:02] log: NexaGate:   present: foundation
+[06:13:02] log: NexaGate:   present: 2 storeys
+[06:13:02] log: NexaGate:   present: exterior walls
+[06:13:02] log: NexaGate:   present: door
+[06:13:02] log: NexaGate:   present: windows
+[06:13:02] log: NexaGate:   present: staircase joining the storeys
+[06:13:02] log: NexaGate:   present: roof
+[06:13:03] log: NexaGate:   present: every opening hosted by a wall
+[06:13:03] log: NexaGate:   present: support path from the top storey to the foundation
+[06:13:03] log: NexaGate: PASSED (storeyed dwelling envelope)
+[06:13:03] log: NexaGate:   present: foundation
+[06:13:03] log: NexaGate:   present: 2 storeys
+[06:13:03] log: NexaGate:   present: exterior walls
+[06:13:03] log: NexaGate:   present: door
+[06:13:03] log: NexaGate:   present: windows
+[06:13:03] log: NexaGate:   present: staircase joining the storeys
+[06:13:03] log: NexaGate:   present: roof
+[06:13:03] log: NexaGate:   present: every opening hosted by a wall
+[06:13:03] log: NexaGate:   present: support path from the top storey to the foundation
+[06:13:03] log: NexaGate: PASSED (storeyed dwelling envelope)
+[06:13:03] log: NexaGate:   present: foundation
+[06:13:03] log: NexaGate:   present: 2 storeys
+[06:13:03] log: NexaGate:   present: exterior walls
+[06:13:03] log: NexaGate:   present: door
+[06:13:03] log: NexaGate:   present: windows
+[06:13:03] log: NexaGate:   present: staircase joining the storeys
+[06:13:03] log: NexaGate:   present: roof
+[06:13:03] log: NexaGate:   present: every opening hosted by a wall
+[06:13:03] log: NexaGate:   present: support path from the top storey to the foundation
+[06:13:03] log: NexaGate: PASSED (storeyed dwelling envelope)
+[06:13:03] log: NexaGate:   present: foundation
+[06:13:03] log: NexaGate:   present: 2 storeys
+[06:13:03] log: NexaGate:   present: exterior walls
+[06:13:03] log: NexaGate:   present: door
+[06:13:03] log: NexaGate:   present: windows
+[06:13:03] log: NexaGate:   present: staircase joining the storeys
+[06:13:03] log: NexaGate:   present: roof
+[06:13:03] log: NexaGate:   present: every opening hosted by a wall
+[06:13:03] log: NexaGate:   present: support path from the top storey to the foundation
+[06:13:03] log: NexaCancel: stop requested - the window was closed (was at stage=-1 "Understood: 7 parts; schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS
+[06:13:03] log: space-layout/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.placed-inside/v1, assembly.relation-adjustment/v1
+[06:13:03] log: space-layout/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.placed-inside/v1, assembly.relation-adjustment/v1
+[06:13:03] log: space-layout/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.placed-inside/v1, assembly.relation-adjustment/v1
+[06:13:03] log: space-layout/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.placed-inside/v1, assembly.relation-adjustment/v1
+[06:13:03] STAGE END: PICTURES TAKEN - 11 picture(s) under D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-055331
+
+==== LIVE VERIFY PICTURES TAKEN ====

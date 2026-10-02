@@ -1,0 +1,5170 @@
+{
+ "behaviours": [],
+ "components": [
+  {
+   "extra": {},
+   "id": 3,
+   "owner": 1,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 1.0
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/root"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "user_stated"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "root"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 5,
+   "owner": 4,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.4
+    },
+    "y": {
+     "t": "double",
+     "v": 6.4
+    },
+    "z": {
+     "t": "double",
+     "v": 0.3
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 6,
+   "owner": 4,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.5
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/foundation_2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "model_hypothesis"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "foundation_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 9,
+   "owner": 7,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 1.0
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/ground_floor"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "user_stated"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "ground_floor"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 11,
+   "owner": 10,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.5
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/structural_frame_2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "model_hypothesis"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "structural_frame_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 14,
+   "owner": 12,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 1.0
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/first_floor"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "user_stated"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "first_floor"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 17,
+   "owner": 15,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q42948"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 19,
+   "owner": 18,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 4.242640687119285
+    },
+    "y": {
+     "t": "double",
+     "v": 1.0
+    },
+    "z": {
+     "t": "double",
+     "v": 0.2
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 20,
+   "owner": 18,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.7
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/staircase"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "validated_derivation"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "staircase"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 23,
+   "owner": 21,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q83180"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 25,
+   "owner": 24,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.0
+    },
+    "y": {
+     "t": "double",
+     "v": 6.0
+    },
+    "z": {
+     "t": "double",
+     "v": 0.25
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 26,
+   "owner": 24,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/structural_frame_2/Ground Floor slab"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "structural_frame_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 28,
+   "owner": 27,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.3
+    },
+    "y": {
+     "t": "double",
+     "v": 6.3
+    },
+    "z": {
+     "t": "double",
+     "v": 0.25
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 29,
+   "owner": 27,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/structural_frame_2/First Floor slab"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "structural_frame_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 32,
+   "owner": 30,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 34,
+   "owner": 33,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 35,
+   "owner": 33,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/east_0"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 37,
+   "owner": 36,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 38,
+   "owner": 36,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/north_0"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 40,
+   "owner": 39,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 41,
+   "owner": 39,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/west_0"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 43,
+   "owner": 42,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 44,
+   "owner": 42,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 46,
+   "owner": 45,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 47,
+   "owner": 45,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/east_1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 49,
+   "owner": 48,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 8.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 50,
+   "owner": 48,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/north_1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 52,
+   "owner": 51,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 53,
+   "owner": 51,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/west_1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 55,
+   "owner": 54,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 4.965212315030781
+    },
+    "y": {
+     "t": "double",
+     "v": 6.6
+    },
+    "z": {
+     "t": "double",
+     "v": 0.2
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 56,
+   "owner": 54,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/west slope"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 58,
+   "owner": 57,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 4.965212315030781
+    },
+    "y": {
+     "t": "double",
+     "v": 6.6
+    },
+    "z": {
+     "t": "double",
+     "v": 0.2
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 59,
+   "owner": 57,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/east slope"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 61,
+   "owner": 60,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 7.333333333333333
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 62,
+   "owner": 60,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 64,
+   "owner": 63,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 65,
+   "owner": 63,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 67,
+   "owner": 66,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 4.666666666666666
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 68,
+   "owner": 66,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 3"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 70,
+   "owner": 69,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 3.333333333333333
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 71,
+   "owner": 69,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 4"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 73,
+   "owner": 72,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 2.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 74,
+   "owner": 72,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 5"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 76,
+   "owner": 75,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.666666666666667
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 77,
+   "owner": 75,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/south gable 6"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 79,
+   "owner": 78,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 7.333333333333333
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 80,
+   "owner": 78,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 82,
+   "owner": 81,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 6.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 83,
+   "owner": 81,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 85,
+   "owner": 84,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 4.666666666666666
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 86,
+   "owner": 84,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 3"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 88,
+   "owner": 87,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 3.333333333333333
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 89,
+   "owner": 87,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 4"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 91,
+   "owner": 90,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 2.0
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 92,
+   "owner": 90,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 5"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 94,
+   "owner": 93,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.666666666666667
+    },
+    "y": {
+     "t": "double",
+     "v": 0.2
+    },
+    "z": {
+     "t": "double",
+     "v": 0.41376769291923177
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 95,
+   "owner": 93,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/roof_2/north gable 6"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "roof_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 97,
+   "owner": 96,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.3
+    },
+    "y": {
+     "t": "double",
+     "v": 0.3
+    },
+    "z": {
+     "t": "double",
+     "v": 0.3
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 98,
+   "owner": 96,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/floors_2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "floors_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q217164"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 100,
+   "owner": 99,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.3
+    },
+    "y": {
+     "t": "double",
+     "v": 0.3
+    },
+    "z": {
+     "t": "double",
+     "v": 0.3
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 101,
+   "owner": 99,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/ceiling"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "ceiling"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q221706/inherited-from-class-building"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 119,
+   "owner": 118,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 2.0666666666666664
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 120,
+   "owner": 118,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/segment 1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 122,
+   "owner": 121,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 1.2000000000000002
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 0.8999999999999999
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 123,
+   "owner": 121,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/head 1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 125,
+   "owner": 124,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 1.2000000000000002
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 0.9
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 126,
+   "owner": 124,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/sill 1"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 128,
+   "owner": 127,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 1.1500000000000001
+    },
+    "y": {
+     "t": "double",
+     "v": 0.075
+    },
+    "z": {
+     "t": "double",
+     "v": 1.1500000000000001
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 129,
+   "owner": 127,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/windows"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "windows"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q35473"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 131,
+   "owner": 130,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 1.6166666666666663
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 132,
+   "owner": 130,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/segment 2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 134,
+   "owner": 133,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.9000000000000004
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 0.8999999999999999
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 135,
+   "owner": 133,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/head 2"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 137,
+   "owner": 136,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 0.8500000000000003
+    },
+    "y": {
+     "t": "double",
+     "v": 0.075
+    },
+    "z": {
+     "t": "double",
+     "v": 2.0500000000000003
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 138,
+   "owner": 136,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.8
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/doors"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "retrieved_claim"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "doors"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": [
+      "wikidata/Q3947/has-part/Q36794"
+     ]
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 140,
+   "owner": 139,
+   "props": {
+    "primitive": {
+     "t": "string",
+     "v": "box"
+    },
+    "x": {
+     "t": "double",
+     "v": 2.216666666666667
+    },
+    "y": {
+     "t": "double",
+     "v": 0.25
+    },
+    "z": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "schema_version": 1,
+   "type": "geometry"
+  },
+  {
+   "extra": {},
+   "id": 141,
+   "owner": 139,
+   "props": {
+    "assumption_id": {
+     "t": "string",
+     "v": ""
+    },
+    "confidence": {
+     "t": "double",
+     "v": 0.6
+    },
+    "generation_revision": {
+     "t": "int",
+     "v": 1
+    },
+    "origin_id": {
+     "t": "string",
+     "v": "storey-envelope/walls_2/south_0/segment 3"
+    },
+    "origin_kind": {
+     "t": "string",
+     "v": "generated_piece"
+    },
+    "provider_id": {
+     "t": "string",
+     "v": "storey-envelope"
+    },
+    "provider_version": {
+     "t": "string",
+     "v": "3"
+    },
+    "semantic_entity_id": {
+     "t": "string",
+     "v": "walls_2"
+    },
+    "source_claim_ids": {
+     "t": "json",
+     "v": []
+    }
+   },
+   "schema_version": 1,
+   "type": "origin"
+  },
+  {
+   "extra": {},
+   "id": 146,
+   "owner": 4,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.62,
+      "y": 0.62,
+      "z": 0.6
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "concrete"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 147,
+   "owner": 24,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.72,
+      "y": 0.53,
+      "z": 0.32
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "wood"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 148,
+   "owner": 27,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.72,
+      "y": 0.53,
+      "z": 0.32
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "wood"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 149,
+   "owner": 118,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 150,
+   "owner": 121,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 151,
+   "owner": 124,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 152,
+   "owner": 127,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.36,
+      "y": 0.5,
+      "z": 0.62
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "glass"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 153,
+   "owner": 130,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 154,
+   "owner": 133,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 155,
+   "owner": 136,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.42,
+      "y": 0.3,
+      "z": 0.2
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "walnut"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 156,
+   "owner": 139,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 157,
+   "owner": 33,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 158,
+   "owner": 36,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 159,
+   "owner": 39,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 160,
+   "owner": 42,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 161,
+   "owner": 45,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 162,
+   "owner": 48,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 163,
+   "owner": 51,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 164,
+   "owner": 18,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.72,
+      "y": 0.53,
+      "z": 0.32
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "wood"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 165,
+   "owner": 54,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.62,
+      "y": 0.32,
+      "z": 0.26
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "tile"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 166,
+   "owner": 57,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.62,
+      "y": 0.32,
+      "z": 0.26
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "tile"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 167,
+   "owner": 60,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 168,
+   "owner": 63,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 169,
+   "owner": 66,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 170,
+   "owner": 69,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 171,
+   "owner": 72,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 172,
+   "owner": 75,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 173,
+   "owner": 78,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 174,
+   "owner": 81,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 175,
+   "owner": 84,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 176,
+   "owner": 87,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 177,
+   "owner": 90,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 178,
+   "owner": 93,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.93,
+      "y": 0.9,
+      "z": 0.85
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plaster"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 179,
+   "owner": 96,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.75,
+      "y": 0.75,
+      "z": 0.75
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plain"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  },
+  {
+   "extra": {},
+   "id": 180,
+   "owner": 99,
+   "props": {
+    "color": {
+     "t": "vec3",
+     "v": {
+      "x": 0.75,
+      "y": 0.75,
+      "z": 0.75
+     }
+    },
+    "name": {
+     "t": "string",
+     "v": "plain"
+    }
+   },
+   "schema_version": 1,
+   "type": "material"
+  }
+ ],
+ "constraints": [],
+ "dependencies": [],
+ "entities": [
+  {
+   "category": "understood.two_storey_family_home",
+   "children": [
+    4,
+    7,
+    10,
+    12,
+    15,
+    18,
+    21
+   ],
+   "components": [
+    3
+   ],
+   "id": 1,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 3.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Two-Storey Family Home",
+   "parent": 0,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    5,
+    6,
+    146
+   ],
+   "id": 4,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -3.4
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Foundation",
+   "parent": 1,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [
+    24,
+    96,
+    99
+   ],
+   "components": [
+    9
+   ],
+   "id": 7,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -3.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Ground Floor",
+   "parent": 1,
+   "state": {
+    "elevation_m": {
+     "t": "double",
+     "v": 0.0
+    },
+    "storey_height_m": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    11
+   ],
+   "id": 10,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Structural Frame",
+   "parent": 1,
+   "state": {
+    "realizes_levels": {
+     "t": "int",
+     "v": 2
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [
+    27
+   ],
+   "components": [
+    14
+   ],
+   "id": 12,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "First Floor",
+   "parent": 1,
+   "state": {
+    "elevation_m": {
+     "t": "double",
+     "v": 3.0
+    },
+    "storey_height_m": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51
+   ],
+   "components": [
+    17
+   ],
+   "id": 15,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Walls",
+   "parent": 1,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    19,
+    20,
+    164
+   ],
+   "id": 18,
+   "local": {
+    "position": {
+     "x": -1.5,
+     "y": 1.5,
+     "z": -1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": -45.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "staircase",
+   "parent": 1,
+   "state": {
+    "rise_m": {
+     "t": "double",
+     "v": 3.0
+    },
+    "run_m": {
+     "t": "double",
+     "v": 3.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93
+   ],
+   "components": [
+    23
+   ],
+   "id": 21,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 3.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Roof",
+   "parent": 1,
+   "state": {
+    "pitch_deg": {
+     "t": "double",
+     "v": 30.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    25,
+    26,
+    147
+   ],
+   "id": 24,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -0.125
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Structural Frame (Ground Floor)",
+   "parent": 7,
+   "state": {
+    "by_design": {
+     "t": "bool",
+     "v": true
+    },
+    "design_decision": {
+     "t": "string",
+     "v": "structure.realises-level/ground_floor"
+    },
+    "realizes": {
+     "t": "string",
+     "v": "ground_floor"
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    28,
+    29,
+    148
+   ],
+   "id": 27,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -0.125
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Structural Frame (First Floor)",
+   "parent": 12,
+   "state": {
+    "by_design": {
+     "t": "bool",
+     "v": true
+    },
+    "design_decision": {
+     "t": "string",
+     "v": "structure.realises-level/first_floor"
+    },
+    "realizes": {
+     "t": "string",
+     "v": "first_floor"
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [
+    118,
+    121,
+    124,
+    127,
+    130,
+    133,
+    136,
+    139
+   ],
+   "components": [
+    32
+   ],
+   "id": 30,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -3.0,
+     "z": -1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south wall, storey 1",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    34,
+    35,
+    157
+   ],
+   "id": 33,
+   "local": {
+    "position": {
+     "x": 4.0,
+     "y": 0.0,
+     "z": -1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 90.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "east wall, storey 1",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    37,
+    38,
+    158
+   ],
+   "id": 36,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 3.0,
+     "z": -1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 180.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north wall, storey 1",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    40,
+    41,
+    159
+   ],
+   "id": 39,
+   "local": {
+    "position": {
+     "x": -4.0,
+     "y": 0.0,
+     "z": -1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -90.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "west wall, storey 1",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    43,
+    44,
+    160
+   ],
+   "id": 42,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -3.0,
+     "z": 1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south wall, storey 2",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    46,
+    47,
+    161
+   ],
+   "id": 45,
+   "local": {
+    "position": {
+     "x": 4.0,
+     "y": 0.0,
+     "z": 1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 90.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "east wall, storey 2",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    49,
+    50,
+    162
+   ],
+   "id": 48,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 3.0,
+     "z": 1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 180.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north wall, storey 2",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    52,
+    53,
+    163
+   ],
+   "id": 51,
+   "local": {
+    "position": {
+     "x": -4.0,
+     "y": 0.0,
+     "z": 1.5
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -90.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "west wall, storey 2",
+   "parent": 15,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    55,
+    56,
+    165
+   ],
+   "id": 54,
+   "local": {
+    "position": {
+     "x": -2.15,
+     "y": 0.0,
+     "z": 1.2413030787576953
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": -30.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "west slope of the roof",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    58,
+    59,
+    166
+   ],
+   "id": 57,
+   "local": {
+    "position": {
+     "x": 2.15,
+     "y": 0.0,
+     "z": 1.2413030787576953
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 30.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "east slope of the roof",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    61,
+    62,
+    167
+   ],
+   "id": 60,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 0.20688384645961588
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 1",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    64,
+    65,
+    168
+   ],
+   "id": 63,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 0.6206515393788476
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 2",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    67,
+    68,
+    169
+   ],
+   "id": 66,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 1.0344192322980794
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 3",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    70,
+    71,
+    170
+   ],
+   "id": 69,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 1.4481869252173112
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 4",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    73,
+    74,
+    171
+   ],
+   "id": 72,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 1.861954618136543
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 5",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    76,
+    77,
+    172
+   ],
+   "id": 75,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": -2.9,
+     "z": 2.275722311055775
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "south gable, step 6",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    79,
+    80,
+    173
+   ],
+   "id": 78,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 0.20688384645961588
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 1",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    82,
+    83,
+    174
+   ],
+   "id": 81,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 0.6206515393788476
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 2",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    85,
+    86,
+    175
+   ],
+   "id": 84,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 1.0344192322980794
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 3",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    88,
+    89,
+    176
+   ],
+   "id": 87,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 1.4481869252173112
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 4",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    91,
+    92,
+    177
+   ],
+   "id": 90,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 1.861954618136543
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 5",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    94,
+    95,
+    178
+   ],
+   "id": 93,
+   "local": {
+    "position": {
+     "x": 0.0,
+     "y": 2.9,
+     "z": 2.275722311055775
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "north gable, step 6",
+   "parent": 21,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    97,
+    98,
+    179
+   ],
+   "id": 96,
+   "local": {
+    "position": {
+     "x": -3.0,
+     "y": -2.0,
+     "z": 0.2
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Floors",
+   "parent": 7,
+   "state": {
+    "placed_inside": {
+     "t": "bool",
+     "v": true
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    100,
+    101,
+    180
+   ],
+   "id": 99,
+   "local": {
+    "position": {
+     "x": -2.0,
+     "y": -2.0,
+     "z": 0.2
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Ceiling",
+   "parent": 7,
+   "state": {
+    "placed_inside": {
+     "t": "bool",
+     "v": true
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    119,
+    120,
+    149
+   ],
+   "id": 118,
+   "local": {
+    "position": {
+     "x": -2.966666666666667,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "segment 1 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    122,
+    123,
+    150
+   ],
+   "id": 121,
+   "local": {
+    "position": {
+     "x": -1.3333333333333335,
+     "y": 0.0,
+     "z": 1.0499999999999998
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "head 1 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    125,
+    126,
+    151
+   ],
+   "id": 124,
+   "local": {
+    "position": {
+     "x": -1.3333333333333335,
+     "y": 0.0,
+     "z": -1.05
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "sill 1 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    128,
+    129,
+    152
+   ],
+   "id": 127,
+   "local": {
+    "position": {
+     "x": -1.3333333333333335,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Windows",
+   "parent": 30,
+   "state": {
+    "kind": {
+     "t": "string",
+     "v": "window"
+    },
+    "open_deg": {
+     "t": "double",
+     "v": 0.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    131,
+    132,
+    153
+   ],
+   "id": 130,
+   "local": {
+    "position": {
+     "x": 0.07499999999999929,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "segment 2 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    134,
+    135,
+    154
+   ],
+   "id": 133,
+   "local": {
+    "position": {
+     "x": 1.333333333333333,
+     "y": 0.0,
+     "z": 1.0499999999999998
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "head 2 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  },
+  {
+   "category": "understood.part",
+   "children": [],
+   "components": [
+    137,
+    138,
+    155
+   ],
+   "id": 136,
+   "local": {
+    "position": {
+     "x": 1.333333333333333,
+     "y": 0.0,
+     "z": -0.44999999999999996
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "Doors",
+   "parent": 30,
+   "state": {
+    "kind": {
+     "t": "string",
+     "v": "door"
+    },
+    "open_deg": {
+     "t": "double",
+     "v": 0.0
+    }
+   },
+   "tags": []
+  },
+  {
+   "category": "understood.piece",
+   "children": [],
+   "components": [
+    140,
+    141,
+    156
+   ],
+   "id": 139,
+   "local": {
+    "position": {
+     "x": 2.8916666666666666,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotation_deg": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "scale": {
+     "x": 1.0,
+     "y": 1.0,
+     "z": 1.0
+    }
+   },
+   "name": "segment 3 of the south wall",
+   "parent": 30,
+   "state": {},
+   "tags": []
+  }
+ ],
+ "format": "nexa-world-v3",
+ "meta": {
+  "transaction_number": 12
+ },
+ "name": "nexa",
+ "next_id": 181,
+ "relations": [
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 4,
+   "id": 102,
+   "to": 10,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 103,
+   "to": 15,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 104,
+   "to": 96,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "connects"
+   },
+   "custom_type": "",
+   "from": 96,
+   "id": 105,
+   "to": 7,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "connects"
+   },
+   "custom_type": "",
+   "from": 96,
+   "id": 106,
+   "to": 12,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "above"
+   },
+   "custom_type": "",
+   "from": 12,
+   "id": 107,
+   "to": 99,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "above"
+   },
+   "custom_type": "",
+   "from": 12,
+   "id": 108,
+   "to": 7,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 109,
+   "to": 7,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 15,
+   "id": 110,
+   "to": 21,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 96,
+   "id": 111,
+   "to": 15,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 12,
+   "id": 112,
+   "to": 96,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 4,
+   "id": 113,
+   "to": 12,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 114,
+   "to": 12,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 4,
+   "id": 115,
+   "to": 96,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "connects"
+   },
+   "custom_type": "",
+   "from": 18,
+   "id": 116,
+   "to": 7,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "connects"
+   },
+   "custom_type": "",
+   "from": 18,
+   "id": 117,
+   "to": 12,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 142,
+   "to": 127,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "supports"
+   },
+   "custom_type": "",
+   "from": 10,
+   "id": 143,
+   "to": 136,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "opens_through"
+   },
+   "custom_type": "",
+   "from": 127,
+   "id": 144,
+   "to": 15,
+   "type": "Custom"
+  },
+  {
+   "attrs": {
+    "kind": "opens_through"
+   },
+   "custom_type": "",
+   "from": 136,
+   "id": 145,
+   "to": 15,
+   "type": "Custom"
+  }
+ ],
+ "schema_version": 3,
+ "timeline": {
+  "duration_s": 1.0,
+  "events": [
+   {
+    "payload": {
+     "name": "as understood"
+    },
+    "t": 0.0,
+    "target": 0,
+    "type": "state"
+   }
+  ],
+  "keys": []
+ }
+}

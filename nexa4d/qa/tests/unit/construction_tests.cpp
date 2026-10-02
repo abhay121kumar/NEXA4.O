@@ -215,7 +215,7 @@ int main(int argc, char** argv) {
     const auto system = planner.plan(v.validate(g, true, home));
     const auto cpo = planConstruction(system);
     auto hostOf = [&](const std::vector<nexa::planning::Attached>& v2, const std::string& id) -> std::string { for (const auto& a : v2) if (a.part_id == id) return a.host_kind + ":" + a.host; return "-"; };
-    bool saidByName = false; for (const auto& s : system.uncertainty) if (s.find("treated as a storey by its name") != std::string::npos) saidByName = true;
+    bool saidByName = false; for (const auto& s : system.uncertainty) if (s.find("a floor by its name") != std::string::npos) saidByName = true;
     h.check("C7_storeys_named_as_storeys_raise_the_envelope_even_when_the_model_called_them_structure", rd.ok && cpo.hasEnvelope() && cpo.levels.size() == 2
             && cpo.levels[0].part_id == "ground_floor" && cpo.foundation_part_id == "foundation_2" && cpo.roof && cpo.roof->part_id == "roof_deck"
             && hostOf(cpo.layers, "shingles") == "roof:roof_deck" && hostOf(cpo.layers, "siding") == "walls:" && hostOf(cpo.members, "floor_joists").rfind("level:", 0) == 0 && saidByName,

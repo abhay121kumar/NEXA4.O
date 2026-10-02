@@ -13,7 +13,7 @@ struct ConstructionAdmission {
   bool accepted = false;
   std::vector<std::string> reasons;
   std::string message() const {
-    if (accepted) return "A validated coarse construction plan is ready.";
+    if (accepted) return "A checked construction plan is ready.";
     std::string text = "Construction is incomplete. ";
     for (const auto& reason : reasons) { text += reason; if (text.back() != '.') text += '.'; text += ' '; }
     return text + "The current world has been kept.";

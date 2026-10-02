@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-01 04:30.
+Status as of 2026-10-02 12:20.
 
 ---
 
@@ -33,48 +33,69 @@ A person describes any physical thing, sees it built, explores it, changes it by
 
 ---
 
-## N7 — a home, settled by talking — Cycle 1 — 5 Oct to 13 Nov
+## N7 — a home, made by talking and corrected by talking — Cycle 1 — 5 Oct to 13 Nov
 
-**Done when:** the home prompt plus a few sentences from you gives a complete coarse home in the Studio, three times, live.
+**Done when (your words, 2 Oct):** you ask for a home; NEXA understands, reasons, resolves what it can and builds as
+well as it can; you look, say what is wrong or missing, and NEXA understands and rebuilds; you look again. Not "perfect
+from one prompt", and not "you complete NEXA's understanding". Changing the built geometry ("make it bigger") is N8.
+
+NEXA gets the obvious right by itself (2 Oct)
+- [x] The staircase the home needs is worked out by NEXA, and joins the only two floors
+- [x] Rooms named after a floor ("Ground Floor Rooms") are rooms, not floors
+- [x] The floors stand in the order their names give; a model order saying the opposite is removed and said plainly
+- [x] A door or window the model called "equipment" is an opening; one placed nowhere goes in the only wall
+- [x] A circle of "holds up" statements (each part carrying itself) is broken where NEXA can tell up from down
+- [x] The model's "Floors" (what the floors are made of) is not taken as a third floor, and an answer is only called
+  "information lost" when something was really lost
 
 Backend
-- [ ] 1. A sentence can add a part: "add a door in the walls"
-- [~] 2. A sentence can state how parts relate: "the staircase connects the ground floor and the first floor" (done) — counted parts like "add six windows" (not done)
-- [ ] 3. NEXA asks its open questions in the answer's own words, each with an example sentence
-- [ ] 4. Save and reopen gives the same home; every built piece says where it came from
-- [ ] 5. The whole conversation works on the saved answers
+- [x] 1. A sentence can add a part: "add a door in the walls", "put a chimney on the roof"
+- [x] 2. A sentence can state how parts relate, and count parts: "add four windows in the walls", "there are six windows", "add another staircase", "the door is in the walls", "the hall is a room"
+- [x] 3. NEXA asks its open questions in the answer's own words, each with an example sentence it has tried first
+- [x] 4. Save and reopen gives the same home; every built piece says where it came from
+- [x] 5. The whole conversation works on the saved answers (CLI: 24 of 24 turns built on six answers, including the two
+  live answers that failed on 2 Oct; the world checker passes on each)
 - [ ] 6. Bug fixes only
 
 Frontend
-- [x] 1. Written agreement on what a "question" looks like
+- [x] 1. Written agreement on what a "question" looks like (version 2, with your plain-words rule)
 - [x] 2. The card shows who said each part: you, the model, the knowledge pack, or NEXA's guess
-- [ ] 3. A question card on screen with example sentences
-- [ ] 4. After each answer the picture and the card update
-- [ ] 5. The whole conversation shown in the real app, with pictures
+- [x] 3. A question card on screen with example sentences you can click
+- [x] 4. After each answer the picture and the card update (one picture per step)
+- [x] 5. The whole conversation shown in the real app, with pictures of the standing home
+- [x] 6. One column to type and read (your check of 2 Oct): what you said and what NEXA answered, newest at the bottom;
+  NEXA's questions are lines in it with one-click sentences; "coarse" gone from every line; a typo is answered with the
+  part meant ("Did you mean the Roof?") instead of starting a new thing
 
 Machine learning
-- [ ] Every Thursday: three runs of the home prompt, scored, nothing changed
-- [ ] Check that the knowledge pack's suggestions fit a small home
+- [~] Every Thursday: three runs of the home prompt, scored, nothing changed (the acceptance runs of 2 Oct are scored)
+- [x] Check that the knowledge pack's suggestions fit a small home (no basement or attic appeared)
 
 QA
-- [you] 1. The test conversation, in your words (draft: the two sentences above)
-- [ ] 2. A test that the question texts leak no expected answers
-- [ ] 3. Automatic checks: save and reopen, no unexplained pieces
-- [ ] 4. The acceptance: three live conversations, scored, with pictures
-- [ ] 5. The N7 record: passed or not, and what is still missing
+- [you] 1. The test conversation, in your words: a draft is written (`qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json`) — approve or change it
+- [x] 2. A test that the question texts use no jargon and that the code names no building part
+- [x] 3. Automatic checks: save and reopen, no unexplained pieces, the world checker on every built home
+- [~] 4. The acceptance: three live conversations, scored, with pictures. Round 1: 2 of 3 fully built. Round 2: 2 of 3.
+  Each failure was fixed the same day. Round 3, on the fixed code: 3 of 3 built at every step, 13 of 14 each (only
+  speed fails). It stays [~] until you approve the conversation script.
+- [~] 5. The N7 record: written for you to rule on (`docs/baseline/N7-CONVERSATIONAL-LOOP-RECORD-2026-10-02.md`)
 
 DevOps
 - [x] 1. One command checks everything (native tests, dependencies, Studio tests)
 - [x] 2. The live test can type follow-up sentences and take a picture of each step
 - [x] 3. Old logs are archived, never deleted
 - [x] 4. Your Friday commit checklist
-- [ ] 5. Hashes for the acceptance evidence
+- [x] 5. Hashes for the acceptance evidence
 - [ ] 6. Demo build
 
 Decisions waiting for you
-- [you] R5: do backend items 1 and 2 swap order? Item 2 matters more for the home
-- [you] R7: add a sentence that says what a part is ("the ground floor rooms are rooms, not storeys")? A live answer needed it
-- [you] R6: should the gate check that the ground floor is below the first floor?
+- [x] R5: settled — both backend items done
+- [x] R7: settled — you said yes (2 Oct); "the X is a room" works, and NEXA fixes the floor-named rooms itself
+- [x] R6: settled — NEXA corrects the floor order from the names; your own stated order is never overridden
+- [you] X4: may NEXA count a door or window it supplies, or must it ask you, as now?
+- [you] X5: when the model's answer lost one piece and the rest passes every check, keep refusing and ask again (your
+  2026-09-10 ruling; your 11:11 run waited 8 minutes for that), or build what remains and say what was left out?
+- [you] Is N7 accepted? Read the record, look at the pictures, then rule
 
 Cooldown 1 — 16 to 20 Nov — [you] decide what Cycle 2 builds
 

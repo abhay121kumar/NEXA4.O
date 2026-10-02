@@ -695,6 +695,9 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 		if (ConversationWait < 3.0f) return;   // let the card lay out first
 		const FString Name = FString::Printf(TEXT("conversation-%d"), ConversationStep);
 		if (bUiShot) FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, Name + TEXT(".png")), true, false);
+		// the understanding as it stands at this step, beside its picture (2026-10-02, C1-W5-QA): step 0 is the model's own
+		// answer, which the frozen evaluator scores; the Studio's last.json is overwritten by every amendment
+		if (bUiShot) P->SaveUnderstanding(FPaths::Combine(UiShotDir, FString::Printf(TEXT("understanding-%d.json"), ConversationStep)));
 		const FString State = P->RefusalText().IsEmpty() ? FString::Printf(TEXT("admitted, %d entities in the world"), P->EntityCount()) : TEXT("refused: ") + P->RefusalText();
 		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s"), ConversationStep, *Name, *State);
 		bConversationShotTaken = true;
@@ -704,7 +707,12 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 	if (ConversationStep < ConversationSentences.Num())
 	{
 		const FString Sentence = ConversationSentences[ConversationStep].TrimStartAndEnd();
-		FString Reply; const bool bDone = P->Say(Sentence, Reply);
+		// through the command bar, as a person types it, so the reply line in the next picture is NEXA's answer to this
+		// sentence (until 2026-10-02 it went to the subsystem directly, and every later picture still showed the first
+		// build's reply); the subsystem alone when no panel is up
+		ANexaPlayerController* PC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController());
+		const TSharedPtr<SNexaStudioPanel> Panel = PC ? PC->GetPanel() : nullptr;
+		FString Reply; const bool bDone = Panel.IsValid() ? Panel->SendAsTyped(Sentence, Reply) : P->Say(Sentence, Reply);
 		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d said \"%s\" -> %s%s"), ConversationStep + 1, *Sentence, bDone ? TEXT("") : TEXT("(refused) "), *Reply);
 		++ConversationStep; ConversationWait = 0.f; bConversationShotTaken = false;
 		return;

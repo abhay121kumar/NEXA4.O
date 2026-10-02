@@ -133,9 +133,17 @@ int main(int argc, char** argv) {
   // ---- invalid graphs are rejected before synthesis
   {
     WorldPlanningService service(std::make_shared<SemanticPlanner>(), nexa::creation::standardRegistry());
-    PhysicalGraph g = home(); g.relationships.push_back({"ground_floor", "foundation", "", RelationType::Supports, Axis::None});   // foundation supports ground floor supports foundation
+    // a support circle NEXA cannot rank (neither name says top or bottom, neither is a floor) still reaches the plan's
+    // own check and is rejected there
+    PhysicalGraph g = home(); g.relationships.push_back({"walls", "staircase", "", RelationType::Supports, Axis::None}); g.relationships.push_back({"staircase", "walls", "", RelationType::Supports, Axis::None});
     const auto o = service.plan(v.validate(g, true, homeAsked));
     h.check("U6_a_support_cycle_is_rejected_before_synthesis", !o.ok && o.error_code == "INVALID_PHYSICAL_SYSTEM_PLAN" && o.detail.find("SUPPORT_CYCLE") != std::string::npos && o.plan.entities.empty(), o.error_code + ": " + o.detail);
+    // owner ruling 2026-10-02 (evidence wins): a circle NEXA can rank - the ground floor holding up the foundation that
+    // holds it up - is broken by NEXA itself: a foundation is at the bottom, so the floor's statement is the wrong one
+    PhysicalGraph r = home(); r.relationships.push_back({"ground_floor", "foundation", "", RelationType::Supports, Axis::None});
+    const auto ro = service.plan(v.validate(r, true, homeAsked));
+    bool said = false; for (const auto& n : ro.system.uncertainty) if (n.find("a circle in which each part would carry itself") != std::string::npos && n.find("removed 'the ground floor holds up the foundation'") != std::string::npos) said = true;
+    h.check("U6b_a_support_circle_nexa_can_rank_is_broken_by_nexa_and_said_plainly", ro.ok && said, ro.ok ? "not said" : ro.error_code + ": " + ro.detail);
     PhysicalSystemPlan bad = H; bad.containment.edges.push_back({"front_door", "walls", "contains", "none", "test"});   // walls contains door and door contains walls
     const auto errors = bad.validate();
     h.check("U6_a_containment_cycle_is_rejected", std::any_of(errors.begin(), errors.end(), [](const std::string& e) { return e.rfind("CONTAINMENT_CYCLE", 0) == 0; }));

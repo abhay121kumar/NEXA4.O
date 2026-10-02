@@ -102,10 +102,12 @@ inline bool answersTo(const std::string& text, const std::string& word) {
   return false;
 }
 inline std::string uniqueId(const PhysicalGraph& g, std::string base) {
+  // unique among parts AND systems: an answer with a "roof" system and no roof part used to get a supplied part with the
+  // id "roof", which the validator refuses as one id for two things - a refusal no sentence of the person could settle
   base = voc::slugify(base);
   if (base.empty()) base = "part";
-  if (!g.part(base)) return base;
-  for (int i = 2; i < 100; ++i) { const std::string t = base + "_" + std::to_string(i); if (!g.part(t)) return t; }
+  if (!g.part(base) && !g.system(base)) return base;
+  for (int i = 2; i < 100; ++i) { const std::string t = base + "_" + std::to_string(i); if (!g.part(t) && !g.system(t)) return t; }
   return base + "_x";
 }
 
@@ -157,6 +159,18 @@ inline CompletionReport complete(PhysicalGraph& g,
     if (!already && slot.role == "circulation")
       for (const auto& p : g.parts) if (p.role == PartRole::Circulation) { already = &p; break; }
     if (already) {
+      // A part NEXA only assumed under the old rule, for a need the request itself entails (a way up to a used floor):
+      // the need is now worked out, so that same part is worked out by NEXA (owner ruling 2026-10-02). Understandings
+      // saved before the ruling carry such a staircase; without this it would stay "assumed" and never count.
+      if (slot.entailed && already->provenance == Provenance::ProviderDefault)
+        for (auto& p : g.parts) if (p.id == already->id) {
+          p.provenance = Provenance::Derived; p.source = "worked out by NEXA: " + slot.basis;
+          o.how = "'" + p.name + "' was NEXA's assumption; it is now worked out by NEXA: " + slot.basis;
+          o.filled_with = p.id; o.provenance = p.provenance; o.satisfies_gate = true; o.added = false;
+          filled[slot.id] = p.id;
+          break;
+        }
+      if (o.filled_with == already->id) { report.outcomes.push_back(o); continue; }
       o.filled_with = already->id; o.provenance = already->provenance; o.satisfies_gate = true;
       o.how = "'" + already->name + "' is already in the answer and answers to " + slot.need + "; the capability still reports the need unmet, so the reason is not a missing part";
       filled[slot.id] = already->id;
@@ -201,6 +215,12 @@ inline CompletionReport complete(PhysicalGraph& g,
       o.source = candidate->source; o.claim_id = candidate->claim_id;
       o.satisfies_gate = true;
       o.how = candidate->source + " lists '" + candidate->a + "' as a component of this kind of thing (" + candidate->claim_id + "); added as retrieved, not as a requirement";
+    } else if (slot.entailed) {
+      // the need follows from the request itself (a used upper floor must be reachable): NEXA's own reasoning, said so
+      np.provenance = Provenance::Derived;
+      np.source = "worked out by NEXA: " + slot.basis;
+      o.satisfies_gate = true;
+      o.how = "worked out by NEXA: " + slot.basis + "; added '" + np.name + "'";
     } else {
       np.provenance = Provenance::ProviderDefault;
       o.satisfies_gate = false;

@@ -1,5 +1,7 @@
 # Open questions — the interface between backend and frontend (v1)
 
+**Superseded on 2026-10-02 by `OPEN-QUESTIONS-INTERFACE-v2.md`** (the owner's evidence and plain-English rulings). Kept as written.
+
 Board cell C1-W1-FE, written 2026-10-01 before either side codes it (programme plan, Cycle 1). The backend produces the
 questions (C1-W3-BE); the frontend shows them on a card and routes a typed answer back (C1-W3-FE). Neither side may add
 a field without changing this note first.

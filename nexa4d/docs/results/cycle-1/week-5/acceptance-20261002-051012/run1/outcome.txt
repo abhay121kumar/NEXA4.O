@@ -1,0 +1,15 @@
+﻿  PASS  subject_names_the_requested_thing                          subject 'Two-Storey Family Home' vs head 'home'
+  PASS  essential_parts_present                                    all 8 present
+  PASS  distinct_ground_and_first                                  ground floor -> ground_floor, first floor -> first_floor
+  PASS  no_system_is_listed_as_a_part                              none
+  PASS  relation_first_above_ground                                present
+  PASS  relation_door_opens_through_wall                           present
+  PASS  relation_window_opens_through_wall                         present
+  PASS  load_path_first_reaches_foundation                         supports chain from first_floor visits ['first_floor', 'floors_2', 'structural_frame_2']; footing ['foundation_2']
+  FAIL  connects_staircase_ground_first                            staircase between ['ground_floor', 'first_floor']
+  PASS  some_part_is_mounted_on_another                            parented: ['floors_2', 'door', 'window']
+  PASS  unsupported_construction_stays_unsupported                 model-authored operations: []; untyped requirement ids: []; selection left unsupported: []; declared: []
+  PASS  every_pass_landed                                          completed: ['dimensions', 'hierarchy', 'outline', 'relationships', 'systems']; needed: ['hierarchy', 'outline', 'relationships']
+  FAIL  semantic_dimensions_pass_without_degradation               not PASS: reference_integrity=PASS_AFTER_DROPPING_DATA, requested_content_coverage=FAIL; degraded; informational: external_knowledge_coverage=NOT_CHECKED, physical_system_completeness=FAIL, capability_coverage=PASS
+  FAIL  outline_within_target                                      72 s against 30 s
+11/14 criteria pass for 'home'

@@ -25,6 +25,7 @@
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/construction_admission.hpp"
 #include "nexa/application/understanding_amendment.hpp"
+#include "nexa/application/open_questions.hpp"
 #include "nexa/foundation/log_paths.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/adapters/bot_ontology.hpp"
@@ -477,6 +478,9 @@ int buildLoaded(nexa::application::UnderstandingResult& u, const std::string& un
     for (const auto& x : f.unresolved) say_line("  open even under the provider's choices: " + x);
   }
   say_line(nexa::application::NexaApplication::statusLine(u));
+  // what NEXA asks, the same questions the Studio's card shows (OPEN-QUESTIONS-INTERFACE-v2): each with the sentence that settles it
+  for (const auto& q : nexa::application::openQuestions(u.validated, outcome, admission))
+    say_line("NEXA asks: " + q.ask + (q.example.empty() ? std::string(" (one sentence cannot settle this yet)") : " Say: " + q.example));
   // the selection and the coverage it settles, kept beside the world (the understanding file itself is not rewritten)
   writeFile(outPath + ".selection.json", Json{{"understanding", understandingPath}, {"capability_requirements", u.capability_requirements}, {"capability_selection", u.capability_selection},
                                               {"unsupported_requirements", u.validated.unsupported_requirements}, {"assessment", u.validated.assessment.toJson()}, {"admission", admission.toJson()}}.dump(1));
@@ -508,6 +512,10 @@ int buildLoaded(nexa::application::UnderstandingResult& u, const std::string& un
   for (const auto& o : synth.runAll(state))
     if (!o.ok) { say_line("Building stopped at the " + std::string(nexa::creation::stageName(o.stage)) + " step: " + o.detail); return 1; }
   if (!writeFile(outPath, sink.world.dump())) { say_line("I could not write " + outPath); return 1; }
+  // the understanding this world was built from - after NEXA's own reasoning and completion - beside it, so a world is
+  // always judged against what it was made of (2026-10-02: the world evaluator was given the file from before NEXA had
+  // corrected the floor order, and found the order "not honoured")
+  if (nexa::application::NexaApplication::save(u, outPath + ".understanding.json")) say_line("Built from: " + outPath + ".understanding.json");
   printTree(sink.world, nexa::foundation::kNoId, "");
   for (const auto& a : plan.assumptions) say_line("Assumed: " + a);
   for (const auto& l : plan.limitations) say_line("Not done: " + l);
@@ -535,7 +543,10 @@ int cmdAmend(const std::string& understandingPath, const std::string& sentence, 
   const auto a = nexa::application::amendUnderstanding(u.validated.graph, sentence);
   if (!a.understood || !a.applied) { say_line((a.problem.empty() ? std::string("I could not change that") : a.problem) + "."); return 2; }
   for (const auto& l : a.explanation) say_line(l);
-  say_line("  " + a.part_id + "." + a.measure + " = " + std::to_string(a.value_m) + " m, provenance " + a.provenance);
+  // a size is a number in metres; an addition, a count, a place or what a part is are not (2026-10-02: "chimney.count = 0 m")
+  const bool aSize = a.measure == "length" || a.measure == "width" || a.measure == "height" || a.measure == "diameter" || a.measure == "thickness" || a.measure == "radius";
+  if (aSize) say_line("  " + a.part_id + "." + a.measure + " = " + std::to_string(a.value_m) + " m, provenance " + a.provenance);
+  else say_line("  " + a.part_id + ": " + a.measure + (a.relation.empty() ? std::string() : " (" + a.relation + ")") + ", provenance " + a.provenance);
   {
     const auto before = u.validated;
     u.validated = nexa::application::WorldPlanningService::revalidate(before);

@@ -120,7 +120,7 @@ int main(int argc, char** argv) {
   h.check("S4_admission_refuses_and_names_the_open_item", !adm1.accepted && Has(adm1.reasons, "'legs'"), adm1.message());
   h.check("S4_completion_filled_nothing_because_a_size_has_no_default_part", r1.outcomes.empty() && r1.assumed == 0 && r1.added == 0);
   h.check("S4_the_status_line_is_the_honest_concept_wording", [&] { auto c = u; NexaApplication::recordSelection(c, first); const auto line = NexaApplication::statusLine(c);
-          return line.rfind("A coarse wooden stool concept is ready", 0) == 0 && line.find("legs") != std::string::npos && line.find("reached") == std::string::npos; }());
+          return line.rfind("NEXA understood the wooden stool but could not build it yet", 0) == 0 && line.find("legs") != std::string::npos && line.find("reached") == std::string::npos; }());
 
   // ---- 4. modification: a sentence amends the UNDERSTANDING, with the person as its source
   const Json beforeAmend = WithoutDimensions(u.validated.graph);

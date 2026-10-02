@@ -86,6 +86,9 @@ struct ConstructionPlan {
   std::optional<Roof> roof;
   std::string foundation_part_id;            // empty when the understanding names no foundation
   std::vector<PlacedInside> placed;
+  // Parts the roof carries or that are fixed to it (a chimney "on the roof"): they stand on the roof, never inside a
+  // storey. Added 2026-10-02, when a person could first add such a part and it appeared as a block on the ground floor.
+  std::vector<std::string> on_roof;
   std::vector<Attached> layers, members;
   std::vector<std::string> assumptions, limitations;
 
@@ -97,7 +100,7 @@ struct ConstructionPlan {
   Json toJson() const {
     Json j{{"subject", subject}, {"subject_type", subject_type}, {"footprint", {{"x_m", footprint.x_m}, {"y_m", footprint.y_m}}},
            {"foundation_part_id", foundation_part_id}, {"assumptions", assumptions}, {"limitations", limitations}, {"names", names},
-           {"levels", Json::array()}, {"walls", Json::array()}, {"openings", Json::array()}, {"stairs", Json::array()}, {"placed", Json::array()}};
+           {"levels", Json::array()}, {"walls", Json::array()}, {"openings", Json::array()}, {"stairs", Json::array()}, {"placed", Json::array()}, {"on_roof", on_roof}};
     for (const auto& l : levels) j["levels"].push_back({{"part_id", l.part_id}, {"name", l.name}, {"index", l.index}, {"elevation_m", l.elevation_m}, {"height_m", l.height_m}});
     for (const auto& w : walls) j["walls"].push_back({{"id", w.id}, {"part_id", w.part_id}, {"level", w.level}, {"side", w.side}, {"x0", w.x0}, {"y0", w.y0}, {"x1", w.x1}, {"y1", w.y1}, {"height_m", w.height_m}, {"thickness_m", w.thickness_m}});
     for (const auto& o : openings) j["openings"].push_back({{"part_id", o.part_id}, {"kind", o.kind}, {"wall_id", o.wall_id}, {"offset_m", o.offset_m}, {"width_m", o.width_m}, {"height_m", o.height_m}, {"sill_m", o.sill_m}});

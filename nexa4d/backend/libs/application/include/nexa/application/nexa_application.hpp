@@ -381,7 +381,8 @@ class NexaApplication {
       return "Your " + thing + " reached " + nexa::knowledge::name(level) + ": the construction gate for a "
            + r.construction_gate.scope + " passed and geometry was raised. It is not simulated, not checked against a reference and not engineering-verified.";
     std::string missing; for (const auto& m : r.construction_gate.missing) { if (!missing.empty()) missing += "; "; missing += m; }
-    return "A coarse " + thing + " concept is ready. Structure and geometry remain incomplete" + (missing.empty() ? "." : ": missing " + missing + ".");
+    // plain words (owner ruling 2026-10-02): no "coarse", no "concept"; what NEXA did, what it could not, what is missing
+    return "NEXA understood the " + thing + " but could not build it yet" + (missing.empty() ? "." : ". Missing: " + missing + ".");
   }
 
   // ---- persistence: the understanding is saved as its own document, never as a world
@@ -445,7 +446,13 @@ class NexaApplication {
     if (j.contains("removed_information") && j.at("removed_information").is_array())
       for (const Json& s : j.at("removed_information")) if (s.is_string()) removed.push_back(s.get<std::string>());
     const Assessment saved = Assessment::fromJson(j.value("assessment", Json::object()));
-    if (saved.degraded || !original.empty() || !removed.empty()) r.validated.markDegraded(original, removed);
+    // degraded when something was lost: a removal, or a value that could not be read. A file saved before 2026-10-02 may
+    // say degraded with nothing removed (unresolved findings were recorded as degradation then); its findings are
+    // still in the graph and the validation above reports them again, so they are kept for the record and the answer
+    // is not marked as having lost what it never lost.
+    const bool lost = !removed.empty() || std::any_of(original.begin(), original.end(), [](const Diagnostic& d) { return d.code == "UNREADABLE_FIELD"; });
+    if (lost) r.validated.markDegraded(original, removed);
+    else if (saved.degraded || !original.empty()) r.validated.original_diagnostics = original;
     r.model_identity = j.value("model_identity", Json::object());
     r.repair_attempts = j.value("repair_attempts", 0);
     r.field_repairs = j.value("field_repairs", 0);
@@ -547,6 +554,8 @@ class NexaApplication {
     for (auto& p : g.parts)
       for (const auto& ph : phrases) {
         if (ph.kind != RequestedPhrase::Kind::Component || !nexa::knowledge::detail::answersTo(p, ph.text)) continue;
+        // a floor the person named ("a ground floor") is that floor, not "Ground Floor Rooms" (2026-10-02, head-word rule)
+        if (nexa::planning::vocabulary::isStoreyName(ph.text) && !nexa::planning::vocabulary::isStoreyName(p.name)) continue;
         p.provenance = nexa::knowledge::Provenance::UserStated; p.source = "the request";
         if (ph.count > 1 && p.count == 1) p.count = ph.count;   // "two hinges": the person's count stands over the model's default
         break;
@@ -683,10 +692,22 @@ class NexaApplication {
         if (readable) {
           Kept kept = keepTheValidPortion(candidate, findings);
           g = std::move(kept.graph);
-          deg.original.insert(deg.original.end(), findings.begin(), findings.end());
-          deg.removed.insert(deg.removed.end(), kept.removed.begin(), kept.removed.end());
-          tell(Progress::Stage::Repairing, std::to_string(kept.removed.size()) + " part" + (kept.removed.size() == 1 ? "" : "s") +
-                                               " of the answer could not be made to hold together and " + (kept.removed.size() == 1 ? "was" : "were") + " left out");
+          // Degraded means something was LOST: a removal, or a value that could not be read (owner ruling 2026-09-10: a
+          // graph that lost data never reads as clean). When nothing was lost - the answer is whole and only contradicts
+          // something, such as three floors for a two-storey request - the findings stay in the graph, the validator
+          // reports them again on every check, and admission refuses until NEXA or the person settles them. Until
+          // 2026-10-02 they were recorded as degradation here too, which refused the home for good, with the untrue
+          // reason "required information was removed" (live acceptance, round 2 run 1).
+          const bool lost = !kept.removed.empty() || std::any_of(findings.begin(), findings.end(), [](const Diagnostic& d) { return d.code == "UNREADABLE_FIELD"; });
+          if (lost) {
+            deg.original.insert(deg.original.end(), findings.begin(), findings.end());
+            deg.removed.insert(deg.removed.end(), kept.removed.begin(), kept.removed.end());
+            tell(Progress::Stage::Repairing, std::to_string(kept.removed.size()) + " part" + (kept.removed.size() == 1 ? "" : "s") +
+                                                 " of the answer could not be made to hold together and " + (kept.removed.size() == 1 ? "was" : "were") + " left out");
+          } else {
+            tell(Progress::Stage::Repairing, std::to_string(findings.size()) + " problem" + (findings.size() == 1 ? "" : "s") +
+                                                 " could not be settled by asking again; nothing was left out, and NEXA will settle or ask");
+          }
           return true;
         }
         out.error_code = "UNREPAIRABLE"; out.detail = findings.front().detail;
@@ -732,8 +753,12 @@ class NexaApplication {
     if (readable && pass != Pass::Outline && pass != Pass::Systems) {
       nexa::knowledge::Kept kept = nexa::knowledge::keepTheValidPortion(candidate, findings);
       g = std::move(kept.graph);
-      deg.original.insert(deg.original.end(), findings.begin(), findings.end());
-      deg.removed.insert(deg.removed.end(), kept.removed.begin(), kept.removed.end());
+      // degraded only when something was lost (as in the repair loop above); otherwise the findings stay live
+      const bool lost = !kept.removed.empty() || std::any_of(findings.begin(), findings.end(), [](const Diagnostic& d) { return d.code == "UNREADABLE_FIELD"; });
+      if (lost) {
+        deg.original.insert(deg.original.end(), findings.begin(), findings.end());
+        deg.removed.insert(deg.removed.end(), kept.removed.begin(), kept.removed.end());
+      }
     }
     return pass != Pass::Outline && pass != Pass::Systems;
   }

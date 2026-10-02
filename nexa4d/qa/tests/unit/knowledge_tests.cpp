@@ -287,6 +287,15 @@ int main(int argc, char** argv) {
             && g.parts[0].material_behaviour == MaterialBehaviour::SoftTissue && g.precision == Precision::Machined);
     Json bad = Json::parse(R"({"dimensions":[],"materials":[],"shapes":[],"material_behaviours":{"x":"jelly"},"precision":"coarse","uncertainties":[]})");
     h.control("F_an_unknown_material_behaviour_is_reported_not_defaulted", !readDimensions(bad, g).ok); }
+  { // RAID I7 (2026-10-02): the 7B wrote "uncertainties" as the material of six parts of every home; that is no material,
+    // whether it arrives in an answer or in an answer saved before
+    PhysicalGraph g; g.parts.push_back({"x", "X", "", "", "", 1, Shape::Unknown}); g.parts.push_back({"y", "Y", "", "", "", 1, Shape::Unknown});
+    Json s = Json::parse(R"({"dimensions":[],"materials":[{"part":"x","material":"uncertainties"},{"part":"y","material":"brick"}],"shapes":[],"uncertainties":["material of x"]})");
+    const bool read = readDimensions(s, g).ok;
+    Json saved = toJson(g); saved["parts"][1]["material"] = "Unknown";
+    PhysicalGraph back; const bool loaded = fromJson(saved, back).ok;
+    h.check("K5e_a_material_that_says_it_is_not_known_is_no_material", read && g.parts[0].material.empty() && g.parts[1].material == "brick"
+            && loaded && back.parts.size() == 2 && back.parts[0].material.empty() && back.parts[1].material.empty()); }
 
   { PhysicalGraph g = goodEngine();
     Json rels = Json::parse(R"({"relationships":[{"from":"piston","type":"slides_in","to":"cylinder"},{"from":"piston","type":"slides_in","to":"cylinder"},{"from":"connecting_rod","type":"rotates_about","to":"crankshaft"}],"required_capabilities":[]})");

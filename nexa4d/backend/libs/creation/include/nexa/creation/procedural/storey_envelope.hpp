@@ -126,6 +126,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
                           {"placement", placement((region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, 0.01)}};
       r.plan.entities.push_back(std::move(e));
     }
+    // the rooms are added after raise() stamped its origins: stamp again, so every room says where it came from (the
+    // world evaluator found the first room ever built with none, 2026-10-02). Stamping is a function of the key alone.
+    if (!layout.regions.empty()) stampOrigins(r.plan, cp);
     r.plan.solver_report = report.toJson();
     if (!programme.empty()) {
       r.plan.solver_report["space_layout"] = layout.toJson();
@@ -277,11 +280,17 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
        "NEXA provider policy: an envelope open to the sky is not an envelope", "roof", "structural_element"},
     };
     // vertical circulation applies only when there is more than one level to reach
-    if (g.idsWithRole(nexa::planning::SemanticRole::Level).size() >= 2)
-      out.push_back({"vertical_circulation", "something a person can use to reach a level above the one they enter on",
-                     "NEXA provider policy: a level a person is meant to use, above the level they enter on, needs a connection to it. "
-                     "This is NEXA's rule. No source consulted states it, and the staircase below is this provider's default, not a fact",
-                     "staircase", "circulation"});
+    // Owner ruling 2026-10-02: this need follows from the request by reasoning - people use the upper floor, so it must be
+    // reachable from the floor they enter on - so it is ENTAILED, and the staircase supplied for it is worked out by NEXA
+    // (derived), not an assumption. Until then it was written as provider policy and never counted, so every two-storey
+    // answer was refused for want of a staircase no model ever names.
+    if (g.idsWithRole(nexa::planning::SemanticRole::Level).size() >= 2) {
+      CompletionSlot circulation{"vertical_circulation", "something a person can use to reach a level above the one they enter on",
+                                 "people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way",
+                                 "staircase", "circulation"};
+      circulation.entailed = true;
+      out.push_back(circulation);
+    }
     return out;
   }
 
@@ -342,7 +351,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       req(!circulation.empty() && joins, "staircase joining the storeys", circulation.empty() ? "no part has the role circulation" : "the circulation part is not said to connect two storeys", "vertical_circulation");
     }
     std::string roof;
-    for (const auto& p : g.parts) { if (!understood(p) || p.role == SemanticRole::Level || p.id == foundation) continue; bool above = false; for (const auto& l : levels) if (g.related(p.id, "above", l) || g.related(l, "below", p.id)) above = true; if (above || voc::hasWord(p.name + " " + p.id, {"roof", "roofs"})) { roof = p.id; break; } }
+    // a roof is never a storey, a room, an opening, a way between floors or equipment (as in the storey planner)
+    for (const auto& p : g.parts) { if (!understood(p) || p.role == SemanticRole::Level || p.role == SemanticRole::Space || p.role == SemanticRole::Opening || p.role == SemanticRole::Circulation
+                                         || p.role == SemanticRole::Equipment || p.id == foundation) continue; bool above = false; for (const auto& l : levels) if (g.related(p.id, "above", l) || g.related(l, "below", p.id)) above = true; if (above || voc::hasWord(p.name + " " + p.id, {"roof", "roofs"})) { roof = p.id; break; } }
     req(!roof.empty(), "roof", "no part is above the top storey or named as a roof; an assumed roof does not count", "weather_protection");
     // hosted openings: every opening opens through a wall
     std::vector<std::string> unhosted;
@@ -392,6 +403,19 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       plan.entities.push_back(std::move(e));
     };
 
+    // whether the plan raises `id` as an entity of its own somewhere below (a member, a layer, a wall part, a part placed
+    // inside or on the roof, the foundation, the roof, a stair or an opening): such a part needs no second entity
+    auto ownEntityElsewhere = [&](const std::string& id) {
+      for (const auto& a : cp.members) if (a.part_id == id) return true;
+      for (const auto& a : cp.layers) if (a.part_id == id) return true;
+      for (const auto& w : cp.walls) if (w.part_id == id) return true;
+      for (const auto& p : cp.placed) if (p.part_id == id) return true;
+      for (const auto& r : cp.on_roof) if (r == id) return true;
+      for (const auto& s : cp.stairs) if (s.part_id.substr(0, s.part_id.find('#')) == id) return true;
+      for (const auto& o : cp.openings) if (o.part_id.substr(0, o.part_id.find('#')) == id) return true;
+      return id == cp.foundation_part_id || (cp.roof && cp.roof->part_id == id);
+    };
+
     // ---- the thing itself
     add("root", cp.subject, cp.subject_type, "", Json{{"bounding", {{"x", X + 1.0}, {"y", Y + 1.0}, {"z", topZ + 2.0}}}, {"state", Json::object()}}, Vec{0, 0, topZ / 2.0});
 
@@ -425,9 +449,17 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         if (realises == 1)
           add(L.realized_by, cp.nameOf(L.realized_by), "understood.part", L.part_id,
               Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.realized_by, "concrete"))}, {"state", state}}, slabAt);
-        else   // one part standing for every floor: a slab piece per storey, each attributed to that part
+        else {   // one part standing for every floor: a slab piece per storey, each attributed to that part
+          // ...and the part itself is an entity, so it exists in the world and its slabs name a part that is there. Until
+          // 2026-10-02 it had none, and the world evaluator found 'Floors' missing and both of its slabs pointing at
+          // nothing. Its solid IS those slabs, so it has no stand-in; and it is added only when the part is not already
+          // an entity of its own (a member or a layer the plan raises later under the same key)
+          if (!worldOf.count(L.realized_by) && !ownEntityElsewhere(L.realized_by))
+            add(L.realized_by, cp.nameOf(L.realized_by), "understood.part", "root",
+                Json{{"stand_in", false}, {"state", Json{{"realizes_levels", realises}}}}, Vec{0, 0, topZ / 2.0});
           add(L.realized_by + "/" + L.name + " slab", cp.nameOf(L.realized_by) + " (" + L.name + ")", "understood.piece", L.part_id,
               Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.realized_by, "concrete"))}, {"state", state}}, slabAt);
+        }
       } else {
         add(L.part_id + "/assumed slab", L.name + " slab (assumed)", "understood.piece", L.part_id,
             Json{{"geometry", slabGeometry}, {"material", material(cp.materialOf(L.part_id, "concrete"))}, {"state", Json{{"realizes", L.part_id}}}}, slabAt);
@@ -501,10 +533,16 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         piece("sill " + std::to_string(k), x0, x1, 0.0, z0);
         // the opening's own panel stands in the gap: a door leaf or a window pane, keyed by the graph part
         const bool assumed = o->part_id.find("/assumed ") != std::string::npos;
+        // the door the room layout made for a room ("kitchen#1/door") is a piece of that room, not a part of the
+        // understanding; until 2026-10-02 it was typed as one and named "kitchen 1/door"
+        const bool roomDoor = !assumed && o->part_id.find('/') != std::string::npos;
         PlannedEntity p; p.key = o->part_id; p.parent_key = w.id;
-        p.semantic_type = assumed ? "understood.piece" : "understood.part";
-        p.name = assumed ? o->part_id.substr(o->part_id.find("/assumed ") + 1) + " (assumed)" : cp.nameOf(o->part_id.substr(0, o->part_id.find('#')));
-        if (!assumed && o->part_id.find('#') != std::string::npos) p.name += " " + o->part_id.substr(o->part_id.find('#') + 1);
+        p.semantic_type = assumed || roomDoor ? "understood.piece" : "understood.part";
+        const std::string room = o->part_id.substr(0, o->part_id.find('/'));
+        p.name = assumed ? o->part_id.substr(o->part_id.find("/assumed ") + 1) + " (assumed)"
+               : roomDoor ? "door of the " + cp.nameOf(room.substr(0, room.find('#'))) + (room.find('#') != std::string::npos && room.substr(room.find('#') + 1) != "1" ? " " + room.substr(room.find('#') + 1) : std::string())
+               : cp.nameOf(o->part_id.substr(0, o->part_id.find('#')));
+        if (!assumed && !roomDoor && o->part_id.find('#') != std::string::npos) p.name += " " + o->part_id.substr(o->part_id.find('#') + 1);
         // a door must read against its wall: walnut, never the wall's own wood; a window is glass
         const std::string panelMaterial = o->kind == "door" ? "walnut" : o->kind == "window" ? "glass" : "plain";
         p.components = Json{{"geometry", box(std::max(0.05, x1 - x0 - 0.05), w.thickness_m * 0.3, std::max(0.05, z1 - z0 - 0.05))}, {"material", material(cp.materialOf(p.key, panelMaterial))},
@@ -522,9 +560,12 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       if (lower == cp.levels.end() || upper == cp.levels.end()) continue;
       const double rise = upper->elevation_m - lower->elevation_m, run = std::max(0.5, s.run_m);
       const double length = std::hypot(run, rise), pitchDeg = -std::atan2(rise, run) * 180.0 / kPi;
-      Json c{{"geometry", box(length, s.width_m, 0.2)}, {"material", material(cp.materialOf(s.part_id, "wood"))}, {"state", Json{{"rise_m", rise}, {"run_m", run}}},
+      // a copy of a counted staircase ("staircase#2") is that part too, named as the window copies are
+      const std::string base = s.part_id.substr(0, s.part_id.find('#'));
+      const std::string stairName = cp.nameOf(base) + (s.part_id.find('#') == std::string::npos ? std::string() : " " + s.part_id.substr(s.part_id.find('#') + 1));
+      Json c{{"geometry", box(length, s.width_m, 0.2)}, {"material", material(cp.materialOf(base, "wood"))}, {"state", Json{{"rise_m", rise}, {"run_m", run}}},
              {"placement", placement(0, 0, 0, 0, pitchDeg, 0)}};
-      add(s.part_id, cp.nameOf(s.part_id), "understood.part", "root", c, Vec{s.x_m + run / 2.0, s.y_m, lower->elevation_m + rise / 2.0});
+      add(s.part_id, stairName, "understood.part", "root", c, Vec{s.x_m + run / 2.0, s.y_m, lower->elevation_m + rise / 2.0});
     }
 
     // ---- the roof over the top storey: the understanding's roof part, or an assumed one (a storeyed envelope has a roof)
@@ -569,6 +610,23 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
             plan.entities.push_back(std::move(e));
           }
         }
+      }
+    }
+
+    // ---- what stands on the roof (a chimney a person added "on the roof"): a block on the east slope with its foot in
+    //      the roof, or on the deck of a flat roof; a size this provider assumed, listed in the plan's assumptions
+    {
+      const auto& R = roofToBuild;
+      const bool flat = R.kind == "flat";
+      const double half = X / 2.0 + R.overhang_m, rise = flat ? 0.0 : half * std::tan(R.pitch_deg * kPi / 180.0);
+      int k = 0;
+      for (const auto& id : cp.on_roof) {
+        const double x = flat ? 0.0 : X / 4.0, y = -Y / 4.0 + (k % 3) * (Y / 4.0);
+        const double surface = flat ? R.thickness_m : rise * (1.0 - x / half) + R.thickness_m / 2.0;
+        add(id, cp.nameOf(id), "understood.part", roofKey,
+            Json{{"geometry", box(0.6, 0.6, 1.5)}, {"material", material(cp.materialOf(id, "stone"))}, {"state", Json{{"stands_on", roofKey}}}},
+            Vec{x, y, topZ + surface + 0.75 - (flat ? 0.0 : 0.3)});
+        ++k;
       }
     }
 
@@ -700,7 +758,10 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     using nexa::world::OriginKind; using nexa::world::OriginRecord;
     for (auto& e : plan.entities) {
       OriginRecord o; o.provider_id = "storey-envelope"; o.provider_version = "3"; o.origin_id = o.provider_id + "/" + e.key;
-      const std::string base = e.key.substr(0, e.key.find('/'));
+      // a room's walls are keyed "layout/<room>#<n>/..." by the room layout: they are pieces of that room, never of a part
+      // called "layout" (world evaluator, 2026-10-02); a wall between two rooms belongs to the first of them
+      const std::string key = e.key.rfind("layout/", 0) == 0 ? e.key.substr(7) : e.key;
+      const std::string base = key.substr(0, std::min(key.find('/'), key.find('|')));
       const std::string partId = base.substr(0, base.find('#'));
       if (e.key == "root") { o.kind = OriginKind::UserStated; o.semantic_entity_id = "root"; o.confidence = 1.0; }
       else if (e.key.find("/assumed ") != std::string::npos) {

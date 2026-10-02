@@ -308,7 +308,12 @@ class Synthesiser {
 
   // The components an entity is born with: the coarse stand-in, and (N3) its origin record with this plan's revision
   std::vector<std::pair<std::string, PropertyBag>> initialComponents(const nexa::planning::PlannedEntity& e) const {
-    std::vector<std::pair<std::string, PropertyBag>> out{{"geometry", coarseBox(e.components)}};
+    // An entity whose solid lives in OTHER entities says so ("stand_in": false) and is born without a stand-in: its
+    // stand-in would never be retired, because it has no children of its own to retire it (2026-10-02: a part making
+    // every floor, whose slabs belong to each floor, stood over the home as an 8 m block). Opt-in; nothing else changes.
+    const bool noStandIn = e.components.is_object() && e.components.contains("stand_in") && e.components.at("stand_in").is_boolean() && !e.components.at("stand_in").get<bool>();
+    std::vector<std::pair<std::string, PropertyBag>> out;
+    if (!noStandIn) out.push_back({"geometry", coarseBox(e.components)});
     if (e.components.is_object() && e.components.contains("origin"))
       if (auto r = nexa::world::OriginRecord::fromJson(e.components.at("origin"))) { r->generation_revision = plan_.revision; out.push_back({nexa::world::OriginRecord::kComponentType, r->toProps()}); }
     return out;

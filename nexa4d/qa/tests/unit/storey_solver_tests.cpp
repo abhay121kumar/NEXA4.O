@@ -151,7 +151,10 @@ int main(int argc, char** argv) {
   { const auto g = planner.plan(v.validate(storeyed(), true, asked)); auto cp = planConstruction(g); cp.footprint.x_m = -1.0;
     const auto rep = solveConstruction(cp, g);
     h.control("F_an_unusable_size_is_caught_by_units_and_dimensions_and_replaced_with_a_recorded_default", rep.hardSatisfied() && cp.footprint.x_m > 0.0 && std::any_of(rep.trade_offs.begin(), rep.trade_offs.end(), [](const std::string& t) { return t.find("footprint replaced") != std::string::npos; })); }
-  { PhysicalGraph g = storeyed(); g.relationships.push_back({"ground_floor", "foundation", "", RelationType::Supports, Axis::None});   // a storey carrying its own foundation
+  // a support circle NEXA cannot rank (neither the walls nor the staircase say top or bottom). Until 2026-10-02 this used
+  // a storey carrying its own foundation, which NEXA now settles itself by knowledge (derivations rule 4: a foundation is
+  // at the bottom) - the owner's evidence-wins ruling - so the refusal is proved on a circle nothing can settle
+  { PhysicalGraph g = storeyed(); g.relationships.push_back({"walls", "staircase", "", RelationType::Supports, Axis::None}); g.relationships.push_back({"staircase", "walls", "", RelationType::Supports, Axis::None});
     const auto s = planner.plan(v.validate(g, true, asked));
     // the universal plan refuses the support cycle before the solver ever sees it
     h.control("F_a_support_cycle_never_reaches_the_solver", !s.validate().empty()); }

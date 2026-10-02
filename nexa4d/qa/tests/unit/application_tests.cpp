@@ -422,7 +422,7 @@ int main(int argc, char** argv) {
     NexaApplication app(model, cfg);
     auto r = app.understand(homePrompt);
     const auto* gf = r.validated.graph.part("ground_floor"); const auto* ff = r.validated.graph.part("first_floor");
-    bool noted = false; for (const auto& u : r.validated.graph.uncertainties) if (u.find("treated as a storey by its name") != std::string::npos) noted = true;
+    bool noted = false; for (const auto& u : r.validated.graph.uncertainties) if (u.find("The model called the Ground floor a solid part. It is a floor by its name") != std::string::npos) noted = true;
     h.check("A17_a_part_named_as_a_storey_is_a_storey_whatever_the_model_called_it", r.ok && gf && ff && gf->role == kn::PartRole::Level && ff->role == kn::PartRole::Level && noted && r.derived_relations >= 3,
             r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations));
   }

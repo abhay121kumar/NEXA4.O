@@ -1,0 +1,48 @@
+{
+  "schema": "nexa.acceptance-conversation/v1",
+  "status": "DRAFT written 2026-10-02 by the AI agent for the owner's approval. Not frozen: once the owner approves it, it is frozen, and its SHA256 is written to ACCEPTANCE-CONVERSATION-HOME-v1.json.sha256 beside it. Until then, every result run on it says 'on the draft script'.",
+  "board_cell": "C1-W1-QA (programme plan 2026-09-29), used by C1-W5-QA",
+  "case": "home",
+  "prompt_source": "qa/tests/prompts/CATEGORY-LADDER-FROZEN-v2.json, case 'home' (frozen 2026-09-12, unchanged)",
+  "prompt": "Create a small two-storey family home with a ground floor and a first floor.",
+  "n7_meaning": "Owner, 2026-10-02: N7 is the whole conversational loop. The person asks; NEXA understands, reasons, resolves what it can and builds as well as it can; the person inspects and says what is wrong or missing; NEXA understands the correction and rebuilds; the person inspects again. N7 does not mean a perfect world from one prompt, and it does not mean the person finishing NEXA's understanding for it. Modifying the built geometry in place is N8.",
+  "before_any_sentence": {
+    "expect": [
+      "admitted and built, with no question asked",
+      "the ground floor is built below the first floor",
+      "a staircase joins the two floors, and the card says it was worked out by NEXA"
+    ]
+  },
+  "turns": [
+    {
+      "say": "add four windows in the walls",
+      "why_a_person_says_it": "missing intent: one window is not enough for a family home",
+      "expect": { "applied": true, "admitted": true, "built_parts_named": { "window": 5 } }
+    },
+    {
+      "say": "put a chimney on the roof",
+      "why_a_person_says_it": "a part the model did not name",
+      "expect": { "applied": true, "admitted": true, "stands_on_the_roof": "chimney" }
+    },
+    {
+      "say": "add a kitchen on the ground floor",
+      "why_a_person_says_it": "a changed requirement: rooms were not asked for at first",
+      "expect": { "applied": true, "admitted": true, "room_built_on": { "kitchen": "the ground floor" } }
+    }
+  ],
+  "negative_controls": [
+    { "say": "add a chimney on the garage", "expect": { "applied": false, "reply_contains": "has no part called 'garage'", "understanding_unchanged": true } },
+    { "say": "add a third floor", "expect": { "applied": false, "reply_contains": "cannot add a whole floor", "understanding_unchanged": true } },
+    { "check": "after the turns, every relation marked as the person's quotes one of the person's sentences as its source: a model relation is never relabelled as the person's" }
+  ],
+  "scoring": [
+    "The first build's understanding is scored by the frozen evaluator, unchanged: python qa/tools/evaluate-outcome.py <understanding.json> --case home --prompts qa/tests/prompts/CATEGORY-LADDER-FROZEN-v2.json",
+    "Each turn is judged by its expect block against the BUILT world and the saved understanding.",
+    "Every turn has an engine picture, and a person reads it. No claim that it looks like a home is made without the picture.",
+    "Three conversations, each with a fresh live model run, through the real app (C1-W5-QA). The evidence goes to docs/results/cycle-1/week-5/ with SHA256 hashes (C1-W5-DO)."
+  ],
+  "not_in_this_script": [
+    "taking a part away, or making the built home bigger: changes to a built home are N8",
+    "answers the model may name differently in a live run: a sentence that names a part the answer calls otherwise is refused with the parts there are, and that refusal is recorded as a result rather than retried"
+  ]
+}

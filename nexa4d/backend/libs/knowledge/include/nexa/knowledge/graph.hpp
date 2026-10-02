@@ -320,6 +320,16 @@ struct ReadOutcome { bool ok = false; std::vector<std::string> problems; };
 
 namespace detail {
 inline std::string str(const Json& j, const char* key) { return j.contains(key) && j.at(key).is_string() ? j.at(key).get<std::string>() : std::string{}; }
+/**
+ * A material field that says the model does not know is no material (2026-10-02, RAID I7: the 7B gave six parts of
+ * every home the material "uncertainties" - the name of another field - while listing "material of <part>" among its
+ * unknowns; the card showed "(uncertainties)" as a material and the roof drew white instead of its default tile).
+ */
+inline bool saysNotKnown(const std::string& material) {
+  std::string w; for (unsigned char c : material) if (!std::isspace(c)) w += static_cast<char>(std::tolower(c));
+  return w == "uncertainties" || w == "uncertainty" || w == "unknown" || w == "notknown" || w == "none" || w == "n/a"
+      || w == "na" || w == "unspecified" || w == "tbd";
+}
 inline void strings(const Json& j, const char* key, std::vector<std::string>& out) {
   if (!j.contains(key) || !j.at(key).is_array()) return;
   for (const Json& v : j.at(key)) if (v.is_string()) out.push_back(v.get<std::string>());
@@ -489,7 +499,8 @@ inline ReadOutcome readDimensions(const Json& j, PhysicalGraph& g) {
     for (const Json& m : j.at("materials")) {
       PhysicalPart* p = partNamed(detail::str(m, "part"));
       if (!p) { r.problems.push_back("materials: part '" + detail::str(m, "part") + "' was not in the outline"); continue; }
-      p->material = detail::str(m, "material");
+      const std::string said = detail::str(m, "material");
+      if (!detail::saysNotKnown(said)) p->material = said;
     }
   if (j.contains("shapes") && j.at("shapes").is_array())
     for (const Json& sh : j.at("shapes")) {
@@ -624,6 +635,7 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       PhysicalPart part;
       part.id = detail::str(p, "id"); part.name = detail::str(p, "name"); part.system = detail::str(p, "system");
       part.parent = detail::str(p, "parent"); part.material = detail::str(p, "material");
+      if (detail::saysNotKnown(part.material)) part.material.clear();   // answers saved before 2026-10-02 hold "uncertainties"
       if (p.contains("count") && p.at("count").is_number_integer()) part.count = p.at("count").get<int>();
       detail::enumField(p, "shape", part.shape, shapeFrom, r.problems, "saved part " + part.id);
       if (p.contains("role")) detail::enumField(p, "role", part.role, roleFrom, r.problems, "saved part " + part.id);

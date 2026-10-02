@@ -98,6 +98,19 @@ public:
 	 * went to the log and the person was shown a generic line instead.
 	 */
 	const FString& RefusalText() const { return LastRefusal; }
+	/**
+	 * A sentence NEXA offers after a refused one, when what was said came close to a part it has ("make the Roof flat"
+	 * for "make the roop flat"); already tried on a copy of the understanding. Empty when there is nothing to offer.
+	 * Cleared by every Say().
+	 */
+	const FString& Suggestion() const { return LastSuggestion; }
+	/**
+	 * What NEXA asks after a refused final build (board cells C1-W3-BE / C1-W3-FE, OPEN-QUESTIONS-INTERFACE-v2.md): one
+	 * plain question per open reason, each with a sentence that settles it when there is one. Recomputed after every
+	 * final build and empty once the build is admitted, so the card always redraws from the backend's latest list.
+	 */
+	struct FOpenQuestion { FString Ask; FString Example; bool bAnswerable = false; };
+	const TArray<FOpenQuestion>& OpenQuestions() const { return Questions; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
 	const nexa::application::UnderstandingResult* GetUnderstanding() const { return Understanding.Get(); }
@@ -190,6 +203,8 @@ private:
 	// Set when NEXA understood the request but cannot build it. Nothing is drawn in that case: showing shapes that
 	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
 	FString LastRefusal;
+	FString LastSuggestion;            // see Suggestion()
+	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted
 	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
 	FString LastPreviewRefusal;
 	bool bWorldIsPreview = false;   // the world on screen is a coarse preview of an understanding still in progress: never "built", replaceable by the next preview

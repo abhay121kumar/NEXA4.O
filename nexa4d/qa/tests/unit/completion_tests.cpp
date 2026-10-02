@@ -101,17 +101,31 @@ int main(int argc, char** argv) {
             access ? access->how : "no access outcome");
 
     const SlotOutcome* stairs = outcomeFor(report, "vertical_circulation");
-    h.check("C4_the_circulation_nothing_supplies_is_assumed_and_says_it_is_nexas_assumption_in_" + tag,
-            stairs && stairs->added && stairs->provenance == Provenance::ProviderDefault && !stairs->satisfies_gate
-            && stairs->how.find("NEXA assumed") != std::string::npos && stairs->basis.find("NEXA's rule") != std::string::npos,
+    // Owner ruling 2026-10-02 ("evidence wins"): the need for a way up follows from the request itself - people use the
+    // upper floor - so the staircase completion supplies is WORKED OUT by NEXA (derived) and says so. Until then this
+    // check required it to be an assumption that never counts; the guard against assumptions buying a pass moved to C4b.
+    h.check("C4_the_circulation_the_request_entails_is_worked_out_by_nexa_and_says_so_in_" + tag,
+            stairs && stairs->added && stairs->provenance == Provenance::Derived && stairs->satisfies_gate
+            && stairs->how.find("worked out by NEXA") != std::string::npos && stairs->basis.find("upper floor") != std::string::npos,
             stairs ? stairs->how : "no circulation outcome");
+    // the old guard, kept for what is only CUSTOM: with no source to offer a window, the window NEXA supplies for daylight
+    // is its assumption, says so, and does not buy a pass
+    { PhysicalGraph bare = load(dir + "/7b-home-run" + std::to_string(run) + ".json");
+      const auto bareReport = nexa::application::complete(bare, slots, gate0.missing_ids, {}, requestWords);
+      const SlotOutcome* light = outcomeFor(bareReport, "daylight_opening");
+      const auto barePlanned = planIt(bare);
+      h.check("C4b_a_customary_need_filled_without_a_source_stays_an_assumption_and_the_gate_still_misses_it_in_" + tag,
+              light && light->added && light->provenance == Provenance::ProviderDefault && !light->satisfies_gate
+              && light->how.find("NEXA assumed") != std::string::npos && misses(barePlanned.outcome.gate, "daylight_opening"),
+              light ? light->how : "no daylight outcome"); }
 
-    // and now the point of the whole separation: the answer is better, and the assumed part did not buy a pass
+    // and the point of the separation: the answer is better, and only what the evidence settles counts - the worked-out
+    // staircase joins the two floors (NEXA's rule: a staircase joins the floors it stands between)
     const auto after = planIt(g);
     const auto& gate1 = after.outcome.gate;
-    h.check("C5_completion_fills_the_enclosure_and_the_openings_but_the_assumed_stair_does_not_pass_the_gate_in_" + tag,
+    h.check("C5_completion_fills_the_enclosure_the_openings_and_the_worked_out_stair_that_joins_the_floors_in_" + tag,
             !misses(gate1, "enclosure") && !misses(gate1, "access") && !misses(gate1, "daylight_opening")
-            && misses(gate1, "vertical_circulation") && !gate1.passed,
+            && !misses(gate1, "vertical_circulation"),
             "before=" + std::to_string(gate0.missing.size()) + " after=" + std::to_string(gate1.missing.size()));
 
     // completion adds; it never rewrites. Any relation it makes touches a part IT added - the model's own parts are

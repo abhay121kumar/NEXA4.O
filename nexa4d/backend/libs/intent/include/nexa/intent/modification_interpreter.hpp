@@ -200,24 +200,20 @@ class ModificationInterpreter {
       if (ref.empty()) { m.problem = "say what to move it next to"; return m; }
       m.reference = ref; m.understood = true; return m;
     }
+    // ---- one mechanism for every way of asking for a change of size (2026-10-02: the owner's "Increase the height of
+    //      the ground-floor walls by 0.5 m" was answered 'I do not know the word "increase"'). A direction from the verb
+    //      ("increase", "reduce", "widen", "add"), the measure from a noun ("the height of"), a comparative ("taller")
+    //      or the verb itself ("widen"), the part by name, the amount by "by"/"to"/a bare size - in whatever order the
+    //      words come. "raise"/"lower" with a measure noun are changes of size; without one they move the part (below).
+    if (changeVerbs().count(v) || ((v == "raise" || v == "lift" || v == "lower" || v == "drop") && measureNounAhead(toks, i + 1))
+        || (v == "add" && i + 1 < toks.size() && toks[i + 1].number)) {
+      return readChange(toks, i, m);
+    }
     if (v == "raise" || v == "lift" || v == "lower" || v == "drop") {
       std::size_t k = readTarget(toks, i + 1, m);
       m.verb = (v == "raise" || v == "lift") ? "raise" : "lower"; m.measure = "elevation"; m.direction = m.verb == "raise" ? 1 : -1;
       readAmount(toks, k, m);
       if (m.amount_kind.empty()) { m.amount_kind = "delta"; m.amount = 0.10; }
-      if (m.target.empty()) { m.problem = "say which part"; return m; }
-      m.understood = true; return m;
-    }
-    if (v == "widen" || v == "narrow" || v == "lengthen" || v == "shorten" || v == "thicken" || v == "thin" || v == "enlarge" || v == "shrink" || v == "grow") {
-      std::size_t k = readTarget(toks, i + 1, m);
-      if (v == "widen" || v == "narrow") m.measure = "width";
-      else if (v == "lengthen" || v == "shorten") m.measure = "length";
-      else if (v == "thicken" || v == "thin") m.measure = "thickness";
-      else m.measure = "size";
-      m.direction = (v == "narrow" || v == "shorten" || v == "thin" || v == "shrink") ? -1 : 1;
-      m.verb = "resize";
-      readAmount(toks, k, m);
-      if (m.amount_kind.empty()) { m.amount_kind = "scale"; m.amount = m.direction > 0 ? 1.2 : 0.8; }
       if (m.target.empty()) { m.problem = "say which part"; return m; }
       m.understood = true; return m;
     }
@@ -301,6 +297,64 @@ class ModificationInterpreter {
   struct Tok { std::string text; bool number = false; double value = 0.0; };
   struct Comparative { std::string measure; int direction; };
 
+  /** Verbs that change a size: the direction they carry, and the measure when the verb names one ("widen"). */
+  static const std::map<std::string, Comparative>& changeVerbs() {
+    static const std::map<std::string, Comparative> s = {
+      {"increase", {"", 1}}, {"enlarge", {"size", 1}}, {"expand", {"size", 1}}, {"grow", {"size", 1}}, {"extend", {"length", 1}},
+      {"widen", {"width", 1}}, {"broaden", {"width", 1}}, {"lengthen", {"length", 1}}, {"thicken", {"thickness", 1}},
+      {"heighten", {"height", 1}}, {"deepen", {"depth", 1}}, {"boost", {"", 1}},
+      {"decrease", {"", -1}}, {"reduce", {"", -1}}, {"lessen", {"", -1}}, {"shrink", {"size", -1}}, {"narrow", {"width", -1}},
+      {"shorten", {"length", -1}}, {"thin", {"thickness", -1}}};
+    return s;
+  }
+  /** "raise the height of ...": a measure noun within the next few words, before any amount. */
+  static bool measureNounAhead(const std::vector<Tok>& toks, std::size_t k) {
+    for (std::size_t n = k; n < toks.size() && n < k + 3; ++n) { if (toks[n].number) return false; if (measureNouns().count(toks[n].text)) return true; }
+    return false;
+  }
+  /**
+   * "<verb> [the] [<measure> of] [the] <part> [taller] [by|to <amount>]", "add <amount> to the <measure> of the <part>".
+   * The pieces may come in any of these orders; each is read once, from the same tables the rest of this reader uses.
+   */
+  static ModificationIntent& readChange(const std::vector<Tok>& toks, std::size_t i, ModificationIntent& m) {
+    const std::string& v = toks[i].text;
+    const auto cv = changeVerbs().find(v);
+    m.direction = cv != changeVerbs().end() ? cv->second.direction : (v == "lower" || v == "drop") ? -1 : 1;
+    if (cv != changeVerbs().end() && !cv->second.measure.empty()) m.measure = cv->second.measure;
+    std::size_t k = i + 1;
+    // "add 0.5 m to the height of the walls": the amount comes first, and it is a change by that much
+    bool amountRead = false;
+    if (v == "add" && k < toks.size() && toks[k].number) {
+      readAmount(toks, k, m);
+      if (m.amount_kind == "absolute") m.amount_kind = "delta";
+      amountRead = !m.amount_kind.empty();
+      if (k < toks.size() && (toks[k].text == "to" || toks[k].text == "onto")) k++;
+    }
+    // "the height of the walls" / "the walls' height" / "the walls"
+    while (k < toks.size() && determiners().count(toks[k].text)) k++;
+    auto mn = measureNouns().find(k < toks.size() ? toks[k].text : std::string{});
+    if (mn != measureNouns().end()) { m.measure = mn->second; k++; if (k < toks.size() && toks[k].text == "of") k++; }
+    k = readTarget(toks, k, m);
+    if (k < toks.size()) { auto mn2 = measureNouns().find(toks[k].text); if (mn2 != measureNouns().end()) { m.measure = mn2->second; k++; } }
+    if (m.target.empty()) { m.target = "it"; m.target_is_whole = true; }
+    // "taller", "a bit wider": the measure and the direction from the comparative, the strength from its qualifier
+    double factorUp = 1.2, factorDown = 0.8;
+    {
+      std::string strength;
+      while (k < toks.size() && strengthWords().count(toks[k].text)) { strength += toks[k].text + " "; k++; }
+      if (strength.find("much") != std::string::npos || strength.find("far") != std::string::npos || strength.find("lot") != std::string::npos || strength.find("way") != std::string::npos) { factorUp = 1.5; factorDown = 0.6; }
+      if (strength.find("bit") != std::string::npos || strength.find("little") != std::string::npos || strength.find("slightly") != std::string::npos) { factorUp = 1.1; factorDown = 0.9; }
+      auto cmp = k < toks.size() ? comparatives().find(toks[k].text) : comparatives().end();
+      if (cmp != comparatives().end()) { m.measure = cmp->second.measure; m.direction = cmp->second.direction; k++; }
+    }
+    if (!amountRead) readAmount(toks, k, m);   // "by 0.5 m", "to 3 m", "by 20%", "half", "twice", "3 m"
+    if (m.amount_kind.empty()) { m.amount_kind = "scale"; m.amount = m.direction > 0 ? factorUp : factorDown; }
+    if (m.measure.empty()) m.measure = "size";
+    m.verb = m.measure == "elevation" ? (m.direction > 0 ? "raise" : "lower") : "resize";
+    m.understood = true;
+    return m;
+  }
+
   static const std::set<std::string>& determiners() {
     static const std::set<std::string> s = {"a", "an", "the", "this", "that", "these", "those", "my", "its", "all", "every", "each", "both", "whole", "entire"};
     return s;
@@ -345,11 +399,23 @@ class ModificationInterpreter {
 
   static std::string lower(std::string s) { for (auto& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c))); return s; }
 
-  static std::vector<Tok> tokenise(const std::string& sentence) {
+  static std::vector<Tok> tokenise(const std::string& raw) {
+    // Quotation marks are not words (2026-10-02: a sentence pasted in curly quotes read as the word "“make"): the
+    // straight and the curly kinds (UTF-8 E2 80 9C/9D/98/99) and brackets become spaces before the words are cut.
+    std::string sentence; sentence.reserve(raw.size());
+    for (std::size_t n = 0; n < raw.size(); ++n) {
+      const unsigned char c = static_cast<unsigned char>(raw[n]);
+      if (c == 0xE2 && n + 2 < raw.size() && static_cast<unsigned char>(raw[n + 1]) == 0x80) {
+        const unsigned char d = static_cast<unsigned char>(raw[n + 2]);
+        if (d == 0x9C || d == 0x9D || d == 0x98 || d == 0x99) { sentence += ' '; n += 2; continue; }
+      }
+      sentence += (c == '"' || c == '(' || c == ')' || c == '[' || c == ']') ? ' ' : raw[n];
+    }
     std::vector<Tok> out; std::string cur;
     auto flush = [&] {
       if (cur.empty()) return;
-      while (!cur.empty() && (cur.back() == '.' || cur.back() == '!' || cur.back() == '?' || cur.back() == ',' || cur.back() == ';')) cur.pop_back();
+      while (!cur.empty() && (cur.back() == '.' || cur.back() == '!' || cur.back() == '?' || cur.back() == ',' || cur.back() == ';' || cur.back() == ':' || cur.back() == '\'')) cur.pop_back();
+      while (!cur.empty() && cur.front() == '\'') cur.erase(cur.begin());
       if (cur.empty()) return;
       std::string w = lower(cur);
       // possessive: "seat's" -> "seat"
@@ -378,9 +444,10 @@ class ModificationInterpreter {
   // the noun phrase after the verb, up to a comparative, amount, or preposition
   static std::size_t readTarget(const std::vector<Tok>& toks, std::size_t k, ModificationIntent& m) {
     std::vector<std::string> words;
-    bool plural = false, saidIt = false;
+    bool plural = false, saidIt = false, sawThis = false;
     while (k < toks.size()) {
       const std::string& w = toks[k].text;
+      if ((w == "this" || w == "that") && words.empty()) sawThis = true;   // "make this taller": the thing pointed at
       if (toks[k].number) {
         // "leg 2" is a name; "40 cm" is an amount. A number that is not followed by a unit belongs to the name.
         const bool unitFollows = k + 1 < toks.size() && (lengthUnits().count(toks[k + 1].text) || toks[k + 1].text == "%" || toks[k + 1].text == "percent");
@@ -395,7 +462,7 @@ class ModificationInterpreter {
       if (determiners().count(w)) { k++; continue; }
       words.push_back(w); k++;
     }
-    if (words.empty()) { if (m.target_is_whole) m.target = "it"; return k; }
+    if (words.empty()) { if (m.target_is_whole || sawThis) { m.target = "it"; m.target_is_whole = true; } return k; }
     // "make it wobble": the thing was already named as the whole, so what follows is a word to be named, not a part
     if (saidIt) { m.target = "it"; m.target_is_whole = true; m.trailing_word = words.back(); return k; }
     std::string t;

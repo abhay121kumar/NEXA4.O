@@ -5,6 +5,7 @@
 // what is checked here is that the app asks the core rather than reimplementing it.
 #include "HAL/FileManager.h"
 #include "Misc/AutomationTest.h"
+#include <algorithm>
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -273,8 +274,90 @@ bool FNexaUnderstandingBuildsAWorld::RunTest(const FString&)
 	guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork() || P->GetKernel()->pendingJobs() > 0) && guard++ < 400) P->Tick(0.016f);
 	TestEqual(TEXT("refusal preserves the existing world exactly"), P->ContentHash(), Before);
-	TestTrue(TEXT("refusal is explicit"), P->BuildAcknowledgement().Contains(TEXT("Construction is incomplete")));
+	TestTrue(TEXT("refusal is explicit"), P->BuildAcknowledgement().Contains(TEXT("Not built yet")));
 	TestFalse(TEXT("no replacement construction is running"), P->IsCreating());
+	return true;
+}
+
+// Board cells C1-W3-FE / C1-W4-FE / C1-W3-QA (2026-10-02): the question card's data, in the engine. A frozen Week-0 answer
+// given a third floor is refused for two things NEXA cannot settle itself - which two floors the staircase joins, and
+// which floor was not asked for. Each is one plain question with a sentence that was tried and applies; the person sends
+// the first, one question is left; the second, and the home is built with nothing open. The card redraws from exactly
+// this list after every answer. (A missing door is not used here: in the Studio the knowledge pack supplies one, which
+// is the product working, not a question.)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaQuestionCard, "NexaStudio.Experience.P10_11_NexaAsksPlainQuestionsAndTheAnswersBuildTheHome", NexaXFlags)
+bool FNexaQuestionCard::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	AddExpectedError(TEXT("Admission : refused"), EAutomationExpectedErrorFlags::Contains, 0);
+	AddExpectedError(TEXT("Admission refused because"), EAutomationExpectedErrorFlags::Contains, 0);
+	// the frozen answer with a Second Floor above its First Floor, written aside so the product's own loader reads it
+	nexa::application::NexaApplication App(nullptr);
+	nexa::application::UnderstandingResult R;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	if (!TestTrue(TEXT("the frozen answer loads"), App.load(TCHAR_TO_UTF8(*Frozen), R))) return false;
+	{
+		nexa::knowledge::PhysicalPart Second; Second.id = "second_floor"; Second.name = "Second Floor"; Second.role = nexa::knowledge::PartRole::Level;
+		if (const auto* Ground = R.validated.graph.part("ground_floor")) Second.system = Ground->system;
+		R.validated.graph.parts.push_back(Second);
+		nexa::knowledge::PhysicalRelation Up; Up.from = "second_floor"; Up.to = "first_floor"; Up.type = nexa::knowledge::RelationType::Above; R.validated.graph.relationships.push_back(Up);
+		nexa::knowledge::PhysicalRelation Carried; Carried.from = "floors_2"; Carried.to = "second_floor"; Carried.type = nexa::knowledge::RelationType::Supports; R.validated.graph.relationships.push_back(Carried);
+		R.validated = nexa::application::WorldPlanningService::revalidate(R.validated);
+	}
+	const FString ThreeFloors = FPaths::ProjectSavedDir() / TEXT("question-card-test-three-floors.json");
+	if (!TestTrue(TEXT("the answer with three floors is written aside"), nexa::application::NexaApplication::save(R, TCHAR_TO_UTF8(*ThreeFloors)))) return false;
+	FString Reply;
+	TestTrue(TEXT("it is brought back"), P->LoadUnderstanding(ThreeFloors, Reply));
+	int32 Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestFalse(TEXT("with three floors it is not built"), P->RefusalText().IsEmpty());
+	TestEqual(TEXT("two questions are open"), P->OpenQuestions().Num(), 2);
+	if (P->OpenQuestions().Num() != 2) return false;
+	TestTrue(TEXT("the first asks which two floors the staircase joins, with the floors named"), P->OpenQuestions()[0].Ask.Contains(TEXT("Which two does it join: the Ground Floor, the First Floor or the Second Floor?")));
+	TestTrue(TEXT("the second asks which floor was not asked for"), P->OpenQuestions()[1].Ask.Contains(TEXT("You asked for 2 floors")));
+	TestTrue(TEXT("both offer a sentence that was tried and applies"), P->OpenQuestions()[0].bAnswerable && P->OpenQuestions()[1].bAnswerable);
+	TestTrue(TEXT("the reply says it is not built and that NEXA has questions"), P->BuildAcknowledgement().Contains(TEXT("Not built yet")) && P->BuildAcknowledgement().Contains(TEXT("2 questions")));
+	// the person sends each example, as the card's button puts it in the command bar; the list is recomputed each time
+	const FString First = P->OpenQuestions()[0].Example;
+	TestTrue(TEXT("the first sentence is understood and applied"), P->Say(First, Reply));
+	Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestEqual(TEXT("one question is left"), P->OpenQuestions().Num(), 1);
+	if (P->OpenQuestions().Num() != 1) return false;
+	const FString Second = P->OpenQuestions()[0].Example;
+	TestTrue(TEXT("the second sentence is understood and applied"), P->Say(Second, Reply));
+	Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestTrue(TEXT("now it is built"), P->RefusalText().IsEmpty() && P->GetUnderstanding() && P->GetUnderstanding()->construction_gate.passed && P->EntityCount() > 8);
+	TestEqual(TEXT("and nothing is open any more"), P->OpenQuestions().Num(), 0);
+	IFileManager::Get().Delete(*ThreeFloors);
+	return true;
+}
+
+// 2026-10-02, the owner's run: "make the roop flat" (a typo) ran the model for four minutes on a thing called "Roop" and
+// asked three questions about it. A sentence about a part this thing does not have is answered at once: it names the
+// part meant, offers the sentence to say, starts nothing and leaves the world as it is; the offered sentence then applies.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaNearMiss, "NexaStudio.Experience.P10_12_ATypoNamesThePartMeantAndStartsNothing", NexaXFlags)
+bool FNexaNearMiss::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	int32 Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	const int32 Before = P->EntityCount(); const uint64 Hash = P->ContentHash();
+	TestFalse(TEXT("the typo is refused"), P->Say(TEXT("make the roop flat"), Reply));
+	TestTrue(TEXT("the reply names the part meant and the sentence to say"), Reply.Contains(TEXT("has no part called 'roop'")) && Reply.Contains(TEXT("Did you mean the Roof?")) && Reply.Contains(TEXT("Say: make the Roof flat")));
+	TestEqual(TEXT("the sentence to say is offered"), P->Suggestion(), FString(TEXT("make the Roof flat")));
+	TestFalse(TEXT("no model run was started"), P->IsUnderstanding());
+	TestEqual(TEXT("the world is untouched"), P->ContentHash(), Hash);
+	TestTrue(TEXT("the offered sentence applies"), P->Say(P->Suggestion(), Reply));
+	Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestTrue(TEXT("and the home is built again with a flat roof: fewer pieces, no gable"), Reply.Contains(TEXT("Built again")) && P->EntityCount() < Before && P->EntityCount() > 8);
 	return true;
 }
 

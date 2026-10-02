@@ -1,0 +1,48 @@
+[03:53:15] sentence : Create a small two-storey family home with a ground floor and a first floor.
+[03:53:15] pictures : D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-035315  (camera held off for 480 s)
+[03:53:15] app log  : D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\live-verify-20261002-035315.log
+[03:53:15] conversation: add four windows in the walls|put a chimney on the roof|add a kitchen on the ground floor
+[03:53:15] started pid 2952
+[04:16:01] the application exited with code 0
+[04:16:01] picture: assembled.png  696 KB
+[04:16:01] picture: conversation-0.png  697 KB
+[04:16:01] picture: conversation-1.png  698 KB
+[04:16:01] picture: conversation-2.png  697 KB
+[04:16:01] picture: conversation-3.png  698 KB
+[04:16:01] picture: creating.png  696 KB
+[04:16:01] picture: from-above.png  672 KB
+[04:16:01] picture: from-below.png  646 KB
+[04:16:01] picture: from-front.png  661 KB
+[04:16:01] picture: resting.png  697 KB
+[04:16:01] picture: selected.png  686 KB
+[04:16:01] log: NexaConversation: 3 sentence(s) to say once the request is understood
+[04:16:01] log: NexaConversation: step 0 settled (conversation-0) - refused: Construction is incomplete. SUPPORT_CYCLE a part carries itself through others. Construction completeness has not been established. The current world has been kept.
+[04:16:01] log: NexaConversation: step 1 said "add four windows in the walls" -> Added 4 windows in the Walls. The thing will be planned again from this. Still a coarse concept, not built; the card lists what is open.
+[04:16:01] log: NexaConversation: step 1 settled (conversation-1) - refused: Construction is incomplete. SUPPORT_CYCLE a part carries itself through others. Construction completeness has not been established. The current world has been kept.
+[04:16:01] log: NexaConversation: step 2 said "put a chimney on the roof" -> Added a chimney on the Roof. The thing will be planned again from this. Still a coarse concept, not built; the card lists what is open.
+[04:16:01] log: NexaConversation: step 2 settled (conversation-2) - refused: Construction is incomplete. SUPPORT_CYCLE a part carries itself through others. Construction completeness has not been established. The current world has been kept.
+[04:16:01] log: NexaConversation: step 3 said "add a kitchen on the ground floor" -> Added a kitchen on the Ground Floor. The thing will be planned again from this. Still a coarse concept, not built; the card lists what is open.
+[04:16:01] log: NexaConversation: step 3 settled (conversation-3) - refused: Construction is incomplete. SUPPORT_CYCLE a part carries itself through others. Construction completeness has not been established. The current world has been kept.
+[04:16:01] log: NexaConversation: done after 3 sentence(s); the picture sequence continues
+[04:16:01] log: NexaPrompt: "Create a small two-storey family home with a ground floor and a first floor."
+[04:16:01] log: NexaUnderstanding: ok=1 parts=10 relations=17 behaviours=0 assessment=[schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_cons
+[04:16:01] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, assembly.relation-adjustment/v1
+[04:16:01] log: NexaSelection:   considered storey-envelope: provides every hard requirement (5 of 5), quality 0.60, cost 3.00
+[04:16:01] log: NexaSelection:   considered primitive-concept: provides 3 of 5 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[04:16:01] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[04:16:01] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, construction.foundation/v1, assembly.r
+[04:16:01] log: NexaSelection:   considered storey-envelope: provides every hard requirement (6 of 6), quality 0.60, cost 3.00
+[04:16:01] log: NexaSelection:   considered primitive-concept: provides 3 of 6 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[04:16:01] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[04:16:01] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, construction.foundation/v1, assembly.a
+[04:16:01] log: NexaSelection:   considered storey-envelope: provides every hard requirement (8 of 8), quality 0.60, cost 3.00
+[04:16:01] log: NexaSelection:   considered primitive-concept: provides 3 of 8 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[04:16:01] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[04:16:01] log: NexaSelection: construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, construction.wall-run/v1, construction.foundation/v1, assembly.a
+[04:16:01] log: NexaSelection:   considered storey-envelope: provides every hard requirement (8 of 8), quality 0.60, cost 3.00
+[04:16:01] log: NexaSelection:   considered primitive-concept: provides 3 of 8 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+[04:16:01] log: NexaSelection: behaviour: Supported - the plan requires no behaviour
+[04:16:01] log: NexaCancel: stop requested - the window was closed (was at stage=-1 "Understood: 10 parts; schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PAS
+[04:16:01] STAGE END: PICTURES TAKEN - 11 picture(s) under D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-035315
+
+==== LIVE VERIFY PICTURES TAKEN ====

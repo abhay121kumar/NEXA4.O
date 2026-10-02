@@ -163,7 +163,12 @@ add_test(NAME unit_logger COMMAND logger_tests ${CMAKE_BINARY_DIR}/results/unit-
 # a person's sentence states how understood parts relate, on the four frozen Week-0 answers (2026-10-01, cell C1-W2-BE)
 add_executable(relation_amendment_tests relation_amendment_tests.cpp)
 target_link_libraries(relation_amendment_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
-add_test(NAME unit_relation_amendment COMMAND relation_amendment_tests ${CMAKE_BINARY_DIR}/results/unit-relation-amendment.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261001)
+add_test(NAME unit_relation_amendment COMMAND relation_amendment_tests ${CMAKE_BINARY_DIR}/results/unit-relation-amendment.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261002)
+
+# what NEXA asks when it cannot settle something itself, on a frozen Week-0 answer (2026-10-02, cell C1-W3-BE)
+add_executable(open_questions_tests open_questions_tests.cpp)
+target_link_libraries(open_questions_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_open_questions COMMAND open_questions_tests ${CMAKE_BINARY_DIR}/results/unit-open-questions.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
 
 # one rule for which knowledge pack the CLI and the Studio use (2026-09-30, board cell W0-BE)
 add_executable(pack_location_tests pack_location_tests.cpp)
@@ -201,4 +206,6 @@ if(Python3_Interpreter_FOUND)
   add_test(NAME unit_evaluate_world COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tests/unit/evaluate_world_tests.py ${CMAKE_BINARY_DIR}/results/unit-evaluate-world.json)
   # N4: runtime knowledge and frozen evaluation truth stay physically separate
   add_test(NAME unit_separation COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tools/check-separation.py --root ${CMAKE_SOURCE_DIR} --out ${CMAKE_BINARY_DIR}/results/unit-separation.json)
+  # C1-W3-BE: no building word is written in the code that talks to the person (its own self-test proves it can see one)
+  add_test(NAME unit_plain_words COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tools/check-plain-words.py --self-test --out ${CMAKE_BINARY_DIR}/results/unit-plain-words.json)
 endif()

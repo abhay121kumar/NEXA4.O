@@ -20,7 +20,8 @@
 //     envelope's walls belong to their level
 //   - an opening's kind (door, window) is construction vocabulary read from its name; its host is the wall it opens
 //     through, else the wall it is attached to, else the first wall run of its level
-//   - a stair joins the two levels it 'connects'; failing that, the two lowest
+//   - a stair joins the two levels it 'connects'; failing that, the two lowest; a counted one is one flight per copy
+//   - what the roof carries, or what is fixed to it, stands on the roof
 //   - everything else is placed inside its level, and the plan says which parts those were and why
 #pragma once
 
@@ -43,6 +44,7 @@ struct SpatialDefaults {
   double min_storey_m = 2.0, max_storey_m = 6.0;     // a stated "height" outside this is not a storey height
   double min_plan_m = 2.0, max_plan_m = 100.0;
   int max_opening_copies = 8;
+  int max_stair_copies = 4;
 };
 
 namespace storey_detail {
@@ -150,13 +152,16 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     if (carriesAStorey && g.sourcesOf(p.id, "supports").empty()) { foundation = p.id; how = "at the bottom of the supports chain"; break; }
   }
   if (!foundation.empty() && how != "below the lowest storey") cp.assumptions.push_back("'" + cp.nameOf(foundation) + "' is taken as the foundation: " + how);
+  // what can be a roof: never a storey, a room, an opening, a way between floors or equipment. A room above the top floor
+  // (the person said "the Second Floor is a room", 2026-10-02) was taken as the roof and keyed twice in the plan.
+  auto canCover = [&](const SemanticPart& p) { return p.role != SemanticRole::Level && p.role != SemanticRole::Space && p.role != SemanticRole::Opening && p.role != SemanticRole::Circulation && p.role != SemanticRole::Equipment; };
   for (const auto& p : g.parts) {   // the roof: above the top storey, else named as one (structure first, then a covering)
-    if (p.role == SemanticRole::Level || p.id == foundation) continue;
+    if (!canCover(p) || p.id == foundation) continue;
     if (g.related(p.id, "above", ordered.back()->id) || g.related(ordered.back()->id, "below", p.id)) { roof = p.id; break; }
   }
   if (roof.empty()) {
     for (const auto& p : g.parts) if (p.id != foundation && isStructureLike(p) && hasWord(p, {"roof", "roofs", "truss", "trusses", "rafter", "rafters"})) { roof = p.id; break; }
-    if (roof.empty()) for (const auto& p : g.parts) if (p.id != foundation && p.role != SemanticRole::Level && hasWord(p, {"roof", "roofing", "shingle", "shingles"})) { roof = p.id; break; }
+    if (roof.empty()) for (const auto& p : g.parts) if (p.id != foundation && canCover(p) && hasWord(p, {"roof", "roofing", "shingle", "shingles"})) { roof = p.id; break; }
     if (!roof.empty()) cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is taken as the roof by its name; the understanding did not place it above the top storey");
   }
   cp.foundation_part_id = foundation;
@@ -221,9 +226,11 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     const int copies = std::clamp(p.count, 1, d.max_opening_copies);
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Opening copy = o; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
-      // the level: a door stands on the lowest storey; windows take the storeys and sides in turn
+      // the level: a door stands on the lowest storey; windows take the sides and storeys in turn, the front first.
+      // Until 2026-10-02 they took only the east, north and west sides, so the front a person looks at had a door and no
+      // window even after "add four windows"; a window on the door's run is spread along it beside the door.
       int level = 0; std::string side = "south";
-      if (copy.kind != "door") { const int n = static_cast<int>(cp.levels.size()); level = (windowTurn / 3) % std::max(1, n); const char* sides[] = {"east", "north", "west"}; side = sides[windowTurn % 3]; ++windowTurn; }
+      if (copy.kind != "door") { const int n = static_cast<int>(cp.levels.size()); level = (windowTurn / 4) % std::max(1, n); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; ++windowTurn; }
       // the host: what it opens through or is attached to, when that is a wall part; else the storey's run on that side
       std::string host;
       for (const auto& t : g.targetsOf(p.id, "opens_through")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
@@ -246,7 +253,8 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     }
   }
 
-  // ---- stairs: between the two levels a circulation part connects, else the two lowest
+  // ---- stairs: between the two levels a circulation part connects, else the two lowest. A part counted more than once
+  //      ("add another staircase" makes the staircase's count 2) is one flight per copy, keyed "<part>#2" like openings.
   int stairTurn = 0;
   for (const auto& p : g.parts) {
     if (p.role != SemanticRole::Circulation) continue;
@@ -258,8 +266,15 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     std::sort(joined.begin(), joined.end()); joined.erase(std::unique(joined.begin(), joined.end()), joined.end());
     if (joined.size() >= 2) { s.from_level = joined.front(); s.to_level = joined[1]; }
     else { s.from_level = 0; s.to_level = 1; cp.assumptions.push_back("'" + p.name + "' joins the two lowest storeys; the understanding did not say which it connects"); }
-    s.x_m = -hx + 1.0 + stairTurn * 1.5; s.y_m = hy - 1.5; s.width_m = 1.0; s.run_m = std::min(3.0, fx - 2.5); ++stairTurn;
-    cp.stairs.push_back(s);
+    s.y_m = hy - 1.5; s.width_m = 1.0; s.run_m = std::min(3.0, fx - 2.5);
+    const int copies = std::clamp(p.count, 1, d.max_stair_copies);
+    for (int c = 0; c < copies; ++c) {
+      nexa::planning::Stair copy = s; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
+      // side by side across the plan (each flight is 1.0 m wide); the first stands where a single stair always stood.
+      // Until 2026-10-02 a second circulation part was shifted 1.5 m along the run, overlapping the first.
+      copy.x_m = -hx + 1.0; copy.y_m = hy - 1.5 - stairTurn * 1.3; ++stairTurn;
+      cp.stairs.push_back(copy);
+    }
   }
 
   // ---- surfaces on their hosts, members under their hosts: flooring on a storey, roofing on the roof, cladding on the
@@ -299,7 +314,7 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   for (const auto& L : cp.levels) if (!L.realized_by.empty()) consumed.insert(L.realized_by);   // it IS the slab, not a loose block
   for (const auto& id : attachedIds) consumed.insert(id);
   for (const auto& o : cp.openings) consumed.insert(o.part_id.substr(0, o.part_id.find('#')));
-  for (const auto& s : cp.stairs) consumed.insert(s.part_id);
+  for (const auto& s : cp.stairs) consumed.insert(s.part_id.substr(0, s.part_id.find('#')));
   for (const auto& pl : cp.placed) consumed.insert(pl.part_id);
   auto levelOf = [&](const SemanticPart& p) {
     // the storey that contains it, or that its parent chain reaches; else the lowest
@@ -310,6 +325,11 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   };
   for (const auto& p : g.parts) {
     if (consumed.count(p.id)) continue;
+    // what the roof carries, what is fixed to it or above it, what is mounted in it: on the roof, not inside a storey
+    if (!roof.empty() && (g.related(roof, "supports", p.id) || g.related(p.id, "attached_to", roof) || g.related(p.id, "above", roof) || g.related(roof, "below", p.id) || p.parent == roof)) {
+      cp.on_roof.push_back(p.id);
+      continue;
+    }
     const char* why = p.role == SemanticRole::Space ? "a room; rooms are not laid out yet" : p.role == SemanticRole::Equipment ? "equipment; services are not routed yet"
                     : p.role == SemanticRole::Surface ? "a surface; finishes are not applied yet" : p.role == SemanticRole::Unknown ? "its role is unknown" : "not part of the envelope";
     cp.placed.push_back({p.id, levelOf(p), why});
@@ -317,6 +337,10 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   if (!cp.placed.empty()) {
     std::string list; for (const auto& pl : cp.placed) { if (!list.empty()) list += ", "; list += cp.nameOf(pl.part_id); }
     cp.assumptions.push_back(std::to_string(cp.placed.size()) + " part(s) are placed inside their storey without a layout of their own: " + list);
+  }
+  if (!cp.on_roof.empty()) {
+    std::string list; for (const auto& id : cp.on_roof) { if (!list.empty()) list += ", "; list += cp.nameOf(id); }
+    cp.assumptions.push_back(std::to_string(cp.on_roof.size()) + " part(s) stand on the roof as blocks 0.6 m by 0.6 m and 1.5 m tall, a size this provider assumed: " + list);
   }
   return cp;
 }

@@ -1,0 +1,907 @@
+{
+ "assemblies": [
+  {
+   "id": "system:foundation",
+   "members": [
+    "foundation_2",
+    "staircase"
+   ],
+   "name": "Foundation",
+   "purpose": ""
+  },
+  {
+   "id": "system:structural_frame",
+   "members": [
+    "structural_frame_2"
+   ],
+   "name": "Structural Frame",
+   "purpose": ""
+  },
+  {
+   "id": "system:roof",
+   "members": [
+    "roof_2"
+   ],
+   "name": "Roof",
+   "purpose": ""
+  },
+  {
+   "id": "system:walls",
+   "members": [
+    "walls_2",
+    "windows",
+    "doors"
+   ],
+   "name": "Walls",
+   "purpose": ""
+  },
+  {
+   "id": "system:floors",
+   "members": [
+    "floors_2",
+    "ground_floor",
+    "first_floor",
+    "ceiling"
+   ],
+   "name": "Floors",
+   "purpose": ""
+  },
+  {
+   "id": "walls_2",
+   "members": [
+    "windows"
+   ],
+   "name": "Walls",
+   "purpose": ""
+  },
+  {
+   "id": "floors_2",
+   "members": [
+    "ground_floor",
+    "first_floor"
+   ],
+   "name": "Floors",
+   "purpose": ""
+  }
+ ],
+ "assessment": [
+  "assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage NOT_CHECKED, generation SEMANTIC_OUTLINE"
+ ],
+ "behaviour_requirements": [],
+ "behaviours": [],
+ "capability_requirements": [
+  {
+   "because": "11 understood parts must each become an entity",
+   "hard": true,
+   "id": "concept.part-entity/v1"
+  },
+  {
+   "because": "parts are mounted in or on other parts or grouped in systems",
+   "hard": true,
+   "id": "assembly.hierarchy/v1"
+  },
+  {
+   "because": "parts with the role level: ground_floor, first_floor",
+   "hard": true,
+   "id": "construction.storey-stack/v1"
+  },
+  {
+   "because": "parts with the role opening: windows, doors",
+   "hard": true,
+   "id": "assembly.host-opening/v1"
+  },
+  {
+   "because": "parts with the role circulation between storeys: staircase",
+   "hard": true,
+   "id": "construction.stair-connection/v1"
+  },
+  {
+   "because": "structural elements that host openings or carry a storey: foundation_2, structural_frame_2, walls_2",
+   "hard": true,
+   "id": "construction.wall-run/v1"
+  },
+  {
+   "because": "structural elements under the storeys: foundation_2, ceiling",
+   "hard": true,
+   "id": "construction.foundation/v1"
+  },
+  {
+   "because": "parts with the role surface: ceiling",
+   "hard": false,
+   "id": "assembly.attached-layer/v1"
+  },
+  {
+   "because": "20 relations place parts against one another",
+   "hard": false,
+   "id": "assembly.relation-adjustment/v1"
+  }
+ ],
+ "containment": {
+  "acyclic": true,
+  "edges": [
+   {
+    "axis": "none",
+    "from": "floors_2",
+    "provenance": "hierarchy",
+    "to": "ground_floor",
+    "type": "contains"
+   },
+   {
+    "axis": "none",
+    "from": "floors_2",
+    "provenance": "hierarchy",
+    "to": "first_floor",
+    "type": "contains"
+   },
+   {
+    "axis": "none",
+    "from": "walls_2",
+    "provenance": "hierarchy",
+    "to": "windows",
+    "type": "contains"
+   }
+  ],
+  "roots": [
+   "floors_2",
+   "walls_2"
+  ]
+ },
+ "degraded": false,
+ "flow": {
+  "acyclic": true,
+  "edges": [],
+  "roots": []
+ },
+ "ignored_operations": [],
+ "interfaces": [
+  {
+   "axis": "none",
+   "id": "foundation_2:supports:structural_frame_2",
+   "kind": "support",
+   "part_a": "foundation_2",
+   "part_b": "structural_frame_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:walls_2",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "walls_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:windows",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "windows",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:doors",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "doors",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:floors_2",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "floors_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "floors_2:connects:ground_floor",
+   "kind": "connection",
+   "part_a": "floors_2",
+   "part_b": "ground_floor",
+   "provenance": "model_inferred",
+   "relation": "connects"
+  },
+  {
+   "axis": "none",
+   "id": "floors_2:connects:first_floor",
+   "kind": "connection",
+   "part_a": "floors_2",
+   "part_b": "first_floor",
+   "provenance": "model_inferred",
+   "relation": "connects"
+  },
+  {
+   "axis": "none",
+   "id": "first_floor:above:ceiling",
+   "kind": "contact",
+   "part_a": "first_floor",
+   "part_b": "ceiling",
+   "provenance": "model_inferred",
+   "relation": "above"
+  },
+  {
+   "axis": "z",
+   "id": "first_floor:above:ground_floor",
+   "kind": "contact",
+   "part_a": "first_floor",
+   "part_b": "ground_floor",
+   "provenance": "derived",
+   "relation": "above"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:ground_floor",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "ground_floor",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "walls_2:supports:roof_2",
+   "kind": "support",
+   "part_a": "walls_2",
+   "part_b": "roof_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "floors_2:supports:walls_2",
+   "kind": "support",
+   "part_a": "floors_2",
+   "part_b": "walls_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "first_floor:supports:floors_2",
+   "kind": "support",
+   "part_a": "first_floor",
+   "part_b": "floors_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "foundation_2:supports:first_floor",
+   "kind": "support",
+   "part_a": "foundation_2",
+   "part_b": "first_floor",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "structural_frame_2:supports:first_floor",
+   "kind": "support",
+   "part_a": "structural_frame_2",
+   "part_b": "first_floor",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "foundation_2:supports:floors_2",
+   "kind": "support",
+   "part_a": "foundation_2",
+   "part_b": "floors_2",
+   "provenance": "model_inferred",
+   "relation": "supports"
+  },
+  {
+   "axis": "none",
+   "id": "doors:opens_through:walls_2",
+   "kind": "opening",
+   "part_a": "doors",
+   "part_b": "walls_2",
+   "provenance": "derived",
+   "relation": "opens_through"
+  },
+  {
+   "axis": "none",
+   "id": "staircase:connects:ground_floor",
+   "kind": "connection",
+   "part_a": "staircase",
+   "part_b": "ground_floor",
+   "provenance": "derived",
+   "relation": "connects"
+  },
+  {
+   "axis": "none",
+   "id": "staircase:connects:first_floor",
+   "kind": "connection",
+   "part_a": "staircase",
+   "part_b": "first_floor",
+   "provenance": "derived",
+   "relation": "connects"
+  },
+  {
+   "axis": "none",
+   "id": "windows:opens_through:walls_2",
+   "kind": "opening",
+   "part_a": "windows",
+   "part_b": "walls_2",
+   "provenance": "user_stated",
+   "relation": "opens_through"
+  }
+ ],
+ "kinematic": {
+  "acyclic": true,
+  "edges": [],
+  "roots": []
+ },
+ "named_states": [],
+ "parts": [
+  {
+   "count": 1,
+   "id": "foundation_2",
+   "material": "concrete",
+   "material_behaviour": "rigid",
+   "name": "Foundation",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 0.5
+    }
+   ],
+   "source": "",
+   "system": "foundation"
+  },
+  {
+   "count": 1,
+   "id": "structural_frame_2",
+   "material": "wood",
+   "material_behaviour": "rigid",
+   "name": "Structural Frame",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "sizes": [
+    {
+     "measure": "length",
+     "provenance": "unknown",
+     "si": 10.0
+    },
+    {
+     "measure": "width",
+     "provenance": "unknown",
+     "si": 8.0
+    }
+   ],
+   "source": "",
+   "system": "structural_frame"
+  },
+  {
+   "count": 1,
+   "id": "roof_2",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Roof",
+   "parent": "",
+   "provenance": "retrieved_reference",
+   "role": "structural_element",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 3.0
+    }
+   ],
+   "source": "wikidata",
+   "system": "roof"
+  },
+  {
+   "count": 1,
+   "id": "walls_2",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Walls",
+   "parent": "",
+   "provenance": "retrieved_reference",
+   "role": "structural_element",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 3.0
+    }
+   ],
+   "source": "wikidata",
+   "system": "walls"
+  },
+  {
+   "count": 1,
+   "id": "floors_2",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Floors",
+   "parent": "",
+   "provenance": "retrieved_reference",
+   "role": "structural_element",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 3.0
+    }
+   ],
+   "source": "wikidata",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "ground_floor",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Ground Floor",
+   "parent": "floors_2",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 3.0
+    }
+   ],
+   "source": "the request",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "first_floor",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "First Floor",
+   "parent": "floors_2",
+   "provenance": "user_stated",
+   "role": "level",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 3.0
+    }
+   ],
+   "source": "the request",
+   "system": "floors"
+  },
+  {
+   "count": 5,
+   "id": "windows",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Windows",
+   "parent": "walls_2",
+   "provenance": "retrieved_reference",
+   "role": "opening",
+   "shape": "unknown",
+   "sizes": [],
+   "source": "wikidata",
+   "system": "walls"
+  },
+  {
+   "count": 1,
+   "id": "doors",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Doors",
+   "parent": "",
+   "provenance": "retrieved_reference",
+   "role": "opening",
+   "shape": "unknown",
+   "sizes": [],
+   "source": "wikidata",
+   "system": "walls"
+  },
+  {
+   "count": 1,
+   "id": "ceiling",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Ceiling",
+   "parent": "",
+   "provenance": "retrieved_reference",
+   "role": "surface",
+   "shape": "unknown",
+   "sizes": [
+    {
+     "measure": "height",
+     "provenance": "unknown",
+     "si": 2.5
+    }
+   ],
+   "source": "wikidata",
+   "system": "floors"
+  },
+  {
+   "count": 1,
+   "id": "staircase",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "staircase",
+   "parent": "",
+   "provenance": "derived",
+   "role": "circulation",
+   "shape": "unknown",
+   "sizes": [],
+   "source": "worked out by NEXA: people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way",
+   "system": "foundation"
+  }
+ ],
+ "precision": "coarse",
+ "purpose": "",
+ "relations": [
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "structural_frame_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "windows",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "doors",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floors_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "floors_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "floors_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "first_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "ceiling",
+   "type": "above"
+  },
+  {
+   "axis": "z",
+   "from": "first_floor",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: storeys named with ordinals stand in that order",
+   "to": "ground_floor",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "asked what carries 'ground_floor' down to 'foundation_2'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 1",
+   "to": "ground_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "walls_2",
+   "note": "asked what carries 'ground_floor' down to 'foundation_2'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 1",
+   "to": "roof_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "floors_2",
+   "note": "asked what carries 'ground_floor' down to 'foundation_2'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 1",
+   "to": "walls_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "first_floor",
+   "note": "asked what carries 'ground_floor' down to 'foundation_2'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 1",
+   "to": "floors_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "the bottom of the chain the model gave for 'ground_floor'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 1",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "structural_frame_2",
+   "note": "asked what carries 'first_floor' down to 'foundation_2'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 2",
+   "to": "first_floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "foundation_2",
+   "note": "the bottom of the chain the model gave for 'first_floor'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (load path), attempt 2",
+   "to": "floors_2",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "from": "doors",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: an opening is in a wall, and there is one",
+   "to": "walls_2",
+   "type": "opens_through"
+  },
+  {
+   "axis": "none",
+   "from": "staircase",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: a staircase joins the floors it stands between, and there are exactly two",
+   "to": "ground_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "staircase",
+   "note": "",
+   "provenance": "derived",
+   "source": "derived: a staircase joins the floors it stands between, and there are exactly two",
+   "to": "first_floor",
+   "type": "connects"
+  },
+  {
+   "axis": "none",
+   "from": "windows",
+   "note": "",
+   "provenance": "user_stated",
+   "source": "the person, amending the understanding: \"add four windows in the walls\"",
+   "to": "walls_2",
+   "type": "opens_through"
+  }
+ ],
+ "schema": "nexa.physical-system-plan.v1",
+ "spatial_constraints": [
+  {
+   "a": "first_floor",
+   "axis": "none",
+   "b": "ceiling",
+   "kind": "above",
+   "provenance": "model_inferred"
+  },
+  {
+   "a": "first_floor",
+   "axis": "z",
+   "b": "ground_floor",
+   "kind": "above",
+   "provenance": "derived"
+  },
+  {
+   "a": "doors",
+   "axis": "none",
+   "b": "walls_2",
+   "kind": "opens_through",
+   "provenance": "derived"
+  },
+  {
+   "a": "windows",
+   "axis": "none",
+   "b": "walls_2",
+   "kind": "opens_through",
+   "provenance": "user_stated"
+  }
+ ],
+ "state_variables": [],
+ "subject": "Two-Storey Family Home",
+ "subject_type": "understood.two_storey_family_home",
+ "support": {
+  "acyclic": true,
+  "edges": [
+   {
+    "axis": "none",
+    "from": "foundation_2",
+    "provenance": "model_inferred",
+    "to": "structural_frame_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "walls_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "windows",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "doors",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "floors_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "ground_floor",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "walls_2",
+    "provenance": "model_inferred",
+    "to": "roof_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "floors_2",
+    "provenance": "model_inferred",
+    "to": "walls_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "first_floor",
+    "provenance": "model_inferred",
+    "to": "floors_2",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "foundation_2",
+    "provenance": "model_inferred",
+    "to": "first_floor",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "structural_frame_2",
+    "provenance": "model_inferred",
+    "to": "first_floor",
+    "type": "supports"
+   },
+   {
+    "axis": "none",
+    "from": "foundation_2",
+    "provenance": "model_inferred",
+    "to": "floors_2",
+    "type": "supports"
+   }
+  ],
+  "roots": [
+   "foundation_2"
+  ]
+ },
+ "systems": [
+  {
+   "id": "foundation",
+   "name": "Foundation",
+   "purpose": ""
+  },
+  {
+   "id": "structural_frame",
+   "name": "Structural Frame",
+   "purpose": ""
+  },
+  {
+   "id": "roof",
+   "name": "Roof",
+   "purpose": ""
+  },
+  {
+   "id": "walls",
+   "name": "Walls",
+   "purpose": ""
+  },
+  {
+   "id": "floors",
+   "name": "Floors",
+   "purpose": ""
+  }
+ ],
+ "uncertainty": [
+  "ceiling",
+  "doors",
+  "first_floor",
+  "floors_2",
+  "walls_2",
+  "windows",
+  "ground_floor",
+  "roof_2",
+  "The model put 'Ground Floor' above 'First Floor'. A 'Ground Floor' is below a 'First Floor', so NEXA corrected the order.",
+  "The model called the Windows a piece of equipment. NEXA treats them as openings in a wall, which is what the name says.",
+  "The model called the Doors a piece of equipment. NEXA treats them as openings in a wall, which is what the name says.",
+  "The model said the Structural Frame holds up the Walls, which holds up the Roof, which holds up the Structural Frame: a circle in which each part would carry itself. The Roof stands highest and rests on what is below it, so NEXA removed 'the Roof holds up the Structural Frame'.",
+  "The answer did not say what the Windows are in. There is one wall part, the Walls, so NEXA put them there.",
+  "The answer did not say what the Doors are in. There is one wall part, the Walls, so NEXA put them there."
+ ],
+ "unresolved": []
+}

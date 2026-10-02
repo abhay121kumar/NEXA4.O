@@ -84,7 +84,12 @@ struct CompletionSlot {
   std::string fills_with;  // the default part name, or "" when the provider has none
   std::string role;        // the semantic role such a part would have: structural_element | opening | circulation | ...
   std::string hosted_by;   // the id of the slot whose part must hold this one ("access" is hosted by "enclosure"), or ""
-  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}}; }
+  // true when the need follows from the REQUEST by reasoning, not from a custom or a preference (owner ruling
+  // 2026-10-02, "evidence wins": NEXA must get the obvious right itself). A part completion supplies for an entailed
+  // need is DERIVED - worked out by NEXA, said in plain words - and counts as understood. A customary need (an opening
+  // for daylight) stays a provider default, which never counts. `basis` then says the reasoning, not a policy.
+  bool entailed = false;
+  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}, {"entailed", entailed}}; }
 };
 
 /**

@@ -1,0 +1,57 @@
+{
+ "evaluator_version": "v2-2026-09-13",
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\docs\\results\\cycle-1\\week-5\\cli-conversation-20261002-073946\\run2-20261001-0113-1.world.json.understanding.json",
+ "world": "D:\\personal project\\NEXA-4\\nexa4d\\docs\\results\\cycle-1\\week-5\\cli-conversation-20261002-073946\\run2-20261001-0113-1.world.json",
+ "criteria": [
+  {
+   "name": "every_part_has_an_entity",
+   "pass": true,
+   "detail": "all 10 parts have an entity"
+  },
+  {
+   "name": "every_entity_traces_to_a_part",
+   "pass": true,
+   "detail": "every entity traces to a graph part"
+  },
+  {
+   "name": "storeys_stand_at_different_heights",
+   "pass": true,
+   "detail": "heights: ground_floor=0.00 m, first_floor=2.50 m"
+  },
+  {
+   "name": "openings_are_hosted_by_walls",
+   "pass": true,
+   "detail": "all 2 opening parts hang under a wall part"
+  },
+  {
+   "name": "structure_reaches_the_ground",
+   "pass": null,
+   "detail": "the understanding names no foundation at the bottom of a supports chain"
+  },
+  {
+   "name": "nothing_is_flat",
+   "pass": true,
+   "detail": "height span 8.0 m, plan span 14.0 m"
+  },
+  {
+   "name": "constructed_not_placeholder",
+   "pass": null,
+   "detail": "46 construction pieces, 14 part entities (reported, not required)"
+  },
+  {
+   "name": "every_entity_has_an_origin",
+   "pass": true,
+   "detail": "all 61 entities carry an origin"
+  },
+  {
+   "name": "every_piece_and_assumption_names_a_semantic_part",
+   "pass": true,
+   "detail": "every generated piece and assumption points at a semantic part that exists"
+  },
+  {
+   "name": "assumptions_are_distinguishable_by_origin_not_by_name",
+   "pass": true,
+   "detail": "0 assumed entities carry provider_assumption with an assumption id"
+  }
+ ]
+}

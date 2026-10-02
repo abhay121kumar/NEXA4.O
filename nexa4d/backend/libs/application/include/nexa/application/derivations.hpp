@@ -12,10 +12,13 @@
 #pragma once
 
 #include <algorithm>
+#include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "nexa/application/request_anchor.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/relations.hpp"
@@ -24,23 +27,128 @@
 
 namespace nexa::application {
 
+/** How every source written by a person's amendment begins; the Studio's cards read it to say "said by you". */
+inline constexpr const char* kSaidByThePerson = "the person, amending the understanding: ";
+
 namespace derive_detail {
 // The construction vocabulary itself (ordinal storey names) lives in planning/vocabulary.hpp, shared with the building
 // capability's own layout step; these are the graph-typed conveniences the derivations use.
 inline std::optional<double> storeyOrdinal(const std::string& name) { return nexa::planning::vocabulary::storeyOrdinal(name); }
 inline bool isStoreyByName(const nexa::knowledge::PhysicalPart& p) { return nexa::planning::vocabulary::isStoreyName(p.name); }
+/** "Doors" reads as many, "door" as one: for the notes' grammar only ("the Doors are", "the door is"). */
+inline bool soundsPlural(const std::string& name) {
+  const std::string w = nexa::planning::vocabulary::headWord(name);
+  return w.size() > 2 && w.back() == 's' && w.compare(w.size() - 2, 2, "ss") != 0;
+}
 }  // namespace derive_detail
+
+/** One circle of 'supports' statements - each part carrying the next and the last carrying the first - as indices into
+ *  g.relationships in the order the circle runs; empty when there is none. */
+inline std::vector<std::size_t> supportCircle(const nexa::knowledge::PhysicalGraph& g) {
+  using nexa::knowledge::RelationType;
+  std::map<std::string, std::vector<std::size_t>> carries;
+  for (std::size_t i = 0; i < g.relationships.size(); ++i) if (g.relationships[i].type == RelationType::Supports) carries[g.relationships[i].from].push_back(i);
+  std::map<std::string, int> state; std::vector<std::size_t> path, circle;
+  std::function<bool(const std::string&)> walk = [&](const std::string& u) -> bool {
+    state[u] = 1;
+    for (const std::size_t e : carries[u]) {
+      const std::string& v = g.relationships[e].to;
+      path.push_back(e);
+      if (state[v] == 1) { for (auto it = path.rbegin(); it != path.rend(); ++it) { circle.push_back(*it); if (g.relationships[*it].from == v) break; } return true; }
+      if (state[v] == 0 && walk(v)) return true;
+      path.pop_back();
+    }
+    state[u] = 2;
+    return false;
+  };
+  for (const auto& p : g.parts) if (state[p.id] == 0 && walk(p.id)) break;
+  std::reverse(circle.begin(), circle.end());
+  return circle;
+}
 
 /** Applies the derivations; returns how many roles or relations were changed or added. Safe to call more than once. */
 inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   using namespace nexa::knowledge;
   int changed = 0;
   // 0. a part named as a storey is a storey (the 7B called "ground floor" and "first floor" structural elements, and
-  //    without a level no envelope can be raised); the model's role is kept in the uncertainties for the record
+  //    without a level no envelope can be raised); what the model called it is said in plain words for the record.
+  //    (Until 2026-10-02 the note read "'X' is treated as a storey by its name; the model called it <role id>"; rule 0b
+  //    still reads that form in answers saved before then. A note in the new form is only ever written for a true
+  //    storey name, which 0b never has to undo.)
   for (auto& p : g.parts) {
     if (p.role == PartRole::Level || !derive_detail::isStoreyByName(p)) continue;
-    if (p.role != PartRole::Unknown) g.uncertainties.push_back("'" + p.name + "' is treated as a storey by its name; the model called it " + std::string(name(p.role)));
+    // what the PERSON said a part is ("the first floor is a room") outranks what its name suggests (evidence wins)
+    if (p.provenance == Provenance::UserStated && p.source.rfind(kSaidByThePerson, 0) == 0) continue;
+    if (p.role != PartRole::Unknown) {
+      const bool many = derive_detail::soundsPlural(p.name);
+      g.uncertainties.push_back("The model called the " + p.name + " " + nexa::planning::vocabulary::plainRoleWords(name(p.role), many) + ". "
+                                + (many ? "They are floors by their name, so NEXA treats them as floors." : "It is a floor by its name, so NEXA treats it as one."));
+    }
     p.role = PartRole::Level; ++changed;
+  }
+  // 0b. repair of NEXA's own earlier misreading (2026-10-02). Before the head-word rule, rule 0 made "Ground Floor
+  //     Rooms" a storey because "Ground Floor" is in its name, and recorded it as "'X' is treated as a storey by its
+  //     name; the model called it R". Understandings saved since then still carry the wrong role. When the name is not
+  //     a storey name by the head-word rule, the model's own role comes back, the "from the request" mark the old
+  //     matching gave it is removed (the person named the floor, not the rooms), and the correction is said plainly.
+  {
+    const std::string marker = "' is treated as a storey by its name; the model called it ";
+    for (auto& p : g.parts) {
+      if (p.role != PartRole::Level || derive_detail::isStoreyByName(p)) continue;
+      const std::string note = "'" + p.name + marker;
+      for (auto it = g.uncertainties.begin(); it != g.uncertainties.end(); ++it) {
+        if (it->rfind(note, 0) != 0) continue;
+        const auto restored = roleFrom(it->substr(note.size()));
+        if (!restored || *restored == PartRole::Level) break;
+        p.role = *restored;
+        if (p.provenance == Provenance::UserStated && p.source == "the request") { p.provenance = Provenance::ModelInferred; p.source.clear(); }
+        g.uncertainties.erase(it);
+        g.uncertainties.push_back("The model called '" + p.name + "' a " + std::string(name(*restored)) + ". NEXA had wrongly read it as a floor, and has put it back.");
+        NEXA_LOG_WARNING("Role restored : '" + p.name + "' is " + std::string(name(*restored)) + " again; it is not a floor by its head word");
+        ++changed;
+        break;
+      }
+    }
+  }
+  // 0d. a floor nobody asked for (2026-10-02, live acceptance round 2 run 1: the model gave its "Floors" - the floor
+  //     structure - the role level beside the Ground Floor and First Floor the request named, so a two-storey request
+  //     had three floors and the staircase three to choose from). When the request asks for N floors and N floors carry
+  //     storey names, a floor-role part whose name is only floor-structure words with no number ("Floors", "Floor
+  //     Slabs"; planning/vocabulary namesTheFloorStructure) is the floor structure, not a storey. Any other extra floor
+  //     ("Mezzanine Floor") is left for the person, who is asked which is not one.
+  {
+    const auto anchor = anchorFor(g.source_prompt);
+    if (anchor.levelRequirementIsResolved()) {
+      int levels = 0, named = 0;
+      for (const auto& p : g.parts) if (p.role == PartRole::Level) { ++levels; if (derive_detail::isStoreyByName(p)) ++named; }
+      if (levels > *anchor.level_count && named == *anchor.level_count)
+        for (auto& p : g.parts) {
+          if (p.role != PartRole::Level || derive_detail::isStoreyByName(p)) continue;
+          if (p.provenance == Provenance::UserStated && p.source.rfind(kSaidByThePerson, 0) == 0) continue;
+          if (!nexa::planning::vocabulary::namesTheFloorStructure(p.name)) continue;
+          p.role = PartRole::StructuralElement; ++changed;
+          g.uncertainties.push_back("The model called the " + p.name + " a floor, but you asked for " + std::to_string(*anchor.level_count)
+                                    + " floors and the answer already has them. '" + p.name + "' with no number is the floor structure, so NEXA treats it as a solid part.");
+          NEXA_LOG_WARNING("Extra floor : '" + p.name + "' is not a storey (no ordinal, and the request's " + std::to_string(*anchor.level_count) + " floors are named); treated as the floor structure");
+        }
+    }
+  }
+  // 0c. a part named as an opening is an opening (2026-10-02: a live answer of the frozen home called its "Windows" and
+  //     "Doors" equipment, so the home had no door or window that counted, and nothing for a wall to host). What a word
+  //     names is NEXA's knowledge (planning/vocabulary roleOfWord); the head word decides, so "Door Handles" stay what
+  //     they are. What the person said a part is is never overridden. Only for a thing with floors: a door is an opening
+  //     in a WALL in construction vocabulary, while a car's doors are panels and must stay what the model said.
+  const bool storeyed = std::any_of(g.parts.begin(), g.parts.end(), [](const PhysicalPart& q) { return q.role == PartRole::Level; });
+  for (auto& p : g.parts) {
+    if (!storeyed) break;
+    if (p.role == PartRole::Opening || p.role == PartRole::Level) continue;
+    if (p.provenance == Provenance::UserStated && p.source.rfind(kSaidByThePerson, 0) == 0) continue;
+    if (nexa::planning::vocabulary::roleOfWord(nexa::planning::vocabulary::headWord(p.name)) != "opening") continue;
+    const std::string was = nexa::planning::vocabulary::plainRoleWords(name(p.role), false);
+    p.role = PartRole::Opening; ++changed;
+    const bool many = derive_detail::soundsPlural(p.name);
+    g.uncertainties.push_back("The model called the " + p.name + " " + was + ". NEXA treats " + (many ? "them as openings" : "it as an opening") + " in a wall, which is what the name says.");
+    NEXA_LOG_INFO("Role by name : '" + p.name + "' is an opening (the model said " + was + ")");
   }
   // 1. (N7R.1) an opening ATTACHED TO a structural element is no longer rewritten as opening THROUGH it. Attachment says
   //    two parts touch; hosting says one is an aperture in the other, and the model did not say that. The edge stays
@@ -83,6 +191,94 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
     PhysicalRelation r; r.from = upper; r.to = lower; r.type = RelationType::Above; r.axis = Axis::Z;
     r.provenance = Provenance::Derived; r.source = "derived: storeys named with ordinals stand in that order";
     g.relationships.push_back(r); ++changed;
+  }
+  // 3. a staircase joins the floors it stands between (owner ruling 2026-10-02: NEXA's knowledge, not the person's job).
+  //    With exactly two floors there is no doubt which two: every circulation part not yet said to connect a floor
+  //    connects both. With three or more floors which ones it joins is a real question, so nothing is derived here.
+  {
+    std::vector<std::string> levels;
+    for (const auto& p : g.parts) if (p.role == PartRole::Level) levels.push_back(p.id);
+    if (levels.size() == 2) {
+      for (const auto& c : g.parts) {
+        if (c.role != PartRole::Circulation) continue;
+        bool connectsAny = false;
+        for (const auto& r : g.relationships)
+          if (r.type == RelationType::Connects && ((r.from == c.id && (r.to == levels[0] || r.to == levels[1])) || (r.to == c.id && (r.from == levels[0] || r.from == levels[1])))) connectsAny = true;
+        if (connectsAny) continue;
+        for (const auto& l : levels) {
+          PhysicalRelation r; r.from = c.id; r.to = l; r.type = RelationType::Connects;
+          r.provenance = Provenance::Derived; r.source = "derived: a staircase joins the floors it stands between, and there are exactly two";
+          g.relationships.push_back(r); ++changed;
+        }
+        NEXA_LOG_INFO("Staircase joined : '" + c.name + "' connects '" + nameOf(levels[0]) + "' and '" + nameOf(levels[1]) + "' (worked out by NEXA: the only two floors)");
+      }
+    }
+  }
+  // 4. a support circle cannot stand (2026-10-02, a live answer: the Roof holds up the Structural Frame, which holds up
+  //    the Walls, which hold up the Roof - each part carrying itself; the planner refused it as SUPPORT_CYCLE and nothing
+  //    the person could say was offered). A part rests on what is below it: a roof covers the top, a foundation is at the
+  //    bottom, floors stand in the order their names give. In a circle, the model's statement whose supporter stands
+  //    highest is the wrong one; it is removed and said plainly. A circle NEXA cannot rank that way is left for the
+  //    person, and nothing the person stated is ever removed.
+  {
+    namespace voc = nexa::planning::vocabulary;
+    auto heightOf = [&](const PhysicalPart& p) -> std::optional<double> {
+      if (voc::namesTheTopCovering(p.name)) return 1e6;
+      if (voc::namesTheGround(p.name)) return -1e6;
+      if (p.role == PartRole::Level) if (auto o = derive_detail::storeyOrdinal(p.name)) return *o;
+      return std::nullopt;
+    };
+    for (int guard = 0; guard < 16; ++guard) {
+      const std::vector<std::size_t> circle = supportCircle(g);   // in the order it runs
+      if (circle.empty()) break;
+      std::optional<std::size_t> wrong; double highest = -1e18;
+      for (const std::size_t e : circle) {
+        const auto& r = g.relationships[e];
+        if (r.provenance == Provenance::UserStated) continue;
+        const PhysicalPart* s = g.part(r.from); const PhysicalPart* t = g.part(r.to);
+        const auto hs = s ? heightOf(*s) : std::nullopt;
+        if (!hs) continue;
+        const auto ht = t ? heightOf(*t) : std::nullopt;
+        if (ht && *ht >= *hs) continue;   // the supporter is not above what it holds: this statement may be right
+        if (*hs > highest) { highest = *hs; wrong = e; }
+      }
+      if (!wrong) break;   // nothing NEXA can rank: the person is asked
+      std::string around;   // the circle in the order it runs: "the Roof holds up the Frame, which holds up the Walls, ..."
+      for (const std::size_t e : circle)
+        around += (around.empty() ? "the " + nameOf(g.relationships[e].from) + " holds up the " : std::string(", which holds up the ")) + nameOf(g.relationships[e].to);
+      const PhysicalRelation removed = g.relationships[*wrong];
+      g.relationships.erase(g.relationships.begin() + static_cast<std::ptrdiff_t>(*wrong));
+      g.uncertainties.push_back("The model said " + around + ": a circle in which each part would carry itself. The " + nameOf(removed.from)
+                                + " stands highest and rests on what is below it, so NEXA removed 'the " + nameOf(removed.from) + " holds up the " + nameOf(removed.to) + "'.");
+      NEXA_LOG_WARNING("Support circle broken : removed the model's '" + removed.from + " supports " + removed.to + "' - the supporter stands highest in the circle");
+      ++changed;
+    }
+  }
+  // 5. an opening the answer placed nowhere, in a thing with exactly one wall part, is in that wall (owner, 2026-10-02:
+  //    "put a door in the wall" is obvious). Only an opening with no hosting at all: one the model said is attached to
+  //    something keeps the N7R.1 rule above (its hosting is asked, never rewritten).
+  {
+    std::vector<std::string> walls;   // only a solid part can be a wall: never a floor, a room or another opening
+    auto keep = [&](const std::string& id) { const PhysicalPart* w = g.part(id); if (w && (w->role == PartRole::StructuralElement || w->role == PartRole::Unknown) && std::find(walls.begin(), walls.end(), id) == walls.end()) walls.push_back(id); };
+    for (const auto& r : g.relationships) if (r.type == RelationType::OpensThrough) keep(r.to);
+    if (walls.empty())
+      for (const auto& p : g.parts) if ((p.role == PartRole::StructuralElement || p.role == PartRole::Unknown) && nexa::planning::vocabulary::namesWalls(p.name)) keep(p.id);
+    // a thing with floors only, as for rule 0c: an opening in a wall is construction vocabulary
+    const bool hasFloors = std::any_of(g.parts.begin(), g.parts.end(), [](const PhysicalPart& q) { return q.role == PartRole::Level; });
+    if (walls.size() == 1 && hasFloors)
+      for (auto& o : g.parts) {
+        if (o.role != PartRole::Opening || (!o.parent.empty() && g.part(o.parent))) continue;
+        bool hosted = false;
+        for (const auto& r : g.relationships) if (r.from == o.id && (r.type == RelationType::OpensThrough || r.type == RelationType::AttachedTo)) hosted = true;
+        if (hosted) continue;
+        PhysicalRelation r; r.from = o.id; r.to = walls.front(); r.type = RelationType::OpensThrough;
+        r.provenance = Provenance::Derived; r.source = "derived: an opening is in a wall, and there is one";
+        g.relationships.push_back(r); ++changed;
+        const bool many = derive_detail::soundsPlural(o.name);
+        g.uncertainties.push_back("The answer did not say what the " + o.name + (many ? " are" : " is") + " in. There is one wall part, the " + nameOf(walls.front()) + ", so NEXA put "
+                                  + (many ? "them" : "it") + " there.");
+        NEXA_LOG_INFO("Opening placed : '" + o.name + "' opens through '" + nameOf(walls.front()) + "' (worked out by NEXA: the only wall part)");
+      }
   }
   return changed;
 }

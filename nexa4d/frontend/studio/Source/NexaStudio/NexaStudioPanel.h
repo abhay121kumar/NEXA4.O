@@ -21,6 +21,7 @@
 
 #include "CoreMinimal.h"
 #include "Widgets/SCompoundWidget.h"
+#include "Widgets/SBoxPanel.h"
 #include "Animation/CurveSequence.h"
 #include "Widgets/Views/SListView.h"
 
@@ -64,6 +65,9 @@ public:
 	bool IsTyping() const;
 	/** Which tool the rail has active, so the controller can route a left-drag to it. */
 	ENexaTool ActiveTool() const { return Tool; }
+	/** A sentence typed into the command bar and sent, exactly as a person does it (the conversation harness, C1-W5-QA),
+	 *  so the reply line shows NEXA's answer to that sentence. False when NEXA refused it. */
+	bool SendAsTyped(const FString& Words, FString& OutReply);
 
 private:
 	// ---- the regions
@@ -125,7 +129,6 @@ private:
 	FText SelectedSentence() const;
 	FText SelectedFact(int32 Which) const;
 	FText SelectedFactKey(int32 Which) const;
-	FText ReplyLabel() const;
 	FText TimeLabel() const;
 	FText DurationLabel() const;
 	FText PlayGlyph() const;
@@ -134,10 +137,8 @@ private:
 	FText WorldLabel() const;
 	float GetTimelineValue() const;
 	void OnTimelineChanged(float V);
-	FSlateColor ReplyColour() const;
 	EVisibility CreationVisibility() const;
 	EVisibility ObjectVisibility() const;
-	EVisibility ReplyVisibility() const;
 	EVisibility DrawerVisibility() const;
 	EVisibility FoundVisibility() const;
 	EVisibility TechnicalVisibility() const;
@@ -146,6 +147,25 @@ private:
 	FText ConceptTitle() const;
 	FText ConceptVerdict() const;
 	void RefreshConcept();
+	// ---- the conversation (owner ruling 2026-10-02): one column above the box you type in, holding every line said
+	//      and answered this session, newest at the bottom. NEXA's questions are lines in it (C1-W3-FE), each with the
+	//      sentence that settles it as a button that sends it. Nothing NEXA says is shown anywhere else, so no size of
+	//      screen can hide it.
+	struct FNexaLine { bool bYou = false; bool bRefusal = false; FString Text; FString Example; FString SettlesAsk; };
+	TArray<FNexaLine> Lines;
+	TSharedPtr<SVerticalBox> ThreadBox;
+	TSharedPtr<class SScrollBox> ThreadScroll;
+	TSharedRef<SWidget> BuildConversation();
+	void AddLine(FNexaLine Line);
+	void Acknowledge();                      // the outcome of a build, said once in the conversation
+	EVisibility ThreadVisibility() const;
+	int32 ScrollToEndTicks = 0;              // a new line's height is known a tick later than it is added: scroll again then
+	float TimelineSliderWidth() const;       // fits the room between the conversation and the view buttons
+	FString LastAcknowledged;
+	bool bConceptOpen = false;               // what NEXA understood, part by part: shown when asked for, not by default
+	void RefreshQuestions();                 // new open questions become lines; read from the subsystem's list when it changes
+	void UseExample(const FString& Words);   // an offered sentence, sent as if typed
+	FString QuestionsShown;
 
 	TWeakObjectPtr<UNexaProjectionSubsystem> Subsystem;
 	TWeakObjectPtr<ANexaCameraPawn> Camera;
@@ -168,6 +188,7 @@ private:
 	bool bReplyIsARefusal = false;
 	bool bWasUnderstanding = false;   // to see the run finish
 	bool bStepsDone = false;          // the steps stay up, all ticked, with the acknowledgement, until the next sentence
+	bool bStepsOpen = false;          // after a run the steps fold to their title, so the conversation has the column; "Steps" opens them
 	bool bTechnical = false;
 	bool bDrawerOpen = false;
 	ENexaTool Tool = ENexaTool::Select;

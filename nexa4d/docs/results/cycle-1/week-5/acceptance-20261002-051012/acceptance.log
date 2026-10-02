@@ -1,0 +1,13 @@
+﻿[05:10:13] script: D:\personal project\NEXA-4\nexa4d\qa\tests\prompts\ACCEPTANCE-CONVERSATION-HOME-v1.json (status: DRAFT written 2026-10-02 by the AI agent for the owner's app...)
+[05:10:13] prompt: Create a small two-storey family home with a ground floor and a first floor.
+[05:10:13] turns : add four windows in the walls | put a chimney on the roof | add a kitchen on the ground floor
+[05:10:13] run 1 of 3 : starting the live app (10 to 13 minutes for the model, then the conversation)
+[05:33:59] run 1 : harness exit 0; marker: PICTURES TAKEN | 11 | D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-051013 | 2026-10-02 05:33:59
+[05:33:59] run 1 : 4 conversation picture(s); 4 step(s) settled; frozen evaluator: 11/14 criteria pass for 'home'
+[05:33:59] run 2 of 3 : starting the live app (10 to 13 minutes for the model, then the conversation)
+[05:53:31] run 2 : harness exit 0; marker: PICTURES TAKEN | 11 | D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-053400 | 2026-10-02 05:53:31
+[05:53:31] run 2 : 4 conversation picture(s); 4 step(s) settled; frozen evaluator: 13/14 criteria pass for 'home'
+[05:53:31] run 3 of 3 : starting the live app (10 to 13 minutes for the model, then the conversation)
+[06:13:03] run 3 : harness exit 0; marker: PICTURES TAKEN | 11 | D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\20261002-055331 | 2026-10-02 06:13:03
+[06:13:03] run 3 : 4 conversation picture(s); 4 step(s) settled; frozen evaluator: 13/14 criteria pass for 'home'
+[06:13:03] STATUS: RAN - D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\acceptance-20261002-051012

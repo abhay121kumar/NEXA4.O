@@ -1,0 +1,368 @@
+# N7 record: a home, made by talking and corrected by talking (2026-10-02)
+
+**Status: for the owner's ruling.** This record says what was built, what it was checked against, and what is not
+done. Whether N7 is accepted is the owner's decision (board cell C1-W6-QA), not mine.
+
+It supersedes `N7-HOME-CONSTRUCTION-RECORD-2026-09-13.md` (N7 failed then: 8 of 14, three times).
+
+## 1. What N7 is (the owner, 2026-10-02)
+
+> 1. The user gives the initial natural-language prompt.
+> 2. NEXA/AI should understand, reason, resolve what it can, and build the world as correctly as possible.
+> 3. The user then sees the created world and checks whether it matches their intent.
+> 4. If something is wrong or missing, the user should be able to tell NEXA conversationally what is wrong, and NEXA
+>    should modify/correct the world.
+>
+> NEXA should not make obvious mistakes intentionally and wait for the user to fix everything. The user correction is
+> for genuine mistakes, missing intent, ambiguity, or changes in requirements. Don't redefine N7 as "AI must produce a
+> perfect world from one prompt", nor as "user must manually complete/fix the AI's understanding".
+
+The boundary: N7 = create the home and correct it by conversation. N8 = modify the created home and regenerate the
+affected geometry (for example, "make it bigger" changing the picture).
+
+The owner's further rulings followed throughout: **evidence wins** (NEXA reasons with knowledge, constraints, relations,
+context and physics, and asks only when it genuinely cannot determine the answer); every question or refusal is
+**short, plain English**, in the answer's own part names, with no "role", "level", "circulation", "gate", "storey" or
+"admission".
+
+## 2. The loop, step by step, and what shows it works
+
+Unless a step says otherwise, the evidence is on the four frozen Week-0 answers: real 7B output of the frozen home
+prompt "Create a small two-storey family home with a ground floor and a first floor.", in
+`qa/tests/fixtures/baseline-v4-20261001/`, hashed.
+
+### Step 1: the person asks
+
+The frozen prompt is unchanged (`qa/tests/prompts/CATEGORY-LADDER-FROZEN-v2.json`). The model and protocol v4 are
+unchanged.
+
+### Step 2: NEXA understands, reasons, and resolves what it can
+
+What NEXA now gets right by itself (`backend/libs/application/include/nexa/application/derivations.hpp`):
+
+| what | before | now | test |
+|---|---|---|---|
+| a staircase for the upper floor | NEXA's guess, which did not count, so every home was refused | worked out by NEXA (people use the upper floor) | completion C4, relation A1 |
+| what the staircase joins | the person had to say it | with exactly two floors, those two; with three, NEXA asks | A1, gate G3, realisation P1 and Q6b |
+| which floor is on top | the model's order, inverted in 3 of 5 runs | the order the names mean; the model's opposite statement removed and said plainly | O1, O2 |
+| rooms named after a floor ("Ground Floor Rooms") | read as a third and fourth floor | rooms (the head word decides); older saved answers repaired | V3, storey solver S5 |
+| "Windows" and "Doors" the model called equipment (live run 1) | the home had no door or window that counted | in a thing with floors, a door or a window is an opening | L2 |
+| an opening placed nowhere, one wall part | asked | in that wall (the owner's example: "put a door in the wall" is obvious) | L2 |
+| a circle of support statements, e.g. the Roof holds up the Frame, which holds up the Walls, which hold up the Roof (live run 1) | refused as SUPPORT_CYCLE, with nothing to type | broken by vertical order: the statement whose supporter stands highest is removed and said; a circle NEXA cannot rank is asked in plain words | L1, plan U6/U6b, solver control F |
+| the model's "Floors" (what the floors are made of) given the role of a floor beside the two named floors (live round 2, run 1) | three floors for a two-storey home, refused | the floor structure, when the floors the request names are already there; an extra floor with any other name ("Mezzanine Floor") is asked about | L6, Q11, Q12 |
+| an answer the model would not correct, with nothing removed (live round 2, run 1) | recorded as having lost information, refused for good with an untrue reason | only an answer that lost something is marked so; what is left open stays open, and NEXA settles it or asks | L5 |
+
+What the person states is never overridden by any of these (C2, V5).
+
+### Step 3: NEXA builds as correctly as it can
+
+- All four frozen answers are admitted and built with no sentence at all (A6). In each, the ground floor is below the
+  first floor.
+- `qa/tools/evaluate-world.py` passes 8 of 8 criteria on each built world
+  (`docs/results/cycle-1/week-5/cli-conversation-20261002-050904/`).
+- Picture, Studio, frozen run 1 before any sentence:
+  `docs/results/cycle-1/week-5/studio-pictures-20261002/conversation-run1-step0.png`. It shows two storeys, a gable
+  roof, a front door and a window. The card says "Built from what NEXA understood - coarse, nothing measured", and
+  the staircase is "worked out by NEXA".
+
+### Step 4: the person inspects
+
+The card says whose claim each part is: "said by you", "from your request", "from the model", "from the knowledge
+pack", "NEXA's assumption", "worked out by NEXA" (C1-W2-FE). The reply line uses plain words. It never says
+"GEOMETRY_GENERATED", "construction gate" or a capability id.
+
+### Step 5: the person corrects, and NEXA understands
+
+Sentences NEXA now reads (`backend/libs/application/include/nexa/application/understanding_amendment.hpp`), each
+checked on the BUILT world in `qa/tests/unit/relation_amendment_tests.cpp`:
+
+| the person says | what NEXA does | test |
+|---|---|---|
+| add four windows in the walls | 5 windows, 5 window panels built | P1 |
+| there are six windows | 6, stated by the person | P2 |
+| add a door | one more where the door is | P3 |
+| put a chimney on the roof | a new part the roof carries; it stands on the roof | P4 |
+| add another staircase | a second flight beside the first | P5 |
+| the door is in the walls | recorded as the person's ("NEXA had worked this out too") | P6 |
+| add a door in the walls (when NEXA had only guessed one) | the guessed door becomes the person's: one door, not two | P7 |
+| add a kitchen on the ground floor | a room of that floor, laid out | P8 |
+| the ground floor rooms are rooms | recorded as the person's, never undone by NEXA | V5 |
+| the staircase connects the ground floor and the first floor | recorded as the person's | A2 to A5 |
+
+When NEXA cannot tell, it asks one plain question, and nothing changes (Q1 to Q8). For example:
+
+- "You asked to add a chimney, but not where. Where should it go? For example: add a chimney on the Roof."
+- "You asked to add a kitchen. Which floor should it be on: the Ground Floor or the First Floor?"
+- "You asked for a home with 2 floors, and it has 2: the Ground Floor and the First Floor. If the First Floor were a
+  room, it would have 1. NEXA keeps the floors you asked for."
+
+When a build is refused, NEXA asks the questions it could not settle
+(`backend/libs/application/include/nexa/application/open_questions.hpp`, `docs/specifications/OPEN-QUESTIONS-INTERFACE-v2.md`):
+
+- each question is plain words in the answer's own names, with a sentence that settles it;
+- every example is tried on a copy of the understanding before it is offered (`unit_open_questions`, 17 of 17);
+- no building word is typed into this code (`unit_plain_words`);
+- no jargon reaches the person (Q9, Q10).
+
+### Step 6: NEXA rebuilds, and the person inspects again
+
+- **Studio, no model, frozen run 1** (`docs/results/cycle-1/week-5/studio-pictures-20261002/conversation-run1-*`):
+  - step 0: 41 entities;
+  - "add four windows in the walls": 61 (windows on the front and the side);
+  - "put a chimney on the roof": 62 (the chimney on the roof);
+  - "add a kitchen on the ground floor": 69.
+
+  Each step was admitted. The front view shows a recognisable two-storey home with a chimney, a door and a window on
+  each floor. These pictures predate the card and reply-line fixes of section 3; the same run on the final code is
+  `docs/results/cycle-1/week-5/studio-pictures-20261002-final/` (section 4).
+- **Studio, the questions** (`questions-three-floors-step0..2.png`; since the owner's check, lines in the
+  conversation: `studio-pictures-20261002-conversation/questions-step0..2.png`, section 4b). Run 1 is given a third
+  floor:
+  - NEXA first shows two plain questions with "Say: ..." buttons;
+  - after the first answer, one question is left;
+  - after the second, the home is built and nothing is open.
+
+  In-engine test P10_11 runs the same flow.
+- **CLI, the whole conversation on six frozen answers** (C1-W5-BE, `qa/tools/cli-conversation.ps1`,
+  `docs/results/cycle-1/week-5/cli-conversation-20261002-062457`): the four Week-0 answers and the two live answers
+  NEXA could not build on the morning of 2 October. All 24 turns were built, and the world evaluator passes every
+  applicable criterion on every turn (8 of 8, and 9 of 9 for the live answer with separate Windows and Doors).
+- **Save and reopen** (C1-W4-BE): an amended home reopens as the same understanding and builds the same world. Every
+  entity names the part it came from (S1 to S3, W2).
+
+### The live acceptance (C1-W5-QA)
+
+Three fresh live runs of the frozen prompt through the real app, each followed by the draft conversation's three
+sentences (`qa/tools/acceptance-live.ps1`): **see section 3**.
+
+## 3. Live acceptance results
+
+Each round is three fresh live runs of the frozen prompt through the real app (7B, protocol v4, the shipped knowledge
+pack), each followed by the three draft sentences: "add four windows in the walls", "put a chimney on the roof", "add a
+kitchen on the ground floor" (`qa/tools/acceptance-live.ps1`). The frozen evaluator scores the model's own answer
+(step 0). The numbers below are the pieces in the built world after each step. Every step listed with a number was
+admitted. I read every picture.
+
+| round | run | the model's answer (frozen evaluator) | step 0 | after 1 | after 2 | after 3 |
+|---|---|---|---|---|---|---|
+| 1, 03:53 (`acceptance-20261002-035314`) | 1 | 9 of 14 | refused | refused | refused | refused |
+| | 2 | 13 of 14 | 41 | 61 | 62 | 69 |
+| | 3 | 13 of 14 | 41 | 61 | 62 | 69 |
+| 2, 05:10 (`acceptance-20261002-051012`) | 1 | 11 of 14 | refused | refused | refused | refused |
+| | 2 | 13 of 14 | 41 | 61 | 62 | 69 |
+| | 3 | 13 of 14 | 41 | 61 | 62 | 69 |
+| 3, 06:25 (`acceptance-20261002-062522`), with every fix below except the materials one | 1 | 13 of 14 | 41 | 61 | 62 | 69 |
+| | 2 | 13 of 14 | 42 | 62 | 63 | 70 |
+| | 3 | 13 of 14 | 41 | 61 | 62 | 69 |
+
+In every run that was built, the one criterion that fails is speed: the outline took 67 to 93 s against a 30 s target
+(N10). In round 3, every step of all three runs was built, and after each correction NEXA said so in plain words,
+for example "Added 4 windows in the Walls. There are now 5 windows. The thing will be planned again from this. Built
+again: 61 pieces you can select and change."
+
+**The two refused runs, and what was done about each.**
+
+- **Round 1, run 1** (frozen as `qa/tests/fixtures/live-variants-20261002/live1-20261002-0407.json`):
+  - the model stated a circle of support: the Roof holds up the Structural Frame, which holds up the Walls, which
+    hold up the Roof;
+  - it called its Windows and Doors equipment;
+  - the card said "SUPPORT_CYCLE ..." with nothing to type.
+
+  Fixed by rules 0c, 4 and 5 (section 2, step 2), and pinned by tests L0 to L4.
+- **Round 2, run 1** (frozen as `live2-20261002-0525.json`):
+  - the model gave its "Floors" (what the floors are made of) the role of a floor, so the two-storey home had three
+    floors and the staircase three to choose from;
+  - asking the model twice did not settle it;
+  - NEXA then recorded the answer as having lost information, although nothing had been removed, and refused it for
+    good with an untrue reason;
+  - its question offered "the First Floor is a room" as the answer, which would have been wrong.
+
+  Fixed:
+  - a name made only of floor words with no number ("Floors") is the floor structure when the floors the request
+    names are already there (rule 0d);
+  - an answer is recorded as having lost information only when something was removed; what is left open stays open,
+    and NEXA settles it or asks;
+  - the question about one floor too many offers the odd one out ("the Mezzanine Floor is a room").
+
+  Pinned by tests L5 to L7, Q11 and Q12.
+
+**What the pictures show** (`run<k>/conversation-<step>.png` in each round's folder):
+- step 0: a two-storey home with a gable roof, a door and a window;
+- after "add four windows in the walls": windows on both floors and on more than one side;
+- after "put a chimney on the roof": a chimney standing on the roof;
+- after "add a kitchen on the ground floor": nothing new outside, as expected (the kitchen is inside).
+
+In these pictures the roof draws white wherever the model wrote "uncertainties" as its material. This is RAID I7,
+fixed after round 3 (below).
+
+**Found in the pictures, and fixed before round 3:**
+- in every picture after the first, the reply line still showed the first build's message, because the harness sent
+  its sentences past the command bar;
+- a correction that was built did not say so (it now says "Built again: N pieces you can select and change.");
+- the card showed role ids ("[circulation]", "[structural element]") and a step called "Sizes, materials and roles";
+- the model's own notes showed part ids ("material of foundation_2").
+
+**Found in round 3's pictures, and fixed after it** (RAID I7): in runs where the model wrote "uncertainties" as the
+material of six parts, the card showed "(uncertainties)" as their material and the roof drew white. In the run where
+it did not (round 3, run 2), the roof drew as the usual tile. NEXA now reads a material that says it is not known as
+no material, so those parts get their usual material too. This is checked by test K5e and the chain, and pictured
+in the Studio without a model (`studio-pictures-20261002-final`); no live round was run after it.
+
+## 4. Checks and their state
+
+- **The chain** (`logs/build/friday-chain-20261002-121213.md`, on the final code): PASSED. Native 52 of 52 suites,
+  dependency contract 141 files with 0 violations, Studio automation 25 of 25 (P10_12: a typo names the part meant
+  and starts nothing). Within it:
+  - the person's corrections, `unit_relation_amendment`: 113 of 113, with 3 detection controls (T1 to T3: the typo;
+    R1, R2: taking a part away; W3: a window asked for on a floor; I1 to I6: every way of asking for a change of size,
+    quotation marks, "add an amount to a measure", a part named with a place);
+  - the questions, `unit_open_questions`: 17 of 17;
+  - the knowledge reader, `unit_knowledge`: 56 of 56 (K5e: a material that says it is not known is no material);
+  - no building word in the code that talks to the person, `unit_plain_words`: passed, with its self-test.
+- **The CLI conversation on the final code** (`docs/results/cycle-1/week-5/cli-conversation-20261002-073946`): 24 of
+  24 turns built on the six frozen answers, the world evaluator passing on every turn. The built worlds now carry a
+  tile roof and concrete slabs, where they had the material "uncertainties" 19 times before.
+- **The Studio on the final code, no model** (`docs/results/cycle-1/week-5/studio-pictures-20261002-final`): frozen
+  run 1 and the three sentences. Every step was built. The card shows no "(uncertainties)", the roof draws as tile,
+  and every reply ends "Built again: N pieces you can select and change."
+- **The world evaluator** found three defects on its first run on built homes, none caught by a unit test (run
+  `cli-conversation-20261002-030803`). All three are fixed and pinned by test W2:
+  - a part that makes every floor had no entity;
+  - rooms had no origin;
+  - a room's walls named a part called "layout".
+- **The pictures** found what no test did: windows drawn as pale glass on pale walls, and none on the front. The
+  glass is now blue-grey, and windows start at the front.
+
+## 4b. The owner's own run (08:17), and what it changed
+
+The owner ran the app, asked for the home (built at 08:26, 41 pieces), then typed **"make the roop flat"** (a typo
+for roof). What happened, from `logs/app/run-nexa-app-20261002-081710.log`:
+
+- NEXA rightly found no part called "roop", but then took the sentence for a request to make a new thing, ran the
+  model for 4.5 minutes on a "Roop" (Frame, Surface, Supports, Material) and asked three questions about their sizes.
+- The home stayed on screen, yet the card said "a coarse roop concept is ready" and the reply "What you see is a coarse
+  preview": both untrue.
+- The three questions were on a card the owner could not see: at the owner's window size and scale the steps card
+  filled the left column and the questions card had no room.
+- "make the walls bigger", typed while the model was busy, bypassed the understanding and scaled the pieces on screen.
+- The owner did not know what "coarse preview" meant. It was my word.
+
+Spelled correctly, **"make the roof flat"** already worked: the Roof's shape becomes flat, said by the person, and the
+home is rebuilt with a flat slab roof (28 pieces instead of 41). The run proving it, with no model:
+`third_party/ai_agent_debugging/pictures/live-verify/construction-20261002-084129/conversation-1.png`.
+
+What changed, all built and checked by the chain:
+
+1. **A sentence about a part this thing does not have is answered, never handed on.** "This home has no part called
+   'roop'. Did you mean the Roof? Say: make the Roof flat." The offered sentence is tried on a copy first and comes as
+   a one-click button. With nothing close, the parts are listed. A new thing starts only when the sentence asks for
+   one of its own ("make me a stool") and names no "the ...". Tests T1 to T3 and P10_12.
+2. **The conversation is one column at the left of the screen**, beside the home and never over it: the steps while
+   the model works, then what you said (right) and what NEXA answered (left), newest at the bottom, and the box you
+   type in at its foot. NEXA's questions are lines in it, each with its "Say: ..." button; one click sends. Nothing
+   NEXA says is shown anywhere else, so no screen size can hide it. What NEXA understood, part by part, is one click
+   away ("Show the parts", opening on the right) instead of always on screen.
+3. **"Coarse" is gone from every line a person reads.** "A rough first version", "a rough sketch", "sizes are guesses,
+   nothing is measured".
+4. **The reply after a refused build says what is on screen:** "a rough sketch of it" or "What is on screen is
+   unchanged."
+5. **While the model works,** a sentence is answered with "I am still working on your last sentence ... Wait for it to
+   finish, or say stop", and "stop" stops the run.
+
+**The owner's second run (10:16), on that build.** What worked, in the owner's own words typed into the app: "make
+the roop flat" was answered with the part meant and the sentence to say; "make the roof flat" rebuilt the home with a
+flat roof; "make the ground floor bigger" raised the ground floor by a fifth; the parts card showed concrete and glass,
+not "(uncertainties)"; the owner wrote "i like the ui this time". What did not work, from the log
+(`logs/app/run-nexa-app-20261002-101544.log`), and the fixes:
+
+6. **"remove the roop"** went past the understanding to the old world-level reader, which said 'nothing here is
+   called "roop"'. Taking a part away is now read by the understanding: a part that is not there gets the near miss
+   ("Did you mean the Roof?"); one that is gets "NEXA cannot take a part away yet. The Roof stays; you can change its
+   size or shape instead." Tests R1, R2.
+7. **"good nexa"** was answered 'I do not know the word "good" as something to do.' A kind word is now answered in
+   kind: "Thank you. Tell me what to change next, or click any part." (and "hello", "bye" likewise).
+8. **"add 2 window in first floor in back side of home"** put the windows through the First Floor, so the build was
+   refused with the raw reason and no question. An opening asked for on a floor now goes in the wall (the floor is
+   where, the wall is what it is in): the window already in the Walls gains two ("Added 2 windows in the Walls. There
+   are now 3 windows."), the home is built, and NEXA says "NEXA cannot yet place them exactly 'in back side of home'
+   or choose the floor, so they go where there is space in the Walls." When an opening is nonetheless in something
+   that is not a solid part, the question now says so and asks for the wall. Test W3.
+9. **Two layout faults at the owner's window size:** the box to type in sat at the top of the column before the first
+   line (the empty thread took no room), and the timeline ran under both the column and the view buttons. The thread
+   keeps its room, and the timeline fits the space between.
+
+**The owner's third run (11:11), and a reviewer's reading of it against this record.** Two live requests on the
+build above (`logs/app/run-nexa-app-20261002-110833.log`):
+
+- The first (8 m 18 s) was refused: after three repair rounds the model's answer still had a part it could not
+  place, NEXA left that one piece out, and an answer that lost information is never built (owner ruling 2026-09-10).
+  NEXA said "Part of the model's answer did not hold together, so NEXA left it out. Ask for the home again to get a new
+  answer." The sketch on screen was its 87 pieces. The reviewer is right that this is not the built home this record
+  describes; it is the other path, and it worked as designed. Whether it is the right design is decision D below.
+- The second (5 m 11 s) was built: 41 pieces, concrete and glass on the cards, the staircase "worked out by NEXA".
+  The reviewer notes the time was shorter than the "10 to 13 minutes" the card promised; today's live runs took 5 to
+  12 minutes, and the card now says so.
+- Then the owner typed, pasted in curly quotes, **"Make the ground-floor walls bigger."** and got *I do not know the
+  word "“make"*; and **Increase the height of the ground-floor walls by 0.5 m.** and got *I do not know the word
+  "increase"*. The reviewer's instruction, followed: not two more words in a list, but the one mechanism every way of
+  asking for a change of size goes through - a direction from the verb (increase, reduce, widen, add), the measure from
+  a noun ("the height of"), a comparative ("taller") or the verb itself, the part by name, the amount by "by"/"to" or
+  a bare size, in whatever order. Quotation marks are not words. "add 0.5 m to the height of the walls" is a change of
+  height, never a part added. "the ground-floor walls" are the Walls, and NEXA says that it cannot yet change them on
+  one floor only. With a part selected, "make this taller" is about that part. Tests I1 to I6. Checked in the built
+  world, not only in the words: after "increase the height of the ground floor by 0.5 m" the ground floor's pieces
+  stand 0.25 m lower and the first floor's 0.25 m higher than before (the home grows half each way about its centre),
+  so "Built again" is true even where the picture barely moves.
+- The reviewer's interface findings, all fixed: the conversation had only two lines of room because the steps stayed
+  open after the run (they now fold to their title, with "Steps" to open them); the parts card said "Built as 87
+  pieces" beside "not built yet" (it now says built only when the build was let through); "Not known:
+  material_behaviours" showed a field's name (now "how each material behaves"); tooltips stayed standing while the
+  camera was dragged and covered the home (none while a mouse button is down).
+
+Pictures of all of this, from the real app with no model, at the owner's screen size (1920x1080) and the harness
+default (1600x900): `docs/results/cycle-1/week-5/studio-pictures-20261002-conversation/` (hashed). `typo-step1` shows
+the typo answered with its button, `typo-step2` the flat roof after one click, `questions-step0` the two questions as
+lines with their buttons, `home-step3` the three corrections of the draft script in the conversation, and `home-front`
+the standing home. `owner-step1..4` are the owner's own sentences of the 10:16 run on the build that fixed items 6 to
+9: "remove the roop" answered with the part meant, "good nexa" answered in kind, the two windows in the Walls (51
+pieces), and the flat roof (38 pieces). The chain on that build: `logs/build/friday-chain-20261002-105149.md`.
+
+## 5. What is not achieved (explicit)
+
+1. **"Make it bigger" changes the understanding but not the picture.** Regenerating the affected geometry is N8,
+   as ruled.
+2. **Taking a part away.** "There are no windows" and "remove the chimney" do not change the understanding. They are
+   refused in one plain line, or handled by the world-level conversation as a picture change (N8).
+3. **Choosing a floor or a wall side for a window.** "In the walls on the first floor" puts the window wherever there
+   is space, and NEXA says so. A wall side ("the south wall") is not a part of the answer.
+4. **Adding a floor.** Refused in plain words. The number of floors comes from the request.
+5. **Doors and windows NEXA supplies are asked about, not counted.** The staircase is counted, because the owner ruled
+   that NEXA works it out. Whether supplied openings may count is the owner's decision (RAID X4). When the knowledge
+   pack lists a door, as it does for a house, the door is a sourced one and counts.
+6. **The model still writes "uncertainties" into material fields** (RAID I7). NEXA now reads that as "not known", so
+   the card no longer shows it and the parts get their usual material. The answer itself is unchanged, and correcting
+   the contract the model answers is the model lane's work.
+7. **Rooms are laid out as rectangles off a spine.** One added kitchen takes a whole band of the ground floor.
+8. **Speed.** The live model takes about 10 to 13 minutes per answer on this CPU (N10).
+9. **Open issues.** Backend log lines inside the NexaStudio DLL are lost (I4). The naming step showed no time once
+   (I5). The Monitor tool's bookkeeping file is on C: (deferred by the owner).
+10. **The conversation script is a draft.** It is not frozen until the owner approves it (C1-W1-QA). Every result here
+    is "on the draft script".
+11. **An answer that really lost information stays refused.** Sometimes the model, asked twice, still leaves a part
+    joined to nothing or a value that cannot be read. NEXA then keeps what holds together and says what it left out.
+    That answer is not built, and the card asks for the home again. A sentence from the person, even one that places
+    the part, does not lift this. It did not happen in the six live runs of 2 October.
+
+## 6. Decisions for the owner
+
+1. Approve, change or replace the conversation script; then it is frozen and hashed.
+2. X4: may NEXA count a door or window it supplies?
+3. Is N7 accepted?
+4. D: when the model's answer lost one piece that would not hold together (a relation to nothing, say) and everything
+   that remains passes every check, NEXA today refuses to build and asks for the home again (your ruling of
+   2026-09-10: an answer that lost data never reads as clean). Your 11:11 run hit this: eight minutes, then "ask
+   again". The alternative is to build what remains as a rough first version and say plainly what was left out, so
+   the person can correct it in the conversation instead of waiting for a second answer. Which do you want?
+
+(An opening placed nowhere when there is exactly one wall part is now placed by NEXA itself, following the owner's own
+example "put a door in the wall" is obvious; it is no longer a pending decision.)

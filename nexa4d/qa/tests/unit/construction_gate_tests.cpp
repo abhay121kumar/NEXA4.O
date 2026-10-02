@@ -104,13 +104,21 @@ int main(int argc, char** argv) {
             && anyContains(o.plan.limitations, "incomplete: door"));
     UnderstandingResult r; r.ok = true; r.validated = u; NexaApplication::recordSelection(r, o);
     const std::string line = NexaApplication::statusLine(r);
-    h.check("G2_the_status_line_is_the_honest_concept_wording", line.rfind("A coarse small two-storey family home concept is ready. Structure and geometry remain incomplete", 0) == 0 && line.find("door") != std::string::npos, line);
+    h.check("G2_the_status_line_is_the_honest_concept_wording", line.rfind("NEXA understood the small two-storey family home but could not build it yet", 0) == 0 && line.find("door") != std::string::npos, line);
     (void)assumedDoor; }
 
   // ---- each requirement is judged on relations, not names alone
+  // Owner ruling 2026-10-02: with exactly two floors a staircase joins those two - NEXA's own reasoning (derived), never
+  // a question. With three, which two it joins is a real question, and the requirement still fails on the relations.
   { PhysicalGraph g = complete(); g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [](const PhysicalRelation& r) { return r.type == RelationType::Connects; }), g.relationships.end());
     const auto o = service.plan(v.validate(g, true, asked));
-    h.check("G3_a_staircase_that_connects_nothing_fails_the_staircase_requirement", !o.gate.passed && anyContains(o.gate.missing, "staircase")); }
+    int derived = 0; for (const auto& r : o.system.relations) if (r.type == "connects" && r.from == "staircase" && r.provenance == "derived") ++derived;
+    h.check("G3_with_two_floors_a_staircase_that_connects_nothing_is_joined_to_both_by_nexa", anyContains(o.gate.present, "staircase") && derived == 2, std::to_string(derived)); }
+  { PhysicalGraph g = complete(); g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [](const PhysicalRelation& r) { return r.type == RelationType::Connects; }), g.relationships.end());
+    PhysicalPart second; second.id = "second_floor"; second.name = "second floor"; second.system = "structure"; second.role = PartRole::Level; second.parent = "walls"; g.parts.push_back(second);
+    g.relationships.push_back({"second_floor", "first_floor", "", RelationType::Above, Axis::Z}); g.relationships.push_back({"walls", "second_floor", "", RelationType::Supports, Axis::None});
+    const auto o = service.plan(v.validate(g, true, asked));
+    h.check("G3_with_three_floors_a_staircase_that_connects_nothing_fails_the_staircase_requirement", !o.gate.passed && anyContains(o.gate.missing, "staircase"), o.gate.toJson().dump()); }
   { PhysicalGraph g = complete(); g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [](const PhysicalRelation& r) { return r.type == RelationType::Supports && r.to == "walls"; }), g.relationships.end());
     const auto o = service.plan(v.validate(g, true, asked));
     h.check("G3_a_broken_support_chain_fails_the_load_path_requirement", !o.gate.passed && anyContains(o.gate.missing, "support path")); }

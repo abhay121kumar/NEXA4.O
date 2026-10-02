@@ -288,6 +288,10 @@ class WorldPlanningService {
                                  const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
                                  const std::vector<std::string>& request_words,
                                  CompletionReport& report, int revision = 1) const {
+    // NEXA's own reasoning first, on the UNDERSTANDING (2026-10-02): an understanding saved before a rule existed (the
+    // rooms NEXA once misread as floors, a floor order the names settle) is brought up to the rules before it is judged,
+    // because admission re-checks the understanding itself. The same reasoning runs again after completion below.
+    reasonInto(understanding);
     PlanOutcome first = plan(understanding, revision);
     auto provider = registry_->construction(first.construction.provider_id);
     if (!provider) return first;
@@ -327,6 +331,11 @@ class WorldPlanningService {
       report.placed += slotReport.placed;
     }
     if (report.outcomes.empty()) return first;
+    // NEXA's own reasoning over what completion added (owner ruling 2026-10-02): the staircase it worked out joins the
+    // two floors, a floor order the names settle is corrected. Written into the UNDERSTANDING with provenance derived,
+    // because admission re-checks the understanding itself and must see what the plan sees. A degraded answer stays
+    // marked degraded: revalidating must never wash that out.
+    reasonInto(understanding);
     PlanOutcome second = plan(understanding, revision);
     second.completion = report.toJson();
     for (const auto& line : report.lines()) second.plan.assumptions.push_back(line);
@@ -415,6 +424,16 @@ class WorldPlanningService {
    * levels have been added the counts, references and hierarchy are different facts and must be established afresh
    * rather than inherited. Admission checks this too, but the plan must not be built from a stale assessment first.
    */
+  /** NEXA's derivations applied to the understanding itself; revalidated when anything changed, a degraded mark kept. */
+  static void reasonInto(nexa::knowledge::ValidatedPhysicalGraph& understanding) {
+    if (deriveFromRoles(understanding.graph) == 0) return;
+    const bool degraded = understanding.assessment.degraded;
+    const auto original = understanding.original_diagnostics;
+    const auto removed = understanding.removed_information;
+    understanding = revalidate(understanding);
+    if (degraded) understanding.markDegraded(original, removed);
+  }
+
   static nexa::knowledge::ValidatedPhysicalGraph revalidate(const nexa::knowledge::ValidatedPhysicalGraph& u) {
     auto expected = anchorFor(u.graph.source_prompt).expectations();
     return nexa::knowledge::Validator().validate(u.graph, true, expected);

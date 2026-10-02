@@ -70,12 +70,112 @@ inline std::optional<double> storeyOrdinal(const std::string& name) {
   return std::nullopt;
 }
 
-/** "ground floor", "first floor", "2nd storey", "level 3": a storey by its name. */
+/**
+ * What kind of part an ordinary word names, as a role name the knowledge layer reads ("opening", "circulation",
+ * "space", "level", "structural_element"), or "" when the word says nothing about it. Used when a PERSON adds or
+ * describes a part in a sentence ("add a door in the walls", "the ground floor rooms are rooms"), so NEXA knows a door
+ * is an opening without being told (owner ruling 2026-10-02: NEXA has knowledge about what the terms mean).
+ */
+inline std::string roleOfWord(const std::string& raw) {
+  std::string w; for (unsigned char c : raw) w += static_cast<char>(std::tolower(c));
+  auto any = [&](std::initializer_list<const char*> list) { for (const char* x : list) if (w == x) return true; return false; };
+  if (any({"door", "doors", "window", "windows", "opening", "openings", "hatch", "hatches", "skylight", "skylights", "vent", "vents", "doorway", "doorways"})) return "opening";
+  if (any({"stair", "stairs", "staircase", "staircases", "stairway", "stairways", "ramp", "ramps", "ladder", "ladders", "lift", "lifts", "elevator", "elevators"})) return "circulation";
+  if (any({"floor", "floors", "storey", "storeys", "story", "stories", "level", "levels"})) return "level";
+  if (any({"room", "rooms", "space", "spaces", "kitchen", "kitchens", "hall", "halls", "hallway", "hallways"})) return "space";
+  if (w.size() > 4 && (w.compare(w.size() - 4, 4, "room") == 0)) return "space";            // bedroom, bathroom, storeroom
+  if (w.size() > 5 && (w.compare(w.size() - 5, 5, "rooms") == 0)) return "space";
+  if (any({"wall", "walls", "roof", "roofs", "foundation", "foundations", "column", "columns", "beam", "beams", "slab", "slabs", "chimney", "chimneys"})) return "structural_element";
+  return "";
+}
+
+/**
+ * The words a person uses for what a part is, by role name (owner ruling 2026-10-02: NEXA speaks plainly, never "role",
+ * "level" or "circulation"): "level" -> "a floor" / "floors". Construction vocabulary, kept here so that the code that
+ * talks to a person (amendments, questions) names no building part of its own.
+ */
+inline std::string plainRoleWords(const std::string& role, bool many) {
+  if (role == "level") return many ? "floors" : "a floor";
+  if (role == "space") return many ? "rooms" : "a room";
+  if (role == "opening") return many ? "openings, like doors or windows" : "an opening, like a door or a window";
+  if (role == "circulation") return many ? "ways between floors, like stairs" : "a way between floors, like a staircase";
+  if (role == "structural_element") return many ? "solid parts" : "a solid part";
+  if (role == "surface") return many ? "coverings, like flooring or siding" : "a covering, like flooring or siding";
+  if (role == "equipment") return many ? "equipment" : "a piece of equipment";
+  if (role == "mechanism") return many ? "moving parts" : "a moving part";
+  if (role == "anatomical_structure") return many ? "parts of a body" : "a part of a body";
+  return many ? "parts NEXA has no word for" : "something NEXA has no word for";
+}
+/** The bare noun for what a part is: "level" -> "floor" / "floors"; "part" / "parts" where there is no better one. */
+inline std::string plainRoleNoun(const std::string& role, bool many) {
+  if (role == "level") return many ? "floors" : "floor";
+  if (role == "space") return many ? "rooms" : "room";
+  if (role == "opening") return many ? "openings" : "opening";
+  return many ? "parts" : "part";
+}
+/** A short label for what a part is, for a list a person reads ("Staircase [way between floors]"); empty when there is
+ *  no word for it. The role ids themselves ("circulation", "structural_element") are never shown to a person. */
+inline std::string plainRoleLabel(const std::string& role) {
+  if (role == "level") return "floor";
+  if (role == "space") return "room";
+  if (role == "opening") return "opening";
+  if (role == "circulation") return "way between floors";
+  if (role == "structural_element") return "solid part";
+  if (role == "surface") return "covering";
+  if (role == "equipment") return "equipment";
+  if (role == "mechanism") return "moving part";
+  if (role == "anatomical_structure") return "body part";
+  return {};
+}
+/** A name that means the floors themselves, whatever else an answer calls "Floors": "the floors", "both storeys". */
+inline bool meansTheLevels(const std::string& phrase);
+/** A name for walls: "Walls", "Exterior Walls". */
+inline bool namesWalls(const std::string& name) { return hasWord(name, {"wall", "walls"}); }
+/** A name for what covers the top of a building: "Roof", "Pitched Roof". */
+inline bool namesTheTopCovering(const std::string& name) { return hasWord(name, {"roof", "roofs"}); }
+/** A name for what a building stands on: "Foundation", "Concrete Footings", "Plinth". */
+inline bool namesTheGround(const std::string& name) { return hasWord(name, {"foundation", "foundations", "footing", "footings", "plinth"}); }
+
+/** The head word of a name: its last word that is not a number ("ground floor rooms" -> "rooms", "level 3" -> "level"). */
+inline std::string headWord(const std::string& name) {
+  const auto words = wordsOf(name);
+  for (auto it = words.rbegin(); it != words.rend(); ++it) {
+    std::string digits; for (char c : *it) { if (std::isdigit(static_cast<unsigned char>(c))) digits += c; else break; }
+    const std::string rest = it->substr(digits.size());
+    const bool numberOnly = !digits.empty() && (rest.empty() || rest == "st" || rest == "nd" || rest == "rd" || rest == "th");
+    if (!numberOnly) return *it;
+  }
+  return {};
+}
+
+/**
+ * "ground floor", "first floor", "2nd storey", "level 3": a storey by its name. The HEAD word must be a storey word:
+ * "Ground Floor Rooms" names rooms on the ground floor, not a floor. Until 2026-10-02 any storey word anywhere in the
+ * name counted, and NEXA turned the model's correct "space" for "Ground Floor Rooms" into a fourth storey.
+ */
 inline bool isStoreyName(const std::string& name) {
   if (!storeyOrdinal(name)) return false;
-  for (const auto& w : wordsOf(name))
-    if (w == "floor" || w == "floors" || w == "storey" || w == "storeys" || w == "story" || w == "stories" || w == "level" || w == "levels") return true;
-  return false;
+  const std::string w = headWord(name);
+  return w == "floor" || w == "floors" || w == "storey" || w == "storeys" || w == "story" || w == "stories" || w == "level" || w == "levels";
 }
+
+inline bool meansTheLevels(const std::string& phrase) {
+  const std::string w = headWord(phrase);
+  return w == "floors" || w == "storeys" || w == "stories" || w == "levels";
+}
+
+/**
+ * A name made only of floor-structure words, with no number and nothing else - "Floors", "Floor Slabs", "Floor
+ * Structure" - names what the floors are made of, not a storey (2026-10-02: a live answer gave its "Floors" the role
+ * level beside the Ground Floor and the First Floor the request named). "Mezzanine Floor" or "Floor 3" is not one.
+ */
+inline bool namesTheFloorStructure(const std::string& name) {
+  const auto words = wordsOf(name);
+  if (words.empty()) return false;
+  for (const auto& w : words) if (w != "floor" && w != "floors" && w != "slab" && w != "slabs" && w != "structure" && w != "structures") return false;
+  return true;
+}
+/** The one word a person can say for that structure; roleOfWord reads it back as a solid part. */
+inline std::string floorStructureWord(bool many) { return many ? "slabs" : "slab"; }
 
 }  // namespace nexa::planning::vocabulary

@@ -3,6 +3,7 @@
 #include "NexaComposition.h"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/understanding_amendment.hpp"
+#include "nexa/application/open_questions.hpp"
 #if PLATFORM_WINDOWS
 #include "Windows/AllowWindowsPlatformTypes.h"
 #include <TlHelp32.h>
@@ -474,6 +475,38 @@ static bool LooksLikeARequestToMake(const FString& Words)
 	return false;
 }
 
+/** "good nexa", "thanks", "hello": not an instruction, and not something to refuse (2026-10-02: the owner's "good nexa"
+ *  was answered 'I do not know the word "good" as something to do'). Every word must be one of these. */
+static bool IsPleasantry(const FString& Words, bool& bGreeting, bool& bFarewell)
+{
+	static const TSet<FString> Kind = { TEXT("hello"), TEXT("hi"), TEXT("hey"), TEXT("thanks"), TEXT("thank"), TEXT("you"), TEXT("good"), TEXT("nice"), TEXT("great"),
+	                                    TEXT("well"), TEXT("done"), TEXT("job"), TEXT("work"), TEXT("perfect"), TEXT("ok"), TEXT("okay"), TEXT("cool"), TEXT("awesome"),
+	                                    TEXT("love"), TEXT("like"), TEXT("it"), TEXT("this"), TEXT("that"), TEXT("nexa"), TEXT("wow"), TEXT("super"), TEXT("fine"),
+	                                    TEXT("excellent"), TEXT("amazing"), TEXT("brilliant"), TEXT("lovely"), TEXT("beautiful"), TEXT("impressive"), TEXT("correct"),
+	                                    TEXT("right"), TEXT("exactly"), TEXT("very"), TEXT("so"), TEXT("really"), TEXT("much"), TEXT("a"), TEXT("lot"), TEXT("please"),
+	                                    TEXT("bye"), TEXT("goodbye"), TEXT("i") };
+	TArray<FString> Parts;
+	Words.ToLower().Replace(TEXT("!"), TEXT(" ")).Replace(TEXT("."), TEXT(" ")).Replace(TEXT(","), TEXT(" ")).ParseIntoArrayWS(Parts);
+	if (Parts.Num() == 0 || Parts.Num() > 7) return false;
+	bGreeting = false; bFarewell = false;
+	for (const FString& P : Parts)
+	{
+		if (!Kind.Contains(P)) return false;
+		if (P == TEXT("hello") || P == TEXT("hi") || P == TEXT("hey")) bGreeting = true;
+		if (P == TEXT("bye") || P == TEXT("goodbye")) bFarewell = true;
+	}
+	return true;
+}
+
+/** "make me a stool", "create a car", "build another one": a request for a thing of its own, not a sentence about the
+ *  thing on screen ("make the roof flat"). An indefinite object and no "the". */
+static bool AsksForAnotherThing(const FString& Words)
+{
+	const FString Padded = TEXT(" ") + Words.TrimStartAndEnd().ToLower().Replace(TEXT(","), TEXT(" ")) + TEXT(" ");
+	if (Padded.Contains(TEXT(" the "))) return false;
+	return Padded.Contains(TEXT(" a ")) || Padded.Contains(TEXT(" an ")) || Padded.Contains(TEXT(" another ")) || Padded.Contains(TEXT(" new "));
+}
+
 bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutReply)
 {
 	// Everything that interprets or plans is owned by the composition root; this function only asks it.
@@ -493,7 +526,18 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 	// the sentence's own first word decides: people ask for things with "make", "create", "build", "show me".
 	if (!Planned.ok)
 	{
-		if (LooksLikeARequestToMake(Words)) return BeginUnderstanding(Words, OutReply);
+		// With a thing already understood on screen, only a request for ANOTHER thing ("make me a stool", "create a
+		// car") starts the model again. A sentence about "the ..." is about this thing; when nothing could read it, the
+		// honest answer says so and what can be said (2026-10-02: "make the roop flat" ran the model for four minutes
+		// on a thing called "Roop").
+		if (LooksLikeARequestToMake(Words) && (!HasUnderstanding() || AsksForAnotherThing(Words))) return BeginUnderstanding(Words, OutReply);
+		if (HasUnderstanding())
+		{
+			const auto& G = Understanding->validated.graph;
+			OutReply = TEXT("I did not understand that. You can add a part, say where a part is, what it is, or how big it is.");
+			if (!G.parts.empty()) OutReply += FString::Printf(TEXT(" For example: make the %s 2 m long."), UTF8_TO_TCHAR(G.parts.front().name.c_str()));
+			return false;
+		}
 		OutReply = UTF8_TO_TCHAR(Planned.detail.c_str()); OutReply += TEXT(".");
 		return false;
 	}
@@ -519,9 +563,56 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 
 bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 {
-	const FString Trimmed = Words.TrimStartAndEnd();
+	FString Trimmed = Words.TrimStartAndEnd();
+	// quotation marks around a sentence are not part of it (2026-10-02: a sentence pasted in curly quotes was refused)
+	auto IsQuote = [](TCHAR C) { return C == TEXT('"') || C == TEXT('\'') || C == 0x201C || C == 0x201D || C == 0x2018 || C == 0x2019; };
+	while (Trimmed.Len() > 0 && IsQuote(Trimmed[0])) Trimmed.RemoveAt(0);
+	while (Trimmed.Len() > 0 && IsQuote(Trimmed[Trimmed.Len() - 1])) Trimmed.RemoveAt(Trimmed.Len() - 1);
+	Trimmed.TrimStartAndEndInline();
 	if (Trimmed.IsEmpty()) { OutReply = TEXT("Say what you would like made or changed."); return false; }
 	if (Trimmed.StartsWith(TEXT("{"))) return ApplyInstruction(Trimmed, OutReply);
+	LastSuggestion.Empty();
+	// While the model is still working, a sentence is not read as a change (2026-10-02: "make the walls bigger", typed
+	// during a run, went past the understanding and scaled the pieces on screen). It is answered plainly, and "stop"
+	// stops the run.
+	if (IsUnderstanding())
+	{
+		if (Trimmed.Equals(TEXT("stop"), ESearchCase::IgnoreCase) || Trimmed.Equals(TEXT("stop."), ESearchCase::IgnoreCase))
+		{
+			CancelUnderstanding(TEXT("the person said stop"));
+			OutReply = TEXT("Stopping. Nothing half-made reaches the world; what was understood so far stays on the card.");
+			return true;
+		}
+		OutReply = FString::Printf(TEXT("I am still working on your last sentence, \"%s\". Wait for it to finish, or say stop."), *UnderstandingPrompt);
+		return false;
+	}
+	// a kind word is answered in kind, not refused
+	bool bGreeting = false, bFarewell = false;
+	if (IsPleasantry(Trimmed, bGreeting, bFarewell))
+	{
+		OutReply = bFarewell ? TEXT("Bye for now. Your work stays as it is.")
+		         : bGreeting ? TEXT("Hello. Say what to make or change.")
+		                     : TEXT("Thank you. Tell me what to change next, or click any part.");
+		return true;
+	}
+	// "make this taller", "make it flat" with a part selected are about that part (owner's review, 2026-10-02): its
+	// name takes the place of the pointing word, and the sentence is read as if it had been said that way
+	if (SelectedId != 0 && Understanding.IsValid() && Understanding->ok)
+	{
+		const nexa::intent::ModificationIntent M = nexa::intent::ModificationInterpreter::read(std::string(TCHAR_TO_UTF8(*Trimmed)));
+		const FString Part = UnderstoodPartOf(SelectedId);
+		if (M.understood && M.target_is_whole && !Part.IsEmpty() && (M.verb == "resize" || M.verb == "reshape" || M.verb == "material" || M.verb == "colour"))
+		{
+			TArray<FString> Parts; Trimmed.ParseIntoArrayWS(Parts);
+			for (int32 n = 1; n < Parts.Num(); ++n)
+			{
+				const FString W = Parts[n].ToLower();
+				if (W == TEXT("it") || W == TEXT("this") || W == TEXT("that")) { Parts[n] = TEXT("the ") + Part; break; }
+			}
+			const FString Said = FString::Join(Parts, TEXT(" "));
+			if (Said != Trimmed) { NEXA_UE_LOG(Display, TEXT("NexaSay: \"%s\" is about the selected %s: read as \"%s\""), *Trimmed, *Part, *Said); Trimmed = Said; }
+		}
+	}
 	// Owner ruling 2026-09-27: a sentence about a part NEXA understood changes the UNDERSTANDING - a size or a shape,
 	// stated by the person, with provenance - and the thing is planned and built again from it. Only a sentence that
 	// is not about the understanding (a colour, a view, a part of a template world) goes to the world-level conversation.
@@ -540,10 +631,17 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 			// preview on screen and says why, as every refusal does
 			bWorldIsPreview = true;
 			BuildFromUnderstanding(true);
+			const int32 RevisionBeforeFinal = BuildRevision;
 			BuildFromUnderstanding(false);
 			FString Reply;
 			for (const auto& L : A.explanation) { Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(" "); }
-			if (!LastRefusal.IsEmpty()) Reply += TEXT("Still a coarse concept, not built; the card lists what is open.");
+			// the person hears what happened to the thing, not only to what NEXA knows (2026-10-02, C1-W5-QA): built again,
+			// with its pieces, or not built and where the open questions are
+			if (!LastRefusal.IsEmpty())
+				Reply += Questions.Num() == 1 ? TEXT("Still not built; one question is still open.")
+				       : Questions.Num() > 1 ? FString::Printf(TEXT("Still not built; %d questions are still open."), Questions.Num())
+				       : TEXT("Still not built; the reason stands.");
+			else if (BuildRevision != RevisionBeforeFinal && LastBuildEntities > 0) Reply += FString::Printf(TEXT("Built again: %d pieces you can select and change."), LastBuildEntities);
 			OutReply = Reply;
 			History.record(TCHAR_TO_UTF8(*Trimmed), A.explanation, Kernel ? Kernel->generation() : 0, true);
 			const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
@@ -556,9 +654,12 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		// A sentence that states a relation is always about the understanding: its refusal (which part, which one of
 		// several) is the answer. It must never fall through to the world-level conversation, which on 2026-10-01 replied
 		// 'I do not know the word "the" as something to do' to "the staircase connects the ground floor and the first floor".
-		if (A.understood && (!A.relation.empty() || (A.problem.find("nothing in the understanding is called") == std::string::npos
+		// The same holds for a sentence that adds or counts something, or says where a part is or what it is ("add four
+		// windows in the walls", "the door is in the walls"): reply_is_final.
+		if (A.understood && (A.reply_is_final || !A.relation.empty() || (A.problem.find("nothing in the understanding is called") == std::string::npos
 		    && A.problem.find("changes how the thing is shown") == std::string::npos)))
 		{
+			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());   // "make the Roof flat" for "make the roop flat"; the panel offers it as a button
 			OutReply = UTF8_TO_TCHAR(A.problem.c_str());
 			History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
 			return false;
@@ -1067,6 +1168,13 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 		LastRefusal = UTF8_TO_TCHAR(Admission.message().c_str());
 		LastBuildEntities = 0; LastBuildAssumptions.Empty(); LastBuildLimitations.Empty();
 		NEXA_UE_LOG(Display, TEXT("NexaRefused: %s"), *LastRefusal);
+		// what NEXA asks instead of the refusal text, recomputed from this very refusal (OPEN-QUESTIONS-INTERFACE-v2)
+		Questions.Reset();
+		for (const auto& Q : nexa::application::openQuestions(Understanding->validated, Outcome, Admission))
+		{
+			Questions.Add({UTF8_TO_TCHAR(Q.ask.c_str()), UTF8_TO_TCHAR(Q.example.c_str()), Q.answerable_now});
+			NEXA_UE_LOG(Display, TEXT("NexaQuestion: %s%s"), UTF8_TO_TCHAR(Q.ask.c_str()), Q.example.empty() ? TEXT("") : *(FString(TEXT(" | example: ")) + UTF8_TO_TCHAR(Q.example.c_str())));
+		}
 		NEXA_UE_LOG(Display, TEXT("NexaRefused:   selection=%s reason=%s"),
 			UTF8_TO_TCHAR(nexa::planning::ProviderSelection::name(Outcome.construction.kind)), UTF8_TO_TCHAR(Outcome.construction.reason.c_str()));
 		if (bWorldIsPreview) NEXA_UE_LOG(Display, TEXT("NexaRefused:   the coarse preview stays on screen as a concept; it is not built"));
@@ -1074,6 +1182,7 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 		}
 	}
 	LastRefusal.Empty();
+	if (!bPreview) Questions.Reset();   // admitted: nothing is open, and the card shows no question
 	// the final build, written out in full so a run can be judged from the log alone: what the gate found, what
 	// grounded completion filled or assumed, and what is still missing
 	if (!bPreview)
@@ -1106,8 +1215,8 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 	C->Plan = Outcome.plan;
 	C->Sink.Kernel = Kernel;
 	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
-	FString Reply = bPreview ? TEXT("A coarse preview of what is understood so far - not built. The model is still working; this is redrawn as each pass lands. ")
-	                         : TEXT("A coarse arrangement of what was understood, nothing measured. ");
+	FString Reply = bPreview ? TEXT("A rough sketch of what NEXA has understood so far, not built yet. The model is still working; the sketch is redrawn as each step lands. ")
+	                         : TEXT("A rough first version of what was understood; nothing is measured. ");
 	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
 	C->Explanation = Reply;
 	Creation = C;
@@ -1176,17 +1285,27 @@ void UNexaProjectionSubsystem::LogRuntimeDiagnostics(float DeltaTime)
 FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return FString();
-	// nothing was built: the reply says so in one line; the card carries every reason (the same words, in full)
+	// nothing was built: the reply asks NEXA's question in plain words (owner ruling 2026-10-02); the card lists them all.
+	// Until then this said "Construction is incomplete: N things still open" and offered one fixed staircase sentence,
+	// whatever was actually open.
 	if (!LastRefusal.IsEmpty())
 	{
-		int32 Reasons = 0; for (int32 At = 0; (At = LastRefusal.Find(TEXT(". "), ESearchCase::CaseSensitive, ESearchDir::FromStart, At)) != INDEX_NONE; ++At) ++Reasons;
-		return FString::Printf(TEXT("Construction is incomplete: %d thing%s still open; the card on the left lists them. What you see is a coarse preview of what is understood, not a built home. Say what settles an open item, for example: the staircase connects the ground floor and the first floor."),
-			FMath::Max(1, Reasons - 1), Reasons - 1 == 1 ? TEXT("") : TEXT("s"));
+		// what is on screen: a rough sketch of this very thing, or an earlier thing left exactly as it was (2026-10-02:
+		// the owner's built home was called "a coarse preview" while a refused new request left it untouched)
+		const FString OnScreen = bWorldIsPreview ? TEXT(" What you see is a rough sketch of it.")
+		                       : (Kernel && !Kernel->view().entities().empty() ? TEXT(" What is on screen is unchanged.") : FString());
+		if (Questions.Num() == 1) return TEXT("Not built yet. NEXA has a question for you:") + OnScreen;
+		if (Questions.Num() > 1) return FString::Printf(TEXT("Not built yet. NEXA has %d questions for you:"), Questions.Num()) + OnScreen;
+		return TEXT("Not built yet. NEXA could not put why into one question; here is the reason as it stands:") + OnScreen;
 	}
 	const FString Thing = UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str());
-	// N7: "built" only when the construction gate passed; otherwise the coarse-concept wording, with what is missing
-	FString Line = UTF8_TO_TCHAR(nexa::application::NexaApplication::statusLine(*Understanding).c_str());
-	Line += FString::Printf(TEXT(" %d parts, %d pieces you can select and change, coarse and unmeasured."), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
+	// N7: "built" only when the construction gate passed; otherwise the coarse-concept wording, with what is missing.
+	// The person is told the same honest facts as the backend's status line (coarse, unmeasured, not simulated, not
+	// checked by an engineer) in plain words - never "GEOMETRY_GENERATED" or "construction gate" (owner ruling 2026-10-02).
+	FString Line = Understanding->construction_gate.passed && LastBuildEntities > 0
+		? TEXT("Your ") + Thing + TEXT(" is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer.")
+		: FString(UTF8_TO_TCHAR(nexa::application::NexaApplication::statusLine(*Understanding).c_str()));
+	Line += FString::Printf(TEXT(" %d parts, %d pieces you can select and change."), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
 	TArray<FString> Assumed;
 	for (const FString& A : LastBuildAssumptions)
 	{
@@ -1196,7 +1315,7 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 	}
 	// short, so it does not cover the thing it announces; the card carries the detail
 	if (Assumed.Num() > 0 || LastBuildLimitations.Num() > 0)
-		Line += FString::Printf(TEXT(" %d thing%s assumed or read from names, %d not done; the card lists them."), Assumed.Num(), Assumed.Num() == 1 ? TEXT("") : TEXT("s"), LastBuildLimitations.Num());
+		Line += FString::Printf(TEXT(" %d thing%s assumed or read from names, %d not done."), Assumed.Num(), Assumed.Num() == 1 ? TEXT("") : TEXT("s"), LastBuildLimitations.Num());
 	Line += FString::Printf(TEXT(" %.0f s. Click any part, or tell me what to change."), LastBuildSeconds);
 	return Line;
 }

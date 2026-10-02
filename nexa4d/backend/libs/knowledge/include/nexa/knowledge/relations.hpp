@@ -108,6 +108,13 @@ inline const std::vector<RelationAlias>& relationAliases() {
     // support: the supporter comes first in the stored form
     {"supports", RelationType::Supports, false}, {"carries", RelationType::Supports, false}, {"holds_up", RelationType::Supports, false},
     {"bears", RelationType::Supports, false},
+    // the same verbs said of several things ("the walls support the first floor", 2026-10-02): a person's plural is
+    // as unambiguous as the singular, and was refused as "no relation word" before
+    {"support", RelationType::Supports, false}, {"carry", RelationType::Supports, false}, {"hold_up", RelationType::Supports, false},
+    {"rest_on", RelationType::Supports, true}, {"sit_on", RelationType::Supports, true}, {"stand_on", RelationType::Supports, true},
+    {"contain", RelationType::Contains, false}, {"enclose", RelationType::Contains, false},
+    {"connect", RelationType::Connects, false}, {"join", RelationType::Connects, false},
+    {"open_through", RelationType::OpensThrough, false}, {"pass_through", RelationType::OpensThrough, false},
     {"supported_by", RelationType::Supports, true}, {"rests_on", RelationType::Supports, true}, {"sits_on", RelationType::Supports, true},
     {"stands_on", RelationType::Supports, true}, {"carried_by", RelationType::Supports, true}, {"bears_on", RelationType::Supports, true},
     // hosting: the opening comes first in the stored form

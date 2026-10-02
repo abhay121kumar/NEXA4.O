@@ -13,6 +13,7 @@
 #include "NexaRenderModel.h"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/understanding_amendment.hpp"
+#include "nexa/planning/vocabulary.hpp"
 #include "Styling/CoreStyle.h"
 #include "Styling/SlateTypes.h"
 #include "Widgets/Input/SButton.h"
@@ -236,20 +237,16 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top)
 		[ BuildTopBar() ]
 
-		// The left column: what NEXA is doing (the steps, while the model works) ABOVE what it has worked out so far
-		// (the concept card, filling in as passes land). One column, stacked, so neither card can ever hide the other.
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
-		[
-			// the steps card at its own height, the concept card in whatever is left, its lists scrolling inside it;
-			// no outer scrolling, so the column can never be pushed out of view
-			SNew(SVerticalBox)
-			// at most 440 px for the steps (they scroll inside if the window is short), so the concept card below always
-			// keeps room for its title and rows instead of being clipped to a sliver (owner's screenshot, 2026-09-27)
-			+ SVerticalBox::Slot().AutoHeight().MaxHeight(440.f).Padding(0, 0, 0, 10)
-			[ SNew(SBox).WidthOverride(340).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ SNew(SScrollBox) + SScrollBox::Slot() [ BuildCreationCard() ] ] ]
-			+ SVerticalBox::Slot().FillHeight(1.f)
-			[ SNew(SBox).WidthOverride(340).Clipping(EWidgetClipping::ClipToBounds).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
-		]
+		// The left column (owner ruling 2026-10-02, the Claude terminal as the measure): one column beside the thing,
+		// where what you say and what NEXA answers are read together, with the box you type in at its foot, and the
+		// steps above it while the model works. The thing stays in the middle of the screen, uncovered.
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 36)
+		[ BuildConversation() ]
+
+		// What NEXA understood, part by part, on the right when asked for (the same side as a selected part's card,
+		// which takes its place while a part is selected)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Fill).Padding(0, 78, 104, 100)
+		[ SNew(SBox).WidthOverride(360).Clipping(EWidgetClipping::ClipToBounds).Visibility(this, &SNexaStudioPanel::ConceptVisibility) [ BuildConceptCard() ] ]
 
 		// the parts of the thing, opened from the object card and closed again
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(26, 78, 0, 182)
@@ -275,30 +272,15 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 84, 16, 0)
 		[ BuildToolRail() ]
 
-		// the answer to the last thing said
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 162)
-		[
-			// What NEXA said back. It is a remark, not an alert: narrow, quiet, and it goes away when clicked or
-			// when the next thing is said. A wide bar of text across the middle of the world is not a conversation.
-			SNew(SBox).MinDesiredWidth(440.f).MaxDesiredWidth(620.f).Visibility(this, &SNexaStudioPanel::ReplyVisibility)   // a reply is a line of text, never a narrow column
-			[
-				SNew(SButton).ButtonStyle(Button(GlassDeep, Raised, 12.f, Edge, 1.f)).ContentPadding(FMargin(16, 9))
-					.ToolTipText(FText::FromString(TEXT("Dismiss.")))
-					.OnClicked_Lambda([this]() { Reply.Empty(); return FReply::Handled(); })
-				[
-					SNew(STextBlock).Text(this, &SNexaStudioPanel::ReplyLabel).Font(Font(11))
-						.ColorAndOpacity(this, &SNexaStudioPanel::ReplyColour).AutoWrapText(true)
-						.LineHeightPercentage(1.28f)
-				]
-			]
-		]
-
-		// the one box you talk to
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 88)
-		[ BuildCommandBar() ]
-
-		// time
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(26, 0, 0, 36)
+		// time, in the room between the conversation and the view buttons (centred there, never under either; at the
+		// owner's window size a centred timeline ran under both, 2026-10-02)
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
+			.Padding(TAttribute<FMargin>::CreateLambda([this]()
+			{
+				const float Room = GetCachedGeometry().GetLocalSize().X - 476.f - 600.f;
+				const float Total = 168.f + TimelineSliderWidth();
+				return FMargin(476.f + FMath::Max(0.f, (Room - Total) * 0.5f), 0, 0, 36);
+			}))
 		[ BuildTimeline() ]
 
 		// how the world is being looked at
@@ -338,7 +320,7 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		const bool U = Subsystem->IsUnderstanding();
 		// the stopwatch: when a run starts, when each step starts, and when the model last said anything
 		NowSeconds = InCurrentTime;
-		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime;
+		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime; bStepsOpen = false;
 			LastPassStep = -1; StructuringPassesSeen = 0; LastStructuringNote.Empty();   // a second request in the same session starts its steps afresh
 			NEXA_UE_LOG(Display, TEXT("NexaSteps: a run started; the step stopwatch is reset")); }
 		if (U)
@@ -368,9 +350,23 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 			bStepsDone = true;
 			Reply = Subsystem->BuildAcknowledgement();
 			bReplyIsARefusal = !Subsystem->RefusalText().IsEmpty();
+			Acknowledge();
+		}
+		// a build the person did not type for (an understanding loaded, recovered or given by the harness): said once,
+		// before its questions, so the conversation starts with what NEXA did
+		else if (!U && Lines.Num() == 0 && Subsystem->HasUnderstanding() && !Subsystem->IsCreating() && !Subsystem->HasPendingProjectionWork())
+		{
+			Reply = Subsystem->BuildAcknowledgement();
+			bReplyIsARefusal = !Subsystem->RefusalText().IsEmpty();
+			Acknowledge();
 		}
 		bWasUnderstanding = U;
 	}
+	RefreshQuestions();   // cheap when nothing changed: it compares the list it shows with the subsystem's
+	if (ScrollToEndTicks > 0 && ThreadScroll.IsValid()) { ThreadScroll->ScrollToEnd(); --ScrollToEndTicks; }
+	// a tooltip left standing while the camera is dragged covers the thing it was about (the owner's screenshots,
+	// 2026-10-02): none while a mouse button is down
+	if (FSlateApplication::IsInitialized() && FSlateApplication::Get().GetPressedMouseButtons().Num() > 0) FSlateApplication::Get().CloseToolTip();
 	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
 	{
 		const int32 Parts = static_cast<int32>(Subsystem->GetUnderstanding()->validated.graph.parts.size());
@@ -452,20 +448,38 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildCreationCard()
 				SNew(STextBlock).Text(this, &SNexaStudioPanel::CreationTitle).Font(Font(14, true))
 					.ColorAndOpacity(Bright).AutoWrapText(true)
 			]
+			// once the run is done the steps fold away, so the conversation below has the column; they open on request
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8, 0, 0, 0)
+			[
+				SNew(SButton).ButtonStyle(Button(Clear, Raised, 8.f)).ContentPadding(FMargin(8, 3))
+					.Visibility_Lambda([this]() { return bStepsDone && Subsystem.IsValid() && !Subsystem->IsUnderstanding() ? EVisibility::Visible : EVisibility::Collapsed; })
+					.ToolTipText(FText::FromString(TEXT("The steps of the last run and how long each took.")))
+					.OnClicked_Lambda([this]() { bStepsOpen = !bStepsOpen; return FReply::Handled(); })
+				[ SNew(STextBlock).Text_Lambda([this]() { return FText::FromString(bStepsOpen ? TEXT("Hide steps") : TEXT("Steps")); }).Font(Font(10)).ColorAndOpacity(Quiet) ]
+			]
 		]
 
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Naming the thing and its systems")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Listing the parts")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("How the parts nest")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("How the parts connect")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Sizes, materials and roles")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Motion, if it operates")) ]
-		+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Built as a coarse world")) ]
-
-		+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
-
 		+ SVerticalBox::Slot().AutoHeight()
-		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::WorkingLine).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+		[
+			SNew(SBox).Visibility_Lambda([this]()
+			{
+				const bool bRunning = Subsystem.IsValid() && (Subsystem->IsUnderstanding() || Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork());
+				return bRunning || !bStepsDone || bStepsOpen ? EVisibility::Visible : EVisibility::Collapsed;
+			})
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Naming the thing and its systems")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Listing the parts")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("How the parts nest")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("How the parts connect")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Sizes, materials and what each part is")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Motion, if it operates")) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Built as a first rough version")) ]
+				+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
+				+ SVerticalBox::Slot().AutoHeight()
+				[ SNew(STextBlock).Text(this, &SNexaStudioPanel::WorkingLine).Font(Font(10)).ColorAndOpacity(Quiet).AutoWrapText(true) ]
+			]
+		]
 	);
 }
 
@@ -707,9 +721,8 @@ TSharedRef<SWidget> SNexaStudioPanel::ToolButton(ENexaTool Which, const FString&
 // nothing is worse than one that says plainly it is not ready.
 TSharedRef<SWidget> SNexaStudioPanel::BuildCommandBar()
 {
-	// Wide, because this is the primary interaction, but never so wide that it crowds the cards either side of it.
-	auto Width = [this]() { return FMath::Clamp(GetCachedGeometry().GetLocalSize().X * 0.46f, 380.f, 720.f); };
-	return SNew(SBox).WidthOverride_Lambda(Width).HeightOverride(62.f)
+	// As wide as the conversation column it closes (owner ruling 2026-10-02): one column to read and to type in.
+	return SNew(SBox).HeightOverride(62.f)
 	[
 		SNew(SBorder).BorderImage(Round(GlassDeep, 31.f, Edge, 1.f)).Padding(FMargin(9, 0))
 		[
@@ -731,7 +744,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildCommandBar()
 			[
 				SAssignNew(InstructionBox, SEditableTextBox)
 					.Style(TextBox(13))
-					.HintText(FText::FromString(TEXT("What would you like to create or change?")))
+					.HintText(FText::FromString(TEXT("Say what to make or change")))   // short enough for the column
 					.ClearKeyboardFocusOnCommit(false)
 					.OnTextCommitted(this, &SNexaStudioPanel::OnInstruction)
 			]
@@ -761,6 +774,126 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildCommandBar()
 			]
 		]
 	];
+}
+
+// ---- the conversation -------------------------------------------------------------------------------------------
+//
+// One column at the left of the screen, 440 px wide: the steps while the model works, then the thread, then the box
+// you type in. The thing stays in the middle, uncovered - the interface sits beside the content, never over it.
+// Messages tell two voices apart by position and show little at a time (what the usability research on conversational
+// interfaces says, and what every messaging app does): what you said sits on the right in a quiet wash, what NEXA said
+// on the left as plain text, a refusal in the warm colour. A question carries the one sentence that settles it as a
+// button; one click sends it. The thread grows upward from the box and scrolls when it is taller than the column.
+TSharedRef<SWidget> SNexaStudioPanel::BuildConversation()
+{
+	return SNew(SBox).WidthOverride(440.f)
+	[
+		SNew(SVerticalBox)
+		// the steps, at most 380 px (they scroll inside if the window is short), so the thread below keeps its room
+		+ SVerticalBox::Slot().AutoHeight().MaxHeight(380.f).Padding(0, 0, 0, 10)
+		[ SNew(SBox).Visibility(this, &SNexaStudioPanel::CreationVisibility) [ SNew(SScrollBox) + SScrollBox::Slot() [ BuildCreationCard() ] ] ]
+		+ SVerticalBox::Slot().FillHeight(1.f).VAlign(VAlign_Bottom)
+		[
+			SNew(SBorder).BorderImage(Round(Glass, 18.f, Edge, 1.f)).Padding(FMargin(16, 10, 16, 12)).Visibility(this, &SNexaStudioPanel::ThreadVisibility)
+			[
+				SNew(SVerticalBox)
+				// the one quiet way to the detail, for whoever wants it: every part NEXA understood, and who said it
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
+				[
+					SNew(SButton).ButtonStyle(Button(Clear, Raised, 8.f)).ContentPadding(FMargin(8, 3))
+						.Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->HasUnderstanding() ? EVisibility::Visible : EVisibility::Collapsed; })
+						.ToolTipText(FText::FromString(TEXT("Every part NEXA understood, who said it, and how big it was built.")))
+						.OnClicked_Lambda([this]() { bConceptOpen = !bConceptOpen; return FReply::Handled(); })
+					[ SNew(STextBlock).Text_Lambda([this]() { return FText::FromString(bConceptOpen ? TEXT("Hide the parts") : TEXT("Show the parts")); }).Font(Font(10)).ColorAndOpacity(Quiet) ]
+				]
+				+ SVerticalBox::Slot().FillHeight(1.f).Padding(0, 2, 0, 0)
+				[
+					SAssignNew(ThreadScroll, SScrollBox)
+					+ SScrollBox::Slot()
+					[ SAssignNew(ThreadBox, SVerticalBox) ]
+				]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+		[ BuildCommandBar() ]
+	];
+}
+
+// Hidden, not Collapsed, when there is nothing to show: the thread keeps its room, so the box to type in stays at the
+// foot of the column instead of jumping to the top (the owner's first screenshot, 2026-10-02). The drawer takes the
+// column while it is open; the box stays.
+EVisibility SNexaStudioPanel::ThreadVisibility() const { return Lines.Num() > 0 && !bDrawerOpen ? EVisibility::Visible : EVisibility::Hidden; }
+
+// The timeline sits between the conversation (466 px from the left) and the view buttons (about 600 px from the right);
+// its slider takes what is left, up to 430 px, and the whole sits in the middle of that room.
+float SNexaStudioPanel::TimelineSliderWidth() const
+{
+	const float Room = GetCachedGeometry().GetLocalSize().X - 476.f - 600.f;
+	return FMath::Clamp(Room - 168.f, 120.f, 430.f);
+}
+
+void SNexaStudioPanel::AddLine(FNexaLine Line)
+{
+	Lines.Add(Line);
+	const int32 Index = Lines.Num() - 1;
+	if (!ThreadBox.IsValid()) return;
+	TSharedRef<SVerticalBox> Row = SNew(SVerticalBox);
+	if (Line.bYou)
+	{
+		Row->AddSlot().AutoHeight().HAlign(HAlign_Right)
+		[
+			SNew(SBox).MaxDesiredWidth(520.f)
+			[
+				SNew(SBorder).BorderImage(Round(AccentWash, 12.f)).Padding(FMargin(12, 7))
+				[ SNew(STextBlock).Text(FText::FromString(Line.Text)).Font(Font(12)).ColorAndOpacity(Bright).AutoWrapText(true).LineHeightPercentage(1.25f) ]
+			]
+		];
+	}
+	else
+	{
+		Row->AddSlot().AutoHeight().HAlign(HAlign_Left)
+		[
+			SNew(SBox).MaxDesiredWidth(620.f)
+			[ SNew(STextBlock).Text(FText::FromString(Line.Text)).Font(Font(12)).ColorAndOpacity(Line.bRefusal ? Refusal : Bright).AutoWrapText(true).LineHeightPercentage(1.28f) ]
+		];
+		if (!Line.Example.IsEmpty())
+		{
+			const FString Example = Line.Example, Settles = Line.SettlesAsk;
+			Row->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0, 6, 0, 0)
+			[
+				SNew(SButton).ButtonStyle(Button(Sunken, Raised, 8.f, Edge, 1.f)).ContentPadding(FMargin(10, 5))
+					.ToolTipText(FText::FromString(TEXT("Sends this sentence to NEXA.")))
+					// a question's button lives while the question is open; an offered sentence's while it is the last thing said
+					.Visibility_Lambda([this, Settles, Index]()
+					{
+						if (!Settles.IsEmpty())
+							return Subsystem.IsValid() && Subsystem->OpenQuestions().ContainsByPredicate([&](const UNexaProjectionSubsystem::FOpenQuestion& Q) { return Q.Ask == Settles; })
+								? EVisibility::Visible : EVisibility::Collapsed;
+						return Index == Lines.Num() - 1 ? EVisibility::Visible : EVisibility::Collapsed;
+					})
+					.OnClicked_Lambda([this, Example]() { UseExample(Example); return FReply::Handled(); })
+				[ SNew(STextBlock).Text(FText::FromString(TEXT("Say: ") + Example)).Font(Font(11)).ColorAndOpacity(Accent).AutoWrapText(true) ]
+			];
+		}
+	}
+	ThreadBox->AddSlot().AutoHeight().Padding(0, Index == 0 ? 0 : 10, 0, 0)[ Row ];
+	if (ThreadScroll.IsValid()) ThreadScroll->ScrollToEnd();
+	ScrollToEndTicks = 3;   // and again once the row has its height, or the newest line and its button sit just below the edge
+	NEXA_UE_LOG(Display, TEXT("NexaConversationLine: %s: %s"), Line.bYou ? TEXT("you") : TEXT("NEXA"), *Line.Text);
+}
+
+// The outcome of a build is said once. For a build the person did not type for (an understanding loaded, recovered or
+// given by the harness) the conversation opens with what was asked, so the first thing read is the request itself.
+void SNexaStudioPanel::Acknowledge()
+{
+	if (Reply.IsEmpty() || Reply == LastAcknowledged) return;
+	LastAcknowledged = Reply;
+	if (Lines.Num() == 0 && Subsystem.IsValid() && Subsystem->HasUnderstanding())
+	{
+		const FString Asked = UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.source_prompt.c_str());
+		if (!Asked.IsEmpty()) AddLine({true, false, Asked});
+	}
+	AddLine({false, bReplyIsARefusal, Reply});
 }
 
 // ---- time ------------------------------------------------------------------------------------------------------
@@ -798,7 +931,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
 
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
 		[
-			SNew(SBox).WidthOverride(430.f)
+			SNew(SBox).WidthOverride_Lambda([this]() { return FOptionalSize(TimelineSliderWidth()); })
 			[
 				SNew(SSlider).Value(this, &SNexaStudioPanel::GetTimelineValue)
 					.OnValueChanged(this, &SNexaStudioPanel::OnTimelineChanged)
@@ -1222,7 +1355,8 @@ FText SNexaStudioPanel::CreationTitle() const
 		// N7: "built" only when the construction gate passed; otherwise a coarse concept, and said so
 		const auto* U = Subsystem->GetUnderstanding();
 		const FString Thing = Human(UTF8_TO_TCHAR(U->validated.graph.subject.c_str())).ToLower();
-		return FText::FromString(U->construction_gate.passed ? TEXT("Done - your ") + Thing + TEXT(" is built") : TEXT("Done - a coarse ") + Thing + TEXT(" concept is ready; structure and geometry remain incomplete"));
+		return FText::FromString(U->construction_gate.passed && Subsystem->RefusalText().IsEmpty() ? TEXT("Done - your ") + Thing + TEXT(" is built")
+		                         : TEXT("Done - NEXA understood the ") + Thing + TEXT(" but has not built it yet") + (Subsystem->OpenQuestions().Num() > 0 ? FString(TEXT("; it has a question for you")) : FString()));
 	}
 	if (Subsystem.IsValid() && Subsystem->IsUnderstanding())
 	{
@@ -1261,7 +1395,6 @@ EVisibility SNexaStudioPanel::ObjectVisibility() const
 EVisibility SNexaStudioPanel::DrawerVisibility() const { return bDrawerOpen ? EVisibility::Visible : EVisibility::Collapsed; }
 EVisibility SNexaStudioPanel::TechnicalVisibility() const { return bTechnical ? EVisibility::Visible : EVisibility::Collapsed; }
 EVisibility SNexaStudioPanel::TimelineVisibility() const { return EVisibility::Visible; }
-EVisibility SNexaStudioPanel::ReplyVisibility() const { return Reply.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; }
 EVisibility SNexaStudioPanel::FoundVisibility() const { return Found.Num() ? EVisibility::Visible : EVisibility::Collapsed; }
 
 FText SNexaStudioPanel::SelectedName() const
@@ -1276,9 +1409,6 @@ FText SNexaStudioPanel::SelectedName() const
 FText SNexaStudioPanel::SelectedSentence() const { return FText::FromString(Sentence); }
 FText SNexaStudioPanel::SelectedFact(int32 Which) const { return FText::FromString(Facts[FMath::Clamp(Which, 0, 3)]); }
 FText SNexaStudioPanel::SelectedFactKey(int32 Which) const { return FText::FromString(FactKeys[FMath::Clamp(Which, 0, 3)]); }
-FText SNexaStudioPanel::ReplyLabel() const { return FText::FromString(Reply); }
-FSlateColor SNexaStudioPanel::ReplyColour() const { return bReplyIsARefusal ? FSlateColor(Refusal) : FSlateColor(Bright); }
-
 FText SNexaStudioPanel::LiveLabel() const
 {
 	return FText::FromString(Subsystem.IsValid() && Subsystem->HasWorld() ? TEXT("Live") : TEXT("Idle"));
@@ -1344,15 +1474,28 @@ void SNexaStudioPanel::Submit()
 	const FString Words = InstructionBox->GetText().ToString().TrimStartAndEnd();
 	if (Words.IsEmpty()) return;
 	bStepsDone = false;
+	AddLine({true, false, Words});
 	bReplyIsARefusal = !Subsystem->Say(Words, Reply);
+	if (!Reply.IsEmpty()) AddLine({false, bReplyIsARefusal, Reply, Subsystem->Suggestion()});
 	InstructionBox->SetText(FText::GetEmpty());
 	RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory();
+}
+
+bool SNexaStudioPanel::SendAsTyped(const FString& Words, FString& OutReply)
+{
+	if (!Subsystem.IsValid() || !InstructionBox.IsValid()) return false;
+	InstructionBox->SetText(FText::FromString(Words));
+	Submit();
+	OutReply = Reply;
+	return !bReplyIsARefusal;
 }
 
 void SNexaStudioPanel::AskToChange(const FString& Words)
 {
 	if (!Subsystem.IsValid()) return;
+	AddLine({true, false, Words});   // a card's button speaks for the person: the sentence is theirs
 	bReplyIsARefusal = !Subsystem->Say(Words, Reply);
+	if (!Reply.IsEmpty()) AddLine({false, bReplyIsARefusal, Reply, Subsystem->Suggestion()});
 	RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory();
 }
 
@@ -1503,27 +1646,19 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 5))
 			[ SNew(STextBlock).Text_Lambda([this]() -> FText {
 				// the world beside this card is built from it, coarsely, or nothing is built yet: say which
+				// plain words, following the build (C1-W4-FE): never "gate", "roles" or a scope name (owner ruling 2026-10-02)
 				const bool bBuilt = Subsystem.IsValid() && Subsystem->GetKernel() && !Subsystem->GetKernel()->view().entities().empty();
 				const auto* U = Subsystem.IsValid() ? Subsystem->GetUnderstanding() : nullptr;
-				if (bBuilt && U && U->construction_gate.passed) return FText::FromString(TEXT("Construction gate passed (") + FString(UTF8_TO_TCHAR(U->construction_gate.scope.c_str())) + TEXT(") - coarse geometry, nothing measured"));
-				if (bBuilt && U) { FString Missing; for (const auto& M : U->construction_gate.missing) { if (!Missing.IsEmpty()) Missing += TEXT("; "); Missing += UTF8_TO_TCHAR(M.c_str()); }
-					return FText::FromString(TEXT("Coarse concept - the construction gate is not passed") + (Missing.IsEmpty() ? FString() : TEXT(": missing ") + Missing)); }
-				return FText::FromString(bBuilt ? TEXT("Coarse construction from this understanding - roles and relations placed, nothing measured")
-				                                : TEXT("Concept structure - geometry not yet constructed"));
+				const bool bOpen = Subsystem.IsValid() && !Subsystem->RefusalText().IsEmpty();
+				if (bBuilt && U && U->construction_gate.passed && !bOpen) return FText::FromString(TEXT("Built from what NEXA understood. A rough first version: sizes are guesses, nothing is measured"));
+				if (bBuilt && bOpen) return FText::FromString(Subsystem->OpenQuestions().Num() > 0 ? TEXT("A rough sketch, not built yet. NEXA needs your answer first") : TEXT("A rough sketch, not built yet"));
+				if (bBuilt) return FText::FromString(TEXT("A rough sketch, not built yet"));
+				return FText::FromString(TEXT("What NEXA understood so far. Nothing is built yet"));
 			  }).Font(Font(10, true)).ColorAndOpacity(Accent).AutoWrapText(true) ]
 		]
-		// Why it was not built, in the words the planner generated from this very request. AutoHeight on purpose: the
-		// two lists below share the remaining height and can be squeezed to nothing, and this is the one thing the
-		// person most needs to read. Hidden entirely when there is nothing to explain.
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
-		[
-			SNew(SBorder).BorderImage(Round(AccentWash, 8.f, AccentEdge, 1.f)).Padding(FMargin(10, 7))
-			.Visibility_Lambda([this]() { return Subsystem.IsValid() && !Subsystem->RefusalText().IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
-			[
-				SNew(STextBlock).Font(Font(11)).ColorAndOpacity(Bright).AutoWrapText(true).LineHeightPercentage(1.25f)
-					.Text_Lambda([this]() { return Subsystem.IsValid() ? FText::FromString(Subsystem->RefusalText()) : FText::GetEmpty(); })
-			]
-		]
+		// What NEXA asks (board cell C1-W3-FE, OPEN-QUESTIONS-INTERFACE-v2) is said in the conversation, not here: a
+		// card below the steps was hidden by the size of the owner's screen (2026-10-02), and a question nobody can see
+		// is no question.
 
 		// everything from here down scrolls inside whatever height the card has left
 		+ SVerticalBox::Slot().FillHeight(1.f)
@@ -1573,11 +1708,54 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 	, 16.f);
 }
 
+// The question card's contents, from the subsystem's latest list. Rebuilt only when the list changes: after every
+// answer the backend rebuilds and recomputes it, and the card follows, never its own memory (C1-W4-FE).
+void SNexaStudioPanel::RefreshQuestions()
+{
+	if (!Subsystem.IsValid()) return;
+	const bool bOpen = !Subsystem->RefusalText().IsEmpty();
+	FString Signature;
+	if (bOpen) { for (const auto& Q : Subsystem->OpenQuestions()) Signature += Q.Ask + TEXT("|") + Q.Example + TEXT("\n"); if (Signature.IsEmpty()) Signature = Subsystem->RefusalText(); }
+	if (Signature == QuestionsShown) return;
+	QuestionsShown = Signature;
+	if (!bOpen) return;
+	const auto& Qs = Subsystem->OpenQuestions();
+	if (Qs.Num() == 0)
+	{
+		// no question could be formed: the reasons themselves, as they were written, once
+		const FString Why = Subsystem->RefusalText();
+		if (!Lines.ContainsByPredicate([&](const FNexaLine& L) { return L.Text == Why; })) AddLine({false, true, Why});
+		NEXA_UE_LOG(Display, TEXT("NexaQuestionCard: no question could be formed; the refusal is said as written"));
+		return;
+	}
+	// each question once, as a line of the conversation; its button stays while the question is open and goes when it
+	// is settled, so after an answer the remaining questions are not asked all over again
+	int32 Added = 0;
+	for (const auto& Q : Qs)
+	{
+		if (Lines.ContainsByPredicate([&](const FNexaLine& L) { return L.SettlesAsk == Q.Ask; })) continue;
+		FNexaLine L; L.Text = Q.Ask; L.SettlesAsk = Q.Ask;
+		if (Q.bAnswerable && !Q.Example.IsEmpty()) L.Example = Q.Example;
+		AddLine(L); ++Added;
+	}
+	NEXA_UE_LOG(Display, TEXT("NexaQuestionCard: %d question(s) open, %d new in the conversation"), Qs.Num(), Added);
+}
+
+// An offered sentence is sent as if the person had typed it (owner ruling 2026-10-02: one click, no second step). It
+// appears in the conversation as theirs, and NEXA's answer follows it.
+void SNexaStudioPanel::UseExample(const FString& Words)   // not "Sentence": that is a member, and Unreal refuses a parameter that hides one
+{
+	FString Answer; SendAsTyped(Words, Answer);
+	NEXA_UE_LOG(Display, TEXT("NexaQuestionCard: the offered sentence \"%s\" was sent"), *Words);
+}
+
 EVisibility SNexaStudioPanel::ConceptVisibility() const
 {
-	// The card stays beside the coarse world built from it: the world is primitives placed from this understanding, and
-	// the assessment here is the only honest statement of how far the understanding got. The drawer replaces it.
-	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding() || bDrawerOpen) return EVisibility::Collapsed;
+	// The detail - every part, who said it, how it was built - is there for whoever asks for it from the conversation,
+	// and not otherwise (owner ruling 2026-10-02: show only what the person needs; the rest one click away). The drawer
+	// replaces it.
+	if (!Subsystem.IsValid() || !Subsystem->HasUnderstanding() || bDrawerOpen || !bConceptOpen) return EVisibility::Collapsed;
+	if (Subsystem->SelectedEntity() != 0) return EVisibility::Collapsed;   // a selected part's card has that side of the screen
 	return EVisibility::Visible;
 }
 
@@ -1619,18 +1797,18 @@ FText SNexaStudioPanel::ConceptVerdict() const
 		const int32 N = (int32)R.validated.removed_information.size();
 		Line += FString::Printf(TEXT(" %d piece%s of the answer %s left out so the rest holds."), N, N == 1 ? TEXT("") : TEXT("s"), N == 1 ? TEXT("was") : TEXT("were"));
 	}
+	// a capability id ("construction.storey-stack/v1") means nothing to a person: say it plainly; the ids are in the log
 	if (!R.validated.unsupported_requirements.empty())
-	{
-		FString Needs;
-		for (const auto& C : R.validated.unsupported_requirements) { if (!Needs.IsEmpty()) Needs += TEXT(", "); Needs += UTF8_TO_TCHAR(C.c_str()); }
-		Line += TEXT(" Building it needs ") + Needs + TEXT(", which no NEXA capability provides yet.");
-	}
+		Line += FString::Printf(TEXT(" %d part%s of it need%s something NEXA cannot build yet."), (int32)R.validated.unsupported_requirements.size(),
+			R.validated.unsupported_requirements.size() == 1 ? TEXT("") : TEXT("s"), R.validated.unsupported_requirements.size() == 1 ? TEXT("s") : TEXT(""));
 	// repair_attempts counts rounds, not references: say what happened in those terms
 	if (R.repair_attempts == 1) Line += TEXT(" The model was asked once to correct its answer.");
 	else if (R.repair_attempts > 1) Line += FString::Printf(TEXT(" The model was asked %d times to correct its answer."), R.repair_attempts);
 	const int32 Built = (Subsystem.IsValid() && Subsystem->GetKernel()) ? (int32)Subsystem->GetKernel()->view().entities().size() : 0;
-	if (Built > 0 && R.construction_gate.passed) Line += FString::Printf(TEXT(" Built as %d entities you can select and change; coarse, nothing measured; the construction gate passed. %.0f s."), Built, R.seconds_total);
-	else if (Built > 0) Line += FString::Printf(TEXT(" A coarse concept of %d entities you can select and change; the construction gate is not passed. %.0f s."), Built, R.seconds_total);
+	// "built" only when admission let it through: a refused answer (one that lost information, say) has a sketch on
+	// screen, not a build, whatever the gate found (the owner's 11:24 run read "Built as 87 pieces" beside "not built yet")
+	if (Built > 0 && R.construction_gate.passed && Subsystem->RefusalText().IsEmpty()) Line += FString::Printf(TEXT(" Built as %d pieces you can select and change. A rough first version; nothing is measured. %.0f s."), Built, R.seconds_total);
+	else if (Built > 0) Line += FString::Printf(TEXT(" A rough sketch of %d pieces; not built yet. %.0f s."), Built, R.seconds_total);
 	else Line += FString::Printf(TEXT(" Nothing here is built. %.0f s."), R.seconds_total);
 	return FText::FromString(Line);
 }
@@ -1693,7 +1871,12 @@ void SNexaStudioPanel::RefreshConcept()
 		TFunction<void(const nexa::knowledge::PhysicalPart&, int32)> AddPart = [&](const nexa::knowledge::PhysicalPart& P, int32 Depth) {
 			FString Label = Human(UTF8_TO_TCHAR(P.name.c_str()));
 			if (P.count > 1) Label += FString::Printf(TEXT("  x%d"), P.count);
-			if (P.role != nexa::knowledge::PartRole::Unknown) Label += TEXT("  [") + FString(UTF8_TO_TCHAR(nexa::knowledge::name(P.role))).Replace(TEXT("_"), TEXT(" ")) + TEXT("]");
+			// what the part is, in a person's words ("way between floors", never the role id "circulation")
+			if (P.role != nexa::knowledge::PartRole::Unknown)
+			{
+				const std::string What = nexa::planning::vocabulary::plainRoleLabel(nexa::knowledge::name(P.role));
+				if (!What.empty()) Label += TEXT("  [") + FString(UTF8_TO_TCHAR(What.c_str())) + TEXT("]");
+			}
 			if (!P.material.empty()) Label += TEXT("  (") + Human(UTF8_TO_TCHAR(P.material.c_str())).ToLower() + TEXT(")");
 			const FString Size = SizeOf(P); if (!Size.IsEmpty()) Label += TEXT("  ") + Size;
 			const FString Origin = OriginWords(P.provenance, P.source); if (!Origin.IsEmpty()) Label += TEXT("  - ") + Origin;
@@ -1736,9 +1919,38 @@ void SNexaStudioPanel::RefreshConcept()
 			Note(FString::Printf(TEXT("%s %s %s%g %s (%s)"), *Human(UTF8_TO_TCHAR((P ? P->name : D.part).c_str())),
 				UTF8_TO_TCHAR(nexa::knowledge::name(D.measure)), bStated ? TEXT("") : TEXT("about "), D.value, UTF8_TO_TCHAR(nexa::knowledge::name(D.unit)), *Whose));
 		}
+		// the model writes its unknowns with part ids ("material of foundation_2"): a person reads the part's name. Whole
+		// ids only - "floors" never matches inside "floors_2" - so the order of the parts does not matter.
+		auto WithPartNames = [&](FString Said) {
+			auto WordChar = [](TCHAR C) { return FChar::IsAlnum(C) || C == TEXT('_'); };
+			for (const auto& Known : G.parts)
+			{
+				const FString PartId = UTF8_TO_TCHAR(Known.id.c_str()), PartName = Human(UTF8_TO_TCHAR(Known.name.c_str()));
+				if (PartId.IsEmpty() || PartName.IsEmpty() || PartId == PartName) continue;
+				int32 From = 0;
+				while (From < Said.Len())
+				{
+					const int32 Hit = Said.Find(PartId, ESearchCase::CaseSensitive, ESearchDir::FromStart, From);
+					if (Hit == INDEX_NONE) break;
+					const int32 After = Hit + PartId.Len();
+					if ((Hit == 0 || !WordChar(Said[Hit - 1])) && (After >= Said.Len() || !WordChar(Said[After]))) { Said = Said.Left(Hit) + PartName + Said.Mid(After); From = Hit + PartName.Len(); }
+					else From = After;
+				}
+			}
+			return Said;
+		};
 		// a correction NEXA made to the model's answer is not an unknown: it is said as what it is (2026-10-02)
+		// the model sometimes writes a field's name as its unknown ("material_behaviours"): said in words
+		auto PlainUnknown = [](const FString& Said) -> FString {
+			if (Said == TEXT("material_behaviours")) return TEXT("how each material behaves");
+			if (Said == TEXT("materials")) return TEXT("the materials");
+			if (Said == TEXT("shapes")) return TEXT("the shapes");
+			if (Said == TEXT("dimensions")) return TEXT("the sizes");
+			if (Said == TEXT("precision")) return TEXT("how exact it needs to be");
+			return Said;
+		};
 		for (const auto& U : G.uncertainties)
-			Note((U.rfind("The model put ", 0) == 0 ? TEXT("Corrected: ") : TEXT("Not known: ")) + FString(UTF8_TO_TCHAR(U.c_str())));
+			Note((U.rfind("The model ", 0) == 0 ? TEXT("Corrected: ") : TEXT("Not known: ")) + PlainUnknown(WithPartNames(FString(UTF8_TO_TCHAR(U.c_str())))));
 	}
 	if (ConceptList) ConceptList->RequestListRefresh();
 	if (ConceptNoteList) ConceptNoteList->RequestListRefresh();
@@ -1788,10 +2000,10 @@ FText SNexaStudioPanel::StepTimeLabel(int32 Index) const
 FText SNexaStudioPanel::WorkingLine() const
 {
 	if (!Subsystem.IsValid() || !Subsystem->IsUnderstanding())
-		return FText::FromString(TEXT("The local model works for minutes on this machine. Each pass shows here as it lands, the card fills in, and a coarse preview is redrawn after every pass."));
+		return FText::FromString(TEXT("The local model takes minutes on this machine. Each step shows here when it lands, and a rough sketch is redrawn after every step."));
 	const float Expected = StepTimed >= 0 ? ExpectedSecondsFor(StepTimed) : 30.f;
 	const double InStep = NowSeconds - StepStartedAt;
-	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 10 to 13 minutes for a home. The model last answered %s ago."),
+	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 5 to 13 minutes for a home. The model last answered %s ago."),
 		*Clock(NowSeconds - RunStartedAt), *Clock(Expected), *Clock(NowSeconds - LastNoteChangeAt));
 	if (StepTimed == static_cast<int32>(ENexaStep::Understanding) && !Subsystem->UnderstandingProgress().Contains(TEXT("systems"))) Line += TEXT(" The first step includes starting the local model, 20 s to 4 min on this machine.");
 	if (InStep > Expected) Line += TEXT(" Longer than usual for this step: the model is still answering, nothing is stuck while these seconds move.");
