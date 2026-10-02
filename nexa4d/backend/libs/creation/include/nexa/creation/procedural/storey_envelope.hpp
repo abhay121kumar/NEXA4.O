@@ -247,6 +247,23 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
   std::vector<nexa::planning::CompletionDemand> demands(const nexa::planning::PhysicalSystemPlan& g) const override {
     std::vector<nexa::planning::CompletionDemand> out;
+    // How many windows, where nobody said: this provider's convention, the same number planConstruction builds and the
+    // sketch's assumed windows show (storey_detail::conventionalCount), so the understanding can say what is built.
+    const std::size_t levels = g.idsWithRole(nexa::planning::SemanticRole::Level).size();
+    if (levels > 0)
+      for (const auto& p : g.parts) {
+        if (p.role != nexa::planning::SemanticRole::Opening || p.count_stated || p.count > 1) continue;   // a count above one is someone's
+        const std::string kind = storey_detail::openingKindOf(p);
+        const int convention = std::min(storey_detail::conventionalCount(kind, levels), defaults_.max_opening_copies);
+        if (convention <= 1) continue;   // one door is one door: only a number the convention makes larger is a demand
+        nexa::planning::CompletionDemand c;
+        c.slot_id = "daylight_opening#count"; c.part_id = p.id; c.role = "opening"; c.fills_with = kind;
+        c.need = "how many of the " + p.name + " there are";
+        c.basis = "nobody said how many, so NEXA put one on each side of each floor";
+        c.required = convention; c.represented = p.count;
+        c.source_constraint_id = "provider.convention.one-window-per-side-per-storey";
+        out.push_back(c);
+      }
     if (!g.request.levelRequirementIsResolved()) return out;
     const int want = *g.request.level_count;
     if (want <= 0) return out;
@@ -416,14 +433,33 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       return id == cp.foundation_part_id || (cp.roof && cp.roof->part_id == id);
     };
 
+    // How big each understood part was BUILT, in the person's measures, and which of them another part decides: a
+    // relative change ("make the walls bigger") starts from this when the understanding holds no size, and NEXA never
+    // offers to change a measure this provider would not honour (2026-10-02: "no size is known for the Walls yet" beside
+    // walls standing 8 m long). Carried in the plan only - the builder turns no unknown component into world data.
+    const std::string lowest = cp.levels.front().part_id;
+    auto builtSize = [](Json& components, double length, double width, double height) {
+      Json b = Json::object();
+      if (length > 0.0) b["length"] = length;
+      if (width > 0.0) b["width"] = width;
+      if (height > 0.0) b["height"] = height;
+      components["built_size"] = b;
+    };
+    auto setBy = [](Json& components, const char* measure, const std::string& by, const std::string& part) {
+      components["built_size"]["set_by"][measure] = Json{{"by", by}, {"part", part}};
+    };
+
     // ---- the thing itself
     add("root", cp.subject, cp.subject_type, "", Json{{"bounding", {{"x", X + 1.0}, {"y", Y + 1.0}, {"z", topZ + 2.0}}}, {"state", Json::object()}}, Vec{0, 0, topZ / 2.0});
 
-    // ---- the foundation under the lowest storey
-    if (!cp.foundation_part_id.empty())
-      add(cp.foundation_part_id, cp.nameOf(cp.foundation_part_id), "understood.part", "root",
-          Json{{"geometry", box(X + 0.4, Y + 0.4, 0.3)}, {"material", material(cp.materialOf(cp.foundation_part_id, "concrete"))}, {"state", Json::object()}},
-          Vec{0, 0, -slabT - 0.15});
+    // ---- the foundation under the lowest storey, as thick as the understanding says (0.3 m where it says nothing)
+    if (!cp.foundation_part_id.empty()) {
+      const std::string& f = cp.foundation_part_id;
+      const double foundT = cp.statedOr(f, "height", cp.statedOr(f, "thickness", cp.statedOr(f, "depth", 0.3, 0.1, 3.0), 0.1, 3.0), 0.1, 3.0);
+      Json c{{"geometry", box(X + 0.4, Y + 0.4, foundT)}, {"material", material(cp.materialOf(f, "concrete"))}, {"state", Json::object()}};
+      builtSize(c, X, Y, foundT);   // its plan size IS the floor plan's (it reaches 0.2 m past it on every side)
+      add(f, cp.nameOf(f), "understood.part", "root", c, Vec{0, 0, -slabT - foundT / 2.0});
+    }
 
     // ---- one slab per storey
     std::map<int, std::string> levelKey;
@@ -437,9 +473,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       // the answer states (foundation -> frame -> floors) lands on real geometry instead of on 0.3 m cubes. Where no
       // part realises a level, a slab is still raised - a storey nobody can stand on is not a storey - but as this
       // provider's ASSUMPTION: keyed "/assumed slab", attributed ProviderAssumption, listed. Never as the level.
-      add(L.part_id, L.name, "understood.part", "root",
-          Json{{"bounding", {{"x", X}, {"y", Y}, {"z", L.height_m}}}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}, {"realized_by", L.realized_by}},
-          Vec{0, 0, L.elevation_m});
+      {
+        Json c{{"bounding", {{"x", X}, {"y", Y}, {"z", L.height_m}}}, {"state", Json{{"elevation_m", L.elevation_m}, {"storey_height_m", L.height_m}}}, {"realized_by", L.realized_by}};
+        builtSize(c, X, Y, L.height_m);   // every measure its own: its height is the storey's, its plan the floor plan
+        add(L.part_id, L.name, "understood.part", "root", c, Vec{0, 0, L.elevation_m});
+      }
       const Json slabGeometry = box(X + 2 * reach, Y + 2 * reach, slabT);
       const Vec slabAt{0, 0, L.elevation_m - slabT / 2.0};
       if (!L.realized_by.empty()) {
@@ -470,25 +508,24 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     // ---- wall parts (containers), their runs, and the openings in them
     std::vector<nexa::planning::Opening> assumedOpenings;
     if (cp.openings.empty()) {
-      // a building envelope has an entrance and windows; the understanding named none, so conventional ones are
-      // added as ASSUMED pieces (keyed under the run, listed in the assumptions, never counted as understood parts)
+      // a building envelope has an entrance and windows; the understanding named none, so conventional ones are added
+      // as ASSUMED pieces (keyed under the run, listed in the assumptions, never counted as understood parts). The
+      // convention is the planner's own - a window on each side of each storey, a door on the front of the lowest - and
+      // the openings are spread by the planner's own rule, so this sketch and the build that follows put the same
+      // windows in the same places (2026-10-02: the sketch had two to a long side, the build one window in all).
       for (const auto& w : cp.walls) {
-        const double len = std::hypot(w.x1 - w.x0, w.y1 - w.y0);
+        std::vector<nexa::planning::Opening> run;
         if (w.level == 0 && w.side == "south") {
-          nexa::planning::Opening d; d.part_id = w.id + "/assumed door"; d.kind = "door"; d.wall_id = w.id; d.width_m = 0.9; d.height_m = std::min(2.1, w.height_m - 0.3); d.sill_m = 0.0; d.offset_m = len / 2.0 - 0.45;
-          assumedOpenings.push_back(d);
-          nexa::planning::Opening win; win.part_id = w.id + "/assumed window"; win.kind = "window"; win.wall_id = w.id; win.width_m = 1.2; win.height_m = 1.2; win.sill_m = 0.9; win.offset_m = len * 0.2;
-          if (len > 4.0) assumedOpenings.push_back(win);
-        } else {
-          const int n = len > 7.0 ? 2 : 1;
-          for (int k = 0; k < n; ++k) {
-            nexa::planning::Opening win; win.part_id = w.id + "/assumed window " + std::to_string(k + 1); win.kind = "window"; win.wall_id = w.id;
-            win.width_m = 1.2; win.height_m = std::min(1.2, w.height_m - 1.1); win.sill_m = 0.9; win.offset_m = len * (k + 1) / (n + 1) - 0.6;
-            assumedOpenings.push_back(win);
-          }
+          nexa::planning::Opening d; d.part_id = w.id + "/assumed door"; d.kind = "door"; d.wall_id = w.id; d.width_m = 0.9; d.height_m = 2.1; d.sill_m = 0.0;
+          run.push_back(d);
         }
+        nexa::planning::Opening win; win.part_id = w.id + (run.empty() ? "/assumed window 1" : "/assumed window"); win.kind = "window"; win.wall_id = w.id;
+        win.width_m = 1.2; win.height_m = 1.2; win.sill_m = 0.9;
+        run.push_back(win);
+        storey_detail::spreadAlong(w, run);
+        for (const auto& o : run) assumedOpenings.push_back(o);
       }
-      plan.assumptions.push_back("a door on the south face and windows on every face were added because a building envelope has them; the understanding named no openings (marked 'assumed')");
+      plan.assumptions.push_back("a door on the south face and a window on each side of each storey were added because a building envelope has them; the understanding named no openings (marked 'assumed')");
     }
     std::map<std::string, std::vector<const nexa::planning::Opening*>> openingsOf;
     for (const auto& o : cp.openings) openingsOf[o.wall_id].push_back(&o);
@@ -499,21 +536,29 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     for (const auto& w : cp.walls) {
       // the run belongs to a wall part (one container entity) or to its storey (the slab)
       const bool ownedByLevel = std::any_of(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& L) { return L.part_id == w.part_id; });
-      if (!ownedByLevel && !worldOf.count(w.part_id))
-        add(w.part_id, cp.nameOf(w.part_id), "understood.part", "root", Json{{"bounding", {{"x", X}, {"y", Y}, {"z", topZ}}}, {"state", Json::object()}}, Vec{0, 0, topZ / 2.0});
+      if (!ownedByLevel && !worldOf.count(w.part_id)) {
+        // the walls stand as long and wide as the floor plan their length and width set, and as tall as the floors are
+        Json c{{"bounding", {{"x", X}, {"y", Y}, {"z", topZ}}}, {"state", Json::object()}};
+        builtSize(c, X, Y, topZ);
+        setBy(c, "height", "the floors", lowest);
+        add(w.part_id, cp.nameOf(w.part_id), "understood.part", "root", c, Vec{0, 0, topZ / 2.0});
+      }
       const double dx = w.x1 - w.x0, dy = w.y1 - w.y0, len = std::hypot(dx, dy);
       const double yawDeg = std::atan2(dy, dx) * 180.0 / kPi;
       const nexa::planning::Level& L = cp.levels[static_cast<std::size_t>(std::clamp(w.level, 0, static_cast<int>(cp.levels.size()) - 1))];
       const Vec centre{(w.x0 + w.x1) / 2.0, (w.y0 + w.y1) / 2.0, L.elevation_m + w.height_m / 2.0};
       const std::string wallMaterial = cladding.empty() ? cp.materialOf(w.part_id, "plaster") : cladding;
+      // named by the floor it stands on, in the floor's own name ("south wall, Ground Floor"); until 2026-10-02 this was
+      // "south wall, storey 1", a word the plain-words rule keeps off the screen
+      const std::string runName = w.side + " wall, " + L.name;
       auto runIt = openingsOf.find(w.id);
       if (runIt == openingsOf.end() || runIt->second.empty()) {
         Json c{{"geometry", box(len, w.thickness_m, w.height_m)}, {"material", material(wallMaterial)}, {"state", Json::object()}, {"placement", placement(0, 0, 0, 0, 0, yawDeg)}};
-        add(w.id, w.side + " wall, storey " + std::to_string(w.level + 1), "understood.piece", w.part_id, c, centre);
+        add(w.id, runName, "understood.piece", w.part_id, c, centre);
         continue;
       }
       // a run with openings: a container turned along the run, its pieces and panels placed along its own x axis
-      add(w.id, w.side + " wall, storey " + std::to_string(w.level + 1), "understood.piece", w.part_id,
+      add(w.id, runName, "understood.piece", w.part_id,
           Json{{"bounding", {{"x", len}, {"y", w.thickness_m}, {"z", w.height_m}}}, {"state", Json::object()}, {"placement", placement(0, 0, 0, 0, 0, yawDeg)}}, centre);
       std::vector<const nexa::planning::Opening*> list = runIt->second;
       std::sort(list.begin(), list.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->offset_m < b->offset_m; });
@@ -547,6 +592,8 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         const std::string panelMaterial = o->kind == "door" ? "walnut" : o->kind == "window" ? "glass" : "plain";
         p.components = Json{{"geometry", box(std::max(0.05, x1 - x0 - 0.05), w.thickness_m * 0.3, std::max(0.05, z1 - z0 - 0.05))}, {"material", material(cp.materialOf(p.key, panelMaterial))},
                             {"state", Json{{"kind", o->kind}, {"open_deg", 0.0}}}, {"placement", placement((x0 + x1) / 2.0 - len / 2.0, 0.0, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
+        // the size of the opening itself (the pane or leaf sits 5 cm inside it): how wide along its wall, how tall
+        if (!assumed && !roomDoor) builtSize(p.components, 0.0, x1 - x0, z1 - z0);
         plan.entities.push_back(std::move(p));
         cursor = x1;
       }
@@ -565,6 +612,8 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const std::string stairName = cp.nameOf(base) + (s.part_id.find('#') == std::string::npos ? std::string() : " " + s.part_id.substr(s.part_id.find('#') + 1));
       Json c{{"geometry", box(length, s.width_m, 0.2)}, {"material", material(cp.materialOf(base, "wood"))}, {"state", Json{{"rise_m", rise}, {"run_m", run}}},
              {"placement", placement(0, 0, 0, 0, pitchDeg, 0)}};
+      builtSize(c, run, s.width_m, rise);   // how far it runs along the floor, how wide; how high it climbs is the floors'
+      setBy(c, "height", "the floors it joins", lower->part_id);
       add(s.part_id, stairName, "understood.part", "root", c, Vec{s.x_m + run / 2.0, s.y_m, lower->elevation_m + rise / 2.0});
     }
 
@@ -577,8 +626,16 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     }
     {
       const auto& R = roofToBuild;
+      Json rc{{"bounding", {{"x", X + 2 * R.overhang_m}, {"y", Y + 2 * R.overhang_m}, {"z", 1.0}}}, {"state", Json{{"pitch_deg", R.pitch_deg}}}};
+      // a roof covers the floor plan and rises by its slope: none of its own measures is the roof's to set here
+      if (haveRoof) {
+        builtSize(rc, X + 2 * R.overhang_m, Y + 2 * R.overhang_m, R.kind == "flat" ? R.thickness_m : (X / 2.0 + R.overhang_m) * std::tan(R.pitch_deg * kPi / 180.0));
+        setBy(rc, "length", "the floor plan under it", lowest);
+        setBy(rc, "width", "the floor plan under it", lowest);
+        setBy(rc, "height", R.kind == "flat" ? "its being flat" : "its slope", "");
+      }
       add(roofKey, haveRoof ? cp.nameOf(R.part_id) : "roof (assumed)", haveRoof ? "understood.part" : "understood.piece", haveRoof ? "root" : cp.levels.back().part_id,
-          Json{{"bounding", {{"x", X + 2 * R.overhang_m}, {"y", Y + 2 * R.overhang_m}, {"z", 1.0}}}, {"state", Json{{"pitch_deg", R.pitch_deg}}}}, Vec{0, 0, topZ});
+          rc, Vec{0, 0, topZ});
       const std::string tile = cp.materialOf(R.part_id, "tile");
       if (R.kind == "flat") {
         PlannedEntity e; e.key = roofKey + "/deck"; e.name = "roof deck"; e.semantic_type = "understood.piece"; e.parent_key = roofKey;
@@ -595,13 +652,18 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
           plan.entities.push_back(std::move(e));
         }
         // gable ends: the two slopes leave open triangles at the ends; each is closed with stepped slats (a coarse
-        // gable from boxes), keyed under the roof and in the walls' material
+        // gable from boxes), keyed under the roof and in the walls' material. Every slat stays under both slopes: it is
+        // as wide as the room under the roof's underside at its TOP, and no wider than the walls, so no corner stands
+        // out through the tiles; and the slats are low (about 0.25 m), so the steps they leave under the slopes are
+        // small. Until 2026-10-02 a slat was as wide as the triangle at its middle, and its upper corners stood up to
+        // 0.2 m out of the roof: the rows of white dots in every picture of a pitched roof (test N7G1).
         const std::string gableMaterial = cladding.empty() ? "plaster" : cladding;
-        const int steps = 6;
+        const double under = R.thickness_m / (2.0 * std::cos(pitch));   // the underside lies this far below a slope's middle
+        const int steps = rise > 0.05 ? std::clamp(static_cast<int>(std::ceil(rise / 0.25)), 6, 24) : 0;
         for (int end = -1; end <= 1; end += 2) {
           for (int k = 0; k < steps; ++k) {
             const double z0 = rise * k / steps, z1 = rise * (k + 1) / steps;
-            const double width = 2.0 * (X / 2.0) * (1.0 - (k + 0.5) / steps);   // narrows towards the ridge, inside the overhang
+            const double width = 2.0 * std::min(X / 2.0, half * (1.0 - (z1 + under) / rise));   // narrows towards the ridge
             if (width < 0.2) continue;
             PlannedEntity e; e.key = roofKey + (end < 0 ? "/south gable " : "/north gable ") + std::to_string(k + 1);
             e.name = std::string(end < 0 ? "south" : "north") + " gable, step " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = roofKey;
@@ -610,22 +672,43 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
             plan.entities.push_back(std::move(e));
           }
         }
+        // ... and under each slope a board closes the steps the slats leave: turned with the slope, 1 cm under its
+        // underside (so no face is shared), one step deep, from its foot at the ridge line to where its lower edge
+        // meets the walls' top. The gable is then a clean triangle with no teeth along the roof's edge (2026-10-02: a
+        // fine comb of step ends along the near verge in the pictures; test N7G3).
+        const double step = steps > 0 ? rise / steps : 0.0, deep = step * std::cos(pitch) + 0.01;
+        const double top = R.thickness_m / 2.0 + 0.01, middle = top + deep / 2.0, bottom = top + deep;   // below a slope's middle
+        const double from = bottom * std::tan(pitch), to = (rise - bottom * std::cos(pitch)) / std::sin(pitch);   // along it, from the ridge
+        if (steps > 0 && to > from + 0.2)
+          for (int end = -1; end <= 1; end += 2)
+            for (int side = -1; side <= 1; side += 2) {
+              const double along = (from + to) / 2.0;
+              PlannedEntity e; e.key = roofKey + (end < 0 ? "/south gable edge " : "/north gable edge ") + (side < 0 ? "west" : "east");
+              e.name = std::string(end < 0 ? "south" : "north") + " gable, under the " + (side < 0 ? "west" : "east") + " slope";
+              e.semantic_type = "understood.piece"; e.parent_key = roofKey;
+              e.components = Json{{"geometry", box(to - from, 0.18, deep)}, {"material", material(gableMaterial)}, {"state", Json::object()},
+                                  {"placement", placement(side * (along * std::cos(pitch) - middle * std::sin(pitch)), end * (Y / 2.0 - 0.1),
+                                                          rise - along * std::sin(pitch) - middle * std::cos(pitch), 0.0, side * R.pitch_deg, 0.0)}};
+              plan.entities.push_back(std::move(e));
+            }
       }
     }
 
     // ---- what stands on the roof (a chimney a person added "on the roof"): a block on the east slope with its foot in
-    //      the roof, or on the deck of a flat roof; a size this provider assumed, listed in the plan's assumptions
+    //      the roof, or on the deck of a flat roof; as big as the understanding says, else 0.6 m by 0.6 m and 1.5 m tall,
+    //      a size this provider assumed and listed in the plan's assumptions
     {
       const auto& R = roofToBuild;
       const bool flat = R.kind == "flat";
       const double half = X / 2.0 + R.overhang_m, rise = flat ? 0.0 : half * std::tan(R.pitch_deg * kPi / 180.0);
       int k = 0;
       for (const auto& id : cp.on_roof) {
+        const double bl = cp.statedOr(id, "length", 0.6, 0.1, 5.0), bw = cp.statedOr(id, "width", 0.6, 0.1, 5.0), bh = cp.statedOr(id, "height", 1.5, 0.1, 10.0);
         const double x = flat ? 0.0 : X / 4.0, y = -Y / 4.0 + (k % 3) * (Y / 4.0);
         const double surface = flat ? R.thickness_m : rise * (1.0 - x / half) + R.thickness_m / 2.0;
-        add(id, cp.nameOf(id), "understood.part", roofKey,
-            Json{{"geometry", box(0.6, 0.6, 1.5)}, {"material", material(cp.materialOf(id, "stone"))}, {"state", Json{{"stands_on", roofKey}}}},
-            Vec{x, y, topZ + surface + 0.75 - (flat ? 0.0 : 0.3)});
+        Json c{{"geometry", box(bl, bw, bh)}, {"material", material(cp.materialOf(id, "stone"))}, {"state", Json{{"stands_on", roofKey}}}};
+        builtSize(c, bl, bw, bh);
+        add(id, cp.nameOf(id), "understood.part", roofKey, c, Vec{x, y, topZ + surface + bh / 2.0 - (flat ? 0.0 : 0.3)});
         ++k;
       }
     }
@@ -656,7 +739,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
           const double dx = w.x1 - w.x0, dy = w.y1 - w.y0, len = std::hypot(dx, dy), yaw = std::atan2(dy, dx);
           const double nx = std::sin(yaw), ny = -std::cos(yaw);   // outward normal of a run drawn counter-clockwise
           const nexa::planning::Level& L = cp.levels[static_cast<std::size_t>(std::clamp(w.level, 0, static_cast<int>(cp.levels.size()) - 1))];
-          PlannedEntity e; e.key = a.part_id + "/" + w.side + "_" + std::to_string(w.level); e.name = cp.nameOf(a.part_id) + ", " + w.side + " face, storey " + std::to_string(w.level + 1);
+          PlannedEntity e; e.key = a.part_id + "/" + w.side + "_" + std::to_string(w.level); e.name = cp.nameOf(a.part_id) + ", " + w.side + " face, " + L.name;
           e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
           const double off = w.thickness_m / 2.0 + 0.02;
           e.components = Json{{"geometry", box(len, 0.03, w.height_m - 0.05)}, {"material", material(mat)}, {"state", Json::object()},
@@ -697,8 +780,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
       const int n = slot[level.index]++;
       const double x = -X / 2.0 + 1.0 + (n % std::max(1, static_cast<int>(X - 1.5))) * 1.0, y = -Y / 2.0 + 1.0 + (n / std::max(1, static_cast<int>(X - 1.5))) * 1.0;
-      add(p.part_id, cp.nameOf(p.part_id), "understood.part", level.part_id,
-          Json{{"geometry", box(0.3, 0.3, 0.3)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}},
+      Json c{{"geometry", box(0.3, 0.3, 0.3)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}};
+      // a marker, not the part's size: nothing here lays it out, so no size said for it would change what is drawn
+      builtSize(c, 0.3, 0.3, 0.3);
+      for (const char* m : {"length", "width", "height"}) setBy(c, m, "a marker NEXA draws for a part it has no layout for yet", "");
+      add(p.part_id, cp.nameOf(p.part_id), "understood.part", level.part_id, c,
           Vec{std::min(x, X / 2.0 - 0.5), std::min(y, Y / 2.0 - 0.5), level.elevation_m + 0.2});
     }
 

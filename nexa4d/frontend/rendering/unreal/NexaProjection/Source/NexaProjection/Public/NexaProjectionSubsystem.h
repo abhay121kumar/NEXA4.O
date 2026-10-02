@@ -10,6 +10,7 @@
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/application/understanding_amendment.hpp"
 #include "nexa/foundation/cancellation.hpp"
 #include "nexa/runtime/projector.hpp"
 #include "NexaComposition.h"
@@ -105,6 +106,15 @@ public:
 	 */
 	const FString& Suggestion() const { return LastSuggestion; }
 	/**
+	 * How big each understood part was built on screen now (the last plan drawn, a sketch or a build): what a relative
+	 * change starts from when the understanding holds no size, and what the part card calls NEXA's guess (2026-10-02).
+	 */
+	const nexa::application::BuiltSizes& LastBuilt() const { return LastBuiltSizes; }
+	/** The understood part an entity is or belongs to, as the understanding's own part (a counted copy is that part). */
+	const nexa::knowledge::PhysicalPart* UnderstoodPartRecordOf(uint64 Entity) const;
+	/** The entity that is an understood part, for a part id ("chimney"): the first copy of it. 0 when none is built. */
+	uint64 EntityOfPart(const FString& PartId) const;
+	/**
 	 * What NEXA asks after a refused final build (board cells C1-W3-BE / C1-W3-FE, OPEN-QUESTIONS-INTERFACE-v2.md): one
 	 * plain question per open reason, each with a sentence that settles it when there is one. Recomputed after every
 	 * final build and empty once the build is admitted, so the card always redraws from the backend's latest list.
@@ -119,6 +129,7 @@ public:
 	void UnderstandingNoteAndStage(FString& OutNote, int32& OutStage) const;   // both at once, under one lock, so they always belong together
 	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
 	FString BuildAcknowledgement() const;                       // "Your two storey family home is built: ..." after the final build
+	static FString PlainDuration(double Seconds);               // "9 min 14 s", "45 s"
 	bool SaveUnderstanding(const FString& Path) const;
 	bool LoadUnderstanding(const FString& Path, FString& OutReply);
 	void ClearUnderstanding() { Understanding.Reset(); }
@@ -153,6 +164,7 @@ public:
 	bool UndoInstruction(FString& OutReply);
 	bool RedoInstruction(FString& OutReply);
 	TArray<FString> HistoryLines() const;
+	TArray<FString> DoneLines() const;   // what was asked for and done: no refused sentence (2026-10-02, the parts drawer)
 
 	// selection / isolation
 	void Select(uint64 Entity);
@@ -193,6 +205,11 @@ private:
 	TArray<uint64> RefineQueue;
 	int32 RefineHead = 0;                     // FIFO head; the array is compacted when the head passes half
 	uint64 SelectedId = 0;
+	// The selection through a rebuild of the same thing (a sentence the understanding took): every entity is made anew,
+	// so what is kept is what the selection IS - its understood part and its own name - found again as the pieces land
+	void KeepSelectionThroughRebuild();
+	void RestoreKeptSelection();
+	FString KeptPart, KeptName;
 	uint64 IsolatedId = 0;
 	int32 SpawnedTotalCount = 0;
 	float Explode = 0.f;
@@ -204,6 +221,8 @@ private:
 	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
 	FString LastRefusal;
 	FString LastSuggestion;            // see Suggestion()
+	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
+	int32 ActorsAtExplode = -1;        // how many actors the explode view was last applied to: a rebuild brings new ones
 	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted
 	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
 	FString LastPreviewRefusal;

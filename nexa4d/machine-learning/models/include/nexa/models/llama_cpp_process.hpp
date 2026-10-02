@@ -11,6 +11,8 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
+#include <cstdio>
 #include <filesystem>
 #include <string>
 #include <thread>
@@ -106,24 +108,43 @@ class LlamaCppProcess {
     return {"START_FAILED", "Starting the local runtime is implemented for Windows only."};
 #endif
 
+    // Ready, or not yet: normally within ready_timeout_s; past it the wait goes on while the runtime is still loading
+    // - its memory still growing as the weights come in - up to ready_cap_s, and ends once it has not grown for
+    // ready_stall_s. A slow load is told from a stuck one by whether it still moves, not by the clock alone.
     const auto tStart = std::chrono::steady_clock::now();
-    NEXA_LOG_INFO("Waiting up to " + std::to_string(config_.ready_timeout_s) + " s for the model runtime to load; its own log is " + log_path_);
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(config_.ready_timeout_s);
-    while (std::chrono::steady_clock::now() < deadline) {
+    NEXA_LOG_INFO("Waiting for the model runtime to load: normally within " + std::to_string(config_.ready_timeout_s) + " s, longer while it is still loading, at most "
+                  + std::to_string(config_.ready_cap_s) + " s; its own log is " + log_path_);
+    auto since = [](std::chrono::steady_clock::time_point from) { return std::chrono::duration<double>(std::chrono::steady_clock::now() - from).count(); };
+    std::uint64_t resident = 0;
+    auto lastGrowth = tStart, lastReport = tStart;
+    bool stalled = false;
+    for (;;) {
       std::string body;
       if (httpGetIsOk(config_.host, config_.port, "/health", 2000, &body) && body.find("\"ok\"") != std::string::npos) {
-        { char b[32]; std::snprintf(b, sizeof b, "%.1f", std::chrono::duration<double>(std::chrono::steady_clock::now() - tStart).count());
+        { char b[32]; std::snprintf(b, sizeof b, "%.1f", since(tStart));
           NEXA_LOG_INFO("The model runtime is ready after " + std::string(b) + " s"); }
         running_ = true; return ModelError::none();
       }
 #ifdef _WIN32
       if (process_ && WaitForSingleObject(process_, 0) == WAIT_OBJECT_0) { NEXA_LOG_ERROR("The model runtime exited while loading; see " + log_path_); stop(); return {"START_FAILED", "The model runtime exited while loading. Its log is " + log_path_ + "."}; }
 #endif
+      const std::uint64_t now_resident = residentBytes();
+      if (now_resident > resident + (16ull << 20)) { resident = now_resident; lastGrowth = std::chrono::steady_clock::now(); }
+      const double elapsed = since(tStart);
+      stalled = since(lastGrowth) >= config_.ready_stall_s;
+      if (elapsed >= config_.ready_cap_s || (elapsed >= config_.ready_timeout_s && stalled)) break;
+      if (elapsed >= config_.ready_timeout_s && since(lastReport) >= 30.0) {
+        lastReport = std::chrono::steady_clock::now();
+        char b[200]; std::snprintf(b, sizeof b, "Still loading after %.0f s: %.1f GB of the model in memory and still growing; waiting on, at most %d s",
+                                   elapsed, static_cast<double>(resident) / 1073741824.0, config_.ready_cap_s);
+        NEXA_LOG_INFO(b);
+      }
       std::this_thread::sleep_for(std::chrono::milliseconds(750));
     }
-    NEXA_LOG_ERROR("The model did not finish loading within " + std::to_string(config_.ready_timeout_s) + " s; stopping it");
+    const std::string waited = std::to_string(static_cast<int>(since(tStart) + 0.5));
+    NEXA_LOG_ERROR("The model did not finish loading within " + waited + " s" + (stalled ? ", and it had stopped loading" : "") + "; stopping it");
     stop();
-    return {"NOT_READY", "The model did not finish loading within " + std::to_string(config_.ready_timeout_s) + " seconds."};
+    return {"NOT_READY", "The model did not finish loading within " + waited + " seconds" + (stalled ? ", and it had stopped making progress" : "") + "."};
   }
 
   /** Stops only what we started. A server that was already there when we arrived is left exactly as it was. */
@@ -141,6 +162,21 @@ class LlamaCppProcess {
   const std::string& logPath() const { return log_path_; }
 
  private:
+  // How much of the runtime is in memory now. It grows while the weights load, which tells a slow load from a stuck
+  // one. Read through kernel32's K32GetProcessMemoryInfo, looked up at run time so neither toolchain needs psapi; 0 when
+  // it cannot be read, and the wait then ends at ready_timeout_s, as it always did.
+  std::uint64_t residentBytes() const {
+#ifdef _WIN32
+    struct Counters { DWORD cb; DWORD PageFaultCount; SIZE_T PeakWorkingSetSize; SIZE_T WorkingSetSize; SIZE_T QuotaPeakPagedPoolUsage; SIZE_T QuotaPagedPoolUsage;
+                      SIZE_T QuotaPeakNonPagedPoolUsage; SIZE_T QuotaNonPagedPoolUsage; SIZE_T PagefileUsage; SIZE_T PeakPagefileUsage; };
+    using Query = BOOL(WINAPI*)(HANDLE, Counters*, DWORD);
+    static const Query query = reinterpret_cast<Query>(reinterpret_cast<void*>(GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "K32GetProcessMemoryInfo")));
+    Counters c{}; c.cb = sizeof c;
+    if (process_ && query && query(process_, &c, sizeof c)) return static_cast<std::uint64_t>(c.WorkingSetSize);
+#endif
+    return 0;
+  }
+
   LlamaCppConfig config_;
   bool running_ = false, owned_ = false;
   std::string log_path_;

@@ -27,7 +27,12 @@ struct LlamaCppConfig {
   int port = 8099;
   int threads = 8;
   int context_tokens = 4096;        // half the KV cache: these passes never approach 4k, and memory here is shared with the GPU
-  int ready_timeout_s = 240;        // the 7B takes ~30 s to load on this machine; a cold disk can triple that
+  int ready_timeout_s = 240;        // the 7B takes ~15-30 s to load on this machine; a cold disk can triple that
+  // Past that, the wait goes on while the runtime is still visibly loading (its memory still growing), up to this cap,
+  // and ends early once it has not grown for ready_stall_s. 2026-10-02 18:07: on a machine short of memory the load
+  // took 4 min 0.1 s and was stopped at 240 s, a tenth of a second before it would have answered.
+  int ready_cap_s = 600;
+  int ready_stall_s = 60;
   int request_timeout_s = 900;      // a full structure pass at 3.6 tok/s can run past five minutes
   std::filesystem::path log_dir;    // where the server's own output goes; empty means <repo>/logs/model (log_paths.hpp)
   std::string how_resolved;         // for the error message and the diagnostic record

@@ -34,6 +34,12 @@ public:
 	void FrameEntity(const FBox& BoundsCm);          // fly to one part without losing the current angle
 	void LookFrom(float PitchDeg, float YawDeg);     // an absolute direction, for the presets
 	void UpdatePose();                                // apply the current pose immediately
+	/**
+	 * How much of the view's width the interface covers on each side, as fractions (the conversation column on the
+	 * left). The thing is framed in what is left and stays centred there while it is turned, so a column beside the
+	 * thing never stands over it (owner ruling 2026-10-02; at the owner's 1200x572 layout the home stood behind it).
+	 */
+	void SetViewInsets(float LeftFraction, float RightFraction);
 
 	void SetSmoothing(bool bOn) { bSmooth = bOn; if (!bOn) SnapToWanted(); }
 	bool IsSmoothing() const { return bSmooth; }
@@ -58,4 +64,17 @@ private:
 	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	bool bSmooth = true;
+	float InsetLeft = 0.f, InsetRight = 0.f;          // see SetViewInsets: where the view is now...
+	float WantedInsetLeft = 0.f, WantedInsetRight = 0.f;   // ...and where it eases to, as a card opens or a column is dragged
+	// What was last fitted, and whether the distance still follows that fit: it does until the person zooms, pans or
+	// goes to a part, so a card that opens beside the thing moves the camera back until the thing fits the room left
+	// beside it, and in again when the card closes (2026-10-02: at the owner's size the home stood behind both cards)
+	FBox FitBoundsCm = FBox(ForceInit);
+	float FitRadiusCm = 0.f;
+	bool bFollowsFit = false;
+	float HorizontalHalfFov() const;
+	float FitDistanceFor(float RadiusCm) const;      // the distance at which a sphere this big fits beside the column
+	float RoomDistanceFor(const FBox& BoundsCm) const;   // ... at which the box's corners fit between the column and a card
+	float FittedDistance() const;                     // the first, stepped back towards the second by at most a quarter
+	void BackToFit();                                 // the presets: the fitted distance, for the room there is now
 };

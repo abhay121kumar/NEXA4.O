@@ -558,6 +558,7 @@ class NexaApplication {
         if (nexa::planning::vocabulary::isStoreyName(ph.text) && !nexa::planning::vocabulary::isStoreyName(p.name)) continue;
         p.provenance = nexa::knowledge::Provenance::UserStated; p.source = "the request";
         if (ph.count > 1 && p.count == 1) p.count = ph.count;   // "two hinges": the person's count stands over the model's default
+        if (ph.count_explicit) p.count_stated = true;            // "two hinges", "one window": how many was said
         break;
       }
   }

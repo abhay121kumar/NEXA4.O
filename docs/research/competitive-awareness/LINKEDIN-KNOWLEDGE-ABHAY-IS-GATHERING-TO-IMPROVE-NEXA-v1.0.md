@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 1 October 2026, source 12 added (source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
+**Last updated:** 2 October 2026, source 13 added (source 12 added 1 October 2026; source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -36,6 +36,7 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 10 | none - written here | Shadowmap, sunlight and shadow across a neighbourhood hour by hour (post observed 18 Sep 2026). The deterministic-versus-estimated seam in an answer | ORIGINAL RECORD, not a copy |
 | 11 | none - written here | Backflip AI "Drawing to CAD" (post observed 20 Sep 2026). Thirteen comments from eleven named engineers, checked against Backflip's own Section 2.3 and against the CAD literature; the industry gap register; and a closing section combining sources 7 to 11 | ORIGINAL RECORD, not a copy |
 | 12 | none - written here | Starlix CAD AI, an LLM workbench inside FreeCAD by Atharv Ugale (post observed 1 Oct 2026), and the owner's wider question whether any company has already implemented the NEXA vision: nothing public exists for Starlix; prior art dated from Jan 2024; a clause-by-clause landscape of CAD copilots, world models, mesh generators and generative physics; H8 held | ORIGINAL RECORD, not a copy |
+| 13 | none - written here | Fredgolm.ai (post observed 2 Oct 2026): a wind turbine fan from a sentence to a scored mesh, sliders and a live Onshape feature tree in about 75 s of the company's clock. Company and founders verified on their own site (early access, ex-Google staff engineer); eight-clause classification; where they lag and eight learning candidates; Fredgolm joins the Q11 watch list | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -66,6 +67,10 @@ never in the competitive-awareness note at all. This file gathers all of it.
 13. **Starlix CAD AI post** by Atharv Ugale, an LLM wired into FreeCAD 1.1.3 as a workbench,
     one part from a prompt or a template; the owner asked whether this, or anyone, has already
     built the NEXA vision - posted about 30 Sep 2026, observed 1 Oct 2026.
+14. **Fredgolm.ai wind turbine video** by Alexey Vlaskin, CEO and founder, with Jackson Davey:
+    a sentence with two numbers becomes a parametric part with sliders, STEP and a live Onshape
+    insert; the owner asked whether this makes NEXA fail and what to learn - posted about
+    1 Oct 2026, observed 2 Oct 2026.
 
 ## Standing caution that applies to everything below
 
@@ -81,7 +86,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 12 - verbatim copy
+# SOURCE 1 of 13 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -175,7 +180,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 12 - verbatim copy
+# SOURCE 2 of 13 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1170,7 +1175,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 12 - verbatim copy
+# SOURCE 3 of 13 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3383,7 +3388,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 12 - verbatim extract
+# SOURCE 4 of 13 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3409,7 +3414,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 12 - verbatim extracts
+# SOURCE 5 of 13 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3519,7 +3524,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 12 - verbatim extracts
+# SOURCE 6 of 13 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3548,7 +3553,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3814,7 +3819,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4237,7 +4242,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4569,7 +4574,7 @@ no moat.
 ---
 ---
 
-# SOURCE 10 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 10 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 18 September 2026.
 
@@ -4928,7 +4933,7 @@ missing and dropped parts. This observation is not a market census and proves no
 ---
 ---
 
-# SOURCE 11 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 11 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 20 September 2026.
 
@@ -5748,7 +5753,7 @@ Added for the second batch of comments (20 Sep 2026):
 - Reverse engineering and patent infringement -
   <https://www.upcounsel.com/reverse-engineering-patent-infringement>
 
-# SOURCE 12 of 12 - ORIGINAL RECORD, written directly in this file
+# SOURCE 12 of 13 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 1 October 2026.
 
@@ -6200,13 +6205,367 @@ NEXA's own records read for this entry:
 - The LinkedIn post itself is behind login and was not fetched; the text above is the
   owner's verbatim paste and the owner's screenshots.
 
+# SOURCE 13 of 13 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 2 October 2026.
+
+## Fredgolm.ai: a wind turbine fan from a sentence to an Onshape feature tree in about two minutes (observed 2 October 2026)
+
+### Status and scope
+
+The owner supplied thirteen screenshots (Edge browser, 2 October 2026, the first at
+20:44:25 IST, the rest frames of the post's video with the player's own clock) and asked
+four things: does this make NEXA fail; search everything about the company and say
+whether they have made what NEXA is making; what NEXA should learn to build stronger;
+and where the competitor is lagging. The owner also asked that it be reviewed "like for
+other LinkedIn content", in this file. This is a `Q11` external-capability observation
+only. It amends no charter, approves no dependency, adds no interface, closes no
+checkpoint and changes no R0-R8, N0-N13 or nexa4d verdict. The Part 5 correction
+boundary copied in source 2 governs every sentence here. Source 12's eight-clause
+reading of the vision sentence (C1 to C8) is reused so the two records compare.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the post text or the video captions, by the company;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by the company's own website or blog, the
+  GitHub API, or HTTP responses, read on 2 October 2026;
+- `INFERRED`: a reading of how the product probably works, drawn from the frames and
+  the founder's writing; not stated by the company anywhere inspected;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by anything inspected here;
+- `OWNER_STATED`: the owner's own words in the request.
+
+### Who posted it
+
+**Alexey Vlaskin**, "CEO and Founder at Fredgolm", posting as a person, co-authored
+"with Jackson Davey, GAICD". Shown as `2nd`, so one shared connection with the owner.
+Marked `Yesterday` at 20:44 IST on 2 October 2026, so published on or about
+1 October 2026. Engagement at capture: **28 reactions, 3 comments, 4 reposts**. One
+comment visible, Logan Davis, a 3D modeller: "Nice one!".
+
+What the company's own pages say about the two people (`PRIMARY_SOURCE_SUPPORTED`):
+Alexey Vlaskin, "Co-founder & CEO, ex-Google Engineer"; Jackson Davey, "Co-founder &
+CPO, ex-CBA, ANZ" (Commonwealth Bank and ANZ are Australian banks; GAICD is an
+Australian company-director qualification, so the company is most likely Australian,
+which is `INFERRED`). The founder's blog post "Back to learning" (May 2026) says he
+spent six years at Google, the last two "as a Staff Engineer at Google researching
+agentic systems and evaluating Gemini", and left to finish a PhD. His June 2026 post
+reports a pre-print on code evolution for link prediction and describes "a very simple
+agentic harness that enables sequential improvement of the programs and rigorous
+deterministic evaluation of the final outcomes" and "model combination and
+orchestration". This is a serious builder with research credentials in exactly the
+loop the product appears to use. It is not a weekend project.
+
+### What the post says, verbatim (`POST_ASSERTED`)
+
+> Making progress. Fredgolm takes a wind turbine fan from idea to editable parametric
+> CAD in under 2 minutes of real time. 😎
+
+Video captions, in order: "Creating a parametric wind turbine from a text prompt";
+"Let's add a 4th blade and export to Onshape"; "Editable parametric CAD in minutes";
+end card "Fredgolm.ai - Generate. Iterate. Optimise. - fredgolm.ai". Speed badges of
+8x, 16x and 4x appear on the video; a separate "time elapsed" overlay shows the
+company's own real clock.
+
+### What was observed, frame by frame (`SCREENSHOT_OBSERVED`)
+
+| # | Clock | Frame | What is visible |
+|---|---|---|---|
+| 1 | 20:44:25 IST | feed | Post header and text. Cover image: an Onshape-style part studio with Front, Top and Right planes and a four-blade turbine, blue shaded, swept airfoil blades, bullet hub; caption "Creating a parametric wind turbine from a text prompt". 28 reactions, 3 comments, 4 reposts. |
+| 2 | video, 8x | prompt box | Typing: "Create for me a wind turbine fan with three blades. Blades leng". Buttons **Attach Ref** and **Attach .md**. |
+| 3 | video | prompt box | The prompt's tail: "...ral hub has aerodynamic shape like a cone or a bullet." A dropdown **Auto Complexity** and a button **Generate 3D**. Below, Logan Davis's comment "Nice one!" (8h). |
+| 4 | video, 16x | the web app | Header "Fredgolm", a Status pill, Home, Import, Settings, Sign Out. "Session ID: 905c6a15...". Left: the prompt; "Fredgolm 3D Agent"; "Generating 3D model..."; "Rendering 3D mesh representation to STL format..."; "0% elapsed"; **Stop Agent**. Overlay **time elapsed 0:25**. Input placeholder: "Describe your 3D CAD model in detail (e.g., 'A 30mm Staunton chess pawn with weighted base')...". |
+| 5 | player 0:13 | the web app, full | Full prompt: **"Create for me a wind turbine fan with three blades. Blades length is 100mm, central hub has aerodynamic shape like a cone or a bullet."** Agent messages: "Generating 3D model..."; "Generated Variant from Step 1 (Score: 0.94/1.0)". Panel **Generated CAD Geometry Files**, "Score: 0.94/1.0", "Selected": **Download GLB**, **Download STEP**, **Insert Onshape**. Progress "Rendering 3D mesh representation to STL format... 25% elapsed". Right: a viewer with a purple low-detail mesh of a three-blade fan at 120 degrees; "Score: 0.945/1.0"; bounding box **176.8 x 50 x 204.2 mm**; Reset, Top, Front, Side, Wireframe; "Drag to rotate · Scroll to zoom · Right-click drag to pan". Panel **Adjustable CAD Parameters**, labelled **Deterministic Refinement**: Blade Length = 100 mm (slider 60 to 150); Num Blades = 3 (2 to 6); Hub Radius = 16 mm (10 to 30); Hub Length = 50 mm (30 to 80); Hub Base Height = 14 mm (8 to 25); button **Adjust Geometry Parameters**. Overlay **time elapsed 1:15**. |
+| 6 | 0:14 | sliders | Caption "Let's add a 4th blade and export to Onshape". The cursor drags **Num Blades** from 3. |
+| 7 | 0:19, 4x | viewer | A four-blade purple mesh at 90 degrees; "Score: 0.945/1.0"; bounding box **232 x 50 x 232 mm**. |
+| 8 | 0:22, 8x | files | Four thumbnails (one isometric, three orthographic) of the four-blade fan. **Generated CAD Geometry Files**: Download GLB, Download STEP, **Inserting...** (the Onshape button mid-action), **Download JPEG**. "Rate this geometry output: **Helpful** / **Needs Work**". |
+| 9 | 0:24, 4x | Onshape | A part studio with a variables table: blade_length **100 mm**, hub_radius 0.016 m, hub_length 0.05 m, hub_base_height 0.014 m, root_chord 0.018 m, root_thickness 0.005 m, tip_chord 0.007 m, blade_tip_thickness 0.001 m, two more partly cropped (0.003 m, 0.025 m). The four-blade model in wireframe-shaded view with Front, Top, Right planes. Caption "Editable parametric CAD in minutes". |
+| 10 | 0:27, 4x | Onshape | blade_length edited to **110 mm**; the blades regenerate longer. |
+| 11 | 0:31 | Onshape, shaded | Bullet hub with a small nub at the nose and a small hole on the hub face; four swept blades with section lines. |
+| 12 | 0:34 | Onshape, from above | The hub's circular face selected (orange); the hole and nub visible; four blades. |
+| 13 | end | end card | "Fredgolm.ai - Generate. Iterate. Optimise. - fredgolm.ai". |
+
+Consistency checks on the frames: the bounding boxes are coherent with the sliders.
+Four blades of 100 mm on a 16 mm hub give 232 mm across, which matches frame 7; three
+blades at 120 degrees give about 174 by 201 mm, which matches frame 5 within the airfoil
+chord. So the mesh preview is driven by the same parameters as the export. The person
+typed **two** numbers (three blades, 100 mm) and the system produced **at least ten**
+named parameters; the hole and the nub on the hub were never asked for and are not
+explained anywhere in the frames.
+
+What the frames together show: a sentence with two dimensions becomes, in about 75
+seconds of the company's own clock, a parametric program with named variables, a
+scored mesh preview, five sliders that regenerate the mesh deterministically, and a
+STEP plus a live insert into Onshape where the variables remain editable and the
+geometry regenerates. One part, one object, one person who knew to say "100mm".
+
+### What primary sources support (`PRIMARY_SOURCE_SUPPORTED`), and what nothing supports
+
+Checked 2 October 2026:
+
+- `fredgolm.ai` answers with HTTP 200 from "Google Frontend" (hosted on Google Cloud).
+  Its sitemap lists two pages: the home page and `/contacts`. Title: "Fredgolm.ai |
+  Editable CAD in Minutes". Meta description: "Fredgolm.ai is developing AI-assisted
+  tools that help engineering teams turn design intent, reference images and existing
+  geometry into editable parametric CAD models." Open Graph description adds "built
+  with aerospace and hardware teams".
+- The home page, verbatim: "From concept to CAD. Transform design intent into editable
+  parametric CAD models. Create multiple designs in minutes. Optimise for what your
+  customers care about." Export targets: **Fusion, Onshape, FreeCAD, .STEP, .STL,
+  .JPEG**. "Exports as a fully editable feature tree, not a flattened mesh." How it
+  works: "1 Describe - Describe the part in natural language, upload a mesh, drawing or
+  concept image. 2 Generate - Fredgolm.ai creates an editable parametric CAD model, not
+  just a mesh. 3 Iterate - Modify dimensions, constraints or features while preserving
+  robust design history." Status: "Built quietly with engineering teams. Fredgolm.ai is
+  currently in development. We are speaking with early users and technical partners..."
+  Calls to action: "Try Demo" (to `3d.fredgolm.ai`), "Request Early Access", and a
+  30-minute founder call whose menu lists "Generating multiple design variants fast",
+  "Weight or strength optimization on an existing part", "Turning a sketch or reference
+  image into CAD", "Simulation, FEA, or manufacturing validation".
+- `3d.fredgolm.ai` shows only "Fredgolm.ai - Build the Future", Home, Sign In, Get
+  Started and "Loading Fredgolm..." without a login. Its meta text is generic SaaS
+  boilerplate ("the all-in-one platform to build, launch, and scale").
+- `blog.fredgolm.ai` is the founder's personal research blog (nine posts, February 2025
+  to June 2026) about AlphaEvolve-style code evolution, verification limits, agentic
+  harnesses and his move from Google to a PhD. **No post describes the product's
+  geometry method, model, pricing, funding, customers or founding date.**
+- GitHub repository search for `fredgolm`: six hits, all unrelated. "Fredgolm" is the
+  Russian transliteration of the mathematician Fredholm; the repositories are
+  Fredholm-equation solvers (one description, in Russian: "solving Volterra and
+  Fredholm equations by several methods"). No company code is public.
+- Web searches for "Fredgolm", "fredgolm.ai" and "Alexey Vlaskin" return **no press,
+  no funding record, no app-store listing, no third-party review**. The only
+  descriptions of the product are the company's own.
+
+So: the company, the two founders, the export targets, the early-access status and
+the founder's background are `PRIMARY_SOURCE_SUPPORTED`. The "under 2 minutes" claim
+is supported only by the company's own clock overlay in its own video
+(`POST_ASSERTED`). Pricing, customers ("aerospace and hardware teams"), the Onshape
+integration beyond the video, accuracy, and anything about the generation method are
+`NOT_INDEPENDENTLY_VERIFIED`.
+
+**How it probably works (`INFERRED`, stated so it can be checked later, never relied
+on):** the frames show a "Variant from Step 1" with a score, a deterministic parameter
+layer, named variables in metres landing in Onshape, and a founder who publishes on
+code evolution with "rigorous deterministic evaluation". The consistent reading is: a
+model writes a parametric program (a CAD script with named variables), the program is
+executed by a kernel to a mesh and a STEP, an evaluator scores the result, possibly
+across several variants, and the chosen program's variables are exposed as sliders and
+pushed into Onshape as variables. That is "model proposes a program, deterministic
+execution, deterministic evaluation". It is the same shape as NEXA's T4 split (model
+proposes, NEXA validates, a provider raises geometry deterministically), applied to one
+part with a CAD kernel at the end instead of a coarse world.
+
+### The owner's words (`OWNER_STATED`)
+
+> i got new thing from the technology check this nexa get fail? a this company already
+> from prompt to 3d model genrating check and do google search all realted to that
+> company are maked what nexa doing? what could be the leanring for nexa to build
+> strong from there compeatioer, where competatior lagging?
+
+### Classification against the vision sentence (the eight clauses of source 12)
+
+| Clause | Fredgolm, as shown and as its site says | Occupied? |
+|---|---|---|
+| C1 a normal person | the audience is "engineering teams", "aerospace and hardware teams"; the prompt carried "100mm"; the placeholder example is "A 30mm Staunton chess pawn with weighted base". But "aerodynamic shape like a cone or a bullet" is ordinary language, handled | partly |
+| C2 any physical thing | one mechanical part or one object per session; variants of the same part; no assembly, no room, no home | no |
+| C3 described in natural language | yes, with optional reference image, mesh or drawing | **yes** |
+| C4 created immediately and persistently | yes: a STEP file and a live Onshape feature tree with variables, in about 75 s of their clock. This is the strongest C4 in this file so far: engineering-grade and editable in a real CAD | **yes, strongly** |
+| C5 explore every part | no part list; blades and hub are features of one body; nothing is named as a part with a role or a relation | no |
+| C6 change it conversationally | change is by **sliders on parameters the system chose**; the fourth blade was added by dragging, not by saying; the site's "Iterate" step is "modify dimensions, constraints or features". A change the sliders do not cover is not shown | partly, not by conversation |
+| C7 behaves and changes through time | none: a wind turbine fan that does not turn, no wind, no load, no time | no |
+| C8 through understanding | nothing shows what the system understood a "wind turbine fan" to be; a number "0.945/1.0" stands in for an explanation; ten parameters appear from two, with no source for the other eight; the hole and the nub are unexplained | no |
+
+Three of eight clauses occupied, one strongly. Fredgolm is the best occupant of C4 in
+this file, better than Starlix (claimed, not public), Zoo (its own modeller) or the mesh
+generators. It does not touch C5, C7 or C8, and it reaches C6 only by sliders.
+
+### Does this make NEXA fail? (`OWNER_STATED` question 1)
+
+No, by the same test as source 12: no system occupies all eight clauses, and this one
+occupies three. But the honest sharpening is bigger than Starlix's was. Fredgolm is a
+real company with an ex-Google staff engineer who has published on exactly the
+generate-execute-evaluate loop, it is already talking to engineering teams, and it has
+delivered the one thing NEXA has postponed to Q5: an engineering-grade, editable
+export. **If NEXA's eventual exit path to real CAD looks like Fredgolm's, Fredgolm will
+have had a two-year head start on it.** That changes nothing about Q5's timing (after
+N13), but it settles Q5's method: emit a parametric program to an adopted kernel, and
+plan to insert into Onshape, Fusion or FreeCAD rather than invent a file format.
+
+### Have they made what NEXA is making? (`OWNER_STATED` question 2)
+
+They have made NEXA's **last step** for a single part, and made it well. They have not
+made NEXA's **first step** at all: there is no understanding of the thing, no parts
+with roles, no relations, no refusal, no provenance, no conversation after the shape
+exists, and no time. Where the two overlap (a sentence becomes a persistent editable
+thing), Fredgolm is faster and more exact. Where they do not overlap, Fredgolm is
+absent, not behind.
+
+### Where the competitor is lagging (`OWNER_STATED` question 4), each tied to a NEXA rule
+
+1. **No understanding is shown.** The person cannot see what Fredgolm took "wind
+   turbine fan" to mean before the geometry arrived. NEXA's rule since 2 October 2026
+   is the opposite: the Understood tab and a plain-English statement of what was asked,
+   what was found and the one question (owner ruling, "NEXA must say plainly what it
+   did not understand"). This is the clearest gap and NEXA already has the rule.
+2. **No provenance.** Two numbers in, ten out. Which of root_chord 18 mm, tip thickness
+   1 mm, hub base 14 mm were assumed, and from what? Nothing says. NEXA's understanding
+   records every value's source (`user_stated`, `model_inferred`,
+   `retrieved_reference`, `provider_default`) and the vision contract says an
+   assumption is not understanding. NEXA has the data; it should be on screen.
+3. **A number instead of a reason.** "Score 0.945/1.0" tells the person nothing they
+   can act on. NEXA's admission with reasons ("refused, 2 reasons: the staircase is not
+   said to connect two storeys") is the stronger move, provided it is in plain English.
+   The owner's 2 October ruling already requires that.
+4. **Change by slider, not by sentence.** The sliders are the parameters the system
+   decided to expose. A change outside them ("make the blades thinner at the tip",
+   "turn it into a ceiling fan") is not shown to be possible without a new generation.
+   NEXA's correction loop (N7 = create plus correction loop; N8 = modify geometry) is
+   conversational by design. The lesson is about speed, below.
+5. **Nothing moves.** A turbine that never turns, in a product whose site offers
+   "Simulation, FEA, or manufacturing validation" as a call topic. C7 is NEXA's ground
+   and nobody in this file has stood on it with editable parts. A fan that turns with a
+   wind speed the person can change is the smallest possible 4D demonstration.
+6. **One part, one engineer, numbers in the prompt.** The placeholder and the audience
+   say so. NEXA's C1 and C2 remain unoccupied by this competitor.
+7. **Unexplained geometry.** The hole and the nub on the hub were not asked for. In an
+   engineering tool that is exactly the "silent wrong dimension" Starlix's author warned
+   about. NEXA's generated-piece rule (a provider's piece is never itself an understood
+   part) and its assumption list are the defence; they must be visible.
+8. **Not public, cloud only, sped-up video.** Early access, a login wall, a Google-hosted
+   backend, and 4x to 16x playback with the company's own clock. By this file's standing
+   caution, "under 2 minutes" is a claim until a stranger times it. NEXA's shippable path
+   is local (contract section 4); that is a difference, not yet an advantage, until
+   NEXA's local path is fast enough to matter.
+
+### The learning for NEXA, to build stronger (`OWNER_STATED` question 3)
+
+Interaction and evidence candidates only. None is an architecture change, none names a
+NEXA interface after this product, and none enters a cycle cell without the owner's
+decision, per the UI direction of 2 October 2026 (one card with tabs, nothing the owner
+did not name).
+
+1. **Make the understanding the hero, because they have none.** Every value with its
+   source, every part with its role, the refusal in plain words. This is where NEXA is
+   already different; the task is to show it, not to build it. (Understood tab, Parts
+   tab; owner's UI direction.)
+2. **A size change must be as fast as a slider.** When the person says "make the blades
+   longer", the understanding is amended and the coarse world re-raised deterministically
+   with **no model call**. NEXA already has `nexa amend` and the provider is
+   deterministic; the measured expectation for that step should be well under a second,
+   and the stopwatch should show it. Fredgolm proves people expect instant deterministic
+   change after generation; NEXA can give it by sentence instead of by slider.
+3. **Show the thing from more than one side.** Their four thumbnails let the person check
+   the shape at a glance. NEXA's pictures already exist at 1200x572; whether the Part tab
+   should offer top, front and side views is the owner's call. Candidate only.
+4. **The simplest 4D demonstration is a thing that moves.** A fan that turns, a door that
+   opens, a staircase that is climbed: one behaviour, scrubbable, deterministic, on the
+   Timeline the owner kept. Fredgolm cannot answer this at all today.
+5. **Q5's method is now observed working at small scale.** When the time comes (after
+   N13), the exit path is: understanding -> parametric program with named variables ->
+   adopted kernel -> STEP and a live insert into a CAD the person already uses. Fredgolm
+   shows a two-person team can do the last three arrows. NEXA should never spend a day
+   on a kernel, exactly as Q5 says.
+6. **Feedback with reasons, not thumbs.** "Helpful / Needs Work" collects a bit. NEXA's
+   correction loop collects the correction itself ("the staircase connects the ground
+   and first floor") and keeps it as `user_stated`. That is richer; keep it.
+7. **Reference inputs are a later lane.** "Attach Ref" and "Attach .md" are a drawing, a
+   photo or a spec as context. NEXA's knowledge-source boundary exists
+   (`IKnowledgeSource`) and any new source needs owner approval. Note it, do nothing.
+8. **The speed gap is the same gap as yesterday, measured again.** About 75 s of their
+   clock for one part on cloud hardware; 9.4 to 12.1 minutes of model time for NEXA's
+   home on CPU, outline at 66-72 s against 30 s. Owned by N10 (decision D1); mitigated
+   by previews while the model works (ruling of 27 September). This record adds urgency,
+   not a new task.
+
+### What NEXA must not adopt
+
+- Sliders as the primary way to change a thing. The vision says conversation; sliders
+  expose only what the system chose to expose. If sizes are ever shown as adjustable, it
+  is in the owner's one card, with provenance beside each value, and never instead of
+  the sentence.
+- A bare score as the system's self-assessment. T4 and T6 require reasons.
+- A single-part, single-object scope, or an engineering-teams-only audience.
+- A cloud backend as the shippable path (contract section 4).
+- Any export or kernel work before N13 (Q5), however attractive the Onshape insert looks.
+- Treating "under 2 minutes" as measured. Their clock, their video, their speed badges.
+- Naming any NEXA tab, step or control after this product.
+
+### Sharpened risk, honest
+
+- **The exit path is no longer theoretical.** Yesterday's record said the middle is empty
+  and both ends are closing in. Fredgolm is the bottom end, two people, already inserting
+  variables into Onshape. If they add "explain what you understood" and "say it instead
+  of sliding it", they are in NEXA's middle for single parts, and they have the kernel
+  NEXA lacks. The founder's research is literally about evaluating and iterating agentic
+  programs. Expect them to move.
+- **NEXA's defensible ground is unchanged and still unshown.** Understanding with
+  provenance, plain-English refusal, conversational correction, parts with roles, and
+  behaviour through time. N7 was built out on 2 October and awaits the owner's ruling;
+  nothing in it has been seen by a stranger. The gap between "built out" and "shown" is
+  where every risk in this file lives.
+- **A fan is a better first 4D demonstration than a home.** Not a change of category
+  ladder (the owner set home first, 12 September), but a note for N12's generic assembly
+  and the engine: the moment NEXA shows one thing turning under a changeable condition,
+  it has done what no system in this file has done with editable parts.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. Q11 awareness only. H8 unchanged: no
+system observed builds understanding of a physical thing from an ordinary person's
+sentence and carries it through parts, conversation and time. Q5 unchanged in timing
+(after N13) and now settled in method (parametric program to an adopted kernel, insert
+into the person's CAD). **Fredgolm.ai joins Zoo Zookeeper on the standing Q11 watch
+list**; re-read both at each cooldown and whenever either posts. The eight learning
+candidates above are for the owner to accept or reject one by one; none is applied by
+this record. The recommended action is unchanged from source 12: ship cycle 1, and make
+the understanding visible before anyone outside sees NEXA.
+
+### Sources checked (2 October 2026)
+
+Company:
+
+- Fredgolm home page (title, meta, "How it works", exports, founders, early access) -
+  <https://fredgolm.ai/>
+- Fredgolm sitemap (two pages) - <https://fredgolm.ai/sitemap.xml>
+- Fredgolm contacts page - <https://fredgolm.ai/contacts>
+- Fredgolm demo app, login wall only - <https://3d.fredgolm.ai/>
+- Founder's blog, nine posts Feb 2025 to Jun 2026; "Back to learning" (May 2026) on six
+  years at Google and two as Staff Engineer on agentic systems and Gemini evaluation;
+  "Intriguing process of code evolution and model selection" (Jun 2026) on deterministic
+  evaluation and model orchestration - <https://blog.fredgolm.ai/>
+- GitHub API repository search `fredgolm`: six unrelated Fredholm-equation repositories -
+  <https://api.github.com/search/repositories?q=fredgolm>
+- Web searches for "Fredgolm", "fredgolm.ai", "Alexey Vlaskin": no press, funding,
+  listing or third-party review found; the LinkedIn post and company page are behind
+  login and were not fetched. The post text and frames above are the owner's screenshots.
+
+Field context surfaced by the searches (not about Fredgolm, kept for the Q11 file):
+
+- RealCADBench: Benchmarking Parametric CAD Modeling from Industrial Design Intents
+  (Sep 2026) - <https://arxiv.org/pdf/2609.03773>
+- Text-to-CAD Evaluation with CADTests (May 2026) - <https://arxiv.org/pdf/2605.07807>
+- ExpConCAD: Experience-Guided Text-to-CAD Generation (Aug 2026) -
+  <https://arxiv.org/pdf/2608.24760>
+- CADDesigner: Conceptual CAD Model Generation with a General-Purpose Agent (Aug 2025) -
+  <https://arxiv.org/pdf/2508.01031>
+- Text2CAD, NeurIPS 2024 spotlight - <https://sadilkhan.github.io/text2cad-project/>
+
+NEXA's own records read for this entry:
+
+- NEXA vision contract - `nexa4d/docs/baseline/NEXA-VISION-CONTRACT-v1.md`
+- NEXA programme plan, Q5 - `nexa4d/docs/roadmap/NEXA-PROGRAMME-PLAN-2026-09-29.md`
+- NEXA week-0 baseline v4 - `nexa4d/docs/results/cycle-1/week-0/BASELINE-V4.md`
+- Source 12 of this file (the eight clauses and the landscape table)
+- Downloaded page copies: `nexa4d/third_party/ai_agent_debugging/scratch/source13-20261002/`
+
 ---
 ---
 
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 12 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 13 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,

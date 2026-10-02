@@ -32,6 +32,7 @@ public class NexaStudio : ModuleRules
 		{
 			"Core", "CoreUObject", "Engine", "InputCore",
 			"Slate", "SlateCore", "RenderCore", "RHI", "ImageCore", "ImageWrapper",
+			"ApplicationCore",   // the clipboard: "Copy" puts the whole conversation on it (2026-10-02)
 			"NexaProjection"
 		});
 	}

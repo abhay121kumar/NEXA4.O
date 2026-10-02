@@ -514,6 +514,78 @@ class ModificationInterpreter {
     return it == colourTable().end() ? nullptr : &it->second;
   }
 
+  /** The words that start a request to do something ("make", "add", "widen"): a sentence beginning with one is a request
+   *  even when it ends in a question mark ("make the roof flat?"). */
+  static bool isActionWord(const std::string& word) {
+    const std::string w = lower(word);
+    return actionWords().count(w) != 0 || changeVerbs().count(w) != 0;
+  }
+
+  /**
+   * The one word this reader knows that `word` is a slip of - one letter off for a short word, two for a longer one
+   * ("biger" -> "bigger", "mkae" -> "make") - from the reader's own vocabulary and any `more` the caller reads too.
+   * Empty when the word is known already, when nothing is that close, or when two words are equally close: then the
+   * person is asked, never guessed for (2026-10-02: "make the wall biger" was answered 'I do not know "biger"').
+   */
+  /** Whether `word` is one this reader reads (a verb, a comparative, a measure, a material, a colour, a shape). */
+  static bool knowsWord(const std::string& word) {
+    const std::string w = lower(word);
+    for (const auto& k : vocabulary()) if (k == w) return true;
+    return false;
+  }
+
+  static std::string nearestKnownWord(const std::string& word, const std::vector<std::string>& more = {}) {
+    const std::string w = lower(word);
+    if (w.size() < 3 || std::any_of(w.begin(), w.end(), [](unsigned char c) { return std::isdigit(c) != 0; })) return {};
+    std::vector<std::string> known(more.begin(), more.end());
+    for (const auto& k : vocabulary()) known.push_back(k);
+    for (const auto& k : known) if (k == w) return {};
+    const std::size_t allowed = w.size() <= 5 ? 1 : 2;
+    std::string best; std::size_t bestD = allowed + 1; bool tie = false;
+    for (const auto& k : known) {
+      if (k.size() < 3) continue;
+      const std::size_t d = distance(w, k);
+      if (d < bestD) { bestD = d; best = k; tie = false; } else if (d == bestD && k != best) tie = true;
+    }
+    return bestD <= allowed && !tie ? best : std::string();
+  }
+
+ private:
+  // every word this reader reads, from its own tables: one list, so a near miss is measured against what is read
+  static const std::vector<std::string>& vocabulary() {
+    static const std::vector<std::string> s = [] {
+      std::vector<std::string> out;
+      for (const auto& [k, v] : comparatives()) out.push_back(k);
+      for (const auto& [k, v] : baseAdjectives()) out.push_back(k);
+      for (const auto& [k, v] : measureNouns()) out.push_back(k);
+      for (const auto& [k, v] : materials()) out.push_back(k);
+      for (const auto& [k, v] : shapes()) out.push_back(k);
+      for (const auto& [k, v] : changeVerbs()) out.push_back(k);
+      for (const auto& k : colours()) out.push_back(k);
+      for (const auto& k : actionWords()) out.push_back(k);
+      return out;
+    }();
+    return s;
+  }
+  static const std::set<std::string>& actionWords() {
+    static const std::set<std::string> s = {"make", "set", "change", "turn", "raise", "lift", "lower", "drop", "move", "put", "place", "shift",
+                                            "paint", "colour", "color", "show", "reveal", "hide", "remove", "delete", "isolate", "rename", "call",
+                                            "undo", "redo", "revert", "take", "add"};
+    return s;
+  }
+  static std::size_t distance(const std::string& a, const std::string& b) {
+    std::vector<std::size_t> prev(b.size() + 1), cur(b.size() + 1);
+    for (std::size_t j = 0; j <= b.size(); ++j) prev[j] = j;
+    for (std::size_t i = 1; i <= a.size(); ++i) {
+      cur[0] = i;
+      for (std::size_t j = 1; j <= b.size(); ++j) cur[j] = std::min({prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1)});
+      std::swap(prev, cur);
+    }
+    return prev[b.size()];
+  }
+
+ public:
+
  private:
 
   // "by 10 cm", "to 60 cm", "40 cm", "50%", "by half", "twice"

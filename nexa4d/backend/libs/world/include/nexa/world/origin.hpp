@@ -109,16 +109,18 @@ struct OriginRecord {
     return r;
   }
   /** One sentence for a person: "assumed by storey-envelope (assumed-openings) to realise 'walls'". */
+  // Said to a person, so in a person's words: NEXA did it, never the id of the code inside NEXA that did it, and never
+  // "realise" (2026-10-02: the owner read "storey-envelope generated it to realise the Walls"). The provider id and the
+  // assumption id stay on the record itself, for the engineering detail.
   std::string describe(const std::string& semanticName) const {
-    const std::string who = provider_id.empty() ? std::string("NEXA") : provider_id;
     switch (kind) {
       case OriginKind::UserStated: return "You asked for it.";
       case OriginKind::RetrievedClaim: return "A licensed source listed it and the model kept it.";
       case OriginKind::ModelHypothesis: return "The model said the " + semanticName + " is part of it; nothing has checked that yet.";
-      case OriginKind::ValidatedDerivation: return "NEXA derived it from the model's own roles and names.";
-      case OriginKind::ProviderDefault: return who + " filled it in with a default.";
-      case OriginKind::ProviderAssumption: return who + " assumed it (" + assumption_id + ") for the " + semanticName + "; the understanding did not name it.";
-      case OriginKind::GeneratedPiece: return who + " generated it to realise the " + semanticName + ".";
+      case OriginKind::ValidatedDerivation: return "NEXA worked it out from what the model said each part is and from the parts' names.";
+      case OriginKind::ProviderDefault: return "NEXA filled it in with a usual value; nobody said it.";
+      case OriginKind::ProviderAssumption: return "NEXA assumed it for the " + semanticName + "; nothing you or the model said named it.";
+      case OriginKind::GeneratedPiece: return "NEXA made it as a piece of the " + semanticName + ".";
       default: return "Made before NEXA recorded origins; where it came from is not known.";
     }
   }

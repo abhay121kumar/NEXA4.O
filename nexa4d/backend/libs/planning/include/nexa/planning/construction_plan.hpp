@@ -91,9 +91,20 @@ struct ConstructionPlan {
   std::vector<std::string> on_roof;
   std::vector<Attached> layers, members;
   std::vector<std::string> assumptions, limitations;
+  // What the understanding states for each part's own size (part id -> measure -> metres, the largest when said more
+  // than once), so a provider builds a part at the size it was given - a chimney "1 m wide", a foundation "0.5 m tall" -
+  // and uses its own default only where nothing was said (2026-10-02: the card said "Foundation height about 0.5 m"
+  // beside a foundation built 0.3 m tall).
+  std::map<std::string, std::map<std::string, double>> stated_sizes;
 
   /** Enough to raise an envelope: at least one level and a footprint with area. */
   bool hasEnvelope() const { return !levels.empty() && footprint.x_m > 0.0 && footprint.y_m > 0.0; }
+  /** The size the understanding states for `part_id`'s `measure`, when it lies in [lo, hi]; else `fallback`. */
+  double statedOr(const std::string& part_id, const std::string& measure, double fallback, double lo, double hi) const {
+    auto p = stated_sizes.find(part_id); if (p == stated_sizes.end()) return fallback;
+    auto m = p->second.find(measure); if (m == p->second.end()) return fallback;
+    return m->second >= lo && m->second <= hi ? m->second : fallback;
+  }
   std::string nameOf(const std::string& part_id) const { auto it = names.find(part_id); return it == names.end() ? part_id : it->second; }
   std::string materialOf(const std::string& part_id, const std::string& fallback) const { auto it = materials.find(part_id); return it == materials.end() || it->second.empty() ? fallback : it->second; }
 

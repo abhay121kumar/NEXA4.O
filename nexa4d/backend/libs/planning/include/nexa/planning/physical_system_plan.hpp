@@ -69,6 +69,7 @@ struct SemanticPart {
   std::string id, name, system, parent, material;
   std::string shape = "unknown";           // box | cylinder | sphere | cone | torus | disc | tube | plate | rod | profile | unknown
   int count = 1;
+  bool count_stated = false;               // someone said how many; otherwise a capability's convention chooses
   SemanticRole role = SemanticRole::Unknown;
   std::string material_behaviour = "unknown";   // rigid | flexible | soft_tissue | fluid | granular | unknown (N2)
   std::string provenance = "model_inferred", source, claim_id;   // claim_id (N4): the retrieved claim the part came from, when it did

@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-02 12:20.
+Status as of 2026-10-02 22:10. N7 is closed; N8 is next.
 
 ---
 
@@ -55,6 +55,10 @@ Backend
 - [x] 4. Save and reopen gives the same home; every built piece says where it came from
 - [x] 5. The whole conversation works on the saved answers (CLI: 24 of 24 turns built on six answers, including the two
   live answers that failed on 2 Oct; the world checker passes on each)
+- [x] 5b. Your 13:04 run (2 Oct), each gap a mechanism: windows nobody counted are one on each side of each floor, in
+  the sketch and the build alike; "make the walls bigger" starts from the size built; a question is answered and
+  never applied; a part's name alone is described; "biger" is answered with "bigger"; a selected window is its part;
+  the gable stays under the pitched roof and closes it (no white dots, no teeth along its edge)
 - [ ] 6. Bug fixes only
 
 Frontend
@@ -66,6 +70,11 @@ Frontend
 - [x] 6. One column to type and read (your check of 2 Oct): what you said and what NEXA answered, newest at the bottom;
   NEXA's questions are lines in it with one-click sentences; "coarse" gone from every line; a typo is answered with the
   part meant ("Did you mean the Roof?") instead of starting a new thing
+- [x] 7. Every card with text can be read whole (your 13:04 request): drag a card's edge to widen it, A- / A+ for the
+  text size, "Full view" for the conversation, "Copy" and "Save" for all of it; the cards and the parts list in plain
+  words; the explode view and the camera follow every rebuild; a change keeps the part you had selected; the Timeline
+  button only for a thing that moves; the part's card whole at your 1200x572; a card beside the home moves the view
+  back just enough to keep the home in sight
 
 Machine learning
 - [~] Every Thursday: three runs of the home prompt, scored, nothing changed (the acceptance runs of 2 Oct are scored)
@@ -95,7 +104,8 @@ Decisions waiting for you
 - [you] X4: may NEXA count a door or window it supplies, or must it ask you, as now?
 - [you] X5: when the model's answer lost one piece and the rest passes every check, keep refusing and ask again (your
   2026-09-10 ruling; your 11:11 run waited 8 minutes for that), or build what remains and say what was left out?
-- [you] Is N7 accepted? Read the record, look at the pictures, then rule
+- [x] N7 accepted and closed by you, 2026-10-02 22:10 (your live run of 21:44); the AI agent's mistakes and the rules
+  for N8 are in `N7-AI-AGENT-MISTAKES-AND-RULES-FOR-N8.md`
 
 Cooldown 1 — 16 to 20 Nov — [you] decide what Cycle 2 builds
 

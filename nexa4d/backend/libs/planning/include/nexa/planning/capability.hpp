@@ -108,11 +108,17 @@ struct CompletionDemand {
   std::string fills_with;              // the provider's word for one of them ("level")
   std::vector<std::string> names;      // names the request itself gave, in order; empty when it named none
   std::string source_constraint_id;
+  // A count, not instances (2026-10-02): the part whose number nobody stated, and the number this provider builds of it
+  // by its own convention (`required`; `represented` is the count the understanding holds now). The application writes
+  // that number into the understanding - still marked unstated - so what the person reads and asks about is what is
+  // built. Empty for a demand of instances (the levels).
+  std::string part_id;
   int missing() const { return required > represented ? required - represented : 0; }
+  bool changesACount() const { return !part_id.empty() && required != represented; }
   Json toJson() const {
     return Json{{"slot", slot_id}, {"need", need}, {"basis", basis}, {"required", required}, {"represented", represented},
                 {"missing", missing()}, {"role", role}, {"fills_with", fills_with}, {"names", names},
-                {"source_constraint_id", source_constraint_id}};
+                {"source_constraint_id", source_constraint_id}, {"part_id", part_id}};
   }
 };
 

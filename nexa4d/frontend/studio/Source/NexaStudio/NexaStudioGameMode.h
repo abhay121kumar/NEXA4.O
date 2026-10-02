@@ -40,11 +40,16 @@ public:
 private:
 	void StepCapture(float DeltaSeconds);
 	void StepUiShot(float DeltaSeconds);
+	TSharedPtr<class SNexaStudioPanel> UiPanel() const;   // the interface the person sees, for the picture sequence
 	void StepCameraTest(float DeltaSeconds);
 	void StepUnderstandTest(float DeltaSeconds);
 	void WriteCameraTest();
 	void EnsureEnvironment();
 	void PlaceGround(const FBox& BoundsCm);
+	// The camera frames a NEW thing from the home angle; the same thing built again after a change keeps the person's
+	// view, and is fitted again only when it has outgrown what the camera was last fitted to (2026-10-02).
+	FString LastFramedRoot;
+	FBox LastFramedBounds = FBox(ForceInit);
 	void WriteCaptureReport();
 	void EnsureCaptureRig();
 	bool TakeShot(const FString& ShotName);   // captures, measures, writes the PNG; true once a real frame is stored

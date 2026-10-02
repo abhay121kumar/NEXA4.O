@@ -64,7 +64,7 @@ class SemanticPlanner final : public IPhysicalPlanner {
     for (const auto& sys : g.systems) s.systems.push_back({sys.id, sys.name, sys.purpose});
     for (const auto& p : g.parts) {
       SemanticPart sp; sp.id = p.id; sp.name = p.name; sp.system = p.system; sp.parent = g.part(p.parent) ? p.parent : ""; sp.material = p.material;
-      sp.shape = name(p.shape); sp.count = p.count; sp.role = roleFromName(name(p.role)); sp.material_behaviour = name(p.material_behaviour); sp.provenance = name(p.provenance); sp.source = p.source; sp.claim_id = p.claim_id;
+      sp.shape = name(p.shape); sp.count = p.count; sp.count_stated = p.count_stated; sp.role = roleFromName(name(p.role)); sp.material_behaviour = name(p.material_behaviour); sp.provenance = name(p.provenance); sp.source = p.source; sp.claim_id = p.claim_id;
       for (const auto& d : g.dimensions) if (d.part == p.id) sp.sizes.push_back({name(d.measure), d.si(), name(d.provenance)});
       s.parts.push_back(sp);
     }
@@ -299,12 +299,19 @@ class WorldPlanningService {
     // A repeated need the REQUEST fixes the number of - the stacked levels - is resolved first. It has to come before
     // the slot round: the slots a provider declares depend on how many levels there are (vertical circulation is only
     // needed when there are two), and the gate cannot report on levels that do not exist yet.
+    // The same round settles a count nobody stated (how many windows), by the capability's own convention.
     const auto demands = provider->demands(first.system);
     bool changed = false;
-    for (const auto& d : demands) if (d.missing() > 0) changed = true;
+    for (const auto& d : demands) if (d.missing() > 0 || d.changesACount()) changed = true;
     if (changed) {
       completeDemands(understanding.graph, demands, report);
+      // revalidated, and a degraded mark kept: an answer that lost information stays one, whatever completion adds
+      // (2026-10-02: a window count settled here made every degraded answer read as clean, and its question vanished)
+      const bool degraded = understanding.assessment.degraded;
+      const auto original = understanding.original_diagnostics;
+      const auto removed = understanding.removed_information;
       understanding = revalidate(understanding);
+      if (degraded) understanding.markDegraded(original, removed);
       first = plan(understanding, revision);
       provider = registry_->construction(first.construction.provider_id);
       if (!provider) return first;
@@ -329,6 +336,11 @@ class WorldPlanningService {
       report.assumed += slotReport.assumed;
       report.unresolved += slotReport.unresolved;
       report.placed += slotReport.placed;
+      // a part completion has just added may have a count nobody stated (the window a source lists): the capability's
+      // convention settles it now - the number its build draws - so what NEXA says and what is built agree (2026-10-02)
+      std::vector<nexa::planning::CompletionDemand> counts;
+      for (const auto& d : provider->demands(planner_->plan(understanding))) if (d.changesACount()) counts.push_back(d);
+      if (!counts.empty()) completeDemands(understanding.graph, counts, report);
     }
     if (report.outcomes.empty()) return first;
     // NEXA's own reasoning over what completion added (owner ruling 2026-10-02): the staircase it worked out joins the

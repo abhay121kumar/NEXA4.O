@@ -195,9 +195,9 @@ int main(int argc, char** argv) {
   { PhysicalGraph g = g0; bool staircaseHasSize = false; for (const auto& d : g.dimensions) if (d.part == "staircase") staircaseHasSize = true;
     const Amendment a = amendUnderstanding(g, "make the staircase bigger");
     h.check("M2_bigger_on_a_part_with_no_known_size_is_refused_with_how_to_say_one", !staircaseHasSize && a.understood && !a.applied
-            && a.problem.find("no size is known for the staircase") != std::string::npos && toJson(g).dump() == toJson(g0).dump(), a.problem); }
+            && a.problem.find("does not know how big the staircase") != std::string::npos && toJson(g).dump() == toJson(g0).dump(), a.problem); }
   { PhysicalGraph g = g0; const Amendment a = amendUnderstanding(g, "make it bigger");
-    h.check("M3_bigger_about_the_whole_thing_still_asks_which_part", a.understood && !a.applied && a.problem.find("say which part") != std::string::npos, a.problem); }
+    h.check("M3_bigger_about_the_whole_thing_still_asks_which_part", a.understood && !a.applied && a.problem.find("Say which part") != std::string::npos, a.problem); }
   { PhysicalGraph g = g0; const Amendment a = amendUnderstanding(g, "make the roof flat");
     h.check("N6_a_shape_sentence_is_still_read_as_a_shape", a.applied && a.measure == "shape" && a.relation.empty(), a.problem); }
 
@@ -260,13 +260,13 @@ int main(int argc, char** argv) {
     return n;
   };
   { UnderstandingResult v = asBuilt(); const Built b = planBuild(v, 9);
-    h.control("C3_without_the_sentence_the_built_home_does_not_have_five_windows", partsNamed(b.w, "window") != 5, std::to_string(partsNamed(b.w, "window"))); }
+    h.control("C3_without_the_sentence_the_built_home_does_not_have_twelve_windows", partsNamed(b.w, "window") != 12, std::to_string(partsNamed(b.w, "window"))); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add four windows in the walls", 10, a);
     const PhysicalPart* win = v.validated.graph.part("window");
     int planned = 0; for (const auto& e : b.o.plan.entities) if (e.semantic_type == "understood.part" && (e.key == "window" || e.key.rfind("window#", 0) == 0)) ++planned;
-    h.check("P1_four_more_windows_make_five_and_five_are_built", a.applied && win && win->count == 5 && Has(a.explanation, "There are now 5 windows")
-            && b.admitted && b.why.empty() && planned == 5 && partsNamed(b.w, "window") == 5,
+    h.check("P1_four_more_windows_on_the_eight_built_make_twelve_and_twelve_are_built", a.applied && win && win->count == 12 && win->count_stated && Has(a.explanation, "There are now 12 windows")
+            && b.admitted && b.why.empty() && planned == 12 && partsNamed(b.w, "window") == 12,
             Join(a.explanation) + " / " + b.reasons + " planned=" + std::to_string(planned) + " built=" + std::to_string(partsNamed(b.w, "window"))); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "there are six windows", 11, a);
@@ -339,13 +339,13 @@ int main(int argc, char** argv) {
   { UnderstandingResult v = asBuilt(); Amendment a;
     amendAndBuild(v, "\xE2\x80\x9CMake the ground-floor walls bigger.\xE2\x80\x9D", 20, a);   // in curly quotes, as pasted
     h.check("I1_a_sentence_in_quotation_marks_is_read_as_the_words_inside_them", a.understood && a.intent.verb == "resize" && a.intent.measure == "size"
-            && a.problem.find("do not know the word") == std::string::npos && (a.applied || a.problem.find("no size is known for the Walls") != std::string::npos),
+            && a.problem.find("do not know the word") == std::string::npos && (a.applied || a.problem.find("does not know how big the Walls") != std::string::npos),
             a.intent.verb + " " + a.intent.target + " / " + a.problem); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     amendAndBuild(v, "Increase the height of the ground-floor walls by 0.5 m.", 21, a);
     h.check("I2_increase_the_height_of_by_an_amount_is_a_change_of_height_by_that_much", a.understood && a.intent.verb == "resize" && a.intent.measure == "height"
             && a.intent.amount_kind == "delta" && std::abs(a.intent.amount - 0.5) < 1e-9 && a.problem.find("do not know the word") == std::string::npos
-            && (a.applied || a.problem.find("no height is known for the Walls") != std::string::npos), a.intent.verb + " " + a.intent.measure + " " + a.intent.amount_kind + " / " + a.problem); }
+            && (a.applied || a.problem.find("does not know how tall the Walls") != std::string::npos), a.intent.verb + " " + a.intent.measure + " " + a.intent.amount_kind + " / " + a.problem); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add 0.5 m to the height of the ground floor", 22, a);
     const PhysicalDimension* h2 = nullptr; for (const auto& d : v.validated.graph.dimensions) if (d.part == "ground_floor" && d.measure == Measure::Height) h2 = &d;
@@ -378,8 +378,8 @@ int main(int argc, char** argv) {
     const PhysicalPart* win = v.validated.graph.part("window");
     bool inWalls = false, inFloor = false;
     for (const auto& r : v.validated.graph.relationships) if (r.type == RelationType::OpensThrough && r.from.rfind("window", 0) == 0) { if (r.to == "walls_2") inWalls = true; if (r.to == "first_floor") inFloor = true; }
-    h.check("W3_a_window_asked_for_on_a_floor_is_in_the_wall_said_so_and_the_home_is_built", a.applied && win && win->count == 3 && inWalls && !inFloor && b.admitted && b.why.empty()
-            && partsNamed(b.w, "window") == 3 && Has(a.explanation, "Added 2 windows in the Walls") && Has(a.explanation, "cannot yet place them exactly 'in back side of home' or choose the floor")
+    h.check("W3_a_window_asked_for_on_a_floor_is_in_the_wall_said_so_and_the_home_is_built", a.applied && win && win->count == 10 && inWalls && !inFloor && b.admitted && b.why.empty()
+            && partsNamed(b.w, "window") == 10 && Has(a.explanation, "Added 2 windows in the Walls") && Has(a.explanation, "cannot yet place them exactly 'in back side of home' or choose the floor")
             && Has(a.explanation, "they go where there is space in the Walls"), Join(a.explanation) + " / " + b.reasons + " count=" + std::to_string(win ? win->count : -1)); }
   // asked, never guessed, and nothing changes: the one question each, in plain words (owner ruling 2026-10-02)
   auto asks = [&](const std::string& sentence, const std::string& needle, const std::string& label) {
@@ -397,6 +397,195 @@ int main(int argc, char** argv) {
   asks("there are no windows", "NEXA cannot take a part away yet", "Q8_taking_a_part_away_is_refused_plainly");
   { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "put the door beside the window");
     h.check("Q9_put_the_door_beside_the_window_is_still_a_move_not_an_addition", !a.applied && !a.reply_is_final, a.problem); }
+  // ---- the owner's run of 2026-10-02 13:04 (N7, round 4): one rule for how many windows nobody counted, sizes from
+  //      what was built, a question answered and never applied, a part's name alone described, a misspelt word answered
+  //      with the word meant - each judged on what NEXA says AND on the world it then builds
+  using nexa::application::BuiltSizes;
+  using nexa::application::builtSizesOf;
+  // the sides the windows stand on: "south_0", whoever owns the run
+  auto windowSides = [](const nexa::planning::CreationPlan& plan, bool assumed) {
+    std::multiset<std::string> sides;
+    for (const auto& e : plan.entities) {
+      const bool isWindow = assumed ? e.key.find("/assumed window") != std::string::npos
+                                    : (e.semantic_type == "understood.part" && (e.key == "window" || e.key.rfind("window#", 0) == 0));
+      if (isWindow) sides.insert(e.parent_key.substr(e.parent_key.find('/') + 1));
+    }
+    return sides;
+  };
+  auto plannedBox = [](const nexa::planning::CreationPlan& plan, const std::string& key, const char* axis) {
+    for (const auto& e : plan.entities)
+      if (e.key == key && e.components.contains("geometry") && e.components.at("geometry").contains(axis)) return e.components.at("geometry").at(axis).get<double>();
+    return std::numeric_limits<double>::quiet_NaN();
+  };
+  { UnderstandingResult v = asBuilt();
+    const PhysicalPart* win = v.validated.graph.part("window");
+    const Built b = planBuild(v, 70);
+    const auto sides = windowSides(b.o.plan, false);
+    const std::set<std::string> distinct(sides.begin(), sides.end());
+    h.check("N7C1_windows_nobody_counted_are_one_on_each_side_of_each_floor_and_the_understanding_says_so",
+            win && win->count == 8 && !win->count_stated && b.admitted && partsNamed(b.w, "window") == 8 && sides.size() == 8 && distinct.size() == 8,
+            std::to_string(win ? win->count : -1) + " counted, " + std::to_string(partsNamed(b.w, "window")) + " built on " + std::to_string(distinct.size()) + " sides");
+    // the sketch drawn while no window is understood yet: the same windows on the same sides, so the sketch and the
+    // build never disagree again (the owner's sketch had eleven, the build one)
+    UnderstandingResult s = u;
+    auto& parts = s.validated.graph.parts; parts.erase(std::remove_if(parts.begin(), parts.end(), [](const PhysicalPart& p) { return p.role == PartRole::Opening; }), parts.end());
+    auto& rels = s.validated.graph.relationships;
+    rels.erase(std::remove_if(rels.begin(), rels.end(), [&](const PhysicalRelation& r) { return !s.validated.graph.part(r.from) || !s.validated.graph.part(r.to); }), rels.end());
+    s.validated = WorldPlanningService::revalidate(s.validated);
+    const PlanOutcome sketch = service.plan(s.validated, 71);
+    const auto sketched = windowSides(sketch.plan, true);
+    h.check("N7C2_the_sketch_and_the_build_have_the_same_windows_on_the_same_sides", sketch.ok && sketched == sides,
+            std::to_string(sketched.size()) + " sketched, " + std::to_string(sides.size()) + " built"); }
+  { auto j = toJson(g0);
+    for (auto& p : j["parts"]) p.erase("count_stated");
+    if (!j["parts"].empty()) j["parts"][0]["count"] = 3;
+    PhysicalGraph back; fromJson(j, back);
+    bool othersUnstated = true; for (std::size_t i = 1; i < back.parts.size(); ++i) othersUnstated = othersUnstated && (back.parts[i].count > 1) == back.parts[i].count_stated;
+    h.check("N7C3_an_answer_saved_before_counts_were_marked_reads_a_count_above_one_as_said", !back.parts.empty() && back.parts[0].count == 3 && back.parts[0].count_stated && othersUnstated); }
+  { UnderstandingResult v = asBuilt(); Amendment a; amendAndBuild(v, "add four windows in the walls", 72, a);
+    PhysicalGraph back; fromJson(toJson(v.validated.graph), back);
+    const PhysicalPart* w1 = back.part("window");
+    h.check("N7C4_a_count_the_person_gave_is_saved_as_theirs", a.applied && w1 && w1->count == 12 && w1->count_stated, Join(a.explanation)); }
+
+  // ---- sizes: what was built is where "bigger" starts when nothing was said, and what another part decides stays
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 73);
+    const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const auto walls = built.find("walls_2"), win = built.find("window");
+    const bool wallsOk = walls != built.end() && walls->second.has("length") && walls->second.has("width") && walls->second.has("height") && walls->second.set_by.count("height");
+    const bool winOk = win != built.end() && win->second.copies == 8 && win->second.has("width") && win->second.has("height")
+                    && std::fabs(win->second.m.at("width") - 1.2) < 0.06 && std::fabs(win->second.m.at("height") - 1.2) < 0.06;
+    h.check("N7B1_how_each_part_was_built_is_read_from_the_plan_with_what_decides_each_measure", wallsOk && winOk,
+            std::string(wallsOk ? "" : "walls ") + (winOk ? "" : "window"));
+    const double footBefore = plannedBox(b0.o.plan, "foundation_2", "x");
+    Amendment a; const Built b = [&] { a = amendUnderstanding(v.validated.graph, "make the walls bigger", &built); v.validated = WorldPlanningService::revalidate(v.validated); return planBuild(v, 74); }();
+    bool heightWritten = false; const PhysicalDimension* L = nullptr;
+    for (const auto& d : v.validated.graph.dimensions) if (d.part == "walls_2") { if (d.measure == Measure::Height) heightWritten = true; if (d.measure == Measure::Length) L = &d; }
+    const double footAfter = plannedBox(b.o.plan, "foundation_2", "x");
+    h.check("N7B2_bigger_walls_grow_from_the_size_built_their_height_is_said_to_be_the_floors_and_the_home_is_built_bigger",
+            a.applied && L && L->provenance == Provenance::Derived && !heightWritten && Has(a.explanation, "comes from the floors") && b.admitted && footAfter > footBefore + 0.5,
+            Join(a.explanation) + " / " + a.problem + " foundation " + std::to_string(footBefore) + " -> " + std::to_string(footAfter)); }
+  { UnderstandingResult v = asBuilt(); Amendment a0; const Built b0 = amendAndBuild(v, "put a chimney on the roof", 75, a0);
+    const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const Amendment a = amendUnderstanding(v.validated.graph, "make the chimney bigger", &built);
+    v.validated = WorldPlanningService::revalidate(v.validated);
+    const Built b = planBuild(v, 76);
+    const double x = plannedBox(b.o.plan, "chimney", "x"), y = plannedBox(b.o.plan, "chimney", "y"), z = plannedBox(b.o.plan, "chimney", "z");
+    h.check("N7B3_a_bigger_chimney_is_built_bigger", a.applied && b.admitted && std::fabs(x - 0.72) < 1e-6 && std::fabs(y - 0.72) < 1e-6 && std::fabs(z - 1.8) < 1e-6,
+            Join(a.explanation) + " / " + a.problem + " built " + std::to_string(x) + " x " + std::to_string(y) + " x " + std::to_string(z)); }
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 77); const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const Amendment a = amendUnderstanding(v.validated.graph, "make the windows bigger", &built);
+    v.validated = WorldPlanningService::revalidate(v.validated);
+    const Built b = planBuild(v, 78); const BuiltSizes after = builtSizesOf(b.o.plan);
+    const bool grown = after.count("window") && after.at("window").has("width") && std::fabs(after.at("window").m.at("width") - 1.44) < 0.01 && std::fabs(after.at("window").m.at("height") - 1.44) < 0.01;
+    h.check("N7B4_bigger_windows_are_built_bigger", a.applied && b.admitted && grown, Join(a.explanation) + " / " + a.problem); }
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 79); const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const std::string before = toJson(v.validated.graph).dump();
+    const Amendment a = amendUnderstanding(v.validated.graph, "make the walls taller", &built);
+    h.check("N7B5_the_walls_are_as_tall_as_the_floors_so_the_reply_offers_the_floor_instead", !a.applied && a.reply_is_final && a.problem.find("comes from the floors") != std::string::npos
+            && a.suggestion == "make the Ground Floor taller" && toJson(v.validated.graph).dump() == before, a.problem + " | " + a.suggestion);
+    const Amendment r = amendUnderstanding(v.validated.graph, "make the roof bigger", &built);
+    h.check("N7B6_the_roof_covers_the_floor_plan_so_the_reply_says_which_part_to_change", !r.applied && r.problem.find("comes from the floor plan") != std::string::npos
+            && r.suggestion == "make the Ground Floor bigger" && toJson(v.validated.graph).dump() == before, r.problem + " | " + r.suggestion); }
+  { UnderstandingResult v = asBuilt(); Amendment a; const Built b = amendAndBuild(v, "make the foundation 0.5 m tall", 80, a);
+    const double z = plannedBox(b.o.plan, "foundation_2", "z");
+    h.check("N7B7_a_foundation_said_to_be_half_a_metre_tall_is_built_half_a_metre_tall", a.applied && b.admitted && std::fabs(z - 0.5) < 1e-6, Join(a.explanation) + " z=" + std::to_string(z)); }
+
+  // ---- asked, never applied; a name alone, described
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 81); const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const std::string before = toJson(v.validated.graph).dump();
+    const Amendment q = amendUnderstanding(v.validated.graph, "there are six windows?", &built);
+    h.check("N7Q1_a_question_about_how_many_is_answered_and_changes_nothing", !q.applied && q.reply_is_final && q.answer.find("No: there are 8 windows") != std::string::npos
+            && q.suggestion == "there are six windows" && toJson(v.validated.graph).dump() == before, q.answer + " | " + q.problem);
+    const Amendment m = amendUnderstanding(v.validated.graph, "how many windows are there?", &built);
+    h.check("N7Q2_how_many_is_answered_with_where_they_are", m.answer.find("There are 8 windows, in the Walls") != std::string::npos && toJson(v.validated.graph).dump() == before, m.answer);
+    const Amendment n = amendUnderstanding(v.validated.graph, "window", &built);
+    h.check("N7Q3_a_part_named_alone_is_described_with_something_to_say_about_it", !n.applied && n.answer.find("The 8 windows are") != std::string::npos && !n.suggestion.empty()
+            && toJson(v.validated.graph).dump() == before, n.answer + " | " + n.suggestion);
+    const Amendment big = amendUnderstanding(v.validated.graph, "how big is the window", &built);
+    h.check("N7Q4_how_big_is_answered_from_what_was_built", big.answer.find("built 1.2 m wide and 1.2 m tall") != std::string::npos, big.answer);
+    PhysicalGraph g = v.validated.graph; const Amendment r = amendUnderstanding(g, "make the roof flat?", &built);
+    h.check("N7Q5_a_request_with_a_question_mark_is_still_a_request", r.applied && r.measure == "shape", r.problem + " " + r.answer); }
+
+  // ---- a misspelt word: the word meant, the sentence tried first, then offered
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 82); const BuiltSizes built = builtSizesOf(b0.o.plan);
+    const std::string before = toJson(v.validated.graph).dump();
+    const Amendment a = amendUnderstanding(v.validated.graph, "make the wall biger", &built);
+    h.check("N7T1_a_misspelt_word_is_answered_with_the_word_meant_and_the_sentence_tried_first", !a.applied && a.reply_is_final && a.problem.find("Did you mean \"bigger\"?") != std::string::npos
+            && a.suggestion == "make the wall bigger" && toJson(v.validated.graph).dump() == before, a.problem + " | " + a.suggestion);
+    const Amendment s = amendUnderstanding(v.validated.graph, a.suggestion.empty() ? std::string("make the wall bigger") : a.suggestion, &built);
+    h.check("N7T2_and_the_sentence_offered_applies", s.applied, s.problem); }
+
+  // ---- plainly: no provenance words, no three decimals, no "planned again" in anything said about a change
+  { UnderstandingResult v = asBuilt(); const Built b0 = planBuild(v, 83); const BuiltSizes built = builtSizesOf(b0.o.plan);
+    std::vector<std::string> said;
+    for (const char* s : {"Increase the height of the ground floor by 0.5 m.", "make the Roof flat", "make the walls bigger", "make the windows bigger", "there are six windows?",
+                          "window", "make the wall biger", "make the walls taller", "make the roof bigger", "add four windows in the walls", "how big is the window"}) {
+      UnderstandingResult w = v; const Amendment a = amendUnderstanding(w.validated.graph, s, &built);
+      said.push_back(a.problem); said.push_back(a.answer); for (const auto& e : a.explanation) said.push_back(e);
+    }
+    std::string bad;
+    for (const auto& line : said) {
+      for (const char* word : {"derived", "replacing", "stated", "unknown", "provenance", "plate", "storey", "planned again", "user_stated", "provider", "role"})
+        if (line.find(word) != std::string::npos) bad += std::string(word) + " in: " + line + " | ";
+      if (line.find(".000") != std::string::npos) bad += "three decimals in: " + line + " | ";
+    }
+    h.check("N7P1_what_nexa_says_about_a_change_or_a_question_is_in_plain_words", bad.empty(), bad); }
+
+  // ---- the gable under a pitched roof (2026-10-02, every picture of the home: rows of white dots on both slopes). The
+  //      slats that close each end must stay under the slopes - a corner above a slope's underside stands out through
+  //      the tiles - and must still close the end. Judged on the BUILT world, each slat's top corners in each slope's
+  //      own frame, so the check holds whatever the angle and whichever way the slopes are turned.
+  { UnderstandingResult v = asBuilt(); const Built b = planBuild(v, 84);
+    // a piece as a box in its own frame: where it is, the way into its frame, its size; slopes and gable pieces alike
+    struct Piece { nexa::foundation::Transform at, to; double x = 0, y = 0, z = 0; nexa::foundation::Aabb box; bool slat = false; };
+    auto num = [](const nexa::world::Component* g, const char* key) { double x = 0.0; const auto* p = g ? g->props.find(key) : nullptr; return p && nexa::foundation::propertyNumber(*p, x) ? x : 0.0; };
+    auto pieceOf = [&](nexa::foundation::Id id) { const auto* g = nexa::world::geometryOf(b.w, id); const auto t = nexa::world::worldTransform(b.w, id);
+                                                  return Piece{t, t.inverse(), num(g, "x"), num(g, "y"), num(g, "z"), nexa::world::ownBounds(b.w, id)}; };
+    std::vector<Piece> slopes, gable; std::vector<nexa::foundation::Aabb> slats; int south = 0, north = 0; double southY = 0.0, northY = 0.0;
+    for (const auto& [id, e] : b.w.entities()) {
+      if (e.name.find("slope of the roof") != std::string::npos) { slopes.push_back(pieceOf(id)); continue; }
+      const bool s = e.name.rfind("south gable", 0) == 0, n = e.name.rfind("north gable", 0) == 0;
+      if (!s && !n) continue;
+      gable.push_back(pieceOf(id));
+      if (e.name.find("step") == std::string::npos) continue;
+      gable.back().slat = true; slats.push_back(gable.back().box); (s ? south : north)++; (s ? southY : northY) = gable.back().box.centre().y;
+    }
+    std::string out;
+    for (const auto& k : gable) for (int i = 0; i < 8; ++i) {
+      const nexa::foundation::Vec3 c = k.at.apply({(i & 1 ? 0.5 : -0.5) * k.x, (i & 2 ? 0.5 : -0.5) * k.y, (i & 4 ? 0.5 : -0.5) * k.z});
+      for (const auto& s : slopes) {
+        const nexa::foundation::Vec3 L = s.to.apply(c);
+        if (std::fabs(L.x) <= s.x / 2.0 && std::fabs(L.y) <= s.y / 2.0 && L.z > -s.z / 2.0 + 1e-6 && out.size() < 600)
+          out += "a gable's corner at x " + std::to_string(c.x) + ", z " + std::to_string(c.z) + " is " + std::to_string(L.z + s.z / 2.0) + " m above a slope's underside | ";
+      }
+    }
+    h.check("N7G1_no_piece_of_a_gable_stands_out_through_the_roof", b.admitted && slopes.size() == 2 && !slats.empty() && out.empty(), std::to_string(gable.size()) + " pieces; " + out);
+    double widest = 0.0, highest = -1e9, lowest = 1e9, left = 1e9, right = -1e9, top = -1e9, eave = 1e9;
+    for (const auto& a : slats) { widest = std::max(widest, a.max.x - a.min.x); highest = std::max(highest, a.max.z); lowest = std::min(lowest, a.min.z); }
+    for (const auto& s : slopes) { left = std::min(left, s.box.min.x); right = std::max(right, s.box.max.x); top = std::max(top, s.box.max.z); eave = std::min(eave, s.box.min.z); }
+    h.check("N7G2_and_each_end_is_still_closed_from_the_walls_to_near_the_ridge", south > 0 && north > 0 && widest >= 0.8 * (right - left) && top - highest <= 0.6 && lowest - eave <= 0.2,
+            "widest " + std::to_string(widest) + " of " + std::to_string(right - left) + ", " + std::to_string(top - highest) + " m short of the ridge, "
+            + std::to_string(lowest - eave) + " m above the eaves");
+    // ... and closed right up under the slopes: points just under each slope's underside, in each gable's plane, from
+    // near the ridge to near the walls' corners, all lie inside a piece of the gable - a step left open shows as a tooth
+    // along the roof's edge (2026-10-02: a fine comb along the near verge once the slats stayed under the slopes)
+    const double middle = (left + right) / 2.0;
+    std::string open; int tried = 0, openWithSlatsAlone = 0;
+    auto holds = [](const Piece& k, const nexa::foundation::Vec3& p) { const auto L = k.to.apply(p);
+      return std::fabs(L.x) <= k.x / 2.0 + 1e-6 && std::fabs(L.y) <= k.y / 2.0 + 1e-6 && std::fabs(L.z) <= k.z / 2.0 + 1e-6; };
+    for (const double gy : {southY, northY}) for (const auto& s : slopes) for (int i = 1; i < 60; ++i) for (const double depth : {0.03, 0.12, 0.25, 0.4}) {
+      const nexa::foundation::Vec3 p = s.at.apply({-s.x / 2.0 + s.x * i / 60.0, gy - s.at.position.y, -s.z / 2.0 - depth});
+      const double off = std::fabs(p.x - middle);
+      if (off < 0.3 || off > widest / 2.0 - 0.05 || p.z < lowest + 0.05) continue;
+      ++tried;
+      if (!std::any_of(gable.begin(), gable.end(), [&](const Piece& k) { return k.slat && holds(k, p); })) ++openWithSlatsAlone;
+      if (!std::any_of(gable.begin(), gable.end(), [&](const Piece& k) { return holds(k, p); }) && open.size() < 600)
+        open += "open at x " + std::to_string(p.x) + ", z " + std::to_string(p.z) + ", " + std::to_string(depth) + " m under a slope | ";
+    }
+    h.check("N7G3_and_it_is_closed_right_up_under_the_slopes_so_no_teeth_show_along_the_roofs_edge", tried > 200 && open.empty(), std::to_string(tried) + " points; " + open);
+    // detection control: the same points, with the slats alone, find the steps open (the comb in the pictures)
+    h.control("C4_without_the_boards_under_the_slopes_the_steps_are_found_open", openWithSlatsAlone > 0, std::to_string(openWithSlatsAlone) + " of " + std::to_string(tried)); }
+
   // ---- save and reopen (board cells C1-W4-BE, C1-W4-QA): the amended home saved and reopened is the same understanding,
   //      it builds the same world, and every entity in that world says where it came from (zero unexplained entities)
   { UnderstandingResult v = asBuilt(); Amendment a1, a2;
@@ -541,13 +730,13 @@ int main(int argc, char** argv) {
       }
       h.check("L1_nexa_breaks_the_support_circle_itself_and_says_so_plainly", nexa::application::supportCircle(L.validated.graph).empty() && circleSaid);
       h.check("L2_the_windows_and_doors_are_openings_and_in_the_only_wall", openings == 2 && hosted == 2 && openingsSaid, std::to_string(openings) + " openings, " + std::to_string(hosted) + " hosted");
-      h.check("L3_the_live_answer_is_admitted_and_built_without_any_sentence", lb.admitted && lb.why.empty() && partsNamed(lb.w, "Windows") == 1 && partsNamed(lb.w, "Doors") == 1, lb.reasons + " " + lb.o.detail);
+      h.check("L3_the_live_answer_is_admitted_and_built_without_any_sentence", lb.admitted && lb.why.empty() && partsNamed(lb.w, "Windows") == 8 && partsNamed(lb.w, "Doors") == 1, lb.reasons + " " + lb.o.detail);
       Amendment a1, a2, a3;
       const Built b1 = amendAndBuild(L, "add four windows in the walls", 51, a1);
       const Built b2 = amendAndBuild(L, "put a chimney on the roof", 52, a2);
       const Built b3 = amendAndBuild(L, "add a kitchen on the ground floor", 53, a3);
       h.check("L4_the_three_corrections_apply_and_the_home_is_built_after_each", a1.applied && a2.applied && a3.applied && b1.admitted && b2.admitted && b3.admitted
-              && partsNamed(b1.w, "Windows") == 5, a1.problem + a2.problem + a3.problem + " / " + b1.reasons + " / " + b2.reasons + " / " + b3.reasons);
+              && partsNamed(b1.w, "Windows") == 12, a1.problem + a2.problem + a3.problem + " / " + b1.reasons + " / " + b2.reasons + " / " + b3.reasons);
     }
     // round 2, run 1 (05:25): "Floors" given the role level (three floors for two), saved as degraded with nothing removed
     UnderstandingResult M; const bool ml = app.load((std::filesystem::path(argv[4]) / "live2-20261002-0525.json").string(), M);
@@ -564,7 +753,7 @@ int main(int argc, char** argv) {
       const Built c1 = amendAndBuild(M, "add four windows in the walls", 61, m1);
       const Built c2 = amendAndBuild(M, "put a chimney on the roof", 62, m2);
       const Built c3 = amendAndBuild(M, "add a kitchen on the ground floor", 63, m3);
-      h.check("L7_and_after_each_of_the_three_corrections", m1.applied && m2.applied && m3.applied && c1.admitted && c2.admitted && c3.admitted && partsNamed(c1.w, "window") == 5,
+      h.check("L7_and_after_each_of_the_three_corrections", m1.applied && m2.applied && m3.applied && c1.admitted && c2.admitted && c3.admitted && partsNamed(c1.w, "window") == 12,
               m1.problem + m2.problem + m3.problem + " / " + c1.reasons + " / " + c2.reasons + " / " + c3.reasons);
     }
   }

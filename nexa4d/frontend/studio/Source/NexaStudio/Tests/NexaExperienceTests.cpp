@@ -15,6 +15,7 @@
 #include "NexaCameraPawn.h"
 #include "NexaEntityActor.h"
 #include "NexaProjectionSubsystem.h"
+#include "nexa/world/origin.hpp"
 
 namespace
 {
@@ -358,6 +359,76 @@ bool FNexaNearMiss::RunTest(const FString&)
 	Guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
 	TestTrue(TEXT("and the home is built again with a flat roof: fewer pieces, no gable"), Reply.Contains(TEXT("Built again")) && P->EntityCount() < Before && P->EntityCount() > 8);
+	return true;
+}
+
+// 2026-10-02 13:04, the owner's run: the sketch showed a window on every side and the finished home one; "there are six
+// windows?" was applied as a statement and took a window away; "make this bigger" with window 5 selected was read as a
+// part called "window 5". The windows nobody counted are one on each side of each floor, a question is answered and
+// changes nothing, and a selected copy is its part - a change to it is a change to them all, said so.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaQuestionAndCopies, "NexaStudio.Experience.P10_13_AQuestionIsAnsweredAndASelectedCopyIsItsPart", NexaXFlags)
+bool FNexaQuestionAndCopies::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	int32 Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	int32 Windows = 0; uint64 Copy = 0;
+	for (const auto& [Id, E] : P->GetKernel()->view().entities())
+	{
+		if (E.category != "understood.part") continue;
+		const auto O = nexa::world::originOf(P->GetKernel()->view(), Id);
+		if (O && O->semantic_entity_id == "window") { ++Windows; if (E.name == "window 5") Copy = Id; }
+	}
+	TestEqual(TEXT("nobody said how many windows: one on each side of each floor"), Windows, 8);
+	const uint64 Hash = P->ContentHash();
+	TestTrue(TEXT("a question is answered"), P->Say(TEXT("there are six windows?"), Reply) && Reply.Contains(TEXT("No: there are 8 windows")));
+	TestEqual(TEXT("and nothing changed"), P->ContentHash(), Hash);
+	TestEqual(TEXT("the sentence that would make it so is offered"), P->Suggestion(), FString(TEXT("there are six windows")));
+	if (!TestTrue(TEXT("a counted copy is on screen"), Copy != 0)) return false;
+	P->Select(Copy);
+	TestEqual(TEXT("the selected copy is its part"), P->UnderstoodPartOf(Copy), FString(TEXT("window")));
+	TestTrue(TEXT("make this bigger is carried out"), P->Say(TEXT("make this bigger"), Reply));
+	Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestTrue(TEXT("and the reply says every copy changed, and that it was built again"), Reply.Contains(TEXT("All 8 windows are one part")) && Reply.Contains(TEXT("Built again")));
+	// the rebuild made every entity anew; the copy the person had selected is selected again, so its card shows the
+	// change beside the reply (2026-10-02: "make the chimney bigger" closed the chimney's card)
+	const uint64 After = P->SelectedEntity();
+	TestTrue(TEXT("the copy the person had selected is selected again in the rebuilt home"),
+		After != 0 && P->EntityName(After) == TEXT("window 5") && P->UnderstoodPartOf(After) == TEXT("window"));
+	return true;
+}
+
+// 2026-10-02, the owner's size with a part's card open: the home stood behind both the conversation column and the
+// card, because the camera kept its distance when the room beside the thing shrank. While the view follows its fit, the
+// thing is fitted to the room the column and the cards leave; a distance the person chose is theirs and is kept.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaFitsTheRoomLeft, "NexaStudio.Experience.P10_14_TheThingIsFittedToTheRoomTheCardsLeave", NexaXFlags)
+bool FNexaFitsTheRoomLeft::RunTest(const FString&)
+{
+	FXWorld TW;
+	ANexaCameraPawn* Cam = TW.World->SpawnActor<ANexaCameraPawn>();
+	if (!TestNotNull(TEXT("camera pawn"), Cam)) return false;
+	Cam->SetSmoothing(false);
+	Cam->SetViewInsets(0.4f, 0.f);                          // the conversation column alone
+	Cam->FitTo(FBox(FVector(-500.f), FVector(500.f)));      // a thing 10 m across
+	const float Alone = Cam->DistanceCm;
+	Cam->SetViewInsets(0.4f, 0.35f);                        // a part's card opens on the right
+	TestTrue(TEXT("with a card open the camera steps back, so the thing fits the room left beside it"), Cam->DistanceCm > Alone * 1.1f);
+	TestTrue(TEXT("but never more than a quarter farther, where the white air would pale it"), Cam->DistanceCm <= Alone * 1.25f + 1.f);
+	Cam->SetViewInsets(0.4f, 0.f);
+	TestTrue(TEXT("and comes back when the card closes"), FMath::IsNearlyEqual(Cam->DistanceCm, Alone, 0.5f));
+	Cam->SetViewInsets(0.4f, 0.05f);                        // a narrow card: the room is still enough
+	TestTrue(TEXT("a card that leaves room enough does not move the camera"), FMath::IsNearlyEqual(Cam->DistanceCm, Alone, 0.5f));
+	Cam->Zoom(0.8f);
+	const float Chosen = Cam->DistanceCm;
+	Cam->SetViewInsets(0.4f, 0.35f);
+	TestTrue(TEXT("a distance the person chose is kept when a card opens"), FMath::IsNearlyEqual(Cam->DistanceCm, Chosen, 0.5f));
+	Cam->PresetHome();
+	TestTrue(TEXT("and the home view goes back to the fit for the room there is now"), Cam->DistanceCm > Alone * 1.1f);
 	return true;
 }
 

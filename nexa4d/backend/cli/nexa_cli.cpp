@@ -536,13 +536,34 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
 // from the changed understanding (vertical slice, 2026-09-25). Nothing is patched on a world: the world that follows,
 // when one is asked for, is whatever the amended understanding now builds - or the refusal it now earns. The amended
 // understanding is saved as its own file; the original is not rewritten.
+// How the loaded understanding builds today, read from its plan: the sizes a relative change starts from when the
+// understanding holds none, and what an answer about a part's size says (2026-10-02, the Studio does the same with the
+// plan it built). Planned on a copy, with the same knowledge the build uses, so nothing loaded changes here.
+nexa::application::BuiltSizes builtSizesFor(const nexa::application::UnderstandingResult& loaded) {
+  nexa::application::UnderstandingResult u = loaded;
+  std::vector<nexa::knowledge::KnowledgeClaim> candidates;
+  { const nexa::knowledge::PackChoice packChoice = knowledgePack();
+    if (!packChoice.path.empty()) {
+      nexa::knowledge::KnowledgePackSource src(packChoice.path);
+      candidates = src.lookup(u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head, u.validated.graph.source_prompt);
+    } }
+  nexa::application::CompletionReport completion;
+  const nexa::application::PlanOutcome outcome =
+      compose().planning.planWithCompletion(u.validated, candidates, nexa::planning::vocabulary::wordsOf(u.validated.graph.source_prompt.empty() ? u.validated.graph.requested_subject : u.validated.graph.source_prompt), completion);
+  return outcome.ok ? nexa::application::builtSizesOf(outcome.plan) : nexa::application::BuiltSizes{};
+}
+
 int cmdAmend(const std::string& understandingPath, const std::string& sentence, const std::string& outPath, const std::string& worldPath) {
   nexa::application::NexaApplication app(nullptr);
   nexa::application::UnderstandingResult u;
   if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
-  const auto a = nexa::application::amendUnderstanding(u.validated.graph, sentence);
+  const nexa::application::BuiltSizes built = builtSizesFor(u);
+  const auto a = nexa::application::amendUnderstanding(u.validated.graph, sentence, &built);
+  // a question or a part's name is answered, and nothing changes (exit 3: answered, not applied, not refused)
+  if (!a.answer.empty()) { say_line(a.answer); return 3; }
   if (!a.understood || !a.applied) { say_line((a.problem.empty() ? std::string("I could not change that") : a.problem) + "."); return 2; }
   for (const auto& l : a.explanation) say_line(l);
+  say_line("NEXA plans the thing again from this.");
   // a size is a number in metres; an addition, a count, a place or what a part is are not (2026-10-02: "chimney.count = 0 m")
   const bool aSize = a.measure == "length" || a.measure == "width" || a.measure == "height" || a.measure == "diameter" || a.measure == "thickness" || a.measure == "radius";
   if (aSize) say_line("  " + a.part_id + "." + a.measure + " = " + std::to_string(a.value_m) + " m, provenance " + a.provenance);

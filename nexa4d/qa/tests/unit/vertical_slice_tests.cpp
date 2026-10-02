@@ -198,7 +198,7 @@ int main(int argc, char** argv) {
     h.check("S11_a_relative_change_is_derived_from_the_previous_size_and_says_so", c.applied && c.provenance == "derived" && R6(c.value_m) == 0.47 && d && d->provenance == Provenance::Derived
             && Has(u.validated.graph.uncertainties, "derived from \"make the legs longer by 5 cm\""), c.problem + " " + std::to_string(c.value_m)); }
   { PhysicalGraph fresh = g0; const Amendment c = amendUnderstanding(fresh, "make the legs longer");
-    h.check("S11_a_relative_change_without_a_known_size_is_refused_and_says_what_to_say", c.understood && !c.applied && c.problem.find("no length is known") != std::string::npos && toJson(fresh) == toJson(g0), c.problem); }
+    h.check("S11_a_relative_change_without_a_known_size_is_refused_and_says_what_to_say", c.understood && !c.applied && c.problem.find("does not know how long the legs") != std::string::npos && toJson(fresh) == toJson(g0), c.problem); }
 
   return h.finish(result);
 }

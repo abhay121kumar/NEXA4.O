@@ -237,14 +237,17 @@ struct HistoryEntry {
   std::uint64_t transaction = 0;          // 0 for instructions that only changed the view
   bool changed_the_world = false;
   bool undone = false;
+  // Said and refused: kept in order, never shown as something asked for and done (2026-10-02: the owner's parts drawer
+  // listed "make the wall biger" and "make the walls bigger" twice under "What you asked for", beside Take back)
+  bool refused = false;
 };
 
 // The conversation, in order, with a cursor so undo and redo move through it the way the world does.
 class EditHistory {
  public:
-  void record(std::string said, std::vector<std::string> explanation, std::uint64_t transaction, bool changedWorld) {
+  void record(std::string said, std::vector<std::string> explanation, std::uint64_t transaction, bool changedWorld, bool refused = false) {
     entries_.resize(cursor_);            // a new instruction after undoing discards what was undone
-    entries_.push_back({std::move(said), std::move(explanation), transaction, changedWorld, false});
+    entries_.push_back({std::move(said), std::move(explanation), transaction, changedWorld, false, refused});
     cursor_ = entries_.size();
   }
   bool markUndone() {
@@ -268,10 +271,17 @@ class EditHistory {
   const std::vector<HistoryEntry>& entries() const { return entries_; }
   std::size_t cursor() const { return cursor_; }
   std::size_t size() const { return entries_.size(); }
-  // What to show: every instruction in order, the undone ones marked as such.
+  // Every instruction in order, the undone ones marked as such.
   std::vector<std::string> asLines() const {
     std::vector<std::string> out;
     for (const auto& e : entries_) out.push_back(std::string(e.undone ? "(undone) " : "") + e.said);
+    return out;
+  }
+  // What a person asked for and got, in order, the undone ones marked: a refused sentence is the conversation's to show,
+  // with its reason - never a list of what was asked for and done.
+  std::vector<std::string> doneLines() const {
+    std::vector<std::string> out;
+    for (const auto& e : entries_) if (!e.refused) out.push_back(std::string(e.undone ? "(undone) " : "") + e.said);
     return out;
   }
 

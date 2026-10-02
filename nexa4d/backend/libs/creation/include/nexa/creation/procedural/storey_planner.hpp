@@ -43,7 +43,8 @@ struct SpatialDefaults {
   double storey_height_m = 2.7, wall_thickness_m = 0.25, slab_thickness_m = 0.25;
   double min_storey_m = 2.0, max_storey_m = 6.0;     // a stated "height" outside this is not a storey height
   double min_plan_m = 2.0, max_plan_m = 100.0;
-  int max_opening_copies = 8;
+  // a counted part beyond this is a runaway answer, not a home: four sides, a few storeys, a few windows to a side
+  int max_opening_copies = 24;
   int max_stair_copies = 4;
 };
 
@@ -53,6 +54,45 @@ using nexa::planning::SemanticPart;
 using nexa::planning::SemanticRole;
 namespace voc = nexa::planning::vocabulary;
 inline bool hasWord(const SemanticPart& p, std::initializer_list<const char*> words) { return voc::hasWord(p.name + " " + p.id, words); }
+
+/** An opening's construction kind, read from its name: construction vocabulary, not a category. */
+inline std::string openingKindOf(const SemanticPart& p) {
+  if (hasWord(p, {"door", "doors", "gate", "hatch", "entrance"})) return "door";
+  if (hasWord(p, {"window", "windows", "skylight", "glazing"})) return "window";
+  return "opening";
+}
+
+/**
+ * How many of an opening this provider builds when nobody said how many: a window on each side of each storey - the
+ * layout the sketch draws when the understanding names no opening at all - and one of anything else. One rule for the
+ * sketch and the build (2026-10-02: the owner's sketch had a window on every side, the finished home one window).
+ */
+inline int conventionalCount(const std::string& kind, std::size_t levels) {
+  return kind == "window" ? static_cast<int>(4 * std::max<std::size_t>(1, levels)) : 1;
+}
+
+/**
+ * Openings along one wall run: doors first, then the rest in the order given, spread evenly, each kept inside the run
+ * and below its top. The openings the understanding names and the ones this provider assumes go through this one rule,
+ * so a sketch and a build of the same thing put them in the same places.
+ */
+inline void spreadAlong(const nexa::planning::WallRun& run, std::vector<nexa::planning::Opening>& list) {
+  std::stable_sort(list.begin(), list.end(), [](const nexa::planning::Opening& a, const nexa::planning::Opening& b) { return (a.kind == "door") > (b.kind == "door"); });
+  const double len = std::hypot(run.x1 - run.x0, run.y1 - run.y0);
+  const std::size_t n = list.size();
+  for (std::size_t k = 0; k < n; ++k) {
+    list[k].width_m = std::min(list[k].width_m, std::max(0.3, len - 0.2));
+    list[k].offset_m = len * static_cast<double>(k + 1) / static_cast<double>(n + 1) - list[k].width_m / 2.0;
+    list[k].offset_m = std::clamp(list[k].offset_m, 0.1, std::max(0.1, len - list[k].width_m - 0.1));
+    list[k].height_m = std::min(list[k].height_m, run.height_m - list[k].sill_m - 0.1);
+  }
+}
+
+/** A size the understanding states for a part, in range; else the fallback (a size outside the range is not this part's). */
+inline double statedOr(const PhysicalSystemPlan& g, const std::string& id, const char* measure, double fallback, double lo, double hi) {
+  const double v = g.largestOf(id, measure);
+  return v >= lo && v <= hi ? v : fallback;
+}
 }  // namespace storey_detail
 
 inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::PhysicalSystemPlan& g, const SpatialDefaults& d = {},
@@ -62,7 +102,10 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   ConstructionPlan cp;
   cp.subject = g.subject;
   cp.subject_type = g.subject_type.empty() ? "understood." + voc::slugify(cp.subject.empty() ? "thing" : cp.subject) : g.subject_type;
-  for (const auto& p : g.parts) { cp.names[p.id] = p.name; if (!p.material.empty()) cp.materials[p.id] = p.material; cp.provenance[p.id] = p.provenance; if (!p.claim_id.empty()) cp.claim_ids[p.id] = p.claim_id; }
+  for (const auto& p : g.parts) {
+    cp.names[p.id] = p.name; if (!p.material.empty()) cp.materials[p.id] = p.material; cp.provenance[p.id] = p.provenance; if (!p.claim_id.empty()) cp.claim_ids[p.id] = p.claim_id;
+    for (const auto& s : p.sizes) if (std::isfinite(s.si) && s.si > 0.0) { double& v = cp.stated_sizes[p.id][s.measure]; v = std::max(v, s.si); }
+  }
 
   // ---- levels, lowest first
   std::vector<const SemanticPart*> levelParts;
@@ -214,16 +257,27 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     }
   }
 
-  // ---- openings: kind from construction vocabulary, host from the plan's relations, spread along the runs
+  // ---- openings: kind from construction vocabulary, host from the plan's relations, spread along the runs. A size the
+  //      understanding states for the opening is the size it is built at (2026-10-02: "make the windows bigger" changed
+  //      what NEXA knew and nothing on screen, because every window was 1.2 m whatever was said)
   std::map<std::string, std::vector<nexa::planning::Opening>> perRun;
   int windowTurn = 0;
   for (const auto& p : g.parts) {
     if (p.role != SemanticRole::Opening) continue;
-    nexa::planning::Opening o; o.part_id = p.id;
-    if (hasWord(p, {"door", "doors", "gate", "hatch", "entrance"})) { o.kind = "door"; o.width_m = 0.9; o.height_m = 2.1; o.sill_m = 0.0; }
-    else if (hasWord(p, {"window", "windows", "skylight", "glazing"})) { o.kind = "window"; o.width_m = 1.2; o.height_m = 1.2; o.sill_m = 0.9; }
-    else { o.kind = "opening"; o.width_m = 1.0; o.height_m = 1.0; o.sill_m = 0.6; }
-    const int copies = std::clamp(p.count, 1, d.max_opening_copies);
+    nexa::planning::Opening o; o.part_id = p.id; o.kind = openingKindOf(p);
+    if (o.kind == "door") { o.width_m = 0.9; o.height_m = 2.1; o.sill_m = 0.0; }
+    else if (o.kind == "window") { o.width_m = 1.2; o.height_m = 1.2; o.sill_m = 0.9; }
+    else { o.width_m = 1.0; o.height_m = 1.0; o.sill_m = 0.6; }
+    o.width_m = statedOr(g, p.id, "width", o.width_m, 0.3, 6.0);
+    o.height_m = statedOr(g, p.id, "height", o.height_m, 0.3, 5.0);
+    // how many: what someone said, else this provider's convention - the same one the sketch's assumed windows follow.
+    // A count above one is always someone's (the model listing a part twice, a person's number, or this convention
+    // written into the understanding); only a count of one can be nobody's.
+    const bool byConvention = !p.count_stated && p.count <= 1;
+    const int wanted = byConvention ? conventionalCount(o.kind, cp.levels.size()) : p.count;
+    const int copies = std::clamp(wanted, 1, d.max_opening_copies);
+    if (byConvention && copies > 1)
+      cp.assumptions.push_back(std::to_string(copies) + " of '" + p.name + "', one on each side of each storey: nobody said how many");
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Opening copy = o; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
       // the level: a door stands on the lowest storey; windows take the sides and storeys in turn, the front first.
@@ -243,14 +297,8 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   for (auto& [runId, list] : perRun) {
     const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == runId; });
     if (it == cp.walls.end()) continue;
-    const double len = std::hypot(it->x1 - it->x0, it->y1 - it->y0);
-    const std::size_t n = list.size();
-    for (std::size_t k = 0; k < n; ++k) {
-      list[k].offset_m = len * (k + 1) / (n + 1) - list[k].width_m / 2.0;
-      list[k].offset_m = std::clamp(list[k].offset_m, 0.1, std::max(0.1, len - list[k].width_m - 0.1));
-      list[k].height_m = std::min(list[k].height_m, it->height_m - list[k].sill_m - 0.1);
-      cp.openings.push_back(list[k]);
-    }
+    spreadAlong(*it, list);
+    for (const auto& o : list) cp.openings.push_back(o);
   }
 
   // ---- stairs: between the two levels a circulation part connects, else the two lowest. A part counted more than once
@@ -266,13 +314,14 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     std::sort(joined.begin(), joined.end()); joined.erase(std::unique(joined.begin(), joined.end()), joined.end());
     if (joined.size() >= 2) { s.from_level = joined.front(); s.to_level = joined[1]; }
     else { s.from_level = 0; s.to_level = 1; cp.assumptions.push_back("'" + p.name + "' joins the two lowest storeys; the understanding did not say which it connects"); }
-    s.y_m = hy - 1.5; s.width_m = 1.0; s.run_m = std::min(3.0, fx - 2.5);
+    // a stated width or length (the run along the floor) is honoured; how high it climbs is the floors' to say
+    s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(3.0, fx - 2.5), 1.0, std::max(1.0, fx - 1.0));
     const int copies = std::clamp(p.count, 1, d.max_stair_copies);
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Stair copy = s; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
       // side by side across the plan (each flight is 1.0 m wide); the first stands where a single stair always stood.
       // Until 2026-10-02 a second circulation part was shifted 1.5 m along the run, overlapping the first.
-      copy.x_m = -hx + 1.0; copy.y_m = hy - 1.5 - stairTurn * 1.3; ++stairTurn;
+      copy.x_m = -hx + 1.0; copy.y_m = hy - 1.5 - stairTurn * (s.width_m + 0.3); ++stairTurn;
       cp.stairs.push_back(copy);
     }
   }
@@ -340,7 +389,7 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   }
   if (!cp.on_roof.empty()) {
     std::string list; for (const auto& id : cp.on_roof) { if (!list.empty()) list += ", "; list += cp.nameOf(id); }
-    cp.assumptions.push_back(std::to_string(cp.on_roof.size()) + " part(s) stand on the roof as blocks 0.6 m by 0.6 m and 1.5 m tall, a size this provider assumed: " + list);
+    cp.assumptions.push_back(std::to_string(cp.on_roof.size()) + " part(s) stand on the roof as blocks, 0.6 m by 0.6 m and 1.5 m tall where no size was said (a size this provider assumed): " + list);
   }
   return cp;
 }

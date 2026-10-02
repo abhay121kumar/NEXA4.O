@@ -748,6 +748,7 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 			const TArray<uint64> Entities = P->ProjectedEntities();
 			if (Entities.Num() > 1) P->Select(Entities.Last());
 			else if (Entities.Num() == 1) P->Select(Entities[0]);
+			if (const TSharedPtr<SNexaStudioPanel> Panel = UiPanel()) Panel->ShowPartTab();   // as a click on the part does
 			UiShotStage = 3;
 		}
 		break;
@@ -808,12 +809,52 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 	case 11:
 		if (UiShotSeconds > 27.5f) { Shoot(TEXT("from-front")); UiShotStage = 12; }
 		break;
+	// every tab of the one card, from the home angle, one picture each (owner, 2026-10-02: one card with tabs); the Part
+	// tab with a part chosen, as a click chooses it; a tab with nothing to show is pictured as the card shows it then
 	case 12:
-		if (UiShotSeconds > 29.0f) { UiShotStage = 13; FPlatformMisc::RequestExit(false); }
+	case 14:
+	case 16:
+	case 18:
+	case 20:
+		if (UiShotSeconds > 29.0f + (UiShotStage - 12) * 1.0f)
+		{
+			const int32 Tab = (UiShotStage - 12) / 2;   // 0 Conversation, 1 Steps, 2 Understood, 3 Part, 4 Parts
+			if (Tab == 0)
+				if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+					if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn())) { Cam->PresetHome(); Cam->SnapToWanted(); }
+			if (Tab == 3)
+			{
+				const TArray<uint64> Entities = P->ProjectedEntities();
+				if (Entities.Num() > 0) P->Select(Entities.Last());
+			}
+			if (const TSharedPtr<SNexaStudioPanel> Panel = UiPanel()) Panel->ShowTab(Tab);
+			++UiShotStage;
+		}
+		break;
+	case 13:
+	case 15:
+	case 17:
+	case 19:
+	case 21:
+		if (UiShotSeconds > 29.0f + (UiShotStage - 12) * 1.0f)
+		{
+			static const TCHAR* Names[] = { TEXT("tab-conversation"), TEXT("tab-steps"), TEXT("tab-understood"), TEXT("tab-part"), TEXT("tab-parts") };
+			Shoot(Names[(UiShotStage - 13) / 2]);
+			++UiShotStage;
+		}
+		break;
+	case 22:
+		if (UiShotSeconds > 40.0f) { UiShotStage = 23; FPlatformMisc::RequestExit(false); }
 		break;
 	default:
 		break;
 	}
+}
+
+TSharedPtr<SNexaStudioPanel> ANexaStudioGameMode::UiPanel() const
+{
+	ANexaPlayerController* PC = GetWorld() ? Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController()) : nullptr;
+	return PC ? PC->GetPanel() : nullptr;
 }
 
 void ANexaStudioGameMode::Tick(float DeltaSeconds)
@@ -823,6 +864,11 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 	if (bUiShot) StepUiShot(DeltaSeconds);
 	if (bCameraTest && !CameraTestDone) StepCameraTest(DeltaSeconds);
 	if (bUnderstandTest) StepUnderstandTest(DeltaSeconds);
+	// the camera frames the thing in the part of the view the conversation column leaves free, and keeps it there as the
+	// column is dragged wider or narrower (owner ruling 2026-10-02: the column is beside the thing, never over it)
+	if (ANexaPlayerController* NPC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController()))
+		if (const TSharedPtr<SNexaStudioPanel> Panel = NPC->GetPanel())
+			if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(NPC->GetPawn())) Cam->SetViewInsets(Panel->LeftColumnFraction(), Panel->RightCardFraction());
 	if (UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>())
 	{
 		// when a spoken creation completes, bring the camera to it
@@ -834,8 +880,19 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
 				{
-					const FBox B = NexaRender::WorldBounds(P->GetKernel()->view());
-					Cam->FitTo(B); Cam->PresetHome(); PlaceGround(B);
+					const nexa::world::World& W = P->GetKernel()->view();
+					const FBox B = NexaRender::WorldBounds(W);
+					FString Root; for (uint64 R : W.roots()) if (W.hasEntity(R)) { Root = UTF8_TO_TCHAR(W.entity(R).name.c_str()); break; }
+					// a new thing: framed from the home angle. The same thing built again after a sentence: the view the
+					// person chose stays (2026-10-02: every change sent the camera home, and pictures jumped); fitted again,
+					// from where they look, only when it has grown out of what the camera was fitted to
+					const bool bSameThing = !Root.IsEmpty() && Root == LastFramedRoot && LastFramedBounds.IsValid;
+					const bool bStillFits = bSameThing && LastFramedBounds.ExpandBy(LastFramedBounds.GetExtent().Size() * 0.1f).IsInside(B);
+					if (!bSameThing) { Cam->FitTo(B); Cam->PresetHome(); LastFramedBounds = B; }
+					else if (!bStillFits) { Cam->FitTo(B); LastFramedBounds = B; }
+					LastFramedRoot = Root;
+					PlaceGround(B);
+					NEXA_UE_LOG(Display, TEXT("NexaFrame: %s"), !bSameThing ? TEXT("a new thing, framed from the home angle") : bStillFits ? TEXT("the same thing built again; the view is kept") : TEXT("the same thing, grown; fitted again from the same angle"));
 				}
 			NEXA_UE_LOG(Display, TEXT("NexaCreated: %d parts"), P->EntityCount());
 		}

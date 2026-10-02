@@ -96,7 +96,7 @@ void ANexaPlayerController::PickAt(FVector2D ScreenPosition)
 	if (!P) return;
 	const uint64 Id = P->EntityFor(Hit.GetActor());
 	P->Select(Id);                                  // an empty pick clears the selection, which closes the card
-	if (Panel.IsValid()) Panel->RefreshDetails();
+	if (Panel.IsValid()) { Panel->RefreshDetails(); if (Id) Panel->ShowPartTab(); }   // the part the person clicked: its tab
 }
 
 void ANexaPlayerController::OnPreset1() { if (CameraPawn()) CameraPawn()->PresetHome(); }

@@ -1,7 +1,8 @@
 # N7 record: a home, made by talking and corrected by talking (2026-10-02)
 
-**Status: for the owner's ruling.** This record says what was built, what it was checked against, and what is not
-done. Whether N7 is accepted is the owner's decision (board cell C1-W6-QA), not mine.
+**Status: N7 closed by the owner, 2026-10-02 22:10,** after their live run of 21:44 (the home built in 8 min 3 s; every
+correction built again; `logs/app/run-nexa-app-20261002-214441.log`). This record says what was built, what it was
+checked against, and what is not done. The AI agent's mistakes and the rules for N8: `docs/roadmap/N7-AI-AGENT-MISTAKES-AND-RULES-FOR-N8.md`.
 
 It supersedes `N7-HOME-CONSTRUCTION-RECORD-2026-09-13.md` (N7 failed then: 8 of 14, three times).
 
@@ -210,7 +211,20 @@ in the Studio without a model (`studio-pictures-20261002-final`); no live round 
 
 ## 4. Checks and their state
 
-- **The chain** (`logs/build/friday-chain-20261002-121213.md`, on the final code): PASSED. Native 52 of 52 suites,
+- **The chain on the final code** (`logs/build/friday-chain-20261002-163909.md`): PASSED. Native 52 of 52 suites,
+  dependency contract 141 files with 0 violations, Studio automation 27 of 27 (P10_13 now also checks that the copy the
+  person had selected is selected again after its rebuild; P10_14: a card beside the home moves the camera back only as
+  far as the home needs, at most a quarter, and a distance the person chose is kept). The person's corrections,
+  `unit_relation_amendment`, are 135 of 135 with 4 detection controls red as expected; new since the first pass of round
+  4 are N7G1 to N7G3 (the gable stays under the slopes and closes them) and the control C4 (item 12 of 4c).
+- **The chain after the first pass of round 4** (`logs/build/friday-chain-20261002-152737.md`): PASSED. Native 52 of
+  52 suites, dependency contract 141 files with 0 violations, Studio automation 26 of 26 (P10_13: the windows nobody
+  counted are one on each side of each floor, "there are six windows?" is answered and changes nothing, a selected
+  copy is its part). The person's corrections, `unit_relation_amendment`, are 132 of 132: the 19 new checks are N7C1
+  to N7C4 (counts; the sketch and the build have the same windows on the same sides), N7B1 to N7B7 (sizes from the
+  build, judged on the rebuilt world), N7Q1 to N7Q5 (questions, a name alone), N7T1 and N7T2 (a misspelt word) and N7P1
+  (plain words in every reply). Construction 31 of 31, origins 15 of 15, the stool slice 37 of 37.
+- **The chain** (`logs/build/friday-chain-20261002-121213.md`, before round 4): PASSED. Native 52 of 52 suites,
   dependency contract 141 files with 0 violations, Studio automation 25 of 25 (P10_12: a typo names the part meant
   and starts nothing). Within it:
   - the person's corrections, `unit_relation_amendment`: 113 of 113, with 3 detection controls (T1 to T3: the typo;
@@ -219,12 +233,17 @@ in the Studio without a model (`studio-pictures-20261002-final`); no live round 
   - the questions, `unit_open_questions`: 17 of 17;
   - the knowledge reader, `unit_knowledge`: 56 of 56 (K5e: a material that says it is not known is no material);
   - no building word in the code that talks to the person, `unit_plain_words`: passed, with its self-test.
-- **The CLI conversation on the final code** (`docs/results/cycle-1/week-5/cli-conversation-20261002-073946`): 24 of
-  24 turns built on the six frozen answers, the world evaluator passing on every turn. The built worlds now carry a
-  tile roof and concrete slabs, where they had the material "uncertainties" 19 times before.
-- **The Studio on the final code, no model** (`docs/results/cycle-1/week-5/studio-pictures-20261002-final`): frozen
-  run 1 and the three sentences. Every step was built. The card shows no "(uncertainties)", the roof draws as tile,
-  and every reply ends "Built again: N pieces you can select and change."
+- **The CLI conversation on the final code** (`docs/results/cycle-1/week-5/cli-conversation-20261002-164732`): 24 of
+  24 turns built on the six frozen answers, the world evaluator passing on every turn (8 of 8; 9 of 9 on live answer
+  1). It was the same before round 4 (`cli-conversation-20261002-073946`), whose built worlds first carried a tile
+  roof and concrete slabs, where they had the material "uncertainties" 19 times before.
+- **The Studio on the final code, no model, with the owner's 13:04 sentences**
+  (`docs/results/cycle-1/week-5/studio-pictures-20261002-round4-pass2`, at the owner's 1200x572 and at 1840x980): every
+  sentence built again or answered as its README table says, and the pictures show what items 12 to 16 of 4c changed.
+  The first pass of round 4 is `studio-pictures-20261002-round4`.
+- **The Studio before round 4, no model** (`docs/results/cycle-1/week-5/studio-pictures-20261002-final`): frozen run 1
+  and the three sentences. Every step was built. The card shows no "(uncertainties)", the roof draws as tile, and
+  every reply ends "Built again: N pieces you can select and change."
 - **The world evaluator** found three defects on its first run on built homes, none caught by a unit test (run
   `cli-conversation-20261002-030803`). All three are fixed and pinned by test W2:
   - a part that makes every floor had no entity;
@@ -327,10 +346,133 @@ the standing home. `owner-step1..4` are the owner's own sentences of the 10:16 r
 9: "remove the roop" answered with the part meant, "good nexa" answered in kind, the two windows in the Walls (51
 pieces), and the flat roof (38 pieces). The chain on that build: `logs/build/friday-chain-20261002-105149.md`.
 
+## 4c. The owner's fourth run (13:04), and what it changed
+
+The owner asked for the home again, then tried the conversation step by step (`logs/app/run-nexa-app-20261002-130341.log`,
+24 screenshots). Built in 9 min 14 s, 41 pieces. What the owner found, and the mechanism that now answers each one:
+
+1. **The sketch had a window on every side; the finished home had one.** While the model worked, the sketch drew the
+   house's own windows (no window was understood yet). The finished home drew the one window the knowledge pack's
+   "window" stood for, because a count of 1 was taken as "one". Now a count is either *said* (by the person, by the
+   request, or by the model listing a part twice) or not; a count nobody said is the house's convention, **one window
+   on each side of each floor** (8 for this home), and the sketch uses the very same rule and layout. NEXA writes the
+   number into what it understood, still marked as not said, so the parts card, the answers and "add four windows"
+   (8 + 4 = 12) all match what is built. The planner's limit rose from 8 to 24 openings, so 12 are really built.
+2. **"make the walls bigger", "make the chimney bigger", "Make the ground-floor walls bigger." were refused**, "no
+   size is known", beside walls standing 8 m long. A change of size now starts from the size NEXA *built*, when
+   nothing was said, and the build now honours a size said for a window, a door, a part on the roof, a staircase's
+   width and run, and the foundation's height. What another part decides is never "changed" in words only: the walls
+   are as tall as the floors, so "make the walls taller" is answered "The Walls' height comes from the floors, so
+   NEXA cannot change it on the Walls themselves. Say: make the Ground Floor taller" (tried first); the roof covers
+   the floor plan, so "make the roof bigger" offers "make the Ground Floor bigger". Checked on the built world: bigger
+   walls make a bigger foundation and footprint, a bigger chimney is built 0.72 by 0.72 by 1.8 m, bigger windows
+   1.44 m.
+3. **"there are six windows?" was applied as a statement** and took a window away. A sentence that asks is now
+   answered and never applied: "No: there are 14 windows, in the Walls. To have six, say: there are six windows" (14
+   after the owner's two additions on the 8 built; the offer is tried first). "how many", "where", "what is it made of" and "how big" are answered from what NEXA knows and
+   how it built it.
+4. **"chimney" alone was refused** as an unknown verb. A part's name alone is described: what it is, where, how big,
+   and one thing to say about it ("You can say, for example: make the chimney taller", tried first).
+5. **"make the wall biger" got 'I do not know "biger"'.** A word one or two letters from one NEXA reads is answered
+   with the word meant, the corrected sentence tried first: 'I do not know the word "biger". Did you mean "bigger"?
+   Say: make the wall bigger'. The words come from the reader's own vocabulary, the same rule as for part names.
+6. **"make this bigger" with window 5 selected** was read as a part called "window 5". The selection is now its
+   understood part (a counted copy is that part), and the reply says "All 8 windows are one part, so they all change
+   together."
+7. **Replies in plain words.** "now 3.000 m (derived, replacing 2.500 m unknown)" is now "The Ground Floor is now 3 m
+   tall (it was 2.5 m)."; "flat (a plate) (stated, was unknown)" is "The Roof is now flat."; "The thing will be planned
+   again from this." is gone (the reply says "Built again"); a refusal starts with a capital and ends with a full stop;
+   "554 s" is "9 min 14 s"; "0 not done" is no longer said; NEXA says which choices it made ("NEXA chose 8 windows,
+   one on each side of each floor. Say otherwise and NEXA changes it.").
+8. **The cards.** "Type: Understood" and "Size: Box, 3.905 m x 1 m x 0.2 m" are now "What it is: A way between floors",
+   "Part of: the Walls", "Size: 3.9 m long, 1 m wide, 2.5 m tall (NEXA's guess)", and a material nobody said is marked
+   "(NEXA's guess)". Wall pieces are named by their floor ("south wall, Ground Floor"), never "storey". "Where it comes
+   from" says "NEXA made it as a piece of the Walls", never "storey-envelope generated it to realise". The "..." detail
+   is labelled "For engineers", is taller, and closes when another part is selected; a new card opens at its top.
+   "Show how it works" and the timeline appear only for a thing that moves. A staircase NEXA adds is listed with the
+   floors it joins, not under "Foundation". The parts card's rows are plain text, so its two lists can no longer be
+   drawn over each other; a part drawn as a small marker says so instead of showing the model's size beside it.
+9. **The parts drawer** listed the world's categories ("30 x Piece, 10 x Understood part") and the refused sentences
+   under "What you asked for". It now lists the home's parts by name and number, and only what was asked for and
+   done. "Take back" and "Put back" are offered only where they take back what they say: a thing NEXA understood is
+   rebuilt after every sentence, so for it they would have undone a step of the building (taking back a sentence is
+   N8). The drawer scrolls inside its edge; sending a sentence closes it, so the reply is seen.
+10. **Every text card can be read whole** (the owner's request): the conversation column, the parts card and the
+    selected part's card are made wider or narrower by dragging their edge; a grip between the steps and the
+    conversation gives either more room; A- and A+ set the text size in every card; "Full view" gives the conversation
+    the whole column; "Copy" puts the whole conversation on the clipboard and "Save" writes it to a text file under
+    the Studio's `Saved/conversations`.
+11. **The view.** The Explode button stayed lit while every rebuilt home stood assembled; the explode view is now
+    re-applied to every rebuilt piece, and the camera steps back to show the pulled-apart pieces. Every change sent the
+    camera back to the home angle; the same thing built again now keeps the view the person chose, and is fitted again
+    only when it has grown out of it. Found in my own pictures at the owner's real layout (1200x572, the 1280x720
+    desktop at 150 %): the home stood half behind the conversation column, because the camera centred it in the whole
+    window. It is now framed in the part of the view the column leaves free, and stays there while it is turned or the
+    column is dragged.
+
+Found afterwards in my own round-4 pictures, read corner by corner as the owner asked, and fixed the same way:
+
+12. **Rows of white dots on the roof.** The slats that close each gable end were as wide as the triangle at their
+    middle, so their upper corners stood out through both slopes (the new check N7G1 measured 0.18 and 0.21 m on the old
+    code). Each slat is now as wide as the room under the roof's underside at its top, no wider than the walls, and
+    about 0.25 m high; under each slope a board turned with the slope closes the steps the slats leave, so the gable is
+    a clean triangle with no teeth along the roof's edge. Judged on the built world: N7G1 (no corner of a gable piece
+    above a slope's underside), N7G2 (each end is still closed from the walls to near the ridge), N7G3 (points just
+    under the slopes all lie inside the gable) and the detection control C4 (with the slats alone, the same points
+    find the steps open). The first build now has 92 pieces where it had 76.
+13. **A change lost the selection.** "make the chimney bigger", said with the chimney selected, closed its card, so the
+    new size was never shown beside the reply. A rebuild makes every entity anew; NEXA now keeps what the selection is
+    (its understood part and its own name, "window 5") and selects it again as the rebuilt pieces land: the same piece,
+    else the part's first copy, else nothing when the part is gone. A part the person clicks meanwhile wins. Studio
+    test P10_13; the run log says "NexaSelect: kept through the rebuild".
+14. **The Timeline button** stayed on a home that never moves, and pressing it played one empty second. It now appears
+    only when something moves, as the time strip and "Show how it works" already did.
+15. **The selected part's card was cut off at the owner's size.** It stopped 166 px above the bottom, for a command bar
+    that has since moved into the left column, so the window's card lost its last button with empty room below it. It
+    now stops above the view buttons, as the card of what NEXA understood does.
+16. **With a card open, the home stood behind both the column and the card**, because the camera kept its distance when
+    the room beside the thing shrank. While the view follows its fit (until the person zooms, pans or goes to a part),
+    a card that opens moves the camera back only as far as the home's corners need to fit between the column and the
+    card, and never more than a quarter farther: beyond that the white air of the scene pales the home more than a
+    card's edge over it costs. It comes back when the card closes; a distance the person chose is kept. Studio test
+    P10_14.
+
+17. **One card with tabs (the owner's ruling, 17:30).** After items 12 to 16 the owner's own run showed a grip bar
+    standing alone in the middle of the empty screen, "Full view" hiding the steps, and the Timeline gone; the owner
+    ruled: "only one card, and in it multiple tabs, like Chrome ... don't remove anything, don't remove the
+    information". The cards that floated on their own are now the tabs of one card at the left, with the box you type
+    in at its foot: Conversation, Steps, Understood, Part, Parts. Nothing in them was removed. A tab appears once it has
+    something to show; clicking a part opens its tab; a model run opens Steps and its answer brings back Conversation; a
+    sentence sent always shows Conversation. A-, A+ and "Full view" (the card as large as the window allows, and back;
+    nothing is hidden) work in every tab; the card's right edge makes it wider and its top edge taller. The Timeline
+    button, the time strip and "Show how it works" are always shown again, as in the committed interface (item 14 is
+    withdrawn: hiding them was my idea, not the owner's). Chain `friday-chain-20261002-175326` (Studio 27 of 27);
+    pictures of every tab at 1200x572 and 1840x980 in `studio-pictures-20261002-one-card`.
+
+18. **The owner's run at 18:02: the PC slow, nothing built, every step ticked green.** Measured from the run's log:
+    the Studio was not heavier (4.4 % CPU at 21 fps, 2.4 GB, against 5.9-6.6 % in the 13:04 and 17:16 runs; the model
+    runs in its own process and the Studio's worker thread). The 7B took 4 min 0.1 s to load where it takes 13-23 s
+    (15.2 s again when measured at 18:13): Windows was short of memory right after my build and picture runs, and the
+    fixed 240 s limit stopped the load a tenth of a second before it answered. Three fixes: the wait goes on while the
+    model's memory still grows, up to 600 s, and ends after 60 s without growth (`llama_cpp_config.hpp`); a run that
+    ends with nothing understood says why in the conversation ("The model did not finish loading within ... Nothing was
+    built. Send your sentence again to try once more."); and its steps show the ones reached ticked, the one it stopped
+    at crossed in the refusal colour and the rest empty, never all green. Chain `friday-chain-20261002-181631`.
+
+Not done in this round, said plainly: "add 2 window in first floor in back side of home" still puts the windows where
+there is space and says so (choosing the floor or the side is N8); "make the ground floor bigger" grows the whole
+floor plan, both floors with it (the plan has one footprint). On a window narrower than the owner's 1200x572, or with a
+card dragged wide, a card can still cover the edge of the home: the camera steps back at most a quarter. The gable
+leaves a small open corner, about 0.3 m long and under 0.2 m high, at each of its lower ends under the eaves (N7G3
+tests the gable up to 5 cm inside the lowest slat's end, not beyond it).
+
 ## 5. What is not achieved (explicit)
 
-1. **"Make it bigger" changes the understanding but not the picture.** Regenerating the affected geometry is N8,
-   as ruled.
+1. **A change of size rebuilds the whole thing from what NEXA knows; it does not yet aim at one part.** Since round 4
+   the build honours a size said for the walls, the floors, the foundation, a window or door, a part on the roof and a
+   staircase, so the picture follows (item 2 of 4c). Changing one piece and only what depends on it, showing the change
+   before it is made, and taking it back are N8, as ruled. A part drawn as a small marker (a part the house has no
+   layout for, such as the model's "Structural Frame") does not follow a size said for it, and NEXA says so.
 2. **Taking a part away.** "There are no windows" and "remove the chimney" do not change the understanding. They are
    refused in one plain line, or handled by the world-level conversation as a picture change (N8).
 3. **Choosing a floor or a wall side for a window.** "In the walls on the first floor" puts the window wherever there

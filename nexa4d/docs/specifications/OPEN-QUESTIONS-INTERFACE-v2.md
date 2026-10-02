@@ -111,6 +111,17 @@ Rules both sides keep:
   "increase the height of the walls by 0.5 m", "add 0.5 m to the height of the walls", "raise the height of the walls
   to 3 m", "reduce the width of the door by 10 cm", "make this taller" (about the selected part). Quotation marks
   around a sentence are not part of it.
+- The person's own questions (2026-10-02, the owner's 13:04 run). A sentence that asks - a question mark on a sentence
+  that does not start with something to do, or an asking first word - is answered from what NEXA knows and how it
+  built the thing, and is never applied: "there are six windows?" is "No: there are 8 windows, in the Walls. To have
+  six, say: there are six windows", with that sentence as the button (tried first). A part's name alone ("chimney") is
+  described, with one sentence to say about it. A word one or two letters from one NEXA reads ("biger") is answered
+  with the word meant and the corrected sentence as the button, tried first. An answer is drawn as NEXA's ordinary
+  line, never as a refusal, and the part asked about is selected so its card is beside the answer.
+- A change of size starts from the size NEXA built when nothing was said, and a measure another part decides is
+  answered with the part to change ("The Walls' height comes from the floors ... Say: make the Ground Floor taller").
+- The conversation and the cards beside it can be read whole: each is widened by dragging its edge, A- and A+ set the
+  text size, "Full view" gives the conversation the column, "Copy" and "Save" keep all of it.
 - After each answer the backend rebuilds and recomputes the list; the conversation follows the new list, never its own
   memory.
 - When `answerable_now` is false, the question is a line with no button.
@@ -124,6 +135,6 @@ Rules both sides keep:
 
 - Answering by "yes" (an answer with no sentence would need the card to remember which question it was).
 - Several answers in one sentence.
-- Questions about sizes.
+- NEXA asking about sizes (the person asking "how big is the window" is answered, above).
 - Taking a part away (a change to a built home: N8).
 - Any model call to phrase a question.

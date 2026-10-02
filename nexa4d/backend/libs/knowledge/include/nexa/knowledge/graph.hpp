@@ -90,6 +90,11 @@ struct PhysicalPart {
   Provenance provenance = Provenance::ModelInferred;   // RetrievedReference when a licensed source offered this part and the model kept it
   std::string source;                                  // that source's name; empty for the model alone
   std::string claim_id;                                // N4: the normalised claim it came from, when retrieved
+  // Whether anyone SAID how many: the person ("add four windows", "there are six"), the request ("two hinges"), or the
+  // model by listing the part more than once. A count nobody stated is the capability's convention to choose, and the
+  // sketch and the build must choose it the same way (2026-10-02: the sketch drew a window on every side, the build
+  // drew the one window the knowledge pack's "window" stood for). Last, so every existing {..} initialiser still reads.
+  bool count_stated = false;
 };
 
 struct PhysicalRelation {
@@ -416,7 +421,7 @@ inline ReadOutcome readParts(const Json& j, PhysicalGraph& g) {
     PhysicalPart* same = nullptr;
     for (auto& existing : g.parts) if (detail::slugify(existing.name) == detail::slugify(partName)) { same = &existing; break; }
     if (same) {
-      if (same->system == sysId) same->count += 1;
+      if (same->system == sysId) { same->count += 1; same->count_stated = true; }   // listed twice: the model said two
       else g.uncertainties.push_back("'" + partName + "' was listed under two systems; it is one part, kept under " + (g.system(same->system) ? g.system(same->system)->name : same->system) + ".");
       continue;
     }
@@ -585,7 +590,7 @@ inline Json toJson(const PhysicalGraph& g) {
   j["parts"] = Json::array();
   for (const auto& p : g.parts)
     j["parts"].push_back({{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent},
-                          {"material", p.material}, {"count", p.count}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
+                          {"material", p.material}, {"count", p.count}, {"count_stated", p.count_stated}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
                           {"provenance", name(p.provenance)}, {"source", p.source}});
   j["relationships"] = Json::array();
   for (const auto& r : g.relationships)
@@ -637,6 +642,9 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       part.parent = detail::str(p, "parent"); part.material = detail::str(p, "material");
       if (detail::saysNotKnown(part.material)) part.material.clear();   // answers saved before 2026-10-02 hold "uncertainties"
       if (p.contains("count") && p.at("count").is_number_integer()) part.count = p.at("count").get<int>();
+      // saved before 2026-10-02: a count above one was said by someone (listed twice, or a person's number); one was not
+      if (p.contains("count_stated") && p.at("count_stated").is_boolean()) part.count_stated = p.at("count_stated").get<bool>();
+      else part.count_stated = part.count > 1;
       detail::enumField(p, "shape", part.shape, shapeFrom, r.problems, "saved part " + part.id);
       if (p.contains("role")) detail::enumField(p, "role", part.role, roleFrom, r.problems, "saved part " + part.id);
       if (p.contains("material_behaviour")) detail::enumField(p, "material_behaviour", part.material_behaviour, materialBehaviourFrom, r.problems, "saved part " + part.id);

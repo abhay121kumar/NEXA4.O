@@ -24,6 +24,7 @@
 #include <cctype>
 #include <cmath>
 #include <initializer_list>
+#include <map>
 #include <optional>
 #include <set>
 #include <string>
@@ -35,6 +36,7 @@
 #include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/relations.hpp"
+#include "nexa/planning/plan.hpp"
 #include "nexa/planning/vocabulary.hpp"
 
 namespace nexa::application {
@@ -57,9 +59,61 @@ struct Amendment {
   // A sentence that would apply, offered when the one said named no part but came close ("make the Roof flat" for
   // "make the roop flat"); tried on a copy before it is offered. Empty when there is nothing to offer.
   std::string suggestion;
+  // The reply to a sentence that ASKS, or that only names a part ("there are six windows?", "chimney"): what NEXA knows,
+  // in plain words. Not a refusal and not a change - nothing in the understanding moves (2026-10-02: the owner's
+  // question "there are six windows?" was applied as a statement and took a window away).
+  std::string answer;
   std::vector<std::string> explanation;
   nexa::intent::ModificationIntent intent;
 };
+
+/**
+ * How big NEXA BUILT one understood part, in a person's measures (metres), read from the plan it built. A relative
+ * change ("make the walls bigger") starts from this when the understanding holds no size of its own, and an answer to
+ * "how big is the chimney" says it. `set_by` names, for a measure another part decides, what decides it in plain words
+ * and the one part that does, when one does ("the floors", the lowest floor) - so NEXA never says it changed a measure
+ * the build would not honour (2026-10-02: "no size is known for the Walls yet" beside walls standing 8 m long).
+ */
+struct BuiltSize {
+  std::map<std::string, double> m;   // "length" | "width" | "height" -> metres
+  struct By { std::string words, part; };
+  std::map<std::string, By> set_by;
+  int copies = 0;                     // how many of it were built: a counted part's copies are that part too
+  bool has(const std::string& measure) const { auto it = m.find(measure); return it != m.end() && it->second > 0.0; }
+};
+using BuiltSizes = std::map<std::string, BuiltSize>;   // understood part id -> how it was built
+
+/**
+ * Every understood part's built size, from a construction plan. The provider records it on the part's own entity as the
+ * `built_size` component ({"length", "width", "height", "set_by": {measure: {"by", "part"}}}); a plan written without it
+ * still gives the part's box or bounding extent. Plan types only: the application never sees a provider.
+ */
+inline BuiltSizes builtSizesOf(const nexa::planning::CreationPlan& plan) {
+  BuiltSizes out;
+  for (const auto& e : plan.entities) {
+    if (e.semantic_type != "understood.part") continue;
+    BuiltSize& b = out[e.key.substr(0, e.key.find('#'))];
+    if (++b.copies > 1) continue;   // the first copy stands for them all: copies are built alike
+    const auto& c = e.components;
+    if (!c.is_object()) continue;
+    if (c.contains("built_size") && c.at("built_size").is_object()) {
+      const auto& s = c.at("built_size");
+      for (const char* k : {"length", "width", "height"}) if (s.contains(k) && s.at(k).is_number()) b.m[k] = s.at(k).get<double>();
+      if (s.contains("set_by") && s.at("set_by").is_object())
+        for (auto it = s.at("set_by").begin(); it != s.at("set_by").end(); ++it)
+          if (it.value().is_object()) b.set_by[it.key()] = {it.value().value("by", std::string{}), it.value().value("part", std::string{})};
+      continue;
+    }
+    for (const char* from : {"geometry", "bounding"}) {
+      if (!c.contains(from) || !c.at(from).is_object()) continue;
+      const auto& s = c.at(from);
+      const std::pair<const char*, const char*> axes[] = {{"x", "length"}, {"y", "width"}, {"z", "height"}};
+      for (const auto& [axis, measure] : axes) if (s.contains(axis) && s.at(axis).is_number()) b.m[measure] = s.at(axis).get<double>();
+      break;
+    }
+  }
+  return out;
+}
 
 namespace amendment_detail {
 inline std::string fold(const std::string& in) {
@@ -74,6 +128,58 @@ inline bool isRound(nexa::knowledge::Shape s) {
   return s == Shape::Disc || s == Shape::Cylinder || s == Shape::Tube || s == Shape::Cone || s == Shape::Sphere || s == Shape::Rod || s == Shape::Torus;
 }
 inline std::string metres(double v) { char buf[32]; std::snprintf(buf, sizeof buf, "%.3f m", v); return buf; }
+/** A size as a person reads it: "3 m", "2.5 m", "0.25 m" - never "3.000 m" (2026-10-02, the owner's run). */
+inline std::string plainMetres(double v) {
+  char buf[32]; std::snprintf(buf, sizeof buf, "%.2f", v);
+  std::string s = buf;
+  while (s.find('.') != std::string::npos && (s.back() == '0' || s.back() == '.')) { const bool dot = s.back() == '.'; s.pop_back(); if (dot) break; }
+  return s + " m";
+}
+/** The word a size takes after its number: "3 m tall", "8 m long". */
+inline std::string measureAdjective(const std::string& measure) {
+  if (measure == "height") return "tall";
+  if (measure == "length") return "long";
+  if (measure == "width") return "wide";
+  if (measure == "thickness") return "thick";
+  if (measure == "diameter") return "across";
+  if (measure == "depth") return "deep";
+  return measure;
+}
+/** "taller", "shorter", "longer", "wider", "narrower", "thicker", "thinner": the way a sentence says one measure changes. */
+inline std::string comparativeOf(const std::string& measure, int direction) {
+  if (measure == "height") return direction < 0 ? "shorter" : "taller";
+  if (measure == "length") return direction < 0 ? "shorter" : "longer";
+  if (measure == "width" || measure == "diameter") return direction < 0 ? "narrower" : "wider";
+  if (measure == "thickness") return direction < 0 ? "thinner" : "thicker";
+  if (measure == "depth") return direction < 0 ? "shallower" : "deeper";
+  return direction < 0 ? "smaller" : "bigger";
+}
+/** "9.6 m long, 7.2 m wide and 5 m tall". */
+inline std::string sizeWords(const std::vector<std::pair<std::string, double>>& sizes) {
+  std::string s;
+  for (std::size_t i = 0; i < sizes.size(); ++i)
+    s += (i == 0 ? "" : i + 1 == sizes.size() ? " and " : ", ") + plainMetres(sizes[i].second) + " " + measureAdjective(sizes[i].first);
+  return s;
+}
+/** The graph's measure for a person's word. */
+inline std::optional<nexa::knowledge::Measure> measureOfWord(const std::string& m) {
+  using nexa::knowledge::Measure;
+  if (m == "length") return Measure::Length;
+  if (m == "width") return Measure::Width;
+  if (m == "height") return Measure::Height;
+  if (m == "thickness") return Measure::Thickness;
+  if (m == "diameter") return Measure::Diameter;
+  return std::nullopt;
+}
+/** A person's word for one of the graph's measures. */
+inline std::string wordOfMeasure(nexa::knowledge::Measure m) {
+  using nexa::knowledge::Measure;
+  switch (m) {
+    case Measure::Length: return "length"; case Measure::Width: return "width"; case Measure::Height: return "height";
+    case Measure::Thickness: return "thickness"; case Measure::Diameter: return "diameter";
+    default: return nexa::knowledge::name(m);
+  }
+}
 
 // ---- stated relations (board cell C1-W2-BE, 2026-10-01)
 /** Articles never name a part; a trailing "is"/"are" belongs to the relation word ("is supported by"). */
@@ -254,7 +360,6 @@ inline Amendment amendRelationImpl(nexa::knowledge::PhysicalGraph& g, const std:
     a.explanation.push_back("The " + p->name + " was NEXA's assumption; you have now stated it.");
   }
   a.applied = true; a.part_id = subject->id; a.measure = "relation"; a.provenance = "user_stated";
-  a.explanation.push_back("The thing will be planned again from this.");
   return a;
 }
 
@@ -626,7 +731,10 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     // A part NEXA only ASSUMED is not one more of anything: "add a door" to a home whose only door is NEXA's assumption
     // is the person asking for that door, so it becomes theirs at the number they give (and then it counts).
     const bool assumed = part->provenance == Provenance::ProviderDefault;
+    // more of what is BUILT: a count nobody stated is the convention's, and the person adding to it is adding to what
+    // they see - so 8 windows and "add four windows" are 12 (2026-10-02) - and from now on the number is theirs
     part->count = adding && !assumed ? before + given : given;
+    part->count_stated = true;
     // stating how many there are states the part; so does asking for one NEXA had only assumed
     if (!adding || assumed) { part->provenance = Provenance::UserStated; part->source = source; }
     const std::string whereText = !hostIds.empty() ? " " + placePrep + " " + namesJoined(g, hostIds, " and ")
@@ -641,7 +749,7 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     PhysicalPart np;
     // a second part by the same name would make "the window" ambiguous, so it is named by where it is
     np.name = ex ? thing + " " + prepUsed + " " + namesJoined(g, hostIds, " and ") : thing;
-    np.id = newPartId(g, np.name); np.count = given; np.role = role;
+    np.id = newPartId(g, np.name); np.count = given; np.count_stated = true; np.role = role;
     np.provenance = Provenance::UserStated; np.source = source;
     if (!hostIds.empty()) np.system = g.part(hostIds.front())->system;
     if (!knownRole && !ex) g.uncertainties.push_back("NEXA does not know what " + articled(thing) + " is, so it is drawn as a plain block.");
@@ -661,7 +769,6 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   for (const auto& n : notes) a.explanation.push_back(n);
   if (!placeNote.empty()) a.explanation.push_back(placeNote);
   a.applied = true; a.part_id = partId; a.measure = "count"; a.provenance = "user_stated";
-  a.explanation.push_back("The thing will be planned again from this.");
   return a;
 }
 
@@ -738,7 +845,6 @@ inline Amendment amendIsImpl(nexa::knowledge::PhysicalGraph& g, const std::strin
     else a.explanation.push_back(capitalised(said) + " now, as you said." + (replaced ? (nexaToo ? " NEXA had worked this out too." : " The model had said this too.") : ""));
     for (const auto& n : notes) a.explanation.push_back(n);
     a.applied = true; a.part_id = subjId; a.measure = "relation"; a.relation = specOf(placements.front().type).stored; a.provenance = "user_stated";
-    a.explanation.push_back("The thing will be planned again from this.");
     return a;
   }
 
@@ -773,11 +879,30 @@ inline Amendment amendIsImpl(nexa::knowledge::PhysicalGraph& g, const std::strin
   p->provenance = Provenance::UserStated; p->source = source;   // what the person says a part is outranks NEXA's reading of its name
   a.applied = true; a.part_id = p->id; a.measure = "role"; a.provenance = "user_stated";
   a.explanation.push_back("The " + p->name + " " + w[is] + " " + plainRole(*role, many) + " now, as you said. NEXA had " + (many ? "them" : "it") + " as " + plainRole(was, many) + ".");
-  a.explanation.push_back("The thing will be planned again from this.");
   return a;
 }
 
-inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence);
+// `built`: how the thing was last built, when the caller has it (the Studio and the CLI do); `depth` > 0 while a sentence
+// NEXA would offer is being tried on a copy, so a tried sentence never offers one of its own
+inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr, int depth = 0);
+
+namespace amendment_detail {
+/** `sentence` with every whole-word, any-case occurrence of `phrase` replaced by `by`; `replaced` says whether any was. */
+inline std::string replaceWords(const std::string& sentence, const std::string& phrase, const std::string& by, bool& replaced) {
+  const std::string low = nexa::planning::vocabulary::lower(sentence), lowPhrase = nexa::planning::vocabulary::lower(phrase);
+  std::string rewritten; std::size_t from = 0; replaced = false;
+  if (lowPhrase.empty()) return sentence;
+  for (std::size_t at = low.find(lowPhrase); at != std::string::npos; at = low.find(lowPhrase, from)) {
+    const std::size_t end = at + lowPhrase.size();
+    const bool wordStart = at == 0 || !std::isalnum(static_cast<unsigned char>(low[at - 1]));
+    const bool wordEnd = end >= low.size() || !std::isalnum(static_cast<unsigned char>(low[end]));
+    rewritten += sentence.substr(from, at - from);
+    if (wordStart && wordEnd) { rewritten += by; replaced = true; } else rewritten += sentence.substr(at, end - at);
+    from = end;
+  }
+  return rewritten + sentence.substr(from);
+}
+}  // namespace amendment_detail
 
 /** The words of a phrase that come before the part's own name: "ground floor" in "ground floor walls" for the Walls. */
 inline std::string wherePart(const nexa::knowledge::PhysicalPart& part, const std::string& foldedPhrase) {
@@ -797,28 +922,20 @@ inline std::string whereOnlyNote(const std::string& partName, const std::string&
  * thing, ran the model for four minutes on a "Roop"). The sentence was about this thing, so the reply is final and never
  * handed on. A near miss is offered back as the sentence to say, tried on a copy first; otherwise the parts are listed.
  */
-inline void noSuchPart(const nexa::knowledge::PhysicalGraph& g, const std::string& phrase, const std::string& sentence, Amendment& a) {
+inline void noSuchPart(const nexa::knowledge::PhysicalGraph& g, const std::string& phrase, const std::string& sentence, Amendment& a,
+                       const BuiltSizes* built = nullptr, int depth = 0) {
   using namespace amendment_detail;
   a.reply_is_final = true;
   a.problem = "This " + thingWord(g) + " has no part called '" + phrase + "'.";
   const auto* nearby = nearestPart(g, phrase);
   if (!nearby) { a.problem += " Its parts are: " + partNames(g) + "."; return; }
   a.problem += " Did you mean the " + nearby->name + "?";
-  // the sentence with the misspelt words replaced by the part's name - whole words only, in any case
-  const std::string low = nexa::planning::vocabulary::lower(sentence), lowPhrase = nexa::planning::vocabulary::lower(phrase);
-  std::string rewritten; std::size_t from = 0; bool replaced = false;
-  for (std::size_t at = low.find(lowPhrase); at != std::string::npos; at = low.find(lowPhrase, from)) {
-    const std::size_t end = at + lowPhrase.size();
-    const bool wordStart = at == 0 || !std::isalnum(static_cast<unsigned char>(low[at - 1]));
-    const bool wordEnd = end >= low.size() || !std::isalnum(static_cast<unsigned char>(low[end]));
-    rewritten += sentence.substr(from, at - from);
-    if (wordStart && wordEnd) { rewritten += nearby->name; replaced = true; } else rewritten += sentence.substr(at, end - at);
-    from = end;
-  }
-  rewritten += sentence.substr(from);
-  if (!replaced) return;
+  // the sentence with the misspelt words replaced by the part's name - whole words only, in any case - tried first
+  bool replaced = false;
+  const std::string rewritten = replaceWords(sentence, phrase, nearby->name, replaced);
+  if (!replaced || depth > 0) return;
   nexa::knowledge::PhysicalGraph trial = g;
-  if (amendUnderstandingImpl(trial, rewritten).applied) { a.suggestion = rewritten; a.problem += " Say: " + rewritten; }
+  if (amendUnderstandingImpl(trial, rewritten, built, depth + 1).applied) { a.suggestion = rewritten; a.problem += " Say: " + rewritten; }
 }
 
 /**
@@ -848,15 +965,208 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
   return a;
 }
 
+namespace amendment_detail {
+/** Words that never name a part on their own: the asking and linking words of a question. */
+inline bool stopWord(const std::string& w) {
+  static const std::set<std::string> s = {"the", "a", "an", "is", "are", "there", "how", "many", "much", "what", "which", "where", "why", "who",
+                                          "does", "do", "did", "has", "have", "it", "its", "this", "that", "these", "those", "of", "in", "on",
+                                          "at", "to", "and", "or", "big", "tall", "long", "wide", "high", "thick", "size", "made", "any", "some",
+                                          "nexa", "please", "you", "me", "i", "we", "be", "was", "were", "now", "so", "ok", "okay", "yes", "no",
+                                          "not", "all", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                                          "height", "length", "width", "material", "large", "small", "built", "deep"};
+  return s.count(w) != 0;
+}
+inline bool unitWord(const std::string& w) {
+  return oneOf(w, {"m", "cm", "mm", "metre", "metres", "meter", "meters", "centimetre", "centimetres", "centimeter", "centimeters",
+                   "millimetre", "millimetres", "ft", "feet", "foot", "inch", "inches", "percent"});
+}
+/** "The Walls'", "The Chimney's". */
+inline std::string possessive(const std::string& name) { return "The " + name + (!name.empty() && (name.back() == 's' || name.back() == 'S') ? "'" : "'s"); }
+}  // namespace amendment_detail
+
+/**
+ * Where a part is, in words ("in the Walls", "on the Roof", "joining the Ground Floor and the First Floor"), from what the
+ * understanding records - never guessed. Empty when nothing says.
+ */
+inline std::string whereWords(const nexa::knowledge::PhysicalGraph& g, const nexa::knowledge::PhysicalPart& p) {
+  using namespace nexa::knowledge;
+  using namespace amendment_detail;
+  for (const auto& r : g.relationships) if (r.type == RelationType::OpensThrough && r.from == p.id && g.part(r.to)) return "in the " + nameOf(g, r.to);
+  std::vector<std::string> joins;
+  for (const auto& r : g.relationships) if (r.type == RelationType::Connects && r.from == p.id && g.part(r.to)) joins.push_back(r.to);
+  if (!joins.empty()) return "joining " + namesJoined(g, joins, " and ");
+  for (const auto& r : g.relationships) {
+    if (r.type == RelationType::Contains && r.to == p.id && g.part(r.from)) return std::string(g.part(r.from)->role == PartRole::Level ? "on the " : "in the ") + nameOf(g, r.from);
+    if (r.type == RelationType::Supports && r.to == p.id && g.part(r.from)) return "on the " + nameOf(g, r.from);
+    if (r.type == RelationType::AttachedTo && r.from == p.id && g.part(r.to)) return "on the " + nameOf(g, r.to);
+  }
+  if (!p.parent.empty() && g.part(p.parent)) return "in the " + nameOf(g, p.parent);
+  return {};
+}
+
+/** How big a part is, plainly: what the understanding records and who said it, else how NEXA built it; empty if neither. */
+inline std::string sizeFacts(const nexa::knowledge::PhysicalGraph& g, const nexa::knowledge::PhysicalPart& p, const BuiltSizes* built) {
+  using namespace nexa::knowledge;
+  using namespace amendment_detail;
+  std::vector<std::pair<std::string, double>> said; bool person = false, worked = false;
+  for (const auto& d : g.dimensions) {
+    if (d.part != p.id || !std::isfinite(d.value) || d.value <= 0.0) continue;
+    said.push_back({wordOfMeasure(d.measure), d.si()});
+    if (d.provenance == Provenance::UserStated) person = true; else if (d.provenance == Provenance::Derived) worked = true;
+  }
+  if (!said.empty()) return sizeWords(said) + (person ? " (as you said)" : worked ? " (worked out from what you said)" : " (the model's estimate)");
+  if (built) if (auto it = built->find(p.id); it != built->end()) {
+    std::vector<std::pair<std::string, double>> b;
+    for (const char* k : {"length", "width", "height"}) if (it->second.has(k)) b.push_back({k, it->second.m.at(k)});
+    if (!b.empty()) return "built " + sizeWords(b) + " (NEXA's guess; no size was said)";
+  }
+  return {};
+}
+
+/** Whether a sentence ASKS rather than tells: "there are six windows?", "how many windows are there", "is the door in the
+ *  walls". A sentence that starts with something to do is a request even with a question mark ("make the roof flat?"). */
+inline bool asksSomething(const std::string& sentence) {
+  using namespace amendment_detail;
+  std::string t = sentence;
+  while (!t.empty()) {
+    const unsigned char c = static_cast<unsigned char>(t.back());
+    if (std::isspace(c) || c == '"' || c == '\'') { t.pop_back(); continue; }
+    if (t.size() >= 3 && static_cast<unsigned char>(t[t.size() - 3]) == 0xE2 && static_cast<unsigned char>(t[t.size() - 2]) == 0x80) { t.resize(t.size() - 3); continue; }
+    break;
+  }
+  const bool mark = !t.empty() && t.back() == '?';
+  const auto w = wordsIn(fold(sentence));
+  std::size_t i = 0;
+  while (i < w.size() && oneOf(w[i], {"so", "and", "ok", "okay", "hey", "nexa", "well", "then", "now", "but"})) ++i;
+  if (i >= w.size()) return false;
+  const std::string& f = w[i];
+  if (oneOf(f, {"how", "what", "which", "where", "why", "who", "whose", "when"})) return true;
+  if (oneOf(f, {"is", "are", "does", "do", "did", "has", "have", "was", "were", "isnt", "arent", "doesnt"})) return true;
+  if (oneOf(f, {"can", "could", "would", "will", "should", "shall"})) return mark && !(i + 1 < w.size() && oneOf(w[i + 1], {"you", "u", "we", "i"}));
+  if (oneOf(f, {"please"})) return false;
+  return mark && !nexa::intent::ModificationInterpreter::isActionWord(f);
+}
+
+/**
+ * Whether the words, past "the" or "this", are only a part's name ("chimney", "the roof", "the ground floor"), or one
+ * word that is a near miss of one. Only the WHOLE phrase may name the part: matched by its last words, "there are six
+ * windows" and "put a chimney on the roof" would read as naming the Windows and the Roof, and never be applied.
+ */
+inline bool namesOnlyAPart(nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+  using namespace amendment_detail;
+  std::vector<std::string> rest;
+  for (const auto& x : wordsIn(fold(sentence))) if (!oneOf(x, {"the", "a", "an", "this", "that", "my", "its", "nexa", "please"})) rest.push_back(x);
+  if (rest.empty() || rest.size() > 4) return false;
+  const std::string phrase = joinWords(rest, 0, rest.size());
+  if (partsCalled(g, phrase, false).size() == 1) return true;
+  return rest.size() == 1 && !nexa::intent::ModificationInterpreter::knowsWord(phrase) && nexa::intent::ModificationInterpreter::nearestKnownWord(phrase).empty()
+         && nearestPart(g, phrase) != nullptr;
+}
+
+/**
+ * The reply to a sentence that asks about the thing, or that only names a part (2026-10-02, the owner's run: "there are
+ * six windows?" was applied as a statement and took a window away; "chimney" alone was refused as an unknown verb).
+ * Answered from what NEXA knows - the understanding, and how it was built - and nothing changes. A yes-or-no question
+ * about how many offers the sentence that would make it so, tried on a copy first; a part's name alone is described,
+ * with one thing the person could say about it, tried first too. `understood` is false when `justNamed` and the words
+ * turn out to name no part, so the readers after this one try them.
+ */
+inline Amendment answerAbout(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built, bool justNamed, int depth) {
+  using namespace nexa::knowledge;
+  using namespace amendment_detail;
+  Amendment a; a.understood = true; a.reply_is_final = true;
+  const auto w = wordsIn(fold(sentence));
+  auto has = [&](std::initializer_list<const char*> ws) { for (const auto& x : w) for (const char* y : ws) if (x == y) return true; return false; };
+  // the part asked about: the longest run of words naming exactly one part - by its name, then by its last words
+  const PhysicalPart* part = nullptr; std::string misspelt;
+  for (int pass = 0; pass < 2 && !part; ++pass)
+    for (std::size_t len = std::min<std::size_t>(w.size(), 5); len >= 1 && !part; --len)
+      for (std::size_t s = 0; s + len <= w.size() && !part; ++s) {
+        if (len == 1 && stopWord(w[s])) continue;
+        const auto hits = partsCalled(g, joinWords(w, s, s + len), pass == 1);
+        if (hits.size() == 1) part = hits.front();
+      }
+  if (!part)
+    for (const auto& x : w)
+      if (!stopWord(x) && x.size() >= 3 && !nexa::intent::ModificationInterpreter::knowsWord(x) && nexa::intent::ModificationInterpreter::nearestKnownWord(x).empty())
+        if (const auto* near = nearestPart(g, x)) { part = near; misspelt = x; break; }
+  const std::string thing = thingWord(g);
+  if (!part) {
+    if (justNamed) { a.understood = false; a.reply_is_final = false; return a; }
+    // about the thing as a whole
+    if (has({"it", "this", "thing", "everything", "parts", "pieces"}) || has({thing.c_str()})) {
+      a.answer = "The " + (g.subject.empty() ? thing : g.subject) + " has " + std::to_string(g.parts.size()) + " parts: " + partNames(g) + ".";
+      if (has({"made", "material", "materials"})) {
+        std::string said; for (const auto& p : g.parts) if (!p.material.empty()) said += (said.empty() ? "" : ", ") + p.name + " " + p.material;
+        a.answer += said.empty() ? std::string(" No one has said what they are made of yet.") : " Made of: " + said + ".";
+      }
+      return a;
+    }
+    std::string example; for (const auto& p : g.parts) if (p.role == PartRole::Opening) { example = plural(p.name); break; }
+    if (example.empty() && !g.parts.empty()) example = plural(g.parts.front().name);
+    a.answer = std::string("I can say how many of a part there are, where it is, what it is and how big it is.") + (example.empty() ? std::string() : " For example: how many " + example + " are there?");
+    return a;
+  }
+  a.part_id = part->id;
+  const std::string name = part->name;
+  const int n = std::max(1, part->count);
+  const bool many = n > 1 || derive_detail::soundsPlural(name);
+  const std::string subject = n > 1 && !derive_detail::soundsPlural(name) ? "The " + std::to_string(n) + " " + plural(name) : "The " + name;
+  const std::string isAre = many ? " are " : " is ";
+  const std::string howManyWords = n == 1 ? "there is 1 " + nexa::planning::vocabulary::lower(name) : "there are " + howMany(n, name);
+  const std::string where = whereWords(g, *part), size = sizeFacts(g, *part, built);
+  // a number the person asked about ("six windows?"), never a size ("2 m") or an article
+  int askedN = 0; std::string askedWord;
+  for (std::size_t k = 0; k < w.size(); ++k) {
+    const int c = countWord(w[k]);
+    if (c < 1 || oneOf(w[k], {"a", "an", "another"}) || (k + 1 < w.size() && unitWord(w[k + 1]))) continue;
+    askedN = c; askedWord = w[k]; break;
+  }
+  const bool aboutSize = has({"big", "tall", "long", "wide", "high", "thick", "size", "height", "length", "width", "large", "small", "deep"});
+  std::string reply = misspelt.empty() ? std::string() : "Taking '" + misspelt + "' to mean the " + name + ". ";
+  if (askedN > 0 && !aboutSize) {
+    reply += std::string(askedN == n ? "Yes: " : "No: ") + howManyWords + (where.empty() ? std::string() : ", " + where) + ".";
+    if (askedN != n && depth == 0) {
+      const std::string offer = std::string("there ") + (askedN == 1 ? "is " : "are ") + askedWord + " " + (askedN == 1 ? nexa::planning::vocabulary::lower(name) : plural(name));
+      PhysicalGraph trial = g;
+      if (amendUnderstandingImpl(trial, offer, built, depth + 1).applied) { a.suggestion = offer; reply += " To have " + askedWord + ", say: " + offer; }
+    }
+  } else if (has({"many"})) reply += capitalised(howManyWords) + (where.empty() ? std::string() : ", " + where) + ".";
+  else if (has({"where"})) reply += where.empty() ? "NEXA does not know where the " + name + (many ? " are" : " is") + " yet." : subject + isAre + where + ".";
+  else if (has({"made", "material", "materials"})) reply += part->material.empty() ? "No one has said what the " + name + (many ? " are" : " is") + " made of yet." : subject + isAre + "made of " + part->material + ".";
+  else if (aboutSize) reply += size.empty() ? "No size is known for the " + name + " yet." : subject + isAre + size + ".";
+  else {
+    const std::string what = part->role == PartRole::Unknown ? "part of this " + thing : plainRole(part->role, many);
+    reply += subject + isAre + what + (where.empty() ? std::string() : ", " + where) + ".";
+    if (!size.empty()) reply += " " + capitalised(size) + ".";
+    if (justNamed && depth == 0) {
+      // one thing that can be said about it, tried first, so the button it becomes always works
+      const auto bit = built ? built->find(part->id) : BuiltSizes::const_iterator{};
+      const bool canGrowTaller = (built && bit != built->end() && bit->second.has("height") && !bit->second.set_by.count("height"))
+                              || std::any_of(g.dimensions.begin(), g.dimensions.end(), [&](const PhysicalDimension& d) { return d.part == part->id && d.measure == Measure::Height; });
+      for (const std::string& ex : {"make the " + name + (canGrowTaller ? " taller" : " bigger"), "make the " + name + " bigger"}) {
+        PhysicalGraph trial = g;
+        if (amendUnderstandingImpl(trial, ex, built, depth + 1).applied) { a.suggestion = ex; reply += " You can say, for example: " + ex + "."; break; }
+      }
+    }
+  }
+  a.answer = reply;
+  return a;
+}
+
 /**
  * Reads the sentence, finds the one part it names in the understanding, and records the size it states. Returns what
  * happened; the graph is changed only when `applied` is true, and then by exactly one dimension entry (any earlier
  * entry for the same measure family of that part is replaced, so a stated size supersedes an estimate rather than
- * sitting beside it).
+ * sitting beside it). A relative change of a part the understanding gives no size starts from the size it was BUILT at
+ * (`built`, 2026-10-02), and a measure another part decides is never written here: the reply names the part to change.
  */
-inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built, int depth) {
   using namespace nexa::knowledge;
   using namespace amendment_detail;
+  // a question is answered and never applied; a part's name alone is described (2026-10-02)
+  if (asksSomething(sentence)) { Amendment q = answerAbout(g, sentence, built, false, depth); q.intent = nexa::intent::ModificationInterpreter::read(sentence); return q; }
+  if (namesOnlyAPart(g, sentence)) { Amendment d = answerAbout(g, sentence, built, true, depth); if (d.understood) { d.intent = nexa::intent::ModificationInterpreter::read(sentence); return d; } }
   // something added or counted is read first: "put a chimney on the roof" would otherwise read as moving a part called
   // "chimney", and "add" is no verb of the sentence reader at all
   {
@@ -874,6 +1184,21 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
     if (r.understood) { r.intent = a.intent; return r; }
     Amendment is = amendIsImpl(g, sentence);
     if (is.understood) { is.intent = a.intent; return is; }
+    // a word NEXA almost knows ("biger"): the sentence with the word it is a slip of, tried on a copy first, is offered
+    if (depth == 0 && !a.intent.unrecognised.empty()) {
+      const std::string slip = a.intent.unrecognised.back();
+      const std::string fix = nexa::intent::ModificationInterpreter::nearestKnownWord(slip, {"there"});
+      bool replaced = false;
+      const std::string rewritten = fix.empty() ? std::string() : replaceWords(sentence, slip, fix, replaced);
+      if (replaced) {
+        PhysicalGraph trial = g;
+        if (amendUnderstandingImpl(trial, rewritten, built, depth + 1).applied) {
+          a.understood = true; a.reply_is_final = true; a.suggestion = rewritten;
+          a.problem = "I do not know the word \"" + slip + "\". Did you mean \"" + fix + "\"? Say: " + rewritten;
+          return a;
+        }
+      }
+    }
     a.problem = a.intent.problem.empty() ? "I did not understand that" : a.intent.problem; return a;
   }
   a.understood = true;
@@ -886,15 +1211,16 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
     std::vector<PhysicalPart*> found = partsCalled(g, wantShape, false);
     std::string onlyWhere;
     if (found.empty()) { found = partsCalled(g, wantShape); if (found.size() == 1) onlyWhere = wherePart(*found.front(), wantShape); }
-    if (found.empty()) { noSuchPart(g, m.target, sentence, a); return a; }
+    if (found.empty()) { noSuchPart(g, m.target, sentence, a, built, depth); return a; }
     if (found.size() > 1) { a.problem = "more than one part is called '" + m.target + "'; say which"; return a; }
     const auto shape = shapeFrom(m.new_shape);
     if (!shape) { a.problem = "I do not know the shape '" + m.new_shape + "'"; return a; }
     PhysicalPart& part = *found.front();
-    const std::string was = name(part.shape);
     part.shape = *shape;
     a.applied = true; a.part_id = part.id; a.measure = "shape"; a.provenance = "user_stated";
-    a.explanation.push_back("The " + part.name + " is now " + (m.new_shape == "plate" ? std::string("flat (a plate)") : m.new_shape) + " (stated, was " + was + "). The thing will be planned again from this.");
+    // the shape in the person's own words: "flat", "round", "square" (never "a plate", "stated, was unknown")
+    const std::string said = m.new_shape == "plate" ? "flat" : m.new_shape == "cylinder" ? "round" : m.new_shape == "box" ? "square" : m.new_shape == "sphere" ? "round, like a ball" : m.new_shape;
+    a.explanation.push_back("The " + part.name + (derive_detail::soundsPlural(part.name) ? " are" : " is") + " now " + said + ".");
     if (!onlyWhere.empty()) a.explanation.push_back(whereOnlyNote(part.name, onlyWhere));
     return a;
   }
@@ -905,7 +1231,7 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
     return a;
   }
   if (m.target_is_whole || m.target.empty()) {
-    a.problem = "say which part; the whole thing's size is what its parts make it";
+    a.problem = "Say which part: the whole " + thingWord(g) + " is as big as its parts make it" + (g.parts.empty() ? std::string() : ", for example: make the " + g.parts.front().name + " bigger") + ".";
     return a;
   }
 
@@ -915,28 +1241,88 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
   std::vector<PhysicalPart*> hits = partsCalled(g, want, false);
   std::string onlyWhere;
   if (hits.empty()) { hits = partsCalled(g, want); if (hits.size() == 1) onlyWhere = wherePart(*hits.front(), want); }
-  if (hits.empty()) { noSuchPart(g, m.target, sentence, a); return a; }
+  if (hits.empty()) { noSuchPart(g, m.target, sentence, a, built, depth); return a; }
   if (hits.size() > 1) { a.problem = "more than one part is called '" + m.target + "'; say which"; return a; }
   PhysicalPart& part = *hits.front();
+  const bool pl = derive_detail::soundsPlural(part.name) || part.count > 1;
+  const std::string subject = part.count > 1 && !derive_detail::soundsPlural(part.name) ? "The " + std::to_string(part.count) + " " + plural(part.name) : "The " + part.name;
+  const std::string isAre = pl ? " are " : " is ";
+  const BuiltSize* b = nullptr;
+  if (built) if (auto it = built->find(part.id); it != built->end()) b = &it->second;
+  // a sentence that would change, on the part that decides it, what another part decides - tried first
+  auto redirect = [&](const std::string& measure, const BuiltSize::By& by) {
+    std::string out;
+    if (by.part.empty() || !g.part(by.part) || depth > 0) return out;
+    const std::string other = nameOf(g, by.part);
+    const int dir = m.amount_kind == "scale" ? (m.amount >= 1.0 ? 1 : -1) : (m.amount >= 0.0 ? 1 : -1);
+    const std::string ex = m.amount_kind == "absolute" ? "make the " + other + " " + plainMetres(m.amount) + " " + measureAdjective(measure)
+                         : m.amount_kind == "delta" ? "make the " + other + " " + comparativeOf(measure, dir) + " by " + plainMetres(std::fabs(m.amount))
+                         : "make the " + other + " " + comparativeOf(measure, dir);
+    PhysicalGraph trial = g;
+    if (amendUnderstandingImpl(trial, ex, built, depth + 1).applied) out = ex;
+    return out;
+  };
 
   // ---- "make the walls bigger": no measure named, so every size known for the part grows by the same factor
   //      (2026-10-02: the card's "Make it bigger" button). Each result depends on a previous size, so it is DERIVED.
   if (m.measure == "size") {
+    const std::string bigger = m.amount >= 1.0 ? "bigger" : "smaller";
     if (m.amount_kind != "scale" || !(m.amount > 0.0)) { a.problem = "say how much, or which measure: for example, make the " + part.name + " a bit bigger, or make the " + part.name + " 2 m long"; return a; }
     std::vector<PhysicalDimension*> sizes;
     for (auto& d : g.dimensions) if (d.part == part.id && std::isfinite(d.value) && d.value > 0.0) sizes.push_back(&d);
-    if (sizes.empty()) { a.problem = "no size is known for the " + part.name + " yet, so there is nothing to make bigger; say a size, for example: make the " + part.name + " 2 m long"; return a; }
-    std::string changed;
+    std::vector<std::pair<std::string, double>> was, now;
+    std::vector<std::string> kept;
+    std::set<std::string> covered;
+    // what the understanding knows of its size grows first - except a measure another part decides, which the build
+    // would not honour whatever is written here (the roof rises by its slope)...
     for (PhysicalDimension* d : sizes) {
-      const double before = d->si();
-      const double after = before * m.amount;
-      changed += (changed.empty() ? "" : ", ") + std::string(name(d->measure)) + " " + metres(before) + " -> " + metres(after);
+      const std::string k = wordOfMeasure(d->measure);
+      covered.insert(k);
+      if (b && b->set_by.count(k)) { kept.push_back(k); continue; }
+      const double before = d->si(), after = before * m.amount;
+      was.push_back({k, before}); now.push_back({k, after});
       d->value = after; d->unit = Unit::M; d->provenance = Provenance::Derived;
       d->source = "derived from \"" + sentence + "\" applied to " + metres(before);
     }
+    // ...then every other measure the person is looking at, from the size NEXA built it at - except a measure another
+    // part decides, which is kept and said (the walls are as tall as the floors make them)
+    if (b)
+      for (const char* k : {"length", "width", "height"}) {
+        if (covered.count(k) || !b->has(k)) continue;
+        if (b->set_by.count(k)) { kept.push_back(k); continue; }
+        const double before = b->m.at(k), after = before * m.amount;
+        PhysicalDimension d; d.part = part.id; d.measure = *measureOfWord(k); d.value = after; d.unit = Unit::M; d.provenance = Provenance::Derived;
+        d.source = "derived from \"" + sentence + "\" applied to the " + plainMetres(before) + " NEXA built";
+        g.dimensions.push_back(d);
+        was.push_back({k, before}); now.push_back({k, after});
+      }
+    if (now.empty()) {
+      if (kept.empty()) {
+        a.problem = "NEXA does not know how big the " + part.name + (pl ? " are" : " is") + " yet, so there is nothing to make " + bigger + ". Say a size, for example: make the " + part.name + " 2 m long.";
+        return a;
+      }
+      a.reply_is_final = true;
+      // what decides its plan size, when that is decided elsewhere: the part to say instead is the one that sets it
+      const auto& by = b->set_by.count("length") ? b->set_by.at("length") : b->set_by.at(kept.front());
+      a.problem = possessive(part.name) + " size comes from " + by.words + ", so NEXA cannot make " + (pl ? "them " : "it ") + bigger + " on " + (pl ? "their" : "its") + " own.";
+      std::string ex;
+      if (!by.part.empty() && g.part(by.part) && depth == 0) {
+        ex = "make the " + nameOf(g, by.part) + " " + bigger;
+        PhysicalGraph trial = g;
+        if (!amendUnderstandingImpl(trial, ex, built, depth + 1).applied) ex.clear();
+      }
+      if (!ex.empty()) { a.suggestion = ex; a.problem += " Say: " + ex; }
+      return a;
+    }
     a.applied = true; a.part_id = part.id; a.measure = "size"; a.value_m = m.amount; a.provenance = "derived";
-    char factor[32]; std::snprintf(factor, sizeof factor, "%.2f", m.amount);
-    a.explanation.push_back("Every known size of the " + part.name + " is now " + factor + " times what it was (worked out from your sentence): " + changed + ". The thing will be planned again from this.");
+    a.explanation.push_back(subject + isAre + "now " + sizeWords(now) + " (" + (sizes.empty() ? std::string("NEXA had built ") + (pl ? "them " : "it ") : std::string(pl ? "they were " : "it was ")) + sizeWords(was) + ").");
+    for (const auto& k : kept) {
+      const auto& by = b->set_by.at(k);
+      std::string note = std::string(pl ? "Their " : "Its ") + k + " comes from " + by.words + (b->has(k) ? ", so it stays " + plainMetres(b->m.at(k)) + "." : std::string(", so it stays as it is."));
+      const std::string ex = redirect(k, by);
+      if (!ex.empty()) note += " To change it, say: " + ex + ".";
+      a.explanation.push_back(note);
+    }
     if (!onlyWhere.empty()) a.explanation.push_back(whereOnlyNote(part.name, onlyWhere));
     return a;
   }
@@ -951,25 +1337,37 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
   else if (m.measure == "thickness") { measure = Measure::Thickness; family = {Measure::Thickness}; }
   else { a.problem = "say which measure of the " + part.name + " to change: how long, wide, tall or thick"; return a; }
 
-  // ---- the previous size of that family, when a relative change needs one
+  // ---- a measure another part decides is not this part's to change: the build would not honour it (2026-10-02)
+  if (b && b->set_by.count(m.measure)) {
+    const auto& by = b->set_by.at(m.measure);
+    a.reply_is_final = true;
+    a.problem = possessive(part.name) + " " + m.measure + " comes from " + by.words + ", so NEXA cannot change it on the " + part.name + " " + (pl ? "themselves." : "itself.");
+    const std::string ex = redirect(m.measure, by);
+    if (!ex.empty()) { a.suggestion = ex; a.problem += " Say: " + ex; }
+    return a;
+  }
+
+  // ---- the previous size of that family, when a relative change needs one: what the understanding says, else what
+  //      NEXA built
   const PhysicalDimension* previous = nullptr;
   for (const auto& d : g.dimensions) if (d.part == part.id) for (Measure f : family) if (d.measure == f && std::isfinite(d.value) && d.value > 0.0) { previous = &d; break; }
   double previous_m = previous ? previous->si() : 0.0;
   if (previous && previous->measure == Measure::Radius) previous_m *= 2.0;   // a radius answers a diameter question at twice the number
+  bool fromBuild = false;
+  if (!previous && b && b->has(m.measure) && m.amount_kind != "absolute") { previous_m = b->m.at(m.measure); fromBuild = true; }
 
   PhysicalDimension out; out.part = part.id; out.measure = measure; out.unit = Unit::M;
-  std::string how;
+  const std::string adjective = measureAdjective(wordOfMeasure(measure));
   if (m.amount_kind == "absolute") {
     out.value = m.amount; out.provenance = Provenance::UserStated;
     out.source = std::string(kSaidByThePerson) + "\"" + sentence + "\"";
-    how = "stated";
   } else if (m.amount_kind == "delta" || m.amount_kind == "scale") {
-    if (!previous) { a.problem = "no " + std::string(name(measure)) + " is known for the " + part.name + " yet, so there is nothing to change it from; say the size itself, for example: make the " + part.name + " 40 cm " + (m.measure == "width" ? "across" : m.measure == "length" ? "long" : m.measure == "height" ? "tall" : "thick"); return a; }
+    if (!previous && !fromBuild) { a.problem = "NEXA does not know how " + adjective + " the " + part.name + (pl ? " are" : " is") + " yet, so there is nothing to change it from. Say the size itself, for example: make the " + part.name + " 40 cm " + adjective + "."; return a; }
     out.value = m.amount_kind == "delta" ? previous_m + m.amount : previous_m * m.amount;
     out.provenance = Provenance::Derived;
-    out.source = "derived from \"" + sentence + "\" applied to " + metres(previous_m) + " (" + name(previous->provenance) + ")";
-    how = "derived";
-    g.uncertainties.push_back("the " + std::string(name(measure)) + " of '" + part.name + "' (" + metres(out.value) + ") is derived from \"" + sentence + "\" applied to a previous " + std::string(name(previous->provenance)) + " size of " + metres(previous_m) + "; say the size to state it");
+    out.source = "derived from \"" + sentence + "\" applied to " + (fromBuild ? "the " + plainMetres(previous_m) + " NEXA built" : metres(previous_m) + " (" + std::string(name(previous->provenance)) + ")");
+    g.uncertainties.push_back("the " + wordOfMeasure(measure) + " of the " + part.name + " (" + plainMetres(out.value) + ") was worked out from your sentence: derived from \"" + sentence + "\" applied to "
+                              + plainMetres(previous_m) + "; say the size itself to make it exact");
   } else {
     a.problem = "say how much: a size such as 42 cm, or a change such as 5 cm longer";
     return a;
@@ -983,16 +1381,24 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
   }
   g.dimensions.push_back(out);
   a.applied = true; a.part_id = part.id; a.measure = name(measure); a.value_m = out.value; a.provenance = name(out.provenance);
-  a.explanation.push_back("The " + std::string(name(measure)) + " of the " + part.name + " is now " + metres(out.value) + " (" + how + (previous ? ", replacing " + metres(previous_m) + " " + std::string(name(previous->provenance)) : std::string()) + "). The thing will be planned again from this.");
+  // plainly: "The Ground Floor is now 3 m tall (it was 2.5 m)." - never "(derived, replacing 2.500 m unknown)"
+  std::string was;
+  if (fromBuild) was = " (NEXA had built " + std::string(pl ? "them " : "it ") + plainMetres(previous_m) + ")";
+  else if (previous) was = std::string(pl ? " (they were " : " (it was ") + plainMetres(previous_m) + ")";
+  a.explanation.push_back(subject + isAre + "now " + plainMetres(out.value) + " " + adjective + (was.empty() && m.amount_kind == "absolute" ? ", as you said" : was) + ".");
   if (!onlyWhere.empty()) a.explanation.push_back(whereOnlyNote(part.name, onlyWhere));
   return a;
 }
 
-/** The amendment, with its outcome in the debug log: what the person said, what changed or why nothing did. */
-inline Amendment amendUnderstanding(nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+/**
+ * The amendment, with its outcome in the debug log: what the person said, what changed, what NEXA answered, or why
+ * nothing did. `built`: the sizes of the thing as it was last built, when the caller has them (the Studio, the CLI).
+ */
+inline Amendment amendUnderstanding(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr) {
   NEXA_LOG_INFO("Amendment requested : \"" + sentence + "\"");
-  Amendment a = amendUnderstandingImpl(g, sentence);
+  Amendment a = amendUnderstandingImpl(g, sentence, built, 0);
   if (a.applied) for (const auto& line : a.explanation) NEXA_LOG_INFO("Amendment applied : " + line);
+  else if (!a.answer.empty()) NEXA_LOG_INFO("Amendment answered : " + a.answer);
   else NEXA_LOG_WARNING("Amendment refused : " + a.problem);
   return a;
 }

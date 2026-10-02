@@ -4,6 +4,7 @@
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/application/open_questions.hpp"
+#include "nexa/world/origin.hpp"
 #if PLATFORM_WINDOWS
 #include "Windows/AllowWindowsPlatformTypes.h"
 #include <TlHelp32.h>
@@ -176,6 +177,9 @@ FString UNexaProjectionSubsystem::UnderstoodPartOf(uint64 Entity) const
 	// the selection itself when it is an understood part, else the nearest understood part above it: a wall segment
 	// belongs to the walls. Generated pieces carry names like "Segment 1 of the south wall", which a sentence cannot
 	// name (the reader takes the "1" for an amount), so a card action must never paste a piece's name into a sentence.
+	// The name is the UNDERSTANDING's, found through the entity's origin: a counted copy is drawn as "window 5" and is
+	// the part "window" (2026-10-02: "make this bigger" with window 5 selected was read as a part called "window 5").
+	if (const nexa::knowledge::PhysicalPart* P = UnderstoodPartRecordOf(Entity)) return FString(UTF8_TO_TCHAR(P->name.c_str()));
 	if (!Kernel) return FString();
 	const auto& All = Kernel->view().entities();
 	nexa::foundation::Id At = static_cast<nexa::foundation::Id>(Entity);
@@ -187,6 +191,83 @@ FString UNexaProjectionSubsystem::UnderstoodPartOf(uint64 Entity) const
 		At = It->second.parent;
 	}
 	return FString();
+}
+
+const nexa::knowledge::PhysicalPart* UNexaProjectionSubsystem::UnderstoodPartRecordOf(uint64 Entity) const
+{
+	if (!Kernel || !Understanding.IsValid()) return nullptr;
+	const auto& W = Kernel->view();
+	nexa::foundation::Id At = static_cast<nexa::foundation::Id>(Entity);
+	for (int Guard = 0; At != nexa::foundation::kNoId && Guard < 64 && W.hasEntity(At); ++Guard)
+	{
+		const auto& E = W.entity(At);
+		if (E.category == "understood.part")
+			if (const auto O = nexa::world::originOf(W, At))
+				if (const auto* P = Understanding->validated.graph.part(O->semantic_entity_id)) return P;
+		At = E.parent;
+	}
+	return nullptr;
+}
+
+uint64 UNexaProjectionSubsystem::EntityOfPart(const FString& PartId) const
+{
+	if (!Kernel || PartId.IsEmpty()) return 0;
+	const std::string Want(TCHAR_TO_UTF8(*PartId));
+	const auto& W = Kernel->view();
+	uint64 Best = 0;
+	for (const auto& [Id, E] : W.entities())
+	{
+		if (E.category != "understood.part") continue;
+		const auto O = nexa::world::originOf(W, Id);
+		if (O && O->semantic_entity_id == Want && (Best == 0 || Id < Best)) Best = Id;   // the first copy: the lowest id
+	}
+	return Best;
+}
+
+// The understood part an entity is or belongs to, as the understanding's part id ("window" for "window 5", "walls" for
+// a segment of a wall); empty when it belongs to none.
+static std::string UnderstoodPartIdOf(const nexa::world::World& W, uint64 Entity)
+{
+	nexa::foundation::Id At = static_cast<nexa::foundation::Id>(Entity);
+	for (int Guard = 0; At != nexa::foundation::kNoId && Guard < 64 && W.hasEntity(At); ++Guard)
+	{
+		const auto& E = W.entity(At);
+		if (E.category == "understood.part")
+			if (const auto O = nexa::world::originOf(W, At)) return O->semantic_entity_id;
+		At = E.parent;
+	}
+	return std::string();
+}
+
+// 2026-10-02, the owner's run: "make the chimney bigger", said with the chimney selected, closed its card, so its new
+// size was never shown beside the change. A rebuild makes every entity anew; what is kept is what the selection IS -
+// the understood part it belongs to and its own name ("window 5", "Segment 1 of the south wall, Ground Floor") - and it
+// is found again as the rebuilt pieces land: the same piece, else the part's first copy, else nothing (the part is gone).
+// A selection the person makes in the meantime replaces it (Select clears what is kept).
+void UNexaProjectionSubsystem::KeepSelectionThroughRebuild()
+{
+	KeptPart.Empty(); KeptName.Empty();
+	if (!Kernel || !SelectedId || !Kernel->view().hasEntity(SelectedId)) return;
+	const std::string Part = UnderstoodPartIdOf(Kernel->view(), SelectedId);
+	if (Part.empty()) return;
+	KeptPart = UTF8_TO_TCHAR(Part.c_str());
+	KeptName = UTF8_TO_TCHAR(Kernel->view().entity(SelectedId).name.c_str());
+}
+
+void UNexaProjectionSubsystem::RestoreKeptSelection()
+{
+	if (KeptPart.IsEmpty() || !Kernel) return;
+	const std::string Part(TCHAR_TO_UTF8(*KeptPart)), Name(TCHAR_TO_UTF8(*KeptName));
+	const auto& W = Kernel->view();
+	uint64 Same = 0;
+	for (const auto& [Id, E] : W.entities())
+		if (E.name == Name && (Same == 0 || Id < Same) && UnderstoodPartIdOf(W, Id) == Part) Same = Id;
+	if (!Same && Creation.IsValid()) return;   // still being made: the piece itself may yet land
+	const uint64 Found = Same ? Same : EntityOfPart(KeptPart);
+	const FString Was = KeptName;
+	KeptPart.Empty(); KeptName.Empty();
+	if (Found) { Select(Found); NEXA_UE_LOG(Display, TEXT("NexaSelect: kept through the rebuild: %s -> %s"), *Was, *EntityName(Found)); }
+	else NEXA_UE_LOG(Display, TEXT("NexaSelect: %s is not in the rebuilt thing; nothing is selected"), *Was);
 }
 
 FString UNexaProjectionSubsystem::EntityName(uint64 Entity) const
@@ -206,10 +287,14 @@ void UNexaProjectionSubsystem::Tick(float DeltaTime)
 	const double T0 = FPlatformTime::Seconds();
 	Kernel->tick(TickBudgetMs);
 	StepCreation();
+	RestoreKeptSelection();   // cheap when nothing is kept
 	ApplyDeltas();
 	AutosaveTick(DeltaTime);
 	SpawnSome(MinSpawnPerTick, SpawnBudgetMs);
 	RefineSome(RefinePerTick, RefineBudgetMs);
+	// a rebuild brings new actors with no explode offset: the view the person chose is applied to them as they arrive
+	// (2026-10-02: the Explode button stayed lit while every rebuilt home stood assembled)
+	if (Explode > 0.f && Actors.Num() != ActorsAtExplode) SetExplode(Explode);
 	ApplyDynamicState();
 	LastTickMs = (FPlatformTime::Seconds() - T0) * 1000.0;
 	MaxTickMs = FMath::Max(MaxTickMs, LastTickMs);
@@ -596,7 +681,9 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		return true;
 	}
 	// "make this taller", "make it flat" with a part selected are about that part (owner's review, 2026-10-02): its
-	// name takes the place of the pointing word, and the sentence is read as if it had been said that way
+	// name takes the place of the pointing word, and the sentence is read as if it had been said that way. A counted
+	// part's copies are that one part, so a change to one is a change to all of them, and the reply says so.
+	FString CopiesNote;
 	if (SelectedId != 0 && Understanding.IsValid() && Understanding->ok)
 	{
 		const nexa::intent::ModificationIntent M = nexa::intent::ModificationInterpreter::read(std::string(TCHAR_TO_UTF8(*Trimmed)));
@@ -611,6 +698,9 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 			}
 			const FString Said = FString::Join(Parts, TEXT(" "));
 			if (Said != Trimmed) { NEXA_UE_LOG(Display, TEXT("NexaSay: \"%s\" is about the selected %s: read as \"%s\""), *Trimmed, *Part, *Said); Trimmed = Said; }
+			if (const nexa::knowledge::PhysicalPart* Rec = UnderstoodPartRecordOf(SelectedId); Rec && Rec->count > 1)
+				CopiesNote = FString::Printf(TEXT(" All %d %s are one part, so they all change together."), Rec->count,
+					UTF8_TO_TCHAR(nexa::application::amendment_detail::plural(Rec->name).c_str()));
 		}
 	}
 	// Owner ruling 2026-09-27: a sentence about a part NEXA understood changes the UNDERSTANDING - a size or a shape,
@@ -619,7 +709,18 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 	if (Understanding.IsValid() && Understanding->ok && !IsUnderstanding())
 	{
 		nexa::knowledge::PhysicalGraph Trial = Understanding->validated.graph;
-		const nexa::application::Amendment A = nexa::application::amendUnderstanding(Trial, std::string(TCHAR_TO_UTF8(*Trimmed)));
+		// the sizes on screen now are what a relative change starts from when the understanding holds none (2026-10-02)
+		const nexa::application::Amendment A = nexa::application::amendUnderstanding(Trial, std::string(TCHAR_TO_UTF8(*Trimmed)), &LastBuiltSizes);
+		// a question, or a part's name alone: answered from what NEXA knows; nothing changes, and the part asked about
+		// is selected, so its card is beside the answer (2026-10-02: "there are six windows?" took a window away)
+		if (!A.answer.empty())
+		{
+			OutReply = UTF8_TO_TCHAR(A.answer.c_str());
+			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());
+			if (const uint64 Asked = EntityOfPart(UTF8_TO_TCHAR(A.part_id.c_str()))) Select(Asked);
+			NEXA_UE_LOG(Display, TEXT("NexaAnswer: \"%s\" -> %s"), *Trimmed, *OutReply);
+			return true;
+		}
 		if (A.applied)
 		{
 			const nexa::knowledge::ValidatedPhysicalGraph Before = Understanding->validated;
@@ -628,13 +729,15 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 			if (Before.assessment.degraded) Understanding->validated.markDegraded(Before.original_diagnostics, Before.removed_information);
 			Understanding->narrative.push_back("amended: " + std::string(TCHAR_TO_UTF8(*Trimmed)));
 			// the amended thing is drawn at once as a preview, then judged as a final build: a refused final keeps the
-			// preview on screen and says why, as every refusal does
+			// preview on screen and says why, as every refusal does. What the person had selected stays selected.
+			KeepSelectionThroughRebuild();
 			bWorldIsPreview = true;
 			BuildFromUnderstanding(true);
 			const int32 RevisionBeforeFinal = BuildRevision;
 			BuildFromUnderstanding(false);
 			FString Reply;
 			for (const auto& L : A.explanation) { Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(" "); }
+			if (!CopiesNote.IsEmpty()) { Reply += CopiesNote.TrimStart(); Reply += TEXT(" "); }
 			// the person hears what happened to the thing, not only to what NEXA knows (2026-10-02, C1-W5-QA): built again,
 			// with its pieces, or not built and where the open questions are
 			if (!LastRefusal.IsEmpty())
@@ -661,7 +764,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		{
 			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());   // "make the Roof flat" for "make the roop flat"; the panel offers it as a button
 			OutReply = UTF8_TO_TCHAR(A.problem.c_str());
-			History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+			History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 			return false;
 		}
 	}
@@ -703,7 +806,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 					if (BeginCreation(Trimmed, CreateReply)) { OutReply = CreateReply; return true; }
 				}
 				OutReply = UTF8_TO_TCHAR(Out.problem.c_str());
-				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 				return false;
 			}
 			if (Out.proposal.view.present)
@@ -719,7 +822,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 			if (!Applied.ok())
 			{
 				OutReply = FString::Printf(TEXT("I could not make that change: %s"), UTF8_TO_TCHAR(Applied.error().detail.c_str()));
-				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 				return false;
 			}
 			History.record(TCHAR_TO_UTF8(*Trimmed), Out.explanation, Applied.value().transaction_number, true);
@@ -731,11 +834,11 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		if (BeginCreation(Trimmed, CreateReply)) { OutReply = CreateReply; return true; }
 		OutReply = UTF8_TO_TCHAR(Out.problem.c_str());
 		if (!OutReply.EndsWith(TEXT("."))) OutReply += TEXT(".");
-		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 		return false;
 	}
 	if (BeginCreation(Trimmed, OutReply)) return true;
-	History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+	History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 	return false;
 }
 
@@ -746,6 +849,7 @@ void UNexaProjectionSubsystem::Hide(uint64 Entity) { Hidden.Add(Entity); Refresh
 void UNexaProjectionSubsystem::SetExplode(float Factor)
 {
 	Explode = FMath::Max(0.f, Factor);
+	ActorsAtExplode = Actors.Num();
 	if (!Kernel) return;
 	const auto offsets = nexa::interaction::explodeOffsets(Kernel->view(), Explode);
 	for (auto& Pair : Actors)
@@ -829,7 +933,7 @@ bool UNexaProjectionSubsystem::ApplyInstruction(const FString& Words, FString& O
 		request = nexa::interaction::ModificationRequest::fromJson(nexa::foundation::Json::parse(TCHAR_TO_UTF8(*Trimmed)));
 	} catch (const std::exception& e) {
 		OutReply = FString::Printf(TEXT("I could not read that instruction: %s"), UTF8_TO_TCHAR(e.what()));
-		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 		return false;
 	}
 	nexa::interaction::ModificationEngine engine(Kernel->view());
@@ -839,7 +943,7 @@ bool UNexaProjectionSubsystem::ApplyInstruction(const FString& Words, FString& O
 	if (!proposal.ok)
 	{
 		OutReply = FString::Printf(TEXT("I did not do that: %s. %s"), UTF8_TO_TCHAR(proposal.error_code.c_str()), UTF8_TO_TCHAR(proposal.detail.c_str()));
-		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 		return false;
 	}
 	if (proposal.view.present)
@@ -853,7 +957,7 @@ bool UNexaProjectionSubsystem::ApplyInstruction(const FString& Words, FString& O
 	if (!applied.ok())
 	{
 		OutReply = FString::Printf(TEXT("I could not make that change: %s"), UTF8_TO_TCHAR(applied.error().detail.c_str()));
-		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 		return false;
 	}
 	History.record(TCHAR_TO_UTF8(*Trimmed), proposal.explanation, applied.value().transaction_number, true);
@@ -881,6 +985,13 @@ TArray<FString> UNexaProjectionSubsystem::HistoryLines() const
 {
 	TArray<FString> Out;
 	for (const auto& line : History.asLines()) Out.Add(UTF8_TO_TCHAR(line.c_str()));
+	return Out;
+}
+
+TArray<FString> UNexaProjectionSubsystem::DoneLines() const
+{
+	TArray<FString> Out;
+	for (const auto& line : History.doneLines()) Out.Add(UTF8_TO_TCHAR(line.c_str()));
 	return Out;
 }
 
@@ -917,6 +1028,7 @@ bool UNexaProjectionSubsystem::IsPlaying() const { return Kernel && Kernel->cloc
 
 void UNexaProjectionSubsystem::Select(uint64 Entity)
 {
+	KeptPart.Empty(); KeptName.Empty();   // a selection made now replaces one kept through a rebuild
 	if (SelectedId && SelectedId != Entity) if (ANexaEntityActor* Old = ActorFor(SelectedId)) Old->SetHighlighted(false);
 	SelectedId = Entity;
 	if (ANexaEntityActor* A = ActorFor(Entity)) A->SetHighlighted(true);
@@ -1215,7 +1327,8 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 	C->Plan = Outcome.plan;
 	C->Sink.Kernel = Kernel;
 	C->Synthesiser = std::make_unique<nexa::creation::Synthesiser>(C->Plan, C->Sink, C->Edits);
-	FString Reply = bPreview ? TEXT("A rough sketch of what NEXA has understood so far, not built yet. The model is still working; the sketch is redrawn as each step lands. ")
+	LastBuiltSizes = nexa::application::builtSizesOf(C->Plan);   // what is on screen now: the base of the next relative change
+	FString Reply = bPreview ?TEXT("A rough sketch of what NEXA has understood so far, not built yet. The model is still working; the sketch is redrawn as each step lands. ")
 	                         : TEXT("A rough first version of what was understood; nothing is measured. ");
 	for (const auto& L : C->Plan.limitations) { Reply += TEXT("Not done: "); Reply += UTF8_TO_TCHAR(L.c_str()); Reply += TEXT(". "); }
 	C->Explanation = Reply;
@@ -1309,15 +1422,36 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 	TArray<FString> Assumed;
 	for (const FString& A : LastBuildAssumptions)
 	{
+		// Only what NEXA chose for the thing itself, said as the person would say it. How NEXA read a part's name ("roof is
+		// taken as the roof by its name") is its reasoning, on the parts card, not a choice to announce (2026-10-02: the
+		// reply read "NEXA chose foundation is taken as the foundation; ... above the top storey").
 		if (A.Contains(TEXT("door on the south face"))) Assumed.Add(TEXT("a door and windows"));
 		else if (A.Contains(TEXT("pitched roof was added"))) Assumed.Add(TEXT("a roof"));
-		else if (A.Contains(TEXT("taken as the"))) Assumed.Add(A.Left(A.Find(TEXT(":")) > 0 ? A.Find(TEXT(":")) : A.Len()).Replace(TEXT("'"), TEXT("")).ToLower());
+		// how many windows when nobody said: the planner's own line, "8 of 'window', one on each side of each storey: ..."
+		else if (A.Contains(TEXT("nobody said how many")))
+		{
+			const int32 Q1 = A.Find(TEXT("'"));
+			const int32 Q2 = Q1 >= 0 ? A.Find(TEXT("'"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Q1 + 1) : INDEX_NONE;
+			const FString Name = Q1 >= 0 && Q2 > Q1 ? A.Mid(Q1 + 1, Q2 - Q1 - 1) : FString(TEXT("window"));
+			Assumed.Add(FString::Printf(TEXT("%d "), FCString::Atoi(*A)) + FString(UTF8_TO_TCHAR(nexa::application::amendment_detail::plural(std::string(TCHAR_TO_UTF8(*Name))).c_str()))
+			            + TEXT(", one on each side of each floor"));
+		}
 	}
-	// short, so it does not cover the thing it announces; the card carries the detail
-	if (Assumed.Num() > 0 || LastBuildLimitations.Num() > 0)
-		Line += FString::Printf(TEXT(" %d thing%s assumed or read from names, %d not done."), Assumed.Num(), Assumed.Num() == 1 ? TEXT("") : TEXT("s"), LastBuildLimitations.Num());
-	Line += FString::Printf(TEXT(" %.0f s. Click any part, or tell me what to change."), LastBuildSeconds);
+	// short, so it does not cover the thing it announces; the parts list carries the detail. Only what is there is said:
+	// "0 not done" told the owner nothing (2026-10-02)
+	if (Assumed.Num() > 0) Line += TEXT(" NEXA chose ") + FString::Join(Assumed, TEXT("; ")) + TEXT(". Say otherwise and NEXA changes it.");
+	if (LastBuildLimitations.Num() > 0)
+		Line += FString::Printf(TEXT(" %d thing%s %s not done yet; \"Show the parts\" lists %s."), LastBuildLimitations.Num(), LastBuildLimitations.Num() == 1 ? TEXT("") : TEXT("s"),
+			LastBuildLimitations.Num() == 1 ? TEXT("is") : TEXT("are"), LastBuildLimitations.Num() == 1 ? TEXT("it") : TEXT("them"));
+	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + TEXT(". Click any part, or tell me what to change.");
 	return Line;
+}
+
+FString UNexaProjectionSubsystem::PlainDuration(double Seconds)
+{
+	// "9 min 14 s", "45 s": a person reads minutes, not "554 s" (2026-10-02)
+	const int32 S = FMath::Max(0, FMath::RoundToInt(Seconds));
+	return S < 60 ? FString::Printf(TEXT("%d s"), S) : FString::Printf(TEXT("%d min %d s"), S / 60, S % 60);
 }
 
 FString UNexaProjectionSubsystem::UnderstandingProgress() const { FScopeLock L(&ProgressLock); return ProgressNote; }

@@ -3,16 +3,17 @@
 // The world is the hero. Everything here floats over it, and only what the person needs right now is on screen:
 //
 //   the top bar          who this is, whether it is live, and the window controls
-//   the left card        what NEXA is doing right now — only while it is creating something
-//   the right card       what the person has selected — only when something is selected
+//   the one card         on the left, with tabs, as a browser has (owner, 2026-10-02: "only one card, and in it
+//                        multiple tabs, like Chrome"): Conversation, Steps, Understood, Part, Parts. Each tab is one of
+//                        the cards that used to float on their own; nothing in them was removed. The card is stretched
+//                        by its right edge (wider) and its top edge (taller); the box you type in is at its foot.
 //   the tool rail        select, pan, orbit, zoom, measure
-//   the command bar      the one box you talk to; the primary interaction in the product
-//   the timeline         time as a first-class dimension, bottom left
+//   the timeline         time as a first-class dimension, between the card and the mode buttons
 //   the mode buttons     Real View / Explode / Timeline, bottom right
 //   the footer           a quiet line of status, never a dashboard
 //
-// The parts explorer is not permanently visible. It opens from "Explore parts" on the object card and closes again,
-// so the interface never becomes a technical sidebar.
+// A tab appears once it has something to show. Clicking a part in the world opens the Part tab; a model run opens
+// Steps and its answer brings back Conversation; a sentence sent always shows Conversation, where the reply is.
 //
 // This file draws and nothing else. Every question is asked of the projection subsystem and every change goes back
 // through it; no world state is held here. Simple words by default; the "..." on the object card reveals the
@@ -43,6 +44,9 @@ enum class ENexaMode : uint8 { RealView, Explode, Timeline };
 /** The seven plain-language steps of creation, mapped from the nine real synthesis stages. */
 enum class ENexaStep : uint8 { Understanding, Planning, Assemblies, Components, Materials, Behaviour, Finalizing };
 
+/** The tabs of the one card, in the order they are drawn. */
+enum class ENexaTab : uint8 { Conversation, Steps, Understood, Part, Parts };
+
 class SNexaStudioPanel : public SCompoundWidget
 {
 public:
@@ -68,6 +72,14 @@ public:
 	/** A sentence typed into the command bar and sent, exactly as a person does it (the conversation harness, C1-W5-QA),
 	 *  so the reply line shows NEXA's answer to that sentence. False when NEXA refused it. */
 	bool SendAsTyped(const FString& Words, FString& OutReply);
+	/** The share of the view's width the left column takes, so the camera frames the thing in the rest of it. */
+	float LeftColumnFraction() const;
+	/** The share a card open on the right takes. Every card is a tab of the one card on the left now, so it is 0. */
+	float RightCardFraction() const;
+	/** The person clicked a part in the world: its tab opens. */
+	void ShowPartTab();
+	/** Open a tab by its place (0 Conversation .. 4 Parts) if it has something to show; the picture harness uses it. */
+	void ShowTab(int32 Index);
 
 private:
 	// ---- the regions
@@ -108,6 +120,7 @@ private:
 	void ChooseTool(ENexaTool Tool);
 	void ChooseMode(ENexaMode Mode);
 	void FrameSelected();
+	void FrameEverything();   // the camera steps back (or in) to show every piece, from the angle the person chose
 
 	// ---- what the interface reads back
 	int32 CurrentStepIndex() const;
@@ -137,13 +150,9 @@ private:
 	FText WorldLabel() const;
 	float GetTimelineValue() const;
 	void OnTimelineChanged(float V);
-	EVisibility CreationVisibility() const;
-	EVisibility ObjectVisibility() const;
-	EVisibility DrawerVisibility() const;
 	EVisibility FoundVisibility() const;
 	EVisibility TechnicalVisibility() const;
 	EVisibility TimelineVisibility() const;
-	EVisibility ConceptVisibility() const;
 	FText ConceptTitle() const;
 	FText ConceptVerdict() const;
 	void RefreshConcept();
@@ -155,17 +164,42 @@ private:
 	TArray<FNexaLine> Lines;
 	TSharedPtr<SVerticalBox> ThreadBox;
 	TSharedPtr<class SScrollBox> ThreadScroll;
-	TSharedRef<SWidget> BuildConversation();
+	TSharedRef<SWidget> BuildCard();         // the one card, its tabs and the box you type in at its foot
+	TSharedRef<SWidget> BuildThread();       // the Conversation tab
+	TSharedRef<SWidget> TabButton(ENexaTab Tab, const FString& Label, const FString& Tip);
+	bool TabAvailable(ENexaTab Tab) const;   // a tab is drawn once it has something to show
+	ENexaTab ShownTab() const;               // the active tab, or Conversation when the active one has nothing now
+	EVisibility CardVisibility() const;      // the card is drawn once anything has been said or made
+	float CardHeightNow() const;             // the height asked for by dragging, within the room there is
 	void AddLine(FNexaLine Line);
 	void Acknowledge();                      // the outcome of a build, said once in the conversation
-	EVisibility ThreadVisibility() const;
 	int32 ScrollToEndTicks = 0;              // a new line's height is known a tick later than it is added: scroll again then
 	float TimelineSliderWidth() const;       // fits the room between the conversation and the view buttons
+	float TimelineRoom() const;              // that room, measured from the view buttons' own width
+	TSharedPtr<class SBox> ModeButtonsBox;
 	FString LastAcknowledged;
-	bool bConceptOpen = false;               // what NEXA understood, part by part: shown when asked for, not by default
+	ENexaTab ActiveTab = ENexaTab::Conversation;
+	ENexaTab TabBeforePart = ENexaTab::Conversation;   // where the card goes back to when the selection goes
 	void RefreshQuestions();                 // new open questions become lines; read from the subsystem's list when it changes
 	void UseExample(const FString& Words);   // an offered sentence, sent as if typed
 	FString QuestionsShown;
+	// ---- every tab can be read whole (owner, 2026-10-02): the card is stretched by its right edge and its top edge, the
+	//      text size is set with A- and A+, "Full view" stretches the card as large as the window allows (and back), and
+	//      the whole conversation can be copied or saved to a file, so nothing said is ever cut off by the size of a card
+	float TextScale = 1.0f;
+	float ConversationWidth = 440.f;         // the card's width (the name it had as the conversation column's)
+	float CardHeight = 100000.f;             // as tall as there is room for, until the top edge is dragged
+	bool bThreadFull = false;                // "Full view": the card stretched as large as the window allows
+	float WidthBeforeFull = 440.f, HeightBeforeFull = 100000.f;
+	FSlateFontInfo ScaledFont(int32 Size, bool bBold = false) const;
+	void ScaleText(float By);
+	FString ConversationText() const;        // every line said this session, in order, as plain text
+	void CopyConversation();
+	void SaveConversation();
+	float LeftColumnRight() const;           // where the left column ends, for the timeline's room
+	TSharedRef<SWidget> SmallButton(TFunction<FText()> Label, const FString& Tip, TFunction<void()> Fn);
+	TSharedPtr<class SScrollBox> ObjectScroll;
+	TSharedPtr<SVerticalBox> ConceptBox, ConceptNoteBox;   // the parts card's rows: plain text, so no two lists can overlap
 
 	TWeakObjectPtr<UNexaProjectionSubsystem> Subsystem;
 	TWeakObjectPtr<ANexaCameraPawn> Camera;
@@ -174,8 +208,6 @@ private:
 	TArray<TSharedPtr<FNexaListRow>> Found, Kinds, History;
 	TArray<TSharedPtr<FNexaHierarchyRow>> ConceptRows;   // the validated hierarchy, as a tree
 	TArray<TSharedPtr<FNexaListRow>> ConceptNotes;         // connections, cycle, sizes, unknowns
-	TSharedPtr<SListView<TSharedPtr<FNexaHierarchyRow>>> ConceptList;
-	TSharedPtr<SListView<TSharedPtr<FNexaListRow>>> ConceptNoteList;
 	int32 ConceptShownForParts = -1;
 	TSharedPtr<SListView<TSharedPtr<FNexaHierarchyRow>>> List;
 	TSharedPtr<SListView<TSharedPtr<FNexaListRow>>> FoundList, KindList, HistoryList;
@@ -187,14 +219,14 @@ private:
 	FString Sentence;                   // the plain-language description of the selection
 	bool bReplyIsARefusal = false;
 	bool bWasUnderstanding = false;   // to see the run finish
-	bool bStepsDone = false;          // the steps stay up, all ticked, with the acknowledgement, until the next sentence
+	bool bStepsDone = false;          // the last run finished with an answer: every step ticked, until the next run
+	bool bStepsStopped = false;       // the last run ended with no answer: the steps it reached ticked, the one it stopped at marked
+	int32 StoppedAtStep = -1;
 	bool bStepsOpen = false;          // after a run the steps fold to their title, so the conversation has the column; "Steps" opens them
 	bool bTechnical = false;
-	bool bDrawerOpen = false;
 	ENexaTool Tool = ENexaTool::Select;
 	ENexaMode Mode = ENexaMode::RealView;
 	float ExplodeValue = 0.f;
-	mutable double LastCreationSeen = 0.0;
 	mutable bool bReportedSize = false;
 	TSharedPtr<class SBox> ObjectCardBox;
 	FCurveSequence CardArrival;

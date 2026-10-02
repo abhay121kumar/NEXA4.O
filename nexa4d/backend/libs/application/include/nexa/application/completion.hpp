@@ -56,12 +56,13 @@ struct SlotOutcome {
   std::string source, claim_id;               // when a licensed source proposed it
   std::string hosted_in;                      // the part completion placed this one in, when the slot said it needed one
   bool added = false;                         // true when completion put a new part into the understanding
+  bool counted = false;                       // true when completion wrote how many of a part nobody had counted
   bool satisfies_gate = false;                // false for a provider default: an assumed part is not an understood one
 
   nexa::foundation::Json toJson() const {
     return nexa::foundation::Json{{"slot", slot_id}, {"need", need}, {"basis", basis}, {"filled_with", filled_with},
                                   {"provenance", nexa::knowledge::name(provenance)}, {"how", how}, {"source", source},
-                                  {"claim_id", claim_id}, {"hosted_in", hosted_in}, {"added", added}, {"satisfies_gate", satisfies_gate}};
+                                  {"claim_id", claim_id}, {"hosted_in", hosted_in}, {"added", added}, {"counted", counted}, {"satisfies_gate", satisfies_gate}};
   }
 };
 
@@ -71,7 +72,7 @@ struct CompletionReport {
   /** What a person is told, one line per thing NEXA had to do something about. */
   std::vector<std::string> lines() const {
     std::vector<std::string> out;
-    for (const auto& o : outcomes) if (o.added || o.provenance == Provenance::Unknown) out.push_back(o.how);
+    for (const auto& o : outcomes) if (o.added || o.counted || o.provenance == Provenance::Unknown) out.push_back(o.how);
     return out;
   }
   nexa::foundation::Json toJson() const {
@@ -196,7 +197,13 @@ inline CompletionReport complete(PhysicalGraph& g,
     np.id = cd::uniqueId(g, word.empty() ? slot.id : word);
     np.name = word.empty() ? slot.id : word;
     np.role = cd::roleFrom(slot.role);
+    // filed with what holds it, or with the floors a way between floors joins - never simply under the first system the
+    // answer listed (2026-10-02: the staircase NEXA added was listed under "Foundation" on the owner's parts card)
+    std::string near;
+    if (!slot.hosted_by.empty()) if (auto host = filled.find(slot.hosted_by); host != filled.end()) if (const auto* hp = g.part(host->second)) if (g.system(hp->system)) near = hp->system;
+    if (near.empty() && np.role == PartRole::Circulation) for (const auto& p : g.parts) if (p.role == PartRole::Level && g.system(p.system)) { near = p.system; break; }
     if (aggregate) np.system = aggregate->id;
+    else if (!near.empty()) np.system = near;
     else if (!g.systems.empty()) np.system = g.systems.front().id;
 
     if (userStated) {
@@ -275,7 +282,21 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
   using nexa::knowledge::PhysicalPart;
   using nexa::knowledge::Provenance;
   for (const auto& d : demands) {
-    if (d.role != "level") continue;   // the only repeated need any capability declares today
+    // A count nobody stated, settled by the capability's convention (2026-10-02). The part keeps its own provenance and
+    // stays unstated, so a person's number replaces it the moment one is said; only the number is written, with why.
+    if (!d.part_id.empty()) {
+      for (auto& p : g.parts) {
+        if (p.id != d.part_id || p.count_stated || p.count > 1 || p.count == d.required || d.required < 1) continue;
+        p.count = d.required;
+        SlotOutcome o;
+        o.slot_id = d.slot_id; o.need = d.need; o.basis = d.basis; o.filled_with = p.id; o.source = d.source_constraint_id;
+        o.provenance = Provenance::Derived; o.counted = true; o.satisfies_gate = true;
+        o.how = std::to_string(p.count) + " of the " + p.name + ": " + d.basis + ". Say how many you want and NEXA builds that many.";
+        report.outcomes.push_back(o);
+      }
+      continue;
+    }
+    if (d.role != "level") continue;   // the only repeated need of instances any capability declares today
     const auto role = completion_detail::roleFrom(d.role);
 
     // ---- 1. normalise an aggregate into instances

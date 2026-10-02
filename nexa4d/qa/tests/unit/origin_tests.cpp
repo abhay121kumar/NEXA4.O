@@ -117,7 +117,8 @@ int main(int argc, char** argv) {
     h.check("O4_the_assumed_world_audits_clean_too", audit2.clean() && audit2.by_kind[static_cast<int>(OriginKind::ProviderAssumption)] >= 1, audit2.toJson().dump());
     // a person selecting the assumed door is told so, in words
     const auto lines = nexa::interaction::inspect(w2, assumed).lines;
-    bool told = false; for (const auto& l : lines) if (l.find("Where it comes from:") == 0 && l.find("assumed it (assumed-openings)") != std::string::npos && l.find("external walls") != std::string::npos) told = true;
+    // in a person's words (2026-10-02): NEXA assumed it, and for what - never the provider's or the assumption's id
+    bool told = false; for (const auto& l : lines) if (l.find("Where it comes from:") == 0 && l.find("NEXA assumed it for the external walls") != std::string::npos && l.find("storey-envelope") == std::string::npos) told = true;
     h.check("O5_selecting_an_assumed_window_or_door_explains_that_it_was_assumed", told, lines.empty() ? "" : lines[lines.size() > 3 ? 3 : 0]);
   }
   // ---- save/load and undo preserve the lineage
