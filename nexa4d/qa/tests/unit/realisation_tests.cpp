@@ -2,7 +2,7 @@
 //
 // The fixture is the owner's saved 7B answer of 2026-09-20 (tests/fixtures/relations/7b-two-storey-no-levels-20260920.json):
 // eight parts, no level, and a load chain the model stated itself - foundation -> structural frame -> floors -> rooms.
-// Level completion adds level_1 and level_2 from the request's "two-storey". Nothing then says which thing is the
+// Level completion adds ground_floor and first_floor from the request's "two-storey". Nothing then says which thing is the
 // floor of either.
 //
 // The boundaries these checks hold (owner ruling 2026-09-24):
@@ -176,8 +176,8 @@ int main(int argc, char** argv) {
     // the assumptions leaned on are EXACTLY the parts the provider supplied (provenance provider_default) - counted from
     // the graph, not assumed by this test; with no knowledge pack in this run the door and window are among them
     std::vector<std::string> supplied; for (const auto& p : u.graph.parts) if (p.provenance == Provenance::ProviderDefault) supplied.push_back(p.id);
-    h.check("V2_the_verdict_leans_on_the_two_realisation_decisions_only", f.depends_on_decisions.size() == 2 && Has(f.depends_on_decisions, "structure.realises-level/level_1")
-            && Has(f.depends_on_decisions, "structure.realises-level/level_2") && !Has(f.depends_on_decisions, "circulation.connects/"), std::to_string(f.depends_on_decisions.size()));
+    h.check("V2_the_verdict_leans_on_the_two_realisation_decisions_only", f.depends_on_decisions.size() == 2 && Has(f.depends_on_decisions, "structure.realises-level/ground_floor")
+            && Has(f.depends_on_decisions, "structure.realises-level/first_floor") && !Has(f.depends_on_decisions, "circulation.connects/"), std::to_string(f.depends_on_decisions.size()));   // the levels NEXA adds from "two-storey" carry the storeys' names (2026-10-18)
     h.check("V2_the_assumptions_leaned_on_are_exactly_the_parts_the_provider_supplied_and_the_staircase_is_not_one", [&] {
       if (f.depends_on_assumptions.size() != supplied.size()) return false;
       for (const auto& id : supplied) if (std::find(f.depends_on_assumptions.begin(), f.depends_on_assumptions.end(), id) == f.depends_on_assumptions.end()) return false;
@@ -234,7 +234,7 @@ int main(int argc, char** argv) {
       return true;
     }());
     h.check("G5_the_levels_own_no_solid", [&] {
-      for (const auto& [id, e] : w.entities()) if ((e.name == "level 1" || e.name == "level 2") && !nexa::world::ownBounds(w, id).empty()) return false;
+      for (const auto& [id, e] : w.entities()) if ((e.name == "level 1" || e.name == "level 2" || e.name == "Ground Floor" || e.name == "First Floor") && !nexa::world::ownBounds(w, id).empty()) return false;
       return true;
     }());
     h.check("G6_the_slabs_are_pieces_generated_for_floors_not_understood_parts", [&] {

@@ -46,7 +46,7 @@ Log "understanding: $Understanding"
 Log "pictures     : $shotDir"
 
 $args = @("`"$Proj`"", '-game', '-windowed', "-resx=$ResX", "-resy=$ResY", '-ForceRes', '-RenderOffScreen', '-nosplash', '-unattended',
-          "-NexaUnderstanding=`"$Understanding`"", "-NexaUiShot=`"$shotDir`"", "-abslog=`"$gameLog`"")
+          "-NexaUnderstanding=`"$Understanding`"", "-NexaUiShot=`"$shotDir`"", "-abslog=`"$gameLog`"", '-NexaNoModel')
 if ($Then) { $args += @("-NexaCapture=`"$shotDir\capture`"", "-NexaThen=`"$Then`""); Log "then         : $Then" }
 if ($Conversation) { $args += "-NexaConversation=`"$Conversation`""; Log "conversation : $Conversation" }
 $p = Start-Process -FilePath "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $args -PassThru -WindowStyle Minimized

@@ -160,8 +160,9 @@ private:
 	//      and answered this session, newest at the bottom. NEXA's questions are lines in it (C1-W3-FE), each with the
 	//      sentence that settles it as a button that sends it. Nothing NEXA says is shown anywhere else, so no size of
 	//      screen can hide it.
-	struct FNexaLine { bool bYou = false; bool bRefusal = false; FString Text; FString Example; FString SettlesAsk; };
+	struct FNexaLine { bool bYou = false; bool bRefusal = false; FString Text; FString Example; FString SettlesAsk; uint64 HomeHash = 0; };   // HomeHash: the home an offered sentence was made for
 	TArray<FNexaLine> Lines;
+	bool IsLiveOffer(int32 Index) const;     // the newest offered sentence, while the home is as it was when offered
 	TSharedPtr<SVerticalBox> ThreadBox;
 	TSharedPtr<class SScrollBox> ThreadScroll;
 	TSharedRef<SWidget> BuildCard();         // the one card, its tabs and the box you type in at its foot
@@ -209,6 +210,7 @@ private:
 	TArray<TSharedPtr<FNexaHierarchyRow>> ConceptRows;   // the validated hierarchy, as a tree
 	TArray<TSharedPtr<FNexaListRow>> ConceptNotes;         // connections, cycle, sizes, unknowns
 	int32 ConceptShownForParts = -1;
+	int32 ConceptShownForStamp = -1;   // the Studio's ShownStamp() the card's rows were last read for (N8)
 	TSharedPtr<SListView<TSharedPtr<FNexaHierarchyRow>>> List;
 	TSharedPtr<SListView<TSharedPtr<FNexaListRow>>> FoundList, KindList, HistoryList;
 	TSharedPtr<SEditableTextBox> SearchBox, InstructionBox;

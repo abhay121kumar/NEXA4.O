@@ -1,0 +1,2 @@
+TURN 0 applied | hash 17435978061620585267 | 126 pieces | Built 126 pieces.
+TURN 1 not applied | hash 17435978061620585267 | 126 pieces | There is nothing to take back.

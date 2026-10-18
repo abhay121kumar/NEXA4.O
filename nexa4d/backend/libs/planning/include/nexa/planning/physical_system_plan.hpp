@@ -65,6 +65,9 @@ struct SemanticSize {
 
 struct SemanticSystem { std::string id, name, purpose; };
 
+/** Where a person put some of a part's copies: how many, on which storey (part id), on which side (their word). */
+struct SemanticPlacement { int count = 1; std::string level, side; };
+
 struct SemanticPart {
   std::string id, name, system, parent, material;
   std::string shape = "unknown";           // box | cylinder | sphere | cone | torus | disc | tube | plate | rod | profile | unknown
@@ -74,6 +77,7 @@ struct SemanticPart {
   std::string material_behaviour = "unknown";   // rigid | flexible | soft_tissue | fluid | granular | unknown (N2)
   std::string provenance = "model_inferred", source, claim_id;   // claim_id (N4): the retrieved claim the part came from, when it did
   std::vector<SemanticSize> sizes;
+  std::vector<SemanticPlacement> placed;   // N8 step 5: copies a person placed on a storey and a side; the rest follow the convention
 };
 
 struct SemanticRelation {
@@ -363,8 +367,10 @@ struct PhysicalSystemPlan {
     for (const auto& s : systems) j["systems"].push_back({{"id", s.id}, {"name", s.name}, {"purpose", s.purpose}});
     for (const auto& p : parts) {
       Json sizes = Json::array(); for (const auto& s : p.sizes) sizes.push_back({{"measure", s.measure}, {"si", s.si}, {"provenance", s.provenance}});
-      j["parts"].push_back({{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent}, {"material", p.material}, {"shape", p.shape},
-                            {"count", p.count}, {"role", name(p.role)}, {"material_behaviour", p.material_behaviour}, {"provenance", p.provenance}, {"source", p.source}, {"sizes", sizes}});
+      Json x{{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent}, {"material", p.material}, {"shape", p.shape},
+             {"count", p.count}, {"role", name(p.role)}, {"material_behaviour", p.material_behaviour}, {"provenance", p.provenance}, {"source", p.source}, {"sizes", sizes}};
+      if (!p.placed.empty()) { x["placed"] = Json::array(); for (const auto& pl : p.placed) x["placed"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
+      j["parts"].push_back(x);
     }
     for (const auto& r : relations) j["relations"].push_back({{"from", r.from}, {"type", r.type}, {"to", r.to}, {"axis", r.axis}, {"provenance", r.provenance}, {"source", r.source}, {"note", r.note}});
     for (const auto& b : behaviours) {

@@ -273,9 +273,19 @@ class ModificationInterpreter {
             m.amount_kind = "scale"; m.amount = toks[k].text == "half" ? 0.5 : 2.0; m.direction = m.amount > 1.0 ? 1 : -1; m.verb = "resize"; m.understood = true; return m;
           }
         }
-        // "40 cm across", "60 cm tall"
-        if (readAmount(toks, k, m) && !m.amount_kind.empty() && m.measure.empty()) {
-          if (k < toks.size()) { auto base = baseAdjectives().find(toks[k].text); if (base != baseAdjectives().end()) m.measure = base->second; }
+        // "40 cm across", "60 cm tall"; and "50 cm taller", "0.5 m higher": an amount BEFORE a comparative is a change by
+        // that much (N8's kill sentence "Make the first floor 50 cm taller", 2026-10-03; until then the amount was read
+        // as a size and "taller" after it was never looked at, so the sentence was refused on the word "floor")
+        if (readAmount(toks, k, m) && !m.amount_kind.empty()) {
+          std::size_t j = k; while (j < toks.size() && strengthWords().count(toks[j].text)) j++;
+          auto cmp3 = j < toks.size() ? comparatives().find(toks[j].text) : comparatives().end();
+          if (cmp3 != comparatives().end()) {
+            m.measure = cmp3->second.measure; m.direction = cmp3->second.direction;
+            if (m.amount_kind == "absolute") { m.amount_kind = "delta"; if (m.direction < 0 && m.amount > 0) m.amount = -m.amount; }
+            m.verb = m.measure == "elevation" ? (m.direction > 0 ? "raise" : "lower") : "resize";
+            m.understood = true; return m;
+          }
+          if (m.measure.empty() && k < toks.size()) { auto base = baseAdjectives().find(toks[k].text); if (base != baseAdjectives().end()) m.measure = base->second; }
         }
         if (!m.measure.empty() && !m.amount_kind.empty()) { m.verb = "resize"; m.understood = true; return m; }
       }
@@ -337,6 +347,16 @@ class ModificationInterpreter {
     k = readTarget(toks, k, m);
     if (k < toks.size()) { auto mn2 = measureNouns().find(toks[k].text); if (mn2 != measureNouns().end()) { m.measure = mn2->second; k++; } }
     if (m.target.empty()) { m.target = "it"; m.target_is_whole = true; }
+    // "50 cm taller", "0.5 m higher", "a bit wider by 20 %": an amount BEFORE the comparative is a change by that much
+    // (N8's kill sentence, "Make the first floor 50 cm taller", 2026-10-03; until then the amount was read as the new
+    // size and the comparative after it was never seen)
+    bool amountBeforeComparative = false;
+    if (!amountRead && k < toks.size() && toks[k].number) {
+      std::size_t probe = k; ModificationIntent peek = m;
+      readAmount(toks, probe, peek);
+      std::size_t after = probe; while (after < toks.size() && strengthWords().count(toks[after].text)) after++;
+      if (!peek.amount_kind.empty() && after < toks.size() && comparatives().count(toks[after].text)) { readAmount(toks, k, m); amountRead = true; amountBeforeComparative = true; }
+    }
     // "taller", "a bit wider": the measure and the direction from the comparative, the strength from its qualifier
     double factorUp = 1.2, factorDown = 0.8;
     {
@@ -348,6 +368,7 @@ class ModificationInterpreter {
       if (cmp != comparatives().end()) { m.measure = cmp->second.measure; m.direction = cmp->second.direction; k++; }
     }
     if (!amountRead) readAmount(toks, k, m);   // "by 0.5 m", "to 3 m", "by 20%", "half", "twice", "3 m"
+    if (amountBeforeComparative && m.amount_kind == "absolute") { m.amount_kind = "delta"; if (m.direction < 0 && m.amount > 0) m.amount = -m.amount; }
     if (m.amount_kind.empty()) { m.amount_kind = "scale"; m.amount = m.direction > 0 ? factorUp : factorDown; }
     if (m.measure.empty()) m.measure = "size";
     m.verb = m.measure == "elevation" ? (m.direction > 0 ? "raise" : "lower") : "resize";
@@ -614,5 +635,29 @@ class ModificationInterpreter {
     return false;
   }
 };
+
+/**
+ * N8 step 4: a sentence that ASKS what a change would do - "what would change if I make the first floor 50 cm taller?",
+ * "what happens if the roof is flat", "what if I add a chimney on the roof" - gives back the change it asks about, in
+ * the person's own words ("make the first floor 50 cm taller"), so it can be tried on a copy and answered without
+ * changing anything. Empty when the sentence is not such a question. Question grammar only: no part, no measure.
+ */
+inline std::string hypotheticalChange(const std::string& sentence) {
+  std::string s = sentence;
+  while (!s.empty() && (std::isspace(static_cast<unsigned char>(s.back())) || s.back() == '?' || s.back() == '.')) s.pop_back();
+  std::size_t at = 0; while (at < s.size() && std::isspace(static_cast<unsigned char>(s[at]))) ++at;
+  std::string lower; for (std::size_t i = at; i < s.size(); ++i) lower += static_cast<char>(std::tolower(static_cast<unsigned char>(s[i])));
+  static const char* kFrames[] = {"what would change if ", "what would happen if ", "what will change if ", "what will happen if ",
+                                  "what changes if ", "what happens if ", "what if "};
+  std::size_t skip = std::string::npos;
+  for (const char* f : kFrames) { const std::string frame = f; if (lower.rfind(frame, 0) == 0) { skip = frame.size(); break; } }
+  if (skip == std::string::npos) return {};
+  // who would say it is not part of the change: "if I make ...", "if we were to add ...", "if you put ..."
+  static const char* kWho[] = {"i were to ", "we were to ", "you were to ", "i ", "we ", "you "};
+  for (const char* w : kWho) { const std::string who = w; if (lower.compare(skip, who.size(), who) == 0) { skip += who.size(); break; } }
+  std::string inner = s.substr(at + skip);
+  while (!inner.empty() && std::isspace(static_cast<unsigned char>(inner.front()))) inner.erase(inner.begin());
+  return inner;
+}
 
 }  // namespace nexa::intent

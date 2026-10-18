@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <map>
 #include <set>
 #include <string>
@@ -88,6 +89,20 @@ inline void spreadAlong(const nexa::planning::WallRun& run, std::vector<nexa::pl
   }
 }
 
+/**
+ * The run a person means by a side (N8 step 5). This envelope's front is where its door is, the south run; the back is
+ * the north run; left and right are as seen from the front. A compass point is itself. Empty for anything else.
+ */
+inline std::string sideOfWord(const std::string& word) {
+  if (word == "front") return "south";
+  if (word == "back" || word == "rear") return "north";
+  if (word == "left") return "west";
+  if (word == "right") return "east";
+  if (word == "north" || word == "south" || word == "east" || word == "west") return word;
+  return {};
+}
+/** A number as a person reads it: "9.6", "8". */
+inline std::string num(double v) { char b[32]; std::snprintf(b, sizeof b, "%g", v); return b; }
 /** A size the understanding states for a part, in range; else the fallback (a size outside the range is not this part's). */
 inline double statedOr(const PhysicalSystemPlan& g, const std::string& id, const char* measure, double fallback, double lo, double hi) {
   const double v = g.largestOf(id, measure);
@@ -243,11 +258,22 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     cp.assumptions.push_back("footprint " + std::to_string(static_cast<int>(fx)) + " m by " + std::to_string(static_cast<int>(fy)) + " m: the understanding stated no usable plan size");
   }
   cp.footprint = {fx, fy};
+  // ---- each storey's own plan size (N8 step 2): a storey stating a usable length and width is built at it; one
+  //      stating none is as big as the envelope. Until 2026-10-03 every storey was built at the envelope, so "make the
+  //      ground floor bigger" grew both floors.
+  for (auto& L : cp.levels) {
+    const double lx = g.largestOf(L.part_id, "length"), ly = g.largestOf(L.part_id, "width");
+    const bool own = lx >= d.min_plan_m && lx <= d.max_plan_m && ly >= d.min_plan_m && ly <= d.max_plan_m;
+    L.footprint = own ? nexa::planning::Footprint{lx, ly} : nexa::planning::Footprint{};
+    if (own && (std::abs(lx - fx) > 1e-9 || std::abs(ly - fy) > 1e-9))
+      cp.assumptions.push_back("'" + L.name + "' is built " + storey_detail::num(lx) + " m by " + storey_detail::num(ly) + " m, its own stated plan size; the envelope is " + storey_detail::num(fx) + " m by " + storey_detail::num(fy) + " m");
+  }
 
   // ---- wall runs: four sides per storey, belonging to a wall part when one exists, else to the storey
   if (wallParts.empty()) cp.limitations.push_back("no part is a wall that something opens through or that supports a storey; the envelope's walls belong to their storeys");
-  const double hx = fx / 2.0, hy = fy / 2.0;
   for (const auto& L : cp.levels) {
+    const nexa::planning::Footprint F = cp.footprintOf(L.index);
+    const double hx = F.x_m / 2.0, hy = F.y_m / 2.0;
     const std::string owner = wallParts.empty() ? L.part_id : wallParts.front();
     struct Side { const char* name; double x0, y0, x1, y1; } sides[] = {{"south", -hx, -hy, hx, -hy}, {"east", hx, -hy, hx, hy}, {"north", hx, hy, -hx, hy}, {"west", -hx, hy, -hx, -hy}};
     for (const auto& s : sides) {
@@ -278,13 +304,28 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     const int copies = std::clamp(wanted, 1, d.max_opening_copies);
     if (byConvention && copies > 1)
       cp.assumptions.push_back(std::to_string(copies) + " of '" + p.name + "', one on each side of each storey: nobody said how many");
+    // the copies a person placed ("add 2 windows on the first floor at the back", N8 step 5) are the LAST ones, where they
+    // said; the ones before them follow the convention exactly as they did before, so placing two moves no other window
+    int placedTotal = 0; for (const auto& pl : p.placed) placedTotal += std::max(0, pl.count);
+    const int conventional = copies - std::min(placedTotal, copies);
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Opening copy = o; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
       // the level: a door stands on the lowest storey; windows take the sides and storeys in turn, the front first.
       // Until 2026-10-02 they took only the east, north and west sides, so the front a person looks at had a door and no
       // window even after "add four windows"; a window on the door's run is spread along it beside the door.
       int level = 0; std::string side = "south";
-      if (copy.kind != "door") { const int n = static_cast<int>(cp.levels.size()); level = (windowTurn / 4) % std::max(1, n); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; ++windowTurn; }
+      if (c >= conventional) {
+        // which placement this copy belongs to; what it does not say (the storey, the side) is the convention's
+        int nth = c - conventional; const nexa::planning::SemanticPlacement* pl = nullptr;
+        for (const auto& group : p.placed) { if (nth < std::max(0, group.count)) { pl = &group; break; } nth -= std::max(0, group.count); }
+        const int storeys = static_cast<int>(cp.levels.size());
+        if (copy.kind != "door") { level = (windowTurn / 4) % std::max(1, storeys); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; }
+        if (pl) {
+          for (const auto& L : cp.levels) if (L.part_id == pl->level) level = L.index;
+          if (const std::string s = sideOfWord(pl->side); !s.empty()) side = s;
+        }
+      }
+      else if (copy.kind != "door") { const int n = static_cast<int>(cp.levels.size()); level = (windowTurn / 4) % std::max(1, n); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; ++windowTurn; }
       // the host: what it opens through or is attached to, when that is a wall part; else the storey's run on that side
       std::string host;
       for (const auto& t : g.targetsOf(p.id, "opens_through")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
@@ -314,8 +355,11 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     std::sort(joined.begin(), joined.end()); joined.erase(std::unique(joined.begin(), joined.end()), joined.end());
     if (joined.size() >= 2) { s.from_level = joined.front(); s.to_level = joined[1]; }
     else { s.from_level = 0; s.to_level = 1; cp.assumptions.push_back("'" + p.name + "' joins the two lowest storeys; the understanding did not say which it connects"); }
+    // it stands within BOTH storeys it joins (N8 step 2: one storey made bigger on its own leaves the stair where it was);
     // a stated width or length (the run along the floor) is honoured; how high it climbs is the floors' to say
-    s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(3.0, fx - 2.5), 1.0, std::max(1.0, fx - 1.0));
+    const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);
+    const double hx = W.x_m / 2.0, hy = W.y_m / 2.0;
+    s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(3.0, W.x_m - 2.5), 1.0, std::max(1.0, W.x_m - 1.0));
     const int copies = std::clamp(p.count, 1, d.max_stair_copies);
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Stair copy = s; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
@@ -375,7 +419,7 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   for (const auto& p : g.parts) {
     if (consumed.count(p.id)) continue;
     // what the roof carries, what is fixed to it or above it, what is mounted in it: on the roof, not inside a storey
-    if (!roof.empty() && (g.related(roof, "supports", p.id) || g.related(p.id, "attached_to", roof) || g.related(p.id, "above", roof) || g.related(roof, "below", p.id) || p.parent == roof)) {
+    if (!roof.empty() && (g.related(roof, "supports", p.id) || g.related(roof, "contains", p.id) || g.related(p.id, "attached_to", roof) || g.related(p.id, "above", roof) || g.related(roof, "below", p.id) || p.parent == roof)) {
       cp.on_roof.push_back(p.id);
       continue;
     }

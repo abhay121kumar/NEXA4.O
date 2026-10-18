@@ -11,6 +11,7 @@
 #include <initializer_list>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace nexa::planning::vocabulary {
@@ -70,22 +71,40 @@ inline std::optional<double> storeyOrdinal(const std::string& name) {
   return std::nullopt;
 }
 
+/** The plain name of the storey at `ordinal` from the ground (0 = Ground Floor, 1 = First Floor, ...): what a person
+ *  calls the floor NEXA adds from a stated count, instead of "level 2" (2026-10-18). "Floor N" past the tenth. */
+inline std::string storeyNameFor(int ordinal) {
+  static const char* names[] = {"Ground Floor", "First Floor", "Second Floor", "Third Floor", "Fourth Floor", "Fifth Floor", "Sixth Floor", "Seventh Floor", "Eighth Floor", "Ninth Floor", "Tenth Floor"};
+  if (ordinal >= 0 && ordinal < 11) return names[ordinal];
+  return "Floor " + std::to_string(ordinal + 1);
+}
+
 /**
  * What kind of part an ordinary word names, as a role name the knowledge layer reads ("opening", "circulation",
  * "space", "level", "structural_element"), or "" when the word says nothing about it. Used when a PERSON adds or
  * describes a part in a sentence ("add a door in the walls", "the ground floor rooms are rooms"), so NEXA knows a door
  * is an opening without being told (owner ruling 2026-10-02: NEXA has knowledge about what the terms mean).
  */
+/** Every ordinary word for a kind of part, with the role it names: the one table roleOfWord reads, and the words a
+ *  near miss is measured against ("chiminey" is a letter from "chimney"; 2026-10-18). */
+inline const std::vector<std::pair<std::string, std::string>>& partWords() {
+  static const std::vector<std::pair<std::string, std::string>> table = [] {
+    std::vector<std::pair<std::string, std::string>> t;
+    auto add = [&](const char* role, std::initializer_list<const char*> words) { for (const char* w : words) t.emplace_back(w, role); };
+    add("opening", {"door", "doors", "window", "windows", "opening", "openings", "hatch", "hatches", "skylight", "skylights", "vent", "vents", "doorway", "doorways"});
+    add("circulation", {"stair", "stairs", "staircase", "staircases", "stairway", "stairways", "ramp", "ramps", "ladder", "ladders", "lift", "lifts", "elevator", "elevators"});
+    add("level", {"floor", "floors", "storey", "storeys", "story", "stories", "level", "levels"});
+    add("space", {"room", "rooms", "space", "spaces", "kitchen", "kitchens", "hall", "halls", "hallway", "hallways"});
+    add("structural_element", {"wall", "walls", "roof", "roofs", "foundation", "foundations", "column", "columns", "beam", "beams", "slab", "slabs", "chimney", "chimneys"});
+    return t;
+  }();
+  return table;
+}
 inline std::string roleOfWord(const std::string& raw) {
   std::string w; for (unsigned char c : raw) w += static_cast<char>(std::tolower(c));
-  auto any = [&](std::initializer_list<const char*> list) { for (const char* x : list) if (w == x) return true; return false; };
-  if (any({"door", "doors", "window", "windows", "opening", "openings", "hatch", "hatches", "skylight", "skylights", "vent", "vents", "doorway", "doorways"})) return "opening";
-  if (any({"stair", "stairs", "staircase", "staircases", "stairway", "stairways", "ramp", "ramps", "ladder", "ladders", "lift", "lifts", "elevator", "elevators"})) return "circulation";
-  if (any({"floor", "floors", "storey", "storeys", "story", "stories", "level", "levels"})) return "level";
-  if (any({"room", "rooms", "space", "spaces", "kitchen", "kitchens", "hall", "halls", "hallway", "hallways"})) return "space";
+  for (const auto& [word, role] : partWords()) if (w == word) return role;
   if (w.size() > 4 && (w.compare(w.size() - 4, 4, "room") == 0)) return "space";            // bedroom, bathroom, storeroom
   if (w.size() > 5 && (w.compare(w.size() - 5, 5, "rooms") == 0)) return "space";
-  if (any({"wall", "walls", "roof", "roofs", "foundation", "foundations", "column", "columns", "beam", "beams", "slab", "slabs", "chimney", "chimneys"})) return "structural_element";
   return "";
 }
 

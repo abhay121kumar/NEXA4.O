@@ -463,10 +463,19 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 	// a tooltip left standing while the camera is dragged covers the thing it was about (the owner's screenshots,
 	// 2026-10-02): none while a mouse button is down
 	if (FSlateApplication::IsInitialized() && FSlateApplication::Get().GetPressedMouseButtons().Num() > 0) FSlateApplication::Get().CloseToolTip();
+	// a reply that came after its sentence was answered (the local model's reading, N8 step 5): into the conversation
+	if (Subsystem.IsValid())
+	{
+		FString LateText, LateSuggestion; bool bLateRefusal = false;
+		while (Subsystem->TakeLateReply(LateText, bLateRefusal, LateSuggestion)) AddLine({false, bLateRefusal, LateText, LateSuggestion});
+	}
 	if (Subsystem.IsValid() && Subsystem->HasUnderstanding())
 	{
 		const int32 Parts = static_cast<int32>(Subsystem->GetUnderstanding()->validated.graph.parts.size());
 		if (Parts != ConceptShownForParts) { ConceptShownForParts = Parts; RefreshConcept(); }
+		// what stands changed without a rebuild - a change applied as a difference, a change taken back (N8): the rows
+		// carry built sizes, so everything is read again once the world settles (the card kept the walls' old size)
+		if (Subsystem->ShownStamp() != ConceptShownForStamp) { ConceptShownForStamp = Subsystem->ShownStamp(); bConceptRefreshWhenIdle = true; }
 		// the rows carry each part's built size, which only exists once the geometry stage has run: refresh once more
 		// when the building settles (the first refresh read the 1 m stand-ins and showed "x 1 m, y 1 m, z 1 m")
 		const bool Busy = Subsystem->IsCreating() || Subsystem->HasPendingProjectionWork();
@@ -1109,9 +1118,20 @@ float SNexaStudioPanel::TimelineSliderWidth() const
 	return FMath::Clamp(TimelineRoom() - 168.f, 40.f, 430.f);
 }
 
+// The newest offered sentence keeps its button while the home is as it was when it was offered: a later reply that
+// offers nothing does not take it away, and a change to the home does (2026-10-14: the model's reading arrived after
+// three more sentences and offered a change the person had already made by hand).
+bool SNexaStudioPanel::IsLiveOffer(int32 Index) const
+{
+	if (!Lines.IsValidIndex(Index) || !Subsystem.IsValid()) return false;
+	for (int32 i = Lines.Num() - 1; i > Index; --i) if (!Lines[i].Example.IsEmpty() && Lines[i].SettlesAsk.IsEmpty()) return false;
+	return Subsystem->ContentHash() == Lines[Index].HomeHash;
+}
+
 void SNexaStudioPanel::AddLine(FNexaLine Line)
 {
 	if (!Line.bYou) Line.Text = AsSentence(Line.Text);
+	if (!Line.Example.IsEmpty() && Subsystem.IsValid()) Line.HomeHash = Subsystem->ContentHash();   // the home the offer was made for
 	Lines.Add(Line);
 	const int32 Index = Lines.Num() - 1;
 	if (!ThreadBox.IsValid()) return;
@@ -1138,13 +1158,13 @@ void SNexaStudioPanel::AddLine(FNexaLine Line)
 			[
 				SNew(SButton).ButtonStyle(Button(Sunken, Raised, 8.f, Edge, 1.f)).ContentPadding(FMargin(10, 5))
 					.ToolTipText(FText::FromString(TEXT("Sends this sentence to NEXA.")))
-					// a question's button lives while the question is open; an offered sentence's while it is the last thing said
+					// a question's button lives while the question is open; an offered sentence's while it is the newest offer and the home is as it was
 					.Visibility_Lambda([this, Settles, Index]()
 					{
 						if (!Settles.IsEmpty())
 							return Subsystem.IsValid() && Subsystem->OpenQuestions().ContainsByPredicate([&](const UNexaProjectionSubsystem::FOpenQuestion& Q) { return Q.Ask == Settles; })
 								? EVisibility::Visible : EVisibility::Collapsed;
-						return Index == Lines.Num() - 1 ? EVisibility::Visible : EVisibility::Collapsed;
+						return IsLiveOffer(Index) ? EVisibility::Visible : EVisibility::Collapsed;
 					})
 					.OnClicked_Lambda([this, Example]() { UseExample(Example); return FReply::Handled(); })
 				[ SNew(STextBlock).Text(FText::FromString(TEXT("Say: ") + Example)).Font_Lambda([this]() { return ScaledFont(11); }).ColorAndOpacity(Accent).AutoWrapText(true) ]

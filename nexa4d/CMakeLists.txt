@@ -68,6 +68,11 @@ endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/application/include)
   nexa_module(application foundation intent knowledge planning)
 endif()
+# revision: a sentence applied to the standing thing as a plan difference, taken back and put back (N8). It stands
+# above application and creation and joins them, so the Studio and the CLI run one and the same change path.
+if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/revision/include)
+  nexa_module(revision foundation world transactions intent knowledge planning creation application)
+endif()
 
 # ---- Phase 1 prototype (single header, pre-1A): historical evidence kept buildable under tests/history.
 add_library(nexa_phase1_world INTERFACE)

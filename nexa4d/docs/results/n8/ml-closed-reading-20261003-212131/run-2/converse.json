@@ -1,0 +1,55 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "484722289652627443",
+   "pieces": 128,
+   "reply": "Built 128 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"none\", \"amount\": 0.5, \"count\": 1, \"direction\": \"none\", \"measure\": \"height\", \"part\": \"first_floor\", \"shape\": \"none\", \"unit\": \"m\"}",
+    "reading": "",
+    "seconds": 20.830278,
+    "tokens": 54
+   },
+   "pieces": 128,
+   "reply": "The local model could not tell what you meant either (the model could not tell what to change either). Nothing has changed.",
+   "say": "I'd like the upstairs to sit half a metre higher",
+   "turn": 1
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"add\", \"amount\": 5, \"count\": 0, \"direction\": \"more\", \"measure\": \"size\", \"part\": \"ground_floor\", \"shape\": \"flat\", \"unit\": \"m\"}",
+    "reading": "add another Ground Floor",
+    "seconds": 13.539106,
+    "tokens": 55
+   },
+   "pieces": 128,
+   "reply": "The local model read it as \"add another Ground Floor\", but NEXA cannot do that: You asked to add another ground floor. This home has 2 floors: the Ground Floor and the First Floor. NEXA cannot add a whole floor yet; ask for a new home with the floors you want. Nothing has changed.",
+   "say": "can the ground level be a bit roomier",
+   "turn": 2
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"none\", \"amount\": 0.0, \"count\": 0, \"direction\": \"none\", \"measure\": \"none\", \"part\": \"none\", \"shape\": \"none\", \"unit\": \"none\"}",
+    "reading": "",
+    "seconds": 12.766015,
+    "tokens": 53
+   },
+   "pieces": 128,
+   "reply": "The local model could not tell what you meant either (the model could not tell what to change either). Nothing has changed.",
+   "say": "the top of the house should not be pointed",
+   "turn": 3
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"
+}

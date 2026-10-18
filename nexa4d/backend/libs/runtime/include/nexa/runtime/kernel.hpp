@@ -73,6 +73,12 @@ class WorldKernel {
   }
   bool undo() { auto rv = log_.undoDetailed(world_, &sink_); if (!rv) return false; recordRevert(*rv); return true; }
   bool redo() { auto rv = log_.redoDetailed(world_, &sink_); if (!rv) return false; recordRevert(*rv); return true; }
+  // N8 step 3: a change of several transactions taken back or put back as one - all of them or, when they are not the
+  // newest (or not next to redo), none; every revert is recorded so the projection follows it
+  bool undoGroup(const std::vector<std::uint64_t>& numbers) { auto rv = log_.undoGroup(world_, numbers, &sink_); if (!rv) return false; for (const auto& r : *rv) recordRevert(r); return true; }
+  bool redoGroup(const std::vector<std::uint64_t>& numbers) { auto rv = log_.redoGroup(world_, numbers, &sink_); if (!rv) return false; for (const auto& r : *rv) recordRevert(r); return true; }
+  bool canRedoGroup(const std::vector<std::uint64_t>& numbers) const { return log_.nextToRedo(numbers); }
+  std::uint64_t newestTransaction() const { return log_.newest(); }
 
   // ---- background work
   void scheduleJob(std::string name, JobScheduler::JobFn fn) { scheduler_.submit(std::move(name), std::move(fn)); }

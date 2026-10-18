@@ -26,6 +26,9 @@ $allowed = @{
   # no concrete provider header - and never an adapter. Providers and adapters are registered by the composition root
   # of whichever application is running (Studio, CLI, a test). Checkpoint N1 exit gate.
   'application'  = @('foundation','intent','knowledge','planning','third_party','application')
+  # revision: a sentence applied to the standing thing as a plan difference, taken back and put back (N8, 2026-10-14).
+  # It stands above application and creation and joins them, so that the Studio and the CLI run one change path.
+  'revision'     = @('foundation','world','transactions','intent','knowledge','planning','creation','application','third_party','revision')
 }
 # N1: concrete construction providers are creation's own; the application layer and every other module see them only
 # through the registry. Any libs/ module other than creation that includes one has broken the composition boundary.

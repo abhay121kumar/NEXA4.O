@@ -15,6 +15,7 @@
 #include "NexaCameraPawn.h"
 #include "NexaEntityActor.h"
 #include "NexaProjectionSubsystem.h"
+#include "nexa/world/geometry_query.hpp"
 #include "nexa/world/origin.hpp"
 
 namespace
@@ -358,7 +359,8 @@ bool FNexaNearMiss::RunTest(const FString&)
 	TestTrue(TEXT("the offered sentence applies"), P->Say(P->Suggestion(), Reply));
 	Guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
-	TestTrue(TEXT("and the home is built again with a flat roof: fewer pieces, no gable"), Reply.Contains(TEXT("Built again")) && P->EntityCount() < Before && P->EntityCount() > 8);
+	// N8: the change is applied as a difference, and the reply says what it changed instead of "built again"
+	TestTrue(TEXT("and the home has a flat roof: fewer pieces, no gable, and the reply says what changed"), Reply.Contains(TEXT("Nothing else.")) && Reply.Contains(TEXT("Roof")) && P->EntityCount() < Before && P->EntityCount() > 8);
 	return true;
 }
 
@@ -394,7 +396,7 @@ bool FNexaQuestionAndCopies::RunTest(const FString&)
 	TestTrue(TEXT("make this bigger is carried out"), P->Say(TEXT("make this bigger"), Reply));
 	Guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
-	TestTrue(TEXT("and the reply says every copy changed, and that it was built again"), Reply.Contains(TEXT("All 8 windows are one part")) && Reply.Contains(TEXT("Built again")));
+	TestTrue(TEXT("and the reply says every copy changed, and what the change did"), Reply.Contains(TEXT("All 8 windows are one part")) && Reply.Contains(TEXT("Nothing else.")));
 	// the rebuild made every entity anew; the copy the person had selected is selected again, so its card shows the
 	// change beside the reply (2026-10-02: "make the chimney bigger" closed the chimney's card)
 	const uint64 After = P->SelectedEntity();
@@ -429,6 +431,249 @@ bool FNexaFitsTheRoomLeft::RunTest(const FString&)
 	TestTrue(TEXT("a distance the person chose is kept when a card opens"), FMath::IsNearlyEqual(Cam->DistanceCm, Chosen, 0.5f));
 	Cam->PresetHome();
 	TestTrue(TEXT("and the home view goes back to the fit for the room there is now"), Cam->DistanceCm > Alone * 1.1f);
+	return true;
+}
+
+// N8 step 2 (2026-10-03): a sentence reaches the standing home as the difference between plans. The pieces that did
+// not change are the same entities - the foundation the person had selected is still selected, by itself, in the same
+// place - and only what changed is changed: the roof stands half a metre higher.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaChangeByDiff, "NexaStudio.Experience.P10_15_AChangeKeepsTheUnchangedPiecesAsTheSameEntities", NexaXFlags)
+bool FNexaChangeByDiff::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	int32 Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	auto IdOf = [&](const char* Name) { for (const auto& [Id, E] : P->GetKernel()->view().entities()) if (E.name == Name) return (uint64)Id; return (uint64)0; };
+	auto Bounds = [&](uint64 Id) { nexa::foundation::Aabb All; for (const auto& B : nexa::world::occupancy(P->GetKernel()->view(), Id)) All.add(B); return All; };
+	const uint64 Foundation = IdOf("Foundation"), Roof = IdOf("Roof");
+	if (!TestTrue(TEXT("the foundation and the roof are built"), Foundation != 0 && Roof != 0)) return false;
+	const nexa::foundation::Aabb FoundationBefore = Bounds(Foundation), RoofBefore = Bounds(Roof);
+	const int32 ActorsBefore = P->ActorCount();
+	P->Select(Foundation);
+	P->Isolate(Foundation);   // "Only this": a rebuild used to drop it (carried from N7)
+	TestTrue(TEXT("the change is carried out, and the reply names what it changed and nothing else"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply)
+		&& Reply.Contains(TEXT("the Walls on the First Floor")) && Reply.Contains(TEXT("the Roof")) && Reply.EndsWith(TEXT("Nothing else.")));
+	AddInfo(Reply);
+	Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	P->Tick(0.016f);
+	TestTrue(TEXT("the foundation is the same entity in the same place"), P->GetKernel()->view().hasEntity(Foundation) && IdOf("Foundation") == Foundation
+		&& nexa::foundation::approx(Bounds(Foundation).min, FoundationBefore.min, 1e-6) && nexa::foundation::approx(Bounds(Foundation).max, FoundationBefore.max, 1e-6));
+	TestEqual(TEXT("and it is still the selected one, by itself"), P->SelectedEntity(), Foundation);
+	const nexa::foundation::Aabb RoofAfter = Bounds(Roof);
+	TestTrue(TEXT("the roof is the same entity, half a metre higher"), IdOf("Roof") == Roof && !RoofAfter.empty() && FMath::IsNearlyEqual((float)(RoofAfter.min.z - RoofBefore.min.z), 0.5f, 1e-4f));
+	TestEqual(TEXT("no piece was made anew: as many actors as before"), P->ActorCount(), ActorsBefore);
+	TestTrue(TEXT("and \"Only this\" is still on, by itself"), P->IsIsolating());
+	return true;
+}
+
+// N8: what is on screen must be what a fresh projection of the same world shows - every actor in the same place, at
+// the same size, none left in its coarse look. The projection is rebuilt from the kernel to compare; the number of
+// actors that differ comes back, with the first few named in `Wrong`.
+namespace
+{
+	void SettleProjection(UNexaProjectionSubsystem* P) { int32 Guard = 0; while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 600) P->Tick(0.016f); P->Tick(0.016f); }
+	int32 ScreenDiffersFromAFreshProjection(UNexaProjectionSubsystem* P, FString& Wrong, int32& Actors)
+	{
+		struct FSeen { FTransform T; bool bCoarse = false; };
+		auto Snapshot = [&]() { TMap<uint64, FSeen> M; for (const auto& [Id, E] : P->GetKernel()->view().entities()) if (const ANexaEntityActor* A = P->ActorFor((uint64)Id)) M.Add((uint64)Id, {A->GetActorTransform(), A->bCoarse}); return M; };
+		auto NameOf = [&](uint64 Id) { return P->GetKernel()->view().hasEntity(Id) ? FString(UTF8_TO_TCHAR(P->GetKernel()->view().entity(Id).name.c_str())) : FString::Printf(TEXT("#%llu"), Id); };
+		SettleProjection(P);
+		const TMap<uint64, FSeen> AsShown = Snapshot();
+		P->RebuildProjection();
+		SettleProjection(P);
+		const TMap<uint64, FSeen> Fresh = Snapshot();
+		int32 Mismatches = 0; Wrong.Empty(); Actors = Fresh.Num();
+		for (const auto& [Id, Seen] : Fresh)
+		{
+			const FSeen* Was = AsShown.Find(Id);
+			if (!Was) { ++Mismatches; if (Mismatches <= 6) Wrong += TEXT(" [not on screen: ") + NameOf(Id) + TEXT("]"); continue; }
+			const bool SamePlace = Was->T.GetLocation().Equals(Seen.T.GetLocation(), 0.5f) && Was->T.GetRotation().Equals(Seen.T.GetRotation(), 1e-3f) && Was->T.GetScale3D().Equals(Seen.T.GetScale3D(), 0.5f);
+			if (!SamePlace || Was->bCoarse) { ++Mismatches; if (Mismatches <= 6) Wrong += FString::Printf(TEXT(" [%s: %s at %s, scale %s; fresh at %s, scale %s]"), *NameOf(Id), Was->bCoarse ? TEXT("coarse") : TEXT("stale"), *Was->T.GetLocation().ToString(), *Was->T.GetScale3D().ToString(), *Seen.T.GetLocation().ToString(), *Seen.T.GetScale3D().ToString()); }
+		}
+		for (const auto& [Id, Seen] : AsShown) if (!Fresh.Contains(Id)) { ++Mismatches; if (Mismatches <= 6) Wrong += TEXT(" [left on screen: ") + NameOf(Id) + TEXT("]"); }
+		return Mismatches;
+	}
+}
+
+// N8 step 2 (FE): what is on screen after a change applied as a difference must be what a fresh projection of the same
+// world shows. The kernel world is proven equal to a full build by unit_modification (S1-S9); this is the projection's
+// half. The pictures of 2026-10-03 (owner1304-1920x1080-20261003-182950) showed a white piece beside a window after
+// "add four windows in the walls" that the full rebuild of 2026-10-02 never had (a run moved; its head, sill and pane,
+// whose own data had not changed, were not drawn again).
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaChangeProjectsLikeAFreshBuild, "NexaStudio.Experience.P10_16_AChangeAppliedAsADifferenceLooksLikeAFreshProjection", NexaXFlags)
+bool FNexaChangeProjectsLikeAFreshBuild::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	static const TCHAR* Sentences[] = {TEXT("make the walls bigger"), TEXT("add four windows in the walls"), TEXT("put a chimney on the roof"), TEXT("add a kitchen on the ground floor"),
+	                                   TEXT("make the Roof flat"), TEXT("Increase the height of the ground floor by 0.5 m."), TEXT("Make the ground-floor walls bigger."),
+	                                   TEXT("add 2 window in first floor in back side of home"), TEXT("make the chimney bigger")};
+	for (const TCHAR* S : Sentences)
+	{
+		if (!TestTrue(FString::Printf(TEXT("'%s' is carried out"), S), P->Say(S, Reply))) { AddInfo(Reply); continue; }
+		FString Wrong; int32 Actors = 0;
+		const int32 Mismatches = ScreenDiffersFromAFreshProjection(P, Wrong, Actors);
+		TestTrue(FString::Printf(TEXT("after '%s' the screen shows what a fresh projection shows (%d actors)"), S, Actors), Mismatches == 0);
+		if (Mismatches > 0) AddError(FString::Printf(TEXT("%d of %d actors differ after '%s':%s"), Mismatches, Actors, S, *Wrong));
+	}
+	return true;
+}
+
+// N8 step 3 (FE): "take that back" gives back the home as it was - the same content hash, ids included, what NEXA
+// understood before the sentence, the selection kept - and "put that back" returns the change; the Take back button is
+// the same function; with nothing to take back, NEXA says so and nothing moves; a new sentence after taking back drops
+// what was taken back.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaTakeBackAndPutBack, "NexaStudio.Experience.P10_17_TakeThatBackGivesTheHomeAsItWasAndPutThatBackReturnsTheChange", NexaXFlags)
+bool FNexaTakeBackAndPutBack::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const uint64 H0 = P->ContentHash();
+	TestFalse(TEXT("before any sentence there is nothing to take back"), P->Say(TEXT("take that back"), Reply));
+	TestTrue(TEXT("and NEXA says so"), Reply.Contains(TEXT("nothing to take back")));
+	TestEqual(TEXT("and nothing moved"), P->ContentHash(), H0);
+	auto Understood = [&]() { return P->GetUnderstanding() ? FString(UTF8_TO_TCHAR(nexa::knowledge::toJson(P->GetUnderstanding()->validated.graph).dump().c_str())) : FString(); };
+	const FString U0 = Understood();
+	uint64 Foundation = 0;
+	for (const auto& [Id, E] : P->GetKernel()->view().entities()) if (E.name == "Foundation") Foundation = (uint64)Id;
+	P->Select(Foundation);
+	TestTrue(TEXT("the kill sentence is carried out"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply));
+	SettleProjection(P);
+	const uint64 H1 = P->ContentHash();
+	TestTrue(TEXT("and it changed the home"), H1 != H0);
+	TestTrue(TEXT("'take that back' is carried out"), P->Say(TEXT("take that back"), Reply));
+	TestTrue(TEXT("and says the home is as it was"), Reply.Contains(TEXT("as it was")));
+	SettleProjection(P);
+	TestEqual(TEXT("the home is exactly as it was: the same content hash, ids included"), P->ContentHash(), H0);
+	TestTrue(TEXT("and NEXA understands it as it did before the sentence"), Understood() == U0);
+	TestEqual(TEXT("the foundation is still the selected one"), P->SelectedEntity(), Foundation);
+	{
+		FString Wrong; int32 Actors = 0;
+		const int32 M = ScreenDiffersFromAFreshProjection(P, Wrong, Actors);
+		TestTrue(TEXT("and the screen shows the home as it was"), M == 0);
+		if (M > 0) AddError(FString::Printf(TEXT("%d of %d actors differ after taking back:%s"), M, Actors, *Wrong));
+	}
+	TestTrue(TEXT("'put that back' is carried out"), P->Say(TEXT("put that back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("the change is back exactly"), P->ContentHash(), H1);
+	TestTrue(TEXT("the Take back button takes it back the same way"), P->UndoInstruction(Reply) && Reply.Contains(TEXT("as it was")));
+	SettleProjection(P);
+	TestEqual(TEXT("and the home is as it was"), P->ContentHash(), H0);
+	TestFalse(TEXT("a second take back finds nothing to take back"), P->Say(TEXT("take that back"), Reply));
+	TestTrue(TEXT("and says so"), Reply.Contains(TEXT("nothing to take back")));
+	TestEqual(TEXT("and nothing moved"), P->ContentHash(), H0);
+	TestTrue(TEXT("a new sentence after taking back is carried out"), P->Say(TEXT("Make the ground floor 50 cm taller."), Reply));
+	SettleProjection(P);
+	TestFalse(TEXT("and what was taken back can no longer be put back"), P->RedoInstruction(Reply));
+	return true;
+}
+
+// N8 step 4 (FE): "what would change if ..." is answered with what the change would touch, from a copy: nothing moves,
+// and the sentence is offered as the one-click suggestion that makes it.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaWhatWouldChange, "NexaStudio.Experience.P10_18_WhatWouldChangeIfIsAnsweredAndNothingMoves", NexaXFlags)
+bool FNexaWhatWouldChange::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("the question is answered"), P->Say(TEXT("What would change if I make the first floor 50 cm taller?"), Reply));
+	AddInfo(Reply);
+	TestTrue(TEXT("with the parts it would touch, and nothing else"), Reply.Contains(TEXT("the Walls on the First Floor")) && Reply.Contains(TEXT("the Roof")) && Reply.Contains(TEXT("Nothing else.")));
+	TestTrue(TEXT("and it says nothing has changed yet"), Reply.Contains(TEXT("Nothing has changed yet")));
+	SettleProjection(P);
+	TestEqual(TEXT("and nothing moved"), P->ContentHash(), H0);
+	TestEqual(TEXT("the sentence is offered as the one-click suggestion"), P->Suggestion(), FString(TEXT("make the first floor 50 cm taller")));
+	TestTrue(TEXT("and saying it makes the change"), P->Say(P->Suggestion(), Reply) && Reply.Contains(TEXT("Nothing else.")));
+	SettleProjection(P);
+	TestTrue(TEXT("and the home changed"), P->ContentHash() != H0);
+	return true;
+}
+
+// N8 step 5, audit of 2026-10-14: a change sentence the rules do not read ("make it house without roof": a pronoun where
+// the thing should be) is handed to the local model's closed reading, as the plan says, instead of being refused by the
+// creation path's own rule, which hid the fallback in the owner's run. Without the model (every automation run) NEXA
+// says so honestly, nothing moves, and the rules still answer what they can: a question, taking a part away.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaUnreadChangeGoesToTheModel, "NexaStudio.Experience.P10_19_AChangeTheRulesDoNotReadIsHandedToTheLocalModelNotRefused", NexaXFlags)
+bool FNexaUnreadChangeGoesToTheModel::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);   // the automation never starts the 7B
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const uint64 H0 = P->ContentHash();
+	TestFalse(TEXT("a change the rules do not read is not carried out"), P->Say(TEXT("make it house without roof"), Reply));
+	AddInfo(Reply);
+	TestTrue(TEXT("it reached the local model's door, which is closed here, and NEXA says so"), Reply.Contains(TEXT("local model")));
+	TestFalse(TEXT("and it is no longer refused as a thing to make or as an unknown word"), Reply.Contains(TEXT("as something to change")) || Reply.Contains(TEXT("could not tell what to make")));
+	SettleProjection(P);
+	TestEqual(TEXT("nothing moved"), P->ContentHash(), H0);
+	TestTrue(TEXT("\"why?\" is answered from that refusal, in its words"), P->Say(TEXT("why?"), Reply) && Reply.StartsWith(TEXT("Because: ")) && Reply.Contains(TEXT("local model")));
+	TestFalse(TEXT("taking a part away is still refused by the rules themselves"), P->Say(TEXT("remove the roof"), Reply));
+	TestTrue(TEXT("in their own words"), Reply.Contains(TEXT("cannot take a part away")));
+	TestTrue(TEXT("and \"why you can not remove the roof?\" repeats that reason instead of describing the roof"), P->Say(TEXT("why you can not remove the roof?"), Reply) && Reply.Contains(TEXT("cannot take a part away")));
+	SettleProjection(P);
+	TestEqual(TEXT("and nothing moved"), P->ContentHash(), H0);
+	return true;
+}
+
+// 2026-10-15: while the home is still a sketch with open questions, a sentence the rules cannot read is answered with
+// that - not built yet, which questions are open - never with the one word NEXA did not know ("i said 2 Floors, you
+// make only 1 Floors" was answered 'I do not know the word "i" as something to do').
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaSketchAnswersWithItsQuestions, "NexaStudio.Experience.P10_20_AnUnreadSentenceOnASketchIsAnsweredWithTheOpenQuestions", NexaXFlags)
+bool FNexaSketchAnswersWithItsQuestions::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	AddExpectedError(TEXT("Admission refused because"), EAutomationExpectedErrorFlags::Contains, 0);
+	AddExpectedError(TEXT("Admission : refused"), EAutomationExpectedErrorFlags::Contains, 0);
+	P->AllowLocalModel(false);
+	nexa::application::NexaApplication App(nullptr);
+	nexa::application::UnderstandingResult R;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	if (!TestTrue(TEXT("the frozen answer loads"), App.load(TCHAR_TO_UTF8(*Frozen), R))) return false;
+	{
+		nexa::knowledge::PhysicalPart Second; Second.id = "second_floor"; Second.name = "Second Floor"; Second.role = nexa::knowledge::PartRole::Level;
+		if (const auto* Ground = R.validated.graph.part("ground_floor")) Second.system = Ground->system;
+		R.validated.graph.parts.push_back(Second);
+		nexa::knowledge::PhysicalRelation Up; Up.from = "second_floor"; Up.to = "first_floor"; Up.type = nexa::knowledge::RelationType::Above; R.validated.graph.relationships.push_back(Up);
+		nexa::knowledge::PhysicalRelation Carried; Carried.from = "floors_2"; Carried.to = "second_floor"; Carried.type = nexa::knowledge::RelationType::Supports; R.validated.graph.relationships.push_back(Carried);
+		R.validated = nexa::application::WorldPlanningService::revalidate(R.validated);
+	}
+	const FString ThreeFloors = FPaths::ProjectSavedDir() / TEXT("sketch-complaint-test-three-floors.json");
+	if (!TestTrue(TEXT("the answer with three floors is written aside"), nexa::application::NexaApplication::save(R, TCHAR_TO_UTF8(*ThreeFloors)))) return false;
+	FString Reply;
+	TestTrue(TEXT("it is brought back"), P->LoadUnderstanding(ThreeFloors, Reply));
+	int32 Guard = 0;
+	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
+	TestEqual(TEXT("two questions are open"), P->OpenQuestions().Num(), 2);
+	const uint64 H0 = P->ContentHash();
+	TestFalse(TEXT("a complaint the rules cannot read is not carried out"), P->Say(TEXT("i said 2 floors, you make only 1 floors"), Reply));
+	AddInfo(Reply);
+	TestTrue(TEXT("and is answered with the state of the home and its open questions"), Reply.Contains(TEXT("not built yet")) && Reply.Contains(TEXT("2 questions")));
+	TestFalse(TEXT("never with the one word NEXA did not know"), Reply.Contains(TEXT("I do not know the word")));
+	TestEqual(TEXT("nothing moved"), P->ContentHash(), H0);
+	TestEqual(TEXT("the questions are still open"), P->OpenQuestions().Num(), 2);
+	IFileManager::Get().Delete(*ThreeFloors);
 	return true;
 }
 

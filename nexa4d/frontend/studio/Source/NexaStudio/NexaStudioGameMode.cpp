@@ -526,6 +526,9 @@ void ANexaStudioGameMode::BeginPlay()
 	if (P && FParse::Value(FCommandLine::Get(), TEXT("NexaRecoveryFile="), RecoveryFile) && !RecoveryFile.IsEmpty()) P->SetRecoveryFile(RecoveryFile);
 	float AutosaveSeconds = 0.f;
 	if (P && FParse::Value(FCommandLine::Get(), TEXT("NexaAutosaveSeconds="), AutosaveSeconds) && AutosaveSeconds > 0.f) P->SetAutosaveSeconds(AutosaveSeconds);
+	// a scripted run that must never start the local model (the picture harness): a sentence the rules do not read is
+	// then answered honestly instead of being asked of the model (N8 step 5, 2026-10-14)
+	if (P && FParse::Param(FCommandLine::Get(), TEXT("NexaNoModel"))) { P->AllowLocalModel(false); NEXA_UE_LOG(Display, TEXT("NexaModel: not in use for this run (-NexaNoModel)")); }
 	const bool bRecover = FParse::Param(FCommandLine::Get(), TEXT("NexaRecover"));
 	if (P && bRecover)
 	{
@@ -698,7 +701,9 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 		// the understanding as it stands at this step, beside its picture (2026-10-02, C1-W5-QA): step 0 is the model's own
 		// answer, which the frozen evaluator scores; the Studio's last.json is overwritten by every amendment
 		if (bUiShot) P->SaveUnderstanding(FPaths::Combine(UiShotDir, FString::Printf(TEXT("understanding-%d.json"), ConversationStep)));
-		const FString State = P->RefusalText().IsEmpty() ? FString::Printf(TEXT("admitted, %d entities in the world"), P->EntityCount()) : TEXT("refused: ") + P->RefusalText();
+		// the world's content hash at every step, so a run can be judged exactly from its log (N8: taken back = the same hash)
+		const FString State = (P->RefusalText().IsEmpty() ? FString::Printf(TEXT("admitted, %d entities in the world"), P->EntityCount()) : TEXT("refused: ") + P->RefusalText())
+		                    + FString::Printf(TEXT(", hash %llu"), P->ContentHash());
 		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s"), ConversationStep, *Name, *State);
 		bConversationShotTaken = true;
 		return;

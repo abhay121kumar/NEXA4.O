@@ -28,6 +28,7 @@
 #include "nexa/foundation/properties.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/foundation/units.hpp"
+#include "nexa/creation/plan_diff.hpp"
 #include "nexa/planning/plan.hpp"
 #include "nexa/world/origin.hpp"
 #include "nexa/transactions/changeset.hpp"
@@ -91,6 +92,9 @@ class IWorldSink {
  public:
   virtual ~IWorldSink() = default;
   virtual nexa::foundation::Result<AppliedChange> submit(const WorldChangeSet& changes) = 0;
+  /** The world the sink writes into, when it can show it: a regeneration (N8) reads it to tell a component to change
+   *  from one to add. Null when the sink cannot; a component is then added, as a fresh build adds it. */
+  virtual const nexa::world::World* view() const { return nullptr; }
 };
 
 // Properties the person changed while generation was still running, named the way constraints name values:
@@ -149,6 +153,54 @@ class Synthesiser {
  public:
   Synthesiser(const CreationPlan& plan, IWorldSink& sink, const UserEdits& edits)
       : plan_(plan), sink_(sink), edits_(edits) {}
+
+  /**
+   * N8: build only these plan keys (and the planned links between any parts that have identity). A regeneration
+   * creates the pieces a new plan adds this way, through the same stages a fresh build uses, while the pieces that
+   * already exist are left alone - re-applying their geometry would touch every actor on screen for nothing.
+   */
+  Synthesiser& restrictTo(std::set<std::string> keys) { only_ = std::move(keys); restricted_ = true; return *this; }
+
+  /**
+   * N8: the pieces that exist and changed in the plan, changed in place: the name, the parent, the placement, the
+   * geometry, the material, the state and the detail, each only where the diff says it differs. A piece whose new
+   * parent has no identity yet (it is added by this very plan) is returned in `deferredParents`, to be reparented once
+   * the additions exist. Appends to `changes`; submits nothing.
+   */
+  void applyChanges(const SynthesisState& state, const PlanDiff& diff, WorldChangeSet& changes, StageOutcome& out,
+                    std::vector<std::string>& deferredParents) const {
+    const nexa::world::World* w = sink_.view();
+    auto has = [&](Id id, const char* type) { return w && w->hasEntity(id) && !w->componentsOf(id, type).empty(); };
+    for (const auto& c : diff.changed) {
+      const auto it = state.ids.find(c.key);
+      if (it == state.ids.end()) continue;
+      const Id id = it->second;
+      const nexa::planning::PlannedEntity* e = nullptr;
+      for (const auto& p : plan_.entities) if (p.key == c.key) { e = &p; break; }
+      if (!e) continue;
+      if (c.has("name")) { changes.ops.push_back(nexa::transactions::ops::rename(id, e->name)); out.updated++; }
+      if (c.has("parent")) {
+        const auto parent = state.ids.find(e->parent_key);
+        if (e->parent_key.empty()) { changes.ops.push_back(nexa::transactions::ops::reparent(id, kNoId)); out.updated++; }
+        else if (parent != state.ids.end()) { changes.ops.push_back(nexa::transactions::ops::reparent(id, parent->second)); out.updated++; }
+        else deferredParents.push_back(c.key);
+      }
+      if (c.has("placement")) { changes.ops.push_back(nexa::transactions::ops::setLocalTransform(id, placementOf(e->components))); out.updated++; }
+      for (const char* type : {"geometry", "material", "detail"}) {
+        if (!c.has(type)) continue;
+        const Json* props = componentOf(*e, type);
+        if (props) applyComponent(type, id, *props, has(id, type), changes, out);
+        else if (has(id, type)) { changes.ops.push_back(nexa::transactions::ops::removeComponentByType(id, type)); out.updated++; }
+      }
+      if (c.has("state")) { stateOps(*e, id, changes); out.updated++; }
+    }
+    // the pieces that only moved with a parent: their new placement in the parent's frame, so they stand where they did
+    for (const auto& key : diff.repositioned) {
+      const auto it = state.ids.find(key);
+      if (it == state.ids.end()) continue;
+      for (const auto& p : plan_.entities) if (p.key == key) { changes.ops.push_back(nexa::transactions::ops::setLocalTransform(it->second, placementOf(p.components))); out.updated++; break; }
+    }
+  }
 
   // Runs the next stage that has not run.
   //
@@ -263,8 +315,9 @@ class Synthesiser {
   // ---- plan shape helpers. Structural only: nothing here asks what kind of thing is being built.
 
   bool isRoot(const nexa::planning::PlannedEntity& e) const { return e.parent_key.empty(); }
+  bool wanted(const std::string& key) const { return !restricted_ || only_.count(key) != 0; }
   bool partsRemain(const SynthesisState& state) const {
-    for (const auto& e : plan_.entities) if (!isRoot(e) && !state.created(e.key)) return true;
+    for (const auto& e : plan_.entities) if (!isRoot(e) && wanted(e.key) && !state.created(e.key)) return true;
     return false;
   }
 
@@ -420,7 +473,7 @@ class Synthesiser {
     switch (stage) {
       case Stage::Bounding:
         for (const auto& e : plan_.entities) {
-          if (!isRoot(e) || state.created(e.key)) continue;
+          if (!isRoot(e) || state.created(e.key) || !wanted(e.key)) continue;
           ChangeOp op = nexa::transactions::ops::addEntityWith(e.name, e.semantic_type, kNoId, initialComponents(e));
           op.transform = placementOf(e.components);
           changes.ops.push_back(std::move(op));
@@ -434,7 +487,7 @@ class Synthesiser {
         // parents first, so a child never asks for an id that does not exist yet
         std::vector<const nexa::planning::PlannedEntity*> ordered;
         for (const auto& e : plan_.entities) {
-          if (isRoot(e) || state.created(e.key)) continue;
+          if (isRoot(e) || state.created(e.key) || !wanted(e.key)) continue;
           const bool depthOne = depth(e.key) == 1;
           if (depthOne != wantDepthOne) continue;
           ordered.push_back(&e);
@@ -461,6 +514,7 @@ class Synthesiser {
       case Stage::Materials: {
         const char* type = stage == Stage::Geometry ? "geometry" : "material";
         for (const auto& e : plan_.entities) {
+          if (!wanted(e.key)) continue;
           auto it = state.ids.find(e.key);
           if (it == state.ids.end()) continue;
           const Json* props = componentOf(e, type);
@@ -482,7 +536,7 @@ class Synthesiser {
       case Stage::Constraints:
         if (plan_.constraints.is_array())
           for (const Json& c : plan_.constraints) {
-            if (!c.is_object()) continue;
+            if (!c.is_object() || !wanted(c.value("entity_key", std::string{}))) continue;
             auto it = state.ids.find(c.value("entity_key", std::string{}));
             if (it == state.ids.end()) continue;
             nexa::world::Constraint k;
@@ -506,7 +560,7 @@ class Synthesiser {
           }
         if (plan_.dependencies.is_array())
           for (const Json& r : plan_.dependencies) {
-            if (!r.is_object()) continue;
+            if (!r.is_object() || !(wanted(r.value("source_key", std::string{})) || wanted(r.value("dependent_key", std::string{})))) continue;
             auto src = state.ids.find(r.value("source_key", std::string{}));
             auto dep = state.ids.find(r.value("dependent_key", std::string{}));
             if (src == state.ids.end() || dep == state.ids.end()) continue;
@@ -523,7 +577,7 @@ class Synthesiser {
       case Stage::Behaviour:
         if (plan_.behaviours.is_array())
           for (const Json& b : plan_.behaviours) {
-            if (!b.is_object()) continue;
+            if (!b.is_object() || !wanted(b.value("target_key", std::string{}))) continue;
             auto it = state.ids.find(b.value("target_key", std::string{}));
             if (it == state.ids.end()) continue;
             const std::string var = b.value("state_var", std::string{});
@@ -539,12 +593,13 @@ class Synthesiser {
 
       case Stage::TimeModel:
         // named states and the span of time they occupy, so the thing can be inspected at the moments that matter
+        // (a restricted build - a regeneration - leaves the span and the states of the whole thing as they are)
         if (plan_.timeline.is_object()) {
           const double duration = plan_.timeline.value("duration_s", 0.0);
-          if (duration > 0.0) changes.ops.push_back(nexa::transactions::ops::setTimelineDuration(duration));
+          if (duration > 0.0 && !restricted_) changes.ops.push_back(nexa::transactions::ops::setTimelineDuration(duration));
           if (plan_.timeline.contains("states") && plan_.timeline.at("states").is_array())
             for (const Json& s : plan_.timeline.at("states")) {
-              if (!s.is_object() || !s.contains("name")) continue;
+              if (!s.is_object() || !s.contains("name") || (restricted_ && !wanted(s.value("target_key", std::string{})))) continue;
               Id target = kNoId;
               if (s.contains("target_key")) {
                 auto it = state.ids.find(s.at("target_key").get<std::string>());
@@ -556,7 +611,7 @@ class Synthesiser {
           // keyframes: [{"target_key","t","var","value"}], the values a part's state passes through over time
           if (plan_.timeline.contains("keys") && plan_.timeline.at("keys").is_array())
             for (const Json& k : plan_.timeline.at("keys")) {
-              if (!k.is_object() || !k.contains("target_key") || !k.contains("var")) continue;
+              if (!k.is_object() || !k.contains("target_key") || !k.contains("var") || !wanted(k.at("target_key").get<std::string>())) continue;
               auto it = state.ids.find(k.at("target_key").get<std::string>());
               if (it == state.ids.end()) continue;
               const std::string var = k.at("var").get<std::string>();
@@ -569,7 +624,7 @@ class Synthesiser {
         // the variables behaviour drives, with their starting values, so the world has a state at t = 0
         if (plan_.behaviours.is_array())
           for (const Json& b : plan_.behaviours) {
-            if (!b.is_object()) continue;
+            if (!b.is_object() || !wanted(b.value("target_key", std::string{}))) continue;
             auto it = state.ids.find(b.value("target_key", std::string{}));
             if (it == state.ids.end()) continue;
             const std::string var = b.value("state_var", std::string{});
@@ -583,6 +638,7 @@ class Synthesiser {
 
       case Stage::Detail:
         for (const auto& e : plan_.entities) {
+          if (!wanted(e.key)) continue;
           auto it = state.ids.find(e.key);
           if (it == state.ids.end()) continue;
           const Json* props = componentOf(e, "detail");
@@ -596,6 +652,109 @@ class Synthesiser {
   const CreationPlan& plan_;
   IWorldSink& sink_;
   const UserEdits& edits_;
+  std::set<std::string> only_;   // see restrictTo
+  bool restricted_ = false;
 };
+
+// ---------------------------------------------------------------------------------------------------------------
+// N8: a change reaches the world as the difference between plans (N8-ENGINEERING-PLAN-2026-10-03, step 1).
+//
+// `state` is the synthesis state of a world built from `before` (its plan keys bound to entity ids). Afterwards it is
+// the state of that world as if built from `after`: the pieces both plans share are the same entities (the selection,
+// the camera and "only this" stay by themselves), changed ones were changed in place, removed ones removed, added ones
+// created through the synthesiser's own stages. Every transaction applied is listed, so the whole change can be undone
+// as one through the kernel's log - which restores ids and content exactly. Nothing here reads the world except to
+// tell a component to change from one to add, and it runs wherever the sink does (the game thread in the Studio).
+// ---------------------------------------------------------------------------------------------------------------
+struct RegenerationOutcome {
+  PlanDiff diff;
+  bool ok = true;
+  std::string error_code, detail;
+  std::vector<std::uint64_t> transactions;   // every transaction this regeneration applied, in order
+  std::size_t created = 0, updated = 0, removed = 0;
+};
+
+inline RegenerationOutcome regenerate(const CreationPlan& before, const CreationPlan& after, SynthesisState& state, IWorldSink& sink, const UserEdits& edits) {
+  RegenerationOutcome out;
+  out.diff = diffPlans(before, after);
+  // a sink that remembers every transaction it applies, so the change is one thing to the log
+  struct Recording final : IWorldSink {
+    IWorldSink& inner; std::vector<std::uint64_t>& txs;
+    Recording(IWorldSink& i, std::vector<std::uint64_t>& t) : inner(i), txs(t) {}
+    nexa::foundation::Result<AppliedChange> submit(const WorldChangeSet& cs) override { auto r = inner.submit(cs); if (r.ok()) txs.push_back(r.value().transaction_number); return r; }
+    const nexa::world::World* view() const override { return inner.view(); }
+  } rec(sink, out.transactions);
+  auto fail = [&](const std::string& code, const std::string& detail) { out.ok = false; out.error_code = code; out.detail = detail; return out; };
+
+  // 1. what the new plan no longer has: the topmost removed pieces go (a removed parent takes what is under it), and the
+  //    state forgets every removed key and every link that named one
+  const std::set<std::string> removedKeys(out.diff.removed.begin(), out.diff.removed.end());
+  if (!removedKeys.empty()) {
+    std::map<std::string, std::string> parentOf; for (const auto& e : before.entities) parentOf[e.key] = e.parent_key;
+    WorldChangeSet cs; cs.description = "regeneration: pieces no longer planned";
+    for (const auto& key : out.diff.removed) {
+      const auto it = state.ids.find(key);
+      if (it == state.ids.end() || removedKeys.count(parentOf[key])) continue;
+      cs.ops.push_back(nexa::transactions::ops::removeEntity(it->second));
+    }
+    if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.removed += r.value().removed_entities.size(); }
+    for (const auto& key : out.diff.removed) state.ids.erase(key);
+    for (auto it = state.relations_done.begin(); it != state.relations_done.end();) {
+      const std::string& tag = *it;   // "source|type|target"
+      const std::string source = tag.substr(0, tag.find('|')), target = tag.substr(tag.rfind('|') + 1);
+      if (removedKeys.count(source) || removedKeys.count(target)) it = state.relations_done.erase(it); else ++it;
+    }
+    auto& made = state.progress.created_keys;
+    made.erase(std::remove_if(made.begin(), made.end(), [&](const std::string& k) { return removedKeys.count(k) != 0; }), made.end());
+  }
+
+  // 2. the pieces both plans have that changed: changed in place
+  Synthesiser synth(after, rec, edits);
+  std::vector<std::string> deferred;
+  {
+    WorldChangeSet cs; cs.description = "regeneration: pieces that changed"; StageOutcome so;
+    synth.applyChanges(state, out.diff, cs, so, deferred);
+    if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.updated += cs.ops.size(); }
+  }
+
+  // 3. the pieces the new plan adds, through the stages a fresh build uses, restricted to them (the link step also
+  //    writes every planned relation not yet written, between new and old pieces alike)
+  {
+    synth.restrictTo(std::set<std::string>(out.diff.added.begin(), out.diff.added.end()));
+    state.next_stage = 0;
+    for (const auto& o : synth.runAll(state)) {
+      if (!o.ok) return fail(o.error_code, o.detail);
+      out.created += o.created; out.updated += o.updated;
+    }
+  }
+
+  // 4. a changed piece whose new parent exists only now
+  if (!deferred.empty()) {
+    WorldChangeSet cs; cs.description = "regeneration: pieces moved under a new parent";
+    for (const auto& key : deferred) {
+      const nexa::planning::PlannedEntity* e = nullptr; for (const auto& p : after.entities) if (p.key == key) { e = &p; break; }
+      const auto id = state.ids.find(key); const auto parent = e ? state.ids.find(e->parent_key) : state.ids.end();
+      if (e && id != state.ids.end() && parent != state.ids.end()) cs.ops.push_back(nexa::transactions::ops::reparent(id->second, parent->second));
+    }
+    if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.updated += cs.ops.size(); }
+  }
+
+  // 5. planned links the new plan no longer has, between pieces that both plans keep
+  if (out.diff.relations_changed && sink.view()) {
+    std::set<std::string> keep; for (const auto& r : after.relations) keep.insert(r.source_key + "|" + r.type + "|" + r.target_key);
+    const nexa::world::World& w = *sink.view();
+    WorldChangeSet cs; cs.description = "regeneration: links no longer planned";
+    for (auto it = state.relations_done.begin(); it != state.relations_done.end();) {
+      if (keep.count(*it)) { ++it; continue; }
+      const std::string source = it->substr(0, it->find('|')), target = it->substr(it->rfind('|') + 1);
+      const auto a = state.ids.find(source), b = state.ids.find(target);
+      if (a != state.ids.end() && b != state.ids.end())
+        for (const auto& [rid, rel] : w.relations()) if (rel.type == nexa::world::RelationType::Custom && rel.from == a->second && rel.to == b->second) cs.ops.push_back(nexa::transactions::ops::removeRelation(rid));
+      it = state.relations_done.erase(it);
+    }
+    if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.updated += cs.ops.size(); }
+  }
+  return out;
+}
 
 }  // namespace nexa::creation

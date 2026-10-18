@@ -10,6 +10,7 @@
 // the creation module turns it into a CreationPlan. planning owns the contract; neither side sees the other.
 #pragma once
 
+#include <algorithm>
 #include <map>
 #include <optional>
 #include <string>
@@ -33,6 +34,10 @@ struct Level {
   // provider then raises a slab as its own explicit assumption, never as the level itself.
   std::string realized_by;
   bool realized_by_design = false;   // true when the realiser came from the provider's own design, not from a stated edge
+  // The storey's own plan size (N8 step 2): its stated length and width when it states usable ones; else zero, which
+  // means the envelope's footprint - every storey the same size, the convention a person expects unless they say
+  // otherwise ("make the ground floor bigger" sizes that storey alone).
+  Footprint footprint;
 };
 
 struct WallRun {
@@ -99,6 +104,13 @@ struct ConstructionPlan {
 
   /** Enough to raise an envelope: at least one level and a footprint with area. */
   bool hasEnvelope() const { return !levels.empty() && footprint.x_m > 0.0 && footprint.y_m > 0.0; }
+  /** One storey's plan size: its own when it states one, else the envelope's. */
+  Footprint footprintOf(int level) const {
+    for (const auto& L : levels) if (L.index == level) return L.footprint.x_m > 0.0 && L.footprint.y_m > 0.0 ? L.footprint : footprint;
+    return footprint;
+  }
+  /** The plan two storeys share: what joins them (a stair) stands within both. */
+  Footprint footprintWithin(int a, int b) const { const Footprint fa = footprintOf(a), fb = footprintOf(b); return {std::min(fa.x_m, fb.x_m), std::min(fa.y_m, fb.y_m)}; }
   /** The size the understanding states for `part_id`'s `measure`, when it lies in [lo, hi]; else `fallback`. */
   double statedOr(const std::string& part_id, const std::string& measure, double fallback, double lo, double hi) const {
     auto p = stated_sizes.find(part_id); if (p == stated_sizes.end()) return fallback;
@@ -112,7 +124,7 @@ struct ConstructionPlan {
     Json j{{"subject", subject}, {"subject_type", subject_type}, {"footprint", {{"x_m", footprint.x_m}, {"y_m", footprint.y_m}}},
            {"foundation_part_id", foundation_part_id}, {"assumptions", assumptions}, {"limitations", limitations}, {"names", names},
            {"levels", Json::array()}, {"walls", Json::array()}, {"openings", Json::array()}, {"stairs", Json::array()}, {"placed", Json::array()}, {"on_roof", on_roof}};
-    for (const auto& l : levels) j["levels"].push_back({{"part_id", l.part_id}, {"name", l.name}, {"index", l.index}, {"elevation_m", l.elevation_m}, {"height_m", l.height_m}});
+    for (const auto& l : levels) j["levels"].push_back({{"part_id", l.part_id}, {"name", l.name}, {"index", l.index}, {"elevation_m", l.elevation_m}, {"height_m", l.height_m}, {"footprint", {{"x_m", l.footprint.x_m}, {"y_m", l.footprint.y_m}}}});
     for (const auto& w : walls) j["walls"].push_back({{"id", w.id}, {"part_id", w.part_id}, {"level", w.level}, {"side", w.side}, {"x0", w.x0}, {"y0", w.y0}, {"x1", w.x1}, {"y1", w.y1}, {"height_m", w.height_m}, {"thickness_m", w.thickness_m}});
     for (const auto& o : openings) j["openings"].push_back({{"part_id", o.part_id}, {"kind", o.kind}, {"wall_id", o.wall_id}, {"offset_m", o.offset_m}, {"width_m", o.width_m}, {"height_m", o.height_m}, {"sill_m", o.sill_m}});
     for (const auto& s : stairs) j["stairs"].push_back({{"part_id", s.part_id}, {"from_level", s.from_level}, {"to_level", s.to_level}, {"x_m", s.x_m}, {"y_m", s.y_m}, {"width_m", s.width_m}, {"run_m", s.run_m}});

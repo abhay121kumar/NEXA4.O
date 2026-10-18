@@ -1,0 +1,21 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "6994907601369629959",
+   "pieces": 126,
+   "reply": "Built 126 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "6994907601369629959",
+   "pieces": 126,
+   "reply": "There is nothing to take back.",
+   "say": "take that back",
+   "turn": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run2-20261001-0113.json"
+}

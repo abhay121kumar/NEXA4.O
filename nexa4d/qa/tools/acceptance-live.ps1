@@ -33,6 +33,14 @@ try {
   $frozenHome = @($frozen.cases | Where-Object { $_.id -eq 'home' })[0]
   if ($conv.prompt -ne $frozenHome.prompt) { throw "the conversation's prompt is not the frozen home prompt: '$($conv.prompt)' vs '$($frozenHome.prompt)'" }
   $sentences = @($conv.turns | ForEach-Object { $_.say })
+  # the frozen script is checked against its recorded hash (owner approval 2026-10-03); a changed script stops the run
+  $hashFile = "$ScriptFile.sha256"
+  if (Test-Path -LiteralPath $hashFile) {
+    $recorded = ((Get-Content -LiteralPath $hashFile -Raw) -split '\s+')[0].ToLower()
+    $actual = (Get-FileHash -LiteralPath $ScriptFile -Algorithm SHA256).Hash.ToLower()
+    if ($recorded -ne $actual) { throw "the conversation script differs from the one the owner approved (hash $actual, recorded $recorded)" }
+    Say "script hash verified: $($actual.Substring(0, 12))..."
+  }
   Say "script: $ScriptFile (status: $($conv.status.Substring(0, [math]::Min(60, $conv.status.Length)))...)"
   Say "prompt: $($conv.prompt)"
   Say "turns : $($sentences -join ' | ')"

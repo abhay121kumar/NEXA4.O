@@ -127,6 +127,11 @@ int main(int argc, char** argv) {
     CompletionReport report;
     auto out = Complete(u, report);
     h.check("the_request_count_becomes_represented_levels", LevelsIn(u.graph) == 2, std::to_string(LevelsIn(u.graph)));
+    h.check("the_generated_levels_carry_the_storeys_plain_names_not_level_numbers", [&] {
+      std::vector<std::string> names; for (const auto& p : u.graph.parts) if (p.role == PartRole::Level) names.push_back(p.name);
+      std::sort(names.begin(), names.end());
+      return names == std::vector<std::string>{"First Floor", "Ground Floor"};
+    }(), [&] { std::string s; for (const auto& p : u.graph.parts) if (p.role == PartRole::Level) s += p.name + "; "; return s; }());
     h.check("storey_envelope_is_now_the_chosen_provider", out.construction.provider_id == "storey-envelope", out.construction.provider_id);
     h.check("the_planner_can_now_require_a_space_layout",
             out.system.requiresCapability("spatial.space-layout/v1"));
@@ -165,6 +170,21 @@ int main(int argc, char** argv) {
         if (r.type == "above" || r.type == "below") return true;
       return false;
     }());
+  }
+
+  // ---- 5b. the model's one floor part and the request's two (2026-10-15, "make two floor house"): the level NEXA adds is
+  //      named as the storey above it and stands in the same system as the model's floor, not under the first system
+  {
+    auto g = RoomsButNoLevels("make two floor house");
+    g.systems.push_back({"floors_system", "Floors", ""});
+    PhysicalPart floors; floors.id = "floors"; floors.name = "Floors"; floors.role = PartRole::Level; floors.count = 1; floors.system = "floors_system";
+    g.parts.push_back(floors);
+    auto u = Validate(g);
+    CompletionReport report; Complete(u, report);
+    const PhysicalPart* added = nullptr; for (const auto& p : u.graph.parts) if (p.role == PartRole::Level && p.id != "floors") added = &p;
+    h.check("a_level_added_beside_the_models_floor_is_named_first_floor_and_stands_with_it",
+            LevelsIn(u.graph) == 2 && added && added->name == "First Floor" && added->system == "floors_system",
+            added ? added->name + " in " + added->system : std::string("none added; levels ") + std::to_string(LevelsIn(u.graph)));
   }
 
   // ---- 6. the same request twice gives the same levels

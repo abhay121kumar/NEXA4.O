@@ -276,12 +276,9 @@ inline std::vector<OpenQuestion> openQuestions(const nexa::knowledge::ValidatedP
     add(q);
   }
 
-  // ---- 3. what one sentence cannot settle: lost information, a build that failed, a kind of thing NEXA cannot build
-  if (understanding.assessment.degraded || outcome.assessment.degraded) {
-    OpenQuestion q; q.id = "degraded"; q.kind = "degraded"; q.settles = "Required information was removed during understanding; this result remains degraded";
-    q.ask = "Part of the model's answer did not hold together, so NEXA left it out. Ask for the " + thingWord(g) + " again to get a new answer.";
-    add(q);
-  }
+  // ---- 3. what one sentence cannot settle: a build that failed, a kind of thing NEXA cannot build. (Lost information
+  //      is no longer a reason to refuse: the rest is built and the admission's notes say what was left out - owner
+  //      ruling 2026-10-03, decision X5.)
   if (!outcome.ok) {
     OpenQuestion q; q.id = "build:plan"; q.kind = "refused_statement"; q.settles = outcome.detail;
     const auto circle = supportCircle(g);

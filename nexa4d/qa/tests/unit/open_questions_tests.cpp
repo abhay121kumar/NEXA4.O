@@ -69,28 +69,44 @@ int main(int argc, char** argv) {
   { UnderstandingResult v = u; const auto [ok, qs] = questionsFor(v, 1);
     h.check("Q1_a_home_nexa_can_build_has_no_question", ok && qs.empty(), Join(qs)); }
 
-  { // the model named no door: NEXA's guess is one question, and its example builds the home
+  // 2026-10-15, the owner's "make two floor house": the model put the windows IN a floor. The question must offer the
+  // answer that settles it (the wall), not the model's own statement, which left the home unbuilt whatever was clicked.
+  { UnderstandingResult v = u; auto& g = v.validated.graph;
+    std::string win; for (const auto& p : g.parts) if (p.role == PartRole::Opening && p.name.find("indow") != std::string::npos) win = p.id;
+    std::string level; for (const auto& p : g.parts) if (p.role == PartRole::Level) { level = p.id; break; }
+    for (auto& r : g.relationships) if (r.from == win && r.type == RelationType::OpensThrough) r.to = level;
+    for (auto& p : g.parts) if (p.id == win) p.parent = level;
+    v.validated = WorldPlanningService::revalidate(v.validated);
+    const auto [ok, qs] = questionsFor(v, 7);
+    const OpenQuestion* q = nullptr; for (const auto& x : qs) if (!x.about.empty() && x.about.front() == win) q = &x;
+    std::string walls; for (const auto& p : g.parts) if (p.role == PartRole::StructuralElement && nexa::planning::vocabulary::namesWalls(p.name)) walls = p.name;
+    const std::string winName = g.part(win) ? g.part(win)->name : std::string();
+    h.check("Q9_an_opening_the_model_put_in_a_floor_is_asked_for_its_wall_and_the_offered_answer_is_the_wall",
+            !ok && q && !walls.empty() && q->example == "the " + winName + " is in the " + walls && q->ask.find("Is it in the " + walls + "?") != std::string::npos && q->answerable_now,
+            Join(qs));
+    every.insert(every.end(), qs.begin(), qs.end()); }
+
+  { // the model named no door: a home is entered through one, so NEXA works it out, counts it and builds; no question
+    // (owner ruling 2026-10-03, decision X4; until then "Should the home have this door?" was asked)
     UnderstandingResult v = u; Remove(v, "door");
     const auto [ok, qs] = questionsFor(v, 2); every.insert(every.end(), qs.begin(), qs.end());
-    const OpenQuestion* door = nullptr; for (const auto& q : qs) if (q.kind == "missing_part" && q.ask.find("no door") != std::string::npos) door = &q;
-    h.check("Q2_a_guessed_door_is_one_plain_question_with_an_example_that_applies", !ok && qs.size() == 1 && door && door->answerable_now
-            && door->ask.find("a guess does not count") != std::string::npos && door->example == "add the door in the Walls" && door->settles.rfind("door (", 0) == 0, Join(qs));
-    if (door) {
-      const Amendment a = amendUnderstanding(v.validated.graph, door->example);
-      v.validated = WorldPlanningService::revalidate(v.validated);
-      const auto [ok2, qs2] = questionsFor(v, 3);
-      h.check("Q2_answering_by_the_example_builds_the_home_and_leaves_no_question", a.applied && ok2 && qs2.empty(), Join(qs2));
-    }
+    const PhysicalPart* door = nullptr; for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && p.name.find("door") != std::string::npos) door = &p;
+    h.check("Q2_a_door_nobody_named_is_worked_out_by_nexa_and_the_home_is_built_with_no_question", ok && qs.empty() && door && door->provenance == Provenance::Derived
+            && door->source.rfind("worked out by NEXA", 0) == 0, Join(qs) + (door ? " | " + door->source : " | no door"));
+    // asking for it makes NEXA's door the person's, still one door
+    const Amendment a = amendUnderstanding(v.validated.graph, "add a door in the walls");
+    v.validated = WorldPlanningService::revalidate(v.validated);
+    int doors = 0; bool theirs = true;
+    for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && p.name.find("door") != std::string::npos) { doors += p.count; theirs = theirs && p.provenance == Provenance::UserStated; }
+    const auto [ok2, qs2] = questionsFor(v, 3);
+    std::string said; for (const auto& e : a.explanation) said += (said.empty() ? "" : " | ") + e;
+    h.check("Q2_asking_for_the_door_makes_nexas_door_yours_and_the_home_stays_built", a.applied && doors == 1 && theirs && ok2 && qs2.empty(), said + " / " + Join(qs2));
   }
-  { // no door and no window: two questions, in the gate's order
+  { // no door and no window: both worked out by NEXA, both counted, the home built with no question
     UnderstandingResult v = u; Remove(v, "door"); Remove(v, "window");
     const auto [ok, qs] = questionsFor(v, 4); every.insert(every.end(), qs.begin(), qs.end());
-    h.check("Q3_two_guesses_are_two_questions_in_the_gates_order", !ok && qs.size() == 2 && qs[0].ask.find("no door") != std::string::npos && qs[1].ask.find("no window") != std::string::npos
-            && qs[0].answerable_now && qs[1].answerable_now, Join(qs));
-    for (const auto& q : qs) amendUnderstanding(v.validated.graph, q.example);
-    v.validated = WorldPlanningService::revalidate(v.validated);
-    const auto [ok2, qs2] = questionsFor(v, 5);
-    h.check("Q3_answering_both_builds_the_home", ok2 && qs2.empty(), Join(qs2));
+    int worked = 0; for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && p.provenance == Provenance::Derived) ++worked;
+    h.check("Q3_a_door_and_a_window_nobody_named_are_both_worked_out_and_the_home_is_built", ok && qs.empty() && worked == 2, Join(qs) + " worked=" + std::to_string(worked));
   }
   { // three floors: which two the staircase joins cannot be worked out, and one floor too many was asked for
     UnderstandingResult v = u;
@@ -119,11 +135,16 @@ int main(int argc, char** argv) {
               Join(qs1) + " / then: " + Join(qs2));
     }
   }
-  { // an answer that lost information cannot be settled by one sentence: said so, with nothing to type
-    UnderstandingResult v = u; Remove(v, "door"); v.validated.markDegraded({}, {"a test removal"});
-    const auto [ok, qs] = questionsFor(v, 7); every.insert(every.end(), qs.begin(), qs.end());
-    const OpenQuestion* lost = nullptr; for (const auto& q : qs) if (q.kind == "degraded") lost = &q;
-    h.check("Q5_a_degraded_answer_is_said_plainly_and_offers_no_sentence", !ok && lost && !lost->answerable_now && lost->example.empty(), Join(qs));
+  { // an answer that lost a piece, with all that remains passing every check: built from what remains, and what was
+    // left out is said as a note of the admission, never as a question (owner ruling 2026-10-03, decision X5; until
+    // then it was refused with "this result remains degraded")
+    UnderstandingResult v = u; v.validated.markDegraded({}, {"a test removal"});
+    CompletionReport r; PlanOutcome o = service.planWithCompletion(v.validated, {}, {}, r, 7);
+    const auto adm = nexa::application::admitConstruction(v.validated, o);
+    const auto qs = nexa::application::openQuestions(v.validated, o, adm); every.insert(every.end(), qs.begin(), qs.end());
+    h.check("Q5_an_answer_that_lost_a_piece_is_built_from_what_remains_and_the_loss_is_said_not_asked", adm.accepted && qs.empty() && adm.notes.size() == 1
+            && adm.notes[0].find("left it out and built the rest: a test removal") != std::string::npos && adm.notes[0].find("Say what is wrong") != std::string::npos,
+            Join(qs) + " | " + (adm.notes.empty() ? std::string("no note") : adm.notes[0]));
   }
   { // the model gives its "Floors" - what the floors are made of - the role of a floor beside the two the request named
     // (live acceptance 2026-10-02, round 2 run 1): NEXA settles it by the name and asks nothing
@@ -146,7 +167,8 @@ int main(int argc, char** argv) {
   }
 
   // ---- invariants over everything asked above
-  h.check("Q6_something_was_asked", every.size() >= 6, std::to_string(every.size()));
+  // four questions remain since a door and a window nobody named are worked out rather than asked (owner, 2026-10-03)
+  h.check("Q6_something_was_asked", every.size() >= 4, std::to_string(every.size()));
   { bool held = true; std::string bad;
     for (const auto& q : every) if (q.answerable_now == q.example.empty()) { held = false; bad += q.id + " "; }
     h.check("Q7_an_example_is_offered_exactly_when_it_was_tried_and_applies", held, bad); }

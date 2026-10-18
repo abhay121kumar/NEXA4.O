@@ -1,0 +1,1 @@
+Construction is incomplete. 1 of 10 parts are connected to nothing: staircase. the request asks for 2 stacked levels and the answer has 3: Floors, Ground Floor, First Floor. The current world has been kept.

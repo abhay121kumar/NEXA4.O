@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-02 22:10. N7 is closed; N8 is next.
+Status as of 2026-10-03 night. N7 is closed; N8 is built out and waits for your run and your ruling.
 
 ---
 
@@ -81,13 +81,14 @@ Machine learning
 - [x] Check that the knowledge pack's suggestions fit a small home (no basement or attic appeared)
 
 QA
-- [you] 1. The test conversation, in your words: a draft is written (`qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json`) — approve or change it
+- [x] 1. The test conversation, in your words: approved by you 2026-10-03 and frozen with its hash
+  (`qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json`, `.sha256` beside it; every run checks it)
 - [x] 2. A test that the question texts use no jargon and that the code names no building part
 - [x] 3. Automatic checks: save and reopen, no unexplained pieces, the world checker on every built home
-- [~] 4. The acceptance: three live conversations, scored, with pictures. Round 1: 2 of 3 fully built. Round 2: 2 of 3.
+- [x] 4. The acceptance: three live conversations, scored, with pictures. Round 1: 2 of 3 fully built. Round 2: 2 of 3.
   Each failure was fixed the same day. Round 3, on the fixed code: 3 of 3 built at every step, 13 of 14 each (only
-  speed fails). It stays [~] until you approve the conversation script.
-- [~] 5. The N7 record: written for you to rule on (`docs/baseline/N7-CONVERSATIONAL-LOOP-RECORD-2026-10-02.md`)
+  speed fails). Your own run of 2 Oct 21:44: built in 8 min 3 s, every correction built again. Script approved 3 Oct.
+- [x] 5. The N7 record: written, and closed by your ruling of 2 Oct 22:10 (`docs/baseline/N7-CONVERSATIONAL-LOOP-RECORD-2026-10-02.md`)
 
 DevOps
 - [x] 1. One command checks everything (native tests, dependencies, Studio tests)
@@ -101,9 +102,11 @@ Decisions waiting for you
 - [x] R5: settled — both backend items done
 - [x] R7: settled — you said yes (2 Oct); "the X is a room" works, and NEXA fixes the floor-named rooms itself
 - [x] R6: settled — NEXA corrects the floor order from the names; your own stated order is never overridden
-- [you] X4: may NEXA count a door or window it supplies, or must it ask you, as now?
-- [you] X5: when the model's answer lost one piece and the rest passes every check, keep refusing and ask again (your
-  2026-09-10 ruling; your 11:11 run waited 8 minutes for that), or build what remains and say what was left out?
+- [x] X4: settled — you said yes (3 Oct): a door and windows nobody named are worked out by NEXA, counted and built,
+  and NEXA says "NEXA added a door, which nobody named. Say otherwise and NEXA changes it."
+- [x] X5: settled — you said yes (3 Oct): when the model's answer lost one piece and the rest passes every check, NEXA
+  builds what remains and says what was left out, instead of refusing and asking the model again (8 minutes in your
+  11:11 run)
 - [x] N7 accepted and closed by you, 2026-10-02 22:10 (your live run of 21:44); the AI agent's mistakes and the rules
   for N8 are in `N7-AI-AGENT-MISTAKES-AND-RULES-FOR-N8.md`
 
@@ -115,10 +118,27 @@ Cooldown 1 — 16 to 20 Nov — [you] decide what Cycle 2 builds
 
 **Done when:** "make the first floor 50 cm taller" moves the walls, roof, stairs and upper windows, nothing else, and undo brings it back.
 
-- [ ] A change aims at the named part, and everything depending on it is rebuilt
-- [ ] NEXA shows what will change before applying it
-- [ ] Undo and redo
-- [ ] Understand more ways of saying a change (rules first, the model only as a fallback)
+Started 2026-10-03 (early). The engineering plan with its six steps and tests: `N8-ENGINEERING-PLAN-2026-10-03.md`.
+
+- [x] 1. A change reaches the home as a difference between the old plan and the new: unchanged pieces stay the same
+  pieces; only what changed is changed (3 Oct: the kill test was red first, then green on the built world; the CLI
+  prints "This changes 18 pieces ...; 74 pieces stay as they are")
+- [x] 2. A change aims at the named part: the first floor taller moves only what stands on it; the Studio keeps the
+  selection, the camera and "Only this" by itself; "make the ground floor bigger" grows the ground floor only and says
+  the first floor stays (where it reaches past, the first floor's slab covers it as a terrace); a room's card shows the
+  room's size; a size NEXA would not build ("50 metres taller") is refused in words
+- [x] 3. Take back and put back: the previous home comes back exactly (the same content hash), in the Studio (sentence
+  and button) and the CLI; "There is nothing to take back." when nothing is
+- [x] 4. NEXA says what a change did: "This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces)
+  and the Roof (1 piece). Nothing else."; "what would change if ..." answers without changing, the sentence offered as
+  one click
+- [x] 5. A window placed on the floor and side you say (your own "add 2 window in first floor in back side of home");
+  sentences the rules do not know are asked of the local model in a closed form, checked by the rules and offered as
+  one click, never applied by themselves
+- [x] 6. The acceptance: the frozen modification script through the CLI (48 of 48 on six answers) and in the real app
+  (10 of 10 at both sizes); the N8 record for your ruling (`docs/baseline/N8-CHANGE-THE-HOME-BY-TALKING-RECORD-2026-10-03.md`);
+  the leftovers closed (refused sketches logged as information, "Only this" kept, the gable's lower corners closed)
+- [you] Your own run and your ruling on N8
 
 ## N9 — the home through time — Cycle 2
 

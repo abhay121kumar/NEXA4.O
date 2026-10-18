@@ -23,6 +23,13 @@ if (-not (Test-Path -LiteralPath $Nexa)) { "nexa.exe not found at $Nexa - build 
 $conv = Get-Content -LiteralPath $ScriptFile -Raw -Encoding UTF8 | ConvertFrom-Json
 $turns = @($conv.turns | ForEach-Object { $_.say })
 $status = $conv.status
+# the frozen script is checked against its recorded hash on every run (owner approval 2026-10-03): a changed script says so
+$hashFile = "$ScriptFile.sha256"
+if (Test-Path -LiteralPath $hashFile) {
+  $recorded = ((Get-Content -LiteralPath $hashFile -Raw) -split '\s+')[0].ToLower()
+  $actual = (Get-FileHash -LiteralPath $ScriptFile -Algorithm SHA256).Hash.ToLower()
+  $status += if ($recorded -eq $actual) { " [hash verified: $($actual.Substring(0, 12))...]" } else { " [HASH MISMATCH: the script differs from the approved one]" }
+}
 $rows = @()
 
 function Run([string]$Label, [string[]]$Arguments) {

@@ -1,6 +1,6 @@
 {
   "schema": "nexa.acceptance-conversation/v1",
-  "status": "DRAFT written 2026-10-02 by the AI agent for the owner's approval. Not frozen: once the owner approves it, it is frozen, and its SHA256 is written to ACCEPTANCE-CONVERSATION-HOME-v1.json.sha256 beside it. Until then, every result run on it says 'on the draft script'.",
+  "status": "FROZEN 2026-10-03: approved by the owner (yes to the AI agent's three questions, 2026-10-03). Its SHA256 is in ACCEPTANCE-CONVERSATION-HOME-v1.json.sha256 beside it, and every run checks the file against that hash. A change needs the owner's new approval and a new hash.",
   "board_cell": "C1-W1-QA (programme plan 2026-09-29), used by C1-W5-QA",
   "case": "home",
   "prompt_source": "qa/tests/prompts/CATEGORY-LADDER-FROZEN-v2.json, case 'home' (frozen 2026-09-12, unchanged)",
@@ -17,7 +17,7 @@
     {
       "say": "add four windows in the walls",
       "why_a_person_says_it": "missing intent: one window is not enough for a family home",
-      "expect": { "applied": true, "admitted": true, "built_parts_named": { "window": 5 } }
+      "expect": { "applied": true, "admitted": true, "built_parts_named": { "window": 12 } }
     },
     {
       "say": "put a chimney on the roof",

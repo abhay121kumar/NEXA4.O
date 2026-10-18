@@ -1,0 +1,80 @@
+﻿[
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "the conversation ran",
+        "Pass":  false,
+        "Detail":  "no record (the process failed or timed out)"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "the conversation ran",
+        "Pass":  false,
+        "Detail":  "no record (the process failed or timed out)"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "the conversation ran",
+        "Pass":  false,
+        "Detail":  "no record (the process failed or timed out)"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "the conversation ran",
+        "Pass":  false,
+        "Detail":  "no record (the process failed or timed out)"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "95 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; The First Floor is now 3.5 m tall (it was 3 m). This changes 19 pieces (First Floor, south wall, First Floor, segment 1 of the south wall, head 1 of the south wall, segment 2 of the south wall and 14 more); 76 pieces stay as they are. | the impact words (\u0027names the first-floor walls and the roof, and ends: Nothing else.\u0027) are step 4, not judged yet"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Taken back: \"Make the first floor 50 cm taller.\". The home is as it was. | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Put back: \"Make the first floor 50 cm taller.\". | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; The Ground Floor is now 3.5 m tall (it was 3 m). This changes 31 pieces (Ground Floor, First Floor, south wall, Ground Floor, segment 1 of the south wall, head 1 of the south wall and 26 more); 64 pieces stay as they are."
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; The Ground Floor is now 9.6 m long and 7.2 m wide (it was 8 m long and 6 m wide). The First Floor stays 8 m long and 6 m wide, as NEXA built it. Its height stays 3.5 m. To change it, say: make the Ground Floor taller. This changes 29 pieces (Foundation, Structural Frame (Ground Floor), kitchen, south wall, Ground Floor, segment 1 of the south wall and 24 more); 66 pieces stay as they are."
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall."
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; There is nothing to take back."
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "the conversation ran",
+        "Pass":  false,
+        "Detail":  "no record (the process failed or timed out)"
+    }
+]

@@ -201,14 +201,28 @@ int main(int argc, char** argv) {
   { PhysicalGraph g = g0; const Amendment a = amendUnderstanding(g, "make the roof flat");
     h.check("N6_a_shape_sentence_is_still_read_as_a_shape", a.applied && a.measure == "shape" && a.relation.empty(), a.problem); }
 
-  // detection control: what is only CUSTOM still cannot buy a pass. Without the window the pack gave, the window NEXA
-  // supplies for daylight is its assumption, and admission refuses.
+  // detection control: what is only CUSTOM still cannot buy a pass. Without the walls the pack gave, the wall NEXA
+  // supplies to enclose the home is its assumption (an enclosure is not entailed by the request the way a door or a
+  // window is - owner ruling 2026-10-03, decision X4), and admission refuses.
+  { UnderstandingResult v = u;
+    auto& parts = v.validated.graph.parts; parts.erase(std::remove_if(parts.begin(), parts.end(), [](const PhysicalPart& p) { return p.id == "walls_2"; }), parts.end());
+    auto& rels = v.validated.graph.relationships; rels.erase(std::remove_if(rels.begin(), rels.end(), [](const PhysicalRelation& r) { return r.from == "walls_2" || r.to == "walls_2"; }), rels.end());
+    v.validated = WorldPlanningService::revalidate(v.validated);
+    CompletionReport r; PlanOutcome o = service.planWithCompletion(v.validated, {}, {}, r, 3);
+    h.control("C1_an_assumed_wall_does_not_let_the_home_pass", !nexa::application::admitConstruction(v.validated, o).accepted); }
+  // the opposite for a window (decision X4): a home's walls need openings for light, so the window NEXA works out for a
+  // home whose answer named none counts, and the home is built - and the convention still puts one on each side of each floor
   { UnderstandingResult v = u;
     auto& parts = v.validated.graph.parts; parts.erase(std::remove_if(parts.begin(), parts.end(), [](const PhysicalPart& p) { return p.id == "window"; }), parts.end());
     auto& rels = v.validated.graph.relationships; rels.erase(std::remove_if(rels.begin(), rels.end(), [](const PhysicalRelation& r) { return r.from == "window" || r.to == "window"; }), rels.end());
     v.validated = WorldPlanningService::revalidate(v.validated);
     CompletionReport r; PlanOutcome o = service.planWithCompletion(v.validated, {}, {}, r, 3);
-    h.control("C1_an_assumed_window_does_not_let_the_home_pass", !nexa::application::admitConstruction(v.validated, o).accepted); }
+    const auto adm = nexa::application::admitConstruction(v.validated, o);
+    const PhysicalPart* win = nullptr; for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && p.name.find("window") != std::string::npos) win = &p;
+    std::string why; const nexa::world::World w = adm.accepted ? BuildWorld(o.plan, why) : nexa::world::World{"none"};
+    int built = 0; for (const auto& [id, e] : w.entities()) if (e.category == "understood.part" && (e.name == "window" || e.name.rfind("window ", 0) == 0)) ++built;
+    h.check("X4_a_window_nobody_named_is_worked_out_by_nexa_counted_and_built_eight_times", adm.accepted && win && win->provenance == Provenance::Derived && win->count == 8 && built == 8,
+            adm.message() + " count=" + (win ? std::to_string(win->count) : "none") + " built=" + std::to_string(built)); }
 
   // ---- floor order (2026-10-02, root cause): the model's statement that contradicts the request's own floor names is
   //      removed and said plainly; the person's own statement is never overridden
@@ -289,6 +303,20 @@ int main(int argc, char** argv) {
             && carried && carried->provenance == Provenance::UserStated, Join(a.explanation));
     h.check("P4_and_it_is_built_standing_on_the_roof", b.admitted && !std::isnan(chimneyBottom) && !std::isnan(firstZ) && chimneyBottom > firstZ + 2.5,
             b.reasons + " chimney bottom " + std::to_string(chimneyBottom) + ", first floor slab " + std::to_string(firstZ)); }
+  // 2026-10-17, the owner's "add chiminey in roof": a misspelt new part is not added as an unknown block on the ground
+  // floor; the word NEXA knows is offered, and said that way the chimney stands on the roof it was put in
+  { UnderstandingResult v = asBuilt(); Amendment a;
+    const Built b = amendAndBuild(v, "add chiminey in roof", 15, a);
+    h.check("P4b_a_misspelt_new_part_is_not_added_and_the_word_nexa_knows_is_offered",
+            !a.applied && a.understood && a.reply_is_final && Has({a.problem}, "Did you mean a chimney") && a.suggestion == "add chimney in roof" && v.validated.graph.part("chiminey") == nullptr,
+            a.problem + " | " + a.suggestion);
+    Amendment c; const Built bc = amendAndBuild(v, a.suggestion, 16, c);
+    double bottom = std::numeric_limits<double>::quiet_NaN();
+    for (const auto& [id, e] : bc.w.entities()) if (e.name == "chimney") { const auto bb = nexa::world::ownBounds(bc.w, id); if (!bb.empty()) bottom = bb.min.z; }
+    const double firstZ = SlabBottom(bc.w, "First Floor");
+    h.check("P4b_and_the_offered_sentence_builds_the_chimney_on_the_roof_it_was_put_in",
+            c.applied && bc.admitted && !std::isnan(bottom) && !std::isnan(firstZ) && bottom > firstZ + 2.5,
+            Join(c.explanation) + " / " + bc.reasons + " chimney bottom " + std::to_string(bottom) + ", first floor slab " + std::to_string(firstZ)); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add another staircase", 14, a);
     const PhysicalPart* st = v.validated.graph.part("staircase");
@@ -300,18 +328,21 @@ int main(int argc, char** argv) {
     const PhysicalRelation* r = Find(v.validated.graph, RelationType::OpensThrough, "door", "walls_2");
     h.check("P6_the_door_is_in_the_walls_is_recorded_as_the_persons_and_said_plainly", a.applied && a.relation == "opens_through" && r && r->provenance == Provenance::UserStated
             && Count(v.validated.graph, RelationType::OpensThrough, "door", "walls_2") == 1 && Has(a.explanation, "NEXA had worked this out too"), Join(a.explanation)); }
-  { // the model named no door: NEXA assumes one and will not count it; the person asking for a door makes that one theirs
+  { // the model named no door: a home is entered through one, so NEXA works it out, counts it and builds (owner ruling
+    // 2026-10-03, decision X4; until then it was NEXA's assumption, did not count, and the home was refused); the
+    // person asking for a door makes that one theirs, still one door
     UnderstandingResult v = u;
     auto& parts = v.validated.graph.parts; parts.erase(std::remove_if(parts.begin(), parts.end(), [](const PhysicalPart& p) { return p.id == "door"; }), parts.end());
     auto& rels = v.validated.graph.relationships; rels.erase(std::remove_if(rels.begin(), rels.end(), [](const PhysicalRelation& r) { return r.from == "door" || r.to == "door"; }), rels.end());
     v.validated = WorldPlanningService::revalidate(v.validated);
     const Built first = planBuild(v, 20);
-    bool assumedDoor = false; for (const auto& p : v.validated.graph.parts) if (p.provenance == Provenance::ProviderDefault && p.role == PartRole::Opening) assumedDoor = true;
-    h.check("P7_without_a_door_nexa_assumes_one_and_does_not_count_it", !first.admitted && assumedDoor, first.reasons);
+    const PhysicalPart* worked = nullptr; for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && p.provenance == Provenance::Derived && nexa::planning::vocabulary::hasWord(p.name, {"door"})) worked = &p;
+    h.check("P7_without_a_door_nexa_works_one_out_counts_it_and_the_home_is_built_with_one_door", first.admitted && worked && worked->source.rfind("worked out by NEXA", 0) == 0 && partsNamed(first.w, "door") == 1,
+            first.reasons + (worked ? " | " + worked->source : " | no worked-out door"));
     Amendment a; const Built b = amendAndBuild(v, "add a door in the walls", 21, a);
     int doors = 0; bool theirs = true;
     for (const auto& p : v.validated.graph.parts) if (p.role == PartRole::Opening && nexa::planning::vocabulary::hasWord(p.name, {"door"})) { doors += p.count; theirs = theirs && p.provenance == Provenance::UserStated; }
-    h.check("P7_asking_for_a_door_makes_the_assumed_one_yours_and_the_home_is_built_with_one_door", a.applied && doors == 1 && theirs && b.admitted && partsNamed(b.w, "door") == 1,
+    h.check("P7_asking_for_a_door_makes_nexas_door_yours_and_the_home_is_built_with_one_door", a.applied && doors == 1 && theirs && b.admitted && partsNamed(b.w, "door") == 1,
             Join(a.explanation) + " / " + b.reasons + " doors=" + std::to_string(doors)); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add a kitchen on the ground floor", 15, a);
@@ -379,8 +410,11 @@ int main(int argc, char** argv) {
     bool inWalls = false, inFloor = false;
     for (const auto& r : v.validated.graph.relationships) if (r.type == RelationType::OpensThrough && r.from.rfind("window", 0) == 0) { if (r.to == "walls_2") inWalls = true; if (r.to == "first_floor") inFloor = true; }
     h.check("W3_a_window_asked_for_on_a_floor_is_in_the_wall_said_so_and_the_home_is_built", a.applied && win && win->count == 10 && inWalls && !inFloor && b.admitted && b.why.empty()
-            && partsNamed(b.w, "window") == 10 && Has(a.explanation, "Added 2 windows in the Walls") && Has(a.explanation, "cannot yet place them exactly 'in back side of home' or choose the floor")
-            && Has(a.explanation, "they go where there is space in the Walls"), Join(a.explanation) + " / " + b.reasons + " count=" + std::to_string(win ? win->count : -1)); }
+            // N8 step 5 (2026-10-03): the floor and the side are honoured now, and said; until then NEXA said it "cannot yet
+            // place them exactly 'in back side of home' or choose the floor" and put them where there was space
+            && partsNamed(b.w, "window") == 10 && Has(a.explanation, "Added 2 windows in the Walls") && Has(a.explanation, "They go on the First Floor, at the back.")
+            && win->placed.size() == 1 && win->placed[0].count == 2 && win->placed[0].level == "first_floor" && win->placed[0].side == "back",
+            Join(a.explanation) + " / " + b.reasons + " count=" + std::to_string(win ? win->count : -1)); }
   // asked, never guessed, and nothing changes: the one question each, in plain words (owner ruling 2026-10-02)
   auto asks = [&](const std::string& sentence, const std::string& needle, const std::string& label) {
     UnderstandingResult v = asBuilt(); const std::string before = toJson(v.validated.graph).dump();
@@ -483,9 +517,12 @@ int main(int argc, char** argv) {
     const Amendment a = amendUnderstanding(v.validated.graph, "make the walls taller", &built);
     h.check("N7B5_the_walls_are_as_tall_as_the_floors_so_the_reply_offers_the_floor_instead", !a.applied && a.reply_is_final && a.problem.find("comes from the floors") != std::string::npos
             && a.suggestion == "make the Ground Floor taller" && toJson(v.validated.graph).dump() == before, a.problem + " | " + a.suggestion);
+    // N8 step 2 (2026-10-03): a storey may now have a plan size of its own, so the ground floor no longer decides the
+    // roof. The roof covers the top storey's plan; while no storey has one of its own, that plan is the walls' - the
+    // whole floor plan - and the reply points there (one storey made bigger alone would reach past the walls below it)
     const Amendment r = amendUnderstanding(v.validated.graph, "make the roof bigger", &built);
     h.check("N7B6_the_roof_covers_the_floor_plan_so_the_reply_says_which_part_to_change", !r.applied && r.problem.find("comes from the floor plan") != std::string::npos
-            && r.suggestion == "make the Ground Floor bigger" && toJson(v.validated.graph).dump() == before, r.problem + " | " + r.suggestion); }
+            && r.suggestion == "make the Walls bigger" && toJson(v.validated.graph).dump() == before, r.problem + " | " + r.suggestion); }
   { UnderstandingResult v = asBuilt(); Amendment a; const Built b = amendAndBuild(v, "make the foundation 0.5 m tall", 80, a);
     const double z = plannedBox(b.o.plan, "foundation_2", "z");
     h.check("N7B7_a_foundation_said_to_be_half_a_metre_tall_is_built_half_a_metre_tall", a.applied && b.admitted && std::fabs(z - 0.5) < 1e-6, Join(a.explanation) + " z=" + std::to_string(z)); }
@@ -537,7 +574,7 @@ int main(int argc, char** argv) {
   //      own frame, so the check holds whatever the angle and whichever way the slopes are turned.
   { UnderstandingResult v = asBuilt(); const Built b = planBuild(v, 84);
     // a piece as a box in its own frame: where it is, the way into its frame, its size; slopes and gable pieces alike
-    struct Piece { nexa::foundation::Transform at, to; double x = 0, y = 0, z = 0; nexa::foundation::Aabb box; bool slat = false; };
+    struct Piece { nexa::foundation::Transform at, to; double x = 0, y = 0, z = 0; nexa::foundation::Aabb box; bool slat = false; bool corner = false; };
     auto num = [](const nexa::world::Component* g, const char* key) { double x = 0.0; const auto* p = g ? g->props.find(key) : nullptr; return p && nexa::foundation::propertyNumber(*p, x) ? x : 0.0; };
     auto pieceOf = [&](nexa::foundation::Id id) { const auto* g = nexa::world::geometryOf(b.w, id); const auto t = nexa::world::worldTransform(b.w, id);
                                                   return Piece{t, t.inverse(), num(g, "x"), num(g, "y"), num(g, "z"), nexa::world::ownBounds(b.w, id)}; };
@@ -547,6 +584,7 @@ int main(int argc, char** argv) {
       const bool s = e.name.rfind("south gable", 0) == 0, n = e.name.rfind("north gable", 0) == 0;
       if (!s && !n) continue;
       gable.push_back(pieceOf(id));
+      gable.back().corner = e.name.find("corner") != std::string::npos;
       if (e.name.find("step") == std::string::npos) continue;
       gable.back().slat = true; slats.push_back(gable.back().box); (s ? south : north)++; (s ? southY : northY) = gable.back().box.centre().y;
     }
@@ -584,7 +622,28 @@ int main(int argc, char** argv) {
     }
     h.check("N7G3_and_it_is_closed_right_up_under_the_slopes_so_no_teeth_show_along_the_roofs_edge", tried > 200 && open.empty(), std::to_string(tried) + " points; " + open);
     // detection control: the same points, with the slats alone, find the steps open (the comb in the pictures)
-    h.control("C4_without_the_boards_under_the_slopes_the_steps_are_found_open", openWithSlatsAlone > 0, std::to_string(openWithSlatsAlone) + " of " + std::to_string(tried)); }
+    h.control("C4_without_the_boards_under_the_slopes_the_steps_are_found_open", openWithSlatsAlone > 0, std::to_string(openWithSlatsAlone) + " of " + std::to_string(tried));
+    // ... and the lower corners (carried from the owner's run of 21:44, N8): just under each slope, from the lowest step's
+    // end out to the wall line, above the walls' top - every point inside a piece of the gable
+    double wallLine = 0.0, wallTop = -1e9;
+    // the east wall's own pieces (a run with openings is a container with no box of its own): they stand on the wall line
+    for (const auto& [id, e] : b.w.entities())
+      if (e.name.find("of the east wall") != std::string::npos || e.name.rfind("east wall", 0) == 0) {
+        const auto bx = pieceOf(id).box; if (bx.empty()) continue;
+        wallLine = std::max(wallLine, std::fabs(bx.centre().x - middle)); wallTop = std::max(wallTop, bx.max.z);
+      }
+    int cornerTried = 0, cornerOpenWithoutCorners = 0; std::string cornerOpen;
+    for (const double gy : {southY, northY}) for (const auto& s : slopes) for (int i = 0; i < 400; ++i) for (const double depth : {0.02, 0.04}) {
+      const nexa::foundation::Vec3 p = s.at.apply({-s.x / 2.0 + s.x * i / 400.0, gy - s.at.position.y, -s.z / 2.0 - depth});
+      const double off = std::fabs(p.x - middle);
+      if (off < widest / 2.0 - 0.05 || off > wallLine - 0.02 || p.z < wallTop + 0.01) continue;
+      ++cornerTried;
+      if (!std::any_of(gable.begin(), gable.end(), [&](const Piece& k) { return !k.corner && holds(k, p); })) ++cornerOpenWithoutCorners;
+      if (!std::any_of(gable.begin(), gable.end(), [&](const Piece& k) { return holds(k, p); }) && cornerOpen.size() < 600)
+        cornerOpen += "open at x " + std::to_string(p.x) + ", z " + std::to_string(p.z) + " | ";
+    }
+    h.check("N7G4_the_lower_corners_under_the_eaves_are_closed_too", cornerTried > 8 && cornerOpen.empty(), std::to_string(cornerTried) + " points; " + cornerOpen);
+    h.control("C5_without_the_corner_pieces_the_lower_corners_are_found_open", cornerOpenWithoutCorners > 0, std::to_string(cornerOpenWithoutCorners) + " of " + std::to_string(cornerTried)); }
 
   // ---- save and reopen (board cells C1-W4-BE, C1-W4-QA): the amended home saved and reopened is the same understanding,
   //      it builds the same world, and every entity in that world says where it came from (zero unexplained entities)

@@ -23,9 +23,13 @@
 #include <vector>
 
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/application/closed_reading.hpp"
+#include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/what_would_change.hpp"
 #include "nexa/application/construction_admission.hpp"
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/application/open_questions.hpp"
+#include "nexa/application/revision_history.hpp"
 #include "nexa/foundation/log_paths.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/adapters/bot_ontology.hpp"
@@ -36,6 +40,7 @@
 #include "nexa/behaviour/evaluate.hpp"
 #include "nexa/behaviour/states.hpp"
 #include "nexa/application/planning_service.hpp"
+#include "nexa/creation/change_impact.hpp"
 #include "nexa/creation/mechanism/mechanism_planner.hpp"
 #include "nexa/creation/standard_providers.hpp"
 #include "nexa/creation/synthesis.hpp"
@@ -59,10 +64,17 @@ using nexa::world::World;
 
 namespace {
 
-struct LogSink final : nexa::creation::IWorldSink {
+struct LogSink final : nexa::revision::IRevisionWorld {
   World world{"nexa"};
   nexa::transactions::TransactionLog log;
   nexa::foundation::Result<nexa::transactions::AppliedChange> submit(const nexa::transactions::WorldChangeSet& cs) override { return log.apply(world, cs); }
+  // N8: a change applied as a difference reads what stands, to tell a component to change from one to add
+  const World* view() const override { return &world; }
+  // N8 step 3: a whole change undone or redone as one through the world's own log (the contract the Studio's kernel also meets)
+  bool undoGroup(const std::vector<std::uint64_t>& numbers) override { return log.undoGroup(world, numbers).has_value(); }
+  bool redoGroup(const std::vector<std::uint64_t>& numbers) override { return log.redoGroup(world, numbers).has_value(); }
+  bool canRedoGroup(const std::vector<std::uint64_t>& numbers) const override { return log.nextToRedo(numbers); }
+  std::uint64_t newestTransaction() const override { return log.newest(); }
 };
 
 // Every line the person sees is also written to the debug log with the call site that produced it (owner rule
@@ -504,6 +516,7 @@ int buildLoaded(nexa::application::UnderstandingResult& u, const std::string& un
     say_line("mechanism plan: " + std::to_string(mechanism.links.size()) + " links, " + std::to_string(mechanism.joints.size()) + " joints, " + std::to_string(mechanism.drivers.size()) + " drivers -> " + outPath + ".mechanism.json (no capability builds it yet)");
   }
   if (!admission.accepted) { say_line(admission.message()); return 1; }
+  for (const auto& n : admission.notes) say_line(n);   // built, with something the person must hear (what was left out)
   const auto& plan = outcome.plan;
   LogSink sink;
   nexa::creation::UserEdits none;
@@ -539,17 +552,32 @@ int cmdBuild(const std::string& understandingPath, const std::string& outPath) {
 // How the loaded understanding builds today, read from its plan: the sizes a relative change starts from when the
 // understanding holds none, and what an answer about a part's size says (2026-10-02, the Studio does the same with the
 // plan it built). Planned on a copy, with the same knowledge the build uses, so nothing loaded changes here.
-nexa::application::BuiltSizes builtSizesFor(const nexa::application::UnderstandingResult& loaded) {
+/** The plan NEXA builds from `u`, completing `u` itself as the Studio does: what completion and NEXA's own reasoning
+ *  add (the staircase it works out and joins to the floors) stays in `u`, so the understanding a plan is judged against
+ *  is the one it was made from. */
+/** How this process plans an understanding: knowledge looked up by the request's anchor, then planned with completion.
+ *  Handed to the shared change path (nexa::revision) as a function, so the CLI plans exactly as it always did. */
+nexa::revision::Planner plannerFor(const nexa::application::UnderstandingResult& u) {
+  const std::string head = u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head;
+  return [head](nexa::knowledge::ValidatedPhysicalGraph& v, int revision) {
+    std::vector<nexa::knowledge::KnowledgeClaim> candidates;
+    { const nexa::knowledge::PackChoice packChoice = knowledgePack();
+      if (!packChoice.path.empty()) {
+        nexa::knowledge::KnowledgePackSource src(packChoice.path);
+        candidates = src.lookup(head, v.graph.source_prompt);
+      } }
+    nexa::application::CompletionReport completion;
+    return compose().planning.planWithCompletion(v, candidates, nexa::planning::vocabulary::wordsOf(v.graph.source_prompt.empty() ? v.graph.requested_subject : v.graph.source_prompt), completion, revision);
+  };
+}
+nexa::application::PlanOutcome planCompleting(nexa::application::UnderstandingResult& u, int revision = 1) { return plannerFor(u)(u.validated, revision); }
+/** The plan NEXA would build from this understanding now, on a copy: nothing loaded changes. */
+nexa::application::PlanOutcome planFor(const nexa::application::UnderstandingResult& loaded, int revision = 1) {
   nexa::application::UnderstandingResult u = loaded;
-  std::vector<nexa::knowledge::KnowledgeClaim> candidates;
-  { const nexa::knowledge::PackChoice packChoice = knowledgePack();
-    if (!packChoice.path.empty()) {
-      nexa::knowledge::KnowledgePackSource src(packChoice.path);
-      candidates = src.lookup(u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head, u.validated.graph.source_prompt);
-    } }
-  nexa::application::CompletionReport completion;
-  const nexa::application::PlanOutcome outcome =
-      compose().planning.planWithCompletion(u.validated, candidates, nexa::planning::vocabulary::wordsOf(u.validated.graph.source_prompt.empty() ? u.validated.graph.requested_subject : u.validated.graph.source_prompt), completion);
+  return planCompleting(u, revision);
+}
+nexa::application::BuiltSizes builtSizesFor(const nexa::application::UnderstandingResult& loaded) {
+  const nexa::application::PlanOutcome outcome = planFor(loaded);
   return outcome.ok ? nexa::application::builtSizesOf(outcome.plan) : nexa::application::BuiltSizes{};
 }
 
@@ -557,7 +585,8 @@ int cmdAmend(const std::string& understandingPath, const std::string& sentence, 
   nexa::application::NexaApplication app(nullptr);
   nexa::application::UnderstandingResult u;
   if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
-  const nexa::application::BuiltSizes built = builtSizesFor(u);
+  const nexa::application::PlanOutcome planBefore = planFor(u);
+  const nexa::application::BuiltSizes built = planBefore.ok ? nexa::application::builtSizesOf(planBefore.plan) : nexa::application::BuiltSizes{};
   const auto a = nexa::application::amendUnderstanding(u.validated.graph, sentence, &built);
   // a question or a part's name is answered, and nothing changes (exit 3: answered, not applied, not refused)
   if (!a.answer.empty()) { say_line(a.answer); return 3; }
@@ -574,11 +603,112 @@ int cmdAmend(const std::string& understandingPath, const std::string& sentence, 
     if (before.assessment.degraded) u.validated.markDegraded(before.original_diagnostics, before.removed_information);
   }
   u.narrative.push_back("amended: " + sentence);
+  // N8 step 1: the difference the sentence makes to what is built, before anything is built
+  if (planBefore.ok) {
+    const nexa::application::PlanOutcome planAfter = planFor(u, 2);
+    if (planAfter.ok) say_line(nexa::creation::impactOf(nexa::creation::diffPlans(planBefore.plan, planAfter.plan), planBefore.plan, planAfter.plan).words());
+  }
   for (const auto& d : u.validated.diagnostics) say_line("  " + d.code + " [" + nexa::knowledge::name(d.dimension) + "]: " + d.detail);
   if (!nexa::application::NexaApplication::save(u, outPath)) { say_line("Could not save to " + outPath); return 1; }
   say_line("Saved the amended understanding: " + outPath);
   if (worldPath.empty()) return 0;
   return buildLoaded(u, outPath, worldPath);
+}
+
+// N8 step 3: a whole conversation on ONE standing home, in one process, the way the Studio holds it: the home is built
+// once, every sentence that changes it reaches it as the difference between plans, and "take that back" / "put that
+// back" undo or redo that change's transactions as one through the world's own log - so the world after taking a change
+// back has the content hash it had before it, ids included. Each turn prints one line and the whole record is written
+// to <out-dir>/converse.json (what was said, applied or not, the reply, the world's hash and size, the diff's counts).
+int cmdConverse(const std::string& understandingPath, const std::string& outDir, const std::vector<std::string>& sentences) {
+  using nexa::application::UnderstandingResult;
+  nexa::application::NexaApplication app(nullptr);
+  UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  std::error_code ec; std::filesystem::create_directories(outDir, ec);
+  int revision = 1;
+  nexa::application::PlanOutcome first = planCompleting(u, revision);
+  nexa::application::NexaApplication::recordSelection(u, first);
+  const auto admitted = nexa::application::admitConstruction(u.validated, first);
+  if (!first.ok || !admitted.accepted) { say_line(first.ok ? admitted.message() : "No plan: " + first.detail); return 1; }
+  LogSink sink; nexa::creation::UserEdits none; nexa::creation::SynthesisState state;
+  { nexa::creation::Synthesiser synth(first.plan, sink, none);
+    for (const auto& o : synth.runAll(state)) if (!o.ok) { say_line("Building stopped at the " + std::string(nexa::creation::stageName(o.stage)) + " step: " + o.detail); return 1; } }
+  nexa::application::RevisionHistory<nexa::creation::SynthesisState> revisions;
+  revisions.start({"", u, first.plan, state, {}, sink.log.newest()});
+  // N8 step 5: the local model, for words the rules do not read - started only when such a sentence comes
+  const nexa::models::LlamaCppConfig modelConfig = nexa::models::LlamaCppConfig::resolve(g_exe_dir);
+  std::unique_ptr<nexa::models::LlamaCppProcess> modelRuntime;
+  std::shared_ptr<nexa::models::LlamaCppClient> modelClient;
+  Json record = Json::array();
+  auto line = [&](std::size_t turn, const std::string& said, bool applied, const std::string& reply, const nexa::creation::PlanDiff* d) {
+    const std::uint64_t hash = sink.world.contentHash();
+    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", reply}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}};
+    if (d) r["diff"] = Json{{"changed", d->changed.size()}, {"added", d->added.size()}, {"removed", d->removed.size()}, {"unchanged", d->unchanged.size()}};
+    record.push_back(r);
+    say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + reply);
+  };
+  line(0, "(built)", true, "Built " + std::to_string(sink.world.entities().size()) + " pieces.", nullptr);
+  for (std::size_t i = 0; i < sentences.size(); ++i) {
+    const std::string& s = sentences[i];
+    // "what would change if ...": answered from a copy; nothing changes (step 4; the same function as the Studio)
+    if (const std::string asked = nexa::intent::hypotheticalChange(s); !asked.empty()) {
+      const auto& now = revisions.current();
+      const nexa::revision::WhatWouldChange w = nexa::revision::whatWouldChange(asked, now.understanding, now.plan, nexa::application::builtSizesOf(now.plan), revision + 1, plannerFor(now.understanding));
+      line(i + 1, s, false, w.reply, w.wouldApply() ? &w.diff : nullptr);
+      continue;
+    }
+    const nexa::intent::ModificationIntent intent = nexa::intent::ModificationInterpreter::read(s);
+    if (intent.understood && (intent.verb == "undo" || intent.verb == "redo")) {
+      // the same function as the Studio's Take back / Put back: the world moves through its own log, all or none
+      const bool back = intent.verb == "undo";
+      const nexa::application::RevisionMove moved = back ? nexa::application::undoRevision(revisions, sink) : nexa::application::redoRevision(revisions, sink);
+      if (moved.moved()) { u = revisions.current().understanding; line(i + 1, s, true, back ? nexa::application::takenBackWords(moved.sentence) : nexa::application::putBackWords(moved.sentence), nullptr); continue; }
+      if (moved.result != nexa::application::RevisionMove::Result::NothingToMove) { line(i + 1, s, false, "NEXA could not take that back: something newer was changed after it.", nullptr); continue; }
+      line(i + 1, s, false, back ? "There is nothing to take back." : "There is nothing to put back.", nullptr);
+      continue;
+    }
+    const auto& now = revisions.current();
+    const nexa::application::BuiltSizes built = nexa::application::builtSizesOf(now.plan);
+    UnderstandingResult trial = now.understanding;
+    const auto a = nexa::application::amendUnderstanding(trial.validated.graph, s, &built);
+    if (!a.answer.empty()) { line(i + 1, s, false, a.answer, nullptr); continue; }
+    // the rules did not read it at all: the local model is asked what it means, in a closed form, and its reading is
+    // checked by the rules and offered - never applied (step 5)
+    if (!a.understood) {
+      if (!std::filesystem::exists(modelConfig.server_exe) || !std::filesystem::exists(modelConfig.model_gguf)) {
+        line(i + 1, s, false, (a.problem.empty() ? std::string("I did not understand that.") : a.problem) + " No local model is set up here to ask what it means.", nullptr);
+        continue;
+      }
+      if (!modelRuntime) {
+        modelRuntime = std::make_unique<nexa::models::LlamaCppProcess>(modelConfig);
+        const nexa::models::ModelError started = modelRuntime->start();
+        if (!started.ok()) { line(i + 1, s, false, "The local model could not be started: " + started.detail, nullptr); modelRuntime.reset(); continue; }
+        modelClient = std::make_shared<nexa::models::LlamaCppClient>(modelConfig);
+      }
+      const nexa::application::ClosedReading reading = nexa::application::askClosed(*modelClient, now.understanding.validated.graph, s);
+      const nexa::application::ReadingOffer offer = nexa::application::offerReading(s, reading, now.understanding.validated.graph, &built, "say it");
+      line(i + 1, s, false, offer.reply, nullptr);
+      record.back()["model"] = Json{{"seconds", reading.seconds}, {"tokens", reading.tokens}, {"answer", reading.raw}, {"reading", reading.sentence}, {"offered", offer.offered}};
+      continue;
+    }
+    if (!a.applied) { line(i + 1, s, false, a.problem.empty() ? "I could not change that." : a.problem, nullptr); continue; }
+    nexa::revision::revalidateAmended(trial.validated);
+    trial.narrative.push_back("amended: " + s);
+    std::string reply; for (const auto& l : a.explanation) reply += l + " ";
+    // the change reaches the standing home as a difference, through the one function the Studio also calls: planned,
+    // admitted, regenerated in place (a failure part-way is undone as one), said in words, kept as a revision
+    const nexa::revision::ChangeOutcome change = nexa::revision::changeByDiff(s, trial, ++revision, plannerFor(trial), revisions, sink, none);
+    if (change.result == nexa::revision::ChangeOutcome::Result::Refused) { line(i + 1, s, false, reply + change.message + " Nothing was changed.", nullptr); continue; }
+    if (!change.applied()) { line(i + 1, s, false, "NEXA could not apply that: " + change.message + (change.rolled_back ? " What it had started was undone; the home is as it was." : ""), nullptr); continue; }
+    u = trial;
+    line(i + 1, s, true, reply + change.words, &change.regeneration.diff);
+  }
+  if (modelRuntime) modelRuntime->stop();
+  writeFile((std::filesystem::path(outDir) / "converse.json").string(), Json{{"understanding", understandingPath}, {"turns", record}}.dump(1));
+  writeFile((std::filesystem::path(outDir) / "converse.world.json").string(), sink.world.dump());
+  nexa::application::NexaApplication::save(u, (std::filesystem::path(outDir) / "converse.understanding.json").string());
+  return 0;
 }
 
 // ---- N7A.3: an alias records that one word names the same kind of thing as another, WITH the source that says so.
@@ -697,6 +827,7 @@ int usage() {
   say_line("nexa understand \"<sentence>\" [graph.json]");
   say_line("nexa build   <graph.json> <world.json>");
   say_line("nexa amend   <graph.json> \"<sentence>\" <graph-out.json> [world.json]   (a sentence changes what is KNOWN, with you as its source; then planned again)");
+  say_line("nexa converse <graph.json> <out-dir> \"<sentence>\"...   (N8: one standing home, every sentence applied as a difference; take that back / put that back)");
   say_line("nexa pack-build wikidata <probe-dir> <pack.json> [retrieved-utc]   (N4: documents on disk -> a knowledge pack; nothing is fetched)");
   say_line("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
   say_line("nexa pack-show  <pack.json|dir> [head]                           (what a store holds and what it may let NEXA expect)");
@@ -738,6 +869,7 @@ int run(int argc, char** argv) {
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
   if (cmd == "amend" && argc >= 5) return cmdAmend(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
+  if (cmd == "converse" && argc >= 4) { std::vector<std::string> said; for (int i = 4; i < argc; ++i) said.push_back(argv[i]); return cmdConverse(argv[2], argv[3], said); }
   if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
   if (cmd == "pack-show" && argc >= 3) return cmdPackShow(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "pack-alias" && argc >= 6) { std::vector<std::string> aliases; for (int i = 5; i < argc; ++i) aliases.push_back(argv[i]); return cmdPackAlias(argv[2], argv[3], argv[4], aliases); }

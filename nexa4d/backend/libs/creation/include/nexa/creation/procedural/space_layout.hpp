@@ -152,13 +152,20 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
     for (const auto& inst : instances) if (inst.level == level) here.push_back(inst);
     if (here.empty()) continue;
 
+    // This storey's own plan size when it has one (N8 step 2), else the footprint given: a room is laid out within
+    // its own floor, so a floor made bigger on its own gives its rooms the room.
+    const nexa::planning::Footprint F = levels[li].footprint.x_m > 0.0 && levels[li].footprint.y_m > 0.0 ? levels[li].footprint : footprint;
+    const double lx0 = -F.x_m / 2.0 + exterior_wall_thickness_m, lx1 = F.x_m / 2.0 - exterior_wall_thickness_m;
+    const double ly0 = -F.y_m / 2.0 + exterior_wall_thickness_m, ly1 = F.y_m / 2.0 - exterior_wall_thickness_m;
+    if (lx1 - lx0 <= 0.0 || ly1 - ly0 <= 0.0) { out.unresolved.push_back("on " + levels[li].name + " there is no room left once its walls are built"); continue; }
+
     // The spine runs along the longer axis so the bands either side are as deep as possible.
-    const double width = ix1 - ix0, depth = iy1 - iy0;
+    const double width = lx1 - lx0, depth = ly1 - ly0;
     const bool spine_along_x = width >= depth;
-    const double across_from = spine_along_x ? iy0 : ix0;
-    const double across_to = spine_along_x ? iy1 : ix1;
-    const double along_from = spine_along_x ? ix0 : iy0;
-    const double along_to = spine_along_x ? ix1 : iy1;
+    const double across_from = spine_along_x ? ly0 : lx0;
+    const double across_to = spine_along_x ? ly1 : lx1;
+    const double along_from = spine_along_x ? lx0 : ly0;
+    const double along_to = spine_along_x ? lx1 : ly1;
 
     const double across_mid = (across_from + across_to) / 2.0;
     const double spine_lo = across_mid - opt.corridor_m / 2.0, spine_hi = across_mid + opt.corridor_m / 2.0;
@@ -211,13 +218,17 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
           break;
         }
 
-        // the partition between this space and the corridor, and the door through it
+        // the partition between this space and the corridor, and the door through it. The run belongs to the REGION
+        // (the room as laid out, "kitchen#1"), so the envelope hangs it under the room's own entity; until 2026-10-03 it
+        // belonged to the part, and the envelope then raised a container the size of the whole house named after the
+        // room (the kitchen's card read the house's size, N7)
         WallRun run;
         run.id = "layout/" + region.id + "/access";
-        run.part_id = inst.part_id;
+        run.part_id = region.id;
         run.level = level;
         run.side = "interior";
-        run.height_m = opt.wall_height_m;
+        // as tall as its storey, so a room's walls reach the floor above (N8 step 2: they stood 2.7 m in a 3.5 m storey)
+        run.height_m = levels[li].height_m > 0.0 ? levels[li].height_m : opt.wall_height_m;
         run.thickness_m = opt.partition_thickness_m;
         const double spine_edge = b == 0 ? spine_lo : spine_hi;
         if (spine_along_x) { run.x0 = region.x0; run.x1 = region.x1; run.y0 = spine_edge; run.y1 = spine_edge; }
@@ -247,10 +258,10 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
         if (i > 0) {
           WallRun between;
           between.id = "layout/" + band[b][i - 1].id + "|" + inst.id;
-          between.part_id = inst.part_id;
+          between.part_id = region.id;
           between.level = level;
           between.side = "interior";
-          between.height_m = opt.wall_height_m;
+          between.height_m = run.height_m;
           between.thickness_m = opt.partition_thickness_m;
           if (spine_along_x) { between.x0 = between.x1 = cuts[i]; between.y0 = band_lo; between.y1 = band_hi; }
           else               { between.y0 = between.y1 = cuts[i]; between.x0 = band_lo; between.x1 = band_hi; }

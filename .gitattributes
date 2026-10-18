@@ -5,3 +5,8 @@ nexa4d/qa/tests/fixtures/baseline-v4-20261001/** -text
 nexa4d/docs/results/cycle-1/** -text
 nexa4d/qa/tests/fixtures/live-variants-20261001/** -text
 nexa4d/qa/tests/fixtures/live-variants-20261002/** -text
+# N7 acceptance conversation, frozen 2026-10-03 (owner approval): the bytes are hashed, never rewritten by EOL conversion
+nexa4d/qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json -text
+nexa4d/qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json.sha256 -text
+nexa4d/qa/tests/prompts/ACCEPTANCE-MODIFICATION-HOME-v1.json -text
+nexa4d/qa/tests/prompts/ACCEPTANCE-MODIFICATION-HOME-v1.json.sha256 -text

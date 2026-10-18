@@ -25,10 +25,15 @@ else could change and wait. A new control must not change what an existing one d
 - Judged every picture at 1600x900 while the owner's window is laid out at 1200x572; a question card fell off their
   screen. Later, pictures called "1200x572" were really 1120x560.
 - In round 1 a stale reply line in every picture went unnoticed until round 2.
+- (N8, 3 Oct) The first pictures of a change applied as a difference showed a white piece beside a window that the
+  full rebuild of the day before never had. The unit tests had proved the WORLD equal to a full build after every
+  sentence and said nothing about the screen: the window's head, sill and pane had kept their old place because only
+  their parent run had moved, and the projection redraws an entity only when its own data changes.
 
 **Rule.** Before handing over: pictures at the owner's 1200x572 (warm-up run first, read the PNG size) and at
 1920x1080; read every corner of every picture; picture the empty first screen and every tab of the card. A fix is
-checked by a new picture, never by reasoning alone.
+checked by a new picture, never by reasoning alone. Compare a new picture with the last accepted one of the same
+step side by side: what is new in the picture is what the change did.
 
 ## 3. Claiming without evidence
 
@@ -50,8 +55,14 @@ Read a run to its last build or refusal line. Never write UI text that is not tr
 - The first rule for an unsaid count ignored a count of four set by hand; settling a count dropped the "lost
   information" mark; a test premise (remove the door) was wrong for the Studio, where the pack supplies one.
 
+- (N8, 3 Oct) The kill test measured the kernel's world and the Studio test measured the kernel through the Studio;
+  neither measured what the actors showed. The proof that the screen matches is a test that compares every actor after
+  a change with a fresh projection of the same world (P10_16), and it went red on the first try.
+
 **Rule.** The full chain (`devops/build/friday-chain.ps1`) after every change, never a subset. A new check needs a
 detection control that goes red on the old code. Test both the case that must change and the case that must not.
+Every layer that keeps its own copy of the world (the Studio's actors, a card, a cache) gets its own equality test
+against the source of truth; a test of the layer below proves nothing about it.
 
 ## 5. The machine
 
@@ -104,3 +115,51 @@ Unreal DLLs goes through one exported function.
 - "make the ground floor bigger" grows both floors; parts drawn as small markers do not follow a size said for them.
 - The gable leaves a small open corner (about 0.3 m) at each lower end under the eaves.
 - Isolation ("Only this") is dropped by a rebuild.
+
+## Made during N8 itself (2026-10-03), so they are not made again
+
+- **A reference kept across a change to its container.** In `nexa converse` the current revision was held by reference,
+  then a new revision was added to the history, which can move it in memory, and the old one was read after. Five of
+  the six frozen conversations ended mid-way with no record; one run had passed by luck. *Rule:* make everything that
+  reads an element of a container BEFORE the container changes; never read through a reference after a push.
+- **A layer that keeps its own copy was not tested.** The world was proven equal to a full build, but the screen kept
+  window pieces at the old wall plane and the Understood tab kept the old sizes - both found only in pictures. *Rule:*
+  every layer that copies the world (actors, the card) gets an equality test against the world (P10_16 now).
+- **Code written without reading what it calls.** An unqualified type in a namespace that does not see it; a local
+  name that hid another (the Unreal build refuses that); a plan declared constant and handed to a function that writes
+  into it. Three build rounds lost. *Rule:* read the signature and the surrounding scope before writing a call.
+- **Tests with wrong numbers.** A floor's box includes its slab's 0.15 m overhang; "Nothing else." is 13 characters,
+  not 14; a kitchen that fills its band is not "smaller than the house minus 0.5 m". *Rule:* compare with the source
+  of the number (the plan's own region, the built size), never with a hand-made threshold.
+- **A plan made on a copy and judged on the original.** The CLI's new command planned a copy of the understanding (where
+  NEXA works out the staircase) and admitted the original. *Rule:* one function that completes the understanding it
+  plans, used by every path.
+
+What these carried items became in N8: the kitchen's card shows the room (its walls belong to it and are as tall as its
+floor); refused sketches and trials are logged as information; a window goes on the floor and side said; one floor is
+made bigger on its own and NEXA says the other stays; the gable's lower corners are closed (test N7G4); "Only this"
+stays through a change (P10_15). Parts drawn as markers still cannot be resized - NEXA says so and why.
+
+## Found by the owner's run of 2026-10-14 and the audit after it
+
+1. **A step was marked implemented against its test table, not against the plan's text.** The plan's section 3 asked
+   for one shared application function the Studio and the CLI both call; the step table did not list it as a test, so
+   the steps were closed without it. The two apps then routed a sentence differently, and the CLI's green proved
+   nothing about the Studio. Rule: before a step is called done, read the plan's prose for it, not only its "done
+   means" cell; every "the same function" sentence in a plan is a test.
+2. **A fallback placed behind an older refusal.** The model fallback was put inside the creation path, after that
+   path's own Compile check, which refuses "make it ..." as a change to an existing thing - exactly the sentences the
+   fallback was for. Rule: when adding a fallback, write down every exit that comes before it and send the owner's
+   failing sentence through each.
+3. **"Everything checked" with the wrong root cause.** The first report after the run named a reply the owner never
+   saw as the cause. Rule: quote the log line and the code line that produced the reply the person saw; say which
+   evidence is a replay and which is the run.
+4. **A control that passed because a flag never crossed a JSON boundary.** The interpreter's new flag was lost between
+   the interpreter and the compiler until a control proved it; the Studio would have shown the old refusal again.
+   Rule: a flag that routes behaviour is tested through the same path the product takes (compile, not read).
+5. **Watching the wrong marker.** A stale marker from 30 Sep fired a watch at once, and a watch on `logs/build` sat
+   silent for 25 minutes while the harness wrote to `logs/studio`. Rule: delete the marker before launching, and read
+   the harness's own marker path before arming the watch.
+6. **A test count written from the summary, not the index.** "31 of 31" was right, but the index header said 23 and
+   nobody had reconciled it (8 tests succeeded with warnings). Rule: when two counts of the same run differ, explain
+   the difference in the record or do not cite the number.

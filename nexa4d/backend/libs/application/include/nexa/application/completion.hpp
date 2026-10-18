@@ -327,12 +327,19 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
 
     // ---- 2. create what is still missing
     int have = 0; for (const auto& p : g.parts) if (p.role == role) ++have;
-    const std::string system = g.systems.empty() ? std::string() : g.systems.front().id;
+    // the system the storeys already stand in (the model's own floor part), so the one NEXA adds is listed with them,
+    // not under the first system (2026-10-15: "Level 2" under Foundation); the first system when there is none yet
+    std::string system = g.systems.empty() ? std::string() : g.systems.front().id;
+    for (const auto& p : g.parts) if (p.role == role && !p.system.empty()) { system = p.system; break; }
     for (int k = have; k < d.required; ++k) {
       PhysicalPart np;
-      // the person's own word for this level when they gave one; otherwise the provider's, numbered
+      // the person's own word for this level when they gave one; otherwise the storey's plain name by its place from the
+      // ground ("First Floor" for the one above the model's single floor), unless a storey already carries that name;
+      // then the provider's, numbered
       const bool named = k < static_cast<int>(d.names.size());
-      np.name = named ? d.names[static_cast<std::size_t>(k)] : (d.fills_with.empty() ? "level" : d.fills_with) + " " + std::to_string(k + 1);
+      std::string plain = nexa::planning::vocabulary::storeyNameFor(k);
+      for (const auto& p : g.parts) if (p.role == role && nexa::planning::vocabulary::wordsOf(p.name) == nexa::planning::vocabulary::wordsOf(plain)) { plain.clear(); break; }
+      np.name = named ? d.names[static_cast<std::size_t>(k)] : !plain.empty() ? plain : (d.fills_with.empty() ? "level" : d.fills_with) + " " + std::to_string(k + 1);
       np.id = completion_detail::uniqueId(g, np.name);
       np.role = role;
       np.system = system;
@@ -350,7 +357,7 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
       o.satisfies_gate = true;   // derived from a count the person stated, not guessed by a provider
       o.source = d.source_constraint_id;
       o.how = "level " + std::to_string(k + 1) + " of " + std::to_string(d.required) + " derived from the count the request states ("
-            + d.source_constraint_id + "); " + (named ? "named by the request" : "named by " + std::string("provider policy"))
+            + d.source_constraint_id + "); " + (named ? "named by the request" : !plain.empty() ? "named by its place from the ground" : "named by " + std::string("provider policy"))
             + ". The person stated how many, not which parts or what they are called.";
       report.outcomes.push_back(o);
       ++report.added;

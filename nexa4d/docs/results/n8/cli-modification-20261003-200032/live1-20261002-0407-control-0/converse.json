@@ -1,0 +1,63 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "15900727071636561506",
+   "pieces": 87,
+   "reply": "Built 87 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 87
+   },
+   "hash": "3249457444274480183",
+   "pieces": 88,
+   "reply": "Added 4 windows in the Walls. This changes 0 pieces, adds 1 (windows in the Walls); 87 pieces stay as they are.",
+   "say": "add four windows in the walls",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 88
+   },
+   "hash": "16062012110770729421",
+   "pieces": 89,
+   "reply": "Added a chimney on the Roof. This changes 0 pieces, adds 1 (chimney); 88 pieces stay as they are.",
+   "say": "put a chimney on the roof",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 89
+   },
+   "hash": "13306407603477779899",
+   "pieces": 95,
+   "reply": "Added a kitchen on the Ground Floor. This changes 0 pieces, adds 6 (kitchen, interior wall, Ground Floor, segment 1 of the interior wall, head 1 of the interior wall, door of the kitchen and 1 more); 89 pieces stay as they are.",
+   "say": "add a kitchen on the ground floor",
+   "turn": 3
+  },
+  {
+   "applied": false,
+   "hash": "13306407603477779899",
+   "pieces": 95,
+   "reply": "The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.",
+   "say": "make the first floor 50 metres taller",
+   "turn": 4
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

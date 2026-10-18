@@ -1,0 +1,5 @@
+TURN 0 applied | hash 3778935816073576675 | 127 pieces | Built 127 pieces.
+TURN 1 applied | hash 15722135974665624930 | 143 pieces | Added 4 windows in the Walls. There are now 12 windows. This changed the Walls on the Ground Floor (18 pieces), the Doors on the Ground Floor (1 piece) and the Windows on the Ground Floor (4 pieces), and added the Walls on the Ground Floor (12 pieces) and the Windows on the Ground Floor (4 pieces). Nothing else.
+TURN 2 applied | hash 7173879981462205869 | 144 pieces | Added a chimney on the Roof. This added the chimney (1 piece). Nothing else.
+TURN 3 applied | hash 16159436970619353696 | 150 pieces | Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else.
+TURN 4 not applied | hash 16159436970619353696 | 150 pieces | The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.

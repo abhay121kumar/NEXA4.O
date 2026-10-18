@@ -213,6 +213,9 @@ public:
 	}
 	void StopModel() { if (Runtime) Runtime->stop(); }
 	bool ModelRunning() const { return Runtime && Runtime->running(); }
+	/** The model client, for a short closed question (N8 step 5). One caller at a time: the subsystem never asks it while
+	 *  an understanding is running, and never asks two closed questions at once. */
+	nexa::intent::IStructuredTextModel& Model() { return *Client; }
 	const nexa::models::LlamaCppConfig& ModelConfig() const { return Config; }
 	nexa::models::ModelIdentity Identity() const { return nexa::models::identify(Config.model_gguf, Config.server_exe); }
 

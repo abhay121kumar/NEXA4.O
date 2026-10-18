@@ -77,6 +77,7 @@ inline std::vector<ConstraintResult> evaluate(const ConstructionPlan& cp, const 
   { std::vector<std::string> bad;
     if (!finitePositive(cp.footprint.x_m) || !finitePositive(cp.footprint.y_m)) bad.push_back("footprint");
     for (const auto& L : cp.levels) if (!finitePositive(L.height_m) || !std::isfinite(L.elevation_m)) bad.push_back("storey '" + L.name + "'");
+    for (const auto& L : cp.levels) if ((L.footprint.x_m != 0.0 || L.footprint.y_m != 0.0) && (!finitePositive(L.footprint.x_m) || !finitePositive(L.footprint.y_m))) bad.push_back("plan size of storey '" + L.name + "'");
     for (const auto& w : cp.walls) if (!finitePositive(w.height_m) || !finitePositive(w.thickness_m) || !finitePositive(runLength(w))) bad.push_back("run " + w.id);
     for (const auto& op : cp.openings) if (!finitePositive(op.width_m) || !finitePositive(op.height_m) || !std::isfinite(op.sill_m) || op.sill_m < 0.0 || !std::isfinite(op.offset_m)) bad.push_back("opening " + op.part_id);
     for (const auto& s : cp.stairs) if (!finitePositive(s.width_m) || !finitePositive(s.run_m)) bad.push_back("stair " + s.part_id);
@@ -138,7 +139,9 @@ inline std::vector<ConstraintResult> evaluate(const ConstructionPlan& cp, const 
       const bool levelsExist = s.from_level >= 0 && s.to_level < static_cast<int>(cp.levels.size());
       if (!levelsExist) { broken.push_back(cp.nameOf(s.part_id) + " joins storeys that do not exist"); continue; }
       if (s.to_level != s.from_level + 1) broken.push_back(cp.nameOf(s.part_id) + " must join two adjacent storeys (" + std::to_string(s.from_level) + " -> " + std::to_string(s.to_level) + ")");
-      if (s.x_m + s.run_m > cp.footprint.x_m / 2.0 + 1e-6 || s.x_m < -cp.footprint.x_m / 2.0 - 1e-6 || std::abs(s.y_m) > cp.footprint.y_m / 2.0 + 1e-6) broken.push_back(cp.nameOf(s.part_id) + " runs outside the footprint");
+      // within BOTH storeys it joins (N8 step 2: storeys may have plan sizes of their own)
+      const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);
+      if (s.x_m + s.run_m > W.x_m / 2.0 + 1e-6 || s.x_m < -W.x_m / 2.0 - 1e-6 || std::abs(s.y_m) > W.y_m / 2.0 + 1e-6) broken.push_back(cp.nameOf(s.part_id) + " runs outside the storeys it joins");
     }
     std::string list; for (const auto& b : broken) { if (!list.empty()) list += "; "; list += b; }
     add("stair_connects_levels", true, broken.empty(), broken.empty() ? (cp.stairs.empty() ? "no stair is planned" : std::to_string(cp.stairs.size()) + " stair(s) join adjacent storeys inside the footprint") : list); }
@@ -153,8 +156,11 @@ inline std::vector<ConstraintResult> evaluate(const ConstructionPlan& cp, const 
   { std::vector<std::string> odd; for (const auto& L : cp.levels) if (L.height_m < o.min_storey_m || L.height_m > o.max_storey_m) odd.push_back("'" + L.name + "' " + num(L.height_m) + " m");
     std::string list; for (const auto& b : odd) { if (!list.empty()) list += ", "; list += b; }
     add("storey_height_in_range", false, odd.empty(), odd.empty() ? "every storey is between " + num(o.min_storey_m) + " and " + num(o.max_storey_m) + " m" : "outside " + num(o.min_storey_m) + "-" + num(o.max_storey_m) + " m: " + list); }
-  { const double a = std::max(cp.footprint.x_m, cp.footprint.y_m) / std::max(1e-9, std::min(cp.footprint.x_m, cp.footprint.y_m));
-    add("footprint_aspect", false, a <= o.max_aspect, "footprint " + num(cp.footprint.x_m) + " m by " + num(cp.footprint.y_m) + " m (aspect " + num(a) + ")"); }
+  { // the envelope and every storey with a plan size of its own (N8 step 2): the worst of them is reported
+    auto aspectOf = [](const nexa::planning::Footprint& f) { return std::max(f.x_m, f.y_m) / std::max(1e-9, std::min(f.x_m, f.y_m)); };
+    double a = aspectOf(cp.footprint); std::string where = "footprint " + num(cp.footprint.x_m) + " m by " + num(cp.footprint.y_m) + " m";
+    for (const auto& L : cp.levels) { const nexa::planning::Footprint f = cp.footprintOf(L.index); if (aspectOf(f) > a) { a = aspectOf(f); where = "'" + L.name + "' " + num(f.x_m) + " m by " + num(f.y_m) + " m"; } }
+    add("footprint_aspect", false, a <= o.max_aspect, where + " (aspect " + num(a) + ")"); }
   return out;
 }
 }  // namespace solver_detail
@@ -182,6 +188,7 @@ inline SolveReport solveConstruction(nexa::planning::ConstructionPlan& cp, const
       repaired.insert(c.name);
       if (c.name == "units_and_dimensions") {
         if (!finitePositive(cp.footprint.x_m) || !finitePositive(cp.footprint.y_m)) { rep.trade_offs.push_back("footprint replaced by the default " + num(o.footprint_x_m) + " m by " + num(o.footprint_y_m) + " m: the stated size was not usable"); cp.footprint = {o.footprint_x_m, o.footprint_y_m}; }
+        for (auto& L : cp.levels) if ((L.footprint.x_m != 0.0 || L.footprint.y_m != 0.0) && (!finitePositive(L.footprint.x_m) || !finitePositive(L.footprint.y_m))) { rep.trade_offs.push_back("plan size of '" + L.name + "' replaced by the envelope's: the stated size was not usable"); L.footprint = {}; }
         for (auto& L : cp.levels) if (!finitePositive(L.height_m)) { rep.trade_offs.push_back("storey height of '" + L.name + "' replaced by the default: not a usable size"); L.height_m = o.default_storey_m; }
         double z = 0.0; for (auto& L : cp.levels) { L.elevation_m = z; z += L.height_m; }
         for (auto& w : cp.walls) { if (!finitePositive(w.height_m)) w.height_m = cp.levels[static_cast<std::size_t>(std::clamp(w.level, 0, static_cast<int>(cp.levels.size()) - 1))].height_m; if (!finitePositive(w.thickness_m)) w.thickness_m = 0.25; }
@@ -244,8 +251,12 @@ inline SolveReport solveConstruction(nexa::planning::ConstructionPlan& cp, const
         if (c.repair.empty()) c.repair = "openings shrunk to fit, spread evenly, and moved where a run had no room";
         changed = true;
       } else if (c.name == "stair_connects_levels") {
-        for (auto& s : cp.stairs) { s.from_level = std::clamp(s.from_level, 0, std::max(0, static_cast<int>(cp.levels.size()) - 2)); s.to_level = s.from_level + 1; s.run_m = std::min(s.run_m, cp.footprint.x_m - 1.0); s.x_m = std::clamp(s.x_m, -cp.footprint.x_m / 2.0 + 0.5, cp.footprint.x_m / 2.0 - s.run_m - 0.2); s.y_m = std::clamp(s.y_m, -cp.footprint.y_m / 2.0 + 0.6, cp.footprint.y_m / 2.0 - 0.6); }
-        c.repair = "stairs made to join adjacent storeys inside the footprint"; changed = true;
+        for (auto& s : cp.stairs) {
+          s.from_level = std::clamp(s.from_level, 0, std::max(0, static_cast<int>(cp.levels.size()) - 2)); s.to_level = s.from_level + 1;
+          const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);
+          s.run_m = std::min(s.run_m, W.x_m - 1.0); s.x_m = std::clamp(s.x_m, -W.x_m / 2.0 + 0.5, W.x_m / 2.0 - s.run_m - 0.2); s.y_m = std::clamp(s.y_m, -W.y_m / 2.0 + 0.6, W.y_m / 2.0 - 0.6);
+        }
+        c.repair = "stairs made to join adjacent storeys inside both of them"; changed = true;
       } else if (c.name == "storey_height_in_range") {
         for (auto& L : cp.levels) if (L.height_m < o.min_storey_m || L.height_m > o.max_storey_m) { rep.trade_offs.push_back("storey height of '" + L.name + "' " + num(L.height_m) + " m replaced by " + num(o.default_storey_m) + " m: a stated size is a hint, not a measurement"); L.height_m = o.default_storey_m; }
         double z = 0.0; for (auto& L : cp.levels) { L.elevation_m = z; z += L.height_m; }

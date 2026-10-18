@@ -296,6 +296,38 @@ class TransactionLog {
   std::size_t redoSize() const { return redo_.size(); }
   const std::vector<Version>& history() const { return history_; }
 
+  // ---- N8 step 3: one change made of several transactions, taken back and put back as one.
+  /** The number of the newest transaction that can be undone; 0 when there is none. */
+  std::uint64_t newest() const { return history_.empty() ? 0 : history_.back().number; }
+  /** `numbers` (in the order they were applied) are exactly the newest transactions, so undoing them undoes nothing else. */
+  bool onTop(const std::vector<std::uint64_t>& numbers) const {
+    if (numbers.size() > history_.size()) return false;
+    const std::size_t base = history_.size() - numbers.size();
+    for (std::size_t i = 0; i < numbers.size(); ++i) if (history_[base + i].number != numbers[i]) return false;
+    return true;
+  }
+  /** `numbers` (in the order they were applied) are exactly the next transactions to redo. */
+  bool nextToRedo(const std::vector<std::uint64_t>& numbers) const {
+    if (numbers.size() > redo_.size()) return false;
+    for (std::size_t i = 0; i < numbers.size(); ++i) if (redo_[redo_.size() - 1 - i].number != numbers[i]) return false;
+    return true;
+  }
+  /** Undoes `numbers` newest first - all of them, or none when they are not the newest (something was changed after
+   *  them, and undoing them now would undo that too). Ids and content come back exactly, as with one undo. */
+  std::optional<std::vector<Reverted>> undoGroup(World& w, const std::vector<std::uint64_t>& numbers, EventSink* sink = nullptr) {
+    if (!onTop(numbers)) return std::nullopt;
+    std::vector<Reverted> out; out.reserve(numbers.size());
+    for (std::size_t i = 0; i < numbers.size(); ++i) out.push_back(*undoDetailed(w, sink));
+    return out;
+  }
+  /** Redoes `numbers` in the order they were first applied - all of them, or none when they are not next to redo. */
+  std::optional<std::vector<Reverted>> redoGroup(World& w, const std::vector<std::uint64_t>& numbers, EventSink* sink = nullptr) {
+    if (!nextToRedo(numbers)) return std::nullopt;
+    std::vector<Reverted> out; out.reserve(numbers.size());
+    for (std::size_t i = 0; i < numbers.size(); ++i) out.push_back(*redoDetailed(w, sink));
+    return out;
+  }
+
  private:
   struct Touch {
     std::map<Id, Json> entBefore, compBefore, relBefore, behBefore, conBefore, depBefore; std::optional<Json> timeline;

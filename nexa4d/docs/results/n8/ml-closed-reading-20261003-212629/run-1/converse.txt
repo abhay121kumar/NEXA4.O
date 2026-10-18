@@ -1,0 +1,4 @@
+TURN 0 applied | hash 484722289652627443 | 128 pieces | Built 128 pieces.
+TURN 1 not applied | hash 484722289652627443 | 128 pieces | NEXA's reading: "make the First Floor 0.5 m taller". Nothing has changed yet; say it to make the change.
+TURN 2 not applied | hash 484722289652627443 | 128 pieces | NEXA's reading: "make the Ground Floor bigger". Nothing has changed yet; say it to make the change.
+TURN 3 not applied | hash 484722289652627443 | 128 pieces | NEXA's reading: "make the Roof flat". Nothing has changed yet; say it to make the change.

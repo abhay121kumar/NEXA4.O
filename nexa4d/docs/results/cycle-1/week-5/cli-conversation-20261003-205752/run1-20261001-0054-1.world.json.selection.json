@@ -1,0 +1,189 @@
+{
+ "admission": {
+  "accepted": true,
+  "notes": [],
+  "reasons": []
+ },
+ "assessment": {
+  "capability_coverage": "PASS",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "GEOMETRY_GENERATED",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "PASS",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "PASS",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "PASS"
+ },
+ "capability_requirements": [
+  {
+   "because": "10 understood parts must each become an entity",
+   "for": "construction",
+   "hard": true,
+   "id": "concept.part-entity/v1"
+  },
+  {
+   "because": "parts are mounted in or on other parts or grouped in systems",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.hierarchy/v1"
+  },
+  {
+   "because": "parts with the role level: ground_floor, first_floor",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.storey-stack/v1"
+  },
+  {
+   "because": "parts with the role opening: door, window",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.host-opening/v1"
+  },
+  {
+   "because": "parts with the role circulation between storeys: staircase",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.stair-connection/v1"
+  },
+  {
+   "because": "structural elements that host openings or carry a storey: walls_2, floors_2",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.wall-run/v1"
+  },
+  {
+   "because": "11 relations place parts against one another",
+   "for": "construction",
+   "hard": false,
+   "id": "assembly.relation-adjustment/v1"
+  }
+ ],
+ "capability_selection": {
+  "behaviour": {
+   "considered": [],
+   "degraded_output_kind": "",
+   "estimated_cost": 0.0,
+   "estimated_quality": 0.0,
+   "kind": "Supported",
+   "missing_requirements": [],
+   "provider_id": "",
+   "provider_version": "",
+   "reason": "the plan requires no behaviour",
+   "satisfied_requirements": []
+  },
+  "construction": {
+   "considered": [
+    "storey-envelope: provides every hard requirement (7 of 7), quality 0.60, cost 3.00",
+    "primitive-concept: provides 3 of 7 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction"
+   ],
+   "degraded_output_kind": "",
+   "estimated_cost": 3.0,
+   "estimated_quality": 0.6,
+   "kind": "Supported",
+   "missing_requirements": [],
+   "provider_id": "storey-envelope",
+   "provider_version": "3",
+   "reason": "storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, construction.wall-run/v1, assembly.relation-adjustment/v1",
+   "satisfied_requirements": [
+    "concept.part-entity/v1",
+    "assembly.hierarchy/v1",
+    "construction.storey-stack/v1",
+    "assembly.host-opening/v1",
+    "construction.stair-connection/v1",
+    "construction.wall-run/v1",
+    "assembly.relation-adjustment/v1"
+   ]
+  },
+  "design": {
+   "decisions": [
+    {
+     "alternatives": [
+      "Structural Frame"
+     ],
+     "decision": "'Ground Floor' is realised by 'Floors' (provisional)",
+     "generation_revision": 1,
+     "id": "structure.realises-level/ground_floor",
+     "provider_id": "storey-envelope",
+     "provider_version": "3",
+     "reason": "'Ground Floor' is a level and nothing is said to realise it: which structural part constitutes its floor is open (5 structural part(s) could). Chosen by storey-envelope realiser policy v1 - a preference of this provider for choosing among valid candidates, asserting no physical fact: prefer the structural element that carries the region's occupants, then one that carries the region, then the answer's order; never a part already serving as walls, foundation or roof. Not considered: Foundation, Roof, Walls (already serving as walls, foundation or roof)",
+     "user_requested": false
+    },
+    {
+     "alternatives": [
+      "Structural Frame"
+     ],
+     "decision": "'First Floor' is realised by 'Floors' (provisional)",
+     "generation_revision": 1,
+     "id": "structure.realises-level/first_floor",
+     "provider_id": "storey-envelope",
+     "provider_version": "3",
+     "reason": "'First Floor' is a level and nothing is said to realise it: which structural part constitutes its floor is open (5 structural part(s) could). Chosen by storey-envelope realiser policy v1 - a preference of this provider for choosing among valid candidates, asserting no physical fact: prefer the structural element that carries the region's occupants, then one that carries the region, then the answer's order; never a part already serving as walls, foundation or roof. Not considered: Foundation, Roof, Walls (already serving as walls, foundation or roof)",
+     "user_requested": false
+    }
+   ],
+   "relations": [
+    {
+     "from": "ground_floor",
+     "note": "'Ground Floor' is a level and nothing is said to realise it: which structural part constitutes its floor is open (5 structural part(s) could)",
+     "provenance": "provider_assumption",
+     "source": "storey-envelope/3",
+     "to": "floors_2",
+     "type": "realized_by"
+    },
+    {
+     "from": "first_floor",
+     "note": "'First Floor' is a level and nothing is said to realise it: which structural part constitutes its floor is open (5 structural part(s) could)",
+     "provenance": "provider_assumption",
+     "source": "storey-envelope/3",
+     "to": "floors_2",
+     "type": "realized_by"
+    }
+   ],
+   "revision": 1
+  },
+  "feasibility": {
+   "depends_on_assumptions": [],
+   "depends_on_decisions": [
+    "structure.realises-level/ground_floor",
+    "structure.realises-level/first_floor"
+   ],
+   "holds_under_decisions": true,
+   "satisfied_by_evidence": [
+    "foundation",
+    "2 storeys",
+    "exterior walls",
+    "door",
+    "windows",
+    "staircase joining the storeys",
+    "roof",
+    "every opening hosted by a wall",
+    "support path from the top storey to the foundation"
+   ],
+   "satisfied_under_decisions": [],
+   "unresolved": []
+  },
+  "gate": {
+   "missing": [],
+   "missing_ids": [],
+   "passed": true,
+   "present": [
+    "foundation",
+    "2 storeys",
+    "exterior walls",
+    "door",
+    "windows",
+    "staircase joining the storeys",
+    "roof",
+    "every opening hosted by a wall",
+    "support path from the top storey to the foundation"
+   ],
+   "scope": "storeyed dwelling envelope"
+  }
+ },
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\docs\\results\\cycle-1\\week-5\\cli-conversation-20261003-205752\\run1-20261001-0054-1.understanding.json",
+ "unsupported_requirements": []
+}

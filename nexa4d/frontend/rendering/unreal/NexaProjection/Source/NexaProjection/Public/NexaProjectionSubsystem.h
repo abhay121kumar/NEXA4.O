@@ -9,9 +9,15 @@
 #include "NexaRenderModel.h"
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
+#include "nexa/application/closed_reading.hpp"
 #include "nexa/application/nexa_application.hpp"
+#include "nexa/application/revision_history.hpp"
 #include "nexa/application/understanding_amendment.hpp"
+#include "nexa/creation/change_impact.hpp"
+#include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
+#include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/what_would_change.hpp"
 #include "nexa/runtime/projector.hpp"
 #include "NexaComposition.h"
 #include "NexaProjectionSubsystem.generated.h"
@@ -74,7 +80,7 @@ public:
 	// request to make something. Creation is progressive: one synthesis stage per tick, so the thing appears coarse
 	// first and refines while the person watches.
 	bool NewWorld(const FString& Name);                       // an empty world to make things in
-	bool Say(const FString& Words, FString& OutReply);          // ordinary words, or a structured instruction
+	bool Say(const FString& Words, FString& OutReply);          // ordinary words, or a structured instruction; "why?" answered from the last refusal
 	bool IsCreating() const { return Creation.IsValid(); }
 	// Read-only progress for the interface: which synthesis stage is being worked on, and how many there are.
 	// -1 when nothing is being created. These report state; they do not drive or alter creation.
@@ -123,6 +129,17 @@ public:
 	const TArray<FOpenQuestion>& OpenQuestions() const { return Questions; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
+	/** Whether a sentence the rules do not read may be asked of the local model (N8 step 5). Off for a scripted run or
+	 *  a test that must never start the model (-NexaNoModel); NEXA then says so instead of asking. */
+	void AllowLocalModel(bool bAllowed) { bLocalModelAllowed = bAllowed; }
+	bool LocalModelAllowed() const { return bLocalModelAllowed; }
+	// N8 step 5: a reply that arrives after the sentence was answered (the local model's reading of words the rules did
+	// not know). The panel takes them in order, on the game thread, into the conversation.
+	bool TakeLateReply(FString& OutText, bool& bOutRefusal, FString& OutSuggestion);
+	bool IsReadingWithModel() const { return ClosedFuture.IsValid(); }
+	// Moves whenever what stands on screen changes: a build finished, a change applied as a difference, a change taken
+	// back or put back (N8). A view of the built thing (the card's sizes) reads itself again when it moves.
+	int32 ShownStamp() const { return Shown; }
 	const nexa::application::UnderstandingResult* GetUnderstanding() const { return Understanding.Get(); }
 	FString UnderstandingProgress() const;                      // the last progress note, for the interface
 	int32 UnderstandingStage() const;                           // nexa::application::Progress::Stage as an int, -1 when idle
@@ -217,6 +234,36 @@ private:
 	struct FCreation;
 	TSharedPtr<FCreation> Creation;
 	int32 LastBuildEntities = 0; TArray<FString> LastBuildAssumptions, LastBuildLimitations; double LastBuildSeconds = 0.0;
+	TArray<FString> LastBuildNotes;        // what the admission says the person must hear although it accepted (what was left out)
+	TArray<FString> LastBuildAdded;        // the parts NEXA worked out and added for needs nobody named ("door", "window", "staircase")
+	// N8: the plan the standing world was built from and its key-to-entity map, kept when a build finishes, so the next
+	// sentence reaches the world as the DIFFERENCE between plans (unchanged pieces stay the same entities) and its
+	// transactions are known, so the change can be taken back as one (step 3)
+	nexa::planning::CreationPlan LastPlanApplied;
+	nexa::creation::SynthesisState LastState;
+	nexa::creation::UserEdits LastEdits;
+	std::vector<std::uint64_t> LastChangeTransactions;
+	nexa::creation::PlanDiff LastChangeDiff;
+	bool ChangeByDiff(const FString& Sentence);   // the amended understanding, planned and applied to the standing world as a diff; false when a full build is needed instead
+	// N8 step 3: every sentence applied to the understood thing is a revision - what was said, what was understood, the
+	// plan, the world's key-to-entity map and the change's transactions - so "take that back" (and the Take back button)
+	// undoes that change as one and brings back what NEXA understood before it. Started by a finished final build,
+	// forgotten when the world is replaced; game thread only, like every other write to the world.
+	nexa::application::RevisionHistory<nexa::creation::SynthesisState> Revisions;
+	int32 Shown = 0;                       // see ShownStamp()
+	void AdoptCurrentRevision();           // what NEXA knows and keeps about the standing world, set from the current revision
+	// N8 step 4: what the last change applied as a difference did, in words ("This changed the Walls on the First Floor
+	// (19 pieces) and the Roof (12 pieces). Nothing else."); and "what would change if ..." answered from a copy
+	FString LastChangeWords;
+	// N8 step 5: the closed question to the local model, on a worker thread; its reading is offered on the game thread
+	TFuture<nexa::application::ClosedReading> ClosedFuture;
+	FString ClosedAskedWords;
+	struct FLateReply { FString Text; bool bRefusal = false; FString Suggestion; };
+	TArray<FLateReply> LateReplies;
+	bool bLocalModelAllowed = true;   // see AllowLocalModel()
+	bool StartClosedReading(const FString& Words, FString& OutReply);
+	void PollClosedReading();
+	bool AnswerWhatWouldChange(const FString& Asked, FString& OutReply);
 	// Set when NEXA understood the request but cannot build it. Nothing is drawn in that case: showing shapes that
 	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
 	FString LastRefusal;
@@ -234,7 +281,12 @@ private:
 	void BuildFromUnderstanding(bool bPreview = false);
 	// runtime diagnostics into the log: cpu, memory, threads, frame rate, stage; a warning when nothing moves
 	void LogRuntimeDiagnostics(float DeltaTime);
-	bool BeginCreation(const FString& Words, FString& OutReply);
+	// `bOutReplyStands`: the reply is the honest final answer (the model could not be asked); the caller keeps it
+	bool BeginCreation(const FString& Words, FString& OutReply, bool* bOutReplyStands = nullptr);
+	bool SayImpl(const FString& Words, FString& OutReply);    // everything Say reads, apart from "why?"
+	FString LastRefusalReply;                                  // the last reply that was a refusal, for "why?"
+	bool HomeIsASketch() const;                                // questions open, build refused, a preview, or nothing to change yet
+	FString WhyNoReading() const;                              // why a sentence the rules did not read was not handed to the model
 
 	// The composition root. Everything that plans, interprets or talks to a model is built there, not here.
 	TUniquePtr<FNexaComposition> Composition;

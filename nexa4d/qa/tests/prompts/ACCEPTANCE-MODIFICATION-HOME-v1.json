@@ -1,0 +1,98 @@
+{
+  "schema": "nexa.acceptance-modification/v1",
+  "status": "FROZEN 2026-10-03: the kill-test instruction of Cycle 2 as the owner wrote it in the programme plan of 2026-09-29, with the undo the same plan requires; the owner started N8 on 2026-10-03. Expectations corrected the same day to what is physically so (see 'physics_note'). Its SHA256 is in ACCEPTANCE-MODIFICATION-HOME-v1.json.sha256 beside it and is checked on every run.",
+  "board_cell": "C2-S1-QA (N8-ENGINEERING-PLAN-2026-10-03.md), used by C2-S6-QA",
+  "case": "home",
+  "starts_from": "qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json: the frozen home prompt built, then its three turns",
+  "kill_test": "'Make the first floor 50 cm taller' changes the first-floor walls, roof, stairs and upper openings and nothing else; undo restores the previous world.",
+  "turns": [
+    {
+      "say": "Make the first floor 50 cm taller.",
+      "expect": {
+        "applied": true,
+        "admitted": true,
+        "changed": [
+          "every wall piece of the first floor is 0.5 m taller",
+          "the roof stands 0.5 m higher",
+          "the wall over each first-floor window is 0.5 m taller"
+        ],
+        "unchanged": [
+          "the foundation: same piece, same size, same place",
+          "the ground floor's slab, walls, door and windows: same pieces, same sizes, same places",
+          "the staircase from the ground floor to the first: same piece, same place",
+          "every window: same piece, same place"
+        ],
+        "said": "names the first-floor walls and the roof, and ends: Nothing else."
+      }
+    },
+    {
+      "say": "take that back",
+      "expect": {
+        "applied": true,
+        "world_hash_equals_before_turn_1": true,
+        "said_contains": "as it was"
+      }
+    },
+    {
+      "say": "put that back",
+      "expect": {
+        "applied": true,
+        "world_hash_equals_after_turn_1": true
+      }
+    },
+    {
+      "say": "Make the ground floor 50 cm taller.",
+      "expect": {
+        "applied": true,
+        "admitted": true,
+        "changed": [
+          "every wall piece of the ground floor is 0.5 m taller",
+          "every first-floor wall piece stands 0.5 m higher at the same size",
+          "the roof stands 0.5 m higher",
+          "the staircase reaches about 0.5 m higher from the same foot (whole steps)",
+          "every first-floor window stands 0.5 m higher"
+        ],
+        "unchanged": [
+          "the foundation",
+          "the ground floor's door and windows: same pieces, same places"
+        ]
+      }
+    },
+    {
+      "say": "make the ground floor bigger",
+      "expect": {
+        "applied": true,
+        "admitted": true,
+        "changed_only": "ground-floor pieces (and what rests on their edge)",
+        "unchanged": [
+          "the first floor's wall pieces keep their size"
+        ]
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "say": "make the first floor 50 metres taller",
+      "expect": {
+        "applied": false,
+        "reply_contains": "too tall",
+        "world_unchanged": true
+      }
+    },
+    {
+      "say": "take that back",
+      "when": "nothing has been changed yet",
+      "expect": {
+        "applied": false,
+        "reply_contains": "nothing to take back",
+        "world_unchanged": true
+      }
+    }
+  ],
+  "scoring": [
+    "Turn 1 is judged on the BUILT world against the world before it: pieces compared by their plan key (the same piece before and after), sizes and places in metres.",
+    "Turn 2 is judged by the world's content hash: identical to the hash before turn 1, ids included.",
+    "Every reply is checked by the plain-words scanner: no ids, no jargon."
+  ],
+  "physics_note": "The first floor is the upper storey. Making it taller grows its walls and raises the roof; the first floor's own level does not move, so the staircase (ground floor to first floor) and the first-floor windows stay where they are, and the wall over each window grows. The programme plan's 'stairs and upper openings' move when the GROUND floor is made taller: that sentence is turn 4, judged on the same world comparison."
+}

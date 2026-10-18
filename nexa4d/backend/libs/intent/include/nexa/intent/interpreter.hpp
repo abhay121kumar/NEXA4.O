@@ -392,7 +392,7 @@ class Interpreter final : public IIntentProvider {
     bool afterOf = false;
     double pendingCount = 0.0; bool havePending = false;
     // "make it bigger" talks about something that already exists; that is a change, not a thing to make
-    if (from < to && pronouns().count(toks[from].text)) { d.limitations.push_back("this sounds like a change to something that already exists"); return; }
+    if (from < to && pronouns().count(toks[from].text)) { d.about_existing_thing = true; d.limitations.push_back("this sounds like a change to something that already exists"); return; }
     for (std::size_t k = from; k < to; ++k) {
       const Tok& t = toks[k];
       if (t.text == "of") { afterOf = true; continue; }

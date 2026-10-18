@@ -1,0 +1,9 @@
+TURN 0 applied | hash 15900727071636561506 | 87 pieces | Built 87 pieces.
+TURN 1 applied | hash 3249457444274480183 | 88 pieces | Added 4 windows in the Walls. This changes 0 pieces, adds 1 (windows in the Walls); 87 pieces stay as they are.
+TURN 2 applied | hash 16062012110770729421 | 89 pieces | Added a chimney on the Roof. This changes 0 pieces, adds 1 (chimney); 88 pieces stay as they are.
+TURN 3 applied | hash 13306407603477779899 | 95 pieces | Added a kitchen on the Ground Floor. This changes 0 pieces, adds 6 (kitchen, interior wall, Ground Floor, segment 1 of the interior wall, head 1 of the interior wall, door of the kitchen and 1 more); 89 pieces stay as they are.
+TURN 4 applied | hash 7378603216550377746 | 95 pieces | The First Floor is now 3.5 m tall (it was 3 m). This changes 19 pieces (First Floor, south wall, First Floor, segment 1 of the south wall, head 1 of the south wall, segment 2 of the south wall and 14 more); 76 pieces stay as they are.
+TURN 5 applied | hash 13306407603477779899 | 95 pieces | Taken back: "Make the first floor 50 cm taller.". The home is as it was.
+TURN 6 applied | hash 7378603216550377746 | 95 pieces | Put back: "Make the first floor 50 cm taller.".
+TURN 7 applied | hash 5864316118125867469 | 95 pieces | The Ground Floor is now 3.5 m tall (it was 3 m). This changes 31 pieces (Ground Floor, First Floor, south wall, Ground Floor, segment 1 of the south wall, head 1 of the south wall and 26 more); 64 pieces stay as they are.
+TURN 8 applied | hash 14834706460988153039 | 95 pieces | The Ground Floor is now 9.6 m long and 7.2 m wide (it was 8 m long and 6 m wide). The First Floor stays 8 m long and 6 m wide, as NEXA built it. Its height stays 3.5 m. To change it, say: make the Ground Floor taller. This changes 29 pieces (Foundation, Structural Frame (Ground Floor), kitchen, south wall, Ground Floor, segment 1 of the south wall and 24 more); 66 pieces stay as they are.

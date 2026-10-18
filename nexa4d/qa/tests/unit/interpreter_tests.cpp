@@ -181,6 +181,15 @@ int main(int argc, char** argv) {
     h.control("F4I_3_a_sentence_that_asks_for_nothing_is_refused", !hello.ok && has(hello.errors, "MISSING_SUBJECT"));
     auto pronoun = compiler.compile("Make it bigger.");
     h.control("F4I_4_a_pronoun_is_not_a_thing_to_make", !pronoun.ok && has(pronoun.errors, "MISSING_SUBJECT"));
+    // 2026-10-14: such a sentence is a CHANGE to something that exists, and says so, so the application can hand it to
+    // the reader of changes (and then the local model) instead of refusing it as a request; a question is neither
+    auto change = compiler.compile("make it house without roof");
+    h.control("F4I_4b_a_sentence_about_an_existing_thing_is_marked_as_a_change_not_refused_silently",
+              !change.ok && change.document.about_existing_thing && !pronoun.ok && pronoun.document.about_existing_thing);
+    auto question = compiler.compile("why?");
+    h.control("F4I_4c_a_question_is_not_marked_as_a_change", !question.ok && !question.document.about_existing_thing);
+    auto request = compiler.compile("Make me a simple three-legged wooden stool about 45 cm high.");
+    h.control("F4I_4d_a_request_for_a_thing_is_not_marked_as_a_change", request.ok && !request.document.about_existing_thing);
     // a strange word where the thing's name goes cannot be told from a rare object; strange words where the
     // sentence describes what it does can, and must be named rather than swallowed
     auto nonsense = compiler.compile("Make me a wibble that flarps and gronks.");

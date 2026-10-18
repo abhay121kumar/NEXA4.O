@@ -17,7 +17,7 @@ public class NexaProjection : ModuleRules
 
 		// ModuleDirectory = nexa4d/frontend/rendering/unreal/NexaProjection/Source/NexaProjection -> six levels up = nexa4d
 		string Nexa4dRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "..", "..", "..", ".."));
-		foreach (string lib in new string[] { "foundation", "world", "transactions", "constraints", "behaviour", "runtime", "intent", "planning", "creation", "interaction", "knowledge", "application" })
+		foreach (string lib in new string[] { "foundation", "world", "transactions", "constraints", "behaviour", "runtime", "intent", "planning", "creation", "interaction", "knowledge", "application", "revision" })
 		{
 			PublicIncludePaths.Add(Path.Combine(Nexa4dRoot, "backend", "libs", lib, "include"));
 		}

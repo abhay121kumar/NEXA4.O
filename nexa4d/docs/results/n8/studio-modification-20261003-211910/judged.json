@@ -1,0 +1,70 @@
+{
+ "log": "third_party/ai_agent_debugging/logs/app/app-construction-20261003-211910.log",
+ "passed": 10,
+ "of": 10,
+ "rows": [
+  {
+   "what": "control 'take that back' (nothing has been changed yet)",
+   "pass": true,
+   "detail": "refused=True; hash unchanged; There is nothing to take back."
+  },
+  {
+   "what": "N7 turn 'add four windows in the walls'",
+   "pass": true,
+   "detail": "Added 4 windows in the Walls. There are now 12 windows. This changed the Walls on the Ground Floor (18 pieces), the door on the Ground Floor (1 piece) and the window on the Ground Floor (4 pieces), and added the Walls on the Ground Floor (12 pieces) and the window on the Ground Floor (4 pieces). Nothing else."
+  },
+  {
+   "what": "N7 turn 'put a chimney on the roof'",
+   "pass": true,
+   "detail": "Added a chimney on the Roof. This added the chimney (1 piece). Nothing else."
+  },
+  {
+   "what": "N7 turn 'add a kitchen on the ground floor'",
+   "pass": true,
+   "detail": "Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else."
+  },
+  {
+   "what": "control 'make the first floor 50 metres taller'",
+   "pass": true,
+   "detail": "refused=True; hash unchanged; The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall."
+  },
+  {
+   "what": "'Make the first floor 50 cm taller.'",
+   "pass": true,
+   "detail": "names the first floor's walls and the roof: yes; ends 'Nothing else.': yes; The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else."
+  },
+  {
+   "what": "'take that back'",
+   "pass": true,
+   "detail": "hash equals the world before turn 1; Taken back: \"Make the first floor 50 cm taller\". The home is as it was."
+  },
+  {
+   "what": "'put that back'",
+   "pass": true,
+   "detail": "hash equals the world after turn 1; Put back: \"Make the first floor 50 cm taller\"."
+  },
+  {
+   "what": "'Make the ground floor 50 cm taller.'",
+   "pass": true,
+   "detail": "The Ground Floor is now 3.5 m tall (it was 3 m). This changed the Ground Floor (1 piece), the First Floor (1 piece), the Walls on the Ground Floor and the First Floor (30 pieces), the kitchen on the Ground Floor (4 pieces), the staircase (1 piece) and the Roof (1 piece). Nothing else."
+  },
+  {
+   "what": "'make the ground floor bigger'",
+   "pass": true,
+   "detail": "The Ground Floor is now 12 m long and 9.6 m wide (it was 10 m long and 8 m wide). The First Floor stays 10 m long and 8 m wide, as NEXA built it. Its height stays 3.5 m. To change it, say: make the Ground Floor taller. This changed the Foundation (1 piece), the Floors on the Ground Floor and the First Floor (2 pieces), the kitchen on the Ground Floor (3 pieces), the Walls on the Ground Floor (32 pieces), the door on the Ground Floor (1 piece), the window on the Ground Floor (7 pieces) and the Structural Frame on the Ground Floor (1 piece). Nothing else."
+  }
+ ],
+ "hashes": {
+  "0": "317981040029236962",
+  "1": "317981040029236962",
+  "2": "4491894420758135657",
+  "3": "8249181907938787005",
+  "4": "8839813347104524171",
+  "5": "8839813347104524171",
+  "6": "17528276830663310167",
+  "7": "8839813347104524171",
+  "8": "17528276830663310167",
+  "9": "6766288756117111133",
+  "10": "2333464804668261063"
+ }
+}

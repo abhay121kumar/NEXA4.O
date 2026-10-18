@@ -1,0 +1,113 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "15900727071636561506",
+   "pieces": 87,
+   "reply": "Built 87 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 87
+   },
+   "hash": "3249457444274480183",
+   "pieces": 88,
+   "reply": "Added 4 windows in the Walls. This changes 0 pieces, adds 1 (windows in the Walls); 87 pieces stay as they are.",
+   "say": "add four windows in the walls",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 88
+   },
+   "hash": "16062012110770729421",
+   "pieces": 89,
+   "reply": "Added a chimney on the Roof. This changes 0 pieces, adds 1 (chimney); 88 pieces stay as they are.",
+   "say": "put a chimney on the roof",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 89
+   },
+   "hash": "13306407603477779899",
+   "pieces": 95,
+   "reply": "Added a kitchen on the Ground Floor. This changes 0 pieces, adds 6 (kitchen, interior wall, Ground Floor, segment 1 of the interior wall, head 1 of the interior wall, door of the kitchen and 1 more); 89 pieces stay as they are.",
+   "say": "add a kitchen on the ground floor",
+   "turn": 3
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 19,
+    "removed": 0,
+    "unchanged": 76
+   },
+   "hash": "7378603216550377746",
+   "pieces": 95,
+   "reply": "The First Floor is now 3.5 m tall (it was 3 m). This changes 19 pieces (First Floor, south wall, First Floor, segment 1 of the south wall, head 1 of the south wall, segment 2 of the south wall and 14 more); 76 pieces stay as they are.",
+   "say": "Make the first floor 50 cm taller.",
+   "turn": 4
+  },
+  {
+   "applied": true,
+   "hash": "13306407603477779899",
+   "pieces": 95,
+   "reply": "Taken back: \"Make the first floor 50 cm taller.\". The home is as it was.",
+   "say": "take that back",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "hash": "7378603216550377746",
+   "pieces": 95,
+   "reply": "Put back: \"Make the first floor 50 cm taller.\".",
+   "say": "put that back",
+   "turn": 6
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 31,
+    "removed": 0,
+    "unchanged": 64
+   },
+   "hash": "5864316118125867469",
+   "pieces": 95,
+   "reply": "The Ground Floor is now 3.5 m tall (it was 3 m). This changes 31 pieces (Ground Floor, First Floor, south wall, Ground Floor, segment 1 of the south wall, head 1 of the south wall and 26 more); 64 pieces stay as they are.",
+   "say": "Make the ground floor 50 cm taller.",
+   "turn": 7
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 29,
+    "removed": 0,
+    "unchanged": 66
+   },
+   "hash": "14834706460988153039",
+   "pieces": 95,
+   "reply": "The Ground Floor is now 9.6 m long and 7.2 m wide (it was 8 m long and 6 m wide). The First Floor stays 8 m long and 6 m wide, as NEXA built it. Its height stays 3.5 m. To change it, say: make the Ground Floor taller. This changes 29 pieces (Foundation, Structural Frame (Ground Floor), kitchen, south wall, Ground Floor, segment 1 of the south wall and 24 more); 66 pieces stay as they are.",
+   "say": "make the ground floor bigger",
+   "turn": 8
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

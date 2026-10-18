@@ -462,6 +462,14 @@ Exit gate:
 
 ## N7 — Home construction capability v1
 
+**Status: MET and closed by the owner, 2026-10-02 22:10.** The exit gate below was superseded on 2026-09-29 (programme
+plan, decision D1) by the owner's definition of 2026-10-02: N7 is the whole conversational loop - the person asks, NEXA
+understands, reasons, resolves what it can and builds; the person corrects in plain sentences; NEXA rebuilds. Evidence:
+the owner's live run of 2026-10-02 21:44 (`logs/app/run-nexa-app-20261002-214441.log`: built in 8 min 3 s, every
+correction built again), the record `docs/baseline/N7-CONVERSATIONAL-LOOP-RECORD-2026-10-02.md`, and the check chain
+`friday-chain-20261002-181631` (native 52 of 52, dependencies 0 violations, Studio 27 of 27). What N7 did not do is
+carried into N8 in `docs/roadmap/N7-AI-AGENT-MISTAKES-AND-RULES-FOR-N8.md`.
+
 Objective:
 
 Create one complete, coarse but structurally coherent home.
@@ -505,6 +513,15 @@ Minimum repeated evidence:
 - No prompt/schema modification between those acceptance runs.
 
 ## N8 — Dependency-aware modification
+
+**Status: built out 2026-10-03, awaiting the owner's run and ruling** (started the same day, early: Cycle 2 was planned
+from 23 Nov). The engineering plan, cycle and checkpoints are in `docs/roadmap/N8-ENGINEERING-PLAN-2026-10-03.md`; what
+was built, how it is proven and what is not done are in `docs/baseline/N8-CHANGE-THE-HOME-BY-TALKING-RECORD-2026-10-03.md`.
+In short: a sentence changes the home in place and says what it changed ("... Nothing else."); "take that back"
+restores the exact previous home; "what would change if ..." answers first; one floor can be made bigger on its own; a
+window goes on the floor and side said; a size NEXA would not build is refused in words; words the rules do not know are
+read by the local model in a closed form and offered, never applied by themselves. The kill test's "stairs and upper
+openings" move with the ground floor, not the first (RAID I15), and both sentences are tested.
 
 Frozen instruction:
 

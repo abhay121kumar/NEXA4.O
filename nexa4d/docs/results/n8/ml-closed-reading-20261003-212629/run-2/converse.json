@@ -1,0 +1,55 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "484722289652627443",
+   "pieces": 128,
+   "reply": "Built 128 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"resize\", \"amount\": 0.5, \"count\": 0, \"direction\": \"more\", \"measure\": \"height\", \"part\": \"first_floor\", \"shape\": \"square\", \"unit\": \"m\"}",
+    "reading": "make the First Floor 0.5 m taller",
+    "seconds": 28.636332,
+    "tokens": 55
+   },
+   "pieces": 128,
+   "reply": "NEXA's reading: \"make the First Floor 0.5 m taller\". Nothing has changed yet; say it to make the change.",
+   "say": "I'd like the upstairs to sit half a metre higher",
+   "turn": 1
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"resize\", \"amount\": 1, \"count\": 0, \"direction\": \"more\", \"measure\": \"size\", \"part\": \"ground_floor\", \"shape\": \"square\", \"unit\": \"cm\"}",
+    "reading": "make the Ground Floor bigger",
+    "seconds": 13.221927,
+    "tokens": 54
+   },
+   "pieces": 128,
+   "reply": "NEXA's reading: \"make the Ground Floor bigger\". Nothing has changed yet; say it to make the change.",
+   "say": "can the ground level be a bit roomier",
+   "turn": 2
+  },
+  {
+   "applied": false,
+   "hash": "484722289652627443",
+   "model": {
+    "answer": "{\"action\": \"reshape\", \"amount\": 0, \"count\": 0, \"direction\": \"none\", \"measure\": \"none\", \"part\": \"roof_2\", \"shape\": \"flat\", \"unit\": \"none\"}",
+    "reading": "make the Roof flat",
+    "seconds": 12.335558,
+    "tokens": 51
+   },
+   "pieces": 128,
+   "reply": "NEXA's reading: \"make the Roof flat\". Nothing has changed yet; say it to make the change.",
+   "say": "the top of the house should not be pointed",
+   "turn": 3
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"
+}

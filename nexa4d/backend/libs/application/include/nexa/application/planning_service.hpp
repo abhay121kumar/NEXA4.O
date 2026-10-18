@@ -65,6 +65,7 @@ class SemanticPlanner final : public IPhysicalPlanner {
     for (const auto& p : g.parts) {
       SemanticPart sp; sp.id = p.id; sp.name = p.name; sp.system = p.system; sp.parent = g.part(p.parent) ? p.parent : ""; sp.material = p.material;
       sp.shape = name(p.shape); sp.count = p.count; sp.count_stated = p.count_stated; sp.role = roleFromName(name(p.role)); sp.material_behaviour = name(p.material_behaviour); sp.provenance = name(p.provenance); sp.source = p.source; sp.claim_id = p.claim_id;
+      for (const auto& pl : p.placed) sp.placed.push_back({pl.count, pl.level, pl.side});   // N8 step 5: where the person put copies
       for (const auto& d : g.dimensions) if (d.part == p.id) sp.sizes.push_back({name(d.measure), d.si(), name(d.provenance)});
       s.parts.push_back(sp);
     }

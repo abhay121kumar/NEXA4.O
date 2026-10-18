@@ -81,6 +81,11 @@ struct PhysicalSystem {
   std::vector<std::string> materialised_by;   // the part ids that make the aggregate a thing, when it is one
 };
 
+/** Where a person put some of a part's copies (N8 step 5): how many, on which storey (its part id, or empty), on which
+ *  side, in the person's own word (front, back, left, right, or a compass point; empty when not said). The copies
+ *  beyond these follow the builder's convention. */
+struct PartPlacement { int count = 1; std::string level, side; };
+
 struct PhysicalPart {
   std::string id, name, system, parent, material;
   int count = 1;
@@ -95,6 +100,7 @@ struct PhysicalPart {
   // sketch and the build must choose it the same way (2026-10-02: the sketch drew a window on every side, the build
   // drew the one window the knowledge pack's "window" stood for). Last, so every existing {..} initialiser still reads.
   bool count_stated = false;
+  std::vector<PartPlacement> placed;                   // N8 step 5: where the person put some of its copies; last, for the same reason
 };
 
 struct PhysicalRelation {
@@ -588,10 +594,14 @@ inline Json toJson(const PhysicalGraph& g) {
   for (const auto& s : g.systems) j["systems"].push_back({{"id", s.id}, {"name", s.name}, {"purpose", s.purpose},
                                                           {"materialization", name(s.materialization)}, {"note", s.note}, {"materialised_by", s.materialised_by}});
   j["parts"] = Json::array();
-  for (const auto& p : g.parts)
-    j["parts"].push_back({{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent},
-                          {"material", p.material}, {"count", p.count}, {"count_stated", p.count_stated}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
-                          {"provenance", name(p.provenance)}, {"source", p.source}});
+  for (const auto& p : g.parts) {
+    Json x{{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent},
+           {"material", p.material}, {"count", p.count}, {"count_stated", p.count_stated}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
+           {"provenance", name(p.provenance)}, {"source", p.source}};
+    // written only when a person placed copies, so every document written before is unchanged
+    if (!p.placed.empty()) { x["placed"] = Json::array(); for (const auto& pl : p.placed) x["placed"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
+    j["parts"].push_back(x);
+  }
   j["relationships"] = Json::array();
   for (const auto& r : g.relationships)
     j["relationships"].push_back({{"from", r.from}, {"type", name(r.type)}, {"to", r.to}, {"axis", name(r.axis)}, {"note", r.note},
@@ -650,6 +660,9 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       if (p.contains("material_behaviour")) detail::enumField(p, "material_behaviour", part.material_behaviour, materialBehaviourFrom, r.problems, "saved part " + part.id);
       if (p.contains("provenance")) detail::enumField(p, "provenance", part.provenance, provenanceFrom, r.problems, "saved part " + part.id);
       part.source = detail::str(p, "source"); part.claim_id = detail::str(p, "claim_id");
+      if (p.contains("placed") && p.at("placed").is_array())
+        for (const Json& pl : p.at("placed"))
+          if (pl.is_object()) part.placed.push_back({pl.contains("count") && pl.at("count").is_number_integer() ? pl.at("count").get<int>() : 1, detail::str(pl, "level"), detail::str(pl, "side")});
       g.parts.push_back(part);
     }
   if (j.contains("relationships") && j.at("relationships").is_array())

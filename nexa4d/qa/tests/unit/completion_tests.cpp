@@ -108,15 +108,16 @@ int main(int argc, char** argv) {
             stairs && stairs->added && stairs->provenance == Provenance::Derived && stairs->satisfies_gate
             && stairs->how.find("worked out by NEXA") != std::string::npos && stairs->basis.find("upper floor") != std::string::npos,
             stairs ? stairs->how : "no circulation outcome");
-    // the old guard, kept for what is only CUSTOM: with no source to offer a window, the window NEXA supplies for daylight
-    // is its assumption, says so, and does not buy a pass
+    // Owner ruling 2026-10-03 (decision X4): daylight follows from the request too - people live in a home by daylight -
+    // so with no source to offer a window, the window NEXA supplies is worked out (derived), says so, and the gate is
+    // met. Until then it was NEXA's assumption that never counted, and this check was the guard for that.
     { PhysicalGraph bare = load(dir + "/7b-home-run" + std::to_string(run) + ".json");
       const auto bareReport = nexa::application::complete(bare, slots, gate0.missing_ids, {}, requestWords);
       const SlotOutcome* light = outcomeFor(bareReport, "daylight_opening");
       const auto barePlanned = planIt(bare);
-      h.check("C4b_a_customary_need_filled_without_a_source_stays_an_assumption_and_the_gate_still_misses_it_in_" + tag,
-              light && light->added && light->provenance == Provenance::ProviderDefault && !light->satisfies_gate
-              && light->how.find("NEXA assumed") != std::string::npos && misses(barePlanned.outcome.gate, "daylight_opening"),
+      h.check("C4b_a_window_nobody_named_is_worked_out_by_nexa_and_the_gate_is_met_in_" + tag,
+              light && light->added && light->provenance == Provenance::Derived && light->satisfies_gate
+              && light->how.find("worked out by NEXA") != std::string::npos && light->basis.find("daylight") != std::string::npos && !misses(barePlanned.outcome.gate, "daylight_opening"),
               light ? light->how : "no daylight outcome"); }
 
     // and the point of the separation: the answer is better, and only what the evidence settles counts - the worked-out
@@ -157,10 +158,12 @@ int main(int argc, char** argv) {
     const auto report = nexa::application::complete(g, slots, before.outcome.gate.missing_ids, {}, requestWords);
     const SlotOutcome* enclosure = outcomeFor(report, "enclosure");
     const SlotOutcome* access = outcomeFor(report, "access");
-    h.check("C7_without_a_store_the_walls_are_still_recovered_and_the_door_becomes_an_assumption",
+    // the door too is worked out by NEXA (a home is entered through one - owner ruling 2026-10-03, decision X4), so with
+    // no store it is derived and counts, no longer an assumption
+    h.check("C7_without_a_store_the_walls_are_still_recovered_and_the_door_is_worked_out_by_nexa",
             enclosure && enclosure->provenance == Provenance::Derived && enclosure->satisfies_gate
-            && access && access->provenance == Provenance::ProviderDefault && !access->satisfies_gate,
-            enclosure ? enclosure->how : "");
+            && access && access->provenance == Provenance::Derived && access->satisfies_gate && access->how.find("worked out by NEXA") != std::string::npos,
+            (enclosure ? enclosure->how : std::string("")) + " | " + (access ? access->how : std::string("no access outcome")));
   }
 
   // ---- controls

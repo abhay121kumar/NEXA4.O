@@ -26,6 +26,10 @@ struct IntentDocument {
   std::vector<std::string> assumptions;
   std::vector<std::string> missing_information;
   std::vector<std::string> limitations;
+  // "make it taller", "make it house without roof": the sentence talks about something that already exists, so it is
+  // a change to that thing, not a request to make one. Kept as a flag (and said in `limitations`) so the application
+  // can hand such a sentence to the reader of changes instead of refusing it as a request (2026-10-14).
+  bool about_existing_thing = false;
   double confidence = 0.0;
   // Optional structure a model may return alongside the words, so motion and named states do not have to be guessed
   // back out of prose. Both are absent from older documents and neither is required.
@@ -58,6 +62,7 @@ struct IntentDocument {
            {"quantities", quantities}, {"dimensions", dimensions}, {"visibility", visibility},
            {"unrecognised", unrecognised}};
     if (include_source_prompt) j["source_prompt"] = source_prompt;
+    if (about_existing_thing) j["about_existing_thing"] = true;   // only when set: every other document's JSON stays as it was
     return j;
   }
 
@@ -79,6 +84,7 @@ struct IntentDocument {
     d.assumptions = strings("assumptions");
     d.missing_information = strings("missing_information");
     d.limitations = strings("limitations");
+    d.about_existing_thing = j.value("about_existing_thing", false);
     d.confidence = j.value("confidence", 0.0);
     if (j.contains("motions") && j.at("motions").is_array()) d.motions = j.at("motions");
     d.states = strings("states");

@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 2 October 2026, source 13 added (source 12 added 1 October 2026; source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
+**Last updated:** 13 October 2026, sources 14 and 15 added (source 13 added 2 October 2026; source 12 added 1 October 2026; source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -37,6 +37,8 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 11 | none - written here | Backflip AI "Drawing to CAD" (post observed 20 Sep 2026). Thirteen comments from eleven named engineers, checked against Backflip's own Section 2.3 and against the CAD literature; the industry gap register; and a closing section combining sources 7 to 11 | ORIGINAL RECORD, not a copy |
 | 12 | none - written here | Starlix CAD AI, an LLM workbench inside FreeCAD by Atharv Ugale (post observed 1 Oct 2026), and the owner's wider question whether any company has already implemented the NEXA vision: nothing public exists for Starlix; prior art dated from Jan 2024; a clause-by-clause landscape of CAD copilots, world models, mesh generators and generative physics; H8 held | ORIGINAL RECORD, not a copy |
 | 13 | none - written here | Fredgolm.ai (post observed 2 Oct 2026): a wind turbine fan from a sentence to a scored mesh, sliders and a live Onshape feature tree in about 75 s of the company's clock. Company and founders verified on their own site (early access, ex-Google staff engineer); eight-clause classification; where they lag and eight learning candidates; Fredgolm joins the Q11 watch list | ORIGINAL RECORD, not a copy |
+| 14 | none - written here | MecAgent V2.0.0 driving SolidWorks 2026 with GPT-6 Astra (post observed 13 Oct 2026): an RC helicopter the post calls spec-to-CAD and the video shows as a part-by-part rebuild from supplied reference CAD; 41 unique parts, 56 instances, ~5 h, $205 of tokens; two-way boolean verification; seven comment exchanges; eight-clause classification and the owner's "should I be worried" answered | ORIGINAL RECORD, not a copy |
+| 15 | none - written here | MecAgent V2.0.0 full product film (post observed 13 Oct 2026): architecture, mechanism and product surface extracted front end and back end across 35 frames; corrects source 14 because this film shows the spec-to-CAD run itself; nine places NEXA fails and lags, nine improvements, and why NEXA plays a different game | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -71,6 +73,8 @@ never in the competitive-awareness note at all. This file gathers all of it.
     a sentence with two numbers becomes a parametric part with sliders, STEP and a live Onshape
     insert; the owner asked whether this makes NEXA fail and what to learn - posted about
     1 Oct 2026, observed 2 Oct 2026.
+15. **MecAgent V2.0.0 post** by Alexandre Senet, co-founder and CPO, on an agent harness running GPT-6 Astra inside SolidWorks 2026 to rebuild an RC helicopter part by part; the owner asked whether this means his product is already built - posted 5 Oct 2026, observed 13 Oct 2026.
+16. **MecAgent V2.0.0 product film** by Alexandre Senet, a second post the same week: the full feature reel including the spec-to-CAD run, the knowledge folders, background tasks and the 500-automation library; the owner asked for the architecture and whether to stop building - posted 13 Oct 2026, observed 13 Oct 2026.
 
 ## Standing caution that applies to everything below
 
@@ -86,7 +90,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 13 - verbatim copy
+# SOURCE 1 of 15 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -180,7 +184,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 13 - verbatim copy
+# SOURCE 2 of 15 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1175,7 +1179,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 13 - verbatim copy
+# SOURCE 3 of 15 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3388,7 +3392,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 13 - verbatim extract
+# SOURCE 4 of 15 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3414,7 +3418,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 13 - verbatim extracts
+# SOURCE 5 of 15 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3524,7 +3528,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 13 - verbatim extracts
+# SOURCE 6 of 15 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3553,7 +3557,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3819,7 +3823,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4242,7 +4246,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4574,7 +4578,7 @@ no moat.
 ---
 ---
 
-# SOURCE 10 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 10 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 18 September 2026.
 
@@ -4933,7 +4937,7 @@ missing and dropped parts. This observation is not a market census and proves no
 ---
 ---
 
-# SOURCE 11 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 11 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 20 September 2026.
 
@@ -5753,7 +5757,7 @@ Added for the second batch of comments (20 Sep 2026):
 - Reverse engineering and patent infringement -
   <https://www.upcounsel.com/reverse-engineering-patent-infringement>
 
-# SOURCE 12 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 12 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 1 October 2026.
 
@@ -6205,7 +6209,7 @@ NEXA's own records read for this entry:
 - The LinkedIn post itself is behind login and was not fetched; the text above is the
   owner's verbatim paste and the owner's screenshots.
 
-# SOURCE 13 of 13 - ORIGINAL RECORD, written directly in this file
+# SOURCE 13 of 15 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 2 October 2026.
 
@@ -6562,10 +6566,1531 @@ NEXA's own records read for this entry:
 ---
 ---
 
+# SOURCE 14 of 15 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 13 October 2026.
+
+## MecAgent V2.0.0: an agent harness driving SolidWorks 2026, and the RC helicopter that was rebuilt rather than specified (observed 13 October 2026)
+
+### Status and scope
+
+The owner supplied twenty-five screenshots: the LinkedIn post, the comment thread, and a
+long series of frames from the attached video showing the product working inside
+SolidWorks. The owner asked for the full extraction first, then the learning for NEXA,
+with the comments read as real review material, and asked directly whether he should now
+be worried that his product has already been built by somebody else.
+
+This is a `Q11` external-capability observation. It amends no charter, approves no
+dependency, adds no interface, closes no checkpoint and changes no R0-R8, N0-N13 or
+nexa4d verdict. The Part 5 correction boundary copied in source 2 governs every sentence
+here. This section is self-contained; it draws no conclusion from sources 7 to 13 except
+in the one place where a cross-reference is explicitly marked.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text;
+- `COMMENTER_ASSERTED`: stated by a named commenter, who is a third party;
+- `AUTHOR_REPLIED`: the vendor's own reply inside the comment thread;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by MecAgent's own site, trade press, or company
+  registries read on 13 October 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here;
+- `OWNER_STATED`: the owner's own words.
+
+### Who posted it
+
+**Alexandre Senet**, verified badge, shown as a **1st-degree connection**, so the owner
+is directly connected to him. Headline: `Co-founder & CPO @MecAgent | Mechanical Engineer
+& Industrial Designer`. Posted **Oct 5**. Post URL visible in the address bar as
+`linkedin.com/feed/update/urn:li:activity:7512851346514046976/`.
+
+Engagement at capture: **365 reactions, 46 comments, 21 reposts**.
+
+The owner's own left rail is visible in one frame: Abhay Kumar, Enterprise Software
+Engineer and C++ Developer, Ambikapur, Chhattisgarh, Tango Eye, with 398 submissions in
+the past year, 239 total active days, a 57-day maximum streak, 62 profile viewers and 12
+post impressions.
+
+This is a founder posting his own company's launch. Every claim in the post body is the
+vendor's own.
+
+### What the post says, verbatim (`POST_ASSERTED`)
+
+> GPT-6 Astra x MecAgent V2.0.0 - now available.
+>
+> Here's the first teaser of the biggest leap we've made in AI for CAD over the past two
+> years.
+>
+> With our agent harness, AI can now carry out increasingly complex tasks directly inside
+> the CAD software.
+>
+> From a specification sheet to an RC helicopter in SolidWorks 2026:
+>
+> Input: RC helicopter design specifications
+> Output: 56 parts, 2 subassemblies, ~5 hours of runtime
+>
+> The assembly includes motion linking the gears and rotors. With the electronics still to
+> be addressed, we're getting closer to a functional, manufacturable product.
+>
+> And this is just one example. Here's a non-exhaustive list of what MecAgent V2.0.0
+> enables:
+>
+> - Text-to-CAD
+> - Image-to-CAD
+> - CAD-to-Drawing
+> - Drawing-to-CAD
+> - STEP-to-SLDPRT with a reconstructed feature tree
+> - CAD macro generation from text
+> - Feature tree cleanup
+> - Motion creation from text
+> - Translations and file exports
+> - Standards verification
+> - Equations and relations
+> - Assembly-to-BOM
+> - Exploded views
+> - Relevant material assignment
+> - CAD information retrieval
+> ...
+>
+> More broadly:
+> - Spec-to-CAD => Describe what you need, provide your requirements, and let the agent
+> build directly in CAD.
+>
+> You can try MecAgent V2.0.0 with our free plan (3000 free tokens): www.mecagent.com
+>
+> MecAgent is a free independent tool and is not a partner of SOLIDWORKS(R). Any reference
+> to SOLIDWORKS(R) is for informational purposes only.
+>
+> #AI #CAD #SolidWorks #MechanicalEngineering #MecAgent
+
+### What was observed in the video, frame by frame (`SCREENSHOT_OBSERVED`)
+
+The video is a screen capture of **SolidWorks Design 2026** on the left and a separate
+**MecAgent Copilot** window docked on the right, on a gold gradient backdrop. The
+timeline runs from 0:01 to 0:23 across the supplied frames. Every quotation below is read
+directly off the copilot panel.
+
+**The opening frame (video thumbnail).** SolidWorks splash screen on the left. The
+copilot shows the opening exchange:
+
+- The user instruction: **`Rebuild an RC helicopter, part by part.`** with a chip reading
+  **`#5 knowledge files`**, timestamped `04:47 PM`.
+- `Working in SolidWorks`
+- A question block headed `Your answers`, tagged `REBUILD`:
+  **`What kind of rebuild do you want from the supplied helicopter CAD files?`** with the
+  chosen answer **`Remodel every part`**.
+- `Working on a subtask`, then `Thinking`.
+- `Task Progress (0/4)`: inspect reference parts and assembly structure and record a
+  part-by-part rebuild plan; create new editable part models from the reference dimensions
+  and geometry; assemble rebuilt parts and verify geometry and component placement; save
+  and collect the rebuilt CAD files and verification report.
+- Footer controls: a `General knowledge` selector, an `Ask for anything...` box, and a
+  reasoning-effort control set to `High`.
+
+**0:01, Part14.** An empty sketch plane in the viewport. The copilot states the survey
+result:
+
+> The reference helicopter contains 41 unique parts and 56 part instances across the main
+> assembly and three subassemblies. Most parts have native feature histories; the blades
+> and canopy also use lofted surfaces. A faithful remodel needs those details—not just
+> imported solids or renamed copies.
+
+Timestamped `04:57 PM`. Then:
+
+> Four shaft and tube parts are now rebuilt from new dimensioned sketches. Their volumes
+> and bounding boxes match the references to numerical precision, and the files are saved
+> separately from the originals.
+
+`Task Progress (1/4)` with step one ticked.
+
+**0:01, Part15.** A revolved ring part. Feature tree carries `Revolve1`, `Fillet1`,
+`Chamfer1`, `Cut-Extrude1`, `CirPattern2_Axis_Line`, `CirPattern2_Axis`. A user message
+`go` at `05:39 PM`. The copilot replans under the heading `Updating the plan`:
+
+> The six completed parts are saved and intact. The interruption left the long motor's
+> ventilation pattern unfinished; its revolved body, fillet, chamfer and first vent cut are
+> present.
+
+The task list has been rewritten: verify the interrupted session and finish the shaft,
+balance-weight and landing-leg rebuilds; rebuild motor and gear parts with validated
+native feature histories; rebuild remaining parts then assemble and verify; collect CAD
+outputs and record completed parts and any blockers.
+
+**0:02, Part4.** A second `go` at `05:43 PM`, then under `Collecting CAD files`:
+
+> SolidWorks now has no open documents. The six saved rebuilt parts have been recovered,
+> but the unsaved motor work is no longer available. I'll resume from those saved files and
+> save each additional part as it passes verification.
+
+The task list changes again, and the second step now reads "saving each completed part
+immediately" — a policy change made in response to the loss.
+
+**0:03, Part6 and Gear 2.** A stepped profile sketch, then a fully modelled spur gear with
+a toothed rim, six lightening holes and a central hub. Its feature tree runs
+`Revolve1`, `Cut-Extrude1`, `Fillet1`, `CirPattern1`, `Cut-Extrude2`, `CirPattern2`,
+`Boss-Extrude1`, `Boss-Extrude2`, and the material is set to **`Alloy Steel`**. The
+copilot states the verification method:
+
+> All three motors and Gear 3 are now remodeled and saved. The geometry checks found no
+> residual solids when subtracting each rebuilt part from its reference and vice versa.
+
+`Task Progress (2/4)`.
+
+**0:03, Part7.** A plain rectangular block carrying dimensions `22.00` and `6.00`.
+
+**0:04, Battery.SLDPRT.** A black battery body with a faint annotation reading
+`12V Lithium / Label represente...`. A `go` at `06:12 PM`, then:
+
+> The motors and all three gears are saved, bringing the total to 12 completed parts. The
+> battery's engraved label is the current blocker: the text and spline-outline attempts
+> have not passed the geometry check.
+
+A question block tagged `MARKING`:
+**`How should the battery's "12V Lithium" marking be handled in the remodel?`** with the
+chosen answer **`Annotation only (Recommended)`**.
+
+**0:04 to 0:07, Part8, Part14, Part15, Part19.** A mirrored bracket, a long thin shaft with
+a ball end, a part carrying `Solid Bodies(10)`, and a cylindrical bearing housing with
+`Extrude-Thin1`. Running commentary:
+
+> The battery is saved with an annotation-only label, as requested. The PCB and stabiliser
+> connector are also complete; 15 of the 41 unique parts are now saved.
+
+then
+
+> 21 of 41 unique parts are now saved. The latest group includes the tail linkage, charging
+> socket, Shaft 2, ten-body bearing model, bearing holder and panel spacer. The bearing
+> holder and spacer retain native Hole Wizard features.
+
+**0:09 and 0:10, Part22 and Part23.** An angular sketch, then a two-eyed link. Part23's
+feature tree contains **`M1.4x0.3 Tapped Hole1`**, a genuine Hole Wizard threaded hole at
+a real metric thread specification.
+
+**0:14, Part6.** A long multi-body shaft assembly with `Solid Bodies(6)`. Three
+consecutive status lines:
+
+> 29 completed parts have been recovered, including the first chassis-frame support. I'll
+> continue with the bottom support and keep one completed model open between steps, rather
+> than closing every document.
+
+> All three chassis-frame supports are now remodeled and saved. The total is 31 of 41
+> parts; the remaining work is the motor housing, rotor and tail-propeller parts, blades,
+> canopy, and assembly.
+
+> The motor housing, tail propeller and rear fin mount are saved. That brings the total to
+> 34 of 41 parts. The stabiliser, two rotor holders, blades and canopy parts remain.
+
+A new `Task Progress (0/3)` for the final phase.
+
+**0:18, Assem3.** An assembly document containing sixteen components, each suffixed
+`- Presentation`, including `Shaft 4`, `Blade 2 B`, `Shaft 3`, `Blade`, `blade Holder 2`,
+`Stabiliser Stem-connector`, `Balance weight` and `Blade Stabiliser`, plus a `Mates` node.
+The copilot explains its own sequencing and protects the user's work:
+
+> building the motor, rotor-head, and tail subassemblies first, then assembling the
+> complete helicopter.
+>
+> I'll create fresh assembly files from the existing part files and use them for the
+> 90-second video. Your repaired helicopter will remain untouched.
+
+at `04:21 PM`, a `go` at `04:26 PM`, then:
+
+> I'm continuing with fresh assembly files built from the individual parts. The earlier
+> presentation test is closed; your working model and its unsaved changes will not be
+> overwritten.
+
+**0:19 to 0:23, RC Helicopter - Motion.SLDASM.** The finished machine. The assembly tree
+lists real component names: `Back propeller`, `Tail shaft`, `Fin-Side wing`,
+`Tail Connector`, `Chassis-support Panel 2 side`, `Panel spacer`, `Gear 1`, `Gear 2`,
+`Gear 3`, `Bearings`, `long motor`, `Shorter motor`, `Bearing Holder`, `Motor Housing`,
+`Chassis-frame support 2` and `3`, `Charger socket`, `Screen`, `Shaft 2` to `Shaft 4`,
+`Blade`, `Blade 2 B`, `blade Holder 2`, `Stabiliser Stem-connector`, `Balance weight`.
+Views show a gear mesh close-up with one gear highlighted cyan, then the complete
+helicopter with white canopy, black chassis, main rotor, flybar and tail rotor.
+
+The copilot carries the most interesting exchange in the whole video:
+
+> The 16 blade-side mates have been rebuilt, and the model is back in its reference
+> positions in the **Model** tab—not a Motion Study.
+>
+> I need one normal drag to verify the repair. Afterward, I'll measure every blade's
+> position relative to its hub, rather than relying on mate-error flags.
+
+at `03:50 PM`, followed by a question block tagged `BLADE TEST`:
+
+> In the Model tab, rotate one main blade about 10–20° and leave it there. Does it stay
+> attached and move its hub and shaft with it?
+
+answered **`Yes, it stays attached`**. Then the closing report at `03:56 PM`:
+
+> **Rebuilt and saved the blade-side connections.**
+> - Created **16 new attachment mates** linking blades to hubs, hubs to shafts, and the
+>   flybar components together.
+> - Retained the **13 drivetrain and tail mates**—29 active mates total.
+> - Checked every new mate's component references and the blade positions.
+> - Kept the animation removed and left the assembly in the **Model** tab.
+>
+> Find the new connections under **Mates** -> `BladeRepair_`.
+>
+> Download the repaired assembly package
+
+### The central discrepancy between the post and the video
+
+**The post says the input was a specification sheet. The video says the input was CAD
+files.** This is not a quibble; it is the difference between creation and reconstruction.
+
+| Post (`POST_ASSERTED`) | Video (`SCREENSHOT_OBSERVED`) |
+|---|---|
+| "From a specification sheet to an RC helicopter" | "Rebuild an RC helicopter, part by part." |
+| "Input: RC helicopter design specifications" | "What kind of rebuild do you want from the supplied **helicopter CAD files**?" |
+| | "`#5 knowledge files`" attached to the opening prompt |
+| | "The **reference** helicopter contains 41 unique parts..." |
+| | "Create new editable part models **from the reference dimensions and geometry**" |
+| | "no residual solids when subtracting each rebuilt part **from its reference**" |
+| "Output: 56 parts, 2 subassemblies" | "41 unique parts and 56 part **instances** across the main assembly and **three** subassemblies" |
+
+So the demonstrated task was: **take an existing, fully modelled RC helicopter, and
+remodel all 41 unique parts so that each new part is volumetrically identical to the
+original but carries a fresh native feature tree.** That is a high-quality reverse-
+engineering and re-parameterisation job. It is genuinely hard and the verification is
+rigorous. It is not spec-to-CAD, and the thing it produced already existed.
+
+The trade press repeated the post's figures without checking: the DEVELOP3D write-up says
+"some 56 parts, two subassemblies", matching the post rather than the video.
+
+MecAgent does demonstrate spec-to-CAD elsewhere; a separate company video is titled
+"GPT-6 Astra on CAD (SolidWorks 2026) with MecAgent V2.0.0 - Spec-to-CAD - Drone". The
+objection here is narrow and specific: **this** demo, the one with the headline numbers,
+was a rebuild.
+
+### The comment thread, in full (`COMMENTER_ASSERTED` and `AUTHOR_REPLIED`)
+
+Sorted by `Most relevant`. Seven exchanges were captured out of 46 comments.
+
+**Andrea R.D. Cardellino**, LinkedIn badge, 2nd-degree, 1 week. `C-Level Executive &
+Strategic Advisor | I partner with Private Equity fund...`. **2 reactions, 1 reply.**
+
+> All fun and games but... what if I use this tool for real world industrial production
+> purposes?
+
+Author reply: **`Andrea R.D. Cardellino you should !`**
+
+**Adi Pandzic**, verified, 2nd-degree, 6 days. `Ph.D. Mechanical Engineer | Product
+Designer | 3D CAD & Additive ...`. **6 reactions, 1 reply.**
+
+> This is a significant shift in how we think about CAD. Going from a specification sheet
+> to 56 parts and a working assembly with motion shows that AI is moving beyond simple
+> geometry generation.
+>
+> What I find most interesting is the potential impact on the engineering... [truncated]
+
+Author reply:
+
+> Adi Pandzic We are experiencing a paradigm shift that we believe is comparable to the
+> transition from the drafting board to CAD. An exciting moment in the life of mechanical
+> engineering.
+
+Note that Pandzic has accepted the specification-sheet framing from the post. The video
+does not support it.
+
+**Iikka Rytkönen**, verified, 3rd-degree, 1 week. `Team Manager, Advanced Manufacturing at
+Etteplan`. **2 reactions, 1 reply.**
+
+> Any comment on if a free Mecagent tier has enough tokens to do as extensive testing as
+> this?
+
+Author reply, **2 reactions**:
+
+> Iikka Rytkönen maybe I'm not sure because each request required a different amount of
+> credits and this one was a huge one but it's not impossible. We estimate the free plan at
+> 30 agentics runs on our side.
+
+**Quinlong Liang**, verified, 3rd-degree, 3 days. `Hitchhiked from Boston to Wisconsin with
+a brief interlude through ...`. **1 reply.**
+
+> How many dollars do you think it cost to make this model? this is a bit out of my feild
+> of expertise, all this ai stuff I mean, but how many dollars worth of tokens did you have
+> to pay to Openai or Anthropic to make this model?
+>
+> I'm really on the edge of downloading it right now, but gotta drop alot to get parallels,
+> then a solidwokrs license, then mechagent to work on my mac, so I'm wondering if when I
+> do pay for all those softwares, will this model be economical to make anywyas? If it's
+> less than 20$ then it makes sense for me
+
+Author reply: **`Quinlong Liang this model cost us 205$ in tokens to make.`**
+
+This is the most valuable single data point in the thread, and the author deserves credit
+for answering it plainly. The buyer's threshold was twenty dollars. The demo cost two
+hundred and five, on top of a SolidWorks licence and, for this user, a Parallels licence
+to run Windows on a Mac.
+
+**Myroslav Pavlov**, verified, 3rd-degree, 6 days. `Embodied Esthetics - Humanoid, ETH
+Robotics Club | Mechanical ...`. **1 reaction, 1 reply.**
+
+> Curious how it performs outside of training data.
+
+Author reply: **`Myroslav Pavlov which training data ? and you should try, we have free
+version available !`**
+
+**Anthony Smith**, 2nd-degree, 6 days. `Independent Design Consultant`. No reply captured.
+
+> How are your image> CAD experiments going?
+> In terms of more complex geometry & surfacing, how does your harness fare? (i.e. more
+> than revolves & extrusions... so... lofts, complex surfs)
+> I'm currently evaluating a few different A.i. model/ MCP/ Software approaches.
+> Exciting times, but early days.
+> Below my latest experiment.
+
+with a link and an attached image showing several black hair-dryer renders above a CAD
+screenshot.
+
+**Reading the thread as review material.** Three of the seven exchanges are substantive
+technical questions, and the pattern of answers matters:
+
+- Cost was answered precisely and honestly: 205 dollars.
+- Token sufficiency was answered with a hedge and a number that **does not match the
+  company's own pricing page**, which lists the free plan at 17 agentic runs, not 30.
+- "What about real industrial production?" was answered with "you should !".
+- "How does it perform outside training data?" was answered with "which training data ?
+  and you should try".
+- The hardest technical question, about lofts and complex surfacing versus revolves and
+  extrusions, drew no captured answer at all. The video's own survey line concedes the
+  point in advance: "the blades and canopy also use lofted surfaces. A faithful remodel
+  needs those details."
+
+### What primary sources support (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The company is real and funded.** MecAgent was founded by **Owein Dourneau** (chief
+executive), **Alexandre Senet** (chief product officer) and **Guillaume Debregeas** (chief
+technology officer). French coverage from May 2025 reports a raise of about **2.75 million
+euros**, roughly three million dollars, from Outlander VC, Kima Ventures, Founders Inc.,
+Earthling VC and angels. Aggregators disagree on details: Tracxn places the company in San
+Francisco and dates the round 16 May 2025, PitchBook lists a December 2025 deal, one
+profile says founded 2022 and another 2025. Senet's own profile says he has been
+co-founder and CPO since January 2025. Treat the founding date and headquarters as
+`NOT_INDEPENDENTLY_VERIFIED`.
+
+**The launch is real and the trade coverage is not independent testing.** DEVELOP3D
+reported in October 2026 that MecAgent released its second version, "using its agent
+harness to enlist GPT-6 Astra into powering CAD designs directly within an existing CAD
+package", with the focus on "extended, multi-stage design tasks" rather than single parts.
+The article relays the company's launch claims and reports no testing of its own.
+
+**Install base and roadmap are company claims.** Senet is paraphrased as saying the copilot
+has "in excess of 35,000 installs" and that an Onshape variant is on the roadmap "for the
+coming months".
+
+**The pricing is public, and one number in the thread does not match it.**
+
+| Plan | Price | Tokens | Agentic runs | Macros | Privacy mode |
+|---|---|---|---|---|---|
+| Free | 0 dollars | 3,000 | **17** | 38 | **not listed** |
+| Starter | 99 dollars a month | 15,000 | 40 | 90 | yes |
+| Advanced+ | 499 dollars a month per seat | 90,000 | 220 | 495 | yes |
+| Enterprise | via sales | shared budget | - | - | yes, plus SOC 2 examination completed |
+
+The author told a commenter the free plan is about 30 agentic runs. The published figure
+is 17. The site also notes that token usage depends on how the work is split, so a token
+total does not map to a fixed number of runs.
+
+**Privacy is a paid feature, and the free tier's position is unstated.** `Privacy mode`
+appears on Starter and above. Enterprise offers "Optional fine-tuning on your data, or kept
+private and never stored". The site does not say whether free or individual paid user data
+is used for training, and does not state whether files are processed locally or in the
+cloud, although the token-metered architecture implies cloud processing of whatever the
+agent reads from the open CAD session. **Cross-reference, deliberate and marked:** this is
+the same shape as the custody finding in source 11, where confidentiality was also a paid
+tier rather than a default.
+
+**The vendor's own admissions are the most useful material available.** Senet has
+separately written that a generated model "is parametric, includes a feature tree, and is
+fully editable, but it is not yet fully constrained", that the remaining problems are
+"mainly found in the sketches used to define the features", and that "we are still far from
+something truly manufacturable, but the progress has been immense, particularly in terms of
+3D understanding". MecAgent's own published capability benchmark rates complex multi-body
+geometries as **Medium**, noting they "often require an iterative multi-turn loop to
+properly adjust the alignment of physical features", and rates geometries needing **strong
+spatial reasoning** as **Limited**.
+
+That last pair of self-assessments is worth holding onto. The post says "we're getting
+closer to a functional, manufacturable product". The same company's benchmark says strong
+spatial reasoning is Limited.
+
+### What is genuinely good here, stated plainly
+
+This record is going to make several critical points, so the good must be stated first and
+without hedging. Four things in this video are better than anything previously recorded in
+this file.
+
+1. **The verification is real, computable and two-way.** "No residual solids when
+   subtracting each rebuilt part from its reference and vice versa" means A minus B is
+   empty and B minus A is empty, which is a proof of solid identity rather than a
+   resemblance check. Volumes and bounding boxes are also compared "to numerical
+   precision". Nothing else in sources 7 to 13 verified its own output this rigorously.
+
+2. **It asks a closed question with a recommendation when it is blocked.** The battery's
+   engraved label failed the geometry check, and rather than inventing something or
+   silently dropping it, the agent named the blocker and asked one question with a marked
+   recommendation. That is exactly the behaviour the owner ruled for NEXA on 2 October:
+   say plainly what was not understood, in short plain English, with one question.
+
+3. **It asks the human to perform a check the machine cannot perform.** The `BLADE TEST`
+   asks the person to rotate a blade ten to twenty degrees and report whether it stays
+   attached, explicitly because the agent does not trust mate-error flags and wants to
+   measure positions instead. That is a human gate on a property the machine cannot
+   self-certify, placed correctly.
+
+4. **It survives an interruption honestly and changes its own policy because of it.** It
+   states what was saved, states what was lost, resumes from the saved files, and then
+   amends its plan to "saving each completed part immediately". It also protects the
+   user's existing work in words: "Your repaired helicopter will remain untouched."
+
+A fifth thing deserves mention: the running count against a known denominator. Six, twelve,
+fifteen, twenty-one, twenty-nine, thirty-one, thirty-four of forty-one, each time naming
+which parts joined the total. That is honest progress accounting with no rounding up.
+
+### Classification against the vision sentence (the eight clauses of source 12)
+
+| Clause | MecAgent V2.0.0 | Verdict |
+|---|---|---|
+| **C1** a normal person | Requires a SolidWorks 2026 licence, and for a Mac user a Parallels licence on top. The questions it asks cannot be answered by a non-engineer: how to handle an engraved label in a remodel, and whether a blade stays attached when dragged in the Model tab | **no** |
+| **C2** any physical thing | Mechanical parts and assemblies, within what SolidWorks models. Not a home, a park, a city, or anything outside the mechanical-CAD domain | **partly** |
+| **C3** described in natural language | Yes. The opening instruction is one sentence, and the exchanges throughout are plain language | **yes** |
+| **C4** created immediately and persistently | Persistent, yes: real SLDPRT and SLDASM files, saved, recovered after a crash, downloadable as a package. Immediate, no: about five hours of unmanned runtime and 205 dollars of tokens | **partly** |
+| **C5** explore every part | Parts are named and carry feature trees, but the tree is construction operations - Revolve1, Cut-Extrude1, CirPattern2, Boss-Extrude2. "Gear 2" is a filename with Alloy Steel assigned; nothing in the model says it transmits torque from the motor to the rotor. Roles and relations are absent | **partly** |
+| **C6** change it conversationally after it exists | Yes, and this is its strongest clause by some distance. The blade-repair exchange is conversational modification of an existing assembly, verified and reported | **yes** |
+| **C7** behaves and changes through time | 29 active mates, gears and rotors linked, a Motion Study document exists. But the agent explicitly "kept the animation removed and left the assembly in the Model tab". Mates are constraints, not scrubbable recorded state through time | **partly** |
+| **C8** through understanding | It inspects reference geometry and reproduces it, checked by boolean subtraction. That is geometric fidelity, not understanding of what a helicopter is or why it has these parts. Its own benchmark rates strong spatial reasoning as Limited | **partly** |
+
+Two clear yes, five partly, one no. **H8 holds.** Nobody observed so far occupies all eight
+clauses, and this is the closest any observation has come on C6.
+
+### The owner's question, answered directly (`OWNER_STATED`)
+
+> "claude buddy should i worid about now my product because it already build this what i am
+> making ?"
+
+**No, and the reason is specific rather than reassuring.**
+
+**What they built is not what you are building.** The headline demo takes a helicopter that
+already exists as CAD files and rebuilds it so each part carries a fresh feature tree. The
+reference contained 41 unique parts; the output contained 41 unique parts. The machine's
+job was fidelity to something already there, and the verification it is rightly proud of is
+a fidelity check: subtract the rebuild from the reference and find nothing left. NEXA's job
+is to produce a thing that did not exist, from a sentence, by a person who does not own
+SolidWorks.
+
+**They need the tool you are removing.** MecAgent is an agent harness driving SolidWorks
+2026 through an open session. The whole value proposition requires the user to already have
+the CAD package, already know what a mate is, and already be able to answer "does the blade
+stay attached when you drag it". Five hours and 205 dollars of tokens bought the
+re-parameterisation of a model that already existed. That is the cost of putting an
+intelligence on the outside of a human interface.
+
+**Their own benchmark names your ground as their weak spot.** The company rates strong
+spatial reasoning as Limited and complex multi-body geometry as Medium, and the CPO has
+written that models are "not yet fully constrained" and "still far from something truly
+manufacturable". The understanding layer is where they are weakest and where NEXA starts.
+
+**Where you should genuinely respect them, and it is one clause.** C6 is real. Conversational
+modification of an existing model, with a stated repair, a named mate group `BladeRepair_`,
+a human verification step and a written summary of what changed, is ahead of what NEXA can
+show today. NEXA's N8 lane is exactly this, built out and awaiting your ruling. Their
+version is evidence the lane matters.
+
+**The honest asymmetry.** They are ahead on CAD-grade geometry output and on one
+conversational-modification flow. You are ahead on the thing neither this nor any of the
+previous seven observations has: understanding before geometry, a normal person as the
+user, nothing leaving the machine, and a record that can be held to account. The correct
+response is not to chase SolidWorks-grade feature trees. It is to make NEXA's existing
+advantages visible, and to take the four verification and honesty behaviours below, which
+are cheap and which NEXA has the fields for already.
+
+### The learning for NEXA, and where it improves
+
+1. **Adopt the two-way empty-difference check wherever a reference exists.** "No residual
+   solids when subtracting each rebuilt part from its reference and vice versa" is a
+   computable identity proof. NEXA's world evaluator should use exactly this shape whenever
+   it has a reference to compare against, and should state the check it ran rather than a
+   verdict word. This sits squarely inside the owner's ruling that validation is independent
+   dimensions and never a ladder: an empty two-way difference is one dimension, and it
+   proves nothing about whether the part should exist.
+
+2. **Report progress against a known denominator, naming what joined the total.** "21 of 41
+   unique parts are now saved. The latest group includes the tail linkage, charging socket,
+   Shaft 2..." NEXA's coarse previews already draw after every pass; they should carry this
+   kind of count and naming so the person can see what has actually landed rather than that
+   something is happening.
+
+3. **Name the blocker, in the product, the moment it blocks.** "The battery's engraved label
+   is the current blocker: the text and spline-outline attempts have not passed the geometry
+   check." Two facts in one sentence: what is stuck, and what was tried. NEXA should never
+   show a stalled step without both.
+
+4. **When blocked, ask one closed question with a recommendation.** The `MARKING` question
+   offered a choice and marked one "(Recommended)". This is the owner's own 2 October rule
+   already implemented by somebody else, and the format is worth copying exactly: a short
+   tag, one question in plain words, options, one recommended.
+
+5. **Ask the human for a verification the machine cannot do, and say why.** The `BLADE TEST`
+   is accompanied by its reason: the agent does not trust mate-error flags and will measure
+   positions afterwards. NEXA should distinguish checks it can compute from checks that need
+   a person, request the latter explicitly, and record the human's answer as evidence with
+   its own grade.
+
+6. **Make interruption recovery a first-class, stated behaviour, and let it change policy.**
+   State what was saved, state what was lost, resume from the saved point, and amend the
+   working rule so the same loss cannot recur. NEXA runs long local-model passes on a
+   machine with no GPU; this is directly applicable, and "save each completed part
+   immediately as it passes verification" is a better default than batching.
+
+7. **Protect the person's existing work in words, not just in code.** "Your repaired
+   helicopter will remain untouched" and "your working model and its unsaved changes will not
+   be overwritten" are two sentences that cost nothing and remove a real fear. NEXA should
+   say what it will not touch before it starts touching anything.
+
+8. **Keep the vendor's own caveat as the standard for NEXA's own language.** "Not yet fully
+   constrained" and "still far from something truly manufacturable" are honest sentences a
+   founder wrote about his own shipped product. When NEXA describes its own output it should
+   be at least this precise about what is not yet true.
+
+9. **Put the named group behind a change.** "Find the new connections under Mates ->
+   `BladeRepair_`." The change is not only described, it is locatable in the artefact. NEXA's
+   append-only reconciliation should produce an equivalent handle the person can go and look
+   at.
+
+### What NEXA must not adopt
+
+- **A headline that describes a different run from the one shown.** "From a specification
+  sheet to an RC helicopter" over a video that opens "Rebuild an RC helicopter, part by part"
+  from "the supplied helicopter CAD files" is the single most important negative lesson here.
+  NEXA must never let the caption outrun the run, and when NEXA publishes a count it must be
+  the count the product printed.
+- **Answering a substantive question with an invitation to try it.** "You should !", "which
+  training data ? and you should try" and the unanswered question about lofts and complex
+  surfacing are three chances to be specific that were not taken.
+- **A figure in a reply that contradicts the pricing page.** Thirty agentic runs against a
+  published seventeen.
+- **Confidentiality as a paid tier.** Privacy mode starts at 99 dollars a month. NEXA's
+  position, that nothing leaves the machine, must never become a feature that varies by plan.
+- **Driving a third-party graphical interface as the architecture.** This is the owner's
+  standing thesis and this observation is its most expensive illustration to date: five hours
+  and 205 dollars to re-parameterise a model that already existed.
+- **Any dependency here.** MecAgent, SolidWorks, Dassault, GPT-6 Astra and every named
+  investor are recorded for understanding only. Nothing is approved and nothing is to be
+  fetched.
+
+### Sharpened risk, honest
+
+This is the most capable system recorded in this file. It produces real SLDPRT files with
+real feature trees containing Hole Wizard tapped holes at M1.4x0.3, assigns Alloy Steel,
+builds 29 working mates, survives a crash, and verifies itself by boolean subtraction in
+both directions. It is backed by three million dollars and claims thirty-five thousand
+installs. On raw mechanical-CAD output NEXA cannot presently compete and should not try.
+
+Three things keep H8 intact. The demonstration rebuilt something that already existed. The
+user must be a CAD engineer with a licence. And the company's own benchmark marks strong
+spatial reasoning as Limited, which is the understanding layer NEXA treats as the
+foundation rather than the frontier.
+
+The uncomfortable part is narrower and should be said plainly. On four behaviours that cost
+almost nothing to implement, named blocker, closed question with a recommendation, human
+verification request with its reason, and interruption recovery that changes policy, a
+competitor is doing in its product what NEXA has written down in its rulings and has not yet
+shown on screen. That gap is closeable this cycle and it is where the effort belongs.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. H8 unchanged.
+
+Do not install, subscribe to, upload to or integrate MecAgent, SolidWorks or any component
+named here. Do not add CAD-grade feature-tree output to NEXA on the strength of this
+observation.
+
+Carry learnings 1 to 5 into the next owner checkpoint as candidate acceptance criteria,
+since all five are close to behaviours NEXA has already ruled for and has not yet displayed.
+Carry learning 6 into the long-run and interruption handling already in use for local-model
+passes. Record the central discrepancy between post and video as a standing caution about
+reading any vendor demo in this category. MecAgent joins the `Q11` watch list alongside Zoo
+Zookeeper and Fredgolm.
+
+This observation is not a market census and proves no moat.
+
+### Sources checked (13 October 2026)
+
+- Owner screenshots, the post text and the comment thread, supplied 13 Oct 2026
+- MecAgent product site, capabilities and pricing - <https://mecagent.com/>
+- DEVELOP3D, MecAgent targets complex CAD tasks with GPT-6 Astra powered V2 -
+  <https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2>
+- MecAgent on X, the harness announcement -
+  <https://x.com/MecAgent/status/2097676816592797816>
+- MecAgent spec-to-CAD drone video, a separate demo from the helicopter rebuild -
+  <https://www.youtube.com/watch?v=_twtNuzZw-8>
+- Alexandre Senet, profile - <https://www.linkedin.com/in/alexandre-senet/>
+- Owein Dourneau, profile - <https://www.linkedin.com/in/owein-dourneau-a7205017b/>
+- Founders Inc. portfolio entry - <https://f.inc/portfolio/mecagent/>
+- Crunchbase company profile - <https://www.crunchbase.com/organization/mecagent>
+- Tracxn company profile, team and funding -
+  <https://tracxn.com/d/companies/mecagent/__Q0bwlzhNVBM_NOTvGyJS_5W0gHPJDGFIM-pCv6_oE2s>
+- FrenchWeb, the 2.75 million euro raise -
+  <https://www.frenchweb.fr/mecagent-leve-275-millions-deuros-pour-automatiser-la-conception-mecanique-grace-a-lia/454524>
+- MecAgent blog, the earlier GPT-5.6 generation of the same product -
+  <https://mecagent.com/blog/ai-in-mechanical-engineering-redefining-cad-with-gpt-5-6-and-mecagent>
+- ENGtechnica, AI meets CAD, MecAgent's push to automate mechanical design -
+  <https://engtechnica.com/ai-meets-cad-mecagents-push-to-automate-mechanical-design/>
+
+---
+---
+
+# SOURCE 15 of 15 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 13 October 2026.
+
+## MecAgent V2.0.0, the full product film: architecture, mechanism and product surface, read frame by frame (observed 13 October 2026)
+
+### Status and scope
+
+The owner supplied thirty-five screenshots of a second, longer MecAgent post published
+the same day this record was written. He asked for something different from the usual
+read: **not** a true-or-false check of the vendor's claims, but an **architecture and
+mechanism** extraction, front end and back end, plus the product view, written out in
+full before any judgement. He then asked for the NEXA learning against the vision and
+goal, where NEXA fails and lags, where to improve and why, why NEXA would be the better
+product, and whether he should stop building because this system already turns natural
+language into a model.
+
+This is a `Q11` external-capability observation. It amends no charter, approves no
+dependency, adds no interface, closes no checkpoint and changes no R0-R8, N0-N13 or
+nexa4d verdict. The Part 5 correction boundary copied in source 2 governs.
+
+**This section is self-contained with one exception, which is deliberate and marked: it
+corrects a finding recorded in source 14.** That correction is stated immediately below
+so it cannot be missed.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by MecAgent's own site, user guide, blog, a
+  founder interview, or trade coverage read on 13 October 2026;
+- `ARCHITECTURE_INFERRED`: a reading of the mechanism drawn from what is on screen,
+  marked as inference rather than fact;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here;
+- `OWNER_STATED`: the owner's own words.
+
+### Correction to source 14, stated first
+
+Source 14 recorded that the 5 October post claimed "From a specification sheet to an RC
+helicopter" while its video showed "Rebuild an RC helicopter, part by part" from supplied
+reference CAD files. That observation about **that video** stands.
+
+**This film shows the spec-to-CAD run itself, and it is real.** At 0:17 the composer
+holds two files, a photograph of an RC helicopter and `RC_Helicopter_Specification PDF`,
+plus four knowledge folders. The prompt is `Create an RC helicopter based on my spec.`
+At 0:21 the task list reads `Read the spec and the reference photo`, `Model every part in
+SolidWorks`, `Assemble the sub-assemblies`, `Verify placements and mates`. At 0:25 all
+four are ticked and a complete helicopter assembly stands in SolidWorks.
+
+So the honest position is: the 5 October post attached the wrong video to its headline,
+and the capability the headline described exists and is shown here. Source 14's narrow
+objection was about the pairing, not the capability, and this record says so plainly.
+
+Two caveats remain visible on screen. The spec run was given **a photograph of the
+finished product** alongside the specification, so it is reproduction from a spec and a
+picture rather than invention from a requirement. And the status bar of the completed
+assembly at 0:25 reads **`Under Defined`**, which matches the chief product officer's own
+published statement that models are "not yet fully constrained".
+
+### Who posted it, and what it says (`POST_ASSERTED`)
+
+**Alexandre Senet**, verified, 1st-degree connection, `Co-founder & CPO @MecAgent |
+Mechanical Engineer & Industrial Designer`, posted **10 hours** before capture, so on
+13 October 2026.
+
+> Introducing MecAgent V2.0.0 - The Future of AI & CAD.
+>
+> Pushing the boundaries of what AI can do in CAD today.
+>
+> MecAgent V2.0.0 is available now. Try it for free at mecagent.com.
+>
+> #AI #CAD #MechanicalEngineering #MecAgent
+
+Three sentences. The product film carries the argument. Unlike the 5 October post there
+are no numbers in the text to check, which is itself a change.
+
+### What was observed, chapter by chapter (`SCREENSHOT_OBSERVED`)
+
+The film is a chaptered product reel, roughly 2 minutes 24 seconds, with a gold-on-black
+title card for each chapter and either a full-screen interface close-up or a SolidWorks
+plus copilot split.
+
+---
+
+**Opening, 0:02.** SolidWorks Design on the left holding `RC Helicopter - Motion.SLDASM`
+with a finished **orange** helicopter. The copilot window on the right is empty and
+reads: **`What would you like to build?`** with the subtitle **`Describe your part, its
+dimensions, and the details that matter. We'll build it together in SolidWorks.`** The
+composer reads `Ask for anything...` with an effort selector set to `High`.
+
+---
+
+**`Your design rules.` 0:13.** The composer's `+` menu is open. Five entries:
+
+| Entry | Description shown |
+|---|---|
+| Add photos & files | Upload from computer |
+| General Knowledges | Add specific knowledge to your request. |
+| Macro mode | Create reusable macro for your workflows. |
+| Remix Macros | Remix a macro to adapt it to your workflow. |
+| Sketch | Sketch what you want to create in your CAD software. |
+
+A `2 files` chip sits behind the menu. The prompt already reads
+`Create an RC helicopter based on my spec.` and the effort selector reads **`Extra
+Light`**.
+
+---
+
+**`Pick the right model for the job.` 0:17.** Two stacked trays above the composer:
+
+- **`Knowledges`** with four folder chips: `Design rules`, `Standards & GD&T`,
+  `Manufacturing process`, `Drawing templates`.
+- **`Files`**, `2 files`: a photograph of a black and silver RC helicopter, and a PDF chip
+  `RC_Helicopter_Specification PDF.`
+
+The effort selector has been changed to **`Max`** and the send button is highlighted. The
+chapter title is the instruction: effort is a per-request choice the user makes.
+
+---
+
+**`Spec-to-CAD.` 0:21 to 0:25.** Three frames.
+
+At 0:21, SolidWorks holds `Part8` showing a battery body annotated
+`12V Lithium / Label represented as annotation`. Its tree runs `Boss-Extrude1`,
+`Cut-Extrude1`, `Fillet1`, `Fillet2`, `Boss-Extrude2`, `Fillet3`, then `3DSketch5`,
+`Plane5`, `3DSketch6`, `Plane6`, `3DSketch7`, `Plane7`. The copilot header shows a named
+session, **`RC Helicopter`**, with chips `2 files` and `4 knowledges`, the user prompt,
+and `Task progress (1/4)`.
+
+At 0:23, `Part11` shows a canopy as a cage of eleven profile sketches on eleven planes,
+`Sketch1` through `Sketch11` each with its own `_PlaneAnchors` and `_Plane`. This is loft
+preparation, and it answers the question a commenter asked on the earlier post about
+whether the harness handles more than revolves and extrudes.
+
+At 0:25, the complete assembly stands. The tree lists real components:
+`Back propeller`, `Tail shaft`, `Fin-Side wing`, `Tail Connector`,
+`Chassis-support Panel 2 side`, `Panel spacer`, `Gear 1` to `Gear 3`, `Bearings`,
+`long motor`, `Shorter motor`, `Bearing Holder`, `Motor Housing`,
+`Chassis-frame support 2` and `3`, `Charger socket`, `Screen`, `Shaft 2` to `Shaft 4`,
+`Blade`, `Blade 2 B`, `blade Holder 2`, `Stabiliser Stem-connector`, `Balance weight`.
+`Task progress (4/4)`, all ticked. The status bar reads **`Under Defined`**.
+
+---
+
+**`Ask AI to do anything in your CAD software.` `In plain English.` 0:28.** A vertical
+scrolling capability list with `STEP -> SLDPRT` highlighted, surrounded by `Image-to-CAD`,
+`CAD -> Drawing`, `Drawing -> CAD`, `Text to CAD macros` and `Feature tree cleanup`.
+
+---
+
+**`Design & material application.` 0:34 to 0:37.** The prompt is
+`Apply the relevant materials and colors to all the parts of my assembly`, attached to a
+photograph chip `High-Speed Orange RC Helicopter PNG.`
+
+At 0:35 the copilot answers a question card and then states its plan in full:
+
+> I'll use 6061 aluminum for the structure, alloy steel for shafts/gears/bearings, nylon
+> for the blades and molded supports, ABS for the canopy, and polycarbonate for the
+> windshield. The battery and PCB will use simplified housing/substrate materials, **not
+> certified whole-component properties**.
+>
+> The orange-and-black pattern will follow the existing faces; **I won't split surfaces or
+> add geometry to create paint bands.**
+
+then
+
+> The material grades are assigned. I'm refining the appearance layers so the orange canopy
+> accents remain visible over the black base and the frame reads as silver rather than dark
+> gray.
+
+The answered question card above reads `Per-component materials (Recommended)`. The part
+on screen, `Shaft 2.SLDPRT`, now carries **`Alloy Steel`** and an `Equations` node in its
+tree. `Task Progress (2/3)`, third step in flight:
+`Verify the visual result, geometry and mates, then save the assembly and parts.`
+
+At 0:37 a before and after card: **`Black · white · silver`** becomes
+**`High-speed orange · materials applied`**.
+
+Two sentences there matter more than the colour change. It declares a constraint it is
+imposing on itself, that it will not add geometry to fake paint bands. And it labels the
+battery and PCB materials as simplified rather than certified.
+
+---
+
+**`CAD -> Drawing.` 0:40 to 0:45.** Prompt: `Create the drawings for each part.`
+
+At 0:43 the copilot reports on the model it is drawing from:
+
+> All 41 parts are now saved. With the canopy approximation you approved, the finished
+> screen and front glass show sampled maximum deviations of about **0.023 mm and 0.027 mm**.
+> I'm now assembling the rebuilt parts in the reference positions.
+>
+> The dependency audit found that the **mirrored blade still points to the original
+> reference file**. I'm correcting that link and rebuilding the affected assemblies before
+> packaging the model.
+>
+> The rebuilt assembly now contains **56 part instances across 41 unique parts and three
+> subassemblies**. Placement checks match the reference, and all dependencies point to
+> rebuilt files. The components are fixed in place; **the original motion mates have not
+> been recreated.**
+
+and closes with three artefacts and a caveat block:
+
+> **Rebuilt the helicopter with 41 parts, 3 subassemblies and 56 part instances.**
+> - Download SolidWorks package
+> - Download STEP model
+> - **Verification report**
+>
+> **Notes:** Components are fixed in the reference positions; motion mates were not
+> recreated. Your approved battery-label and canopy changes are included. Some complex
+> sketch profiles remain fix... [truncated] ...measured geometry.
+
+At 0:45 a drawing document `H-P021 - Fin mount holder back - Sheet1` with five sheets,
+`Sheet1` and `Detail-02` through `Detail-05`, twenty drawing views in total. The copilot
+pane shows the instruction that produced it, and it is not a short prompt. It is a
+standing procedure:
+
+> Using the currently open SolidWorks assembly, create engineering drawings for every part,
+> every subassembly, and the top-level assembly.
+>
+> **1. Part drawings**
+> Create one drawing per unique part and per configuration with different geometry. Analyze
+> its geometry, material, and function within the assembly to infer the most likely
+> manufacturing process.
+>
+> Adapt the views, dimensions, and annotations to that process:
+> - **Machining / turning**: overall finished dimensions, diameters, lengths, shoulders,
+>   pockets, slots, holes, threads, depths, and functional radii.
+> - **Sheet metal**: folded and flat-pattern views, thickness, bend angles and radii, bend
+>   directions, and cutout dimensions. Use the model's existing flat-pattern parameters
+>   where available.
+> - **Weldments**: cut lengths, positioning dimensions, member identification, and
+>   appropriate welding symbols.
+> - **Molding / injection molding / casting**: functional dimensions, important wall
+>   thicknesses, draft angles, and surfaces requiring machining, where identifiable.
+> - **Additive manufacturing**: functional dimensions, interfaces, and surfaces requiring
+>   post-processing.
+> - **Other processes**: follow the same approach, adapting the dimensions to the required
+>   manufacturing operations.
+>
+> Select the orthographic, section, and detail views needed to fully define each part. Add
+> an isometric view for clarity. Prioritize **functional dimensions that are useful for
+> manufacturing and in...** [truncated]
+
+---
+
+**`Exploded views.` 0:52 to 0:54.** Prompt `Create an exploded view of my assembly`. The
+result is a rendered explode of the orange helicopter with the rotor head lifted clear,
+the tail boom drawn out left, the canopy right, and the chassis stack in the centre.
+
+---
+
+**`Assembly -> Drawing & BOM.` 1:00 to 1:03.** Prompt:
+`Create an assembly drawing using my drawing template, including balloons, an exploded
+view, and a BOM.` with an attached template chip `MecAgent_A3_Compact_V3 (2).SLDDRW`.
+
+The copilot inspects before acting:
+
+> **Your A3 template is blank**, and the helicopter assembly **already has an exploded
+> view**. I'll use that explode state and add assembled views, a parts-only BOM, and
+> item-number balloons. The source assembly has unsaved changes; **I'll leave it unsaved.**
+
+At 1:03 the finished A3 sheet: exploded isometric with **41 numbered balloons**, a
+`REVISION RECORD` table, and a BOM listing all forty-one part numbers with quantities, from
+`1 Panel spacer` quantity 4 through `41 PCB Electric circuit`. Caption:
+`EXPLODED ASSEMBLY - SCALE 1:3 / BOM: PARTS ONLY / CONFIGURATION: MOTION`.
+
+The title block carries `THIRD-ANGLE PROJECTION`, `DEMONSTRATION TEMPLATE`,
+`DRAWING TITLE RC HELICOPTER - ASSEMBLY`, `DRAWING NUMBER RC-HELI-ASM`, `REVISION A`,
+`STATUS DEMO ONLY`, `DRAWN BY MecAgent`, `TEMPLATE CREATED 2026-10-05`.
+
+The general notes block is worth quoting because of what it admits:
+
+> Dimensions in mm. Do not scale. Material / finish: see title block.
+> Tolerances: .X ±0.05; .XX ±0.005; .XXX ±0.0005 mm. Angles: ±0.1°.
+> Remove burrs and sharp edges; edge break 0.1-0.4 mm.
+> Interpret per ISO GPS standards (reference requirement).
+> **Demonstration only; reference geometry not certified.**
+> **NOT FOR PRODUCTION — replace with approved requirements.**
+
+plus a proprietary and confidential notice naming MecAgent Inc.
+
+---
+
+**`...and go even further.` 1:06 to 1:09.** Prompt:
+`Export my assembly's BOM to Excel. Include the materials, color, weight, volume and
+manufacturing methods for each part in the BOM`.
+
+The copilot raises a question card tagged `METHODS`:
+
+> The parts have assigned materials and colors, but **no manufacturing-process properties**.
+> How should manufacturing methods be included?
+> ✓ **Suggest likely methods**
+
+then states the evidence grade of what it is about to produce:
+
+> I'll preserve the BOM item numbers and quantities, add CAD materials and colors, and
+> calculate per-part mass and volume. **Manufacturing methods will be labeled as
+> suggestions.** The weight values will reflect the CAD model and assigned densities—**not
+> supplier-certified weights**, particularly for motors, the battery, and electronics.
+
+`Task Progress (1/3)` second step: `Build an Excel BOM with verified properties and
+**clearly marked missing data**.`
+
+At 1:09 the finished spreadsheet, columns `# | Part | Qty | Material | Color | Unit weight
+(g) | Unit volume (mm³) | Manufacturing method`:
+
+| # | Part | Qty | Material | Unit weight (g) | Manufacturing method |
+|---|---|---|---|---|---|
+| 1 | Panel spacer | 4 | 6061 Alloy | 0.1653 | CNC turning & axial drilling |
+| 2 | Back motor holder | 1 | Nylon 101 | 0.2648 | Injection molding |
+| 3 | Tail motor | 1 | Alloy Steel | 2.6066 | **Buy — supplier assembly** |
+| 7 | Back propeller | 1 | Nylon 101 | 0.0432 | Injection molding; trim & balance |
+| 8 | Tail shaft | 1 | 6061 Alloy | 0.6203 | Cut extruded aluminum stock |
+| 12 | Gear 2 | 1 | Alloy Steel | 1.8040 | Turn blank; hob teeth |
+| 14 | Bearings | 2 | Alloy Steel | 0.0389 | **Buy — precision bearing** |
+| 16 | Bearing holder | 1 | 6061 Alloy | 0.9521 | CNC milling, boring & drilling |
+| 17 | Screen | 1 | Polycarbonate | 0.7330 | Thermoform PC sheet; trim |
+
+Eighteen rows are visible. The make-versus-buy distinction is present and correct.
+
+---
+
+**`Configurations & equations.` 1:15 to 1:23.** Prompt:
+`Create multiple configurations and length variations for my propellers: small, standard
+and large.`
+
+At 1:17 the document is `Lower Rotor - Rigid (Large)` and its tree carries an
+**`Equations`** node, with components named `Blade 2 B - Small75`, `Blade 2 B - Large125`
+and suppressed variants greyed out. A badge reads `Lower rotor · Large 125%`.
+
+At 1:23 three renders side by side with **measured** spans, not nominal ones:
+
+| Configuration | Main-blade span |
+|---|---|
+| Small 75% | 75.01 mm |
+| Standard 100% | 100.02 mm |
+| Large 125% | 125.02 mm |
+
+---
+
+**`Motion from text.` 1:27.** `RC Helicopter - Motion.SLDASM` with the SolidWorks
+MotionManager open: an `Animation` timeline from 0 to 20 seconds, tracks for
+`Orientation and Camera V...`, `Lights and Cameras`, **`RotaryMotor1`** and
+**`RotaryMotor9`** with yellow duration bars to about 6 seconds, then one track per
+component.
+
+The copilot reports, then is corrected conversationally:
+
+> **Download the repaired close-up MP4** File saved.
+> - Close front three-quarter view centered on the helicopter's head.
+> - Blade roots and stabilizer parts reseated and constrained.
+> - **16 rigid rotor connections and 3 body-support mates, with zero mate error**
+> - Rotor attachments checked throughout the 8-second animation.
+>
+> The final study is open at its start in SolidWorks. Assembly changes remain unsaved.
+
+User: `Perfect, but do a front three-quarter view, not a side view.`
+
+> I'll move the camera farther around toward the nose so the view is clearly front
+> three-quarter, while keeping the close-up framing and repaired rotor constraints.
+>
+> **Download the front three-quarter MP4** File saved.
+> The camera is now farther toward the nose, showing the front prominently while retaining
+> the close-up framing. **The repaired rotor constraints are unchanged.**
+
+---
+
+**`Text to CAD macros.` 1:37.** A card headed `SolidWorks Automation`,
+`Automation is running...`, named **`SW25, SW24, STEP & DXF Export Macro`**, with a red
+`Stop Automation` button and a gold `Add to favorites` button, timestamped `11:55 AM`.
+Below it three target chips: `SOLIDWORKS 2025` ticked, `SOLIDWORKS 2024` ticked,
+`STEP AP214` spinning.
+
+On the right, a Windows explorer window showing an output folder
+`Parts_Large_20261009_010757` containing **104 items** with names like
+`0004_0002_0002_Back propeller - FixtePNz_Default_Default_Default_SW2024.SLDPRT`.
+
+The copilot text in this chapter is the most careful in the whole film:
+
+> I'm adding the separate copy setting required by the advanced save options. **Please don't
+> save the assembly yet**—the test changed its in-memory references, although it didn't
+> overwrite the original part files.
+>
+> The fix compiles. I'll rerun the export to check that it leaves the assembly's current
+> references unchanged. The folder chooser will appear again; choose a destination for the
+> verification run. **This won't repair references changed by the earlier runs.**
+>
+> Updated: all exports and `export-report.csv` now go into one folder, with no format
+> subfolders. Native files use `_SW2025` and `_SW2024` suffixes.
+>
+> **Verified**: all files in each native version plus **41 STEP files—123 exports, zero
+> reported errors. No sheet-metal parts were detected.**
+>
+> Latest output folder: `Parts_Large_20261009_010757_33...`
+> To use it again, activate your assembly, click **Run**, and choose a destination.
+>
+> **Important**: I also fixed the save-back reference issue; the final test left references
+> unchanged. Earlier tests had already redirected the open assembly to exported copies.
+> **Those references have not been restored—review them before saving. I have not closed or
+> reverted your documents because they contained pre-existing unsaved work.**
+
+A second automation card below reads `Automation stopped`,
+`Execution was cancelled by user request.`, with `Run Automation` and
+`Save to My automations`.
+
+---
+
+**`Save. Share. Reuse.` 1:40.** The `My automations` panel with a `Public automations`
+button. Cards carry a name, a one-line description, a coloured category tag, an age, a use
+count, and `Run` plus `Remix` buttons:
+
+| Automation | Tag | Age and uses |
+|---|---|---|
+| Export assembly parts package | Export | Just now, 1 use |
+| (vise build) | Assembly | 1 month ago, 0 uses |
+| Remove coincident mate constraint | Function | 1 month ago, 1 use |
+| Apply materials and colors | Visualization, Display | 1 month ago, 2 uses |
+| Create complete vise assembly | Assembly | 1 month ago, 2 uses |
+
+The left menu is the product's whole navigation: `New chat`, `General knowledges`,
+`My Automations`, `Macro library`.
+
+---
+
+**`Explore the macro library.` 1:43 to 1:45.** A counter animates from **47** to **407**
+over the caption `community-shared automations` and the instruction
+`Copy one. Remix it. Run it.` The panel reads `Public automations`,
+`Browse and copy community-shared automations`, with category tabs `Sheet metal`,
+`Drawing`, `Export`, `Assembly`, `Part`, `Sketch`, `Analysis & Utilities`,
+`Appearance & Visualization`, and the line **`Showing 20 of 500 public automations`**.
+
+Entries carry real use counts and share dates:
+
+| Automation | Uses | Shared |
+|---|---|---|
+| Create 3D Gear Model | 354 | 2 months ago |
+| DXF sheet packing and nesting layout generator | 208 | 4 months ago |
+| Create 3D point cloud from XYZ coordinates | 111 | 10 months ago |
+| Split multi-body part into configs | 109 | 10 months ago |
+| Validate missing hole callouts in drawings | 63 | 11 months ago |
+| Create wall cutouts for pipe passthrough | 49 | 10 months ago |
+| Close all documents except active | 45 | 8 months ago |
+| Create wing or turbine blade profiles from CSV | 22 | 10 months ago |
+
+---
+
+**`Live.`** `Copilot drives SolidWorks right in front of you.` A monitor shows SolidWorks
+with a red **`LIVE`** badge and the final assembly being built component by component. The
+copilot narrates:
+
+> Continuing from the 14 items already placed, keeping the current centered view. The
+> remaining panels, landing legs, tail, rotor assembly, and canopy are next.
+>
+> The chassis and landing gear are complete. I'm installing the tail and rotor
+> subassemblies, then closing the canopy.
+
+`Task Progress (1/3)`, first step `Prepare an empty final assembly with a fixed, centered
+view.` ticked. Status bar reads `Fully Defined`.
+
+---
+
+**Background Tasks, three chapters.** A panel headed `Background Tasks` with
+`Start a background task`, the instruction `Drop a file on a task. Keep working while it
+runs.`, a `+ New Task` button, and five task-type cards:
+
+| Task type | Description shown |
+|---|---|
+| Drawing-to-CAD | Turn a drawing into an editable part. |
+| CAD-to-Drawing | Create a drawing from a CAD model. |
+| STEP-to-SLDPRT | Rebuild a STEP file as native features. |
+| Text-to-CAD | Create a part from scratch. |
+| Macro Generation | Automate any SolidWorks workflow. |
+
+The task table carries an input thumbnail, a coloured type chip and a status. Observed
+entries: `manifold_v2.png` as Drawing-to-CAD, `rc_heli_frame.STEP` as STEP-to-SLDPRT,
+`part_101.SLDPRT` as CAD-to-Drawing, `IBC Assembly.STEP` as STEP-to-SLDPRT,
+`input_101.png` as Drawing-to-CAD. Outputs shown: a rendered machined bracket
+`part_101.SLDPRT`, and a full engineering drawing with section A-A, hole callouts such as
+`6 XM12x1.75-6H - 15 DEEP CSINK D12 X90°`, and a title block reading
+`Drawing generated by MecAgent Copilot / Part 101 - background task`.
+
+---
+
+**`STEP -> SLDPRT.` 2:16.** A before and after on an IBC container:
+
+- **`BEFORE · IMPORTED STEP`**, tree showing `Solid Bodies(14)` and a red-outlined list
+  `Container reference body 1` through `Container reference body 11` and beyond. Caption:
+  **`14 dumb solid bodies · no history`**.
+- **`AFTER · NATIVE SLDPRT`**, tree showing `Solid Bodies(1)` and a gold-outlined feature
+  list with **descriptive names**: `Cap envelope D190 simplif...`,
+  `Vent boss D70 sketch plan`, `Vent boss D70`, `Vent grip base D80 sketch`,
+  `Vent grip base D80`, `Vent grip sketch plane`, `Vent grip`, plus
+  `Four corner gussets plane` and `Gusset thickness 1`. Caption:
+  **`Rebuilt as an editable feature tree`**.
+
+Those feature names are not `Boss-Extrude1`. They carry the thing's purpose and its
+driving dimension.
+
+---
+
+**`Automate anything.` 2:20.** A `New background task` panel tagged `Custom`:
+`Describe any task — Copilot builds the automation and runs it in the background.` The
+prompt reads:
+
+> Every evening, rename the new parts to our naming convention and export a PDF of each
+> drawing.
+
+with two chips beneath it, **`Every evening · 7:00 PM`** and
+**`RC Helicopter · all new parts`**, and a gold `Run in background` button. A floating
+label names the result `Nightly rename + PDF export`.
+
+---
+
+**`Automate anything in the background.` 2:24.** A split caption.
+
+Left, a monitor with SolidWorks showing a dimensioned chassis sketch:
+**`YOU · IN SOLIDWORKS`** / `Keep working, nothing waits`.
+
+Right, the task panel headed `Background Tasks` with **`5 running`**:
+
+| Type | Status |
+|---|---|
+| Text-to-CAD | Running 12% |
+| Macro Generation | Running 20% |
+| STEP-to-SLDPRT | Running 38% |
+| Drawing-to-CAD | Running 36% |
+| CAD-to-Drawing | Running 68% |
+| Custom | Completed |
+| STEP-to-SLDPRT | Completed |
+
+Caption: **`COPILOT · IN THE BACKGROUND`** / `Every task runs in parallel`.
+
+### The architecture, as the owner asked for it
+
+This section separates what is visible, what the company says, and what is inference.
+
+#### Front end (`SCREENSHOT_OBSERVED`)
+
+A **separate desktop window** titled `MecAgent Copilot`, placed beside SolidWorks rather
+than inside it. Its structure:
+
+- **Navigation**: four items only. `New chat`, `General knowledges`, `My Automations`,
+  `Macro library`. The whole product is those four plus the background task view.
+- **Session identity**: a named, switchable project at the top of the pane, `RC Helicopter`.
+- **Transcript**: alternating `CAD activity` and `Working in SolidWorks` blocks, each
+  timestamped, with user messages right-aligned.
+- **Plan card**: `Task Progress (n/m)` with a tick, a spinner and empty circles. It is
+  rewritten when circumstances change, and the counts reset when a new phase starts.
+- **Question card**: headed `Your answers`, carrying a short uppercase **tag** naming the
+  decision class, one question in plain words, and options with one marked
+  `(Recommended)`. Observed tags across both films: `REBUILD`, `MARKING`, `METHODS`,
+  `BLADE TEST`.
+- **Composer**: a `+` menu with five entries, attachment chips showing counts
+  (`2 files`, `4 knowledges`, `1 Docs`), a per-request **effort selector** with at least
+  `Extra Light`, `High` and `Max`, and a send button.
+- **Artefact links inline**: `Download SolidWorks package`, `Download STEP model`,
+  `Verification report`, `Download the repaired close-up MP4`.
+- **Background task board**: five fixed task types plus `Custom`, a table with input
+  thumbnail, type chip and percentage, and scheduling and scope chips.
+- **Automation cards**: name, description, category tag, age, **use count**, `Run`,
+  `Remix`.
+
+#### Back end and mechanism
+
+`PRIMARY_SOURCE_SUPPORTED`. MecAgent describes itself as **"a bridge, translating AI's
+general coding capabilities into highly specific APIs for leading CAD environments"**. Its
+chief executive, interviewed by Xometry, described the core act as scripting: **"you're
+creating a script that calls functions within your CAD software"**. A third-party
+directory states it generates and executes CAD automation and text-to-CAD workflows
+through the SolidWorks API. The download page lists SolidWorks 2024, 2025 and 2026, and
+says **native add-ins are coming**, which indicates the current build drives the
+application from outside rather than living inside it.
+
+`ARCHITECTURE_INFERRED`, from the transcript text on screen. The loop is:
+
+1. **Read application state.** Direct evidence: "Your A3 template is blank, and the
+   helicopter assembly already has an exploded view", "SolidWorks now has no open
+   documents", "No sheet-metal parts were detected", "The reference helicopter contains 41
+   unique parts and 56 part instances".
+2. **Plan into a short ordered list** and show it.
+3. **Act through the API**, either as a live driven session or by generating a reusable
+   macro, which is the same capability saved for reuse.
+4. **Measure the result with computable checks.** Observed: boolean subtraction both ways,
+   sampled maximum deviation in millimetres, mate-error count, dependency audit, export
+   count against expected.
+5. **Ask the human only where no computable check exists**, as a tagged closed question.
+6. **Replan on interruption**, stating what survived and what was lost.
+7. **Package artefacts** and attach a caveat block naming what was not done.
+
+Two execution modes therefore exist and they matter: an **interactive agent** that drives
+the live session, and a **compiled artefact**, the macro, that is deterministic,
+inspectable, runnable again, shareable and version-targeted at SolidWorks 2024 and 2025.
+The second is what turns a one-off run into an asset.
+
+**Knowledge handling.** Four user-curated folders, `Design rules`, `Standards & GD&T`,
+`Manufacturing process` and `Drawing templates`, attached per request and counted in the
+composer. This is the firm's own standards made available to the agent, which is why the
+drawing instruction at 0:45 can be a long standing procedure rather than a prompt.
+
+**Data handling** (`PRIMARY_SOURCE_SUPPORTED`). The chief executive stated that customer
+CAD models are not retrieved or retained and are processed on the fly, while chat history
+and automation scripts are stored on AWS, under GDPR. The published pricing makes
+`Privacy mode` a paid feature from 99 dollars a month. Both things are true at once.
+
+#### Product and commercial view
+
+- **Positioning**: `Ask AI to do anything in your CAD software. In plain English.`
+- **Surface**: an onboarding line that teaches the prompt format,
+  `Describe your part, its dimensions, and the details that matter.`
+- **Pricing** (published): Free, 3,000 tokens, 17 agentic runs, 38 macros. Starter, 99
+  dollars a month, 15,000 tokens, 40 runs, privacy mode. Advanced+, 499 dollars a month
+  per seat, 90,000 tokens, 220 runs. Enterprise via sales, SOC 2 examination completed.
+- **Company**: founded 2025 by Owein Dourneau, Alexandre Senet and Guillaume Debregeas,
+  about 2.75 million euros raised, in excess of 35,000 installs claimed, Onshape variant on
+  the roadmap.
+- **Flywheel**: 500 public automations with visible use counts, categories and ages, plus
+  `Remix`. Every solved problem becomes a reusable, shareable object. This is the part of
+  the product that compounds.
+- **Honesty on the artefact**: the generated drawing itself prints
+  `Demonstration only; reference geometry not certified` and
+  `NOT FOR PRODUCTION — replace with approved requirements`.
+
+### Classification against the vision sentence (the eight clauses of source 12)
+
+| Clause | MecAgent V2.0.0 after this film | Verdict |
+|---|---|---|
+| **C1** a normal person | Needs a SolidWorks 2024-2026 licence. Needs to answer questions about engraved labels, per-component materials and manufacturing-method inference. Needs to curate `Standards & GD&T` folders | **no** |
+| **C2** any physical thing | Mechanical parts and assemblies within what SolidWorks models. Not a home, a park, a city | **partly** |
+| **C3** natural language | Yes, and the onboarding teaches the format | **yes** |
+| **C4** immediately and persistently | Persistent strongly: SLDPRT, SLDASM, SLDDRW, STEP, DXF, PDF, Excel, MP4, all downloadable with a verification report. Immediate no: hours of runtime, and the 5 October run cost 205 dollars of tokens | **partly** |
+| **C5** explore every part | Named components with feature trees, a 41-row BOM with mass, volume, material and process, balloons and drawings. The STEP rebuild even names features by purpose. Still construction operations and properties, not roles and relations. Nothing says the gear transmits torque from the motor to the rotor | **partly, and the strongest partly recorded so far** |
+| **C6** change it conversationally | Yes. Materials by photograph, camera angle by correction, propeller configurations by sentence, a nightly automation by description | **yes** |
+| **C7** behaves and changes through time | Real motion: `RotaryMotor1` and `RotaryMotor9` on a 20-second timeline, 16 rigid rotor connections with zero mate error, an 8-second animation checked throughout, MP4 exported. This is the closest to C7 yet. It is still a SolidWorks Motion Study, an animation of mates, not scrubbable recorded state with a history | **partly** |
+| **C8** through understanding | It infers manufacturing process from geometry, material and function, and distinguishes make from buy. That is real engineering inference. But it reasons from a reference photograph and a spec PDF toward CAD operations, and its own benchmark still rates strong spatial reasoning as Limited | **partly** |
+
+Two yes, five partly, one no, with C5, C7 and C8 all stronger than in source 14.
+**H8 holds.** No system observed occupies all eight clauses. This is now the closest any
+has come.
+
+### The owner's question, answered without softening (`OWNER_STATED`)
+
+> "this man already created this application so should i stop making my production because
+> it already prompt natural language text to model it is genrated so i lose the game?"
+
+**No. But the reason has changed shape since source 14, and it deserves a straight
+answer rather than comfort.**
+
+**They have not built what you are building. They have built the thing that sits on top of
+SolidWorks.** Every capability in that film is an operation on a CAD document: model a
+part, apply a material, make a drawing, explode an assembly, build a BOM, add a
+configuration, run a motion study, write a macro. The product's own navigation has four
+items and three of them are about macros. Its ceiling is the SolidWorks API, by its own
+description: a bridge translating general coding ability into a specific CAD API.
+
+**Their user is not your user, and that is structural, not temporary.** To get value from
+that film a person must own a SolidWorks licence, know what a mate is, know what a
+flat-pattern is, be able to curate a `Standards & GD&T` folder, and be able to answer
+whether a 12V Lithium marking should be geometry or annotation. The product is excellent
+for that person. It cannot serve anyone else, ever, because the thing it automates is the
+operation of a tool that person already owns.
+
+**The game you are playing is a different game.** NEXA's sentence is a normal person
+describing any physical thing in natural language and getting something created
+immediately and persistently, explorable part by part, changeable by conversation,
+behaving through time, through understanding. MecAgent scores two of those eight clearly.
+It fails the first one outright and cannot fix that without becoming a different company.
+
+**Where you would lose, if you played their game.** If NEXA's goal were CAD-grade
+mechanical output for engineers, you would lose today and lose badly: they have the
+files, the drawings, the BOM, the exports, the motion, the 500-automation library, 35,000
+installs, three million dollars and a paying customer base. Do not enter that contest.
+
+**The honest uncomfortable part.** They are closing in on C5, C7 and C8 from the geometry
+side. If they ever succeed at the understanding layer they would come at your ground with
+a mature product behind them. Their own benchmark says strong spatial reasoning is Limited
+and their CPO says models are not yet fully constrained, so that has not happened. But it
+is the direction to watch, and it is the reason to move rather than to relax.
+
+### Where NEXA fails and lags, stated plainly
+
+The owner asked this directly. Nine gaps, honestly ordered by how much they cost.
+
+1. **No geometry in the world.** The Generic Creation Core reaches a validated concept
+   structure and says on its own card that nothing is in the world yet. MecAgent produces
+   files a person can open, edit and manufacture from. This is the single largest gap and
+   everything else is secondary to it.
+2. **No downstream chain.** No drawing, no bill of materials, no export, no manufacturing
+   view, no packaged deliverable. MecAgent ships eight artefact types from one session.
+3. **The understanding layer is not yet reliable.** N7 failed 8 of 14 across three runs.
+   The thing NEXA claims as its foundation is the thing not yet passing its own evaluator.
+4. **No reusable asset from a solved problem.** MecAgent turns every success into a named,
+   categorised, re-runnable, shareable automation with a use count. NEXA solves a problem
+   and the solution evaporates. This is the gap that compounds fastest against NEXA.
+5. **No background or parallel execution.** NEXA blocks while a pass runs at nine tokens a
+   second on a CPU. MecAgent runs five tasks in parallel while the user keeps working, and
+   says so in the caption.
+6. **No effort or cost control exposed to the person.** MecAgent lets the user pick
+   `Extra Light` through `Max` per request. NEXA has one model and one speed.
+7. **No evidence grading on the surface.** MecAgent labels manufacturing methods as
+   suggestions, weights as not supplier-certified, missing data as clearly marked, and
+   prints `NOT FOR PRODUCTION` on the drawing itself. NEXA has the fields and does not
+   display them.
+8. **No caveat block on a result.** Every MecAgent deliverable ends with notes naming what
+   was not done: motion mates not recreated, complex sketch profiles still fixed,
+   references not restored. NEXA reports completion without a matching list of what it did
+   not do.
+9. **No named session or project.** `RC Helicopter` sits at the top of their pane and
+   scopes everything. NEXA has no equivalent handle.
+
+**Why these matter, in one line each.** One and two mean NEXA cannot yet be used. Three
+means it cannot yet be trusted. Four means it does not get better with use. Five and six
+mean it wastes the person's time and gives them no lever. Seven, eight and nine mean the
+person cannot tell what NEXA actually knows, and those three are nearly free to fix.
+
+### Where to improve, and why
+
+Ordered by value divided by cost, against NEXA's current position.
+
+1. **Close the gap from validated structure to a thing in the world.** This is the only
+   item on this list that is hard, and it is the one that decides whether NEXA exists. Not
+   SolidWorks-grade features. The smallest honest artefact a person can open, turn, point
+   at and change.
+2. **Make every solved problem into a named, re-runnable object.** NEXA's equivalent of an
+   automation is a saved understanding plus the operations that were approved on it. Give
+   it a name, a category, an age and a use count. This is how a tool stops being a demo.
+   MecAgent's 500-entry library with real use counts, 354 uses on a gear macro, is the
+   proof that this compounds.
+3. **Put the evidence grade and the caveat block on the result card.** Say which numbers
+   are computed, which are estimated, which are defaulted, and end every result with what
+   NEXA did not do. The fields exist. This is display work.
+4. **Adopt the tagged closed question with a recommendation.** A short uppercase tag naming
+   the decision class, one question in plain words, options, one recommended. This is the
+   owner's own 2 October ruling, already implemented by someone else, and the format is
+   free to copy.
+5. **Name the session and scope everything to it.** One handle at the top, like
+   `RC Helicopter`, and every file, knowledge and change belongs to it.
+6. **Run long work in the background with a percentage and let the person keep going.**
+   On a nine-token-a-second machine this is worth more to NEXA than it is to them.
+7. **Expose an effort control.** Even two settings, fast and thorough, turn a frustrating
+   wait into the person's own choice.
+8. **Adopt the two-way empty-difference check and sampled maximum deviation** wherever a
+   reference exists, and print the number the way they print 0.023 mm.
+9. **Let the person bring their own standing knowledge.** Their four folders are the right
+   idea in the wrong domain. NEXA's version is the person's own rules about their home,
+   their site, their constraints, attached per request and counted on screen.
+
+### Why NEXA would be the better product, stated carefully
+
+Not better at making CAD files. Better at a different and larger job, for a person this
+product cannot reach.
+
+1. **No licence, no training, no tool in the middle.** MecAgent's value is bounded by the
+   SolidWorks API and gated behind a SolidWorks seat. NEXA asks for a sentence.
+2. **Nothing leaves the machine.** NEXA runs a local model with no cloud API and nothing
+   downloaded. MecAgent is token-metered cloud with privacy as a 99-dollar feature. For a
+   person with a private project or a firm with confidential geometry, that is not a
+   preference, it is the decision.
+3. **Understanding first, geometry as the projection.** MecAgent reasons in CAD
+   operations, which is why it needs a specification PDF and a photograph of the finished
+   object. NEXA reasons about what a thing is and what it is for, and geometry follows.
+   That is the only route to a person who cannot supply a spec sheet.
+4. **Any physical thing, not one domain.** A home, a building, a park, a stool, an engine.
+   MecAgent is mechanical CAD and says so.
+5. **An accountable record rather than a transcript.** Their chat is excellent and it is
+   still a chat. NEXA's claim is a preserved purpose, a stated gap, graded evidence,
+   recorded authority and an append-only account of what changed and why.
+6. **The person stays the author.** Their own commenters raised deskilling. NEXA's answer
+   is that it shows the purpose it understood, the gap it found and why it chose or held,
+   which is legible work a person can read.
+
+### What NEXA must not adopt
+
+- **Driving a third-party graphical application as the architecture.** This film is the
+  most polished possible version of that choice and it is still the choice the charter
+  rejects.
+- **Confidentiality as a paid tier.**
+- **An effort selector used to shift cost risk onto the person** without telling them what
+  the setting changes.
+- **A counter that animates from 47 to 407** to make a library look larger than the number
+  beneath it.
+- **Any dependency here.** MecAgent, SolidWorks, Dassault, GPT-6 Astra, AWS and every named
+  investor are recorded for understanding only. Nothing is approved and nothing is to be
+  fetched.
+
+### Sharpened risk, honest
+
+This is the most complete product recorded in this file by a wide margin. It takes a
+sentence, a photograph and a PDF and returns parts, an assembly, materials, drawings, a
+balloon-numbered BOM with mass and manufacturing method per part, three propeller
+configurations driven by equations, a motion study with zero mate error, an MP4, a STEP
+package and a verification report. It then turns the work into a reusable automation and
+puts it in a library of 500 that other people's use counts recommend. It labels its own
+artefacts `NOT FOR PRODUCTION`. It warns the user not to save, and explains why it did not
+close their documents.
+
+NEXA today produces a validated concept card and states that nothing is in the world yet.
+
+The gap is real and this record will not pretend otherwise. What keeps H8 intact is that
+every one of those capabilities is an operation on a CAD document, performed for someone
+who already owns the CAD seat, through an API that defines the ceiling. The clause that
+system fails is the first one, a normal person, and it is the clause NEXA is built on.
+
+The right response is neither to relax nor to chase. It is to close item one on the
+improvement list, and to take items three, four, five and eight, which are display and
+discipline rather than capability, and which a competitor has now demonstrated are what
+makes a user trust an agent with their work.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. H8 unchanged. MecAgent remains on the `Q11`
+watch list.
+
+Do not install, subscribe to, upload to or integrate MecAgent, SolidWorks or any component
+named here. Do not add CAD-grade drawing, BOM or macro generation to NEXA on the strength
+of this observation.
+
+Carry improvement items 2 to 5 and 8 into the next owner checkpoint as candidate
+acceptance criteria, since all five are display, naming and discipline rather than new
+capability. Record the correction to source 14 as applied. This observation is not a
+market census and proves no moat.
+
+### Sources checked (13 October 2026)
+
+- Owner screenshots and the post text, supplied 13 Oct 2026
+- MecAgent product site, features and pricing - <https://mecagent.com/>
+- MecAgent copilot pricing - <https://mecagent.com/pricing-copilot>
+- MecAgent download page, SolidWorks 2024-2026 and native add-ins coming -
+  <https://mecagent.com/download>
+- MecAgent blog, the bridge-to-CAD-API description and the PMI/MBD claim -
+  <https://mecagent.com/blog/ai-in-mechanical-engineering-redefining-cad-with-gpt-5-6-and-mecagent>
+- MecAgent blog, AI CAD copilots compared - <https://mecagent.com/blog/ai-cad-tools-2026>
+- MecAgent user guide, My Automations and Public Automations -
+  <https://www.scribd.com/document/1011906489/User-Guide-MecAgent-V0-0-34>
+- Xometry interview with MecAgent's chief executive, on scripting, data handling and
+  stated limits - <https://xometry.pro/en-eu/articles/ai-mecagent-interview/>
+- DEVELOP3D, MecAgent targets complex CAD tasks with GPT-6 Astra powered V2 -
+  <https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2>
+- MecAgent spec-to-CAD drone video - <https://www.youtube.com/watch?v=_twtNuzZw-8>
+- Alexandre Senet, profile - <https://www.linkedin.com/in/alexandre-senet/>
+- Source 14 of this file, for the correction recorded above
+
+---
+---
+
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 13 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 15 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,
