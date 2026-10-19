@@ -1,6 +1,6 @@
 # N8 engineering plan: change the home by talking (Cycle 2, started 2026-10-03)
 
-**Status, 2026-10-14: the owner's run of 14 Oct was audited (record, section 8); the audit found one step-5 failure
+**Status, 2026-10-18: N8 APPROVED by the owner.** Before that, 2026-10-14: the owner's run of 14 Oct was audited (record, section 8); the audit found one step-5 failure
 (the model fallback hidden behind the creation path's refusal), the plan's shared application functions not built,
 no rollback of a failed regeneration, and the reading uncapped; all four fixed the same day; N8 waits for the owner's
 run of the unrun steps and the ruling.** The 3 Oct status ("all six steps built and closed") stands corrected by that

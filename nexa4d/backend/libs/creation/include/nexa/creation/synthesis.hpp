@@ -13,6 +13,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <exception>
@@ -28,6 +29,7 @@
 #include "nexa/foundation/properties.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/foundation/units.hpp"
+#include "nexa/creation/construction_schedule.hpp"
 #include "nexa/creation/plan_diff.hpp"
 #include "nexa/planning/plan.hpp"
 #include "nexa/world/origin.hpp"
@@ -193,6 +195,13 @@ class Synthesiser {
         else if (has(id, type)) { changes.ops.push_back(nexa::transactions::ops::removeComponentByType(id, type)); out.updated++; }
       }
       if (c.has("state")) { stateOps(*e, id, changes); out.updated++; }
+      // N9: a piece whose slot in the build moved gets its `built` keyframes written again, so the later stages follow a change
+      if (c.has("construction")) {
+        changes.ops.push_back(nexa::transactions::ops::removeKeyframes(id, "built"));
+        if (const Json* slot = componentOf(*e, "construction"))
+          for (const auto& [t, v] : builtKeysOf(*slot)) changes.ops.push_back(nexa::transactions::ops::addKeyframe(id, t, "built", nexa::foundation::Property{v}));
+        out.updated++;
+      }
     }
     // the pieces that only moved with a parent: their new placement in the parent's frame, so they stand where they did
     for (const auto& key : diff.repositioned) {
@@ -714,6 +723,10 @@ inline RegenerationOutcome regenerate(const CreationPlan& before, const Creation
   {
     WorldChangeSet cs; cs.description = "regeneration: pieces that changed"; StageOutcome so;
     synth.applyChanges(state, out.diff, cs, so, deferred);
+    // N9: the span of the build follows the new plan (a restricted build leaves it otherwise)
+    if (after.timeline.is_object() && before.timeline.is_object() && after.timeline.value("duration_s", 0.0) > 0.0
+        && std::fabs(after.timeline.value("duration_s", 0.0) - before.timeline.value("duration_s", 0.0)) > 1e-9)
+      cs.ops.push_back(nexa::transactions::ops::setTimelineDuration(after.timeline.value("duration_s", 0.0)));
     if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.updated += cs.ops.size(); }
   }
 

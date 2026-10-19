@@ -170,6 +170,7 @@ bool UNexaProjectionSubsystem::LoadWorldFile(const FString& Path, FString& OutEr
 	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->Destroy();
 	Actors.Empty(); ClearQueues(); SelectedId = 0; IsolatedId = 0; LastAppliedGeneration = 0;
 	ProjectAll();
+	RestAtTheEndOfTheBuild();
 	return true;
 }
 
@@ -472,7 +473,7 @@ void UNexaProjectionSubsystem::ApplyDynamicState()
 	for (const auto& [Id, Bag] : Dyn)
 	{
 		ANexaEntityActor** Found = Actors.Find(Id);
-		if (Found && *Found) (*Found)->ApplyDynamic(NexaRender::DynamicOffset(Bag));
+		if (Found && *Found) { (*Found)->SetBuilt(NexaRender::DynamicBuilt(Bag)); (*Found)->ApplyDynamic(NexaRender::DynamicOffset(Bag)); }
 	}
 }
 
@@ -565,10 +566,12 @@ void UNexaProjectionSubsystem::StepCreation()
 			NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision 1 of 1, after the build"), (unsigned long long)ContentHash(), EntityCount());
 		}
 		else Revisions.forget();
+		RestAtTheEndOfTheBuild();
 		++Shown;
 		Creation.Reset(); bCreationFinished = true; return;
 	}
 	const auto Outcome = Creation->Synthesiser->runNext(Creation->State);
+	if (Outcome.stage == nexa::creation::Stage::TimeModel) RestAtTheEndOfTheBuild();   // N9: the keys just landed; the pieces already drawn stay in view
 	if (!Outcome.ok)
 	{
 		NEXA_UE_LOG(Warning, TEXT("NexaStudio: creation stopped at %s: %s"), UTF8_TO_TCHAR(nexa::creation::stageName(Outcome.stage)), UTF8_TO_TCHAR(Outcome.detail.c_str()));
@@ -751,6 +754,9 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 		                     : TEXT("Thank you. Tell me what to change next, or click any part.");
 		return true;
 	}
+	// N9: a request to SEE the thing over time ("show the home being built from foundation to roof") plays its build;
+	// read before the readers of changes, so no part word in it is taken as a change
+	if (nexa::intent::playRequest(std::string(TCHAR_TO_UTF8(*Trimmed)))) return PlayConstruction(OutReply);
 	// "make this taller", "make it flat" with a part selected are about that part (owner's review, 2026-10-02): its
 	// name takes the place of the pointing word, and the sentence is read as if it had been said that way. A counted
 	// part's copies are that one part, so a change to one is a change to all of them, and the reply says so.
@@ -1150,6 +1156,66 @@ TArray<uint64> UNexaProjectionSubsystem::ProjectedEntities() const
 // ---------------- time
 
 void UNexaProjectionSubsystem::SetTime(double T) { if (Kernel) { Kernel->clock().seek(T); ApplyDynamicState(); } }
+
+// N9: the construction stage the time is in, from the world's own named states (the whole thing's, not one part's)
+FString UNexaProjectionSubsystem::StageNameAt(double T) const
+{
+	if (!Kernel) return FString();
+	FString Name;
+	for (const auto& S : nexa::behaviour::namedStates(Kernel->view())) if (S.t <= T + 1e-9 && S.target == nexa::foundation::kNoId) Name = UTF8_TO_TCHAR(S.name.c_str());
+	return Name;
+}
+
+// N9: a thing built in stages stands whole once built or changed; the clock rests at the end, so what the person sees
+// is the finished thing, and "show it being built" starts from the beginning
+void UNexaProjectionSubsystem::RestAtTheEndOfTheBuild()
+{
+	if (!Kernel) return;
+	bool bBuilt = false;
+	for (const auto& K : Kernel->view().timeline().keys) if (K.var == "built") { bBuilt = true; break; }
+	if (!bBuilt) return;
+	const double D = Kernel->view().timeline().duration_s;
+	Kernel->clock().setDuration(D);
+	Kernel->clock().pause();
+	Kernel->clock().seek(D);
+	ApplyDynamicState();
+}
+
+// N9: "show the home being built from foundation to roof": the build plays from the start, and the reply says the
+// stages and the span from the world's own named states - nothing of the thing is named in the code
+bool UNexaProjectionSubsystem::PlayConstruction(FString& OutReply)
+{
+	// plain answers for the three ways there is nothing to play (owner's run of 2026-10-19: a sentence must say what it found)
+	if (!Kernel || EntityCount() == 0)
+	{
+		OutReply = IsCreating() ? TEXT("It is still being built. Once it stands, say this again and the build plays from the start.")
+		                        : TEXT("Nothing is built yet, so there is nothing to play. Say what to make first.");
+		return false;
+	}
+	if (IsCreating())
+	{
+		OutReply = TEXT("It is still being built. Once it stands, say this again and the build plays from the start.");
+		return false;
+	}
+	if (!nexa::creation::hasConstructionStory(Kernel->view()))
+	{
+		OutReply = TEXT("This has no story over time yet: nothing in it moves, and it is not built in stages.");
+		return false;
+	}
+	FString Names; int32 Stages = 0;
+	for (const auto& St : nexa::behaviour::namedStates(Kernel->view()))
+	{
+		if (St.target != nexa::foundation::kNoId || St.name == "site") continue;
+		++Stages; if (!Names.IsEmpty()) Names += TEXT(", "); Names += UTF8_TO_TCHAR(St.name.c_str());
+	}
+	const FString Thing = HasUnderstanding() ? FString(UTF8_TO_TCHAR(Understanding->validated.graph.subject.c_str())) : FString(TEXT("thing"));
+	Kernel->clock().setDuration(Kernel->view().timeline().duration_s);
+	SetTime(0.0); Play();
+	OutReply = Stages > 0 ? FString::Printf(TEXT("Playing: the %s built in %d stages over %s: %s. Move the timeline to look at any moment."), *Thing, Stages, *PlainDuration(GetDuration()), *Names)
+	                      : FString::Printf(TEXT("Playing the %s over %s. Move the timeline to look at any moment."), *Thing, *PlainDuration(GetDuration()));
+	NEXA_UE_LOG(Display, TEXT("NexaPlay: %s"), *OutReply);
+	return true;
+}
 double UNexaProjectionSubsystem::GetTime() const { return Kernel ? Kernel->clock().time() : 0.0; }
 double UNexaProjectionSubsystem::GetDuration() const { return Kernel ? Kernel->clock().duration() : 0.0; }
 void UNexaProjectionSubsystem::Play() { if (Kernel) Kernel->clock().play(); }
@@ -1400,6 +1466,7 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	NEXA_UE_LOG(Display, TEXT("NexaChange: applied as a difference - %d changed, %d added, %d removed, %d repositioned, %d unchanged; %d transactions; %d pieces in all"),
 		(int32)D.changed.size(), (int32)D.added.size(), (int32)D.removed.size(), (int32)D.repositioned.size(), (int32)D.unchanged.size(),
 		(int32)Change.regeneration.transactions.size(), LastBuildEntities);
+	RestAtTheEndOfTheBuild();   // N9: the changed home stands whole; its build can be played again
 	// the world's content hash after every change, so a run's own log shows what "take that back" must give back (audit 2026-10-14)
 	NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision %d of %d, after \"%s\""), (unsigned long long)ContentHash(), EntityCount(), (int32)Revisions.cursor() + 1, (int32)Revisions.size(), *Sentence);
 	++Shown;

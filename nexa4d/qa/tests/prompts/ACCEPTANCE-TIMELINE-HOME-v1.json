@@ -1,0 +1,30 @@
+{
+  "schema": "nexa.acceptance-timeline/v1",
+  "status": "FROZEN 2026-10-18: the N9 instruction of the owner's checkpoint programme (OWNER-CHECKPOINT-PROGRAMME-2026-09-13.md, 'Meaningful 4D home proof') with its required states and exit gate, as the N9 plan of 2026-10-18 reads them. Its SHA256 is in ACCEPTANCE-TIMELINE-HOME-v1.json.sha256 beside it and is checked on every run.",
+  "board_cell": "C2-S5-QA (N9-ENGINEERING-PLAN-2026-10-18.md), used by the N9 record",
+  "case": "home",
+  "starts_from": "qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json: the frozen home prompt built, from each of the six frozen answers (the four of 2026-10-01 and the two live ones of 2026-10-02)",
+  "instruction": "Show the home being constructed from foundation to roof.",
+  "required_states_in_order": [
+    { "state": "site or preparation",     "name_has_words": ["site"] },
+    { "state": "foundation",              "name_has_words": ["foundation"] },
+    { "state": "ground-floor structure",  "name_has_words": ["ground", "floor"] },
+    { "state": "first-floor structure",   "name_has_words": ["first", "floor"] },
+    { "state": "roof enclosure",          "name_has_words": ["roof"] },
+    { "state": "openings and finish",     "name_has_words": ["openings", "finish"] }
+  ],
+  "times": "0, the start of every stage, the middle of every stage, and the end - read from the run's own STAGE lines, so this script names no number",
+  "expect": {
+    "has_a_story_over_time": "nexa timeline exits 0 and prints at least six STAGE lines; the duration is above 5 s",
+    "required_states_in_order": "every required state is found among the named states, each after the one before it, by the words above (case does not matter)",
+    "nothing_stands_at_the_start": "AT 0 s: 0 standing, 0 rising",
+    "everything_stands_at_the_end": "AT the end: every drawn piece standing, 0 rising",
+    "standing_never_decreases": "from one asked time to the next the count standing never falls (deterministic scrubbing; returning to an earlier time gives the earlier count, checked by asking 0 again last)",
+    "every_stage_has_pieces": "every STAGE line but the site has at least one piece",
+    "deterministic": "two runs on the same answer print the same RECORD line, hash included",
+    "reading_time_changes_nothing": "the hash line says 'the same'"
+  },
+  "static_control": "a world with no construction story cannot pass the 4D gate: hasConstructionStory is false on a static world (unit S6), nexa timeline exits 1 on it, and the Studio answers 'This has no story over time yet' (P10_21 is the positive side)",
+  "change_check": "a change of the first-floor height changes the later stages: unit V9 (through the N8 change path) - after 'Make the first floor 50 cm taller.' the roof stands 0.5 m higher at its stage time with the same keys, an upper wall is half its new height half-way through its slot, taking it back restores the keys and the hash; Studio P10_21 shows the roof 50 cm higher at the end of the build",
+  "scoring": "pass when every expectation holds on each of the six frozen answers (6 of 6)"
+}

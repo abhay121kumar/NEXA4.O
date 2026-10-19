@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-03 night. N7 is closed; N8 is built out and waits for your run and your ruling.
+Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is built out (2026-10-18/19) and waits for the owner's own run and ruling.
 
 ---
 
@@ -138,15 +138,18 @@ Started 2026-10-03 (early). The engineering plan with its six steps and tests: `
 - [x] 6. The acceptance: the frozen modification script through the CLI (48 of 48 on six answers) and in the real app
   (10 of 10 at both sizes); the N8 record for your ruling (`docs/baseline/N8-CHANGE-THE-HOME-BY-TALKING-RECORD-2026-10-03.md`);
   the leftovers closed (refused sketches logged as information, "Only this" kept, the gable's lower corners closed)
-- [you] Your own run and your ruling on N8
+- [x] Your own run and your ruling on N8: approved 2026-10-18 ("i N8 approve"), after your runs of 14, 17 and 18 Oct and the fixes of 14 and 18 Oct (record, section 8). Open beside it: I15 (stairs and upper windows move with the ground floor), I16 (take back after reopening), I17 (support for an overhanging storey).
 
 ## N9 — the home through time — Cycle 2
 
 **Done when:** "show the home being built from foundation to roof" plays in order and can be scrubbed back and forth.
 
-- [ ] Building stages worked out from what supports what
-- [ ] A timeline scrubber on screen
-- [ ] Changing a height also changes the later stages
+Started 2026-10-18 (early). The engineering plan with its six steps and tests: `N9-ENGINEERING-PLAN-2026-10-18.md`.
+
+- [x] Building stages worked out from what supports what (built 2026-10-18: the schedule is derived from the plan's relations and each piece's height; site, foundation, each storey's structure, roof, openings and finish; `nexa timeline` prints it, 48 of 48 on the six frozen answers)
+- [x] A timeline scrubber on screen (built 2026-10-19: the slider scrubs the build both ways, the strip names the stage, "show the home being constructed from foundation to roof" plays it; Studio test P10_21)
+- [x] Changing a height also changes the later stages (built 2026-10-18: "Make the first floor 50 cm taller" puts the roof 50 cm higher at its stage with the same keys, a wall is half its new height half-way through its stage; take back restores the story exactly)
+- [ ] Your own run and your ruling on N9 (record: `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`)
 
 Break: 21 Dec to 1 Jan. Cooldown 2: 18 to 22 Jan.
 

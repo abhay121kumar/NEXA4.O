@@ -18,7 +18,9 @@ param(
   # 2026-10-02: the owner's window is 1920x1080 and scaled; at 1600x900 a card that fell off their screen fitted mine.
   # Pictures are judged at the owner's size as well as the harness default.
   [int]$ResX = 1600,
-  [int]$ResY = 900
+  [int]$ResY = 900,
+  # N9 (2026-10-18): a picture at the start of every construction stage and at the end, named by the world's own states
+  [switch]$StagePictures
 )
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
@@ -49,6 +51,7 @@ $args = @("`"$Proj`"", '-game', '-windowed', "-resx=$ResX", "-resy=$ResY", '-For
           "-NexaUnderstanding=`"$Understanding`"", "-NexaUiShot=`"$shotDir`"", "-abslog=`"$gameLog`"", '-NexaNoModel')
 if ($Then) { $args += @("-NexaCapture=`"$shotDir\capture`"", "-NexaThen=`"$Then`""); Log "then         : $Then" }
 if ($Conversation) { $args += "-NexaConversation=`"$Conversation`""; Log "conversation : $Conversation" }
+if ($StagePictures) { $args += '-NexaStagePictures'; Log 'stage pictures: at the start of every construction stage and at the end' }
 $p = Start-Process -FilePath "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $args -PassThru -WindowStyle Minimized
 Log "started pid $($p.Id)"
 $deadline = (Get-Date).AddSeconds($WatchdogSeconds)
@@ -60,7 +63,7 @@ $shots = @(Get-ChildItem -LiteralPath $shotDir -Filter *.png -ErrorAction Silent
 Log "$($shots.Count) picture(s)"
 $text = if (Test-Path -LiteralPath $gameLog) { Get-Content -LiteralPath $gameLog -Raw -Encoding UTF8 } else { '' }
 foreach ($pat in @('NexaUnderstandingLoaded: [^\r\n]*', 'NexaBuild: [^\r\n]*', 'NexaSelection: [^\r\n]*', 'NexaConversation: [^\r\n]*', 'NexaQuestion[^\r\n]*', 'NexaThen: [^\r\n]*',
-                   'NexaRefus[^\r\n]*', 'NexaGate: [^\r\n]*', 'NexaCancel: [^\r\n]*', 'NexaEntities[^\r\n]*',
+                   'NexaRefus[^\r\n]*', 'NexaGate: [^\r\n]*', 'NexaTime: [^\r\n]*', 'NexaPlay: [^\r\n]*', 'NexaWorld: [^\r\n]*', 'NexaCancel: [^\r\n]*', 'NexaEntities[^\r\n]*',
                    'space.layout[^\r\n]*', 'SPACES_NOT_LAID_OUT[^\r\n]*', 'storey-envelope[^\r\n]*',
                    'Fatal error[^\r\n]*', 'Assertion failed[^\r\n]*')) {
   foreach ($m in [regex]::Matches($text, $pat)) { Log "log: $($m.Value.Substring(0, [math]::Min(250, $m.Value.Length)))" }

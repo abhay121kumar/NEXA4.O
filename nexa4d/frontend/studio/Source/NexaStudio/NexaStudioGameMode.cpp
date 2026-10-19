@@ -31,6 +31,7 @@
 #include "NexaEntityActor.h"
 #include "NexaPlayerController.h"
 #include "NexaProjectionSubsystem.h"
+#include "nexa/behaviour/evaluate.hpp"
 #include "UnrealClient.h"
 #include "NexaRenderModel.h"
 #include "ShaderCompiler.h"
@@ -529,6 +530,7 @@ void ANexaStudioGameMode::BeginPlay()
 	// a scripted run that must never start the local model (the picture harness): a sentence the rules do not read is
 	// then answered honestly instead of being asked of the model (N8 step 5, 2026-10-14)
 	if (P && FParse::Param(FCommandLine::Get(), TEXT("NexaNoModel"))) { P->AllowLocalModel(false); NEXA_UE_LOG(Display, TEXT("NexaModel: not in use for this run (-NexaNoModel)")); }
+	bStagePictures = FParse::Param(FCommandLine::Get(), TEXT("NexaStagePictures"));
 	const bool bRecover = FParse::Param(FCommandLine::Get(), TEXT("NexaRecover"));
 	if (P && bRecover)
 	{
@@ -738,6 +740,9 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 		FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, FString(Name) + TEXT(".png")), true, false);
 	};
 
+	// N9: between the resting picture and the chosen part, the thing at the start of every stage of its build
+	if (UiShotStage == 2 && bStagePictures && !bStagePicturesDone) { StepStagePictures(DeltaSeconds, P); return; }
+
 	switch (UiShotStage)
 	{
 	case 0:   // the moment it is actually being made, because that is when the creation card is up
@@ -854,6 +859,54 @@ void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
 	default:
 		break;
 	}
+}
+
+// N9: one picture at the start of every construction stage and one at the end, each logged with the time, the stage
+// and how many pieces stand (from the world's own evaluation at that time, the same the Studio draws), so a run can be
+// judged from its log and its pictures together. The clock is left at the end, where the whole thing stands.
+void ANexaStudioGameMode::StepStagePictures(float DeltaSeconds, UNexaProjectionSubsystem* P)
+{
+	StagePictureSeconds += DeltaSeconds;
+	if (StagePictureTimes.Num() == 0)
+	{
+		if (!P->GetKernel() || P->GetDuration() <= 0.0 || !nexa::creation::hasConstructionStory(P->GetKernel()->view()))
+		{
+			NEXA_UE_LOG(Display, TEXT("NexaTime: no construction story to picture (duration %.2f s)"), P->GetDuration());
+			bStagePicturesDone = true; UiShotSeconds = 12.0f; return;
+		}
+		for (const auto& S : nexa::behaviour::namedStates(P->GetKernel()->view()))
+			if (S.target == nexa::foundation::kNoId) { StagePictureTimes.Add(S.t); StagePictureNames.Add(UTF8_TO_TCHAR(S.name.c_str())); }
+		StagePictureTimes.Add(P->GetDuration()); StagePictureNames.Add(TEXT("end"));
+		StagePictureSeconds = 0.f;
+	}
+	if (StagePictureIndex >= StagePictureTimes.Num())
+	{
+		P->SetTime(P->GetDuration());
+		NEXA_UE_LOG(Display, TEXT("NexaTime: %d stage picture(s) taken; the clock rests at the end (%.2f s)"), StagePictureIndex, P->GetDuration());
+		bStagePicturesDone = true; UiShotSeconds = 12.0f; return;
+	}
+	if (!bStagePictureShot)
+	{
+		const double T = StagePictureTimes[StagePictureIndex];
+		P->SetTime(T);
+		int32 Standing = 0, Rising = 0, Drawn = 0;
+		const auto Snap = nexa::behaviour::stateAt(P->GetKernel()->view(), T);
+		for (const auto& Pair : Snap.states)
+		{
+			if (!P->ActorFor((uint64)Pair.first)) continue;
+			++Drawn;
+			const nexa::foundation::Property* V = Pair.second.find("built"); double B = 1.0;
+			if (V && nexa::foundation::propertyNumber(*V, B)) { if (B >= 1.0 - 1e-9) ++Standing; else if (B > 1e-9) ++Rising; }
+			else ++Standing;
+		}
+		NEXA_UE_LOG(Display, TEXT("NexaTime: t=%.2f s, stage \"%s\" (%s), %d of %d drawn pieces stand, %d rising"), T, *StagePictureNames[StagePictureIndex], *P->StageNameAt(T), Standing, Drawn, Rising);
+		bStagePictureShot = true; StagePictureSeconds = 0.f;
+		return;
+	}
+	if (StagePictureSeconds < 1.5f) return;   // let the frame settle on the new state
+	FString Name = StagePictureNames[StagePictureIndex].ToLower(); Name.ReplaceInline(TEXT(" "), TEXT("-"));
+	FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, FString::Printf(TEXT("stage-%d-%s.png"), StagePictureIndex, *Name)), true, false);
+	++StagePictureIndex; bStagePictureShot = false; StagePictureSeconds = 0.f;
 }
 
 TSharedPtr<SNexaStudioPanel> ANexaStudioGameMode::UiPanel() const

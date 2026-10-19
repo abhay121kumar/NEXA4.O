@@ -1196,6 +1196,14 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
 {
 	return SNew(SBox).Visibility(this, &SNexaStudioPanel::TimelineVisibility)
 	[
+		SNew(SVerticalBox)
+		// N9: the stage of the build the time is in, over the whole strip (its own row and the strip's full width, so it
+		// takes no width from the slider and is not cut at the owner's 1200x572: pictures of 2026-10-19 00:24 and 00:31)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 3)
+		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::StageLabel).Font(Font(10)).ColorAndOpacity(Quiet)
+		    .ToolTipText(FText::FromString(TEXT("The stage of the build at this moment."))) ]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
 		SNew(SHorizontalBox)
 
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
@@ -1237,6 +1245,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
 
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14, 0, 0, 0)
 		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::DurationLabel).Font(Font(11)).ColorAndOpacity(Quiet) ]
+		]
 	];
 }
 
@@ -1790,6 +1799,13 @@ FText SNexaStudioPanel::TimeLabel() const
 	return FText::FromString(FString::Printf(TEXT("%.2fs"), Subsystem.IsValid() ? Subsystem->GetTime() : 0.0));
 }
 
+// N9: the construction stage the time is in ("Ground Floor structure"), drawn over the strip; empty when the world has
+// no stages. Its own label, because the time's box is 48 px wide and clipped the name (pictures of 2026-10-19 00:14).
+FText SNexaStudioPanel::StageLabel() const
+{
+	return FText::FromString(Subsystem.IsValid() ? Subsystem->StageNameAt(Subsystem->GetTime()) : FString());
+}
+
 FText SNexaStudioPanel::DurationLabel() const
 {
 	return FText::FromString(FString::Printf(TEXT("%.1fs"), Subsystem.IsValid() ? Subsystem->GetDuration() : 0.0));
@@ -1855,17 +1871,13 @@ void SNexaStudioPanel::AskToChange(const FString& Words)
 void SNexaStudioPanel::ShowHowItWorks()
 {
 	if (!Subsystem.IsValid()) return;
-	if (Subsystem->GetDuration() <= 0.0)
-	{
-		Reply = TEXT("This does not move yet. Nothing in it changes over time, so there is nothing to play.");
-		bReplyIsARefusal = true;
-		return;
-	}
-	Mode = ENexaMode::Timeline;
-	Subsystem->SetTime(0.0);
-	Subsystem->Play();
-	Reply = TEXT("Playing. Move the timeline to look at any moment.");
-	bReplyIsARefusal = false;
+	// N9: the same play as the sentence "show the home being constructed from foundation to roof" - the build from the
+	// start, the reply naming the stages; a thing with no story over time is told so in the same words
+	FString R;
+	const bool bPlays = Subsystem->PlayConstruction(R);
+	if (bPlays) Mode = ENexaMode::Timeline;
+	Reply = R;
+	bReplyIsARefusal = !bPlays;
 }
 
 void SNexaStudioPanel::ExploreParts()

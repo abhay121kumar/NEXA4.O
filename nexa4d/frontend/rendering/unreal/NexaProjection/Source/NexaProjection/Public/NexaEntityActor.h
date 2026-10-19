@@ -25,6 +25,7 @@ public:
 	void ApplyDynamic(const FTransform& Offset);   // time-driven offset composed onto the base placement
 	void SetHighlighted(bool bOn);
 	void SetIsolationVisible(bool bVisible);
+	void SetBuilt(double Fraction);                // how much of the piece stands at this time: 0 not there, 1 whole (N9)
 	// A view-only displacement for explode-to-inventory. It never reaches the world, so exploding needs no undo.
 	void SetExplodeOffset(const FVector& OffsetCm);
 	FString DescribeMaterial() const;   // diagnostic: the colour asked for, the parameter names the material exposes
@@ -46,6 +47,9 @@ private:
 	FTransform BaseTransform;
 	FTransform LastDynamic;                   // the most recent time-driven offset, so explode can be re-applied
 	FVector ExplodeOffsetCm = FVector::ZeroVector;
+	double BuiltFraction = 1.0;               // N9: 0 hidden, (0,1) rising from its base, 1 whole
+	bool bIsolationVisible = true;
+	void RefreshVisibility();                 // hidden when isolated away or not yet built
 	FLinearColor BaseColor = FLinearColor::Gray;
 	FLinearColor LastColor = FLinearColor(-1.f, -1.f, -1.f, -1.f);   // sentinel: no colour pushed yet
 };

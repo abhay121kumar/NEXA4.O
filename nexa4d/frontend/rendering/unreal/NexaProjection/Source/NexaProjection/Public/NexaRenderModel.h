@@ -31,5 +31,6 @@ namespace NexaRender
 	NEXAPROJECTION_API FRenderItem BuildItem(const nexa::world::World& World, uint64 Entity);           // final representation
 	NEXAPROJECTION_API FRenderItem BuildCoarse(const nexa::world::World& World, uint64 Entity);         // bounding-box proxy for progressive display
 	NEXAPROJECTION_API FTransform DynamicOffset(const nexa::foundation::PropertyBag& Vars);             // *_deg -> yaw, *_m -> vertical offset
+	NEXAPROJECTION_API double DynamicBuilt(const nexa::foundation::PropertyBag& Vars);                   // `built` 0..1: how much of the piece stands at this time (N9); 1 when the piece has no build story
 	NEXAPROJECTION_API FBox WorldBounds(const nexa::world::World& World);                                // for camera framing, centimetres
 }

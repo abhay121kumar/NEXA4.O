@@ -191,6 +191,15 @@ void ANexaEntityActor::ApplyDynamic(const FTransform& Offset)
 	FTransform T = BaseTransform;
 	T.SetRotation(BaseTransform.GetRotation() * Offset.GetRotation());
 	T.SetTranslation(BaseTransform.GetTranslation() + BaseTransform.GetRotation().RotateVector(Offset.GetTranslation()) + ExplodeOffsetCm);
+	// N9: a piece part-way through its build stands on its base at a fraction of its height (the unit mesh is 100 cm,
+	// the base scale is its size in metres), so walls grow upward and a slab thickens from the floor
+	if (BuiltFraction < 1.0 - 1e-6)
+	{
+		const FVector S = BaseTransform.GetScale3D();
+		const float F = FMath::Max(0.001f, static_cast<float>(BuiltFraction));
+		T.SetScale3D(FVector(S.X, S.Y, S.Z * F));
+		T.SetTranslation(T.GetTranslation() - T.GetRotation().RotateVector(FVector(0.f, 0.f, S.Z * 100.f * (1.f - F) * 0.5f)));
+	}
 	SetActorTransform(T);
 }
 
@@ -221,4 +230,16 @@ FString ANexaEntityActor::DescribeMaterial() const
 }
 
 void ANexaEntityActor::SetHighlighted(bool bOn) { bHighlighted = bOn; ApplyColor(); }
-void ANexaEntityActor::SetIsolationVisible(bool bVisible) { SetActorHiddenInGame(!bVisible); }
+void ANexaEntityActor::SetIsolationVisible(bool bVisible) { bIsolationVisible = bVisible; RefreshVisibility(); }
+
+// N9: a piece not yet built is not drawn; one being built rises from its base; the two reasons to hide never fight
+void ANexaEntityActor::SetBuilt(double Fraction)
+{
+	const double F = FMath::Clamp(Fraction, 0.0, 1.0);
+	if (FMath::IsNearlyEqual(F, BuiltFraction, 1e-6)) return;
+	BuiltFraction = F;
+	RefreshVisibility();
+	ApplyDynamic(LastDynamic);
+}
+
+void ANexaEntityActor::RefreshVisibility() { SetActorHiddenInGame(!(bIsolationVisible && BuiltFraction > 0.001)); }

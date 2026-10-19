@@ -143,6 +143,7 @@ private:
 	FText SelectedFact(int32 Which) const;
 	FText SelectedFactKey(int32 Which) const;
 	FText TimeLabel() const;
+	FText StageLabel() const;   // N9: the construction stage at the current time
 	FText DurationLabel() const;
 	FText PlayGlyph() const;
 	FText LiveLabel() const;

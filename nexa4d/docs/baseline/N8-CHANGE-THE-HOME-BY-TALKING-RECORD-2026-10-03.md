@@ -1,6 +1,6 @@
 # N8 record: change the home by talking (built 2026-10-03, for the owner's ruling)
 
-Status: built out on 2026-10-03, every step closed with evidence; awaiting the owner's own run and ruling.
+Status: APPROVED by the owner on 2026-10-18 ("i N8 approve"), after their own runs of 14, 17 and 18 October and the audit and fixes of section 8. Built out on 2026-10-03.
 
 ## 1. What N8 had to do (the kill test, programme plan 2026-09-29)
 

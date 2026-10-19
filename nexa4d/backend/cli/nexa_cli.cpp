@@ -39,6 +39,8 @@
 #include "nexa/knowledge/pack_location.hpp"
 #include "nexa/behaviour/evaluate.hpp"
 #include "nexa/behaviour/states.hpp"
+#include "nexa/creation/construction_schedule.hpp"
+#include "nexa/behaviour/states.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/creation/change_impact.hpp"
 #include "nexa/creation/mechanism/mechanism_planner.hpp"
@@ -711,6 +713,48 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   return 0;
 }
 
+// N9: the construction story of an understanding, built the way the Studio builds it: the stages with their spans and
+// pieces, and how many pieces stand at each time asked for. Exit 1 when the world has no story over time (the 4D gate).
+int cmdTimeline(const std::string& understandingPath, const std::vector<std::string>& times) {
+  using nexa::application::UnderstandingResult;
+  nexa::application::NexaApplication app(nullptr);
+  UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  nexa::application::PlanOutcome first = planCompleting(u, 1);
+  nexa::application::NexaApplication::recordSelection(u, first);
+  const auto admitted = nexa::application::admitConstruction(u.validated, first);
+  if (!first.ok || !admitted.accepted) { say_line(first.ok ? admitted.message() : "No plan: " + first.detail); return 1; }
+  LogSink sink; nexa::creation::UserEdits none; nexa::creation::SynthesisState state;
+  { nexa::creation::Synthesiser synth(first.plan, sink, none);
+    for (const auto& o : synth.runAll(state)) if (!o.ok) { say_line("Building stopped at the " + std::string(nexa::creation::stageName(o.stage)) + " step: " + o.detail); return 1; } }
+  const nexa::world::World& w = sink.world;
+  if (!nexa::creation::hasConstructionStory(w)) { say_line("This has no story over time: nothing in it moves, and it is not built in stages."); return 1; }
+  auto fmt = [](double v) { char b[32]; std::snprintf(b, sizeof b, "%.2f", v); return std::string(b); };
+  const auto states = nexa::behaviour::namedStates(w);
+  const std::uint64_t hashBefore = w.contentHash();
+  std::size_t drawn = 0; for (const auto& e : first.plan.entities) if (nexa::creation::schedule_detail::drawn(e)) ++drawn;
+  Json record{{"understanding", understandingPath}, {"duration_s", w.timeline().duration_s}, {"pieces", drawn}, {"hash", std::to_string(w.contentHash())}, {"stages", Json::array()}, {"at", Json::array()}};
+  for (std::size_t i = 0; i < states.size(); ++i) {
+    const double end = i + 1 < states.size() ? states[i + 1].t : w.timeline().duration_s;
+    std::size_t pieces = 0;
+    for (const auto& e : first.plan.entities) if (e.components.contains("construction") && e.components.at("construction").value("stage", -1) == static_cast<int>(i)) ++pieces;
+    say_line("STAGE " + std::to_string(i) + " | " + states[i].name + " | " + fmt(states[i].t) + " s to " + fmt(end) + " s | " + std::to_string(pieces) + " pieces");
+    record["stages"].push_back(Json{{"index", i}, {"name", states[i].name}, {"start_s", states[i].t}, {"end_s", end}, {"pieces", pieces}});
+  }
+  for (const auto& ts : times) {
+    const double t = std::atof(ts.c_str());
+    std::size_t up = 0, rising = 0;
+    const auto snap = nexa::behaviour::stateAt(w, t);
+    for (const auto& [id, bag] : snap.states) { const auto* v = bag.find("built"); double x = 0.0; if (v && nexa::foundation::propertyNumber(*v, x)) { if (x >= 1.0 - 1e-9) ++up; else if (x > 1e-9) ++rising; } }
+    std::string stage; for (const auto& s : states) if (s.t <= t + 1e-9) stage = s.name;
+    say_line("AT " + fmt(t) + " s | " + stage + " | " + std::to_string(up) + " of " + std::to_string(drawn) + " pieces stand, " + std::to_string(rising) + " rising");
+    record["at"].push_back(Json{{"t", t}, {"stage", stage}, {"standing", up}, {"rising", rising}});
+  }
+  say_line("Hash " + std::to_string(w.contentHash()) + " before and after reading every time: " + (w.contentHash() == hashBefore ? "the same" : "DIFFERENT"));
+  say_line("RECORD " + record.dump());
+  return 0;
+}
+
 // ---- N7A.3: an alias records that one word names the same kind of thing as another, WITH the source that says so.
 //      The frozen home prompt says "home"; Wikidata's item Q3947 is "house" and its CC0 aliases are only
 //      "accommodation" and "living house", so a request for a home reaches nothing. An alias is therefore a separate,
@@ -828,6 +872,7 @@ int usage() {
   say_line("nexa build   <graph.json> <world.json>");
   say_line("nexa amend   <graph.json> \"<sentence>\" <graph-out.json> [world.json]   (a sentence changes what is KNOWN, with you as its source; then planned again)");
   say_line("nexa converse <graph.json> <out-dir> \"<sentence>\"...   (N8: one standing home, every sentence applied as a difference; take that back / put that back)");
+  say_line("nexa timeline <graph.json> [t_s]...   (N9: the build story - stages, spans, pieces; what stands at each time asked; exit 1 when there is no story over time)");
   say_line("nexa pack-build wikidata <probe-dir> <pack.json> [retrieved-utc]   (N4: documents on disk -> a knowledge pack; nothing is fetched)");
   say_line("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
   say_line("nexa pack-show  <pack.json|dir> [head]                           (what a store holds and what it may let NEXA expect)");
@@ -869,6 +914,7 @@ int run(int argc, char** argv) {
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
   if (cmd == "amend" && argc >= 5) return cmdAmend(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
+  if (cmd == "timeline" && argc >= 3) { std::vector<std::string> ts; for (int i = 3; i < argc; ++i) ts.push_back(argv[i]); return cmdTimeline(argv[2], ts); }
   if (cmd == "converse" && argc >= 4) { std::vector<std::string> said; for (int i = 4; i < argc; ++i) said.push_back(argv[i]); return cmdConverse(argv[2], argv[3], said); }
   if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
   if (cmd == "pack-show" && argc >= 3) return cmdPackShow(argv[2], argc >= 4 ? argv[3] : "");

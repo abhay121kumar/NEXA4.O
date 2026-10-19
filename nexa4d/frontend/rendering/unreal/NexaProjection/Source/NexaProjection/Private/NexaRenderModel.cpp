@@ -111,6 +111,14 @@ namespace NexaRender
 		return FTransform(ToUnrealQuat(Spin.rotationQuat()), FVector(X, Y, Z), FVector::OneVector);
 	}
 
+	double DynamicBuilt(const nexa::foundation::PropertyBag& Vars)
+	{
+		const nexa::foundation::Property* V = Vars.find("built");
+		double Built = 1.0;
+		if (V && nexa::foundation::propertyNumber(*V, Built)) return FMath::Clamp(Built, 0.0, 1.0);
+		return 1.0;
+	}
+
 	FBox WorldBounds(const nexa::world::World& World)
 	{
 		FBox Box(ForceInit);

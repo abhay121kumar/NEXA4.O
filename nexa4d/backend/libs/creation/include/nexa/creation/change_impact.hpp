@@ -117,7 +117,7 @@ inline ChangeImpact impactOf(const PlanDiff& d, const nexa::planning::CreationPl
   };
   // in the plan's own order, so the parts are said in the order the thing is built (one pass, keys looked up in sets)
   std::set<std::string> changedKeys, addedKeys(d.added.begin(), d.added.end());
-  for (const auto& c : d.changed) changedKeys.insert(c.key);
+  for (const auto& c : d.changed) if (!(c.paths.size() == 1 && c.has("construction"))) changedKeys.insert(c.key);   // a moved slot alone is nothing a person sees (N9)
   for (const auto& e : after.entities) {
     if (changedKeys.count(e.key)) touch(e, 0);
     else if (addedKeys.count(e.key)) touch(e, 1);

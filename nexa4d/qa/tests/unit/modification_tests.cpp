@@ -28,7 +28,10 @@
 #include "nexa/application/revision_history.hpp"
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/intent/modification_interpreter.hpp"
+#include "nexa/behaviour/evaluate.hpp"
+#include "nexa/behaviour/states.hpp"
 #include "nexa/creation/change_impact.hpp"
+#include "nexa/creation/construction_schedule.hpp"
 #include "nexa/creation/plan_diff.hpp"
 #include "nexa/creation/standard_providers.hpp"
 #include "nexa/creation/synthesis.hpp"
@@ -708,6 +711,64 @@ int main(int argc, char** argv) {
       const nexa::revision::WhatWouldChange already = nexa::revision::whatWouldChange("make the roof flat", flatU, flat.plan, nexa::application::builtSizesOf(flat.plan), 71, plan);
       h.check("V8_what_would_change_if_on_something_already_so_says_so_and_offers_nothing",
               !already.wouldApply() && already.reply.find("already") != std::string::npos && already.reply.find("nothing that is built would change") != std::string::npos, already.reply);
+    }
+    {   // N9 step 2 (2026-10-18): a change by difference keeps the build story; what moved moves in it; take back restores it
+      auto worldZ = [&](Id id) { double z = 0.0; int guard = 0; while (id != nexa::foundation::kNoId && w.world.hasEntity(id) && guard++ < 64) { const auto& e = w.world.entity(id); z += e.local.position.z; id = e.parent; } return z; };
+      auto keysOf = [&](Id id) { std::vector<std::pair<double, double>> ks; for (const auto& k : w.world.timeline().keys) if (k.target == id && k.var == "built") { double v = 0.0; nexa::foundation::propertyNumber(k.value, v); ks.push_back({k.t, v}); } std::sort(ks.begin(), ks.end()); return ks; };
+      auto builtAt = [&](Id id, double t) { const auto snap = nexa::behaviour::stateAt(w.world, t); const auto it = snap.states.find(id); if (it == snap.states.end()) return -1.0; const auto* v = it->second.find("built"); double x = -1.0; if (v) nexa::foundation::propertyNumber(*v, x); return x; };
+      const auto& now = revs.current();
+      std::string roofKey, groundWallKey, upperWallKey;
+      for (const auto& e : now.plan.entities) {
+        if (!e.components.contains("geometry") || !e.components.contains("construction")) continue;
+        const std::string part = nexa::creation::schedule_detail::partOf(e);
+        if (part == "roof_2" && roofKey.empty()) roofKey = e.key;
+        if (part == "walls_2" && e.components.value("on_storey", std::string()) == "ground_floor" && groundWallKey.empty()) groundWallKey = e.key;
+        if (part == "walls_2" && e.components.value("on_storey", std::string()) == "first_floor" && upperWallKey.empty()) upperWallKey = e.key;
+      }
+      const bool found = !roofKey.empty() && !groundWallKey.empty() && !upperWallKey.empty() && now.built.ids.count(roofKey) && now.built.ids.count(groundWallKey) && now.built.ids.count(upperWallKey);
+      h.check("V9_the_built_home_has_a_roof_piece_and_wall_pieces_on_both_storeys_with_slots", found, roofKey + " " + groundWallKey + " " + upperWallKey);
+      if (found) {
+        const Id roof = now.built.ids.at(roofKey), gw = now.built.ids.at(groundWallKey), uw = now.built.ids.at(upperWallKey);
+        const double roofZBefore = worldZ(roof); const auto roofKeysBefore = keysOf(roof), gwKeysBefore = keysOf(gw);
+        const std::uint64_t hBefore = w.world.contentHash();
+        h.check("V9_every_scheduled_piece_has_three_built_keys_in_the_world", roofKeysBefore.size() == 3 && gwKeysBefore.size() == 3 && roofKeysBefore[0].first == 0.0 && roofKeysBefore[2].second == 1.0,
+                std::to_string(roofKeysBefore.size()) + " / " + std::to_string(gwKeysBefore.size()));
+        const nexa::application::BuiltSizes built5n = nexa::application::builtSizesOf(now.plan);
+        UnderstandingResult t5 = now.understanding; amendUnderstanding(t5.validated.graph, "Make the ground floor 50 cm taller.", &built5n);
+        nexa::revision::revalidateAmended(t5.validated);
+        const nexa::revision::ChangeOutcome c5 = nexa::revision::changeByDiff("Make the ground floor 50 cm taller.", t5, 80, plan, revs, w, none);
+        const auto uwSlot = [&]() { for (const auto& e : revs.current().plan.entities) if (e.key == upperWallKey) return e.components.value("construction", Json()); return Json(); }();
+        const double mid = uwSlot.is_object() ? (uwSlot.value("start_s", 0.0) + uwSlot.value("end_s", 0.0)) / 2.0 : -1.0;
+        h.check("V9_after_the_ground_floor_grows_the_roof_stands_half_a_metre_higher_in_the_same_slot_of_the_build",
+                c5.applied() && std::fabs(worldZ(roof) - roofZBefore - 0.5) < 1e-6 && keysOf(roof) == roofKeysBefore && keysOf(gw) == gwKeysBefore,
+                c5.message + " | roof z " + std::to_string(roofZBefore) + " -> " + std::to_string(worldZ(roof)) + " | roof keys " + std::to_string(keysOf(roof).size()));
+        h.check("V9_half_way_through_its_slot_an_upper_wall_piece_is_half_built", mid > 0.0 && std::fabs(builtAt(uw, mid) - 0.5) < 1e-6, std::to_string(builtAt(uw, mid)) + " at " + std::to_string(mid));
+        h.check("V9_the_world_still_tells_its_build_story_after_the_change", nexa::creation::hasConstructionStory(w.world));
+        const nexa::application::RevisionMove back5 = nexa::application::undoRevision(revs, w);
+        h.check("V9_taking_the_change_back_restores_the_story_exactly", back5.moved() && w.world.contentHash() == hBefore && keysOf(roof) == roofKeysBefore && std::fabs(worldZ(roof) - roofZBefore) < 1e-9,
+                "hash " + std::to_string(w.world.contentHash()) + " vs " + std::to_string(hBefore));
+        const nexa::application::BuiltSizes built6n = nexa::application::builtSizesOf(revs.current().plan);
+        UnderstandingResult t6 = revs.current().understanding; amendUnderstanding(t6.validated.graph, "add 2 window in first floor in back side of home", &built6n);
+        nexa::revision::revalidateAmended(t6.validated);
+        const nexa::revision::ChangeOutcome c6 = nexa::revision::changeByDiff("add 2 window in first floor in back side of home", t6, 81, plan, revs, w, none);
+        const auto states6 = nexa::behaviour::namedStates(w.world);
+        const double lastStage = states6.empty() ? 0.0 : states6.back().t;
+        // the two windows themselves are openings: built in the last stage; the wall pieces re-cut around them belong to
+        // their wall's storey stage; every added drawn piece has a slot, and none ends after the build
+        bool openingsInLastStage = true, everyPieceHasASlot = true;
+        std::size_t newWithKeys = 0, newOpenings = 0;
+        for (const auto& k : c6.regeneration.diff.added) {
+          const auto it = revs.current().built.ids.find(k); if (it == revs.current().built.ids.end()) continue;
+          const nexa::planning::PlannedEntity* pe = nullptr; for (const auto& e : revs.current().plan.entities) if (e.key == k) pe = &e;
+          if (!pe || !nexa::creation::schedule_detail::drawn(*pe)) continue;
+          const auto ks = keysOf(it->second); if (ks.empty()) { everyPieceHasASlot = false; continue; }
+          ++newWithKeys; if (ks.back().first > w.world.timeline().duration_s + 1e-9) everyPieceHasASlot = false;
+          const bool opening = pe->components.contains("construction") && pe->components.at("construction").value("stage", -1) == static_cast<int>(states6.size()) - 1;
+          if (pe->semantic_type.find("window") != std::string::npos || pe->name.find("window") != std::string::npos) { ++newOpenings; if (!opening || ks.back().first < lastStage) openingsInLastStage = false; }
+        }
+        h.check("V9_pieces_added_later_get_their_slot_in_the_last_stage_of_the_build", c6.applied() && newOpenings >= 2 && openingsInLastStage && everyPieceHasASlot && newWithKeys >= newOpenings,
+                c6.message + " | added " + std::to_string(c6.regeneration.diff.added.size()) + ", drawn with keys " + std::to_string(newWithKeys) + ", windows " + std::to_string(newOpenings) + ", last stage at " + std::to_string(lastStage));
+      }
     }
   }
   (void)transactionsBefore;

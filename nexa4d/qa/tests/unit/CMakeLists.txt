@@ -167,8 +167,13 @@ add_test(NAME unit_relation_amendment COMMAND relation_amendment_tests ${CMAKE_B
 
 # N8 step 1 (2026-10-03, cells C2-S1-BE, C2-S1-QA): a change reaches the world as a plan difference; the kill test
 add_executable(modification_tests modification_tests.cpp)
-target_link_libraries(modification_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+target_link_libraries(modification_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_behaviour nexa_world nexa_transactions)
 add_test(NAME unit_modification COMMAND modification_tests ${CMAKE_BINARY_DIR}/results/unit-modification.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
+
+# N9 step 1 (2026-10-18): the construction schedule of the frozen home, derived from what carries what
+add_executable(construction_schedule_tests construction_schedule_tests.cpp)
+target_link_libraries(construction_schedule_tests PRIVATE nexa_application nexa_creation nexa_behaviour nexa_world nexa_transactions)
+add_test(NAME unit_construction_schedule COMMAND construction_schedule_tests ${CMAKE_BINARY_DIR}/results/unit-construction-schedule.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
 
 # what NEXA asks when it cannot settle something itself, on a frozen Week-0 answer (2026-10-02, cell C1-W3-BE)
 add_executable(open_questions_tests open_questions_tests.cpp)

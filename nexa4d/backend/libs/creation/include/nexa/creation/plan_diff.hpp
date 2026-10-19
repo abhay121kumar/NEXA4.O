@@ -26,7 +26,7 @@ struct PlanDiff {
   /** One planned entity that exists in both plans and differs. `paths` names what differs, in a fixed order. */
   struct Change {
     std::string key;
-    std::vector<std::string> paths;   // among "name", "parent", "type", "geometry", "material", "placement", "state", "detail"
+    std::vector<std::string> paths;   // among "name", "parent", "type", "geometry", "material", "placement", "state", "detail", "construction" (its slot in the build, N9)
     bool has(const char* path) const { return std::find(paths.begin(), paths.end(), path) != paths.end(); }
   };
   std::vector<std::string> added;      // keys in the new plan only, in the new plan's order
@@ -113,7 +113,7 @@ inline PlanDiff diffPlans(const nexa::planning::CreationPlan& before, const nexa
     if (o.name != e.name) c.paths.push_back("name");
     if (o.parent_key != e.parent_key) c.paths.push_back("parent");
     if (o.semantic_type != e.semantic_type) c.paths.push_back("type");
-    for (const char* type : {"geometry", "material", "state", "detail"})
+    for (const char* type : {"geometry", "material", "state", "detail", "construction"})
       if (!sameComponent(o, e, type)) c.paths.push_back(type);
     // a placement counts as changed when the piece stands somewhere else in the WORLD; one written differently only
     // because a parent moved is "repositioned": nothing the person sees, still written

@@ -18,6 +18,9 @@
 #include "nexa/foundation/cancellation.hpp"
 #include "nexa/revision/change_by_diff.hpp"
 #include "nexa/revision/what_would_change.hpp"
+#include "nexa/behaviour/states.hpp"
+#include "nexa/creation/construction_schedule.hpp"
+#include "nexa/intent/play_request.hpp"
 #include "nexa/runtime/projector.hpp"
 #include "NexaComposition.h"
 #include "NexaProjectionSubsystem.generated.h"
@@ -75,6 +78,9 @@ public:
 	double GetTime() const;
 	double GetDuration() const;
 	void Play(); void Pause(); bool IsPlaying() const;
+	FString StageNameAt(double T) const;         // N9: the construction stage the time is in ("Ground Floor structure"); empty when none
+	bool PlayConstruction(FString& OutReply);    // N9: play the build from the start and say its stages
+	void RestAtTheEndOfTheBuild();               // N9: after a build or a change the whole thing stands - the clock rests at the end
 
 	// ---- Words make things and change them. One box: a sentence is tried as a change to what exists, then as a
 	// request to make something. Creation is progressive: one synthesis stage per tick, so the thing appears coarse

@@ -12,6 +12,7 @@
 #include <memory>
 #include <vector>
 
+#include "nexa/creation/construction_schedule.hpp"
 #include "nexa/creation/motion_behaviours.hpp"
 #include "nexa/creation/primitive_concept.hpp"
 #include "nexa/creation/procedural/storey_envelope.hpp"
@@ -19,8 +20,35 @@
 
 namespace nexa::creation {
 
+/**
+ * Every plan a construction provider returns gets its construction schedule here (N9): a static plan - one that does
+ * not move by itself - is given the stages, the `built` keyframes and the named states derived from what carries what,
+ * so that any thing NEXA builds can be shown being built. A plan with behaviours of its own keeps its own timeline.
+ * A decorator, so no provider is edited and none is special; everything else is forwarded untouched.
+ */
+class ScheduledConstruction final : public nexa::planning::IConstructionProvider {
+ public:
+  explicit ScheduledConstruction(std::shared_ptr<nexa::planning::IConstructionProvider> inner) : inner_(std::move(inner)) {}
+  nexa::planning::CapabilityDescriptor describe() const override { return inner_->describe(); }
+  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& plan) override { return scheduled(inner_->build(plan)); }
+  nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& plan, const nexa::planning::ProvisionalDesign& design) override { return scheduled(inner_->build(plan, design)); }
+  std::vector<nexa::planning::CompletionSlot> slots(const nexa::planning::PhysicalSystemPlan& plan) const override { return inner_->slots(plan); }
+  std::vector<nexa::planning::CompletionDemand> demands(const nexa::planning::PhysicalSystemPlan& plan) const override { return inner_->demands(plan); }
+  nexa::planning::ProvisionalDesign propose(const nexa::planning::PhysicalSystemPlan& plan, int revision) const override { return inner_->propose(plan, revision); }
+  nexa::planning::DesignFeasibility feasibility(const nexa::planning::PhysicalSystemPlan& plan, const nexa::planning::ProvisionalDesign& design) const override { return inner_->feasibility(plan, design); }
+  nexa::planning::CompletenessGate gate(const nexa::planning::PhysicalSystemPlan& plan) const override { return inner_->gate(plan); }
+
+ private:
+  static nexa::planning::PlanResult scheduled(nexa::planning::PlanResult r) {
+    if (r.ok && isStaticPlan(r.plan)) scheduleConstruction(r.plan);
+    return r;
+  }
+  std::shared_ptr<nexa::planning::IConstructionProvider> inner_;
+};
+
 inline std::vector<std::shared_ptr<nexa::planning::IConstructionProvider>> standardConstructionProviders() {
-  return {std::make_shared<procedural::StoreyEnvelopeProvider>(), std::make_shared<PrimitiveConceptProvider>()};
+  return {std::make_shared<ScheduledConstruction>(std::make_shared<procedural::StoreyEnvelopeProvider>()),
+          std::make_shared<ScheduledConstruction>(std::make_shared<PrimitiveConceptProvider>())};
 }
 
 inline std::vector<std::shared_ptr<nexa::planning::IBehaviourProvider>> standardBehaviourProviders() {

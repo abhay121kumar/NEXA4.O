@@ -101,6 +101,15 @@ private:
 	bool bConversationDone = true;
 	void StepConversation(float DeltaSeconds);
 	bool bRecovered = false;
+	// N9: -NexaStagePictures photographs the built thing at the start of every construction stage and at the end, once
+	// the conversation is over and the resting picture is taken; the times and names come from the world's own named
+	// states, so the harness names no stage. Harness only.
+	bool bStagePictures = false, bStagePicturesDone = false, bStagePictureShot = false;
+	int32 StagePictureIndex = 0;
+	float StagePictureSeconds = 0.f;
+	TArray<double> StagePictureTimes;
+	TArray<FString> StagePictureNames;
+	void StepStagePictures(float DeltaSeconds, class UNexaProjectionSubsystem* P);
 	void DumpActors(const TCHAR* When);
 	uint64 HashAtLoad = 0;
 	uint64 HashAtAutosave = 0;

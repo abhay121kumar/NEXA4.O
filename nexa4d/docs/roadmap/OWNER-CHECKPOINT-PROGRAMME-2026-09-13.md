@@ -514,7 +514,7 @@ Minimum repeated evidence:
 
 ## N8 — Dependency-aware modification
 
-**Status: built out 2026-10-03, awaiting the owner's run and ruling** (started the same day, early: Cycle 2 was planned
+**Status: MET and closed by the owner, 2026-10-18 ("i N8 approve"), after their own Studio runs of 14, 17 and 18 October and the fixes recorded in the N8 record, section 8.** (Earlier: built out 2026-10-03, awaiting the owner's run and ruling (started the same day, early: Cycle 2 was planned
 from 23 Nov). The engineering plan, cycle and checkpoints are in `docs/roadmap/N8-ENGINEERING-PLAN-2026-10-03.md`; what
 was built, how it is proven and what is not done are in `docs/baseline/N8-CHANGE-THE-HOME-BY-TALKING-RECORD-2026-10-03.md`.
 In short: a sentence changes the home in place and says what it changed ("... Nothing else."); "take that back"
@@ -552,6 +552,8 @@ Exit gate:
 - Redo produces the equivalent new world.
 
 ## N9 — Meaningful 4D home proof
+
+**Status: BUILT OUT 2026-10-18/19, awaiting the owner's own run and ruling** (plan `N9-ENGINEERING-PLAN-2026-10-18.md`; record `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`; the exit gate below is tested in unit `construction_schedule_tests`, `modification_tests` V9, Studio P10_21 and the frozen `ACCEPTANCE-TIMELINE-HOME-v1.json` through `nexa timeline`).
 
 Frozen instruction:
 

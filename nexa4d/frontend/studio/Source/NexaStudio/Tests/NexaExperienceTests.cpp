@@ -677,6 +677,68 @@ bool FNexaSketchAnswersWithItsQuestions::RunTest(const FString&)
 	return true;
 }
 
+// N9 (2026-10-18): the home is shown being built. Loaded and built, the clock rests at the end and everything stands;
+// at t = 0 nothing stands; once the foundation's stage is over the foundation stands and the roof does not; back at 0
+// it is gone again; time never changes the world's content; the stage name follows the time; the frozen sentence plays
+// and names the stages; a taller first floor puts the roof higher at the end of the build.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaHomeThroughTime, "NexaStudio.Experience.P10_21_TheHomeIsShownBeingBuiltFromFoundationToRoof", NexaXFlags)
+bool FNexaHomeThroughTime::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	// edge: the sentence before anything is built is answered plainly and starts nothing (owner's run of 2026-10-19)
+	P->NewWorld(TEXT("empty"));
+	TestTrue(TEXT("with nothing built the sentence is refused"), !P->Say(TEXT("Show the home being constructed from foundation to roof."), Reply) && Reply.Contains(TEXT("Nothing is built yet")) && !P->IsPlaying() && !P->IsCreating());
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const double D = P->GetDuration();
+	TestTrue(TEXT("the built home has a story over time"), D > 5.0);
+	TestTrue(TEXT("the clock rests at the end after the build"), FMath::IsNearlyEqual(P->GetTime(), D, 0.01));
+	uint64 Foundation = 0, Roof = 0, RoofPiece = 0;
+	for (const auto& Pair : P->GetKernel()->view().entities()) { if (Pair.second.name == "Foundation") Foundation = Pair.first; if (Pair.second.name == "Roof") Roof = Pair.first; }
+	if (Roof) for (uint64 C : P->GetKernel()->view().descendants(Roof)) if (P->ActorFor(C)) { RoofPiece = C; break; }
+	ANexaEntityActor* FA = P->ActorFor(Foundation); ANexaEntityActor* RA = P->ActorFor(RoofPiece);
+	if (!TestNotNull(TEXT("the foundation's actor"), FA) || !TestNotNull(TEXT("a roof piece's actor"), RA)) return false;
+	const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("at the end everything stands"), !FA->IsHidden() && !RA->IsHidden());
+	P->SetTime(0.0);
+	TestTrue(TEXT("at the start nothing stands"), FA->IsHidden() && RA->IsHidden());
+	TestEqual(TEXT("and the time is the site"), P->StageNameAt(0.0), FString(TEXT("site")));
+	const auto States = nexa::behaviour::namedStates(P->GetKernel()->view());
+	if (!TestTrue(TEXT("at least five stages"), States.size() >= 5)) return false;
+	const double FoundationDone = States[2].t;
+	P->SetTime(FoundationDone + 0.01);
+	TestTrue(TEXT("once the foundation stage is over the foundation stands and the roof does not"), !FA->IsHidden() && RA->IsHidden());
+	TestEqual(TEXT("the stage name follows the time"), P->StageNameAt(FoundationDone + 0.01), FString(UTF8_TO_TCHAR(States[2].name.c_str())));
+	P->SetTime(0.0);
+	TestTrue(TEXT("back at the start the foundation is gone again"), FA->IsHidden() && RA->IsHidden());
+	TestEqual(TEXT("time never changes the world's content"), P->ContentHash(), H0);
+	// edge: "only this" and time hide for their own reasons and never fight: isolated and not yet built stays hidden,
+	// isolated and built shows, the rest stays hidden whatever the time, and clearing the isolation gives time back
+	P->Isolate(Foundation);
+	TestTrue(TEXT("the isolated foundation is still not there at the start"), FA->IsHidden() && RA->IsHidden());
+	P->SetTime(D);
+	TestTrue(TEXT("at the end the isolated foundation shows and the roof stays away"), !FA->IsHidden() && RA->IsHidden());
+	P->ClearIsolation();
+	TestTrue(TEXT("with the isolation cleared everything stands again"), !FA->IsHidden() && !RA->IsHidden());
+	P->SetTime(0.0);
+	TestTrue(TEXT("and at the start everything is gone again"), FA->IsHidden() && RA->IsHidden());
+	TestTrue(TEXT("the frozen sentence plays the build"), P->Say(TEXT("Show the home being constructed from foundation to roof."), Reply) && P->IsPlaying());
+	AddInfo(Reply);
+	TestTrue(TEXT("and the reply names the stages"), Reply.Contains(TEXT("stages")) && Reply.Contains(UTF8_TO_TCHAR(States[1].name.c_str())) && Reply.Contains(UTF8_TO_TCHAR(States[2].name.c_str())));
+	P->Pause();
+	P->SetTime(D);
+	const FVector RoofAtEndBefore = RA->GetActorLocation();
+	TestTrue(TEXT("the first floor is made taller"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply));
+	SettleProjection(P);
+	P->SetTime(P->GetDuration());
+	TestTrue(TEXT("at the end of the build the roof now stands 50 cm higher"), FMath::IsNearlyEqual(RA->GetActorLocation().Z - RoofAtEndBefore.Z, 50.f, 1.f));
+	TestTrue(TEXT("and the home still tells its build story"), nexa::creation::hasConstructionStory(P->GetKernel()->view()));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaAdmittedUnderstanding, "NexaStudio.Experience.P10_10_AdmittedPlanBuildsAndReloads", NexaXFlags)
 bool FNexaAdmittedUnderstanding::RunTest(const FString&)
 {
