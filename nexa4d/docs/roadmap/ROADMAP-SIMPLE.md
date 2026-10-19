@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is built out (2026-10-18/19) and waits for the owner's own run and ruling.
+Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is closed by the owner (approved 2026-10-19 after their run of 19 Oct); N10 is built out (2026-10-19) and waits for the owner's own run and ruling.
 
 ---
 
@@ -149,7 +149,7 @@ Started 2026-10-18 (early). The engineering plan with its six steps and tests: `
 - [x] Building stages worked out from what supports what (built 2026-10-18: the schedule is derived from the plan's relations and each piece's height; site, foundation, each storey's structure, roof, openings and finish; `nexa timeline` prints it, 48 of 48 on the six frozen answers)
 - [x] A timeline scrubber on screen (built 2026-10-19: the slider scrubs the build both ways, the strip names the stage, "show the home being constructed from foundation to roof" plays it; Studio test P10_21)
 - [x] Changing a height also changes the later stages (built 2026-10-18: "Make the first floor 50 cm taller" puts the roof 50 cm higher at its stage with the same keys, a wall is half its new height half-way through its stage; take back restores the story exactly)
-- [ ] Your own run and your ruling on N9 (record: `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`)
+- [x] Your own run and your ruling on N9: approved 2026-10-19 ("N9 approve"), after your run of 19 Oct 07:29-07:47 (record: `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`, section 8)
 
 Break: 21 Dec to 1 Jan. Cooldown 2: 18 to 22 Jan.
 
@@ -159,9 +159,12 @@ Break: 21 Dec to 1 Jan. Cooldown 2: 18 to 22 Jan.
 
 **Done when:** NEXA answers in under 0.2 s and shows a coarse first picture fast; a whole run is not 10 minutes of waiting.
 
-- [ ] Remember answers already checked (a cache)
-- [ ] Show the coarse thing first, refine behind it
-- [ ] Measure the whole pipeline before changing anything
+Started 2026-10-19 (early). The engineering plan with its six steps and tests: `N10-ENGINEERING-PLAN-2026-10-19.md`.
+
+- [x] Measure the whole pipeline before changing anything (done first, 2026-10-19: your run of 07:30 measured from its own log and transcripts - 593 s of 596 in ten model calls, 25 % reading the prompt, 72 % writing; a thread bench; `qa/tools/measure-run.py` against frozen targets)
+- [x] Remember answers already checked (a cache) (built 2026-10-19: every model answer remembered by everything that can change it; the runtime starts only on a miss; your own run is the recorded fixture; the CLI replays the frozen prompt in 1 s with no model)
+- [x] Show the coarse thing first, refine behind it (built 2026-10-19: the home is built the moment the sizes and roles land, before the materials; the rest of the answer is applied as a difference, no rebuild)
+- [ ] Your own run and your ruling on N10 (record: `docs/baseline/N10-SPEED-RECORD-2026-10-19.md`)
 
 ## N11 — the packaged home — Cycle 3
 

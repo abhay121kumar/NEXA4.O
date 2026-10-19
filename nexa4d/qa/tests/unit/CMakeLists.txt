@@ -171,6 +171,10 @@ target_link_libraries(modification_tests PRIVATE nexa_application nexa_creation 
 add_test(NAME unit_modification COMMAND modification_tests ${CMAKE_BINARY_DIR}/results/unit-modification.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
 
 # N9 step 1 (2026-10-18): the construction schedule of the frozen home, derived from what carries what
+add_executable(answer_cache_tests answer_cache_tests.cpp)
+target_link_libraries(answer_cache_tests PRIVATE nexa_application)
+add_test(NAME unit_answer_cache COMMAND answer_cache_tests ${CMAKE_BINARY_DIR}/results/unit-answer-cache.json ${CMAKE_BINARY_DIR}/scratch)
+
 add_executable(construction_schedule_tests construction_schedule_tests.cpp)
 target_link_libraries(construction_schedule_tests PRIVATE nexa_application nexa_creation nexa_behaviour nexa_world nexa_transactions)
 add_test(NAME unit_construction_schedule COMMAND construction_schedule_tests ${CMAKE_BINARY_DIR}/results/unit-construction-schedule.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)

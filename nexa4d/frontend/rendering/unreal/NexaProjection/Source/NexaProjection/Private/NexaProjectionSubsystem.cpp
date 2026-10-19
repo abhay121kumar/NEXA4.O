@@ -715,8 +715,34 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		OutReply = LastRefusalReply.IsEmpty() ? TEXT("There is nothing to explain: the last thing NEXA did was not a refusal.") : TEXT("Because: ") + LastRefusalReply;
 		return true;
 	}
+	// "yes", "ok", "do it" after NEXA offered a sentence takes that sentence, as the button does (the owner's run of
+	// 2026-10-19 13:02: "yes" to "For example: add a chimini on the Roof" was answered "I do not know the word yes")
+	static const TCHAR* const Assents[] = { TEXT("yes"), TEXT("yes please"), TEXT("yes do it"), TEXT("ok"), TEXT("okay"), TEXT("sure"), TEXT("do it"), TEXT("go ahead"), TEXT("please do"), TEXT("yeah"), TEXT("yep"), TEXT("do that"), TEXT("that one") };
+	FString Bare = Lower; Bare.RemoveFromEnd(TEXT(".")); Bare.RemoveFromEnd(TEXT("!")); Bare.TrimStartAndEndInline();
+	bool bAssent = false; for (const TCHAR* W : Assents) if (Bare == W) { bAssent = true; break; }
+	if (bAssent)
+	{
+		if (LastSuggestion.IsEmpty())
+		{
+			OutReply = TEXT("There is nothing to say yes to right now. Say what to make or change.");
+			LastRefusalReply = OutReply;
+			return false;
+		}
+		const FString Taken = LastSuggestion;
+		const double T0 = FPlatformTime::Seconds();
+		const bool bDone = SayImpl(Taken, OutReply);
+		OutReply = TEXT("Taking that as \"") + Taken + TEXT("\". ") + OutReply;
+		LastRefusalReply = bDone ? FString() : OutReply;
+		LastAckMs = (FPlatformTime::Seconds() - T0) * 1000.0;
+		NEXA_UE_LOG(Display, TEXT("NexaAck: %.1f ms from \"%s\" (taken as \"%s\") to the reply%s"), LastAckMs, *Words.Left(60), *Taken.Left(60), bDone ? TEXT("") : TEXT(" (a refusal)"));
+		return bDone;
+	}
+	// N10: the acknowledgement, measured - from the sentence arriving to the reply standing (the programme's 200 ms)
+	const double T0 = FPlatformTime::Seconds();
 	const bool bOk = SayImpl(Words, OutReply);
 	LastRefusalReply = bOk ? FString() : OutReply;
+	LastAckMs = (FPlatformTime::Seconds() - T0) * 1000.0;
+	NEXA_UE_LOG(Display, TEXT("NexaAck: %.1f ms from \"%s\" to the reply%s"), LastAckMs, *Words.Left(60), bOk ? TEXT("") : TEXT(" (a refusal)"));
 	return bOk;
 }
 
@@ -1226,10 +1252,12 @@ bool UNexaProjectionSubsystem::IsPlaying() const { return Kernel && Kernel->cloc
 
 void UNexaProjectionSubsystem::Select(uint64 Entity)
 {
+	const double T0 = FPlatformTime::Seconds();
 	KeptPart.Empty(); KeptName.Empty();   // a selection made now replaces one kept through a rebuild
 	if (SelectedId && SelectedId != Entity) if (ANexaEntityActor* Old = ActorFor(SelectedId)) Old->SetHighlighted(false);
 	SelectedId = Entity;
 	if (ANexaEntityActor* A = ActorFor(Entity)) A->SetHighlighted(true);
+	LastSelectMs = (FPlatformTime::Seconds() - T0) * 1000.0;   // the card's own refresh is added by the caller (NexaSelect)
 }
 
 void UNexaProjectionSubsystem::Isolate(uint64 Entity) { IsolatedId = Entity; RefreshIsolation(); }
@@ -1297,10 +1325,13 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	Understanding.Reset();
 	bUnderstandingFinished = false;
 	UnderstandingPrompt = Words;
+	{ FScopeLock L(&ProgressLock); bMilestoneSeen = false; bPendingMilestoneBuild = false; }
+	bMilestoneTried = false; bBuiltFromMilestone = false; bRefinedFromMilestone = false; PendingFinal.Reset();
 	// While the model works the window has nothing new to show, yet at full rate it took over a third of this machine
-	// and halved the model's speed (3.0 to 1.4 tokens a second, measured). Twenty frames a second keeps the interface
-	// alive and gives the rest to the work; the rate is restored the moment the answer lands.
-	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(20.f); }
+	// and halved the model's speed (3.0 to 1.4 tokens a second, measured). Twenty frames a second kept the interface
+	// alive and gave the rest to the work; N10 raises the cap to 32 (a cap of 30 measured 28-29 on 2026-10-19; the programme's floor is 30) and measures the
+	// model's speed against the owner's run of 2026-10-19 (3.3-3.6 tokens/s); the rate is restored when the answer lands.
+	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(32.f); }
 	const std::string Prompt(TCHAR_TO_UTF8(*Words));
 	// what the person actually typed, verbatim, before anything is done with it. Every run must be readable from the
 	// log alone: the request, each pass as it lands, and what was built from it.
@@ -1318,9 +1349,9 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	UnderstandingFuture = Async(EAsyncExecution::Thread, [this, Comp, Prompt, Cancel]()
 	{
 		nexa::application::UnderstandingResult R;
-		const nexa::models::ModelError Started = Comp->StartModel();
-		if (!Started.ok()) { R.ok = false; R.error_code = Started.code; R.detail = Started.detail; return R; }
-		// starting the runtime takes time of its own; if the window closed during it, do not go on to ask anything
+		// N10: the runtime is no longer started here. The answer cache starts it on the first question it cannot
+		// answer from memory (NexaComposition, on_miss), so a request whose answers are all remembered never loads
+		// the model. A runtime that could not start comes back as a failed first pass with its reason.
 		if (Cancel->cancelled())
 		{
 			R.ok = false; R.cancelled = true; R.error_code = "CANCELLED"; R.detail = Cancel->reason();
@@ -1355,6 +1386,8 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 			ProgressNote = UTF8_TO_TCHAR(P.note.c_str());
 			ProgressStage = static_cast<int32>(P.stage);
 			if (Preview) PendingPreview = Preview;
+			// N10 step 4: the first sizes milestone is the one to build for real (roles, sizes and derived relations are in)
+			if (Preview && P.stage == nexa::application::Progress::Stage::SizesReady && !bMilestoneSeen) { bMilestoneSeen = true; bPendingMilestoneBuild = true; }
 		}, Cancel);
 	});
 	OutReply = C.ModelRunning()
@@ -1365,19 +1398,54 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 
 void UNexaProjectionSubsystem::PollUnderstanding()
 {
+	// N10 step 4: a final answer that landed while the milestone build was still being drawn waits for the drawing
+	if (PendingFinal.IsValid())
+	{
+		if (Creation.IsValid() || HasPendingProjectionWork()) return;
+		FinishWithTheFinalAnswer();
+		return;
+	}
 	// a milestone landed while the model still works: show what there is, built coarsely, so the person sees it grow
 	if (UnderstandingFuture.IsValid() && !UnderstandingFuture.IsReady())
 	{
-		TSharedPtr<nexa::application::UnderstandingResult> Preview;
-		{ FScopeLock L(&ProgressLock); Preview = PendingPreview; PendingPreview.Reset(); }
+		TSharedPtr<nexa::application::UnderstandingResult> Preview; bool bMilestone = false;
+		{ FScopeLock L(&ProgressLock); Preview = PendingPreview; PendingPreview.Reset(); bMilestone = bPendingMilestoneBuild; bPendingMilestoneBuild = false; }
 		// a snapshot that landed just as the stop was raised is still a snapshot of abandoned work
 		if (Preview.IsValid() && nexa::foundation::stopRequested(CancelToken))
 		{
 			NEXA_UE_LOG(Display, TEXT("NexaCancel: a preview arrived after the stop and was discarded; the world is unchanged"));
 			return;
 		}
+		if (Preview.IsValid() && bMilestone && !bMilestoneTried && !Creation.IsValid())
+		{
+			// N10 step 4: the sizes milestone is planned and admitted as a FINAL build is (completion from the knowledge
+			// store, Build admission). Admitted, the home stands now and the card says so; the materials and the relation
+			// question arrive later and are applied as a difference (RefineByDiff). Refused, today's preview path goes on
+			// and nothing of the refusal stays on the card: the final answer decides.
+			bMilestoneTried = true;
+			Understanding = Preview;
+			bUnderstandingFinished = false;
+			const double T0 = FPlatformTime::Seconds();
+			BuildFromUnderstanding(false);
+			if (LastRefusal.IsEmpty() && Creation.IsValid())
+			{
+				bBuiltFromMilestone = true;
+				LastMilestoneBuildMs = (FPlatformTime::Seconds() - T0) * 1000.0;
+				NEXA_UE_LOG(Display, TEXT("NexaMilestone: built at the sizes milestone, %.1f s into the understanding (planned and admitted in %.0f ms); the model goes on with the materials"),
+					Preview->seconds_total, LastMilestoneBuildMs);
+			}
+			else
+			{
+				NEXA_UE_LOG(Display, TEXT("NexaMilestone: not built at the sizes milestone (%s); the preview path continues and the final answer decides"), LastRefusal.IsEmpty() ? TEXT("no plan") : *LastRefusal);
+				LastRefusal.Empty(); Questions.Reset();
+				BuildFromUnderstanding(true);
+			}
+			return;
+		}
 		if (Preview.IsValid())
 		{
+			// a milestone after the home was built for real would redraw it as a preview: it is not (the final refines it)
+			if (bBuiltFromMilestone) return;
 			Understanding = Preview;
 			bUnderstandingFinished = false;
 			BuildFromUnderstanding(true);
@@ -1399,6 +1467,8 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		Understanding->ok ? 1 : 0, (int32)Understanding->validated.graph.parts.size(), (int32)Understanding->validated.graph.relationships.size(),
 		(int32)Understanding->validated.graph.behaviours.size(), UTF8_TO_TCHAR(Understanding->validated.assessment.summary().c_str()),
 		Understanding->repair_attempts, Understanding->seconds_to_outline, Understanding->seconds_total, Understanding->tokens_total);
+	if (Composition.IsValid())   // N10: what the cache did for this request and holds now, in the run's own log
+		NEXA_UE_LOG(Display, TEXT("NexaCacheSummary: %s; folder %s"), UTF8_TO_TCHAR(Composition->CacheStats().line().c_str()), UTF8_TO_TCHAR(Composition->AnswerCache().dir.string().c_str()));
 	nexa::foundation::Logger::instance().endRun();   // the run file ends with the answer; what is built from it goes to the day file
 	if (Understanding->cancelled)
 	{
@@ -1414,9 +1484,68 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
 		IFileManager::Get().MakeDirectory(*Dir, true);
 		History.record(TCHAR_TO_UTF8(*UnderstandingPrompt), Understanding->narrative, 0, false);
-		BuildFromUnderstanding();   // asks the registry; records the selection and the coverage it settles into the understanding
-		SaveUnderstanding(Dir / TEXT("last.json"));
+		// N10 step 4: a home built at the sizes milestone takes the rest of the answer as a difference once its own
+		// drawing is done (a warm run's answer can land while the milestone is still being drawn); otherwise, or when
+		// the difference cannot be applied, the full build as before
+		if (bBuiltFromMilestone && (Creation.IsValid() || HasPendingProjectionWork())) { PendingFinal = Understanding; return; }
+		FinishWithTheFinalAnswer();
 	}
+}
+
+void UNexaProjectionSubsystem::FinishWithTheFinalAnswer()
+{
+	TSharedPtr<nexa::application::UnderstandingResult> Final = PendingFinal.IsValid() ? PendingFinal : Understanding;
+	PendingFinal.Reset();
+	if (!Final.IsValid() || !Final->ok) return;
+	Understanding = Final;
+	const bool bRefined = bBuiltFromMilestone && Kernel && !Kernel->view().entities().empty() && !bWorldIsPreview && !Revisions.empty() && RefineByDiff(Final);
+	if (!bRefined) BuildFromUnderstanding();   // asks the registry; records the selection and the coverage it settles into the understanding
+	const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
+	IFileManager::Get().MakeDirectory(*Dir, true);
+	SaveUnderstanding(Dir / TEXT("last.json"));
+}
+
+// N10 step 4: the final understanding (materials, shapes, the answered relation question) applied to the home that
+// stands since the sizes milestone, as the difference between the plan it was built from and the plan of the final
+// answer - the one change path (nexa::revision). Surfaces change; what did not change keeps its identity. The
+// refinement is NEXA finishing its own answer, not something the person said, so it is folded into the first revision:
+// "take that back" afterwards has nothing to take back, exactly as after a full build.
+bool UNexaProjectionSubsystem::RefineByDiff(const TSharedPtr<nexa::application::UnderstandingResult>& Final)
+{
+	if (!Final.IsValid() || !Final->ok || !Kernel || Creation.IsValid()) return false;
+	const double T0 = FPlatformTime::Seconds();
+	FCreation::FSink World; World.Kernel = Kernel;
+	const nexa::revision::Planner Plan = [this](nexa::knowledge::ValidatedPhysicalGraph& G, int Revision) { return Compose().PlanWorldCompleting(G, G.graph.source_prompt, Revision); };
+	const nexa::revision::ChangeOutcome Change = nexa::revision::changeByDiff("the rest of the answer", *Final, ++BuildRevision, Plan, Revisions, World, LastEdits, CancelToken);
+	if (!Change.applied())
+	{
+		--BuildRevision;
+		NEXA_UE_LOG(Warning, TEXT("NexaRefine: the rest of the answer could not be applied as a difference (%s)%s; the home is built again in full"),
+			UTF8_TO_TCHAR(Change.message.c_str()), Change.rolled_back ? TEXT("; what it had started was undone as one") : TEXT(""));
+		return false;
+	}
+	LastSelection = Change.outcome.construction;
+	LastPlanApplied = Revisions.current().plan; LastState = Revisions.current().built;
+	LastChangeTransactions = Change.regeneration.transactions; LastChangeDiff = Change.regeneration.diff;
+	LastBuiltSizes = nexa::application::builtSizesOf(Change.outcome.plan);
+	LastBuildEntities = (int32)Change.outcome.plan.entities.size();
+	auto Base = Revisions.current();
+	Base.sentence.clear(); Base.transactions.clear(); Base.log_top = Kernel->newestTransaction();
+	Revisions.forget(); Revisions.start(Base);
+	RestAtTheEndOfTheBuild();
+	const nexa::creation::PlanDiff& D = Change.regeneration.diff;
+	const double Ms = (FPlatformTime::Seconds() - T0) * 1000.0;
+	NEXA_UE_LOG(Display, TEXT("NexaRefine: the rest of the answer applied as a difference in %.0f ms - %d changed, %d added, %d removed, %d repositioned, %d unchanged; %d pieces in all"),
+		Ms, (int32)D.changed.size(), (int32)D.added.size(), (int32)D.removed.size(), (int32)D.repositioned.size(), (int32)D.unchanged.size(), LastBuildEntities);
+	NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision %d of %d, after the rest of the answer"), (unsigned long long)ContentHash(), EntityCount(), (int32)Revisions.cursor() + 1, (int32)Revisions.size());
+	bRefinedFromMilestone = true;
+	int32 Named = 0; for (const auto& P : Final->validated.graph.parts) if (!P.material.empty()) ++Named;
+	// plain words (owner's run of 2026-10-19 13:01 read "0 of 10 parts given a material. Nothing that is built changed.")
+	const FString Materials = Named == 0 ? TEXT("the model named no material for any part, so the surfaces stay as NEXA chose them")
+	                        : FString::Printf(TEXT("%d of %d parts now have the material the model named"), Named, (int32)Final->validated.graph.parts.size());
+	LateReplies.Add({FString::Printf(TEXT("The rest of the answer arrived: %s. %s"), *Materials, UTF8_TO_TCHAR(Change.words.c_str())), false, FString()});
+	++Shown;
+	return true;
 }
 
 // N8 step 2: the amended understanding, planned and admitted as a final build is, then applied to the standing world
@@ -1424,6 +1553,7 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 // a full build must run instead: nothing built yet, a sketch on screen, the new plan refused, or the diff not applied.
 bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 {
+	const double ChangeT0 = FPlatformTime::Seconds();   // N10: the change, measured (the programme's 2 s)
 	if (!Understanding.IsValid() || !Understanding->ok || !Kernel || Creation.IsValid() || bWorldIsPreview) return false;
 	if (Revisions.empty() || LastPlanApplied.entities.empty() || LastState.ids.empty() || Kernel->view().entities().empty()) return false;
 	// The one change path the CLI also runs (nexa::revision, 2026-10-14): planned, admitted, regenerated in place - a
@@ -1463,6 +1593,8 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 				if (const auto* P = Understanding->validated.graph.part(S.value("filled_with", std::string()))) LastBuildAdded.Add(UTF8_TO_TCHAR(P->name.c_str()));
 	bCreationFinished = true;   // the game mode frames the thing as after a build: the same thing, the view kept
 	const nexa::creation::PlanDiff& D = Change.regeneration.diff;
+	LastChangeMs = (FPlatformTime::Seconds() - ChangeT0) * 1000.0;
+	NEXA_UE_LOG(Display, TEXT("NexaChange: %.0f ms from the sentence to the changed world"), LastChangeMs);
 	NEXA_UE_LOG(Display, TEXT("NexaChange: applied as a difference - %d changed, %d added, %d removed, %d repositioned, %d unchanged; %d transactions; %d pieces in all"),
 		(int32)D.changed.size(), (int32)D.added.size(), (int32)D.removed.size(), (int32)D.repositioned.size(), (int32)D.unchanged.size(),
 		(int32)Change.regeneration.transactions.size(), LastBuildEntities);
@@ -1524,7 +1656,7 @@ bool UNexaProjectionSubsystem::StartClosedReading(const FString& Words, FString&
 	// The same frame-rate cap as an understanding (BeginUnderstanding): at full rate the window takes over a third of
 	// this machine and halves the model's speed. The owner's run of 2026-10-14 read one sentence in 65 s at 59 fps
 	// against 29 s through the CLI; the rate is restored the moment the reading lands.
-	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(20.f); }
+	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(32.f); }
 	NEXA_UE_LOG(Display, TEXT("NexaClosedReading: asking the local model what \"%s\" means, in a closed form"), *Words);
 	OutReply = TEXT("NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed.");
 	return true;
@@ -1755,8 +1887,17 @@ void UNexaProjectionSubsystem::LogRuntimeDiagnostics(float DeltaTime)
 	}
 #endif
 	const double SinceChange = Now - LastProgressChangeSeconds;
-	NEXA_UE_LOG(Display, TEXT("NexaRuntime: cpu=%.0f%% (this process, all cores) mem=%d MB threads=%d fps=%.0f working=%d stage=%d since_last_progress=%.0fs note=\"%s\""),
-	       CpuPercent, (int32)(Mem.UsedPhysical / (1024 * 1024)), Threads, Fps, bWorking ? 1 : 0, Stage, bWorking ? SinceChange : 0.0, *Note.Left(120));
+	// N10: the model runtime's own memory (its weights leave memory when it sleeps), the machine's free memory, what the
+	// answer cache did so far, and the last pass's speed - so a run's log carries the whole picture, not this process alone
+	int32 ModelMB = 0, CacheMem = 0, CacheDisk = 0, CacheMiss = 0; double LastPassTokPerS = 0.0;
+	if (Composition.IsValid())
+	{
+		ModelMB = Composition->ModelMemoryMB();
+		const nexa::application::AnswerCacheStats CS = Composition->CacheStats(); CacheMem = CS.l1_hits; CacheDisk = CS.l2_hits; CacheMiss = CS.misses;
+		if (Composition->Model().lastSeconds() > 0.0) LastPassTokPerS = Composition->Model().lastTokens() / Composition->Model().lastSeconds();
+	}
+	NEXA_UE_LOG(Display, TEXT("NexaRuntime: cpu=%.0f%% (this process, all cores) mem=%d MB free=%d MB model_mem=%d MB cache=%d/%d/%d (memory/disk/model) last_pass=%.1f tok/s threads=%d fps=%.0f working=%d stage=%d since_last_progress=%.0fs note=\"%s\""),
+	       CpuPercent, (int32)(Mem.UsedPhysical / (1024 * 1024)), (int32)(Mem.AvailablePhysical / (1024 * 1024)), ModelMB, CacheMem, CacheDisk, CacheMiss, LastPassTokPerS, Threads, Fps, bWorking ? 1 : 0, Stage, bWorking ? SinceChange : 0.0, *Note.Left(120));
 	if (bWorking && SinceChange > 120.0)
 		NEXA_UE_LOG(Warning, TEXT("NexaRuntime: nothing has moved for %.0f s while the model works (last note: \"%s\"). On this CPU one long answer can take that long; if this repeats without a new note the model call is stuck."), SinceChange, *Note.Left(120));
 }

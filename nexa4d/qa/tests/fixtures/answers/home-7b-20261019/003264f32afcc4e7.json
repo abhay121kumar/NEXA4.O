@@ -1,0 +1,10 @@
+{
+ "key": "003264f32afcc4e7",
+ "max_tokens": 120,
+ "request": "model=qwen2.5-7b-instruct-q4_k_m.gguf:4683074240\nprotocol=v4-split-b3\nsource=bot-0.3.2@1+wikidata-wikidata-probe-20260912@1\ntemperature=0.200\nschema={\"$id\":\"nexa/physical-subject/v1\",\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"additionalProperties\":false,\"description\":\"The first, fastest answer, and the first thing a person sees: what the thing is, and the three to five major systems an engineer names before listing parts. Nothing else - no parts, no purpose, no prose - so it comes back in seconds on a small local model. Parts follow in pass A2 under a contract that enumerates these systems.\",\"properties\":{\"subject\":{\"description\":\"The thing itself, named as an engineer names it: 'single-cylinder four-stroke engine', never what it does.\",\"maxLength\":80,\"minLength\":1,\"type\":\"string\"},\"systems\":{\"description\":\"The major groupings. A system groups parts and is never itself a part.\",\"items\":{\"maxLength\":40,\"minLength\":1,\"type\":\"string\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\"}},\"required\":[\"subject\",\"systems\"],\"title\":\"Physical subject and systems (pass A1)\",\"type\":\"object\"}\n--- instruction ---\nName the thing the request asks for, as an engineer names the thing itself - not what it does - and its major systems: the three to five groupings an engineer names before listing parts. Nothing else. Reply with the JSON document and nothing else.\n--- user ---\nCreate a small two-storey family home with a ground floor and a first floor.",
+ "seconds": 15.5238439,
+ "stored_utc": "2026-10-19T04:02:12Z",
+ "text": "{\"subject\": \"Two-Storey Family Home\", \"systems\": [\"Foundation\", \"Structural Frame\", \"Roof\", \"Walls\", \"Floors\"]}",
+ "tokens": 35,
+ "version": 2
+}

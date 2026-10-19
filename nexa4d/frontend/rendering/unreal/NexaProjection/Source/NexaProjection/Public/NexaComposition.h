@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "nexa/foundation/log_paths.hpp"
+#include "nexa/application/answer_cache.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/construction_admission.hpp"
@@ -111,7 +112,34 @@ public:
 			: nexa::knowledge::describePackChoice(Choice, PackSource.get());
 		nexa::application::ApplicationConfig AppConfig{};
 		Validator = std::make_shared<const nexa::knowledge::Validator>(AppConfig.capabilities);
-		App = std::make_unique<nexa::application::NexaApplication>(Client, AppConfig, Source, Validator);
+		// N10: the answer cache around the client. Every pass's answer is remembered by everything that can change it;
+		// the runtime starts on the first miss, so a run whose answers are all remembered never loads the model.
+		const nexa::models::ModelIdentity Id = Identity();
+		Cached = std::make_shared<nexa::application::CachedModel>(Client,
+			nexa::application::answerCacheConfig(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir),
+			                                     Id.weights_file + ":" + std::to_string(Id.weights_bytes), Source ? Source->name() : std::string("none"), TranscriptDir),
+			[this](std::string& Error) { const nexa::models::ModelError Started = StartModel(); if (!Started.ok()) Error = Started.detail; return Started.ok(); });
+		App = std::make_unique<nexa::application::NexaApplication>(Cached, AppConfig, Source, Validator);
+	}
+	/** N10: what the cache did in this process so far (for the log and the tests). */
+	int AnswersFromCache() const { return Cached ? Cached->hits() : 0; }
+	nexa::application::AnswerCacheStats CacheStats() const { return Cached ? Cached->stats() : nexa::application::AnswerCacheStats{}; }
+	int ModelMemoryMB() const { return Runtime ? Runtime->memoryMB() : 0; }
+	int AnswersFromModel() const { return Cached ? Cached->misses() : 0; }
+	const nexa::application::AnswerCacheConfig& AnswerCache() const { return Cached->config(); }
+	/** Tests only: another cache folder and identity (a recorded fixture), so the whole product path runs with no model. */
+	void UseAnswerCacheForTests(const std::filesystem::path& Dir, const std::string& ModelIdentity, const std::string& KnowledgeSource, bool bAllowModel, double ReplayDelaySeconds = 0.0)
+	{
+		nexa::application::AnswerCacheConfig Cfg = Cached->config();
+		Cfg.dir = Dir; Cfg.model_identity = ModelIdentity; Cfg.knowledge_source = KnowledgeSource; Cfg.enabled = true; Cfg.replay_delay_s = ReplayDelaySeconds;
+		Cached = std::make_shared<nexa::application::CachedModel>(Client, Cfg,
+			[this, bAllowModel](std::string& Error)
+			{
+				if (!bAllowModel) { Error = "This test allows no model: the answer was not in the recorded fixture."; return false; }
+				const nexa::models::ModelError Started = StartModel(); if (!Started.ok()) Error = Started.detail; return Started.ok();
+			});
+		nexa::application::ApplicationConfig AppConfig{};
+		App = std::make_unique<nexa::application::NexaApplication>(Cached, AppConfig, Knowledge, Validator);
 	}
 	~FNexaComposition() { StopModel(); }
 	FNexaComposition(const FNexaComposition&) = delete;
@@ -215,7 +243,7 @@ public:
 	bool ModelRunning() const { return Runtime && Runtime->running(); }
 	/** The model client, for a short closed question (N8 step 5). One caller at a time: the subsystem never asks it while
 	 *  an understanding is running, and never asks two closed questions at once. */
-	nexa::intent::IStructuredTextModel& Model() { return *Client; }
+	nexa::intent::IStructuredTextModel& Model() { return *Cached; }   // N10: through the answer cache, like every pass
 	const nexa::models::LlamaCppConfig& ModelConfig() const { return Config; }
 	nexa::models::ModelIdentity Identity() const { return nexa::models::identify(Config.model_gguf, Config.server_exe); }
 
@@ -243,6 +271,7 @@ private:
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;
 	std::unique_ptr<nexa::models::LlamaCppProcess> Runtime;
 	std::shared_ptr<nexa::models::LlamaCppClient> Client;
+	std::shared_ptr<nexa::application::CachedModel> Cached;   // N10: the client behind the answer cache
 	std::shared_ptr<nexa::knowledge::IKnowledgeSource> Knowledge;
 	std::string KnowledgePackPath;
 	std::string KnowledgeLine;

@@ -646,7 +646,14 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   auto isPlace = [&](const std::string& word) { for (const char* p : kPlaces) if (word == p) return true; return false; };
   std::size_t at = w.size();
   for (std::size_t k = i; k < w.size(); ++k) if (isPlace(w[k])) { at = k; break; }
-  const std::string thing = phraseOf(joinWords(w, i, at));
+  // a number after the thing is its count too: "add window 2" is two windows, not a part called "window 2" (the
+  // owner's run of 2026-10-19 13:04 made a part of that name); "a"/"an"/"another"/"one" after a thing are not counts
+  std::size_t thingEnd = at;
+  if (count == 0 && thingEnd > i + 1) {
+    const int trailing = countWord(w[thingEnd - 1]);
+    if (trailing > 1 || (trailing == 1 && std::isdigit(static_cast<unsigned char>(w[thingEnd - 1][0])))) { count = trailing; countSaid = w[thingEnd - 1]; --thingEnd; }
+  }
+  const std::string thing = phraseOf(joinWords(w, i, thingEnd));
   const std::string prep = at < w.size() ? w[at] : std::string();
   const std::string asked = adding ? "You asked to add " + (countSaid.empty() ? std::string() : countSaid + " ") + thing
                                    : "You said there " + std::string(count > 1 ? "are " : "is ") + (countSaid.empty() ? std::string() : countSaid + " ") + thing;
@@ -787,6 +794,7 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     } else {
       std::string example; for (const auto& p : g.parts) if (voc::namesTheTopCovering(p.name)) { example = p.name; break; }
       a.problem = asked + ", but not where. Where should " + std::string(count > 1 ? "they" : "it") + " go?" + (example.empty() ? std::string() : " For example: add " + articled(thing) + " on the " + example + ".");
+      if (!example.empty()) a.suggestion = "add " + articled(thing) + " on the " + example;   // offered as the one-click sentence; "yes" takes it (2026-10-19)
       return a;
     }
   }

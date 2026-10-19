@@ -111,15 +111,26 @@ class LlamaCppClient final : public nexa::intent::IStructuredTextModel {
   nexa::intent::ModelResponse completeJson(const std::string& instruction, const std::string& user_prompt,
                                            const nexa::foundation::Json& schema) override {
     using nexa::foundation::Json;
+    // N10: `cache_prompt` asks the server to keep a slot's KV cache and skip the prefix a new request shares with it
+    // (the system prompt of a pass is the same on its repair). Measured on the owner's run of 2026-10-19: prompt
+    // reading was 150 s of 593 s at ~17 tokens/s.
     Json body = {{"messages", Json::array({Json{{"role", "system"}, {"content", instruction}}, Json{{"role", "user"}, {"content", user_prompt}}})},
-                 {"temperature", 0.2}, {"max_tokens", max_tokens_}};
+                 {"temperature", 0.2}, {"max_tokens", max_tokens_}, {"cache_prompt", true}};
     if (schema.is_object() && !schema.empty())
       body["response_format"] = {{"type", "json_schema"}, {"json_schema", {{"name", "nexa_contract"}, {"strict", true}, {"schema", schema}}}};
 
     const auto t0 = std::chrono::steady_clock::now();
     std::string out, err;
 #ifdef _WIN32
-    const int status = detail::request(config_.host, config_.port, "POST", "/v1/chat/completions", body.dump(), config_.request_timeout_s * 1000, out, err);
+    int status = detail::request(config_.host, config_.port, "POST", "/v1/chat/completions", body.dump(), config_.request_timeout_s * 1000, out, err);
+    // N10: a call that failed before any byte came back (a dropped keep-alive: "no response (12030)" on 2026-10-19
+    // 07:40:28, 17.5 s lost and the question left open) is sent once more on a fresh connection. A call that failed
+    // after the server began answering is not: it may have been half done. The server's log shows what it received.
+    if (status == 0 && out.empty() && err.rfind("no response", 0) == 0) {
+      NEXA_LOG_WARNING("Model request : no response before any byte (" + err + "); sent once more on a fresh connection");
+      err.clear();
+      status = detail::request(config_.host, config_.port, "POST", "/v1/chat/completions", body.dump(), config_.request_timeout_s * 1000, out, err);
+    }
 #else
     const int status = 0; err = "no HTTP client on this platform";
 #endif

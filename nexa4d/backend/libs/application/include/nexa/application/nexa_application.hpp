@@ -131,7 +131,10 @@ struct ApplicationConfig {
   // Per-entry costs measured on the 7B: a relationship ~22 tokens, a size ~28, a material or shape ~16, a behaviour ~30,
   // a cycle stage ~20, an uncertainty ~35. Each question's ceiling is computed from its instantiated bounds.
   int subject_tokens = 120, parts_tokens = 420, hierarchy_tokens_per_part = 14, hierarchy_tokens_min = 120, field_repair_tokens = 400;
-  int tokens_per_relationship = 22, tokens_per_dimension = 28, tokens_per_material_or_shape = 16, tokens_per_behaviour = 30, tokens_per_stage = 20, tokens_per_uncertainty = 35;
+  // tokens_per_dimension 46, not 28, since 2026-10-19: the live cold run's sizes answer used the schema's full twelve
+  // sizes and ran to 680 tokens, over the 520 allowed; it was cut off, asked again with double the room (209 s) and
+  // repaired twice (41 s) - 385 s where one answer of 210 s would have done. A ceiling must cover what the schema admits.
+  int tokens_per_relationship = 22, tokens_per_dimension = 46, tokens_per_material_or_shape = 16, tokens_per_behaviour = 30, tokens_per_stage = 20, tokens_per_uncertainty = 35;
   int list_overhead_tokens = 60;
   // N7R.2: after the passes, every relation slot the answer leaves open is asked as one bounded question (ids as enums,
   // unknown allowed), with at most one repair. A single relation is ~30 tokens; a chain of four is ~60.
@@ -305,6 +308,11 @@ class NexaApplication {
       model_->setMaxTokens(config_.list_overhead_tokens + config_.tokens_per_dimension * contracts::listBound(sizeSchema, "dimensions")
                            + config_.tokens_per_material_or_shape * static_cast<int>(g.parts.size()) + 12);
       const bool sized = runPass(contracts::sizesInstruction(), partsText, sizeSchema, Pass::Dimensions, g, out, tell, expect, deg);
+      // what the roles make certain: ordinal storeys stand in order; a part named as a storey is a storey. Derived here,
+      // the moment the roles land, so the sizes milestone below carries everything the final answer will carry but the
+      // materials - and a window can build for real at that milestone (N10 step 4). Materials play no part in it.
+      out.derived_relations = deriveFromRoles(g);
+      if (out.derived_relations > 0) tell(Progress::Stage::Sizing, std::to_string(out.derived_relations) + " relation" + (out.derived_relations == 1 ? "" : "s") + " derived from the parts' roles and names");
       if (sized) tell(Progress::Stage::SizesReady, std::to_string(g.dimensions.size()) + " estimated sizes, every part's role settled");
 
       // Materials and shapes refine what already stands. A stop here leaves a complete, buildable answer behind.
@@ -320,9 +328,6 @@ class NexaApplication {
         else
           out.narrative.push_back("the materials did not land; the world stands on its sizes and roles, with provider defaults for what it is made of");
       }
-      // what the roles make certain: ordinal storeys stand in order; a part named as a storey is a storey
-      out.derived_relations = deriveFromRoles(g);
-      if (out.derived_relations > 0) tell(Progress::Stage::SizesReady, std::to_string(out.derived_relations) + " relation" + (out.derived_relations == 1 ? "" : "s") + " derived from the parts' roles and names");
 
       // N7R.2: what the answer leaves OPEN is asked, one bounded question per slot, never guessed. Tokens are counted
       // only for answers that came back; a model that cannot answer leaves the question open and says so.

@@ -79,6 +79,8 @@ public:
 	double GetDuration() const;
 	void Play(); void Pause(); bool IsPlaying() const;
 	FString StageNameAt(double T) const;         // N9: the construction stage the time is in ("Ground Floor structure"); empty when none
+	// N10: the last measured times, for the Steps tab and the tests (ms): the acknowledgement, a selection, a change
+	double LastAckMs = 0.0, LastSelectMs = 0.0, LastChangeMs = 0.0;
 	bool PlayConstruction(FString& OutReply);    // N9: play the build from the start and say its stages
 	void RestAtTheEndOfTheBuild();               // N9: after a build or a change the whole thing stands - the clock rests at the end
 
@@ -134,6 +136,10 @@ public:
 	struct FOpenQuestion { FString Ask; FString Example; bool bAnswerable = false; };
 	const TArray<FOpenQuestion>& OpenQuestions() const { return Questions; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
+	// N10: for the tests and the harness - the composition root (its answer cache, its runtime) and whether the home stood at the sizes milestone
+	FNexaComposition& GetComposition() { return Compose(); }
+	bool BuiltFromMilestone() const { return bBuiltFromMilestone; }
+	bool RefinedFromMilestone() const { return bRefinedFromMilestone; }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
 	/** Whether a sentence the rules do not read may be asked of the local model (N8 step 5). Off for a scripted run or
 	 *  a test that must never start the model (-NexaNoModel); NEXA then says so instead of asking. */
@@ -309,6 +315,17 @@ private:
 	FString UnderstandingPrompt;
 	float FrameRateBefore = 0.f;
 	TSharedPtr<nexa::application::UnderstandingResult> PendingPreview;   // a milestone snapshot the game thread has not built yet
+	// N10 step 4: the sizes milestone (roles, sizes, derived relations) is built for real when it is admitted; the rest
+	// of the answer (materials, the relation question) is applied to the standing home as a difference when it lands
+	bool bMilestoneSeen = false;            // worker: the first sizes milestone of this request has been raised
+	bool bPendingMilestoneBuild = false;    // worker -> game thread, under ProgressLock: the pending preview is that milestone
+	bool bMilestoneTried = false;           // game thread: the milestone build was attempted once
+	bool bBuiltFromMilestone = false;       // game thread: the standing home was built at the milestone; the final refines it
+	bool RefineByDiff(const TSharedPtr<nexa::application::UnderstandingResult>& Final);
+	void FinishWithTheFinalAnswer();        // the final answer applied (as a difference, else a full build) and saved
+	TSharedPtr<nexa::application::UnderstandingResult> PendingFinal;   // a final answer that landed while the milestone build was still being drawn
+	bool bRefinedFromMilestone = false;     // the final answer reached the standing home as a difference
+	double LastMilestoneBuildMs = 0.0;
 	int32 PreviewsBuilt = 0;
 	double LastProgressChangeSeconds = 0.0, LastDiagnosticsSeconds = 0.0, FrameSecondsAccum = 0.0;
 	int32 FramesAccum = 0;

@@ -1,6 +1,6 @@
 # N9 engineering plan: the home through time (Cycle 2, started 2026-10-18)
 
-**Status, 2026-10-19: steps 1-5 built and closed with evidence (record `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`); step 6, the owner's own run and ruling, is open.** One change to section 3 made while building: every piece of a stage rises over the whole stage span, not a share of it, because a per-piece share made two added windows move every other piece's slot and N8's "nothing else" test caught it. (Earlier, 2026-10-18: plan written.)
+**Status, 2026-10-19: N9 APPROVED by the owner ("N9 approve") after their run of 19 Oct 07:29-07:47 and the two edge fixes of record section 8.** Before that: steps 1-5 built and closed with evidence (record `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`); step 6, the owner's own run and ruling, is open.** One change to section 3 made while building: every piece of a stage rises over the whole stage span, not a share of it, because a per-piece share made two added windows move every other piece's slot and N8's "nothing else" test caught it. (Earlier, 2026-10-18: plan written.)
 
 Owner, 2026-10-18: "start working on N9 and first make the plan and then start executing; stop only when you completed
 all the development of N9; then in last I will verify." The rules of `N7-AI-AGENT-MISTAKES-AND-RULES-FOR-N8.md` apply,

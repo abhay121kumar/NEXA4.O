@@ -95,8 +95,13 @@ void ANexaPlayerController::PickAt(FVector2D ScreenPosition)
 	UNexaProjectionSubsystem* P = Projection();
 	if (!P) return;
 	const uint64 Id = P->EntityFor(Hit.GetActor());
+	const double T0 = FPlatformTime::Seconds();
 	P->Select(Id);                                  // an empty pick clears the selection, which closes the card
 	if (Panel.IsValid()) { Panel->RefreshDetails(); if (Id) Panel->ShowPartTab(); }   // the part the person clicked: its tab
+	// N10: the selection, measured from the click to the card standing (the programme's 100 ms)
+	P->LastSelectMs = (FPlatformTime::Seconds() - T0) * 1000.0;
+	NEXA_UE_LOG(Display, TEXT("NexaSelect: %.1f ms from the click to the card (%s)"), P->LastSelectMs,
+		Id && P->GetKernel() && P->GetKernel()->view().hasEntity(Id) ? UTF8_TO_TCHAR(P->GetKernel()->view().entity(Id).name.c_str()) : TEXT("nothing"));
 }
 
 void ANexaPlayerController::OnPreset1() { if (CameraPawn()) CameraPawn()->PresetHome(); }

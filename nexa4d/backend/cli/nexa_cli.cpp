@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/application/answer_cache.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/closed_reading.hpp"
 #include "nexa/revision/change_by_diff.hpp"
@@ -368,9 +369,6 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
   using namespace nexa::models;
   LlamaCppConfig cfg = LlamaCppConfig::resolve(g_exe_dir);   // nexa-model.json beside the executable; logs under <repo>/logs
   LlamaCppProcess runtime(cfg);
-  say_line("Starting the local model (" + cfg.model_gguf.filename().string() + ") ...");
-  const ModelError started = runtime.start();
-  if (!started.ok()) { say_line(started.detail); return 2; }
   const ModelIdentity id = identify(cfg.model_gguf, cfg.server_exe);
   say_line("Model: " + id.weights_file + " (" + id.licence + ") " + id.weights_fingerprint);
 
@@ -379,6 +377,14 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
   const std::filesystem::path runDir = nexa::foundation::logDir("runs", g_exe_dir) / nexa::foundation::runStamp();
   const std::string transcripts = (runDir / "transcripts").string();
   client->setTranscriptDir(transcripts);
+  // N10: the runtime starts on the first question the answer cache cannot answer, not before (a remembered run never loads it)
+  auto startRuntime = [&](std::string& error) {
+    if (runtime.running()) return true;
+    say_line("Starting the local model (" + cfg.model_gguf.filename().string() + ") ...");
+    const ModelError started = runtime.start();
+    if (!started.ok()) error = started.detail;
+    return started.ok();
+  };
   nexa::foundation::Logger::instance().beginRun(runDir / "nexa-run.txt");   // this run's own log, beside its transcripts
   say_line("Logs: this run       -> " + (runDir / "nexa-run.txt").string());
   say_line("Logs: model runtime -> " + (cfg.log_dir / "nexa-llama-server.log").string());
@@ -405,12 +411,19 @@ int cmdUnderstand(const std::string& sentence, const std::string& outPath) {
     else say_line("Knowledge: " + file->problem() + "; this run will record an honest coverage failure");
     source = file;
   }
-  nexa::application::NexaApplication app(client, {}, source);
+  const std::string sourceName = source ? source->name() : std::string("none");
+  auto cached = std::make_shared<nexa::application::CachedModel>(client,
+      nexa::application::answerCacheConfig(g_exe_dir, id.weights_file + ":" + std::to_string(id.weights_bytes), sourceName, transcripts), startRuntime);
+  say_line(std::string("Answer cache: ") + (cached->config().enabled ? cached->config().dir.string() : std::string("off")));
+  nexa::application::NexaApplication app(cached, {}, source);
   auto result = app.understand(sentence, [](const nexa::application::Progress& p) {
     char buf[32]; std::snprintf(buf, sizeof buf, "[%5.0fs] ", p.seconds);
     say_line(buf + p.note);
   });
   result.model_identity = id.toJson();
+  say_line("Answers: " + std::to_string(cached->hits()) + " from the cache, " + std::to_string(cached->misses()) + " from the model; the model runtime "
+           + (cached->runtimeStarted() ? "was started" : "was not started"));
+  say_line("Answer cache: " + cached->stats().line());
   if (!result.ok) { say_line(result.detail); return 2; }
 
   say_line("");
@@ -641,7 +654,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   // N8 step 5: the local model, for words the rules do not read - started only when such a sentence comes
   const nexa::models::LlamaCppConfig modelConfig = nexa::models::LlamaCppConfig::resolve(g_exe_dir);
   std::unique_ptr<nexa::models::LlamaCppProcess> modelRuntime;
-  std::shared_ptr<nexa::models::LlamaCppClient> modelClient;
+  std::shared_ptr<nexa::application::CachedModel> modelClient;
   Json record = Json::array();
   auto line = [&](std::size_t turn, const std::string& said, bool applied, const std::string& reply, const nexa::creation::PlanDiff* d) {
     const std::uint64_t hash = sink.world.contentHash();
@@ -682,11 +695,14 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
         line(i + 1, s, false, (a.problem.empty() ? std::string("I did not understand that.") : a.problem) + " No local model is set up here to ask what it means.", nullptr);
         continue;
       }
-      if (!modelRuntime) {
+      if (!modelClient) {
         modelRuntime = std::make_unique<nexa::models::LlamaCppProcess>(modelConfig);
-        const nexa::models::ModelError started = modelRuntime->start();
-        if (!started.ok()) { line(i + 1, s, false, "The local model could not be started: " + started.detail, nullptr); modelRuntime.reset(); continue; }
-        modelClient = std::make_shared<nexa::models::LlamaCppClient>(modelConfig);
+        const nexa::models::ModelIdentity mid = nexa::models::identify(modelConfig.model_gguf, modelConfig.server_exe);
+        auto raw = std::make_shared<nexa::models::LlamaCppClient>(modelConfig);
+        // N10: through the answer cache; the runtime starts on the first reading the cache does not hold
+        modelClient = std::make_shared<nexa::application::CachedModel>(raw,
+            nexa::application::answerCacheConfig(g_exe_dir, mid.weights_file + ":" + std::to_string(mid.weights_bytes), u.knowledge_source.empty() ? std::string("none") : u.knowledge_source),
+            [&](std::string& error) { if (modelRuntime->running()) return true; const auto started = modelRuntime->start(); if (!started.ok()) error = started.detail; return started.ok(); });
       }
       const nexa::application::ClosedReading reading = nexa::application::askClosed(*modelClient, now.understanding.validated.graph, s);
       const nexa::application::ReadingOffer offer = nexa::application::offerReading(s, reading, now.understanding.validated.graph, &built, "say it");
@@ -711,6 +727,75 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   writeFile((std::filesystem::path(outDir) / "converse.world.json").string(), sink.world.dump());
   nexa::application::NexaApplication::save(u, (std::filesystem::path(outDir) / "converse.understanding.json").string());
   return 0;
+}
+
+// N10: what an answer cache folder holds, and how far under its cap it is.
+//   nexa cache-stats [<cache-dir>]
+int cmdCacheStats(const std::string& dir) {
+  const nexa::application::AnswerCacheConfig c = nexa::application::answerCacheConfig(g_exe_dir, "-", "-");
+  const std::filesystem::path path = dir.empty() ? c.dir : std::filesystem::path(dir);
+  std::size_t entries = 0; std::uintmax_t bytes = 0;
+  nexa::application::CachedModel::diskSize(path, entries, bytes);
+  say_line("Answer cache " + path.string() + ": " + std::to_string(entries) + " answer(s), " + std::to_string(bytes / 1024) + " KB of a " + std::to_string(c.max_bytes / (1024 * 1024)) + " MB cap"
+           + (c.enabled ? "" : " (switched off by NEXA_ANSWER_CACHE=off)"));
+  return 0;
+}
+
+// N10: a run's transcripts (every request body and raw response) written into an answer cache, with the one key function
+// the cache itself uses. The recorded fixture for the engineering loop: the owner's own run replays with no model.
+//   nexa cache-from-transcripts <transcripts-dir> <cache-dir> [<model identity> [<knowledge source>]]
+// The identity defaults to "<weights file>:<bytes>" read from the transcript's weights path when that file is on this
+// machine; the knowledge source defaults to what the run's own log says, else "none".
+int cmdCacheFromTranscripts(const std::string& transcriptsDir, const std::string& cacheDir, std::string identity, std::string source) {
+  namespace fs = std::filesystem;
+  std::vector<fs::path> requests;
+  for (const auto& e : fs::directory_iterator(transcriptsDir)) if (e.path().filename().string().find("-request.json") != std::string::npos) requests.push_back(e.path());
+  std::sort(requests.begin(), requests.end());
+  if (requests.empty()) { say_line("No transcripts under " + transcriptsDir); return 1; }
+  if (source.empty()) {
+    source = "none";
+    std::ifstream run(fs::path(transcriptsDir).parent_path() / "nexa-run.txt");
+    for (std::string l; std::getline(run, l);) {
+      const auto p = l.find("candidates from ");
+      if (p == std::string::npos) continue;
+      source = l.substr(p + 16);
+      while (!source.empty() && (source.back() == '\r' || source.back() == ' ')) source.pop_back();
+      break;
+    }
+  }
+  int stored = 0, skipped = 0;
+  for (const auto& rq : requests) {
+    Json req, res;
+    const std::string stem = rq.string().substr(0, rq.string().size() - std::string("-request.json").size());
+    try { std::ifstream a(rq); a >> req; std::ifstream b(stem + "-response.json"); b >> res; }
+    catch (const std::exception& e) { say_line("skipped " + rq.filename().string() + ": " + e.what()); ++skipped; continue; }
+    if (identity.empty()) {
+      const fs::path weights = req.value("weights", std::string());
+      std::error_code ec; const std::uintmax_t bytes = fs::exists(weights, ec) ? fs::file_size(weights, ec) : 0;
+      identity = weights.filename().string() + ":" + std::to_string(bytes);
+      say_line("Model identity: " + identity + (bytes == 0 ? " (weights not on this machine: give the identity yourself)" : ""));
+    }
+    if (res.value("http_status", 0) != 200) { ++skipped; continue; }
+    std::string text; int tokens = 0;
+    try {
+      const Json raw = Json::parse(res.value("raw", std::string()));
+      if (raw.at("choices").at(0).value("finish_reason", std::string()) == "length") { ++skipped; continue; }   // a cut-off document is not an answer
+      text = raw.at("choices").at(0).at("message").at("content").get<std::string>();
+      if (raw.contains("usage")) tokens = raw["usage"].value("completion_tokens", 0);
+    } catch (const std::exception& e) { say_line("skipped " + rq.filename().string() + ": " + e.what()); ++skipped; continue; }
+    const Json& body = req.at("body");
+    const std::string instruction = body.at("messages").at(0).value("content", std::string()), user = body.at("messages").at(1).value("content", std::string());
+    Json schema = Json::object();
+    if (body.contains("response_format") && body["response_format"].contains("json_schema")) schema = body["response_format"]["json_schema"].value("schema", Json::object());
+    nexa::application::AnswerCacheConfig c; c.model_identity = identity; c.knowledge_source = source; c.temperature = body.value("temperature", 0.2);
+    const std::string canonical = nexa::application::CachedModel::canonicalRequest(c, instruction, user, schema);
+    if (nexa::application::CachedModel::store(cacheDir, canonical, text, tokens, res.value("seconds", 0.0), body.value("max_tokens", 0))) ++stored; else ++skipped;
+  }
+  // what a test or a person needs to replay this fixture: the identity and the source the keys were made with
+  { std::ofstream o(fs::path(cacheDir) / "fixture.json", std::ios::binary | std::ios::trunc);
+    if (o) o << Json{{"model_identity", identity}, {"knowledge_source", source}, {"stored", stored}, {"skipped", skipped}, {"from", transcriptsDir}, {"written_utc", nexa::application::CachedModel::nowUtc()}}.dump(1); }
+  say_line("Stored " + std::to_string(stored) + " answer(s) in " + cacheDir + ", skipped " + std::to_string(skipped) + "; identity " + identity + ", source " + source);
+  return stored > 0 ? 0 : 1;
 }
 
 // N9: the construction story of an understanding, built the way the Studio builds it: the stages with their spans and
@@ -872,6 +957,8 @@ int usage() {
   say_line("nexa build   <graph.json> <world.json>");
   say_line("nexa amend   <graph.json> \"<sentence>\" <graph-out.json> [world.json]   (a sentence changes what is KNOWN, with you as its source; then planned again)");
   say_line("nexa converse <graph.json> <out-dir> \"<sentence>\"...   (N8: one standing home, every sentence applied as a difference; take that back / put that back)");
+  say_line("nexa cache-stats [<cache-dir>]   (N10: what the answer cache holds and its cap)");
+  say_line("nexa cache-from-transcripts <transcripts-dir> <cache-dir> [identity [source]]   (N10: a run's recorded answers become an answer cache; a remembered run never loads the model)");
   say_line("nexa timeline <graph.json> [t_s]...   (N9: the build story - stages, spans, pieces; what stands at each time asked; exit 1 when there is no story over time)");
   say_line("nexa pack-build wikidata <probe-dir> <pack.json> [retrieved-utc]   (N4: documents on disk -> a knowledge pack; nothing is fetched)");
   say_line("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
@@ -914,6 +1001,8 @@ int run(int argc, char** argv) {
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
   if (cmd == "amend" && argc >= 5) return cmdAmend(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
+  if (cmd == "cache-stats") return cmdCacheStats(argc >= 3 ? argv[2] : "");
+  if (cmd == "cache-from-transcripts" && argc >= 4) return cmdCacheFromTranscripts(argv[2], argv[3], argc >= 5 ? argv[4] : "", argc >= 6 ? argv[5] : "");
   if (cmd == "timeline" && argc >= 3) { std::vector<std::string> ts; for (int i = 3; i < argc; ++i) ts.push_back(argv[i]); return cmdTimeline(argv[2], ts); }
   if (cmd == "converse" && argc >= 4) { std::vector<std::string> said; for (int i = 4; i < argc; ++i) said.push_back(argv[i]); return cmdConverse(argv[2], argv[3], said); }
   if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");

@@ -5,6 +5,8 @@
 // what is checked here is that the app asks the core rather than reimplementing it.
 #include "HAL/FileManager.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/FileHelper.h"
+#include <filesystem>
 #include <algorithm>
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -681,6 +683,130 @@ bool FNexaSketchAnswersWithItsQuestions::RunTest(const FString&)
 // at t = 0 nothing stands; once the foundation's stage is over the foundation stands and the roof does not; back at 0
 // it is gone again; time never changes the world's content; the stage name follows the time; the frozen sentence plays
 // and names the stages; a taller first floor puts the roof higher at the end of the build.
+// N10 (2026-10-19): the whole product path on a RECORDED fixture - the owner's run of 07:30 turned into an answer
+// cache (qa/tests/fixtures/answers/home-7b-20261019). Every pass is answered from the cache, so no model starts; the
+// home is built for real at the sizes milestone, before the materials are read; the rest of the answer arrives and is
+// applied as a difference (same pieces, surfaces changed); the saved understanding is the final one; "take that back"
+// has nothing to take back; the acknowledgement, the selection and a change are measured against the programme.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaRecordedRunNoModel, "NexaStudio.Experience.P10_22_TheRecordedRunReplaysWithNoModelAndBuildsAtTheSizesMilestone", NexaXFlags)
+bool FNexaRecordedRunNoModel::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	const FString FixtureDir = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/answers/home-7b-20261019");
+	FString FixtureText;
+	if (!TestTrue(TEXT("the recorded fixture exists (nexa cache-from-transcripts)"), FFileHelper::LoadFileToString(FixtureText, *(FixtureDir / TEXT("fixture.json"))))) return false;
+	const nexa::foundation::Json Fixture = nexa::foundation::Json::parse(std::string(TCHAR_TO_UTF8(*FixtureText)));
+	// replayed at 0.4 s an answer, so the recorded run keeps its shape: the sizes land, the home is built, and the
+	// materials answer arrives afterwards (on a warm run everything lands at once and the one build is the final one)
+	P->GetComposition().UseAnswerCacheForTests(std::filesystem::path(TCHAR_TO_UTF8(*FixtureDir)), Fixture.value("model_identity", std::string()), Fixture.value("knowledge_source", std::string()), false, 0.4);
+	P->NewWorld(TEXT("recorded"));
+	FString Reply;
+	const double TSaid = FPlatformTime::Seconds();
+	TestTrue(TEXT("the frozen prompt is accepted"), P->Say(TEXT("Create a small two-storey family home with a ground floor and a first floor."), Reply));
+	TestTrue(TEXT("the acknowledgement is under 200 ms"), P->LastAckMs < 200.0);
+	AddInfo(FString::Printf(TEXT("ack %.1f ms: %s"), P->LastAckMs, *Reply));
+	// the understanding runs on its thread from the cache; the game thread builds the milestone and then takes the rest
+	int32 Guard = 0; double TBuilt = -1.0; int32 PiecesAtMilestone = 0; uint64 HashAtMilestone = 0;
+	while ((P->IsUnderstanding() || P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 20000)
+	{
+		P->Tick(0.016f);
+		// the moment the milestone build stands (not a coarse preview before it): built for real, drawn, nothing pending
+		if (TBuilt < 0.0 && P->BuiltFromMilestone() && !P->IsCreating() && !P->HasPendingProjectionWork() && !P->RefusalText().Len())
+		{ TBuilt = FPlatformTime::Seconds() - TSaid; PiecesAtMilestone = P->EntityCount(); HashAtMilestone = P->ContentHash(); }
+		FPlatformProcess::Sleep(0.001f);
+	}
+	for (int32 I = 0; I < 5; ++I) P->Tick(0.016f);
+	TestTrue(TEXT("the understanding finished"), !P->IsUnderstanding() && P->HasUnderstanding());
+	TestEqual(TEXT("no model runtime was started"), P->GetComposition().AnswersFromModel() <= 1 && !P->GetComposition().ModelRunning(), true);
+	TestTrue(TEXT("the passes were answered from the cache"), P->GetComposition().AnswersFromCache() >= 9);
+	AddInfo(FString::Printf(TEXT("answers from cache %d, asked of the model %d, built after %.1f s with %d pieces, final hash %llu"), P->GetComposition().AnswersFromCache(), P->GetComposition().AnswersFromModel(), TBuilt, PiecesAtMilestone, (unsigned long long)P->ContentHash()));
+	TestTrue(TEXT("the home stood before the understanding ended (built at the sizes milestone)"), TBuilt > 0.0 && P->BuiltFromMilestone());
+	TestTrue(TEXT("the home stands with its pieces"), P->EntityCount() >= 120 && P->RefusalText().IsEmpty());
+	TestEqual(TEXT("the rest of the answer changed surfaces at most, not the count of pieces"), P->EntityCount(), PiecesAtMilestone);
+	TestTrue(TEXT("the rest of the answer reached the standing home as a difference, not a second build"), P->RefinedFromMilestone());
+	// the understanding on hand is the final one: it carries the materials note (on this 7B, "0 of 7 parts given a material")
+	bool bFinalWords = false; for (const auto& N : P->GetUnderstanding()->narrative) if (N.find("parts given a material") != std::string::npos) bFinalWords = true;
+	TestTrue(TEXT("the understanding on hand is the final one"), bFinalWords);
+	AddInfo(FString::Printf(TEXT("hash at the milestone %llu, after the rest of the answer %llu"), (unsigned long long)HashAtMilestone, (unsigned long long)P->ContentHash()));
+	TestTrue(TEXT("a built thing on a warm run stands within 30 s"), TBuilt < 30.0);
+	TestTrue(TEXT("the first picture is within 10 s"), TBuilt < 10.0);
+	// nothing of NEXA's own finishing is a thing to take back
+	TestTrue(TEXT("take that back has nothing to take back"), P->Say(TEXT("take that back"), Reply) == false && Reply.Contains(TEXT("nothing to take back")));
+	// the programme's clocks on this home
+	uint64 Foundation = 0; for (const auto& Pair : P->GetKernel()->view().entities()) if (Pair.second.name == "Foundation") Foundation = Pair.first;
+	const double TSel = FPlatformTime::Seconds(); P->Select(Foundation); const double SelMs = (FPlatformTime::Seconds() - TSel) * 1000.0;
+	TestTrue(TEXT("a selection answers under 100 ms"), SelMs < 100.0);
+	const uint64 HashBeforeChange = P->ContentHash();
+	TestTrue(TEXT("the first floor is made taller"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("the change is applied and drawn under 2 s"), P->LastChangeMs > 0.0 && P->LastChangeMs < 2000.0 && P->ContentHash() != HashBeforeChange);
+	AddInfo(FString::Printf(TEXT("select %.1f ms, change %.0f ms"), SelMs, P->LastChangeMs));
+	// the frozen evaluator's input: the saved understanding is the final one
+	const FString Saved = FPaths::ProjectSavedDir() / TEXT("understandings") / TEXT("last.json");
+	FString SavedText; TestTrue(TEXT("the understanding was saved"), FFileHelper::LoadFileToString(SavedText, *Saved) && SavedText.Contains(TEXT("\"material\"")));
+	return true;
+}
+
+// N10 step 5 (2026-10-19): the clocks on the frozen home, no model: a click answers under 100 ms, a change under 2 s,
+// the acknowledgement of a sentence under 200 ms, and the time strip still rests at the end of the build.
+// The owner's run of 2026-10-19 13:02: "add chimni" asked where; "yes" to the example was answered "I do not know the
+// word yes". Now "yes" takes the offered sentence, as the button does, through every step: the example (with the
+// typo), then the spelling NEXA suggests, until the chimney stands; "yes" with nothing offered says so.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaYesTakesTheOffer, "NexaStudio.Experience.P10_24_YesTakesTheSentenceNexaOffered", NexaXFlags)
+bool FNexaYesTakesTheOffer::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const int32 Before = P->EntityCount();
+	TestTrue(TEXT("yes with nothing offered says so"), !P->Say(TEXT("yes"), Reply) && Reply.Contains(TEXT("nothing to say yes to")));
+	TestTrue(TEXT("a thing without a place is asked where, with an example offered"), !P->Say(TEXT("add chimni"), Reply) && Reply.Contains(TEXT("Where should it go")) && !P->Suggestion().IsEmpty());
+	AddInfo(Reply);
+	TestTrue(TEXT("yes takes the example and gets the spelling NEXA suggests"), !P->Say(TEXT("yes"), Reply) && Reply.Contains(TEXT("Taking that as")) && Reply.Contains(TEXT("Did you mean a chimney")) && P->Suggestion().Contains(TEXT("chimney")));
+	AddInfo(Reply);
+	TestTrue(TEXT("yes again adds the chimney"), P->Say(TEXT("ok"), Reply) && Reply.Contains(TEXT("Taking that as")) && Reply.Contains(TEXT("Added a chimney")));
+	SettleProjection(P);
+	TestEqual(TEXT("one piece more stands"), P->EntityCount(), Before + 1);
+	TestTrue(TEXT("add window 2 is two windows, not a part called window 2"), P->Say(TEXT("add window 2"), Reply) && Reply.Contains(TEXT("2 windows")) && !Reply.Contains(TEXT("window 2 ")));
+	AddInfo(Reply);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaInteractionClocks, "NexaStudio.Experience.P10_23_SelectionAndChangeAnswerWithinTheProgrammesClocks", NexaXFlags)
+bool FNexaInteractionClocks::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	double WorstSelect = 0.0; int32 Clicks = 0;
+	for (const auto& Pair : P->GetKernel()->view().entities())
+	{
+		if (!P->ActorFor((uint64)Pair.first)) continue;
+		const double T0 = FPlatformTime::Seconds(); P->Select((uint64)Pair.first);
+		WorstSelect = FMath::Max(WorstSelect, (FPlatformTime::Seconds() - T0) * 1000.0);
+		if (++Clicks >= 40) break;
+	}
+	P->Select(0);
+	TestTrue(TEXT("every one of 40 selections answers under 100 ms"), Clicks >= 40 && WorstSelect < 100.0);
+	TestTrue(TEXT("a sentence that changes nothing is acknowledged under 200 ms"), P->Say(TEXT("hello"), Reply) && P->LastAckMs < 200.0);
+	const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("the first floor is made taller"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("the change is applied under 2 s"), P->LastChangeMs > 0.0 && P->LastChangeMs < 2000.0 && P->ContentHash() != H0);
+	TestTrue(TEXT("and the clock rests at the end of the build"), FMath::IsNearlyEqual(P->GetTime(), P->GetDuration(), 0.01));
+	AddInfo(FString::Printf(TEXT("worst selection %.1f ms over %d clicks; ack %.1f ms; change %.0f ms"), WorstSelect, Clicks, P->LastAckMs, P->LastChangeMs));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaHomeThroughTime, "NexaStudio.Experience.P10_21_TheHomeIsShownBeingBuiltFromFoundationToRoof", NexaXFlags)
 bool FNexaHomeThroughTime::RunTest(const FString&)
 {

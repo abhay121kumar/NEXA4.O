@@ -1,6 +1,6 @@
 # N9 record: the home through time (built 2026-10-18/19, for the owner's ruling)
 
-Status: BUILT OUT, awaiting the owner's own run and ruling. Plan: `docs/roadmap/N9-ENGINEERING-PLAN-2026-10-18.md`.
+Status: APPROVED by the owner on 2026-10-19 ("N9 approve"), after their own run of 19 October 07:29-07:47 (section 8). Built out 2026-10-18/19. Plan: `docs/roadmap/N9-ENGINEERING-PLAN-2026-10-18.md`.
 Programme checkpoint: N9, "Meaningful 4D home proof" (`OWNER-CHECKPOINT-PROGRAMME-2026-09-13.md`).
 
 ## 1. What N9 had to do

@@ -553,7 +553,7 @@ Exit gate:
 
 ## N9 — Meaningful 4D home proof
 
-**Status: BUILT OUT 2026-10-18/19, awaiting the owner's own run and ruling** (plan `N9-ENGINEERING-PLAN-2026-10-18.md`; record `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`; the exit gate below is tested in unit `construction_schedule_tests`, `modification_tests` V9, Studio P10_21 and the frozen `ACCEPTANCE-TIMELINE-HOME-v1.json` through `nexa timeline`).
+**Status: MET and closed by the owner, 2026-10-19 ("N9 approve"), after their own Studio run of 19 October 07:29-07:47 (record, section 8).** (Earlier: built out 2026-10-18/19, awaiting the ruling) (plan `N9-ENGINEERING-PLAN-2026-10-18.md`; record `docs/baseline/N9-THE-HOME-THROUGH-TIME-RECORD-2026-10-18.md`; the exit gate below is tested in unit `construction_schedule_tests`, `modification_tests` V9, Studio P10_21 and the frozen `ACCEPTANCE-TIMELINE-HOME-v1.json` through `nexa timeline`).
 
 Frozen instruction:
 
@@ -588,6 +588,8 @@ Exit gate:
 - Static zero-behaviour output cannot pass the 4D gate.
 
 ## N10 — Performance architecture
+
+**Status: BUILT OUT 2026-10-19, awaiting the owner's own run and ruling** (plan `N10-ENGINEERING-PLAN-2026-10-19.md`; record `docs/baseline/N10-SPEED-RECORD-2026-10-19.md`; targets frozen in `qa/tests/prompts/ACCEPTANCE-SPEED-TARGETS-v1.json` and measured by `qa/tools/measure-run.py`; the cold run is model-bound and cannot reach 5 s or 10 s, the warm run does).
 
 Targets:
 

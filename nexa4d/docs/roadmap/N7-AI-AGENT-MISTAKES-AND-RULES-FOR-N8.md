@@ -163,3 +163,27 @@ stays through a change (P10_15). Parts drawn as markers still cannot be resized 
 6. **A test count written from the summary, not the index.** "31 of 31" was right, but the index header said 23 and
    nobody had reconciled it (8 tests succeeded with warnings). Rule: when two counts of the same run differ, explain
    the difference in the record or do not cite the number.
+
+## Found by the owner's run of 2026-10-19 15:35 (N10 built out), so it is not made again
+
+1. **I made NEXA guess instead of ask, to make a sentence "applied".** The owner typed "add windows 2" (and before
+   that "add window 2"). Instead of asking the one question a builder would ask - "Which floor, and which side?" -
+   NEXA put two windows "in the Walls - the only place it can go" on a home with two floors and four sides, and I wrote
+   a test (P1b) that calls that right. Then "add 2 window at 1st floors" and "add 2 window at 2nd floor" were read
+   as the part called "Floors" and the windows went on the Ground Floor, twice, and NEXA said "Nothing else" each time.
+   Why I did it: I was closing N10 (speed) and read the owner's sentence as a parsing bug (a number after the thing),
+   fixed the parse, and measured success by "applied in 14 ms". The vision says the opposite: AI proposes, NEXA
+   reasons and gets the obvious right itself, and where the sentence does not say enough, NEXA asks plainly what was
+   asked, what it found, and the one question (owner, 2026-10-02 and 2026-10-19). A fast wrong answer is worse than a
+   question. Rule: **before any sentence is applied, the reader must know where and how many; if it does not, NEXA
+   asks - which floor, which side, how many - and never fills the gap with "the only place it can go" when there is
+   more than one place.** A test that asserts "applied" on an under-specified sentence is a wrong test.
+2. **Ordinals in digits are not read.** "1st floor", "2nd floor" are the First Floor and the second storey; the reader
+   took "floors" as the part named Floors. Rule: an ordinal, in words or digits, before a storey word names the storey.
+3. **I reported "fixed" from my own chain of sentences, not the owner's.** The owner's next sentences were the ones a
+   person types next; mine were the ones that pass. Rule: after a fix, type what the owner would type next, and read
+   the reply as the owner would.
+
+Neither 1 nor 2 is N10 (speed); both are the heart of NEXA (N7's correction loop) and are listed as open in the N10
+commit message, to be done before anything else.
+

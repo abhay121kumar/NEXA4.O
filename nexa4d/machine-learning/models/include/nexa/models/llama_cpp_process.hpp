@@ -28,6 +28,10 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#ifndef PSAPI_VERSION
+#define PSAPI_VERSION 2   // K32GetProcessMemoryInfo from kernel32: no psapi import library needed (N10)
+#endif
+#include <psapi.h>
 #endif
 
 namespace nexa::models {
@@ -46,6 +50,19 @@ class LlamaCppProcess {
   const LlamaCppConfig& config() const { return config_; }
   bool running() const { return running_; }
   bool ownedByUs() const { return owned_; }
+  /** The runtime's working set in MB, for the runtime line (0 when not running or not ours to read). A sleeping
+   *  runtime shows it: the weights are gone from memory until the next request wakes it. */
+  int memoryMB() const {
+#ifdef _WIN32
+    if (!running_ || !process_) return 0;
+    PROCESS_MEMORY_COUNTERS pmc{}; pmc.cb = sizeof pmc;
+    if (!K32GetProcessMemoryInfo(process_, &pmc, sizeof pmc)) return 0;
+    return static_cast<int>(pmc.WorkingSetSize / (1024u * 1024u));
+#else
+    return 0;
+#endif
+  }
+  unsigned long pid() const { return pid_; }
 
   /** True if a server is already answering on the configured port - someone else's, or a previous NEXA's. */
   bool alreadyServing() const { return httpGetIsOk(config_.host, config_.port, "/health", 1500, nullptr); }
@@ -57,13 +74,15 @@ class LlamaCppProcess {
     if (!fs::exists(config_.model_gguf))
       return {"MODEL_MISSING", "The model weights are not at " + config_.model_gguf.string() + "."};
     NEXA_LOG_INFO("Starting the model runtime : " + config_.server_exe.filename().string() + " with weights " + config_.model_gguf.filename().string()
-                  + " on port " + std::to_string(config_.port) + ", " + std::to_string(config_.threads) + " threads, context " + std::to_string(config_.context_tokens) + " tokens");
+                  + " on port " + std::to_string(config_.port) + ", " + std::to_string(config_.threads) + " threads, context " + std::to_string(config_.context_tokens) + " tokens"
+                  + (config_.idle_sleep_s > 0 ? ", asleep after " + std::to_string(config_.idle_sleep_s) + " s idle" : ", kept resident"));
     if (alreadyServing()) { NEXA_LOG_INFO("A model runtime is already serving on port " + std::to_string(config_.port) + "; using it, not owning it"); running_ = true; owned_ = false; return ModelError::none(); }
 
 #ifdef _WIN32
     std::string cmd = "\"" + config_.server_exe.string() + "\" -m \"" + config_.model_gguf.string() + "\" --host " + config_.host +
                       " --port " + std::to_string(config_.port) + " -c " + std::to_string(config_.context_tokens) +
-                      " -t " + std::to_string(config_.threads) + " --jinja --no-warmup";
+                      " -t " + std::to_string(config_.threads) + " --jinja --no-warmup"
+                      + (config_.idle_sleep_s > 0 ? " --sleep-idle-seconds " + std::to_string(config_.idle_sleep_s) : std::string());
     fs::create_directories(config_.log_dir);
     const fs::path logPath = config_.log_dir / "nexa-llama-server.log";
     SECURITY_ATTRIBUTES sa{}; sa.nLength = sizeof sa; sa.bInheritHandle = TRUE;

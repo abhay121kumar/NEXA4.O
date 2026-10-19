@@ -518,6 +518,22 @@ int main(int argc, char** argv) {
     h.check("P1_the_two_new_windows_stand_in_the_first_floors_back_wall_and_every_other_window_where_it_was",
             placedPlan.ok && newOnBack == 2 && moved == 0 && keptWhere == static_cast<int>(was.size()) && !winId.empty(),
             winId + ": " + std::to_string(newOnBack) + " new on the back of the first floor, " + std::to_string(keptWhere) + " kept, " + std::to_string(moved) + " moved");
+    // P1b (owner's run of 2026-10-19 13:04): "add window 2" is two windows, read exactly as "add 2 window"; no part
+    // called "window 2" is made, and "window a" / "window one" stay what they say
+    {
+      auto windowsIn = [&](const nexa::knowledge::PhysicalGraph& gr) { int n = 0; for (const auto& p : gr.parts) if (p.role == PartRole::Opening && p.name.find("indow") != std::string::npos) n += std::max(1, p.count); return n; };
+      auto hasPartNamed = [&](const nexa::knowledge::PhysicalGraph& gr, const std::string& nm) { for (const auto& p : gr.parts) if (p.name == nm) return true; return false; };
+      UnderstandingResult ga = u, gb = u;
+      const Amendment aa = amendUnderstanding(ga.validated.graph, "add window 2 in first floor in back side of home", &built);
+      const Amendment ab = amendUnderstanding(gb.validated.graph, "add 2 window in first floor in back side of home", &built);
+      std::string saidA; for (const auto& l : aa.explanation) saidA += l + " ";
+      h.check("P1b_a_number_after_the_thing_is_its_count", aa.applied && ab.applied && windowsIn(ga.validated.graph) == windowsIn(gb.validated.graph) && windowsIn(ga.validated.graph) == windowsIn(u.validated.graph) + 2
+              && !hasPartNamed(ga.validated.graph, "window 2") && saidA.find("They go on the First Floor, at the back.") != std::string::npos, saidA);
+      UnderstandingResult gc = u;
+      const Amendment ac = amendUnderstanding(gc.validated.graph, "add window 2", &built);
+      h.check("P1b_add_window_2_alone_adds_two_windows_where_they_can_go", ac.applied && windowsIn(gc.validated.graph) == windowsIn(u.validated.graph) + 2 && !hasPartNamed(gc.validated.graph, "window 2"),
+              ac.problem.empty() ? std::string("applied") : ac.problem);
+    }
     const PlanDiff pd = nexa::creation::diffPlans(before.plan, placedPlan.plan);
     bool onlyThere = !pd.empty();
     std::map<std::string, const nexa::planning::PlannedEntity*> after6; for (const auto& e : placedPlan.plan.entities) after6[e.key] = &e;

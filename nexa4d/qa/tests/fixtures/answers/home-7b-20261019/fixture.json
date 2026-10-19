@@ -1,0 +1,8 @@
+{
+ "from": "logs/runs/20261019-073020/transcripts",
+ "knowledge_source": "bot-0.3.2@1+wikidata-wikidata-probe-20260912@1",
+ "model_identity": "qwen2.5-7b-instruct-q4_k_m.gguf:4683074240",
+ "skipped": 1,
+ "stored": 9,
+ "written_utc": "2026-10-19T04:02:12Z"
+}
