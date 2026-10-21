@@ -1,0 +1,24 @@
+{
+  "schema": "nexa.acceptance-asking/v1",
+  "status": "FROZEN 2026-10-19: the owner's own sentences of 2026-10-19 13:04 and 15:35 and the question NEXA must ask before it adds an opening it cannot place (ASK-NOT-GUESS-ENGINEERING-PLAN-2026-10-19.md, section 1), with the N7 and N8 sentences that must stay as they were. Its SHA256 is in ACCEPTANCE-ASKING-HOME-v1.json.sha256 beside it and is checked on every run.",
+  "board_cell": "ASK-NOT-GUESS step 2, used by step 4",
+  "case": "home",
+  "starts_from": "qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json: the frozen home prompt built, from each of the six frozen answers; the turns below are said in ONE nexa converse process, so a question asked by one turn is answered by the next",
+  "rule": "Before NEXA adds an opening it must know the floor (when the home has more than one) and the side. What the sentence does not say and knowledge does not settle is asked - one question, with what was asked, what NEXA found and one example that would apply. Never a wall of NEXA's choosing.",
+  "turns": [
+    { "say": "add windows 2",                 "expect": { "applied": false, "asked": "level, side", "said_contains": ["You asked to add 2 windows, but not where.", "Ground Floor and First Floor", "Which floor, and which side?", "For example: add 2 windows on the ground floor at the back"] } },
+    { "say": "first floor, back",             "expect": { "applied": true, "said_contains": ["Added 2 windows", "They go on the First Floor, at the back."] } },
+    { "say": "add 2 window at 2nd floor",     "expect": { "applied": false, "asked": "side", "said_contains": ["The 2nd floor counted from the ground is the First Floor.", "Which side of the First Floor: front, back, left or right?"] } },
+    { "say": "yes",                           "expect": { "applied": true, "said_contains": ["Added 2 windows", "They go on the First Floor, at the back."] } },
+    { "say": "add 2 window at 1st floors",    "expect": { "applied": false, "asked": "side", "said_contains": ["Which side of the First Floor"] } },
+    { "say": "the front",                     "expect": { "applied": true, "said_contains": ["They go on the First Floor, at the front."] } },
+    { "say": "add another door",              "expect": { "applied": false, "asked": "level, side", "said_contains": ["Which floor, and which side?", "For example: add a door on the ground floor at the back"], "note": "one more door than the one NEXA assumed; asking for THE door claims NEXA's own (N7)" } },
+    { "say": "Make the first floor 50 cm taller.", "expect": { "applied": true, "note": "a sentence of its own drops the question and is read as said (N8)" } },
+    { "say": "add four windows in the walls", "expect": { "applied": true, "asked": "", "note": "N7, frozen: four windows name the four sides; nothing is asked" } },
+    { "say": "put a chimney on the roof",     "expect": { "applied": true, "asked": "", "note": "N7, frozen: one roof, nothing to ask" } }
+  ],
+  "negative_controls": [
+    { "say": "yes", "when": "nothing has been asked", "expect": { "applied": false, "reply_contains": "yes" } }
+  ],
+  "scoring": "pass when every expectation holds on each of the six frozen answers (6 of 6)"
+}

@@ -69,6 +69,9 @@ struct LayoutPlan {
   std::vector<Opening> doors;        // exactly one per region: its way in
   std::vector<std::string> unresolved;
   std::vector<std::string> assumptions;
+  // what a learned proposer offered for each band and what became of it (pre-N11 learning checkpoint, 2026-10-19);
+  // empty when no proposer was given - every layout before it
+  Json learning = Json::array();
 
   bool complete() const { return unresolved.empty() && !regions.empty(); }
   std::size_t regionsOnLevel(int level) const {
@@ -81,6 +84,7 @@ struct LayoutPlan {
   Json toJson() const {
     Json j{{"regions", Json::array()}, {"doors", Json::array()}, {"partitions", Json::array()},
            {"unresolved", unresolved}, {"assumptions", assumptions}, {"complete", complete()}};
+    if (!learning.empty()) j["learning"] = learning;
     for (const auto& r : regions)
       j["regions"].push_back({{"id", r.id}, {"part_id", r.part_id}, {"name", r.name}, {"level", r.level},
                               {"x0", r.x0}, {"y0", r.y0}, {"x1", r.x1}, {"y1", r.y1},

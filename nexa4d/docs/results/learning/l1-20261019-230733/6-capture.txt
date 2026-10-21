@@ -1,0 +1,5 @@
+Level 0 band 0: accepted (1 spaces)
+Level 0 band 1: accepted (2 spaces)
+Level 1 band 0: accepted (2 spaces)
+Level 1 band 1: accepted (2 spaces)
+4 example(s) recorded as owner_confirmed in D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\l1\capture-check-20261019-230733.jsonl (group home-6dc7fbcd71ca02c1)

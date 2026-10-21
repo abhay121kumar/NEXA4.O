@@ -69,8 +69,10 @@ class ModificationInterpreter {
     // ---- taking it back: "undo", "undo that", "take that back", "put it back again"
     if (v == "undo" || v == "revert") { m.verb = "undo"; m.understood = true; return m; }
     if (v == "redo") { m.verb = "redo"; m.understood = true; return m; }
-    if (v == "take" && i + 2 < toks.size() && toks[i + 2].text == "back") { m.verb = "undo"; m.understood = true; return m; }
-    if (v == "put" && i + 2 < toks.size() && toks[i + 2].text == "back") { m.verb = "redo"; m.understood = true; return m; }
+    // "take back" alone is the same as "take that back" (owner's run 2026-10-19 18:56: it went to the local model for 40 s)
+    auto backAt = [&](std::size_t k) { return k < toks.size() && toks[k].text == "back"; };
+    if (v == "take" && (backAt(i + 1) || backAt(i + 2))) { m.verb = "undo"; m.understood = true; return m; }
+    if (v == "put" && (backAt(i + 1) || backAt(i + 2))) { m.verb = "redo"; m.understood = true; return m; }
 
     // ---- questions. Being able to ask about the thing is part of exploring it, not a change to it.
     if (v == "how" || v == "what" || v == "which" || v == "is" || v == "are") {

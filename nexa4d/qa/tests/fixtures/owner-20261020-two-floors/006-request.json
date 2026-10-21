@@ -1,0 +1,204 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 816,
+  "messages": [
+   {
+    "content": "You are given the parts of a physical thing, by id. For every part by id, give its role in the construction: structural_element (a part that carries load or encloses, such as a chassis rail or a hull plate), space (a volume people or things occupy, such as a cabin), level (one of the stacked heights of a thing, such as a deck of a ship), surface (a finish or covering on another part, such as paint or cladding), opening (an aperture cut into another part, such as a hatch or a porthole), circulation (a part people use to move between levels, such as a ladder or a gangway), equipment (fixtures, pipes, wiring, appliances), mechanism (a part that moves or drives), anatomical_structure, or unknown. Suggest the sizes that fix the thing's proportions, in SI units, marked as estimates. Give the precision the thing as a whole needs: coarse (a large structure), fitted (furniture, a bicycle frame), machined (an engine, an instrument), or unknown. Use only the ids you are given. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Original user request (preserve its counts, requirements and uncertainties):\ncreate two floors house\nThe thing: Two-Floor House. Its systems and parts, by id:\nsystem foundation (Foundation)\n  part foundation_2 (Foundation)\nsystem structural_frame (Structural Frame)\n  part structural_frame_2 (Structural Frame)\nsystem roof (Roof)\n  part roof_2 (Roof)\n  part ceiling (Ceiling)\nsystem walls (Walls)\n  part walls_2 (Walls)\n  part windows (Windows)\n  part doors (Doors)\nsystem floors (Floors)\n  part floors_2 (Floors)\n  part bedrooms (Bedrooms)\n  part living_room (Living Room)\n  part kitchen (Kitchen)\n  part bathroom (Bathroom)\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "$defs": {
+      "partId": {
+       "enum": [
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "floors_2",
+        "walls_2",
+        "ceiling",
+        "windows",
+        "doors",
+        "bedrooms",
+        "living_room",
+        "kitchen",
+        "bathroom"
+       ],
+       "type": "string"
+      },
+      "role": {
+       "enum": [
+        "structural_element",
+        "space",
+        "level",
+        "surface",
+        "opening",
+        "circulation",
+        "equipment",
+        "mechanism",
+        "anatomical_structure",
+        "unknown"
+       ],
+       "type": "string"
+      }
+     },
+     "$id": "nexa/physical-sizes/v1",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "description": "What each part IS in the construction, and how big it is. Asked first of the two halves of B3 because nothing can be built without it: a part's role decides which construction capability NEXA must have, and the sizes fix the proportions. Every part id is enumerated.",
+     "properties": {
+      "dimensions": {
+       "description": "The sizes that fix the thing's proportions, in SI units, each labelled as an estimate.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "measure": {
+          "enum": [
+           "length",
+           "width",
+           "height",
+           "diameter",
+           "radius",
+           "thickness",
+           "bore",
+           "stroke",
+           "pitch",
+           "mass",
+           "angle"
+          ],
+          "type": "string"
+         },
+         "part": {
+          "$ref": "#/$defs/partId"
+         },
+         "provenance": {
+          "description": "A model has measured nothing, so these are the only two values it may use.",
+          "enum": [
+           "estimated",
+           "unknown"
+          ],
+          "type": "string"
+         },
+         "unit": {
+          "enum": [
+           "m",
+           "cm",
+           "mm",
+           "deg",
+           "rad",
+           "kg",
+           "g"
+          ],
+          "type": "string"
+         },
+         "value": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "part",
+         "measure",
+         "value",
+         "unit",
+         "provenance"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "type": "array"
+      },
+      "precision": {
+       "description": "The precision the thing as a whole needs to work: coarse (a large structure, a park), fitted (furniture, a bicycle frame), machined (an engine, a gearbox, an instrument), or unknown.",
+       "enum": [
+        "coarse",
+        "fitted",
+        "machined",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      "roles": {
+       "additionalProperties": false,
+       "description": "What kind of thing each part is in the construction of the whole: structural_element (a part that carries load or encloses: a chassis rail, a hull plate, a mast), space (a volume people or things occupy: a cabin, a hold), level (one of the stacked heights of a thing: a deck), surface (a finish or covering on another part: paint, cladding), opening (an aperture cut into another part: a hatch, a porthole), circulation (a part people use to move between levels: a ladder, a gangway, a ramp), equipment (fixtures, appliances, pipes, wiring), mechanism (a part that moves or drives), anatomical_structure, or unknown. One entry per part id (NEXA fills the keys at run time), so no part is left without a role; 'unknown' is the honest answer when the model cannot say.",
+       "properties": {
+        "bathroom": {
+         "$ref": "#/$defs/role"
+        },
+        "bedrooms": {
+         "$ref": "#/$defs/role"
+        },
+        "ceiling": {
+         "$ref": "#/$defs/role"
+        },
+        "doors": {
+         "$ref": "#/$defs/role"
+        },
+        "floors_2": {
+         "$ref": "#/$defs/role"
+        },
+        "foundation_2": {
+         "$ref": "#/$defs/role"
+        },
+        "kitchen": {
+         "$ref": "#/$defs/role"
+        },
+        "living_room": {
+         "$ref": "#/$defs/role"
+        },
+        "roof_2": {
+         "$ref": "#/$defs/role"
+        },
+        "structural_frame_2": {
+         "$ref": "#/$defs/role"
+        },
+        "walls_2": {
+         "$ref": "#/$defs/role"
+        },
+        "windows": {
+         "$ref": "#/$defs/role"
+        }
+       },
+       "required": [
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "floors_2",
+        "walls_2",
+        "ceiling",
+        "windows",
+        "doors",
+        "bedrooms",
+        "living_room",
+        "kitchen",
+        "bathroom"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "dimensions",
+      "roles",
+      "precision"
+     ],
+     "title": "Sizes and roles (pass B3a)",
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 6,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

@@ -1,0 +1,197 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 916,
+  "messages": [
+   {
+    "content": "You are given the parts of a physical thing, by id. Give the material of each part where you know it; the nearest primitive shape of each part; and, for every part by id, how its material behaves: rigid, flexible, soft_tissue, fluid, granular or unknown. Anything you could not decide goes in uncertainties. Use only the ids you are given. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Original user request (preserve its counts, requirements and uncertainties):\ncreate two floors house\nThe thing: Two-Floor House. Its systems and parts, by id:\nsystem foundation (Foundation)\n  part foundation_2 (Foundation)\nsystem structural_frame (Structural Frame)\n  part structural_frame_2 (Structural Frame)\nsystem roof (Roof)\n  part roof_2 (Roof)\n  part ceiling (Ceiling)\nsystem walls (Walls)\n  part walls_2 (Walls)\n  part windows (Windows)\n  part doors (Doors)\nsystem floors (Floors)\n  part floors_2 (Floors)\n  part bedrooms (Bedrooms)\n  part living_room (Living Room)\n  part kitchen (Kitchen)\n  part bathroom (Bathroom)\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "$defs": {
+      "material_behaviour": {
+       "enum": [
+        "rigid",
+        "flexible",
+        "soft_tissue",
+        "fluid",
+        "granular",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      "partId": {
+       "enum": [
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "floors_2",
+        "walls_2",
+        "ceiling",
+        "windows",
+        "doors",
+        "bedrooms",
+        "living_room",
+        "kitchen",
+        "bathroom"
+       ],
+       "type": "string"
+      }
+     },
+     "$id": "nexa/physical-materials/v1",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "description": "What each part is MADE OF and the nearest primitive to its shape, with what the model could not decide. Asked after the world has already been raised from B3a: every field here refines something that already stands, and a provider default covers any of it that does not arrive.",
+     "properties": {
+      "material_behaviours": {
+       "additionalProperties": false,
+       "description": "How each part's material behaves: rigid (concrete, steel, timber, glass), flexible (a hose, a spring, a cable), soft_tissue (muscle, skin, an organ), fluid (water, oil, air in a duct), granular (soil, gravel, sand), or unknown. One entry per part id (NEXA fills the keys at run time).",
+       "properties": {
+        "bathroom": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "bedrooms": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "ceiling": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "doors": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "floors_2": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "foundation_2": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "kitchen": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "living_room": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "roof_2": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "structural_frame_2": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "walls_2": {
+         "$ref": "#/$defs/material_behaviour"
+        },
+        "windows": {
+         "$ref": "#/$defs/material_behaviour"
+        }
+       },
+       "required": [
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "floors_2",
+        "walls_2",
+        "ceiling",
+        "windows",
+        "doors",
+        "bedrooms",
+        "living_room",
+        "kitchen",
+        "bathroom"
+       ],
+       "type": "object"
+      },
+      "materials": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "material": {
+          "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+         },
+         "part": {
+          "$ref": "#/$defs/partId"
+         }
+        },
+        "required": [
+         "part",
+         "material"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "type": "array"
+      },
+      "shapes": {
+       "description": "The nearest primitive for each part, for the day geometry is built from this.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "part": {
+          "$ref": "#/$defs/partId"
+         },
+         "shape": {
+          "enum": [
+           "box",
+           "cylinder",
+           "sphere",
+           "cone",
+           "torus",
+           "disc",
+           "tube",
+           "plate",
+           "rod",
+           "profile",
+           "unknown"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "part",
+         "shape"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "type": "array"
+      },
+      "uncertainties": {
+       "description": "What the model could not decide about how the thing is put together. An empty list is the honest answer when nothing is in doubt.",
+       "items": {
+        "maxLength": 160,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 8,
+       "type": "array"
+      }
+     },
+     "required": [
+      "materials",
+      "shapes",
+      "material_behaviours",
+      "uncertainties"
+     ],
+     "title": "Materials, shapes and material behaviour (pass B3b)",
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 7,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

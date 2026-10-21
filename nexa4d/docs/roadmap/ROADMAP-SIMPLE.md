@@ -4,7 +4,7 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 `[x]` done · `[~]` started, not finished · `[ ]` not started · `[you]` needs Abhay
 
-Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is closed by the owner (approved 2026-10-19 after their run of 19 Oct); N10 is built out (2026-10-19) and waits for the owner's own run and ruling.
+Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is closed by the owner (approved 2026-10-19 after their run of 19 Oct); N10 is closed by the owner (approved 2026-10-19 after their runs of 12:49 and 15:35). The asking work (ask, do not guess) is built the same day (`ASK-NOT-GUESS-ENGINEERING-PLAN-2026-10-19.md`) and waits for the owner's run and ruling; its learned decision is a narrow prototype trained mostly on the rule's own answers, not the learning layer. Before N11 (owner, 2026-10-19): the learning checkpoint L1 (`PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md`); N11 packaging waits for it.
 
 ---
 
@@ -164,9 +164,24 @@ Started 2026-10-19 (early). The engineering plan with its six steps and tests: `
 - [x] Measure the whole pipeline before changing anything (done first, 2026-10-19: your run of 07:30 measured from its own log and transcripts - 593 s of 596 in ten model calls, 25 % reading the prompt, 72 % writing; a thread bench; `qa/tools/measure-run.py` against frozen targets)
 - [x] Remember answers already checked (a cache) (built 2026-10-19: every model answer remembered by everything that can change it; the runtime starts only on a miss; your own run is the recorded fixture; the CLI replays the frozen prompt in 1 s with no model)
 - [x] Show the coarse thing first, refine behind it (built 2026-10-19: the home is built the moment the sizes and roles land, before the materials; the rest of the answer is applied as a difference, no rebuild)
-- [ ] Your own run and your ruling on N10 (record: `docs/baseline/N10-SPEED-RECORD-2026-10-19.md`)
+- [x] Your own run and your ruling on N10: approved 2026-10-19 ("i approve N10"), after your runs of 12:49 and 15:35 (record, sections 9 and 10). Open beside it, first in line: a sentence that does not say where or how many is asked back, never guessed ("add windows 2": which floor, which side); "1st floor" in digits names the storey.
+
+## Before N11 — the learning checkpoint L1 (added by the owner, 2026-10-19)
+
+**Done when:** a numerical layout proposal is learned from reviewed examples, validated by the planner's own hard
+checks, compared with the planner on held-out independent examples, and run once through the Studio on a fresh case;
+or, if no independent examples exist yet, the mechanism is finished and says "independent learning evidence pending".
+
+- [x] The learning core checked (widths, finite numbers, model files, gradient against finite differences, same seed same result, save and load) (built 2026-10-19)
+- [x] One rule for the layout geometry; the model proposes, the planner's checks decide (built 2026-10-19)
+- [x] Examples with where they came from; splits by source; manifest, report and model identity (built 2026-10-19)
+- [x] `nexa layout` capture, training and prediction; the Studio path in shadow and in use (built 2026-10-19; record `PRE-N11-LEARNING-CHECKPOINT-RECORD-2026-10-19.md`)
+- [ ] Independent examples: layouts you review (`nexa layout capture`) or measured plans (`nexa layout example`); none exist yet, so the verdict is "mechanism implemented; independent learning evidence pending"
+- [ ] [you] Your run and ruling on L1
 
 ## N11 — the packaged home — Cycle 3
+
+Waits on the learning checkpoint L1 above (owner, 2026-10-19). What N11 is does not change.
 
 **Done when:** the installed app, on a clean start, does the whole home story (make, save, restart, change, undo, timeline) with no developer help.
 

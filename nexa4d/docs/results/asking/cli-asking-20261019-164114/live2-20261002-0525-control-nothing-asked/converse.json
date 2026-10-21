@@ -1,0 +1,28 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "1540029168197231633",
+   "pieces": 126,
+   "reply": "Built 126 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "1540029168197231633",
+   "model": {
+    "answer": "{\"action\": \"none\", \"amount\": 0, \"count\": 0, \"direction\": \"set\", \"measure\": \"size\", \"part\": \"walls_2\", \"shape\": \"square\", \"unit\": \"m\"}",
+    "offered": false,
+    "reading": "",
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   "pieces": 126,
+   "reply": "The local model could not tell what you meant by \"yes\" either (the model could not tell what to change either). Nothing has changed.",
+   "say": "yes",
+   "turn": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live2-20261002-0525.json"
+}

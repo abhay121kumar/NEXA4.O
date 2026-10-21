@@ -1,0 +1,122 @@
+{
+ "config": {
+  "epochs": 300,
+  "hidden": [
+   16
+  ],
+  "members": 5,
+  "rate": 0.01,
+  "seed": 17,
+  "with_synthetic": true
+ },
+ "data_id": "746c5899ce23d0a6",
+ "members": [
+  {
+   "epochs": 300,
+   "first_loss": 0.10889482236554333,
+   "held_out": 180,
+   "holdout_accuracy": 0.016666666666666666,
+   "holdout_loss": 0.0025597059180457217,
+   "last_loss": 0.0016300669538932974,
+   "problems": [],
+   "split": "by-group",
+   "train_accuracy": 0.04280821917808219,
+   "trained_on": 584,
+   "validation": 127
+  },
+  {
+   "epochs": 300,
+   "first_loss": 0.0862081100987255,
+   "held_out": 180,
+   "holdout_accuracy": 0.06111111111111111,
+   "holdout_loss": 0.0011755822536458208,
+   "last_loss": 0.001380117451931153,
+   "problems": [],
+   "split": "by-group",
+   "train_accuracy": 0.0702054794520548,
+   "trained_on": 584,
+   "validation": 127
+  },
+  {
+   "epochs": 300,
+   "first_loss": 0.09805628376674459,
+   "held_out": 180,
+   "holdout_accuracy": 0.17777777777777778,
+   "holdout_loss": 0.0019717737174573986,
+   "last_loss": 0.0015676340987881416,
+   "problems": [],
+   "split": "by-group",
+   "train_accuracy": 0.18493150684931506,
+   "trained_on": 584,
+   "validation": 127
+  },
+  {
+   "epochs": 300,
+   "first_loss": 0.09671392878051688,
+   "held_out": 180,
+   "holdout_accuracy": 0.11666666666666667,
+   "holdout_loss": 0.001051837070397243,
+   "last_loss": 0.002139145239585752,
+   "problems": [],
+   "split": "by-group",
+   "train_accuracy": 0.13184931506849315,
+   "trained_on": 584,
+   "validation": 127
+  },
+  {
+   "epochs": 300,
+   "first_loss": 0.09630404120195327,
+   "held_out": 180,
+   "holdout_accuracy": 0.06111111111111111,
+   "holdout_loss": 0.0033968560574113137,
+   "last_loss": 0.0023981412311130483,
+   "problems": [],
+   "split": "by-group",
+   "train_accuracy": 0.059931506849315065,
+   "trained_on": 584,
+   "validation": 127
+  }
+ ],
+ "model_id": "60b49332312ac4c3",
+ "scores": {
+  "test_independent": {
+   "examples": 0,
+   "mae_model_m": null,
+   "mae_planner_m": null,
+   "mae_planner_same_m": null,
+   "offered": 0,
+   "planner_refused": 0,
+   "refused": 0
+  },
+  "test_synthetic": {
+   "examples": 180,
+   "mae_model_m": 0.036872858740471394,
+   "mae_planner_m": 0.0,
+   "mae_planner_same_m": 0.0,
+   "offered": 180,
+   "planner_refused": 0,
+   "refused": 27
+  },
+  "train": {
+   "examples": 584,
+   "mae_model_m": 0.03003041376401017,
+   "mae_planner_m": 0.0,
+   "mae_planner_same_m": 0.0,
+   "offered": 584,
+   "planner_refused": 0,
+   "refused": 62
+  },
+  "validation": {
+   "examples": 127,
+   "mae_model_m": 0.03786138085329342,
+   "mae_planner_m": 0.0,
+   "mae_planner_same_m": 0.0,
+   "offered": 127,
+   "planner_refused": 0,
+   "refused": 11
+  }
+ },
+ "task": "layout.band-shares/v1",
+ "useful_rule": "independent test: model error <= 90% of the planner's and >= 0.10 m lower; <= 10% refused",
+ "verdict": "mechanism implemented; independent learning evidence pending"
+}

@@ -65,8 +65,13 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/knowledge/include)
 endif()
 # application: the composition root. It depends on the model seam (intent) and on knowledge; it does not depend on
 # any adapter, because adapters are injected by whichever application is running.
+# learning: one mathematical unit that learns a relationship from examples (a small network, its training loop, the
+# examples' file). Depends on foundation only; it knows nothing of homes or sentences - the caller feeds it numbers.
+if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/learning/include)
+  nexa_module(learning foundation)
+endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/application/include)
-  nexa_module(application foundation intent knowledge planning)
+  nexa_module(application foundation intent knowledge planning learning)
 endif()
 # revision: a sentence applied to the standing thing as a plan difference, taken back and put back (N8). It stands
 # above application and creation and joins them, so the Studio and the CLI run one and the same change path.

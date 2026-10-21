@@ -1,0 +1,113 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 1032,
+  "messages": [
+   {
+    "content": "You are given the parts of a physical thing, by id. Say how they are held together and what acts on what: what is attached to what, what supports what (the carrier first, then what rests on it), what slides in what, what rotates about what, what drives what; and where they are: what is above or below what, what opens through what (an aperture first, then the part it is cut into), what connects what (a part that joins two others is stated once per thing it reaches). Direction matters: the moving, upper or inserted part comes first; the part it moves in, rests on or passes through comes second. Use only the ids you are given. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Original user request (preserve its counts, requirements and uncertainties):\ncreate two floors house\nThe thing: Two-Floor House. Its systems and parts, by id:\nsystem foundation (Foundation)\n  part foundation_2 (Foundation)\nsystem structural_frame (Structural Frame)\n  part structural_frame_2 (Structural Frame)\nsystem roof (Roof)\n  part roof_2 (Roof)\n  part ceiling (Ceiling)\nsystem walls (Walls)\n  part walls_2 (Walls)\n  part windows (Windows)\n  part doors (Doors)\nsystem floors (Floors)\n  part floors_2 (Floors)\n  part bedrooms (Bedrooms)\n  part living_room (Living Room)\n  part kitchen (Kitchen)\n  part bathroom (Bathroom)\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "$defs": {
+      "partId": {
+       "enum": [
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "floors_2",
+        "walls_2",
+        "ceiling",
+        "windows",
+        "doors",
+        "bedrooms",
+        "living_room",
+        "kitchen",
+        "bathroom"
+       ],
+       "type": "string"
+      }
+     },
+     "$id": "nexa/physical-relationships/v2",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "description": "How the outline's parts are held together and what acts on what. Version 2 (checkpoint N2) removed the model-authored list of build operations: what NEXA needs in order to build a thing is derived from the structure by NEXA's planner, never authored by a model. Endpoints are enumerated part ids (NEXA fills $defs.partId at run time), so a relationship cannot name a system, the thing itself, or a part that does not exist. At least one relationship, because a set of parts with nothing said about how they connect is a list, not a system; at most forty, so the answer fits a small model's room. Direction matters: 'piston slides_in cylinder', 'connecting_rod rotates_about crankshaft'.",
+     "properties": {
+      "relationships": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "axis": {
+          "enum": [
+           "x",
+           "y",
+           "z",
+           "none"
+          ],
+          "type": "string"
+         },
+         "from": {
+          "$ref": "#/$defs/partId"
+         },
+         "to": {
+          "$ref": "#/$defs/partId"
+         },
+         "type": {
+          "enum": [
+           "attached_to",
+           "contains",
+           "supports",
+           "rotates_about",
+           "slides_in",
+           "drives",
+           "seals_against",
+           "conducts_to",
+           "adjacent_to",
+           "above",
+           "below",
+           "intersects",
+           "aligned_with",
+           "opens_through",
+           "connects",
+           "supplies",
+           "realized_by"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "from",
+         "type",
+         "to"
+        ],
+        "type": "object"
+       },
+       "maxItems": 36,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "relationships"
+     ],
+     "title": "Physical relationships (pass B2)",
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 5,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

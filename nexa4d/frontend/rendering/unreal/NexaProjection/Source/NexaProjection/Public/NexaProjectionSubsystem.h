@@ -9,10 +9,13 @@
 #include "NexaRenderModel.h"
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
+#include "nexa/application/ask_decider.hpp"
+#include "nexa/application/pending_ask.hpp"
 #include "nexa/application/closed_reading.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/revision_history.hpp"
 #include "nexa/application/understanding_amendment.hpp"
+#include "nexa/application/sentence_reading.hpp"
 #include "nexa/creation/change_impact.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
@@ -119,6 +122,7 @@ public:
 	 * Cleared by every Say().
 	 */
 	const FString& Suggestion() const { return LastSuggestion; }
+	bool HasPendingQuestion() const { return PendingQuestion.open(); }   // ASK-NOT-GUESS: NEXA asked and waits
 	/**
 	 * How big each understood part was built on screen now (the last plan drawn, a sketch or a build): what a relative
 	 * change starts from when the understanding holds no size, and what the part card calls NEXA's guess (2026-10-02).
@@ -138,6 +142,8 @@ public:
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
 	// N10: for the tests and the harness - the composition root (its answer cache, its runtime) and whether the home stood at the sizes milestone
 	FNexaComposition& GetComposition() { return Compose(); }
+	/** L1: what the layout model proposed for each band of the plan standing now, and what became of it (JSON; "[]" when none). */
+	FString LayoutProposalsJson() const { return UTF8_TO_TCHAR(LastPlanApplied.layout_proposals.dump().c_str()); }
 	bool BuiltFromMilestone() const { return bBuiltFromMilestone; }
 	bool RefinedFromMilestone() const { return bRefinedFromMilestone; }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
@@ -270,6 +276,7 @@ private:
 	// N8 step 5: the closed question to the local model, on a worker thread; its reading is offered on the game thread
 	TFuture<nexa::application::ClosedReading> ClosedFuture;
 	FString ClosedAskedWords;
+	uint64 ClosedAskedOnHash = 0;   // the world when the model was asked: a reading of a home that has since changed is not offered
 	struct FLateReply { FString Text; bool bRefusal = false; FString Suggestion; };
 	TArray<FLateReply> LateReplies;
 	bool bLocalModelAllowed = true;   // see AllowLocalModel()
@@ -280,6 +287,23 @@ private:
 	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
 	FString LastRefusal;
 	FString LastSuggestion;            // see Suggestion()
+	// the question NEXA asked last (which floor, which side) and is waiting on; the next words are read as its answer first
+	nexa::application::PendingAsk PendingQuestion;
+	// ASK-NOT-GUESS 4b: every add this session, as numbers, with the decision taken; what follows (answered, dropped,
+	// taken back, stood) is written as an example to the running record the decider learns from
+	struct FAddSeen { FString Sentence; nexa::application::AddReading Reading; nexa::application::Decision Decided; bool bSettled = false; };
+	TArray<FAddSeen> AddsSeen;
+	void RecordAdd(FAddSeen& Seen, nexa::application::Decision Outcome, const TCHAR* Followed);
+	FString LearningRecordPath;
+	// Phrases the person taught ("take back means undo", 2026-10-19), kept on this machine; loaded on first use; a test run
+	// neither reads nor writes them
+	nexa::application::TaughtWords Taught;
+	bool bTaughtLoaded = false;
+	// the answer cache's counts when the understanding began: a build whose every answer was kept says so (2026-10-19)
+	int32 CacheMissesAtStart = -1, CacheHitsAtStart = 0;
+	bool bLastBuildFromKeptAnswers = false;
+	FString LastChangeRefusal;   // why the last change by difference was refused, in words (2026-10-19)
+	FString TaughtFilePath;
 	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
 	int32 ActorsAtExplode = -1;        // how many actors the explode view was last applied to: a rebuild brings new ones
 	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted

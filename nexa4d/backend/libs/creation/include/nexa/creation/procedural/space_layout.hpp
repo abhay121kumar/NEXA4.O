@@ -28,6 +28,9 @@
 #include <string>
 #include <vector>
 
+#include "nexa/foundation/logger.hpp"
+#include "nexa/planning/band_layout.hpp"
+#include "nexa/planning/layout_proposer.hpp"
 #include "nexa/planning/space_programme.hpp"
 
 namespace nexa::creation {
@@ -39,13 +42,10 @@ using nexa::planning::RequestedSpace;
 using nexa::planning::SpaceRegion;
 using nexa::planning::WallRun;
 
-struct LayoutOptions {
-  double corridor_m = 1.2;             // the circulation spine: wide enough to walk and to carry a stair
-  double partition_thickness_m = 0.12;
-  double door_width_m = 0.9, door_height_m = 2.1;
-  double min_room_side_m = 1.8;        // below this a "room" is a cupboard; the layout says so rather than drawing it
-  double wall_height_m = 2.7;
-};
+// the options, the band frame, the proportional slice and the regions-from-cuts builder live in planning/band_layout.hpp
+// since the pre-N11 learning checkpoint (2026-10-19): one rule for this planner, for validating a learned proposal and
+// for the evaluation that compares them
+using LayoutOptions = nexa::planning::LayoutOptions;
 
 namespace detail {
 
@@ -62,38 +62,7 @@ inline std::string trimNumber(double v) {
   return buf;
 }
 
-/**
- * Slice `span` (a 1-D extent) into one piece per weight, in proportion, never below `min_piece`. Returns the cut
- * positions including both ends, so piece i runs from cuts[i] to cuts[i+1]. Empty when it cannot be done.
- */
-inline std::vector<double> sliceProportionally(double from, double to, const std::vector<double>& weights, double min_piece) {
-  const double span = to - from;
-  const std::size_t n = weights.size();
-  if (n == 0 || span <= 0.0) return {};
-  if (span + 1e-9 < min_piece * static_cast<double>(n)) return {};   // cannot give every piece its minimum
-  double total = 0.0;
-  for (double w : weights) total += std::max(0.0, w);
-  std::vector<double> share(n, span / static_cast<double>(n));
-  if (total > 0.0) for (std::size_t i = 0; i < n; ++i) share[i] = span * std::max(0.0, weights[i]) / total;
-
-  // Raise every piece to the minimum, then take the difference back from the pieces that have room to give it.
-  double owed = 0.0;
-  for (auto& s : share) if (s < min_piece) { owed += min_piece - s; s = min_piece; }
-  if (owed > 0.0) {
-    double spare = 0.0;
-    for (double s : share) spare += std::max(0.0, s - min_piece);
-    if (spare <= 1e-9) return {};
-    for (auto& s : share) { const double give = std::max(0.0, s - min_piece); s -= owed * (give / spare); }
-  }
-  std::vector<double> cuts;
-  cuts.reserve(n + 1);
-  double at = from;
-  cuts.push_back(at);
-  for (std::size_t i = 0; i < n; ++i) { at += share[i]; cuts.push_back(at); }
-  cuts.back() = to;   // absorb rounding into the last cut so the band is exactly filled
-  return cuts;
-}
-
+using nexa::planning::sliceProportionally;   // the planner's rule, in planning/band_layout.hpp
 }  // namespace detail
 
 /**
@@ -104,7 +73,7 @@ inline std::vector<double> sliceProportionally(double from, double to, const std
  */
 inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, const std::vector<Level>& levels,
                                const nexa::planning::Footprint& footprint, double exterior_wall_thickness_m,
-                               const LayoutOptions& opt = {}) {
+                               const LayoutOptions& opt = {}, const nexa::planning::ILayoutProposer* proposer = nullptr) {
   LayoutPlan out;
   if (programme.empty()) return out;
   if (levels.empty()) { out.unresolved.push_back("there is no level to lay these spaces out on"); return out; }
@@ -157,117 +126,34 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
     const nexa::planning::Footprint F = levels[li].footprint.x_m > 0.0 && levels[li].footprint.y_m > 0.0 ? levels[li].footprint : footprint;
     const double lx0 = -F.x_m / 2.0 + exterior_wall_thickness_m, lx1 = F.x_m / 2.0 - exterior_wall_thickness_m;
     const double ly0 = -F.y_m / 2.0 + exterior_wall_thickness_m, ly1 = F.y_m / 2.0 - exterior_wall_thickness_m;
-    if (lx1 - lx0 <= 0.0 || ly1 - ly0 <= 0.0) { out.unresolved.push_back("on " + levels[li].name + " there is no room left once its walls are built"); continue; }
+    // the frame (a spine along the longer axis, a band each side) and the split of the spaces between the bands, largest
+    // first to the emptier band: planning/band_layout.hpp levelBands, the same rule the synthetic cases use (L1)
+    std::vector<nexa::planning::BandSpaceCase> spacesHere;
+    for (const auto& inst : here) spacesHere.push_back({inst.id, inst.part_id, inst.name, inst.min_area_m2, inst.min_area_m2 > 0.0});
+    // as tall as its storey, so a room's walls reach the floor above (N8 step 2: they stood 2.7 m in a 3.5 m storey)
+    const double storeyHeight = levels[li].height_m > 0.0 ? levels[li].height_m : opt.wall_height_m;
+    const nexa::planning::LevelBands lb = nexa::planning::levelBands(level, levels[li].name, storeyHeight, lx0, ly0, lx1, ly1, spacesHere, opt);
+    if (!lb.unresolved.empty()) { out.unresolved.push_back(lb.unresolved); continue; }
 
-    // The spine runs along the longer axis so the bands either side are as deep as possible.
-    const double width = lx1 - lx0, depth = ly1 - ly0;
-    const bool spine_along_x = width >= depth;
-    const double across_from = spine_along_x ? ly0 : lx0;
-    const double across_to = spine_along_x ? ly1 : lx1;
-    const double along_from = spine_along_x ? lx0 : ly0;
-    const double along_to = spine_along_x ? lx1 : ly1;
-
-    const double across_mid = (across_from + across_to) / 2.0;
-    const double spine_lo = across_mid - opt.corridor_m / 2.0, spine_hi = across_mid + opt.corridor_m / 2.0;
-    if (spine_lo - across_from < opt.min_room_side_m || across_to - spine_hi < opt.min_room_side_m) {
-      out.unresolved.push_back("on " + levels[li].name + " there is not enough depth either side of a corridor to hold a room");
-      continue;
-    }
-
-    // Split the spaces between the two bands, largest first, each going to the emptier band: a stable, area-balanced
-    // division that does not depend on the order the model happened to name things in.
-    std::vector<detail::SpaceInstance> band[2];
-    double band_area[2] = {0.0, 0.0};
-    std::vector<detail::SpaceInstance> ordered = here;
-    std::stable_sort(ordered.begin(), ordered.end(), [](const detail::SpaceInstance& a, const detail::SpaceInstance& b) { return a.min_area_m2 > b.min_area_m2; });
-    for (const auto& inst : ordered) {
-      const int which = band_area[0] <= band_area[1] ? 0 : 1;
-      band[which].push_back(inst);
-      band_area[which] += inst.min_area_m2 > 0.0 ? inst.min_area_m2 : 1.0;
-    }
-
-    bool level_failed = false;
-    for (int b = 0; b < 2 && !level_failed; ++b) {
-      if (band[b].empty()) continue;
-      const double band_lo = b == 0 ? across_from : spine_hi;
-      const double band_hi = b == 0 ? spine_lo : across_to;
-      std::vector<double> weights;
-      weights.reserve(band[b].size());
-      for (const auto& inst : band[b]) weights.push_back(inst.min_area_m2 > 0.0 ? inst.min_area_m2 : 1.0);
-      const std::vector<double> cuts = detail::sliceProportionally(along_from, along_to, weights, opt.min_room_side_m);
+    for (const auto& bc : lb.bands) {
+      std::vector<double> cuts = nexa::planning::baselineCuts(bc, opt);
       if (cuts.empty()) {
-        out.unresolved.push_back("on " + levels[li].name + ", " + std::to_string(band[b].size()) + " space(s) cannot each be given at least "
-                                 + detail::trimNumber(opt.min_room_side_m) + " m across a run of " + detail::trimNumber(along_to - along_from) + " m");
-        level_failed = true;
+        out.unresolved.push_back("on " + levels[li].name + ", " + std::to_string(bc.spaces.size()) + " space(s) cannot each be given at least "
+                                 + detail::trimNumber(opt.min_room_side_m) + " m across a run of " + detail::trimNumber(bc.run_m()) + " m");
         break;
       }
-      for (std::size_t i = 0; i < band[b].size(); ++i) {
-        const auto& inst = band[b][i];
-        SpaceRegion region;
-        region.id = inst.id;
-        region.part_id = inst.part_id;
-        region.name = inst.name;
-        region.level = level;
-        if (spine_along_x) { region.x0 = cuts[i]; region.x1 = cuts[i + 1]; region.y0 = band_lo; region.y1 = band_hi; }
-        else               { region.y0 = cuts[i]; region.y1 = cuts[i + 1]; region.x0 = band_lo; region.x1 = band_hi; }
-
-        if (inst.min_area_m2 > 0.0 && region.area_m2() + 1e-6 < inst.min_area_m2) {
-          out.unresolved.push_back(inst.name + " needs " + detail::trimNumber(inst.min_area_m2) + " m2 but only "
-                                   + detail::trimNumber(region.area_m2()) + " m2 is left for it on " + levels[li].name);
-          level_failed = true;
-          break;
-        }
-
-        // the partition between this space and the corridor, and the door through it. The run belongs to the REGION
-        // (the room as laid out, "kitchen#1"), so the envelope hangs it under the room's own entity; until 2026-10-03 it
-        // belonged to the part, and the envelope then raised a container the size of the whole house named after the
-        // room (the kitchen's card read the house's size, N7)
-        WallRun run;
-        run.id = "layout/" + region.id + "/access";
-        run.part_id = region.id;
-        run.level = level;
-        run.side = "interior";
-        // as tall as its storey, so a room's walls reach the floor above (N8 step 2: they stood 2.7 m in a 3.5 m storey)
-        run.height_m = levels[li].height_m > 0.0 ? levels[li].height_m : opt.wall_height_m;
-        run.thickness_m = opt.partition_thickness_m;
-        const double spine_edge = b == 0 ? spine_lo : spine_hi;
-        if (spine_along_x) { run.x0 = region.x0; run.x1 = region.x1; run.y0 = spine_edge; run.y1 = spine_edge; }
-        else               { run.y0 = region.y0; run.y1 = region.y1; run.x0 = spine_edge; run.x1 = spine_edge; }
-
-        const double run_length = std::hypot(run.x1 - run.x0, run.y1 - run.y0);
-        if (run_length + 1e-6 < opt.door_width_m) {
-          out.unresolved.push_back(inst.name + " is too narrow on the corridor side to fit a door");
-          level_failed = true;
-          break;
-        }
-        Opening door;
-        door.part_id = region.id + "/door";
-        door.kind = "door";
-        door.wall_id = run.id;
-        door.offset_m = (run_length - opt.door_width_m) / 2.0;   // centred
-        door.width_m = opt.door_width_m;
-        door.height_m = opt.door_height_m;
-
-        region.access_wall_id = run.id;
-        region.door_offset_m = door.offset_m;
-        out.regions.push_back(region);
-        out.partitions.push_back(run);
-        out.doors.push_back(door);
-
-        // the partition to the previous space in this band, so neighbours are separated as well as enclosed
-        if (i > 0) {
-          WallRun between;
-          between.id = "layout/" + band[b][i - 1].id + "|" + inst.id;
-          between.part_id = region.id;
-          between.level = level;
-          between.side = "interior";
-          between.height_m = run.height_m;
-          between.thickness_m = opt.partition_thickness_m;
-          if (spine_along_x) { between.x0 = between.x1 = cuts[i]; between.y0 = band_lo; between.y1 = band_hi; }
-          else               { between.y0 = between.y1 = cuts[i]; between.x0 = band_lo; between.x1 = band_hi; }
-          out.partitions.push_back(between);
-        }
+      // a learned proposal, when the composition root gave a proposer: validated by the hard checks, recorded, and built
+      // only in "use" mode and only when it passes; a refused proposal is never adjusted (pre-N11 learning checkpoint)
+      if (proposer) {
+        nexa::planning::BandProposalRecord record = nexa::planning::proposeBand(*proposer, bc, cuts, opt);
+        if (record.used) cuts = nexa::planning::cutsFromWidths(bc, record.widths);
+        record.built_widths = nexa::planning::widthsOfCuts(cuts);
+        record.band_case = bc.toJson();
+        NEXA_LOG_INFO("Layout proposal : " + record.line());
+        out.learning.push_back(record.toJson());
       }
+      const std::string failed = nexa::planning::buildBand(bc, cuts, opt, out);
+      if (!failed.empty()) { out.unresolved.push_back(failed); break; }
     }
   }
 

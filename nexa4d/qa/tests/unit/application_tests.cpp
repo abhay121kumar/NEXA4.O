@@ -386,26 +386,27 @@ int main(int argc, char** argv) {
     NexaApplication app(model, cfg);
     auto r = app.understand(homePrompt);
     const auto& rels = r.validated.graph.relationships;
-    // N7R.1: "front_door attached_to walls" is what the model said, and it stays exactly that. It is NOT rewritten as
-    // opens_through - touching is not hosting - and the unsettled hosting is raised as an open question instead. What
-    // the roles DO make certain, the storey order, is still derived with provenance.
-    bool doorStillAttached = false, doorRewritten = false, above = false, questionRaised = false;
+    // N7R.1: "front_door attached_to walls" is what the model said, and it stays exactly that - touching is not hosting,
+    // and attachment alone is never rewritten. But the model ALSO put the door IN the walls (its parent, "mounted in or
+    // on"), and an opening mounted in a solid part is an aperture in it: since 2026-10-21 (the owner's run of 20 Oct,
+    // asked "Is it in the Walls?" when the model had said so) that hosting is derived from the parent, with provenance,
+    // and no question is raised. What the roles make certain, the storey order, is derived as before.
+    bool doorStillAttached = false, doorHostedByParent = false, above = false, questionRaised = false;
     for (const auto& x : rels) {
       if (x.from == "front_door" && x.to == "walls" && x.type == kn::RelationType::AttachedTo && x.provenance == kn::Provenance::ModelInferred) doorStillAttached = true;
-      if (x.type == kn::RelationType::OpensThrough) doorRewritten = true;
+      if (x.from == "front_door" && x.to == "walls" && x.type == kn::RelationType::OpensThrough && x.provenance == kn::Provenance::Derived) doorHostedByParent = true;
       if (x.from == "first_floor" && x.to == "ground_floor" && x.type == kn::RelationType::Above && x.provenance == kn::Provenance::Derived) above = true;
     }
-    for (const auto& u : r.validated.graph.uncertainties) if (u.find("open question") != std::string::npos && u.find("Front door") != std::string::npos && u.find("walls") != std::string::npos) questionRaised = true;
+    for (const auto& u : r.validated.graph.uncertainties) if (u.find("open question") != std::string::npos && u.find("Front door") != std::string::npos) questionRaised = true;
     const auto questions = kn::openRelationQuestions(r.validated.graph);
-    bool boundedToWalls = std::any_of(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting && q.subject == "front_door" && q.allowed_ids == std::vector<std::string>{"walls"}; });
-    h.check("A16_attachment_is_kept_as_stated_hosting_becomes_a_bounded_question_and_storey_order_is_still_derived",
-            r.ok && r.derived_relations == 1 && doorStillAttached && !doorRewritten && above && rels.size() == 3 && questionRaised && boundedToWalls
-            // exactly one HOSTING question; the two storeys also raise realisation questions (which thing is each one's
-            // floor), which are independent of hosting and are meant to be here
-            && std::count_if(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting; }) == 1,
+    h.check("A16_attachment_is_kept_as_stated_hosting_is_derived_from_the_parent_the_model_gave_and_storey_order_is_derived",
+            r.ok && r.derived_relations == 2 && doorStillAttached && doorHostedByParent && above && rels.size() == 4 && !questionRaised
+            // no HOSTING question; the two storeys still raise realisation questions (which thing is each one's floor),
+            // which are independent of hosting and are meant to be here
+            && std::count_if(questions.begin(), questions.end(), [](const kn::RelationQuestion& q) { return q.kind == kn::RelationQuestion::Kind::Hosting; }) == 0,
             r.validated.assessment.summary() + " derived=" + std::to_string(r.derived_relations) + " questions=" + std::to_string(questions.size()));
     nexa::application::UnderstandingResult back; const std::string path = (std::filesystem::path(result).parent_path() / "a16-home.json").string();   // beside the result file, on D:
-    h.check("A16_derived_relations_survive_save_and_load", nexa::application::NexaApplication::save(r, path) && app.load(path, back) && back.derived_relations == 1
+    h.check("A16_derived_relations_survive_save_and_load", nexa::application::NexaApplication::save(r, path) && app.load(path, back) && back.derived_relations == 2
             && std::any_of(back.validated.graph.relationships.begin(), back.validated.graph.relationships.end(), [](const kn::PhysicalRelation& x) { return x.provenance == kn::Provenance::Derived && x.type == kn::RelationType::Above; }));
   }
 

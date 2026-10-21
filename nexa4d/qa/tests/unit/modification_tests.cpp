@@ -518,8 +518,10 @@ int main(int argc, char** argv) {
     h.check("P1_the_two_new_windows_stand_in_the_first_floors_back_wall_and_every_other_window_where_it_was",
             placedPlan.ok && newOnBack == 2 && moved == 0 && keptWhere == static_cast<int>(was.size()) && !winId.empty(),
             winId + ": " + std::to_string(newOnBack) + " new on the back of the first floor, " + std::to_string(keptWhere) + " kept, " + std::to_string(moved) + " moved");
-    // P1b (owner's run of 2026-10-19 13:04): "add window 2" is two windows, read exactly as "add 2 window"; no part
-    // called "window 2" is made, and "window a" / "window one" stay what they say
+    // P1b (owner's runs of 2026-10-19 13:04 and 15:35): "add window 2" is two windows, read exactly as "add 2 window";
+    // no part called "window 2" is made. Said with the floor and the side, both are placed alike; said with neither,
+    // NEXA ASKS which floor and which side - it never picks a wall on a two-floor, four-sided home (the mistakes file,
+    // 2026-10-19: a test that asserts "applied" on an under-specified sentence is a wrong test)
     {
       auto windowsIn = [&](const nexa::knowledge::PhysicalGraph& gr) { int n = 0; for (const auto& p : gr.parts) if (p.role == PartRole::Opening && p.name.find("indow") != std::string::npos) n += std::max(1, p.count); return n; };
       auto hasPartNamed = [&](const nexa::knowledge::PhysicalGraph& gr, const std::string& nm) { for (const auto& p : gr.parts) if (p.name == nm) return true; return false; };
@@ -531,8 +533,9 @@ int main(int argc, char** argv) {
               && !hasPartNamed(ga.validated.graph, "window 2") && saidA.find("They go on the First Floor, at the back.") != std::string::npos, saidA);
       UnderstandingResult gc = u;
       const Amendment ac = amendUnderstanding(gc.validated.graph, "add window 2", &built);
-      h.check("P1b_add_window_2_alone_adds_two_windows_where_they_can_go", ac.applied && windowsIn(gc.validated.graph) == windowsIn(u.validated.graph) + 2 && !hasPartNamed(gc.validated.graph, "window 2"),
-              ac.problem.empty() ? std::string("applied") : ac.problem);
+      h.check("P1b_add_window_2_alone_is_asked_which_floor_and_which_side_and_nothing_is_added",
+              !ac.applied && ac.ask.open() && ac.problem.find("Which floor, and which side?") != std::string::npos && ac.problem.find("For example: add 2 windows on the ground floor at the back") != std::string::npos
+              && windowsIn(gc.validated.graph) == windowsIn(u.validated.graph) && ac.suggestion == ac.ask.example, ac.problem);
     }
     const PlanDiff pd = nexa::creation::diffPlans(before.plan, placedPlan.plan);
     bool onlyThere = !pd.empty();
@@ -548,11 +551,12 @@ int main(int argc, char** argv) {
     const PhysicalPart* wb = back.part(winId);
     h.check("P3_the_placement_is_kept_in_what_nexa_understands_and_survives_saving", readBack.problems.empty() && wb && wb->placed.size() == 1 && wb->placed[0].count == 2
             && wb->placed[0].level == "first_floor" && wb->placed[0].side == "back");
-    // a side alone: one more window at the back, on a floor NEXA chooses
+    // a side alone, on a home with two floors: the floor is asked, never chosen (ASK-NOT-GUESS, owner 2026-10-19); the
+    // side already said is kept in the example offered
     UnderstandingResult s = u;
     const Amendment as = amendUnderstanding(s.validated.graph, "add a window at the back", &built);
-    std::string saidS; for (const auto& l : as.explanation) saidS += l + " ";
-    h.check("P3_a_side_alone_is_honoured_too", as.applied && saidS.find("It goes at the back.") != std::string::npos, as.problem + " | " + saidS);
+    h.check("P3_a_side_alone_is_asked_the_floor", !as.applied && as.ask.open() && as.ask.missing.size() == 1 && as.ask.missing[0] == "level" && as.problem.find("Which floor: Ground Floor or First Floor?") != std::string::npos
+            && as.problem.find("For example: add a window on the ground floor at the back") != std::string::npos, as.problem);
   }
 
   // ---- C1-C4, N8 step 5: a sentence the rules do not read, asked of the model in a closed form. A stand-in model gives

@@ -1,0 +1,10 @@
+Reviewed examples: 0 from D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\no-person-examples.jsonl
+Synthetic examples: 891 from D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\synthetic.jsonl (used to train: they test the mechanism only)
+Counts (provenance -> split -> examples used): {"solver_synthetic":{"test":180,"train":584,"validation":127}}
+  train: {"examples":584,"mae_model_m":0.03003041376401017,"mae_planner_m":0.0,"mae_planner_same_m":0.0,"offered":584,"planner_refused":0,"refused":62}
+  validation: {"examples":127,"mae_model_m":0.03786138085329342,"mae_planner_m":0.0,"mae_planner_same_m":0.0,"offered":127,"planner_refused":0,"refused":11}
+  test_independent: {"examples":0,"mae_model_m":null,"mae_planner_m":null,"mae_planner_same_m":null,"offered":0,"planner_refused":0,"refused":0}
+  test_synthetic: {"examples":180,"mae_model_m":0.036872858740471394,"mae_planner_m":0.0,"mae_planner_same_m":0.0,"offered":180,"planner_refused":0,"refused":27}
+Model 60b49332312ac4c3, data 746c5899ce23d0a6 -> D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\model\layout-model.json
+Verdict: mechanism implemented; independent learning evidence pending
+RECORD {"data":"746c5899ce23d0a6","model":"60b49332312ac4c3","out":"D:\\personal project\\NEXA-4\\nexa4d\\docs\\results\\learning\\l1-20261019-230733\\model","verdict":"mechanism implemented; independent learning evidence pending"}

@@ -22,6 +22,11 @@
 #include <string>
 #include <vector>
 
+#include "nexa/application/sentence_reading.hpp"
+#include "nexa/application/layout_learning.hpp"
+#include "nexa/application/ask_decider.hpp"
+#include "nexa/application/pending_ask.hpp"
+#include "nexa/learning/training.hpp"
 #include "nexa/application/answer_cache.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/closed_reading.hpp"
@@ -91,16 +96,24 @@ void sayAt(const std::string& line, const char* file, const char* function, int 
 // The CLI's composition root (checkpoint N1): the only place in this program that constructs a provider. The registry
 // holds the templates and creation's standard construction and behaviour providers; the planning service asks it.
 // The CLI draws nothing, so its projector is the null one.
+/** The layout proposer for this run (L1): from NEXA_LAYOUT_MODEL and the model file; none when there is no model. The
+ *  Studio makes the same choice in its composition, so both roots plan the same way. */
+std::filesystem::path g_exe_dir;
+std::shared_ptr<const nexa::planning::ILayoutProposer> layoutProposerForThisRun() {
+  std::string said;
+  auto proposer = nexa::application::layout_learning::proposerFromEnvironment(g_exe_dir, said);
+  NEXA_LOG_INFO("Layout model : " + said);
+  return proposer;
+}
 struct Composition {
-  std::shared_ptr<nexa::planning::CapabilityRegistry> registry = nexa::creation::standardRegistry();
+  std::shared_ptr<nexa::planning::CapabilityRegistry> registry = nexa::creation::standardRegistry(layoutProposerForThisRun());
   nexa::application::WorldPlanningService planning{std::make_shared<nexa::application::SemanticPlanner>(), registry};
   nexa::runtime::NullProjector projector;
   Composition() { registry->add(nexa::creation::standardTemplates()); }
 };
 Composition& compose() { static Composition c; return c; }
 
-/** Where this executable lives, so shipped assets are found however the program was launched. Set in main(). */
-std::filesystem::path g_exe_dir;
+/** Where this executable lives (g_exe_dir, declared above the composition): set in main(). */
 
 /**
  * Which knowledge pack this run uses (N7A.4): the one rule the Studio follows too, in nexa/knowledge/pack_location.hpp.
@@ -655,17 +668,59 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   const nexa::models::LlamaCppConfig modelConfig = nexa::models::LlamaCppConfig::resolve(g_exe_dir);
   std::unique_ptr<nexa::models::LlamaCppProcess> modelRuntime;
   std::shared_ptr<nexa::application::CachedModel> modelClient;
+  nexa::application::PendingAsk pending;   // ASK-NOT-GUESS: the question NEXA asked last, answered by the next sentence
+  // the learned decider's parameters, when the machine has them; the record of every add with what followed (4b)
+  nexa::application::AskDecider::instance().load(nexa::application::AskDecider::defaultParameters(g_exe_dir));
+  const std::string learningRecord = nexa::application::AskDecider::defaultRecord(g_exe_dir).string();
+  struct AddSeen { std::string sentence; nexa::application::AddReading reading; nexa::application::Decision decided; bool settled = false; };
+  std::vector<AddSeen> adds;
+  // phrases a person taught ("take back means undo"), kept on this machine; a script's run neither reads nor writes them
+  nexa::application::TaughtWords taught;
+  const std::filesystem::path taughtFile = nexa::application::TaughtWords::defaultFile(g_exe_dir);
+  if (!nexa::application::AskDecider::recordingOff()) taught.load(taughtFile);
+  std::string readNote;   // "Read as ..." when the sentence read is not the one said (2026-10-19)
+  auto recordAdd = [&](AddSeen& seen, nexa::application::Decision outcome, const std::string& followed) {
+    if (seen.settled) return; seen.settled = true;
+    if (nexa::application::AskDecider::recordingOff()) return;   // a script's run is not a person's
+    nexa::learning::Examples::appendLine(learningRecord, nexa::application::AskDecider::exampleOf(seen.reading, outcome, "nexa converse " + nexa::foundation::runStamp(), seen.sentence + " -> " + followed));
+  };
   Json record = Json::array();
   auto line = [&](std::size_t turn, const std::string& said, bool applied, const std::string& reply, const nexa::creation::PlanDiff* d) {
     const std::uint64_t hash = sink.world.contentHash();
-    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", reply}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}};
+    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", readNote + reply}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}};
     if (d) r["diff"] = Json{{"changed", d->changed.size()}, {"added", d->added.size()}, {"removed", d->removed.size()}, {"unchanged", d->unchanged.size()}};
     record.push_back(r);
-    say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + reply);
+    say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + readNote + reply);
   };
   line(0, "(built)", true, "Built " + std::to_string(sink.world.entities().size()) + " pieces.", nullptr);
   for (std::size_t i = 0; i < sentences.size(); ++i) {
-    const std::string& s = sentences[i];
+    std::string s = sentences[i];
+    readNote.clear();
+    // ASK-NOT-GUESS: NEXA asked which floor and which side; these words are read as that answer first
+    if (pending.open()) {
+      std::string found;
+      const std::string completed = nexa::application::answerAsk(pending, s, &found);
+      const std::string askedFor = pending.sentence;
+      pending = {};
+      // what followed the question is the example: answered, the ask was right; dropped for another sentence, it was not
+      // answered: the ask was right; dropped for another sentence: nothing is known of what the person wanted, so no example
+      for (auto& seen : adds) if (seen.sentence == askedFor) { if (completed.empty()) seen.settled = true; else recordAdd(seen, nexa::application::Decision::Ask, "answered"); }
+      if (!completed.empty()) { say_line("(\"" + s + "\" read as \"" + completed + "\" - " + found + " - for \"" + askedFor + "\")"); s = completed; }
+    }
+    // a phrase being taught, a taught phrase, or the instruction inside a longer sentence (2026-10-19, owner's run
+    // 18:51) - decided before anything is read, by the one function the Studio also calls
+    {
+      const auto& now = revisions.current();
+      const nexa::application::BuiltSizes built = nexa::application::builtSizesOf(now.plan);
+      const nexa::application::SentenceToRead r = nexa::application::sentenceToRead(now.understanding.validated.graph, s, taught, &built);
+      if (r.teaching.is_teaching) {
+        if (r.teaching.learned && !nexa::application::AskDecider::recordingOff()) taught.save(taughtFile);
+        line(i + 1, s, false, r.teaching.reply, nullptr);
+        record.back()["taught"] = Json{{"phrase", r.teaching.phrase}, {"meaning", r.teaching.meaning}, {"learned", r.teaching.learned}};
+        continue;
+      }
+      if (r.sentence != s) { say_line("(\"" + s + "\" " + r.note + ")"); readNote = r.note + " "; s = r.sentence; }
+    }
     // "what would change if ...": answered from a copy; nothing changes (step 4; the same function as the Studio)
     if (const std::string asked = nexa::intent::hypotheticalChange(s); !asked.empty()) {
       const auto& now = revisions.current();
@@ -678,7 +733,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       // the same function as the Studio's Take back / Put back: the world moves through its own log, all or none
       const bool back = intent.verb == "undo";
       const nexa::application::RevisionMove moved = back ? nexa::application::undoRevision(revisions, sink) : nexa::application::redoRevision(revisions, sink);
-      if (moved.moved()) { u = revisions.current().understanding; line(i + 1, s, true, back ? nexa::application::takenBackWords(moved.sentence) : nexa::application::putBackWords(moved.sentence), nullptr); continue; }
+      if (moved.moved()) { u = revisions.current().understanding; if (back) for (auto& seen : adds) if (seen.sentence == moved.sentence) recordAdd(seen, nexa::application::Decision::Ask, "taken back"); line(i + 1, s, true, back ? nexa::application::takenBackWords(moved.sentence) : nexa::application::putBackWords(moved.sentence), nullptr); continue; }
       if (moved.result != nexa::application::RevisionMove::Result::NothingToMove) { line(i + 1, s, false, "NEXA could not take that back: something newer was changed after it.", nullptr); continue; }
       line(i + 1, s, false, back ? "There is nothing to take back." : "There is nothing to put back.", nullptr);
       continue;
@@ -710,22 +765,266 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       record.back()["model"] = Json{{"seconds", reading.seconds}, {"tokens", reading.tokens}, {"answer", reading.raw}, {"reading", reading.sentence}, {"offered", offer.offered}};
       continue;
     }
-    if (!a.applied) { line(i + 1, s, false, a.problem.empty() ? "I could not change that." : a.problem, nullptr); continue; }
+    if (!a.applied) {
+      line(i + 1, s, false, a.problem.empty() ? "I could not change that." : a.problem, nullptr);
+      if (!a.suggestion.empty()) record.back()["offered"] = a.suggestion;
+      if (a.ask.open()) { pending = a.ask; record.back()["asked"] = Json{{"needs", a.ask.what()}, {"example", a.ask.example}}; if (a.has_reading) adds.push_back({s, a.reading, a.decision.decision, false}); }
+      if (a.has_reading) record.back()["decided"] = Json{{"decision", nexa::application::name(a.decision.decision)}, {"ask_score", a.decision.ask_score}, {"from_model", a.decision.from_model}};
+      continue;
+    }
+    if (a.has_reading) { adds.push_back({s, a.reading, a.decision.decision, false}); record.back()["decided"] = Json{{"decision", nexa::application::name(a.decision.decision)}, {"ask_score", a.decision.ask_score}, {"from_model", a.decision.from_model}}; }
     nexa::revision::revalidateAmended(trial.validated);
     trial.narrative.push_back("amended: " + s);
     std::string reply; for (const auto& l : a.explanation) reply += l + " ";
     // the change reaches the standing home as a difference, through the one function the Studio also calls: planned,
     // admitted, regenerated in place (a failure part-way is undone as one), said in words, kept as a revision
     const nexa::revision::ChangeOutcome change = nexa::revision::changeByDiff(s, trial, ++revision, plannerFor(trial), revisions, sink, none);
-    if (change.result == nexa::revision::ChangeOutcome::Result::Refused) { line(i + 1, s, false, reply + change.message + " Nothing was changed.", nullptr); continue; }
+    if (change.result == nexa::revision::ChangeOutcome::Result::Refused) {
+      // a part taken away that the home cannot stand without: said as that, never "Took away ... Nothing was changed"
+      if (a.measure == "removed" || a.measure == "taken") { line(i + 1, s, false, "NEXA cannot take that away: " + change.message + " Nothing has changed.", nullptr); continue; }
+      line(i + 1, s, false, reply + change.message + " Nothing was changed.", nullptr); continue;
+    }
     if (!change.applied()) { line(i + 1, s, false, "NEXA could not apply that: " + change.message + (change.rolled_back ? " What it had started was undone; the home is as it was." : ""), nullptr); continue; }
     u = trial;
     line(i + 1, s, true, reply + change.words, &change.regeneration.diff);
   }
   if (modelRuntime) modelRuntime->stop();
+  for (auto& seen : adds) if (!seen.settled && seen.decided == nexa::application::Decision::Act) recordAdd(seen, nexa::application::Decision::Act, "stood to the end");
   writeFile((std::filesystem::path(outDir) / "converse.json").string(), Json{{"understanding", understandingPath}, {"turns", record}}.dump(1));
   writeFile((std::filesystem::path(outDir) / "converse.world.json").string(), sink.world.dump());
   nexa::application::NexaApplication::save(u, (std::filesystem::path(outDir) / "converse.understanding.json").string());
+  return 0;
+}
+
+
+// ---- the pre-N11 learning checkpoint L1: the layout model (plan docs/roadmap/PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md)
+namespace ll = nexa::application::layout_learning;
+
+/** --key value pairs after the positional arguments; a flag with no value is "1". */
+std::map<std::string, std::string> layoutFlags(int argc, char** argv, int from, std::vector<std::string>& positional) {
+  std::map<std::string, std::string> f;
+  for (int i = from; i < argc; ++i) {
+    const std::string a = argv[i];
+    if (a.rfind("--", 0) == 0) { const std::string k = a.substr(2); if (i + 1 < argc && std::string(argv[i + 1]).rfind("--", 0) != 0) f[k] = argv[++i]; else f[k] = "1"; }
+    else positional.push_back(a);
+  }
+  return f;
+}
+std::vector<double> numbersOf(const std::string& csv, bool& ok) {
+  std::vector<double> v; ok = true; std::stringstream ss(csv);
+  for (std::string item; std::getline(ss, item, ',');) { try { std::size_t used = 0; const double d = std::stod(item, &used); if (used != item.size() || !std::isfinite(d)) ok = false; v.push_back(d); } catch (...) { ok = false; } }
+  return v;
+}
+/** Plans `u` as this process always does, with a layout planner that asks `proposer` (none: nullptr). */
+nexa::application::PlanOutcome planWithLayoutProposer(nexa::application::UnderstandingResult& u, std::shared_ptr<const nexa::planning::ILayoutProposer> proposer, int revision = 1) {
+  auto registry = nexa::creation::standardRegistry(std::move(proposer));
+  registry->add(nexa::creation::standardTemplates());
+  nexa::application::WorldPlanningService planning{std::make_shared<nexa::application::SemanticPlanner>(), registry};
+  const std::string head = u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head;
+  std::vector<nexa::knowledge::KnowledgeClaim> candidates;
+  { const nexa::knowledge::PackChoice packChoice = knowledgePack();
+    if (!packChoice.path.empty()) { nexa::knowledge::KnowledgePackSource src(packChoice.path); candidates = src.lookup(head, u.validated.graph.source_prompt); } }
+  nexa::application::CompletionReport completion;
+  return planning.planWithCompletion(u.validated, candidates, nexa::planning::vocabulary::wordsOf(u.validated.graph.source_prompt.empty() ? u.validated.graph.requested_subject : u.validated.graph.source_prompt), completion, revision);
+}
+/** The group a home's bands belong to: the same home is one group, never split across training and test. */
+std::string homeGroup(const nexa::application::UnderstandingResult& u) {
+  char b[24]; std::snprintf(b, sizeof b, "%016llx", static_cast<unsigned long long>(nexa::foundation::fnv1a64(u.validated.graph.subject + "|" + u.validated.graph.source_prompt)));
+  return std::string("home-") + b;
+}
+
+//   nexa layout synth <out.jsonl> [scenarios] [seed]
+int cmdLayoutSynth(const std::string& out, int scenarios, std::uint64_t seed) {
+  const auto examples = ll::synthesise(scenarios, seed);
+  std::error_code ec; std::filesystem::create_directories(std::filesystem::path(out).parent_path(), ec);
+  std::filesystem::remove(out, ec);
+  for (const auto& e : examples) ll::appendRecord(out, e);
+  say_line("Synthetic examples: " + std::to_string(examples.size()) + " bands from " + std::to_string(scenarios) + " scenarios (seed " + std::to_string(seed) + "), provenance "
+           + ll::kSolverSynthetic + " - the planner's own answers, for testing the mechanism only, never evidence -> " + out);
+  return 0;
+}
+
+//   nexa layout capture <understanding.json> accept|reject|correct [--level L --band B --widths a,b,c] [--source S] [--group G] [--record R]
+int cmdLayoutCapture(const std::string& understandingPath, const std::string& decision, const std::map<std::string, std::string>& f) {
+  if (decision != "accept" && decision != "reject" && decision != "correct") { say_line("Say accept, reject or correct."); return 1; }
+  const bool explicitRecord = f.count("record") != 0;
+  if (!explicitRecord && nexa::application::AskDecider::recordingOff()) { say_line("NEXA_LEARNING_RECORD=off: a script's run is not a person's review; nothing is recorded. Give --record to write elsewhere."); return 2; }
+  const std::filesystem::path record = explicitRecord ? std::filesystem::path(f.at("record")) : ll::defaultRecord(g_exe_dir);
+  nexa::application::NexaApplication app(nullptr);
+  nexa::application::UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  const auto outcome = planWithLayoutProposer(u, std::make_shared<ll::ObservingProposer>());
+  if (!outcome.ok) { say_line("This home cannot be planned now: " + outcome.detail); return 1; }
+  if (outcome.plan.layout_proposals.empty()) { say_line("This home has no rooms laid out, so there is no layout to review."); return 2; }
+  const std::string group = f.count("group") ? f.at("group") : homeGroup(u);
+  const std::string source = f.count("source") ? f.at("source") : "nexa layout capture " + understandingPath + " " + nexa::foundation::runStamp();
+  int written = 0;
+  for (const auto& r : outcome.plan.layout_proposals) {
+    ll::LayoutExample e; std::string why;
+    if (!nexa::planning::BandCase::fromJson(r.at("case"), e.band, why)) { say_line("A band could not be read: " + why); continue; }
+    e.widths = r.at("built_widths").get<std::vector<double>>();
+    if (decision == "correct") {
+      if (!f.count("level") || !f.count("band") || !f.count("widths")) { say_line("To correct, say which band and its widths: --level L --band B --widths a,b,c"); return 1; }
+      if (std::to_string(e.band.level) != f.at("level") || std::to_string(e.band.band) != f.at("band")) continue;
+      bool ok = false; e.widths = numbersOf(f.at("widths"), ok);
+      if (!ok) { say_line("The widths are not numbers: " + f.at("widths")); return 1; }
+      const auto failures = nexa::planning::validateBandWidths(e.band, e.widths, nexa::planning::LayoutOptions{});
+      if (!failures.empty()) { say_line("NEXA's hard checks refuse these widths, so they are not recorded: " + failures.front()); return 2; }
+    }
+    e.decision = decision == "reject" ? "rejected" : "accepted";
+    e.provenance = ll::kOwnerConfirmed; e.group = group; e.source = source; e.recorded_at = nexa::foundation::runStamp();
+    e.note = decision == "correct" ? "corrected by the person" : decision == "reject" ? "the layout as built, rejected by the person" : "the layout as built, accepted by the person";
+    if (ll::appendRecord(record, e)) ++written;
+    say_line("Level " + std::to_string(e.band.level) + " band " + std::to_string(e.band.band) + ": " + e.decision + " (" + std::to_string(e.band.spaces.size()) + " spaces)");
+  }
+  say_line(std::to_string(written) + " example(s) recorded as " + ll::kOwnerConfirmed + " in " + record.string() + " (group " + group + ")");
+  return written > 0 ? 0 : 2;
+}
+
+//   nexa layout example --run R --depth D --areas a,b,c --widths x,y,z --source "where it was measured" [--group G] [--record R]
+int cmdLayoutExample(const std::map<std::string, std::string>& f) {
+  for (const char* k : {"run", "depth", "areas", "widths", "source"}) if (!f.count(k)) { say_line(std::string("Give --") + k + ". A measured example needs its band, its spaces, their widths and where it came from."); return 1; }
+  const bool explicitRecord = f.count("record") != 0;
+  if (!explicitRecord && nexa::application::AskDecider::recordingOff()) { say_line("NEXA_LEARNING_RECORD=off: nothing is recorded. Give --record to write elsewhere."); return 2; }
+  bool ok1 = false, ok2 = false, ok3 = false, ok4 = false;
+  const auto run = numbersOf(f.at("run"), ok1), depth = numbersOf(f.at("depth"), ok2), areas = numbersOf(f.at("areas"), ok3), widths = numbersOf(f.at("widths"), ok4);
+  if (!ok1 || !ok2 || !ok3 || !ok4 || run.size() != 1 || depth.size() != 1) { say_line("--run and --depth are one number each; --areas and --widths are numbers separated by commas."); return 1; }
+  ll::LayoutExample e;
+  nexa::planning::BandCase& c = e.band;
+  c.level = 0; c.band = 0; c.level_name = "measured"; c.spine_along_x = true;
+  c.along_from = -run[0] / 2; c.along_to = run[0] / 2; c.band_lo = 0.6; c.band_hi = 0.6 + depth[0]; c.spine_edge = 0.6;
+  c.interior_x0 = -run[0] / 2; c.interior_y0 = -(0.6 + depth[0]); c.interior_x1 = run[0] / 2; c.interior_y1 = 0.6 + depth[0];
+  for (std::size_t i = 0; i < areas.size(); ++i) c.spaces.push_back({"space" + std::to_string(i + 1) + "#1", "space" + std::to_string(i + 1), "space " + std::to_string(i + 1), areas[i], areas[i] > 0.0});
+  e.widths = widths;
+  std::string why; std::vector<double> y, w;
+  if (!ll::target(c, widths, y, w, why)) { say_line("Not recorded: " + why); return 2; }
+  const auto failures = nexa::planning::validateBandWidths(c, widths, nexa::planning::LayoutOptions{});
+  if (!failures.empty()) { say_line("Not recorded: NEXA's hard checks refuse these widths (" + failures.front() + "); a model must never learn to propose what would be refused."); return 2; }
+  e.decision = "accepted"; e.provenance = ll::kReferenceMeasured; e.source = f.at("source");
+  e.group = f.count("group") ? f.at("group") : "reference-" + f.at("source"); e.recorded_at = nexa::foundation::runStamp(); e.note = "measured from a real plan";
+  const std::filesystem::path record = explicitRecord ? std::filesystem::path(f.at("record")) : ll::defaultRecord(g_exe_dir);
+  if (!ll::appendRecord(record, e)) { say_line("Could not write " + record.string()); return 1; }
+  say_line("Recorded one " + std::string(ll::kReferenceMeasured) + " example (group " + e.group + ") in " + record.string());
+  return 0;
+}
+
+//   nexa learn layout [--record R] [--synthetic S.jsonl --with-synthetic] [--out DIR] [--members N] [--epochs N] [--seed N]
+int cmdLearnLayout(const std::map<std::string, std::string>& f) {
+  const std::filesystem::path record = f.count("record") ? std::filesystem::path(f.at("record")) : ll::defaultRecord(g_exe_dir);
+  const std::filesystem::path out = f.count("out") ? std::filesystem::path(f.at("out")) : ll::defaultModel(g_exe_dir).parent_path();
+  std::vector<std::string> problems;
+  std::vector<ll::LayoutExample> examples = ll::loadRecord(record, &problems);
+  say_line("Reviewed examples: " + std::to_string(examples.size()) + " from " + record.string() + (problems.empty() ? std::string() : "; " + std::to_string(problems.size()) + " line(s) refused"));
+  for (const auto& p : problems) say_line("  refused " + p);
+  ll::TrainOptions o;
+  o.with_synthetic = f.count("with-synthetic") != 0;
+  if (f.count("synthetic")) {
+    std::vector<std::string> sp; const auto syn = ll::loadRecord(f.at("synthetic"), &sp);
+    say_line("Synthetic examples: " + std::to_string(syn.size()) + " from " + f.at("synthetic") + (o.with_synthetic ? " (used to train: they test the mechanism only)" : " (not used: give --with-synthetic)"));
+    examples.insert(examples.end(), syn.begin(), syn.end());
+  }
+  try { if (f.count("members")) o.members = std::stoi(f.at("members")); if (f.count("epochs")) o.epochs = std::stoi(f.at("epochs")); if (f.count("seed")) o.seed = static_cast<std::uint32_t>(std::stoul(f.at("seed"))); }
+  catch (...) { say_line("--members, --epochs and --seed are whole numbers."); return 1; }
+  const auto t = ll::trainLayout(examples, o);
+  std::error_code ec; std::filesystem::create_directories(out, ec);
+  writeFile((out / "layout-manifest.json").string(), t.manifest.dump(1));
+  if (!t.ok) { say_line("Not trained: " + t.why); say_line("Manifest: " + (out / "layout-manifest.json").string()); return 2; }
+  const std::filesystem::path modelFile = out / "layout-model.json";
+  if (!ll::saveModel(t.model, modelFile)) { say_line("Could not write " + modelFile.string()); return 1; }
+  writeFile((out / "layout-report.json").string(), t.report.dump(1));
+  say_line("Counts (provenance -> split -> examples used): " + t.manifest.at("counts").dump());
+  for (const char* k : {"train", "validation", "test_independent", "test_synthetic"}) say_line(std::string("  ") + k + ": " + t.report.at("scores").at(k).dump());
+  say_line("Model " + t.model.id() + ", data " + t.model.dataId() + " -> " + modelFile.string());
+  say_line("Verdict: " + t.verdict);
+  const nexa::foundation::Json learnedRecord{{"model", t.model.id()}, {"data", t.model.dataId()}, {"verdict", t.verdict}, {"out", out.string()}};
+  say_line("RECORD " + learnedRecord.dump());
+  return 0;
+}
+
+//   nexa layout predict <understanding.json> [--model M] [--mode shadow|use] [--manifest F] [--out DIR]
+int cmdLayoutPredict(const std::string& understandingPath, const std::map<std::string, std::string>& f) {
+  const std::filesystem::path modelFile = f.count("model") ? std::filesystem::path(f.at("model")) : ll::defaultModel(g_exe_dir);
+  const std::string mode = f.count("mode") ? f.at("mode") : "shadow";
+  if (mode != "shadow" && mode != "use") { say_line("--mode is shadow or use."); return 1; }
+  ll::LayoutModel model; std::string why;
+  if (!ll::LayoutModel::load(modelFile, model, why)) { say_line("The layout model is refused: " + why); return 1; }
+  std::set<std::string> seen;   // the cases the model was trained or tested on, from its manifest
+  const std::filesystem::path manifestFile = f.count("manifest") ? std::filesystem::path(f.at("manifest")) : modelFile.parent_path() / "layout-manifest.json";
+  std::string manifestText; const bool haveManifest = readFile(manifestFile.string(), manifestText);
+  if (haveManifest) { try { for (const auto& e : nexa::foundation::Json::parse(manifestText).at("examples")) seen.insert(e.value("case_id", std::string())); } catch (...) {} }
+  nexa::application::NexaApplication app(nullptr);
+  nexa::application::UnderstandingResult u;
+  if (!app.load(understandingPath, u)) { say_line("That is not an understanding NEXA can read: " + understandingPath); return 1; }
+  auto proposer = std::make_shared<ll::LearnedLayoutProposer>(model, mode == "use");
+  nexa::application::UnderstandingResult first = u;
+  auto outcome = planWithLayoutProposer(first, proposer);
+  if (!outcome.ok) { say_line("This home cannot be planned: " + outcome.detail); return 1; }
+  const auto admitted = nexa::application::admitConstruction(first.validated, outcome);
+  say_line("Model " + model.id() + " (data " + model.dataId() + "), mode " + mode + "; the home " + (admitted.accepted ? "is admitted" : "is NOT admitted: " + admitted.message()));
+  if (outcome.plan.layout_proposals.empty()) { say_line("This home has no rooms laid out, so nothing was proposed."); return 2; }
+  int fresh = 0, total = 0;
+  for (const auto& r : outcome.plan.layout_proposals) {
+    nexa::planning::BandCase c; std::string w; const bool readable = nexa::planning::BandCase::fromJson(r.at("case"), c, w);
+    const bool isFresh = readable && !seen.count(ll::caseId(c));
+    ++total; if (isFresh) ++fresh;
+    std::string line = "level " + std::to_string(r.value("level", 0)) + " band " + std::to_string(r.value("band", 0)) + (isFresh ? " (a case the model never saw)" : " (a case in its data)") + ": ";
+    line += "inputs " + r.at("inputs").dump() + "; widths " + r.at("widths").dump() + " m, spread " + r.at("spread").dump() + " m; planner " + r.at("baseline_widths").dump() + " m; ";
+    line += r.value("valid", false) ? "passes every hard check" : "REFUSED: " + (r.at("failures").empty() ? std::string("?") : r.at("failures")[0].get<std::string>());
+    line += r.value("used", false) ? "; built" : "; not built";
+    say_line(line);
+  }
+  // saved and read back: the same understanding plans the same, with the same proposals
+  std::filesystem::path out = f.count("out") ? std::filesystem::path(f.at("out")) : std::filesystem::path(understandingPath).parent_path();
+  std::error_code ec; std::filesystem::create_directories(out, ec);
+  const std::string saved = (out / "predict-understanding.json").string();
+  nexa::application::NexaApplication::save(first, saved);
+  nexa::application::UnderstandingResult again;
+  bool same = app.load(saved, again);
+  if (same) { auto o2 = planWithLayoutProposer(again, proposer); same = o2.ok && o2.plan.toJsonWithProposals().dump() == outcome.plan.toJsonWithProposals().dump(); }
+  say_line(std::string("Saved and read back, the same plan and the same proposals: ") + (same ? "yes" : "NO"));
+  say_line(std::to_string(fresh) + " of " + std::to_string(total) + " band(s) are cases the model never saw" + (haveManifest ? "" : " (no manifest found: every case counted as unseen)"));
+  writeFile((out / "predict.json").string(), nexa::foundation::Json{{"understanding", understandingPath}, {"model", model.id()}, {"data", model.dataId()}, {"mode", mode},
+                                                                    {"admitted", admitted.accepted}, {"proposals", outcome.plan.layout_proposals}, {"same_after_reload", same},
+                                                                    {"fresh_cases", fresh}, {"cases", total}}.dump(1));
+  return admitted.accepted && same ? 0 : 3;
+}
+
+// ASK-NOT-GUESS 4b: the ask decider learns its parameters from examples - the owner's rulings (the seed, written to the
+// examples file when it is missing) and the running record of adds with what followed - and the report says how it did
+// on examples it never saw. The parameters are written where the Studio and the CLI load them at start.
+//   nexa learn ask-decider [<examples.json> [<record.jsonl> [<parameters.json>]]]
+int cmdLearnAskDecider(std::string examplesPath, std::string recordPath, std::string outPath) {
+  using namespace nexa::learning;
+  using nexa::application::AskDecider;
+  if (examplesPath.empty()) examplesPath = AskDecider::defaultExamples(g_exe_dir).string();
+  if (recordPath.empty()) recordPath = AskDecider::defaultRecord(g_exe_dir).string();
+  if (outPath.empty()) outPath = AskDecider::defaultParameters(g_exe_dir).string();
+  Examples data;
+  if (!Examples::load(examplesPath, data)) {
+    data = AskDecider::seed();
+    std::error_code ec; std::filesystem::create_directories(std::filesystem::path(examplesPath).parent_path(), ec);
+    say_line(std::string("Examples: none at ") + examplesPath + "; the seed (the owner's rulings) is written there: " + (data.save(examplesPath) ? "yes" : "NO"));
+  }
+  const std::size_t seedCount = data.items.size();
+  const auto recorded = Examples::loadLines(recordPath);
+  for (const auto& e : recorded) if (e.x.size() == data.input_names.size() && e.y.size() == data.output_names.size()) data.items.push_back(e);
+  say_line("Examples: " + std::to_string(seedCount) + " from " + examplesPath + ", " + std::to_string(recorded.size()) + " from the record " + recordPath);
+  TrainingConfig cfg; cfg.hidden = {8}; cfg.epochs = 800; cfg.rate = 0.03; cfg.holdout = data.items.size() >= 10 ? 0.2 : 0.0; cfg.output = Output::Classes;
+  TrainingReport report; Network n = train(data, cfg, report);
+  say_line("Training: " + report.line());
+  // the model must at least give the owner's rulings back; a model that does not is not written
+  std::size_t agree = 0; for (std::size_t i = 0; i < seedCount; ++i) if (right(n, data.items[i])) ++agree;
+  say_line("The owner's rulings: " + std::to_string(agree) + " of " + std::to_string(seedCount) + " given back by the learned parameters");
+  if (agree < seedCount) {
+    TrainingConfig full = cfg; full.holdout = 0.0; full.epochs = 1500;
+    n = train(data, full, report); agree = 0; for (std::size_t i = 0; i < seedCount; ++i) if (right(n, data.items[i])) ++agree;
+    say_line("Trained again on every example: " + report.line() + "; the rulings given back: " + std::to_string(agree) + " of " + std::to_string(seedCount));
+    if (agree < seedCount) { say_line("The parameters are NOT written: they would contradict the owner's rulings."); return 2; }
+  }
+  std::error_code ec; std::filesystem::create_directories(std::filesystem::path(outPath).parent_path(), ec);
+  say_line("Parameters: " + outPath + " (" + std::to_string(n.parameters()) + " parameters, " + (n.save(outPath) ? "written" : "NOT written") + ")");
+  const Json learned{{"examples", data.items.size()}, {"seed", seedCount}, {"recorded", recorded.size()}, {"report", report.toJson()}, {"parameters", outPath}, {"rulings_given_back", agree}};
+  say_line("RECORD " + learned.dump());
   return 0;
 }
 
@@ -957,6 +1256,12 @@ int usage() {
   say_line("nexa build   <graph.json> <world.json>");
   say_line("nexa amend   <graph.json> \"<sentence>\" <graph-out.json> [world.json]   (a sentence changes what is KNOWN, with you as its source; then planned again)");
   say_line("nexa converse <graph.json> <out-dir> \"<sentence>\"...   (N8: one standing home, every sentence applied as a difference; take that back / put that back)");
+  say_line("nexa learn ask-decider [<examples.json> [<record.jsonl> [<parameters.json>]]]   (ask or act, learned from the owner's rulings and the record of adds)");
+  say_line("nexa layout synth <out.jsonl> [scenarios] [seed]                       (the planner's own answers, labelled synthetic: mechanism tests only)");
+  say_line("nexa layout capture <understanding.json> accept|reject|correct [--level L --band B --widths a,b,c] [--source S] [--record R]   (a reviewed layout)");
+  say_line("nexa layout example --run R --depth D --areas a,b,c --widths x,y,z --source S [--record R]   (a measured layout from a real plan)");
+  say_line("nexa learn layout [--record R] [--synthetic S --with-synthetic] [--out DIR]   (train the layout model; split by group; verdict against the planner)");
+  say_line("nexa layout predict <understanding.json> [--model M] [--mode shadow|use] [--out DIR]   (the model proposes, the hard checks decide)");
   say_line("nexa cache-stats [<cache-dir>]   (N10: what the answer cache holds and its cap)");
   say_line("nexa cache-from-transcripts <transcripts-dir> <cache-dir> [identity [source]]   (N10: a run's recorded answers become an answer cache; a remembered run never loads the model)");
   say_line("nexa timeline <graph.json> [t_s]...   (N9: the build story - stages, spans, pieces; what stands at each time asked; exit 1 when there is no story over time)");
@@ -1001,6 +1306,16 @@ int run(int argc, char** argv) {
   if (cmd == "understand" && argc >= 3) return cmdUnderstand(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "build" && argc >= 4) return cmdBuild(argv[2], argv[3]);
   if (cmd == "amend" && argc >= 5) return cmdAmend(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
+  if (cmd == "learn" && argc >= 3 && std::string(argv[2]) == "layout") { std::vector<std::string> pos; const auto f = layoutFlags(argc, argv, 3, pos); return cmdLearnLayout(f); }
+  if (cmd == "layout" && argc >= 3) {
+    const std::string sub = argv[2]; std::vector<std::string> pos; const auto f = layoutFlags(argc, argv, 3, pos);
+    if (sub == "synth" && !pos.empty()) { try { return cmdLayoutSynth(pos[0], pos.size() > 1 ? std::stoi(pos[1]) : 600, pos.size() > 2 ? std::stoull(pos[2]) : 2026); } catch (...) { return usage(); } }
+    if (sub == "capture" && pos.size() >= 2) return cmdLayoutCapture(pos[0], pos[1], f);
+    if (sub == "example") return cmdLayoutExample(f);
+    if (sub == "predict" && !pos.empty()) return cmdLayoutPredict(pos[0], f);
+    return usage();
+  }
+  if (cmd == "learn" && argc >= 3 && std::string(argv[2]) == "ask-decider") return cmdLearnAskDecider(argc >= 4 ? argv[3] : "", argc >= 5 ? argv[4] : "", argc >= 6 ? argv[5] : "");
   if (cmd == "cache-stats") return cmdCacheStats(argc >= 3 ? argv[2] : "");
   if (cmd == "cache-from-transcripts" && argc >= 4) return cmdCacheFromTranscripts(argv[2], argv[3], argc >= 5 ? argv[4] : "", argc >= 6 ? argv[5] : "");
   if (cmd == "timeline" && argc >= 3) { std::vector<std::string> ts; for (int i = 3; i < argc; ++i) ts.push_back(argv[i]); return cmdTimeline(argv[2], ts); }

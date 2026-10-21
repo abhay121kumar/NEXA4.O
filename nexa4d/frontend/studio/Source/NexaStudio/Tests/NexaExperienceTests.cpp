@@ -17,6 +17,7 @@
 #include "NexaCameraPawn.h"
 #include "NexaEntityActor.h"
 #include "NexaProjectionSubsystem.h"
+#include "nexa/application/layout_learning.hpp"
 #include "nexa/world/geometry_query.hpp"
 #include "nexa/world/origin.hpp"
 
@@ -630,11 +631,15 @@ bool FNexaUnreadChangeGoesToTheModel::RunTest(const FString&)
 	SettleProjection(P);
 	TestEqual(TEXT("nothing moved"), P->ContentHash(), H0);
 	TestTrue(TEXT("\"why?\" is answered from that refusal, in its words"), P->Say(TEXT("why?"), Reply) && Reply.StartsWith(TEXT("Because: ")) && Reply.Contains(TEXT("local model")));
-	TestFalse(TEXT("taking a part away is still refused by the rules themselves"), P->Say(TEXT("remove the roof"), Reply));
-	TestTrue(TEXT("in their own words"), Reply.Contains(TEXT("cannot take a part away")));
-	TestTrue(TEXT("and \"why you can not remove the roof?\" repeats that reason instead of describing the roof"), P->Say(TEXT("why you can not remove the roof?"), Reply) && Reply.Contains(TEXT("cannot take a part away")));
+	// owner's run 2026-10-19 18:51: taking a part away is done now, and "take back" gives it back
+	TestTrue(TEXT("taking a part away is done by the rules themselves"), P->Say(TEXT("remove the roof"), Reply));
+	AddInfo(Reply);
+	TestTrue(TEXT("and said in plain words"), Reply.Contains(TEXT("Took away the Roof")));
 	SettleProjection(P);
-	TestEqual(TEXT("and nothing moved"), P->ContentHash(), H0);
+	TestNotEqual(TEXT("the roof is gone from the world"), P->ContentHash(), H0);
+	TestTrue(TEXT("\"take back\" gives it back"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("and the home is as it was"), P->ContentHash(), H0);
 	return true;
 }
 
@@ -772,8 +777,200 @@ bool FNexaYesTakesTheOffer::RunTest(const FString&)
 	TestTrue(TEXT("yes again adds the chimney"), P->Say(TEXT("ok"), Reply) && Reply.Contains(TEXT("Taking that as")) && Reply.Contains(TEXT("Added a chimney")));
 	SettleProjection(P);
 	TestEqual(TEXT("one piece more stands"), P->EntityCount(), Before + 1);
-	TestTrue(TEXT("add window 2 is two windows, not a part called window 2"), P->Say(TEXT("add window 2"), Reply) && Reply.Contains(TEXT("2 windows")) && !Reply.Contains(TEXT("window 2 ")));
+	TestTrue(TEXT("add window 2 is two windows and is asked where, not a part called window 2"), !P->Say(TEXT("add window 2"), Reply) && Reply.Contains(TEXT("Which floor, and which side?")) && !Reply.Contains(TEXT("window 2 ")));
 	AddInfo(Reply);
+	return true;
+}
+
+// ASK-NOT-GUESS (2026-10-19): the owner's run of 15:35 - "add windows 2" went into a wall of NEXA's choosing; "add 2
+// window at 1st floors" went to the part named Floors. Now NEXA asks which floor and which side, names what it found,
+// offers an example; the next words answer it ("first floor, back"), or "yes" takes the example, or a sentence of its
+// own drops the question; a floor said by its order in digits is that floor and NEXA says how it counted.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaAsksBeforeItPlaces, "NexaStudio.Experience.P10_25_NexaAsksWhichFloorAndWhichSideBeforeItPlacesAWindow", NexaXFlags)
+bool FNexaAsksBeforeItPlaces::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const int32 Before = P->EntityCount(); const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("add windows 2 is asked which floor and which side, and nothing is added"),
+		!P->Say(TEXT("add windows 2"), Reply) && Reply.Contains(TEXT("Which floor, and which side?")) && Reply.Contains(TEXT("Ground Floor and First Floor")) && P->HasPendingQuestion() && P->ContentHash() == H0);
+	AddInfo(Reply);
+	TestTrue(TEXT("first floor, back answers it and the two windows go there"), P->Say(TEXT("first floor, back"), Reply) && Reply.Contains(TEXT("They go on the First Floor, at the back.")) && !P->HasPendingQuestion());
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("pieces were added for them"), P->EntityCount() > Before);
+	TestTrue(TEXT("2nd floor is the First Floor counted from the ground, said so, and the side is asked"),
+		!P->Say(TEXT("add 2 window at 2nd floor"), Reply) && Reply.Contains(TEXT("The 2nd floor counted from the ground is the First Floor.")) && Reply.Contains(TEXT("Which side of the First Floor")) && P->HasPendingQuestion());
+	AddInfo(Reply);
+	TestTrue(TEXT("yes takes the example"), P->Say(TEXT("yes"), Reply) && Reply.Contains(TEXT("Taking that as")) && Reply.Contains(TEXT("They go on the First Floor, at the back.")));
+	SettleProjection(P);
+	TestTrue(TEXT("1st floors is the First Floor and the side is asked"), !P->Say(TEXT("add 2 window at 1st floors"), Reply) && Reply.Contains(TEXT("Which side of the First Floor")));
+	TestTrue(TEXT("a sentence of its own drops the question and is read as said"), P->Say(TEXT("Make the first floor 50 cm taller."), Reply) && Reply.Contains(TEXT("3.5 m")) && !P->HasPendingQuestion());
+	SettleProjection(P);
+	TestTrue(TEXT("four windows in the walls are one on each side, not asked (N7)"), P->Say(TEXT("add four windows in the walls"), Reply) && Reply.Contains(TEXT("Added 4 windows")) && !P->HasPendingQuestion());
+	SettleProjection(P);
+	TestTrue(TEXT("one more door with no place is asked (asking for THE door claims the one NEXA assumed, N7)"), !P->Say(TEXT("add another door"), Reply) && Reply.Contains(TEXT("Which floor, and which side?")));
+	TestTrue(TEXT("the front alone is asked the floor next, one question at a time"), !P->Say(TEXT("the front"), Reply) && Reply.Contains(TEXT("Which floor")) && P->HasPendingQuestion());
+	AddInfo(Reply);
+	TestTrue(TEXT("ground floor completes it"), P->Say(TEXT("ground floor"), Reply) && Reply.Contains(TEXT("It goes on the Ground Floor, at the front.")));
+	AddInfo(Reply);
+	return true;
+}
+
+// The owner's run of 2026-10-19 18:51 as it must now go (plan docs/roadmap/OWNER-RUN-2026-10-19-1851-GAPS-PLAN.md):
+// the side said is said back, a window is taken away from where it stands, the roof goes and comes back, the
+// instruction inside a long sentence is found, "take back" takes back, and teaching "take back" is answered.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaOwnerRun1851, "NexaStudio.Experience.P10_26_TheOwnersRunOf1851TakingAwayTakingBackAndTheWordsInside", NexaXFlags)
+bool FNexaOwnerRun1851::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("add door in back: the back is said back and only the floor is asked"),
+		!P->Say(TEXT("add door in back"), Reply) && Reply.Contains(TEXT("You asked to add a door at the back, but not on which floor.")) && Reply.Contains(TEXT("Ground Floor or First Floor")) && P->HasPendingQuestion());
+	AddInfo(Reply);
+	TestTrue(TEXT("a sentence of its own drops it and puts the door where it says"), P->Say(TEXT("add a door on the first floor at the front"), Reply) && Reply.Contains(TEXT("It goes on the First Floor, at the front.")));
+	SettleProjection(P);
+	const int32 BeforeWindow = P->EntityCount();
+	TestTrue(TEXT("one window is taken away from the ground floor front"), P->Say(TEXT("remove 1 window in front of house ground floor"), Reply) && Reply.Contains(TEXT("Took away a window on the Ground Floor at the front")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("and the world has fewer pieces"), P->EntityCount() < BeforeWindow);
+	TestTrue(TEXT("remove rood is offered the Roof"), !P->Say(TEXT("remove rood"), Reply) && Reply.Contains(TEXT("Did you mean the Roof?")));
+	const uint64 HWithRoof = P->ContentHash();
+	TestTrue(TEXT("the instruction inside the long sentence is found and done"),
+		P->Say(TEXT("no i wanted do it, remove the roof i want to see how it look , after then i will take back"), Reply) && Reply.StartsWith(TEXT("Read as \"remove the roof\".")) && Reply.Contains(TEXT("Took away the Roof")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestNotEqual(TEXT("the roof is gone from the world"), P->ContentHash(), HWithRoof);
+	TestTrue(TEXT("teaching take back is answered, and nothing is taken back by it"),
+		P->Say(TEXT("take back means what ever previous recent pompt i have given you need to undo"), Reply) && Reply.Contains(TEXT("already reads \"take back\"")));
+	SettleProjection(P);
+	TestNotEqual(TEXT("the roof is still gone"), P->ContentHash(), HWithRoof);
+	TestTrue(TEXT("take back gives the roof back"), P->Say(TEXT("take back"), Reply));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestEqual(TEXT("the home is as it was with its roof"), P->ContentHash(), HWithRoof);
+	TestTrue(TEXT("remove the window asks which, and nothing moves"), !P->Say(TEXT("remove the window"), Reply) && Reply.Contains(TEXT("Which floor, and which side?")) && P->HasPendingQuestion() && P->ContentHash() == HWithRoof);
+	TestTrue(TEXT("first floor, back answers it"), P->Say(TEXT("first floor, back"), Reply) && Reply.Contains(TEXT("Took away a window on the First Floor at the back")));
+	SettleProjection(P);
+	TestTrue(TEXT("a floor is not taken away, said plainly"), !P->Say(TEXT("remove the first floor"), Reply) && Reply.Contains(TEXT("cannot take a whole floor away")));
+	TestNotEqual(TEXT("the run changed the home"), P->ContentHash(), H0);
+	// the owner's rerun of 21:47: a room's floor question is held, and "ground flor" answers it - never the local model
+	TestTrue(TEXT("add bathroom asks the floor and waits"), !P->Say(TEXT("add bathroom"), Reply) && Reply.Contains(TEXT("Which floor should it be on")) && P->HasPendingQuestion());
+	TestTrue(TEXT("ground flor answers it"), P->Say(TEXT("ground flor"), Reply) && Reply.Contains(TEXT("Added a bathroom")) && !P->HasPendingQuestion());
+	AddInfo(Reply);
+	return true;
+}
+
+// The pre-N11 learning checkpoint L1 through the Studio (plan docs/roadmap/PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md,
+// step 6): rooms added by talking are laid out; a layout model (trained here on the planner's own answers - a mechanism
+// test, never evidence) proposes each band's widths with their spread; the hard checks decide; in "use" an accepted
+// proposal is built, in "shadow" only recorded; saved and read back, the same proposals; the model never moves anything
+// in shadow.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaLayoutModelPath, "NexaStudio.Experience.P10_27_ALayoutModelProposesTheHardChecksDecide", NexaXFlags)
+bool FNexaLayoutModelPath::RunTest(const FString&)
+{
+	namespace ll = nexa::application::layout_learning;
+	// a small model from the planner's own answers, labelled so (a mechanism test, never evidence)
+	ll::TrainOptions O; O.members = 3; O.epochs = 40; O.with_synthetic = true;
+	const ll::TrainOutcome T = ll::trainLayout(ll::synthesise(300, 4242), O);
+	if (!TestTrue(TEXT("a model trains from the planner's own answers, and its verdict says the evidence is pending"), T.ok && T.verdict == "mechanism implemented; independent learning evidence pending")) return false;
+	const std::string ModelId = T.model.id();
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	// the same home and the same two sentences in every world below, each world fresh, so their builds count alike
+	auto Rooms = [&](UNexaProjectionSubsystem* P)
+	{
+		FString Reply;
+		TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+		SettleProjection(P);
+		TestTrue(TEXT("a kitchen is added on the ground floor"), P->Say(TEXT("add a kitchen on the ground floor"), Reply));
+		SettleProjection(P);
+		TestTrue(TEXT("two bedrooms are added on the first floor"), P->Say(TEXT("add 2 bedrooms on the first floor"), Reply));
+		SettleProjection(P);
+	};
+	uint64 HShadow = 0;
+	// ---- shadow: proposed, checked, recorded with inputs, widths, spread and model; the planner's own layout is built
+	{
+		FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+		if (!TestNotNull(TEXT("projection"), P)) return false;
+		P->AllowLocalModel(false);
+		P->GetComposition().UseLayoutProposerForTests(std::make_shared<ll::LearnedLayoutProposer>(T.model, false));
+		Rooms(P);
+		HShadow = P->ContentHash();
+		const nexa::foundation::Json Shadow = nexa::foundation::Json::parse(TCHAR_TO_UTF8(*P->LayoutProposalsJson()));
+		AddInfo(UTF8_TO_TCHAR(Shadow.dump().c_str()));
+		bool bShadowOk = Shadow.is_array() && !Shadow.empty();
+		for (const auto& R : Shadow) bShadowOk = bShadowOk && R.value("mode", std::string()) == "shadow" && R.value("offered", false) && !R.value("used", true)
+			&& R.value("model_id", std::string()) == ModelId && R.at("inputs").size() == 21 && R.at("spread").size() == R.at("widths").size();
+		TestTrue(TEXT("in shadow every band has a proposal with its inputs, widths, spread and model, and none is built"), bShadowOk);
+	}
+	// ---- use: every valid proposal is built, every refused one is not; saved and read back, the same proposals
+	{
+		FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+		if (!TestNotNull(TEXT("projection"), P)) return false;
+		P->AllowLocalModel(false);
+		P->GetComposition().UseLayoutProposerForTests(std::make_shared<ll::LearnedLayoutProposer>(T.model, true));
+		Rooms(P);
+		const nexa::foundation::Json Use = nexa::foundation::Json::parse(TCHAR_TO_UTF8(*P->LayoutProposalsJson()));
+		AddInfo(UTF8_TO_TCHAR(Use.dump().c_str()));
+		bool bUseOk = Use.is_array() && !Use.empty();
+		for (const auto& R : Use) bUseOk = bUseOk && R.value("mode", std::string()) == "use" && (R.value("valid", false) == R.value("used", false));
+		TestTrue(TEXT("in use every valid proposal is built and every refused one is not"), bUseOk);
+		FString Reply;
+		const FString Saved = FPaths::ProjectSavedDir() / TEXT("understandings") / TEXT("p10-27-layout.json");
+		TestTrue(TEXT("the home with its rooms is saved"), P->SaveUnderstanding(Saved));
+		const FString Before = P->LayoutProposalsJson();
+		TestTrue(TEXT("and read back"), P->LoadUnderstanding(Saved, Reply));
+		SettleProjection(P);
+		TestEqual(TEXT("read back, the same proposals"), P->LayoutProposalsJson(), Before);
+	}
+	// ---- no model: the planner lays out alone, nothing is proposed, and the world is the one shadow built
+	{
+		FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+		if (!TestNotNull(TEXT("projection"), P)) return false;
+		P->AllowLocalModel(false);
+		P->GetComposition().UseLayoutProposerForTests(nullptr);
+		Rooms(P);
+		TestEqual(TEXT("shadow built exactly what the planner builds alone"), P->ContentHash(), HShadow);
+		TestEqual(TEXT("and with no model nothing is proposed"), P->LayoutProposalsJson(), FString(TEXT("[]")));
+	}
+	return true;
+}
+
+// The owner's run of 2026-10-20 07:17 ("create two floors house"), its answer frozen as it came from the model: one
+// part "Floors" for the two floors, Windows and Doors mounted in the Walls. It must build as two storeys with nothing
+// asked, and answer the owner's own question about the floors (derivations.hpp rules 0e and 1b).
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaTwoFloorsFromOneFloorsPart, "NexaStudio.Experience.P10_28_TwoFloorsAskedForAreBuiltFromTheModelsOneFloorsPart", NexaXFlags)
+bool FNexaTwoFloorsFromOneFloorsPart::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261020-two-floors/understanding.json");
+	TestTrue(TEXT("the owner's answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	AddInfo(Reply);
+	TestTrue(TEXT("the home is built, not a sketch with questions"), P->EntityCount() > 50 && P->OpenQuestions().Num() == 0 && P->RefusalText().IsEmpty());
+	TestTrue(TEXT("asked how many floors, NEXA says two by name"), P->Say(TEXT("how many floors are there?"), Reply) && Reply.Contains(TEXT("2 floors")) && Reply.Contains(TEXT("Ground Floor")) && Reply.Contains(TEXT("First Floor")));
+	AddInfo(Reply);
+	TestTrue(TEXT("the owner's own question is answered with the floors there are"), P->Say(TEXT("i said two floors but you make 1 floor onyl why?"), Reply) && Reply.Contains(TEXT("2 floors")));
+	AddInfo(Reply);
+	const uint64 H0 = P->ContentHash();
+	TestTrue(TEXT("a window on the first floor at the back is placed"), P->Say(TEXT("add 2 windows on the first floor at the back"), Reply) && Reply.Contains(TEXT("They go on the First Floor, at the back.")));
+	SettleProjection(P);
+	TestNotEqual(TEXT("and built"), P->ContentHash(), H0);
 	return true;
 }
 

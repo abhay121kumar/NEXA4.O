@@ -10,6 +10,7 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-conversation.ps1 [-Out <dir>]
 param([string]$Out = '')
 $ErrorActionPreference = 'Continue'
+$env:NEXA_LEARNING_RECORD = 'off'   # a script's adds never feed the ask decider's record (a person's do)
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
 $Nexa = Join-Path $N4 'builds\windows-x64\release\bin\nexa.exe'
 $Fixtures = Join-Path $N4 'qa\tests\fixtures\baseline-v4-20261001'

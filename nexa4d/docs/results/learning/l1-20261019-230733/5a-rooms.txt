@@ -1,0 +1,8 @@
+TURN 0 applied | hash 8197885216820620819 | 128 pieces | Built 128 pieces.
+TURN 1 applied | hash 18266856847679825399 | 134 pieces | Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else.
+TURN 2 applied | hash 13365591921387814988 | 140 pieces | Added a living room on the Ground Floor. This added the living room on the Ground Floor (6 pieces). Nothing else.
+TURN 3 applied | hash 4935959411035747250 | 147 pieces | Added a bathroom on the Ground Floor. This changed the kitchen on the Ground Floor (5 pieces), and added the kitchen on the Ground Floor (1 piece) and the bathroom on the Ground Floor (6 pieces). Nothing else.
+TURN 4 applied | hash 4935959411035747250 | 147 pieces | The kitchen is now 4 m long, as you said. Nothing that is built changed.
+TURN 5 applied | hash 7110940594301939255 | 147 pieces | The kitchen is now 3 m wide, as you said. This changed the kitchen on the Ground Floor (5 pieces), the living room on the Ground Floor (5 pieces) and the bathroom on the Ground Floor (2 pieces), added the living room on the Ground Floor (1 piece), and removed the kitchen on the Ground Floor (1 piece). Nothing else.
+TURN 6 applied | hash 2555226693104152378 | 166 pieces | Added 3 bedrooms on the First Floor. This added the bedrooms 1 on the First Floor (19 pieces). Nothing else.
+TURN 7 applied | hash 2475017909274043214 | 173 pieces | Added a bathroom on the First Floor. This changed the bedrooms 1 on the First Floor (5 pieces), and added the bedrooms 1 on the First Floor (1 piece) and the bathroom on the First Floor on the First Floor (6 pieces). Nothing else.

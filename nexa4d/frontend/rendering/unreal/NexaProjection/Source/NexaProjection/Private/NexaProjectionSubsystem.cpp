@@ -120,8 +120,21 @@ void UNexaProjectionSubsystem::CancelUnderstanding(const FString& Reason)
 	CancelToken->cancel(TCHAR_TO_UTF8(*Reason));
 }
 
+// ASK-NOT-GUESS 4b: one line to the running record the decider learns from (`nexa learn ask-decider` reads it)
+void UNexaProjectionSubsystem::RecordAdd(FAddSeen& Seen, nexa::application::Decision Outcome, const TCHAR* Followed)
+{
+	if (Seen.bSettled) return;
+	Seen.bSettled = true;
+	if (GIsAutomationTesting || nexa::application::AskDecider::recordingOff()) return;   // a test's adds are not a person's
+	if (LearningRecordPath.IsEmpty()) LearningRecordPath = UTF8_TO_TCHAR(nexa::application::AskDecider::defaultRecord(std::filesystem::path(TCHAR_TO_UTF8(*FPaths::ProjectDir()))).string().c_str());
+	const bool bWritten = nexa::learning::Examples::appendLine(std::string(TCHAR_TO_UTF8(*LearningRecordPath)),
+		nexa::application::AskDecider::exampleOf(Seen.Reading, Outcome, "studio " + nexa::foundation::runStamp(), std::string(TCHAR_TO_UTF8(*Seen.Sentence)) + " -> " + std::string(TCHAR_TO_UTF8(Followed))));
+	NEXA_UE_LOG(Display, TEXT("NexaLearn: \"%s\" %s -> example of %s%s"), *Seen.Sentence, Followed, UTF8_TO_TCHAR(nexa::application::name(Outcome)), bWritten ? TEXT("") : TEXT(" (NOT written)"));
+}
+
 void UNexaProjectionSubsystem::Deinitialize()
 {
+	for (FAddSeen& Seen : AddsSeen) if (!Seen.bSettled && Seen.Decided == nexa::application::Decision::Act) RecordAdd(Seen, nexa::application::Decision::Act, TEXT("stood to the end"));
 	// Order matters, and this order is the fix for what the 2026-09-20 log shows. Raise the stop flag FIRST: the
 	// worker reads it at every pass boundary and before every model call, so from this instant no new question is
 	// asked. Only then stop the runtime, which makes a call already in flight fail fast instead of running on for
@@ -729,6 +742,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 			return false;
 		}
 		const FString Taken = LastSuggestion;
+		PendingQuestion = {};   // the example answers the question whole; it is read as a sentence, not folded into one
 		const double T0 = FPlatformTime::Seconds();
 		const bool bDone = SayImpl(Taken, OutReply);
 		OutReply = TEXT("Taking that as \"") + Taken + TEXT("\". ") + OutReply;
@@ -739,7 +753,37 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 	}
 	// N10: the acknowledgement, measured - from the sentence arriving to the reply standing (the programme's 200 ms)
 	const double T0 = FPlatformTime::Seconds();
-	const bool bOk = SayImpl(Words, OutReply);
+	// 2026-10-19 (owner's run 18:51): a phrase being taught, a phrase taught before, or the instruction inside a longer
+	// sentence - decided before anything is read, by the one function the CLI also calls. A teaching is recognised before
+	// "take back", so "take back means ... undo" teaches and takes nothing back.
+	FString ToRead = Words, ReadNote;
+	if (Understanding.IsValid() && Understanding->ok && !IsUnderstanding() && !Revisions.empty() && !Asked.StartsWith(TEXT("{")))
+	{
+		const bool bPerson = !GIsAutomationTesting && !nexa::application::AskDecider::recordingOff();
+		if (!bTaughtLoaded)
+		{
+			bTaughtLoaded = true;
+			TaughtFilePath = UTF8_TO_TCHAR(nexa::application::TaughtWords::defaultFile(std::filesystem::path(TCHAR_TO_UTF8(*FPaths::ProjectDir()))).string().c_str());
+			if (bPerson) Taught.load(std::filesystem::path(TCHAR_TO_UTF8(*TaughtFilePath)));
+		}
+		const nexa::application::SentenceToRead R = nexa::application::sentenceToRead(Understanding->validated.graph, std::string(TCHAR_TO_UTF8(*Asked)), Taught, &LastBuiltSizes);
+		if (R.teaching.is_teaching)
+		{
+			if (R.teaching.learned && bPerson) Taught.save(std::filesystem::path(TCHAR_TO_UTF8(*TaughtFilePath)));
+			OutReply = UTF8_TO_TCHAR(R.teaching.reply.c_str());
+			NEXA_UE_LOG(Display, TEXT("NexaTaught: \"%s\" -> \"%s\" (%s)"), UTF8_TO_TCHAR(R.teaching.phrase.c_str()), UTF8_TO_TCHAR(R.teaching.meaning.c_str()), R.teaching.learned ? TEXT("kept") : TEXT("not kept"));
+			History.record(TCHAR_TO_UTF8(*Asked), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+			LastRefusalReply = R.teaching.learned ? FString() : OutReply;
+			return R.teaching.learned || R.teaching.reply.rfind("NEXA already", 0) == 0;
+		}
+		if (R.sentence != std::string(TCHAR_TO_UTF8(*Asked)))
+		{
+			ToRead = UTF8_TO_TCHAR(R.sentence.c_str()); ReadNote = UTF8_TO_TCHAR(R.note.c_str());
+			NEXA_UE_LOG(Display, TEXT("NexaRead: \"%s\" read as \"%s\""), *Asked, *ToRead);
+		}
+	}
+	const bool bOk = SayImpl(ToRead, OutReply);
+	if (!ReadNote.IsEmpty()) OutReply = ReadNote + TEXT(" ") + OutReply;
 	LastRefusalReply = bOk ? FString() : OutReply;
 	LastAckMs = (FPlatformTime::Seconds() - T0) * 1000.0;
 	NEXA_UE_LOG(Display, TEXT("NexaAck: %.1f ms from \"%s\" to the reply%s"), LastAckMs, *Words.Left(60), bOk ? TEXT("") : TEXT(" (a refusal)"));
@@ -825,6 +869,24 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			if (const std::string Asked = nexa::intent::hypotheticalChange(std::string(TCHAR_TO_UTF8(*Trimmed))); !Asked.empty())
 				return AnswerWhatWouldChange(UTF8_TO_TCHAR(Asked.c_str()), OutReply);
 		}
+		// ASK-NOT-GUESS: NEXA asked which floor and which side; the person's next words are read as that answer first
+		// ("first floor, back" -> "add 2 windows on the First Floor at the back"); words that answer nothing of it are a
+		// sentence of their own and the question is dropped - one question at a time, never a stale one
+		if (PendingQuestion.open())
+		{
+			std::string Found;
+			const std::string Completed = nexa::application::answerAsk(PendingQuestion, std::string(TCHAR_TO_UTF8(*Trimmed)), &Found);
+			const FString Asked = UTF8_TO_TCHAR(PendingQuestion.sentence.c_str());
+			PendingQuestion = {};
+			// answered: the ask was right; dropped for another sentence: nothing is known of what the person wanted, no example
+			for (FAddSeen& Seen : AddsSeen) if (Seen.Sentence == Asked) { if (Completed.empty()) Seen.bSettled = true; else RecordAdd(Seen, nexa::application::Decision::Ask, TEXT("answered")); }
+			if (!Completed.empty())
+			{
+				NEXA_UE_LOG(Display, TEXT("NexaAskAnswered: \"%s\" read as \"%s\" (%s) for \"%s\""), *Trimmed, UTF8_TO_TCHAR(Completed.c_str()), UTF8_TO_TCHAR(Found.c_str()), *Asked);
+				Trimmed = UTF8_TO_TCHAR(Completed.c_str());
+			}
+			else NEXA_UE_LOG(Display, TEXT("NexaAskDropped: \"%s\" answers nothing of \"%s\"; read as a sentence of its own"), *Trimmed, *Asked);
+		}
 		nexa::knowledge::PhysicalGraph Trial = Understanding->validated.graph;
 		// the sizes on screen now are what a relative change starts from when the understanding holds none (2026-10-02)
 		const nexa::application::Amendment A = nexa::application::amendUnderstanding(Trial, std::string(TCHAR_TO_UTF8(*Trimmed)), &LastBuiltSizes);
@@ -850,8 +912,23 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			// When that is not possible (nothing stands yet, a sketch is on screen, or the new plan is refused), the
 			// amended thing is drawn as a preview and judged as a final build, as in N7: a refused final keeps the preview
 			// on screen and says why, and what the person had selected is found again by name.
+			if (A.has_reading)
+			{
+				NEXA_UE_LOG(Display, TEXT("NexaDecide: %s for \"%s\" - %s"), UTF8_TO_TCHAR(nexa::application::name(A.decision.decision)), *Trimmed, UTF8_TO_TCHAR(A.decision.why.c_str()));
+				AddsSeen.Add({Trimmed, A.reading, A.decision.decision, false});
+			}
 			const int32 RevisionBeforeFinal = BuildRevision;
 			const bool bByDiff = ChangeByDiff(Trimmed);
+			// a part taken away that the home cannot be built without: the understanding goes back as it was and the
+			// reason is said (2026-10-19), never a sketch with questions about a part the person just took away
+			if (!bByDiff && (A.measure == "removed" || A.measure == "taken") && !LastChangeRefusal.IsEmpty())
+			{
+				Understanding->validated = Before;
+				if (!Understanding->narrative.empty()) Understanding->narrative.pop_back();
+				OutReply = TEXT("NEXA cannot take that away: ") + LastChangeRefusal + TEXT(" Nothing has changed.");
+				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
+				return false;
+			}
 			if (!bByDiff)
 			{
 				KeepSelectionThroughRebuild();
@@ -889,6 +966,13 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 		{
 			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());   // "make the Roof flat" for "make the roop flat"; the panel offers it as a button
 			OutReply = UTF8_TO_TCHAR(A.problem.c_str());
+			if (A.has_reading) NEXA_UE_LOG(Display, TEXT("NexaDecide: %s for \"%s\" - %s"), UTF8_TO_TCHAR(nexa::application::name(A.decision.decision)), *Trimmed, UTF8_TO_TCHAR(A.decision.why.c_str()));
+			if (A.ask.open())
+			{
+				PendingQuestion = A.ask;
+				if (A.has_reading) AddsSeen.Add({Trimmed, A.reading, A.decision.decision, false});
+				NEXA_UE_LOG(Display, TEXT("NexaAsk: \"%s\" needs %s; offered \"%s\""), *Trimmed, UTF8_TO_TCHAR(A.ask.what().c_str()), UTF8_TO_TCHAR(A.ask.example.c_str()));
+			}
 			History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 			return false;
 		}
@@ -1105,6 +1189,7 @@ bool UNexaProjectionSubsystem::UndoInstruction(FString& OutReply)
 			AdoptCurrentRevision(); History.markUndone();
 			OutReply = UTF8_TO_TCHAR(nexa::application::takenBackWords(Moved.sentence).c_str());
 			NEXA_UE_LOG(Display, TEXT("NexaTakeBack: \"%s\" taken back - %d transactions undone as one; revision %d of %d"), UTF8_TO_TCHAR(Moved.sentence.c_str()), (int32)Moved.transactions, (int32)Revisions.cursor() + 1, (int32)Revisions.size());
+			for (FAddSeen& Seen : AddsSeen) if (Seen.Sentence == UTF8_TO_TCHAR(Moved.sentence.c_str())) RecordAdd(Seen, nexa::application::Decision::Ask, TEXT("taken back"));
 			NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision %d of %d, after taking back"), (unsigned long long)ContentHash(), EntityCount(), (int32)Revisions.cursor() + 1, (int32)Revisions.size());
 			return true;
 		}
@@ -1309,6 +1394,7 @@ FString UNexaProjectionSubsystem::ModelUnavailableReason() const
 
 bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString& OutReply)
 {
+	{ const auto St = Compose().CacheStats(); CacheMissesAtStart = St.misses; CacheHitsAtStart = St.l1_hits + St.l2_hits; }
 	if (UnderstandingFuture.IsValid()) { OutReply = TEXT("Still working out the last thing you asked for. Give it a moment."); return false; }
 	if (ClosedFuture.IsValid()) { OutReply = TEXT("The local model is still reading your last sentence. Give it a moment."); return false; }
 	FNexaComposition& C = Compose();
@@ -1392,7 +1478,7 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	});
 	OutReply = C.ModelRunning()
 		? TEXT("I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.")
-		: TEXT("I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.");
+		: TEXT("I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one takes a few minutes here. The outline comes first.");
 	return true;
 }
 
@@ -1563,8 +1649,10 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	const nexa::revision::Planner Plan = [this](nexa::knowledge::ValidatedPhysicalGraph& G, int Revision) { return Compose().PlanWorldCompleting(G, G.graph.source_prompt, Revision); };
 	const nexa::revision::ChangeOutcome Change = nexa::revision::changeByDiff(std::string(TCHAR_TO_UTF8(*Sentence)), *Understanding, ++BuildRevision, Plan, Revisions, World, LastEdits, CancelToken);
 	LastSelection = Change.outcome.construction;
+	LastChangeRefusal.Empty();
 	if (Change.result == nexa::revision::ChangeOutcome::Result::Refused)
 	{
+		LastChangeRefusal = UTF8_TO_TCHAR(Change.message.c_str());
 		// refused: the N7 path follows (sketch, questions), with the same outcome the gate and admission just gave
 		--BuildRevision;
 		return false;
@@ -1646,6 +1734,7 @@ bool UNexaProjectionSubsystem::StartClosedReading(const FString& Words, FString&
 	const std::string Sentence = TCHAR_TO_UTF8(*Words);
 	FNexaComposition* Comp = &C;
 	ClosedAskedWords = Words;
+	ClosedAskedOnHash = ContentHash();
 	ClosedFuture = Async(EAsyncExecution::Thread, [Comp, G, Sentence]()
 	{
 		nexa::application::ClosedReading R;
@@ -1673,6 +1762,13 @@ void UNexaProjectionSubsystem::PollClosedReading()
 	if (!Understanding.IsValid())
 	{
 		LateReplies.Add({FString::Printf(TEXT("The local model's reading of \"%s\" came after the thing was gone. Nothing has changed."), *ClosedAskedWords), true, FString()});
+		return;
+	}
+	// a reading of a home that has changed since it was asked is not offered: "take that back" for "ground flor" arrived
+	// after "make roof flat" and would have taken that back (owner's run 2026-10-19 21:48)
+	if (ContentHash() != ClosedAskedOnHash)
+	{
+		LateReplies.Add({FString::Printf(TEXT("The local model's reading of \"%s\" came after the home had changed, so it is not offered. Say it again if you still want it."), *ClosedAskedWords), true, FString()});
 		return;
 	}
 	// the reading goes through the same rules as anything typed, on a copy: only a sentence they apply is offered, never
@@ -1829,6 +1925,7 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 	if (!bPreview)
 	{
 		LastBuildEntities = (int32)C->Plan.entities.size(); LastBuildSeconds = Understanding->seconds_total;
+		if (CacheMissesAtStart >= 0) { const auto St = Compose().CacheStats(); bLastBuildFromKeptAnswers = St.misses == CacheMissesAtStart && St.l1_hits + St.l2_hits > CacheHitsAtStart; }
 		LastBuildAssumptions.Reset(); LastBuildLimitations.Reset(); LastBuildNotes.Reset(); LastBuildAdded.Reset();
 		for (const auto& A : C->Plan.assumptions) LastBuildAssumptions.Add(UTF8_TO_TCHAR(A.c_str()));
 		for (const auto& L : C->Plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
@@ -1970,7 +2067,8 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 	if (LastBuildLimitations.Num() > 0)
 		Line += FString::Printf(TEXT(" %d thing%s %s not done yet; \"Show the parts\" lists %s."), LastBuildLimitations.Num(), LastBuildLimitations.Num() == 1 ? TEXT("") : TEXT("s"),
 			LastBuildLimitations.Num() == 1 ? TEXT("is") : TEXT("are"), LastBuildLimitations.Num() == 1 ? TEXT("it") : TEXT("them"));
-	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + TEXT(". Click any part, or tell me what to change.");
+	// "Took 0 s" after "a few minutes" needs its reason (owner's run 2026-10-19 18:51): every answer was kept from before
+	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + (bLastBuildFromKeptAnswers ? TEXT(": the local model had answered this before, and its answers were kept on this machine") : TEXT("")) + TEXT(". Click any part, or tell me what to change.");
 	return Line;
 }
 

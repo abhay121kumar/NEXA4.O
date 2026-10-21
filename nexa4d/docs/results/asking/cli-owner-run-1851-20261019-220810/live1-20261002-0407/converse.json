@@ -1,0 +1,244 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "1034909584616390570",
+   "pieces": 127,
+   "reply": "Built 127 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add a door on the ground floor at the back",
+    "needs": "level"
+   },
+   "decided": {
+    "ask_score": 1.4279312036102482e-06,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "1034909584616390570",
+   "offered": "add a door on the ground floor at the back",
+   "pieces": 127,
+   "reply": "You asked to add a door at the back, but not on which floor. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor: Ground Floor or First Floor? For example: add a door on the ground floor at the back.",
+   "say": "add door in back",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 4,
+    "changed": 4,
+    "removed": 1,
+    "unchanged": 122
+   },
+   "hash": "5462924987080250319",
+   "pieces": 130,
+   "reply": "Added a door in the Walls. There are now 2 doors. It goes on the First Floor, at the front. This changed the Walls on the First Floor (3 pieces) and the Windows on the First Floor (1 piece), rebuilt the Walls on the First Floor (1 piece become 3), and added the Doors on the First Floor (1 piece). Nothing else.",
+   "say": "add a door on the first floor at the front",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 11,
+    "removed": 4,
+    "unchanged": 115
+   },
+   "hash": "15576099806288801482",
+   "pieces": 126,
+   "reply": "Took away a window on the Ground Floor at the front. There are now 7 windows. This changed the Walls on the Ground Floor (3 pieces) and the Doors on the Ground Floor (1 piece), and removed the Walls on the Ground Floor (3 pieces) and the Windows on the Ground Floor (1 piece). Nothing else.",
+   "say": "remove 1 window in front of house ground floor",
+   "turn": 3
+  },
+  {
+   "applied": false,
+   "hash": "15576099806288801482",
+   "offered": "remove Roof",
+   "pieces": 126,
+   "reply": "This home has no part called 'rood'. Did you mean the Roof? Say: remove Roof",
+   "say": "remove rood",
+   "turn": 4
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 4,
+    "removed": 65,
+    "unchanged": 57
+   },
+   "hash": "15958860586777032054",
+   "pieces": 61,
+   "reply": "Took away the Roof. Say \"take that back\" to have it again. This removed the Roof (65 pieces). Nothing else.",
+   "say": "remove roof",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "hash": "15576099806288801482",
+   "pieces": 126,
+   "reply": "Taken back: \"remove roof\". The home is as it was.",
+   "say": "take back",
+   "turn": 6
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 4,
+    "removed": 65,
+    "unchanged": 57
+   },
+   "hash": "15958860586777032054",
+   "pieces": 61,
+   "reply": "Read as \"remove the roof\". Took away the Roof. Say \"take that back\" to have it again. This removed the Roof (65 pieces). Nothing else.",
+   "say": "remove the roof",
+   "turn": 7
+  },
+  {
+   "applied": false,
+   "hash": "15958860586777032054",
+   "pieces": 61,
+   "reply": "NEXA already reads \"take back\" as \"undo\": it takes back your last change.",
+   "say": "take back means what ever previous recent pompt i have given you need to undo",
+   "taught": {
+    "learned": false,
+    "meaning": "undo",
+    "phrase": "take back"
+   },
+   "turn": 8
+  },
+  {
+   "applied": true,
+   "hash": "15576099806288801482",
+   "pieces": 126,
+   "reply": "Taken back: \"remove the roof\". The home is as it was.",
+   "say": "take back",
+   "turn": 9
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 64,
+    "unchanged": 62
+   },
+   "hash": "15585773161434680573",
+   "pieces": 63,
+   "reply": "The Roof is now flat. This rebuilt the Roof (64 pieces become 1). Nothing else.",
+   "say": "make roof flat",
+   "turn": 10
+  },
+  {
+   "applied": true,
+   "hash": "15576099806288801482",
+   "pieces": 126,
+   "reply": "Taken back: \"make roof flat\". The home is as it was.",
+   "say": "take back",
+   "turn": 11
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "remove a window on the ground floor on the right side",
+    "needs": "level, side"
+   },
+   "hash": "15576099806288801482",
+   "offered": "remove a window on the ground floor on the right side",
+   "pieces": 126,
+   "reply": "You asked to take away a window, but not which. The windows are on: Ground Floor: right, back, left; First Floor: front, right, back, left. Which floor, and which side? For example: remove a window on the ground floor on the right side.",
+   "say": "remove the window",
+   "turn": 12
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 1,
+    "removed": 5,
+    "unchanged": 120
+   },
+   "hash": "17709996624761498419",
+   "pieces": 121,
+   "reply": "Took away a window on the First Floor at the back. There are now 6 windows. This changed the Walls on the First Floor (1 piece), and removed the Walls on the First Floor (4 pieces) and the Windows 7 on the First Floor (1 piece). Nothing else.",
+   "say": "remove the window on the First Floor at the back",
+   "turn": 13
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "remove the Walls, the Roof, the Windows and the Doors",
+    "needs": "confirm"
+   },
+   "hash": "17709996624761498419",
+   "offered": "remove the Walls, the Roof, the Windows and the Doors",
+   "pieces": 121,
+   "reply": "The Walls hold the Roof, 6 windows and 2 doors; taking them away takes them too. Should all of it go? Say yes, or say what to take away instead.",
+   "say": "remove the walls",
+   "turn": 14
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 10,
+    "changed": 5,
+    "removed": 113,
+    "unchanged": 3
+   },
+   "hash": "15817195924950744222",
+   "pieces": 18,
+   "reply": "Took away the Walls, and the Roof, 6 windows and 2 doors with them. Say \"take that back\" to have them again. This changed the Foundation (1 piece), the Floors on the Ground Floor and the First Floor (1 piece), the Structural Frame on the Ground Floor and the First Floor (1 piece), the staircase (1 piece) and the Ceiling on the Ground Floor (1 piece), rebuilt the Structural Frame on the Ground Floor and the First Floor (2 pieces become 8), added the Floors on the Ground Floor and the First Floor (2 pieces), and removed the Walls on the Ground Floor and the First Floor (38 pieces), the Doors on the Ground Floor and the First Floor (2 pieces), the Windows 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else.",
+   "say": "remove the Walls, the Roof, the Windows and the Doors",
+   "turn": 15
+  },
+  {
+   "applied": true,
+   "hash": "17709996624761498419",
+   "pieces": 121,
+   "reply": "Taken back: \"remove the Walls, the Roof, the Windows and the Doors\". The home is as it was.",
+   "say": "take back",
+   "turn": 16
+  },
+  {
+   "applied": false,
+   "hash": "17709996624761498419",
+   "pieces": 121,
+   "reply": "NEXA cannot take a whole floor away yet. This home has the Ground Floor and the First Floor; to have fewer, ask for a new home with the floors you want.",
+   "say": "remove the first floor",
+   "turn": 17
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add a bathroom on the ground floor",
+    "needs": "level"
+   },
+   "hash": "17709996624761498419",
+   "offered": "add a bathroom on the ground floor",
+   "pieces": 121,
+   "reply": "You asked to add a bathroom. Which floor should it be on: the Ground Floor or the First Floor? For example: add a bathroom on the ground floor.",
+   "say": "add bathroom",
+   "turn": 18
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 121
+   },
+   "hash": "17894278468207479009",
+   "pieces": 127,
+   "reply": "Added a bathroom on the Ground Floor. This added the bathroom on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add bathroom on the Ground Floor",
+   "turn": 19
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

@@ -1,0 +1,4 @@
+Reviewed examples: 0 from D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\no-person-examples.jsonl
+Synthetic examples: 891 from D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\synthetic.jsonl (not used: give --with-synthetic)
+Not trained: there is no labelled example in the training groups (synthetic examples were not asked for)
+Manifest: D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\refused\layout-manifest.json

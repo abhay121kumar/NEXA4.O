@@ -1,0 +1,111 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "8197885216820620819",
+   "pieces": 128,
+   "reply": "Built 128 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 128
+   },
+   "hash": "18266856847679825399",
+   "pieces": 134,
+   "reply": "Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add a kitchen on the ground floor",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 134
+   },
+   "hash": "13365591921387814988",
+   "pieces": 140,
+   "reply": "Added a living room on the Ground Floor. This added the living room on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add a living room on the ground floor",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 7,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 135
+   },
+   "hash": "4935959411035747250",
+   "pieces": 147,
+   "reply": "Added a bathroom on the Ground Floor. This changed the kitchen on the Ground Floor (5 pieces), and added the kitchen on the Ground Floor (1 piece) and the bathroom on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add a bathroom on the ground floor",
+   "turn": 3
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 147
+   },
+   "hash": "4935959411035747250",
+   "pieces": 147,
+   "reply": "The kitchen is now 4 m long, as you said. Nothing that is built changed.",
+   "say": "make the kitchen 4 m long",
+   "turn": 4
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 12,
+    "removed": 1,
+    "unchanged": 134
+   },
+   "hash": "7110940594301939255",
+   "pieces": 147,
+   "reply": "The kitchen is now 3 m wide, as you said. This changed the kitchen on the Ground Floor (5 pieces), the living room on the Ground Floor (5 pieces) and the bathroom on the Ground Floor (2 pieces), added the living room on the Ground Floor (1 piece), and removed the kitchen on the Ground Floor (1 piece). Nothing else.",
+   "say": "make the kitchen 3 m wide",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 19,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 147
+   },
+   "hash": "2555226693104152378",
+   "pieces": 166,
+   "reply": "Added 3 bedrooms on the First Floor. This added the bedrooms 1 on the First Floor (19 pieces). Nothing else.",
+   "say": "add 3 bedrooms on the first floor",
+   "turn": 6
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 7,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 161
+   },
+   "hash": "2475017909274043214",
+   "pieces": 173,
+   "reply": "Added a bathroom on the First Floor. This changed the bedrooms 1 on the First Floor (5 pieces), and added the bedrooms 1 on the First Floor (1 piece) and the bathroom on the First Floor on the First Floor (6 pieces). Nothing else.",
+   "say": "add a bathroom on the first floor",
+   "turn": 7
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"
+}

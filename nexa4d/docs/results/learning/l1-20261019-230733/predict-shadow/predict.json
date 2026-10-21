@@ -1,0 +1,337 @@
+{
+ "admitted": true,
+ "cases": 4,
+ "data": "746c5899ce23d0a6",
+ "fresh_cases": 4,
+ "mode": "shadow",
+ "model": "60b49332312ac4c3",
+ "proposals": [
+  {
+   "band": 0,
+   "baseline_widths": [
+    9.5
+   ],
+   "built_widths": [
+    9.5
+   ],
+   "case": {
+    "along_from": -4.75,
+    "along_to": 4.75,
+    "band": 0,
+    "band_hi": -0.6,
+    "band_lo": -3.75,
+    "height_m": 3.0,
+    "interior": [
+     -4.75,
+     -3.75,
+     4.75,
+     3.75
+    ],
+    "level": 0,
+    "level_name": "Ground Floor",
+    "spaces": [
+     {
+      "area_said": true,
+      "id": "kitchen#1",
+      "min_area_m2": 12.0,
+      "name": "kitchen",
+      "part_id": "kitchen"
+     }
+    ],
+    "spine_along_x": true,
+    "spine_edge": -0.6
+   },
+   "data_id": "746c5899ce23d0a6",
+   "failures": [],
+   "inputs": [
+    9.5,
+    3.15,
+    1.0,
+    12.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "level": 0,
+   "mode": "shadow",
+   "model_id": "60b49332312ac4c3",
+   "offered": true,
+   "spread": [
+    0.0
+   ],
+   "used": false,
+   "valid": true,
+   "widths": [
+    9.5
+   ]
+  },
+  {
+   "band": 1,
+   "baseline_widths": [
+    4.75,
+    4.75
+   ],
+   "built_widths": [
+    4.75,
+    4.75
+   ],
+   "case": {
+    "along_from": -4.75,
+    "along_to": 4.75,
+    "band": 1,
+    "band_hi": 3.75,
+    "band_lo": 0.6,
+    "height_m": 3.0,
+    "interior": [
+     -4.75,
+     -3.75,
+     4.75,
+     3.75
+    ],
+    "level": 0,
+    "level_name": "Ground Floor",
+    "spaces": [
+     {
+      "area_said": false,
+      "id": "living_room#1",
+      "min_area_m2": 0.0,
+      "name": "living room",
+      "part_id": "living_room"
+     },
+     {
+      "area_said": false,
+      "id": "bathroom#1",
+      "min_area_m2": 0.0,
+      "name": "bathroom",
+      "part_id": "bathroom"
+     }
+    ],
+    "spine_along_x": true,
+    "spine_edge": 0.6
+   },
+   "data_id": "746c5899ce23d0a6",
+   "failures": [],
+   "inputs": [
+    9.5,
+    3.15,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "level": 0,
+   "mode": "shadow",
+   "model_id": "60b49332312ac4c3",
+   "offered": true,
+   "spread": [
+    0.061404754430743225,
+    0.061404754430743815
+   ],
+   "used": false,
+   "valid": true,
+   "widths": [
+    4.739001369609384,
+    4.760998630390616
+   ]
+  },
+  {
+   "band": 0,
+   "baseline_widths": [
+    4.75,
+    4.75
+   ],
+   "built_widths": [
+    4.75,
+    4.75
+   ],
+   "case": {
+    "along_from": -4.75,
+    "along_to": 4.75,
+    "band": 0,
+    "band_hi": -0.6,
+    "band_lo": -3.75,
+    "height_m": 3.0,
+    "interior": [
+     -4.75,
+     -3.75,
+     4.75,
+     3.75
+    ],
+    "level": 1,
+    "level_name": "First Floor",
+    "spaces": [
+     {
+      "area_said": false,
+      "id": "bedrooms#1",
+      "min_area_m2": 0.0,
+      "name": "bedrooms 1",
+      "part_id": "bedrooms"
+     },
+     {
+      "area_said": false,
+      "id": "bedrooms#3",
+      "min_area_m2": 0.0,
+      "name": "bedrooms 3",
+      "part_id": "bedrooms"
+     }
+    ],
+    "spine_along_x": true,
+    "spine_edge": -0.6
+   },
+   "data_id": "746c5899ce23d0a6",
+   "failures": [],
+   "inputs": [
+    9.5,
+    3.15,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "level": 1,
+   "mode": "shadow",
+   "model_id": "60b49332312ac4c3",
+   "offered": true,
+   "spread": [
+    0.061404754430743225,
+    0.061404754430743815
+   ],
+   "used": false,
+   "valid": true,
+   "widths": [
+    4.739001369609384,
+    4.760998630390616
+   ]
+  },
+  {
+   "band": 1,
+   "baseline_widths": [
+    4.75,
+    4.75
+   ],
+   "built_widths": [
+    4.75,
+    4.75
+   ],
+   "case": {
+    "along_from": -4.75,
+    "along_to": 4.75,
+    "band": 1,
+    "band_hi": 3.75,
+    "band_lo": 0.6,
+    "height_m": 3.0,
+    "interior": [
+     -4.75,
+     -3.75,
+     4.75,
+     3.75
+    ],
+    "level": 1,
+    "level_name": "First Floor",
+    "spaces": [
+     {
+      "area_said": false,
+      "id": "bedrooms#2",
+      "min_area_m2": 0.0,
+      "name": "bedrooms 2",
+      "part_id": "bedrooms"
+     },
+     {
+      "area_said": false,
+      "id": "bathroom_on_the_first_floor#1",
+      "min_area_m2": 0.0,
+      "name": "bathroom on the First Floor",
+      "part_id": "bathroom_on_the_first_floor"
+     }
+    ],
+    "spine_along_x": true,
+    "spine_edge": 0.6
+   },
+   "data_id": "746c5899ce23d0a6",
+   "failures": [],
+   "inputs": [
+    9.5,
+    3.15,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "level": 1,
+   "mode": "shadow",
+   "model_id": "60b49332312ac4c3",
+   "offered": true,
+   "spread": [
+    0.061404754430743225,
+    0.061404754430743815
+   ],
+   "used": false,
+   "valid": true,
+   "widths": [
+    4.739001369609384,
+    4.760998630390616
+   ]
+  }
+ ],
+ "same_after_reload": true,
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\docs\\results\\learning\\l1-20261019-230733\\fresh-home\\converse.understanding.json"
+}

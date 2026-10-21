@@ -46,8 +46,10 @@ class ScheduledConstruction final : public nexa::planning::IConstructionProvider
   std::shared_ptr<nexa::planning::IConstructionProvider> inner_;
 };
 
-inline std::vector<std::shared_ptr<nexa::planning::IConstructionProvider>> standardConstructionProviders() {
-  return {std::make_shared<ScheduledConstruction>(std::make_shared<procedural::StoreyEnvelopeProvider>()),
+/** `layoutProposer`: a learned layout proposer for the storey envelope (pre-N11 learning checkpoint L1), or none - the
+ *  default, and every composition before L1. The composition root decides; creation only asks it. */
+inline std::vector<std::shared_ptr<nexa::planning::IConstructionProvider>> standardConstructionProviders(std::shared_ptr<const nexa::planning::ILayoutProposer> layoutProposer = nullptr) {
+  return {std::make_shared<ScheduledConstruction>(std::make_shared<procedural::StoreyEnvelopeProvider>(procedural::SpatialDefaults{}, procedural::SolverOptions{}, std::move(layoutProposer))),
           std::make_shared<ScheduledConstruction>(std::make_shared<PrimitiveConceptProvider>())};
 }
 
@@ -56,9 +58,9 @@ inline std::vector<std::shared_ptr<nexa::planning::IBehaviourProvider>> standard
 }
 
 /** A registry holding every standard provider (templates included), for the two composition roots and the tests. */
-inline std::shared_ptr<nexa::planning::CapabilityRegistry> standardRegistry() {
+inline std::shared_ptr<nexa::planning::CapabilityRegistry> standardRegistry(std::shared_ptr<const nexa::planning::ILayoutProposer> layoutProposer = nullptr) {
   auto registry = std::make_shared<nexa::planning::CapabilityRegistry>();
-  for (auto& p : standardConstructionProviders()) registry->addConstruction(p);
+  for (auto& p : standardConstructionProviders(std::move(layoutProposer))) registry->addConstruction(p);
   for (auto& p : standardBehaviourProviders()) registry->addBehaviour(p);
   return registry;
 }

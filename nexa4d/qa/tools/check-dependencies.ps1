@@ -25,7 +25,10 @@ $allowed = @{
   # knowledge and the planning contracts (capability interfaces, physical system plan); it never includes creation -
   # no concrete provider header - and never an adapter. Providers and adapters are registered by the composition root
   # of whichever application is running (Studio, CLI, a test). Checkpoint N1 exit gate.
-  'application'  = @('foundation','intent','knowledge','planning','third_party','application')
+  # learning: a small network, its training loop and the examples it learns from (2026-10-19). Foundation only: it
+  # knows nothing of homes or sentences; whoever uses it turns their facts into numbers and reads the answer back.
+  'learning'     = @('foundation','third_party','learning')
+  'application'  = @('foundation','intent','knowledge','planning','learning','third_party','application')
   # revision: a sentence applied to the standing thing as a plan difference, taken back and put back (N8, 2026-10-14).
   # It stands above application and creation and joins them, so that the Studio and the CLI run one change path.
   'revision'     = @('foundation','world','transactions','intent','knowledge','planning','creation','application','third_party','revision')

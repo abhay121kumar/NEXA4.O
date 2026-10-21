@@ -1,0 +1,59 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 120,
+  "messages": [
+   {
+    "content": "Name the thing the request asks for, as an engineer names the thing itself - not what it does - and its major systems: the three to five groupings an engineer names before listing parts. Nothing else. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "create two floors house",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "$id": "nexa/physical-subject/v1",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "description": "The first, fastest answer, and the first thing a person sees: what the thing is, and the three to five major systems an engineer names before listing parts. Nothing else - no parts, no purpose, no prose - so it comes back in seconds on a small local model. Parts follow in pass A2 under a contract that enumerates these systems.",
+     "properties": {
+      "subject": {
+       "description": "The thing itself, named as an engineer names it: 'single-cylinder four-stroke engine', never what it does.",
+       "maxLength": 80,
+       "minLength": 1,
+       "type": "string"
+      },
+      "systems": {
+       "description": "The major groupings. A system groups parts and is never itself a part.",
+       "items": {
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 5,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "subject",
+      "systems"
+     ],
+     "title": "Physical subject and systems (pass A1)",
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 1,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

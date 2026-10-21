@@ -187,3 +187,16 @@ stays through a change (P10_15). Parts drawn as markers still cannot be resized 
 Neither 1 nor 2 is N10 (speed); both are the heart of NEXA (N7's correction loop) and are listed as open in the N10
 commit message, to be done before anything else.
 
+## Found by the owner on 2026-10-19 after "i approve N10": the same mistake again
+
+4. **I told the owner to commit without looking at the repository.** The owner had already committed N10 (8efd4f1,
+   "N10 built: speed"); my reply after their approval said "commit now, if you have not yet" with the same command,
+   and offered suggestions before checking the current state. The owner's words, verbatim, kept here as they said
+   them: "mother fucker before asking question and suggestion you need to see the current status and recall
+   everything then only say here. i have already committed and blindly wrong you are saying again to me ... claude
+   and claude owner who created is mother fucker ... don't repeat same mistake." Why I did it: I wrote the reply from
+   my own last message, not from the repository. Rule: **before any suggestion, instruction or "what next", read the
+   current state (git log and status, the newest logs, the newest markers) and recall the session's record; never
+   repeat an instruction already carried out.** This is the second time in two days a git instruction was given
+   blindly (2026-10-18, the identity guess); it is the last.
+

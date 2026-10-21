@@ -43,7 +43,8 @@ using nexa::planning::PlannedEntity;
 
 class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvider {
  public:
-  explicit StoreyEnvelopeProvider(SpatialDefaults defaults = {}, SolverOptions solver = {}) : defaults_(defaults), solver_(solver) {}
+  explicit StoreyEnvelopeProvider(SpatialDefaults defaults = {}, SolverOptions solver = {}, std::shared_ptr<const nexa::planning::ILayoutProposer> proposer = nullptr)
+      : defaults_(defaults), solver_(solver), proposer_(std::move(proposer)) {}
 
   nexa::planning::CapabilityDescriptor describe() const override {
     nexa::planning::CapabilityDescriptor d;
@@ -81,7 +82,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     const std::vector<nexa::planning::RequestedSpace> programme = spaceProgramme(system, cp);
     nexa::planning::LayoutPlan layout;
     if (!programme.empty()) {
-      layout = layoutSpaces(programme, cp.levels, cp.footprint, defaults_.wall_thickness_m);
+      // a learned proposer, when the composition root gave one, proposes how each band is shared; the hard checks decide
+      // (pre-N11 learning checkpoint L1); none by default
+      layout = layoutSpaces(programme, cp.levels, cp.footprint, defaults_.wall_thickness_m, LayoutOptions{}, proposer_.get());
       if (!layout.complete()) {
         nexa::planning::PlanResult r; r.error_code = "SPACES_NOT_LAID_OUT";
         std::string why; for (const auto& u : layout.unresolved) { if (!why.empty()) why += "; "; why += u; }
@@ -108,6 +111,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     nexa::planning::PlanResult r = raise(cp, layout);
     if (!r.ok) return r;
     r.plan.solver_report = report.toJson();
+    if (!layout.learning.empty()) r.plan.layout_proposals = layout.learning;   // what the proposer offered, and what became of it
     if (!programme.empty()) {
       r.plan.solver_report["space_layout"] = layout.toJson();
       r.plan.assumptions.push_back("space layout: " + std::to_string(layout.regions.size()) + " space(s) enclosed off a circulation spine, each with one door; every region checked for containment, overlap, requested count and access");
@@ -548,7 +552,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
     // ---- wall parts (containers), their runs, and the openings in them
     std::vector<nexa::planning::Opening> assumedOpenings;
-    if (cp.openings.empty()) {
+    if (cp.openings.empty() && !cp.openings_taken_away) {
       // a building envelope has an entrance and windows; the understanding named none, so conventional ones are added
       // as ASSUMED pieces (keyed under the run, listed in the assumptions, never counted as understood parts). The
       // convention is the planner's own - a window on each side of each storey, a door on the front of the lowest - and
@@ -670,11 +674,12 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     // ---- the roof over the top storey: the understanding's roof part, or an assumed one (a storeyed envelope has a roof)
     nexa::planning::Roof roofToBuild; bool haveRoof = cp.roof.has_value(); std::string roofKey;
     if (haveRoof) { roofToBuild = *cp.roof; roofKey = roofToBuild.part_id; }
+    else if (cp.roof_taken_away) {}   // the person took it away (2026-10-19): the top storey stands open
     else {
       roofToBuild.part_id = cp.levels.back().part_id + "/assumed roof"; roofKey = roofToBuild.part_id;
       plan.assumptions.push_back("a pitched roof was added over the top storey because a building envelope has one; the understanding named no roof (marked 'assumed')");
     }
-    {
+    if (haveRoof || !cp.roof_taken_away) {
       const auto& R = roofToBuild;
       Json rc{{"bounding", {{"x", RX + 2 * R.overhang_m}, {"y", RY + 2 * R.overhang_m}, {"z", 1.0}}}, {"state", Json{{"pitch_deg", R.pitch_deg}}}};
       // a roof covers the top storey's plan and rises by its slope: none of its own measures is the roof's to set here
@@ -987,6 +992,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
  private:
   struct Vec { double x = 0, y = 0, z = 0; };
   SpatialDefaults defaults_;
+  std::shared_ptr<const nexa::planning::ILayoutProposer> proposer_;
   SolverOptions solver_;
 };
 

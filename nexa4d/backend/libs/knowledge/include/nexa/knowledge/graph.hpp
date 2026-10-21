@@ -101,6 +101,10 @@ struct PhysicalPart {
   // drew the one window the knowledge pack's "window" stood for). Last, so every existing {..} initialiser still reads.
   bool count_stated = false;
   std::vector<PartPlacement> placed;                   // N8 step 5: where the person put some of its copies; last, for the same reason
+  // The inverse of `placed` (owner's run 2026-10-19 18:51: "remove 1 window in front of house ground floor"): copies the
+  // person took away, by floor and side. `count` is what is left; the builder lays out count + taken copies exactly as
+  // before and leaves these out, so taking one window away moves no other window.
+  std::vector<PartPlacement> taken;
 };
 
 struct PhysicalRelation {
@@ -143,6 +147,10 @@ struct PhysicalBehaviour {
   std::string claim_id;
 };
 
+/** A whole part the person took away ("remove the roof", 2026-10-19), kept with the relations it had: the builder's
+ *  gate is judged again with it put back, so a requirement it met is met by the person's word, not refilled by NEXA. */
+struct TakenAway { PhysicalPart part; std::vector<PhysicalRelation> relations; std::string source; };
+
 struct CycleStage { std::string name, describes; double at_fraction = 0.0; };
 struct Cycle { std::string name; double duration_s = 0.0; std::vector<CycleStage> stages; };
 
@@ -162,6 +170,7 @@ struct PhysicalGraph {
   Precision precision = Precision::Unknown;
   std::optional<Cycle> cycle;
   std::set<Pass> completed;
+  std::vector<TakenAway> taken_away;   // whole parts the person took away, newest last (written only when there are some)
 
   bool has(Pass p) const { return completed.count(p) != 0; }
   /** The structure is known once both how the parts nest and how they connect have landed. */
@@ -593,19 +602,31 @@ inline Json toJson(const PhysicalGraph& g) {
   j["systems"] = Json::array();
   for (const auto& s : g.systems) j["systems"].push_back({{"id", s.id}, {"name", s.name}, {"purpose", s.purpose},
                                                           {"materialization", name(s.materialization)}, {"note", s.note}, {"materialised_by", s.materialised_by}});
-  j["parts"] = Json::array();
-  for (const auto& p : g.parts) {
+  auto partJson = [](const PhysicalPart& p) {
     Json x{{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent},
            {"material", p.material}, {"count", p.count}, {"count_stated", p.count_stated}, {"shape", name(p.shape)}, {"role", name(p.role)}, {"material_behaviour", name(p.material_behaviour)}, {"claim_id", p.claim_id},
            {"provenance", name(p.provenance)}, {"source", p.source}};
-    // written only when a person placed copies, so every document written before is unchanged
+    // written only when a person placed (or took away) copies, so every document written before is unchanged
     if (!p.placed.empty()) { x["placed"] = Json::array(); for (const auto& pl : p.placed) x["placed"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
-    j["parts"].push_back(x);
-  }
+    if (!p.taken.empty()) { x["taken"] = Json::array(); for (const auto& pl : p.taken) x["taken"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
+    return x;
+  };
+  auto relationJson = [](const PhysicalRelation& r) {
+    return Json{{"from", r.from}, {"type", name(r.type)}, {"to", r.to}, {"axis", name(r.axis)}, {"note", r.note},
+                {"provenance", name(r.provenance)}, {"source", r.source}, {"claim_id", r.claim_id}};
+  };
+  j["parts"] = Json::array();
+  for (const auto& p : g.parts) j["parts"].push_back(partJson(p));
   j["relationships"] = Json::array();
-  for (const auto& r : g.relationships)
-    j["relationships"].push_back({{"from", r.from}, {"type", name(r.type)}, {"to", r.to}, {"axis", name(r.axis)}, {"note", r.note},
-                                  {"provenance", name(r.provenance)}, {"source", r.source}, {"claim_id", r.claim_id}});
+  for (const auto& r : g.relationships) j["relationships"].push_back(relationJson(r));
+  if (!g.taken_away.empty()) {
+    j["taken_away"] = Json::array();
+    for (const auto& t : g.taken_away) {
+      Json x{{"part", partJson(t.part)}, {"relations", Json::array()}, {"source", t.source}};
+      for (const auto& r : t.relations) x["relations"].push_back(relationJson(r));
+      j["taken_away"].push_back(x);
+    }
+  }
   j["dimensions"] = Json::array();
   for (const auto& d : g.dimensions)
     j["dimensions"].push_back({{"part", d.part}, {"measure", name(d.measure)}, {"value", d.value}, {"unit", name(d.unit)},
@@ -645,9 +666,12 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
         for (const Json& b : s.at("materialised_by")) if (b.is_string()) sys.materialised_by.push_back(b.get<std::string>());
       g.systems.push_back(sys);
     }
-  if (j.contains("parts") && j.at("parts").is_array())
-    for (const Json& p : j.at("parts")) {
-      PhysicalPart part;
+  auto readPlacements = [](const Json& p, const char* key, std::vector<PartPlacement>& out) {
+    if (p.contains(key) && p.at(key).is_array())
+      for (const Json& pl : p.at(key))
+        if (pl.is_object()) out.push_back({pl.contains("count") && pl.at("count").is_number_integer() ? pl.at("count").get<int>() : 1, detail::str(pl, "level"), detail::str(pl, "side")});
+  };
+  auto readPart = [&](const Json& p, PhysicalPart& part) {
       part.id = detail::str(p, "id"); part.name = detail::str(p, "name"); part.system = detail::str(p, "system");
       part.parent = detail::str(p, "parent"); part.material = detail::str(p, "material");
       if (detail::saysNotKnown(part.material)) part.material.clear();   // answers saved before 2026-10-02 hold "uncertainties"
@@ -660,20 +684,26 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       if (p.contains("material_behaviour")) detail::enumField(p, "material_behaviour", part.material_behaviour, materialBehaviourFrom, r.problems, "saved part " + part.id);
       if (p.contains("provenance")) detail::enumField(p, "provenance", part.provenance, provenanceFrom, r.problems, "saved part " + part.id);
       part.source = detail::str(p, "source"); part.claim_id = detail::str(p, "claim_id");
-      if (p.contains("placed") && p.at("placed").is_array())
-        for (const Json& pl : p.at("placed"))
-          if (pl.is_object()) part.placed.push_back({pl.contains("count") && pl.at("count").is_number_integer() ? pl.at("count").get<int>() : 1, detail::str(pl, "level"), detail::str(pl, "side")});
-      g.parts.push_back(part);
-    }
-  if (j.contains("relationships") && j.at("relationships").is_array())
-    for (const Json& x : j.at("relationships")) {
-      PhysicalRelation rel;
+      readPlacements(p, "placed", part.placed);
+      readPlacements(p, "taken", part.taken);
+  };
+  auto readRelation = [&](const Json& x, PhysicalRelation& rel) {
       rel.from = detail::str(x, "from"); rel.to = detail::str(x, "to"); rel.note = detail::str(x, "note");
       detail::enumField(x, "type", rel.type, relationFrom, r.problems, "saved relationship");
       detail::enumField(x, "axis", rel.axis, axisFrom, r.problems, "saved relationship");
       if (x.contains("provenance")) detail::enumField(x, "provenance", rel.provenance, provenanceFrom, r.problems, "saved relationship");
       rel.source = detail::str(x, "source"); rel.claim_id = detail::str(x, "claim_id");
-      g.relationships.push_back(rel);
+  };
+  if (j.contains("parts") && j.at("parts").is_array())
+    for (const Json& p : j.at("parts")) { PhysicalPart part; readPart(p, part); g.parts.push_back(part); }
+  if (j.contains("relationships") && j.at("relationships").is_array())
+    for (const Json& x : j.at("relationships")) { PhysicalRelation rel; readRelation(x, rel); g.relationships.push_back(rel); }
+  if (j.contains("taken_away") && j.at("taken_away").is_array())
+    for (const Json& t : j.at("taken_away")) {
+      if (!t.is_object() || !t.contains("part") || !t.at("part").is_object()) continue;
+      TakenAway ta; readPart(t.at("part"), ta.part); ta.source = detail::str(t, "source");
+      if (t.contains("relations") && t.at("relations").is_array()) for (const Json& x : t.at("relations")) { PhysicalRelation rel; readRelation(x, rel); ta.relations.push_back(rel); }
+      g.taken_away.push_back(ta);
     }
   if (j.contains("dimensions") && j.at("dimensions").is_array())
     for (const Json& d : j.at("dimensions")) {

@@ -1,0 +1,7 @@
+Model 60b49332312ac4c3 (data 746c5899ce23d0a6), mode shadow; the home is admitted
+level 0 band 0 (a case the model never saw): inputs [9.5,3.15,1.0,12.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0]; widths [9.5] m, spread [0.0] m; planner [9.5] m; passes every hard check; not built
+level 0 band 1 (a case the model never saw): inputs [9.5,3.15,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0]; widths [4.739001369609384,4.760998630390616] m, spread [0.061404754430743225,0.061404754430743815] m; planner [4.75,4.75] m; passes every hard check; not built
+level 1 band 0 (a case the model never saw): inputs [9.5,3.15,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0]; widths [4.739001369609384,4.760998630390616] m, spread [0.061404754430743225,0.061404754430743815] m; planner [4.75,4.75] m; passes every hard check; not built
+level 1 band 1 (a case the model never saw): inputs [9.5,3.15,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0]; widths [4.739001369609384,4.760998630390616] m, spread [0.061404754430743225,0.061404754430743815] m; planner [4.75,4.75] m; passes every hard check; not built
+Saved and read back, the same plan and the same proposals: yes
+4 of 4 band(s) are cases the model never saw

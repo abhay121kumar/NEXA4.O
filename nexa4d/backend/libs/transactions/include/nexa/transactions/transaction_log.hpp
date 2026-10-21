@@ -174,6 +174,13 @@ class TransactionLog {
           if (op.target != kNoId) affected.insert(op.target);
           ev(WorldEventKind::EntityChanged, op.target, "event:" + op.type); break;
         }
+        case K::RemoveEventsAfter: {
+          // the before-image of the whole timeline is kept, so undo gives every removed event back
+          if (!T.timeline) T.timeline = World::timelineToJson(w.timeline());
+          auto& events = w.timeline().events;
+          events.erase(std::remove_if(events.begin(), events.end(), [&](const world::Event& e) { return e.t > op.number + 1e-9 && (op.type.empty() || e.type == op.type); }), events.end());
+          break;
+        }
         case K::SetTimelineDuration: {
           if (op.number < 0.0) return fail("INVALID_OP", "a duration cannot be negative");
           double latest = 0.0;

@@ -1,0 +1,8029 @@
+{
+ "counts": {},
+ "data_id": "14650fb0739d0383",
+ "examples": [
+  {
+   "case_id": "74cefb063ce4184c",
+   "decision": "accepted",
+   "group": "synthetic-2026-0",
+   "id": "553e366bb218de7f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "685255f760c5cc03",
+   "decision": "accepted",
+   "group": "synthetic-2026-0",
+   "id": "de36ef7b5fab7922",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fa157d5152cea8bd",
+   "decision": "accepted",
+   "group": "synthetic-2026-1",
+   "id": "4c76ef14ffd5117a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "80a6436c2df53682",
+   "decision": "accepted",
+   "group": "synthetic-2026-2",
+   "id": "b3684be58075e399",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "0ea35d09302bb78e",
+   "decision": "accepted",
+   "group": "synthetic-2026-2",
+   "id": "9a989a0845c61361",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "6454c344cb4422c4",
+   "decision": "accepted",
+   "group": "synthetic-2026-3",
+   "id": "34bd55f1b5fdd34d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7131b958230df683",
+   "decision": "accepted",
+   "group": "synthetic-2026-3",
+   "id": "3ae80846e5c0ab68",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "648cfaeafc515358",
+   "decision": "accepted",
+   "group": "synthetic-2026-4",
+   "id": "f2c3df36503c92fa",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7756bbc8248da07f",
+   "decision": "accepted",
+   "group": "synthetic-2026-4",
+   "id": "c35b5423cb0f7a4c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a58e76c29b7e1629",
+   "decision": "accepted",
+   "group": "synthetic-2026-5",
+   "id": "4be090dae9bb9f4b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "92a787ee402a18fd",
+   "decision": "accepted",
+   "group": "synthetic-2026-5",
+   "id": "2a9eb1f123398547",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "55e0f3fa10410494",
+   "decision": "accepted",
+   "group": "synthetic-2026-6",
+   "id": "9ec98abf3b6b650e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "335300877f733b61",
+   "decision": "accepted",
+   "group": "synthetic-2026-6",
+   "id": "ed99af76fd7d3097",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d31521a7ecc91c8e",
+   "decision": "accepted",
+   "group": "synthetic-2026-7",
+   "id": "49c0e8cf52b47f3d",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "dd9ad1382df82a24",
+   "decision": "accepted",
+   "group": "synthetic-2026-7",
+   "id": "87b4eae87ede45c3",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "3c513b13564f01a2",
+   "decision": "accepted",
+   "group": "synthetic-2026-10",
+   "id": "05444a22a167a580",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e9f9881190f81ec8",
+   "decision": "accepted",
+   "group": "synthetic-2026-12",
+   "id": "c8177f0504a86750",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7f3c0c321e3bad09",
+   "decision": "accepted",
+   "group": "synthetic-2026-12",
+   "id": "afaf8b3c84cbb0bd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c5c089d0f51e64fa",
+   "decision": "accepted",
+   "group": "synthetic-2026-14",
+   "id": "02e6ad87902c61af",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8b5dc76253f59d31",
+   "decision": "accepted",
+   "group": "synthetic-2026-14",
+   "id": "5d73ed7fd0ac4341",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a823d0793f36ab0f",
+   "decision": "accepted",
+   "group": "synthetic-2026-15",
+   "id": "3d7d163815d6ea92",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3a167a21f152ffeb",
+   "decision": "accepted",
+   "group": "synthetic-2026-15",
+   "id": "787fdf17e5331276",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c23ccdab91914e00",
+   "decision": "accepted",
+   "group": "synthetic-2026-16",
+   "id": "ad82918dff12b691",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "dd52f65f18ea00b9",
+   "decision": "accepted",
+   "group": "synthetic-2026-16",
+   "id": "7365a98a4dc115f1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d78020209d0197b5",
+   "decision": "accepted",
+   "group": "synthetic-2026-17",
+   "id": "7c0b7458b3e5b7c7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1613c6ab679ea565",
+   "decision": "accepted",
+   "group": "synthetic-2026-17",
+   "id": "f8359c5ef4f3d1a2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8546f4daaa2036b4",
+   "decision": "accepted",
+   "group": "synthetic-2026-19",
+   "id": "372d3b8eab28f5c6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ab194b1ab61a70e0",
+   "decision": "accepted",
+   "group": "synthetic-2026-19",
+   "id": "39eb76386baed063",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "15294fd3670faaf8",
+   "decision": "accepted",
+   "group": "synthetic-2026-20",
+   "id": "aae0f0d1f670bcd9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "27427338865bd2f0",
+   "decision": "accepted",
+   "group": "synthetic-2026-20",
+   "id": "f4912297e982c99d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1d8de06044931563",
+   "decision": "accepted",
+   "group": "synthetic-2026-21",
+   "id": "8665d725c8c0b654",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "25f565f946f76477",
+   "decision": "accepted",
+   "group": "synthetic-2026-21",
+   "id": "25fbda7561b5c798",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "547aaa0dd88e8c65",
+   "decision": "accepted",
+   "group": "synthetic-2026-24",
+   "id": "077865717edf51bb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "32276551f9dd75df",
+   "decision": "accepted",
+   "group": "synthetic-2026-26",
+   "id": "7ec1d8ccdb2674ed",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "134bd86248a52300",
+   "decision": "accepted",
+   "group": "synthetic-2026-27",
+   "id": "2be25220e0f911d6",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "c84530bc487162fe",
+   "decision": "accepted",
+   "group": "synthetic-2026-27",
+   "id": "504a7b9a64d8e7cf",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "ee7f2717055e6e12",
+   "decision": "accepted",
+   "group": "synthetic-2026-28",
+   "id": "081caed1e6baa0d4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "856c59fdd889e361",
+   "decision": "accepted",
+   "group": "synthetic-2026-28",
+   "id": "043a729c6b79b4fb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9aadaf5c549d1ad9",
+   "decision": "accepted",
+   "group": "synthetic-2026-30",
+   "id": "6e5add175eaf8658",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "23e861862a803dc2",
+   "decision": "accepted",
+   "group": "synthetic-2026-30",
+   "id": "3ccd0ebb84318849",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fdd2567d2605d0f3",
+   "decision": "accepted",
+   "group": "synthetic-2026-32",
+   "id": "adc8c580db6d0552",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "915f4dc3ff726659",
+   "decision": "accepted",
+   "group": "synthetic-2026-32",
+   "id": "924333f428c1c20a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9d132063aac5f8d1",
+   "decision": "accepted",
+   "group": "synthetic-2026-33",
+   "id": "afe3204e25dec24d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d9db33e71f90edef",
+   "decision": "accepted",
+   "group": "synthetic-2026-33",
+   "id": "edcfe2058794bb52",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "505008242d59bd7c",
+   "decision": "accepted",
+   "group": "synthetic-2026-34",
+   "id": "c06bd477fcd399a5",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "775fe8708cefcf26",
+   "decision": "accepted",
+   "group": "synthetic-2026-35",
+   "id": "fe44b0f093031d7e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1d1662ef7ebfbd5c",
+   "decision": "accepted",
+   "group": "synthetic-2026-35",
+   "id": "7d44c3da6eab30c9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e0b9ed43c2c3ba43",
+   "decision": "accepted",
+   "group": "synthetic-2026-36",
+   "id": "446acea83c11402d",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "16580d62305a42c1",
+   "decision": "accepted",
+   "group": "synthetic-2026-36",
+   "id": "97d3760473a40d2b",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "19db43d7e2cd4215",
+   "decision": "accepted",
+   "group": "synthetic-2026-37",
+   "id": "e5e1dd8df9a24b99",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f6b3b0c64a333d1d",
+   "decision": "accepted",
+   "group": "synthetic-2026-37",
+   "id": "0d43124f8e6112de",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b9f7805254884fa8",
+   "decision": "accepted",
+   "group": "synthetic-2026-38",
+   "id": "4989ad8674de5dda",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8c39772c2458952f",
+   "decision": "accepted",
+   "group": "synthetic-2026-38",
+   "id": "899787d57c5028ac",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "78b821c4e3ab52a3",
+   "decision": "accepted",
+   "group": "synthetic-2026-39",
+   "id": "27ab03037ff0e56e",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "b0a390a580ff7247",
+   "decision": "accepted",
+   "group": "synthetic-2026-39",
+   "id": "a1af215c90b4a574",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "87243d724ff3e851",
+   "decision": "accepted",
+   "group": "synthetic-2026-40",
+   "id": "cd97ece872a2d714",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7f169f9a0bf4e88a",
+   "decision": "accepted",
+   "group": "synthetic-2026-40",
+   "id": "7bab2e1a7b344add",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6221bbafc24db82b",
+   "decision": "accepted",
+   "group": "synthetic-2026-41",
+   "id": "b82eed9f1df0bfd2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "933047e5487ac252",
+   "decision": "accepted",
+   "group": "synthetic-2026-41",
+   "id": "7ce4e76ab336f2e4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ec08c7306cf4844c",
+   "decision": "accepted",
+   "group": "synthetic-2026-42",
+   "id": "77c91c47194a798b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4f00ff7b5b004a44",
+   "decision": "accepted",
+   "group": "synthetic-2026-42",
+   "id": "b2cd0eabe62decc3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "13632e8fe9701ec5",
+   "decision": "accepted",
+   "group": "synthetic-2026-43",
+   "id": "770921d1ce76ef93",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "5550d29fc74cbefa",
+   "decision": "accepted",
+   "group": "synthetic-2026-43",
+   "id": "a613d2787ba6bf82",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "caf7af76770223cd",
+   "decision": "accepted",
+   "group": "synthetic-2026-44",
+   "id": "8b83332056893bdb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "592754a69c38de44",
+   "decision": "accepted",
+   "group": "synthetic-2026-45",
+   "id": "5b65c0ee7475f49c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ac26c4bd4e746e58",
+   "decision": "accepted",
+   "group": "synthetic-2026-47",
+   "id": "d3761db82fba7eeb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ab2d77185797744b",
+   "decision": "accepted",
+   "group": "synthetic-2026-47",
+   "id": "2773645088418178",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2db566bc0a7bd0ef",
+   "decision": "accepted",
+   "group": "synthetic-2026-48",
+   "id": "da0aad48c7aecea5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "89082104b391fd8d",
+   "decision": "accepted",
+   "group": "synthetic-2026-48",
+   "id": "126a4940b5e8e1f3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7f518ff526bebbec",
+   "decision": "accepted",
+   "group": "synthetic-2026-49",
+   "id": "0e9d1fdaa409ba56",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "1f9374177f3b1548",
+   "decision": "accepted",
+   "group": "synthetic-2026-49",
+   "id": "4d3e63e8d2bf5509",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "49b92b856ac13fb2",
+   "decision": "accepted",
+   "group": "synthetic-2026-50",
+   "id": "a6cb3664ba5bbf0f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ae81081576065cc6",
+   "decision": "accepted",
+   "group": "synthetic-2026-50",
+   "id": "ab7a13c325c39c09",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0c56329825789e2f",
+   "decision": "accepted",
+   "group": "synthetic-2026-51",
+   "id": "11891097bd980e19",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1ea3a43445788f28",
+   "decision": "accepted",
+   "group": "synthetic-2026-52",
+   "id": "d5409b2cfb4b68e7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "4567b6f83b6eda33",
+   "decision": "accepted",
+   "group": "synthetic-2026-52",
+   "id": "e2bcde97ff733777",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2ad69a1712fb4055",
+   "decision": "accepted",
+   "group": "synthetic-2026-53",
+   "id": "8052792b0bf8b9c4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "59222f805cc0c08e",
+   "decision": "accepted",
+   "group": "synthetic-2026-54",
+   "id": "3e6f1dcf6666c764",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a520810c3371ed32",
+   "decision": "accepted",
+   "group": "synthetic-2026-55",
+   "id": "125f2caa8a205547",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cf7812561d08e91f",
+   "decision": "accepted",
+   "group": "synthetic-2026-56",
+   "id": "57d162844aa1a259",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "50da439a09fd0cd0",
+   "decision": "accepted",
+   "group": "synthetic-2026-56",
+   "id": "dad142f26fb6e730",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b38d4cda24b6ccce",
+   "decision": "accepted",
+   "group": "synthetic-2026-57",
+   "id": "490c5298959fce4d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "597e38da7f48702d",
+   "decision": "accepted",
+   "group": "synthetic-2026-57",
+   "id": "ec47c3a95cf528c1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c5677413ccf3ea9c",
+   "decision": "accepted",
+   "group": "synthetic-2026-58",
+   "id": "c52a36008cfd70de",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "864d6a6d2adc9653",
+   "decision": "accepted",
+   "group": "synthetic-2026-58",
+   "id": "d2ee03437a8c2f49",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2bb38da1d13beb68",
+   "decision": "accepted",
+   "group": "synthetic-2026-59",
+   "id": "317ed2e48b027890",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0cbb2bc0d7382a38",
+   "decision": "accepted",
+   "group": "synthetic-2026-59",
+   "id": "5c3cdcb362610f20",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9b5b37f657aac0cd",
+   "decision": "accepted",
+   "group": "synthetic-2026-60",
+   "id": "f9939b509619c7fd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "56f3e22fc53fb18f",
+   "decision": "accepted",
+   "group": "synthetic-2026-60",
+   "id": "a025826a6d95b28d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "75d7769934a93ef2",
+   "decision": "accepted",
+   "group": "synthetic-2026-61",
+   "id": "c29810ed4ad86ab5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6683dbdc7b082ca1",
+   "decision": "accepted",
+   "group": "synthetic-2026-62",
+   "id": "086e6c9149f1041f",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d57705c72fe1e03b",
+   "decision": "accepted",
+   "group": "synthetic-2026-63",
+   "id": "5558236356372823",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "dc6901db2265562a",
+   "decision": "accepted",
+   "group": "synthetic-2026-63",
+   "id": "2b2b0c112372984f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "b7b9e685ae418f11",
+   "decision": "accepted",
+   "group": "synthetic-2026-64",
+   "id": "c8d30c4645286660",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f7bba56b0039447c",
+   "decision": "accepted",
+   "group": "synthetic-2026-64",
+   "id": "b5aa1a3aae6dd9b0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1f137e7581067413",
+   "decision": "accepted",
+   "group": "synthetic-2026-65",
+   "id": "62857fea458d05c4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bb0ca6d66bec5ed9",
+   "decision": "accepted",
+   "group": "synthetic-2026-66",
+   "id": "b0489de3dbd01685",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "54709354edf4af42",
+   "decision": "accepted",
+   "group": "synthetic-2026-66",
+   "id": "73550cb0836a7c43",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "da4c3994adb50e53",
+   "decision": "accepted",
+   "group": "synthetic-2026-67",
+   "id": "57a948040a45b414",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "95ff3e3bee0df914",
+   "decision": "accepted",
+   "group": "synthetic-2026-68",
+   "id": "9960aa8244032b42",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "100532069784a2ab",
+   "decision": "accepted",
+   "group": "synthetic-2026-69",
+   "id": "b5e101f51aa6d245",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a6d96bf81246fa01",
+   "decision": "accepted",
+   "group": "synthetic-2026-69",
+   "id": "7c944932e33537d6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b1c95321a2021219",
+   "decision": "accepted",
+   "group": "synthetic-2026-70",
+   "id": "76489108dcdf9e39",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6e4829705847e9b0",
+   "decision": "accepted",
+   "group": "synthetic-2026-70",
+   "id": "40a982728ea14aa1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b9d234898f7784af",
+   "decision": "accepted",
+   "group": "synthetic-2026-72",
+   "id": "dacc62426a801406",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "deb4cad28860504f",
+   "decision": "accepted",
+   "group": "synthetic-2026-72",
+   "id": "28cae3b5fb099bf5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "95242647e0f0955e",
+   "decision": "accepted",
+   "group": "synthetic-2026-73",
+   "id": "4fbbacc090bf3a10",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "794ed9b45f96d84b",
+   "decision": "accepted",
+   "group": "synthetic-2026-73",
+   "id": "599b3cb9c4e8f173",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e81a7548c52f2328",
+   "decision": "accepted",
+   "group": "synthetic-2026-74",
+   "id": "a43a897abd506901",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "83766b6f3360e7d6",
+   "decision": "accepted",
+   "group": "synthetic-2026-74",
+   "id": "8b088969ec5b5cbf",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "967c2fb9d339267e",
+   "decision": "accepted",
+   "group": "synthetic-2026-75",
+   "id": "9203f761d8223b15",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "763b61552f2a9680",
+   "decision": "accepted",
+   "group": "synthetic-2026-75",
+   "id": "1452d0d7d33a249d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0151aa54961869a1",
+   "decision": "accepted",
+   "group": "synthetic-2026-76",
+   "id": "9ea822019e21dd33",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "add2949ad21254d7",
+   "decision": "accepted",
+   "group": "synthetic-2026-76",
+   "id": "b6893779c9c290ec",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c2d3a86f5c78d6fd",
+   "decision": "accepted",
+   "group": "synthetic-2026-78",
+   "id": "2fde3efc3f93d63d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c0b4c2b5d740ecfb",
+   "decision": "accepted",
+   "group": "synthetic-2026-78",
+   "id": "2c5c42f514ae2827",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "43e0a2cdbd8fcbec",
+   "decision": "accepted",
+   "group": "synthetic-2026-79",
+   "id": "4ce778da711585d8",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e7a15e34fa8649e1",
+   "decision": "accepted",
+   "group": "synthetic-2026-79",
+   "id": "6dd6e0bab01770a5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "5c0461cc9b9db78d",
+   "decision": "accepted",
+   "group": "synthetic-2026-80",
+   "id": "94dc7b65e6cbf74a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "50e81678ff20bf20",
+   "decision": "accepted",
+   "group": "synthetic-2026-80",
+   "id": "01d6df204f70ccec",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bd1da0bba663ccff",
+   "decision": "accepted",
+   "group": "synthetic-2026-81",
+   "id": "adfbb05d27984068",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c3fd9575d0ca10e2",
+   "decision": "accepted",
+   "group": "synthetic-2026-81",
+   "id": "41d3d39e79b30c0f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3b603ae47088d7aa",
+   "decision": "accepted",
+   "group": "synthetic-2026-82",
+   "id": "4a350562bccb36f0",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e59b83f2fbe3334d",
+   "decision": "accepted",
+   "group": "synthetic-2026-82",
+   "id": "2eccff923a24e3c3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f2c79f9740842330",
+   "decision": "accepted",
+   "group": "synthetic-2026-83",
+   "id": "7c59c436e049bde8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "48f1fc1ad09dc91b",
+   "decision": "accepted",
+   "group": "synthetic-2026-83",
+   "id": "598e32fd5e650354",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d5993ca2b5f52c11",
+   "decision": "accepted",
+   "group": "synthetic-2026-84",
+   "id": "9a10f34e2a655d0f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "761470ee1411001d",
+   "decision": "accepted",
+   "group": "synthetic-2026-84",
+   "id": "9bf30db24aa5cabe",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7509dfbe95bb2381",
+   "decision": "accepted",
+   "group": "synthetic-2026-85",
+   "id": "67ebfae0a4db6283",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "32d277b279a5fd4a",
+   "decision": "accepted",
+   "group": "synthetic-2026-86",
+   "id": "b930e5d2edd342f0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b41f45645bb8993a",
+   "decision": "accepted",
+   "group": "synthetic-2026-86",
+   "id": "02fbc11d71d4ab08",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "cc5c61285afcd2c4",
+   "decision": "accepted",
+   "group": "synthetic-2026-87",
+   "id": "bda5862bc872ee7c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7fa0300efcd8acb3",
+   "decision": "accepted",
+   "group": "synthetic-2026-87",
+   "id": "274cd555f0cc86b1",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "b9c672baaa34e0bd",
+   "decision": "accepted",
+   "group": "synthetic-2026-92",
+   "id": "7cfc0a0c6bbbf680",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b8acdb79263d31bf",
+   "decision": "accepted",
+   "group": "synthetic-2026-92",
+   "id": "5c10f831b47c1106",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "74964f31e7e0f248",
+   "decision": "accepted",
+   "group": "synthetic-2026-93",
+   "id": "d3a0e95e355595b9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "70706d39b24ea500",
+   "decision": "accepted",
+   "group": "synthetic-2026-93",
+   "id": "e0dd5fa887d2eb48",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "61ff0926b0c50a0b",
+   "decision": "accepted",
+   "group": "synthetic-2026-94",
+   "id": "7e5387513d9dcf63",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "d7825e2921ab6a6f",
+   "decision": "accepted",
+   "group": "synthetic-2026-94",
+   "id": "c1c2aedffbd3f11b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "77814ba3a09ff066",
+   "decision": "accepted",
+   "group": "synthetic-2026-95",
+   "id": "c13c93fe2aaead94",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "83a8ff2dfebe1658",
+   "decision": "accepted",
+   "group": "synthetic-2026-96",
+   "id": "9bb4141549e38262",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "60798ce2b2a1fa2c",
+   "decision": "accepted",
+   "group": "synthetic-2026-96",
+   "id": "97d52980b3c7de0d",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "05a9b12ebf5b973e",
+   "decision": "accepted",
+   "group": "synthetic-2026-97",
+   "id": "ccfd4d79adcc95d4",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "49347603f9ae799c",
+   "decision": "accepted",
+   "group": "synthetic-2026-97",
+   "id": "96c15a553d0f5a4d",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "717a6a996564a4ff",
+   "decision": "accepted",
+   "group": "synthetic-2026-98",
+   "id": "a1e2730e9b2e843d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cea88be8ec9e14bc",
+   "decision": "accepted",
+   "group": "synthetic-2026-98",
+   "id": "f4bb93c5e5797b27",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "009453b70a6b46d3",
+   "decision": "accepted",
+   "group": "synthetic-2026-99",
+   "id": "43b383bea5dfb605",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7c030ef8327277c7",
+   "decision": "accepted",
+   "group": "synthetic-2026-99",
+   "id": "9f0e054c80dab788",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "727cd96d3eb645ef",
+   "decision": "accepted",
+   "group": "synthetic-2026-100",
+   "id": "515e601e49926610",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6f253d5bed62b5aa",
+   "decision": "accepted",
+   "group": "synthetic-2026-100",
+   "id": "5abd369dedae7987",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2838f1a7bd5797d1",
+   "decision": "accepted",
+   "group": "synthetic-2026-101",
+   "id": "dbdccd4bf47509ae",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1b02bb81e2d5b15f",
+   "decision": "accepted",
+   "group": "synthetic-2026-101",
+   "id": "2fd293544a8eb09a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cc1df6df80ae8d6b",
+   "decision": "accepted",
+   "group": "synthetic-2026-102",
+   "id": "f300c64f5ba38a6d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "312ad1f216300ff8",
+   "decision": "accepted",
+   "group": "synthetic-2026-102",
+   "id": "74c59be9c4b249ba",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "41dd517991d87581",
+   "decision": "accepted",
+   "group": "synthetic-2026-103",
+   "id": "c51b1887ad1c0641",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4cf7d9ceab863db7",
+   "decision": "accepted",
+   "group": "synthetic-2026-104",
+   "id": "83834b1d9f64e3b2",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "5a7ae444406e9a28",
+   "decision": "accepted",
+   "group": "synthetic-2026-104",
+   "id": "5308dc3c5dac2e15",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7a4a9f9486ad3b72",
+   "decision": "accepted",
+   "group": "synthetic-2026-105",
+   "id": "8f2b2216f394d969",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2f88131bc23ac5f7",
+   "decision": "accepted",
+   "group": "synthetic-2026-105",
+   "id": "2cca638d9b8d898b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "be8ea91ecd289030",
+   "decision": "accepted",
+   "group": "synthetic-2026-106",
+   "id": "3b95c7946ff17198",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c6164be0833de542",
+   "decision": "accepted",
+   "group": "synthetic-2026-107",
+   "id": "77fb092555b0fedd",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "21912bca92ebfa1b",
+   "decision": "accepted",
+   "group": "synthetic-2026-108",
+   "id": "6b3bc60a41cb9a6a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "ec6451208aad7b65",
+   "decision": "accepted",
+   "group": "synthetic-2026-108",
+   "id": "d148512fb38de6d0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "548579d7084997c9",
+   "decision": "accepted",
+   "group": "synthetic-2026-109",
+   "id": "cbe827ba39247b1f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a716c4de7a29b1b6",
+   "decision": "accepted",
+   "group": "synthetic-2026-109",
+   "id": "a08c8d5c73469c20",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "51eae6011098c1c3",
+   "decision": "accepted",
+   "group": "synthetic-2026-110",
+   "id": "52ed136b15192a2c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e9b0249bf0b7a79c",
+   "decision": "accepted",
+   "group": "synthetic-2026-111",
+   "id": "9c5559d4cd96fc6b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6a5723bf8b6fb069",
+   "decision": "accepted",
+   "group": "synthetic-2026-111",
+   "id": "02283dd4a4d01c05",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "17c43188326af961",
+   "decision": "accepted",
+   "group": "synthetic-2026-112",
+   "id": "3c79ae0159e7ee2f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "42ce9ecb4a4a8d24",
+   "decision": "accepted",
+   "group": "synthetic-2026-113",
+   "id": "fde5321045af9452",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "4d2fcf0bbaf51809",
+   "decision": "accepted",
+   "group": "synthetic-2026-113",
+   "id": "e769880cb371498d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "631c84edbb206f83",
+   "decision": "accepted",
+   "group": "synthetic-2026-114",
+   "id": "888e9de9864dea3d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "863e657a575f7536",
+   "decision": "accepted",
+   "group": "synthetic-2026-117",
+   "id": "fea49fa41261703c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f1d4f4e61ad9651d",
+   "decision": "accepted",
+   "group": "synthetic-2026-118",
+   "id": "3004af3b30183c76",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1be6df3753287861",
+   "decision": "accepted",
+   "group": "synthetic-2026-119",
+   "id": "26f768304a85f018",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a169904922b04eba",
+   "decision": "accepted",
+   "group": "synthetic-2026-119",
+   "id": "426adf41ad3ac9e2",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7a50ec211fddc827",
+   "decision": "accepted",
+   "group": "synthetic-2026-120",
+   "id": "bcf6087da5cefaf5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "74753c31672d0edc",
+   "decision": "accepted",
+   "group": "synthetic-2026-120",
+   "id": "17eff09266b4622a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0c92bfb4f55f252f",
+   "decision": "accepted",
+   "group": "synthetic-2026-121",
+   "id": "dd9ac07704b23227",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "43264759d6c27577",
+   "decision": "accepted",
+   "group": "synthetic-2026-121",
+   "id": "feba759d8da1d9d7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c9b71519c22658f6",
+   "decision": "accepted",
+   "group": "synthetic-2026-122",
+   "id": "0e629296ffb8f9ad",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8a07d5e6e1b10393",
+   "decision": "accepted",
+   "group": "synthetic-2026-122",
+   "id": "ebc3e720d0640789",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c40b4344a5b240d6",
+   "decision": "accepted",
+   "group": "synthetic-2026-123",
+   "id": "1f0ec318ae5e2c90",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "46ee8923f0125583",
+   "decision": "accepted",
+   "group": "synthetic-2026-123",
+   "id": "50d94504a37c95be",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4940c595bcd7c6c1",
+   "decision": "accepted",
+   "group": "synthetic-2026-124",
+   "id": "fd9756ae021c434e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "70207ca5945b1724",
+   "decision": "accepted",
+   "group": "synthetic-2026-124",
+   "id": "0144053dc8f77f79",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4460f8ed2ec4b3a8",
+   "decision": "accepted",
+   "group": "synthetic-2026-125",
+   "id": "e1dbb8730b5439a3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3c3b3671c6e8ad45",
+   "decision": "accepted",
+   "group": "synthetic-2026-125",
+   "id": "cc277c4d81f042bf",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8fa5750a52718fae",
+   "decision": "accepted",
+   "group": "synthetic-2026-126",
+   "id": "2e75d8f5e60441bd",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d9a45c4fad0d56c7",
+   "decision": "accepted",
+   "group": "synthetic-2026-126",
+   "id": "05a5be65ccac156e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "c3e2a0b2f149fe46",
+   "decision": "accepted",
+   "group": "synthetic-2026-127",
+   "id": "6b1dd85eefd0b9b3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3fdbc60acd33615a",
+   "decision": "accepted",
+   "group": "synthetic-2026-127",
+   "id": "f597a576d1af8b2f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c11d2edfe4eae109",
+   "decision": "accepted",
+   "group": "synthetic-2026-128",
+   "id": "f29d1d400d72746a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "51f4593154eb3160",
+   "decision": "accepted",
+   "group": "synthetic-2026-129",
+   "id": "1e40783c7a6baf4e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "7ef6549540f8b50b",
+   "decision": "accepted",
+   "group": "synthetic-2026-131",
+   "id": "5ebd8ef6b994d5e7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "5c9e48aeadbeb1e5",
+   "decision": "accepted",
+   "group": "synthetic-2026-131",
+   "id": "13e7bd19c64f14fc",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "99225b409d00c240",
+   "decision": "accepted",
+   "group": "synthetic-2026-132",
+   "id": "4e303c1df5fb60a1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ed44060763ea4c80",
+   "decision": "accepted",
+   "group": "synthetic-2026-132",
+   "id": "c6a2be5aa6bae7f3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6056fbe6004025d4",
+   "decision": "accepted",
+   "group": "synthetic-2026-133",
+   "id": "ebf421a285caac07",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bd09dcc8525240dd",
+   "decision": "accepted",
+   "group": "synthetic-2026-133",
+   "id": "cb8a2bb344d95d4d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a3081347157e352d",
+   "decision": "accepted",
+   "group": "synthetic-2026-134",
+   "id": "5eee4083eb6f8527",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "528b67caa82857c7",
+   "decision": "accepted",
+   "group": "synthetic-2026-134",
+   "id": "39f6477a1a2b24fb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "734b903ca306ea01",
+   "decision": "accepted",
+   "group": "synthetic-2026-137",
+   "id": "044ee58d1abd2309",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "11d582845ebea1d6",
+   "decision": "accepted",
+   "group": "synthetic-2026-137",
+   "id": "07f4c939f56762bc",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "74709f41dec441b4",
+   "decision": "accepted",
+   "group": "synthetic-2026-139",
+   "id": "4dabda7734d74991",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "44b691f1455ba736",
+   "decision": "accepted",
+   "group": "synthetic-2026-140",
+   "id": "b59e71978e4feac9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "216fd60014b76f50",
+   "decision": "accepted",
+   "group": "synthetic-2026-140",
+   "id": "227327e98af05941",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5b01258b37a14a73",
+   "decision": "accepted",
+   "group": "synthetic-2026-141",
+   "id": "2c59cb3751d14072",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3e42a77fcea9e40d",
+   "decision": "accepted",
+   "group": "synthetic-2026-142",
+   "id": "f66bb68c7dd3d200",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "868122ad3d5bb979",
+   "decision": "accepted",
+   "group": "synthetic-2026-143",
+   "id": "a4eecdb76ecf144b",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "fa4921cc3786c3ac",
+   "decision": "accepted",
+   "group": "synthetic-2026-144",
+   "id": "84f8730d0bc4f09e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "533fa903810615db",
+   "decision": "accepted",
+   "group": "synthetic-2026-144",
+   "id": "7b6c3b5197fb99c8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d1695d40eabc6e63",
+   "decision": "accepted",
+   "group": "synthetic-2026-145",
+   "id": "f403a693e72cf576",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7bbe2308e640a5a5",
+   "decision": "accepted",
+   "group": "synthetic-2026-145",
+   "id": "3d21b601a7de3784",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "05fd08ebf6002c61",
+   "decision": "accepted",
+   "group": "synthetic-2026-146",
+   "id": "8553dd882c4b8b3c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "92c65e9924ab79c5",
+   "decision": "accepted",
+   "group": "synthetic-2026-146",
+   "id": "3dfb1400f835e654",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ab74a0b1bb2b0339",
+   "decision": "accepted",
+   "group": "synthetic-2026-147",
+   "id": "1451172d231f077b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e9dc5a9ff17128c2",
+   "decision": "accepted",
+   "group": "synthetic-2026-147",
+   "id": "4016aae2ded0855d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "be394816c72e4951",
+   "decision": "accepted",
+   "group": "synthetic-2026-148",
+   "id": "0a46bdb7a760c698",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "be0b7ae0c95807c9",
+   "decision": "accepted",
+   "group": "synthetic-2026-148",
+   "id": "e3489c068aeb821a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "20ce1fe15fb744db",
+   "decision": "accepted",
+   "group": "synthetic-2026-149",
+   "id": "938a990b97b2afba",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "12d96df1cdac5bf9",
+   "decision": "accepted",
+   "group": "synthetic-2026-149",
+   "id": "551dc0ce33cf91f8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ec1eff2d4c1df069",
+   "decision": "accepted",
+   "group": "synthetic-2026-150",
+   "id": "ff288db23de9c037",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "041f4f1469580915",
+   "decision": "accepted",
+   "group": "synthetic-2026-151",
+   "id": "f1c47d8efe9fdcc1",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "0f58cb1b71425f96",
+   "decision": "accepted",
+   "group": "synthetic-2026-151",
+   "id": "649e71b025b2d2e3",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "cfce9a236f3debac",
+   "decision": "accepted",
+   "group": "synthetic-2026-152",
+   "id": "4b044b7a7d400351",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3d5508aec0a30d47",
+   "decision": "accepted",
+   "group": "synthetic-2026-152",
+   "id": "1d1edb32aee1bc42",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bae80376b13a7339",
+   "decision": "accepted",
+   "group": "synthetic-2026-153",
+   "id": "e921be49f6ec898a",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "9ae7917ce733ded0",
+   "decision": "accepted",
+   "group": "synthetic-2026-154",
+   "id": "9d112c5e2d7526e9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b41530c8cde3afa5",
+   "decision": "accepted",
+   "group": "synthetic-2026-154",
+   "id": "e587fb8b1dcd9ffe",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e48de338e3ec129e",
+   "decision": "accepted",
+   "group": "synthetic-2026-155",
+   "id": "0e0eadbd0248e78d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c73cee8ca4e7bbf0",
+   "decision": "accepted",
+   "group": "synthetic-2026-155",
+   "id": "cf4b49147491b09b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b72eb612a50a3b07",
+   "decision": "accepted",
+   "group": "synthetic-2026-156",
+   "id": "f70adaabbaf0a38e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4b7bdd981a229bf6",
+   "decision": "accepted",
+   "group": "synthetic-2026-157",
+   "id": "33a94b561c06441a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b9ae6a0582dfcde0",
+   "decision": "accepted",
+   "group": "synthetic-2026-157",
+   "id": "87493e867335b02b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cb9f2ec12f043891",
+   "decision": "accepted",
+   "group": "synthetic-2026-158",
+   "id": "334b94d086e98817",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c817cd6593ae62ac",
+   "decision": "accepted",
+   "group": "synthetic-2026-158",
+   "id": "3b7ab66cb1131ffa",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f997c544ff34b58e",
+   "decision": "accepted",
+   "group": "synthetic-2026-159",
+   "id": "3a02543168f57a04",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e17e529d04c06e72",
+   "decision": "accepted",
+   "group": "synthetic-2026-159",
+   "id": "304dcbd11ca783b5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b04268c57c297029",
+   "decision": "accepted",
+   "group": "synthetic-2026-160",
+   "id": "d4efedc52699a3fb",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2512aeb9eb549b4d",
+   "decision": "accepted",
+   "group": "synthetic-2026-160",
+   "id": "5bfdcfd7e14062b9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a44d8f8a7ff88912",
+   "decision": "accepted",
+   "group": "synthetic-2026-161",
+   "id": "a43e4bc52ea4723b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3bbfa815858a6207",
+   "decision": "accepted",
+   "group": "synthetic-2026-162",
+   "id": "f97a5265ba35aa59",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "4e53d7634504def4",
+   "decision": "accepted",
+   "group": "synthetic-2026-162",
+   "id": "121e0ac371aec56f",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "369678b36b96244a",
+   "decision": "accepted",
+   "group": "synthetic-2026-163",
+   "id": "78bd05c9e7c13d07",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e250a0b4746606f3",
+   "decision": "accepted",
+   "group": "synthetic-2026-164",
+   "id": "33dc0acb5ba1089d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6bce8c6722bc196f",
+   "decision": "accepted",
+   "group": "synthetic-2026-164",
+   "id": "8cbf0b7052c829c7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "32571998cbcaa40d",
+   "decision": "accepted",
+   "group": "synthetic-2026-165",
+   "id": "188cb2021d2b2fa2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6a5491d827ca2ab6",
+   "decision": "accepted",
+   "group": "synthetic-2026-165",
+   "id": "68a7b2214608d3ad",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a17118162b7fc215",
+   "decision": "accepted",
+   "group": "synthetic-2026-166",
+   "id": "44d3cf577ed89865",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "eae20def11507092",
+   "decision": "accepted",
+   "group": "synthetic-2026-166",
+   "id": "dcf4f95fd6ef1b46",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "017e67cf179904ec",
+   "decision": "accepted",
+   "group": "synthetic-2026-168",
+   "id": "afd870e9db191509",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7bd9b559bb1e928b",
+   "decision": "accepted",
+   "group": "synthetic-2026-168",
+   "id": "7eeb6e6cc520d4fe",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e5af3214377a1e1f",
+   "decision": "accepted",
+   "group": "synthetic-2026-169",
+   "id": "596c01e4912b33ed",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f1a072da2e019ff0",
+   "decision": "accepted",
+   "group": "synthetic-2026-170",
+   "id": "b0c503abf3cecd64",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "f9d72fb98741e4a0",
+   "decision": "accepted",
+   "group": "synthetic-2026-171",
+   "id": "8d4b14eaf2043ca4",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "10b3d91dca626caf",
+   "decision": "accepted",
+   "group": "synthetic-2026-171",
+   "id": "00aca0548ae8ed84",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d7e58ae7bdc929f7",
+   "decision": "accepted",
+   "group": "synthetic-2026-172",
+   "id": "5462b5e33e4556ca",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cee1e94e96cfbeb4",
+   "decision": "accepted",
+   "group": "synthetic-2026-172",
+   "id": "38290cc70127ef1a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "119028817923c6b1",
+   "decision": "accepted",
+   "group": "synthetic-2026-173",
+   "id": "6ec90ce53e02e179",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "d7eba243c6f60b6d",
+   "decision": "accepted",
+   "group": "synthetic-2026-174",
+   "id": "1b3c17f060a161c1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1ae8793e15ae7140",
+   "decision": "accepted",
+   "group": "synthetic-2026-174",
+   "id": "d96c54de517a3ce8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b1d5982c87445b92",
+   "decision": "accepted",
+   "group": "synthetic-2026-175",
+   "id": "9a06416d795ca4f8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9372f1de051f21f8",
+   "decision": "accepted",
+   "group": "synthetic-2026-176",
+   "id": "16f3aa9bdf594cbf",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8788be031d404ead",
+   "decision": "accepted",
+   "group": "synthetic-2026-176",
+   "id": "7d324abee34753c0",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e839928c73baeffe",
+   "decision": "accepted",
+   "group": "synthetic-2026-177",
+   "id": "65d44f8e06d385d1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1c1cb57d65a829d2",
+   "decision": "accepted",
+   "group": "synthetic-2026-177",
+   "id": "f2121c0612942a0d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2151d7fb2a1915bd",
+   "decision": "accepted",
+   "group": "synthetic-2026-178",
+   "id": "d750f12d664c3492",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "702e578ef913b207",
+   "decision": "accepted",
+   "group": "synthetic-2026-178",
+   "id": "e6b007fac89acc23",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f494af20ff33ea78",
+   "decision": "accepted",
+   "group": "synthetic-2026-179",
+   "id": "eef885233be085d3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "26b3b4312ac4a8ae",
+   "decision": "accepted",
+   "group": "synthetic-2026-180",
+   "id": "00dde6a0d203a3ec",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f8bef9284621e914",
+   "decision": "accepted",
+   "group": "synthetic-2026-180",
+   "id": "a436b40946714fd0",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3d436755bc046760",
+   "decision": "accepted",
+   "group": "synthetic-2026-181",
+   "id": "4437bdb1bef23199",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "730f1bd7cf7ec409",
+   "decision": "accepted",
+   "group": "synthetic-2026-181",
+   "id": "6f62e67033063a5d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "395530cf05622da2",
+   "decision": "accepted",
+   "group": "synthetic-2026-182",
+   "id": "cd83c2989184995d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bf915ea77b767777",
+   "decision": "accepted",
+   "group": "synthetic-2026-183",
+   "id": "d2309023ac1b5d02",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "785b0e9e49dc7e5f",
+   "decision": "accepted",
+   "group": "synthetic-2026-184",
+   "id": "d24a528f5f95b9fe",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "f9267c975637eb4c",
+   "decision": "accepted",
+   "group": "synthetic-2026-184",
+   "id": "0ea817c83691a37b",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "a667bda59e504c0d",
+   "decision": "accepted",
+   "group": "synthetic-2026-185",
+   "id": "40fea56d95f0f2d6",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "26501fbf04619c71",
+   "decision": "accepted",
+   "group": "synthetic-2026-185",
+   "id": "a383b374da881a58",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "85e365842104e540",
+   "decision": "accepted",
+   "group": "synthetic-2026-186",
+   "id": "1f0dab54324c5397",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3e54f2fb6082f4f5",
+   "decision": "accepted",
+   "group": "synthetic-2026-186",
+   "id": "1d2c598eefbb73df",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c7ca4aa361a9db79",
+   "decision": "accepted",
+   "group": "synthetic-2026-187",
+   "id": "4c3eba78234ed4b9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "02052c25e3a6ad28",
+   "decision": "accepted",
+   "group": "synthetic-2026-187",
+   "id": "db1904f7776632e7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cb3f066034d27889",
+   "decision": "accepted",
+   "group": "synthetic-2026-188",
+   "id": "643605c8f0e92bae",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0bfb03231059aaf8",
+   "decision": "accepted",
+   "group": "synthetic-2026-188",
+   "id": "e0a9c25baa70207b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7d0b9c9e705b4914",
+   "decision": "accepted",
+   "group": "synthetic-2026-189",
+   "id": "b0af6292c785ac08",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "714b21edfa207f9a",
+   "decision": "accepted",
+   "group": "synthetic-2026-189",
+   "id": "4e574d0440adee89",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6acaf36b871a51d8",
+   "decision": "accepted",
+   "group": "synthetic-2026-190",
+   "id": "99e1f0678e0b5803",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9c7ada51713d6368",
+   "decision": "accepted",
+   "group": "synthetic-2026-190",
+   "id": "8d41b24c5ab4f12f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b954dd3b572bc838",
+   "decision": "accepted",
+   "group": "synthetic-2026-191",
+   "id": "37c389edf00c97dc",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ba00d248ee9b6f10",
+   "decision": "accepted",
+   "group": "synthetic-2026-192",
+   "id": "c790470e88d269f7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c2f92528c1bce565",
+   "decision": "accepted",
+   "group": "synthetic-2026-192",
+   "id": "34a40db62ecbdb7e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "44b66d7b2d5ad555",
+   "decision": "accepted",
+   "group": "synthetic-2026-193",
+   "id": "3cf3b2e4fd43f6e3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c11260cba61f8835",
+   "decision": "accepted",
+   "group": "synthetic-2026-193",
+   "id": "f851510290e046dc",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "529fbb76c364876d",
+   "decision": "accepted",
+   "group": "synthetic-2026-194",
+   "id": "33dab5090ef30bdd",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "ebecc01489fa51c6",
+   "decision": "accepted",
+   "group": "synthetic-2026-194",
+   "id": "597156e5b106052a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "68f3ef3e35547852",
+   "decision": "accepted",
+   "group": "synthetic-2026-195",
+   "id": "0f39584080739a79",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f57e8ef7992654d6",
+   "decision": "accepted",
+   "group": "synthetic-2026-195",
+   "id": "fd4327dc2fd03c9d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4811533b95a695f8",
+   "decision": "accepted",
+   "group": "synthetic-2026-197",
+   "id": "e40d6071e9702fb6",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3fccbd7c8b149169",
+   "decision": "accepted",
+   "group": "synthetic-2026-197",
+   "id": "fdd09ce2f1aef812",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2f22d5555a970e3f",
+   "decision": "accepted",
+   "group": "synthetic-2026-198",
+   "id": "89a67de5d8d4b8e6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "eeaca291f162eec8",
+   "decision": "accepted",
+   "group": "synthetic-2026-198",
+   "id": "e853bbc3acb99849",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9c38cb43be579731",
+   "decision": "accepted",
+   "group": "synthetic-2026-199",
+   "id": "3bcdd3d23ada94f1",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "6f82f4296d268b01",
+   "decision": "accepted",
+   "group": "synthetic-2026-199",
+   "id": "46486050c32a2eb7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "19dce88bc19a5665",
+   "decision": "accepted",
+   "group": "synthetic-2026-200",
+   "id": "db91db83f51decd3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "36382ebff1c91f5c",
+   "decision": "accepted",
+   "group": "synthetic-2026-200",
+   "id": "79ad3cc547549373",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0b21a6c84a7e8fe4",
+   "decision": "accepted",
+   "group": "synthetic-2026-201",
+   "id": "84b2a8bb8e3d406c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "364e873966546c42",
+   "decision": "accepted",
+   "group": "synthetic-2026-201",
+   "id": "ecbd24be5b256833",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b93ba83a35b43079",
+   "decision": "accepted",
+   "group": "synthetic-2026-203",
+   "id": "0c96960ac6b3ee5c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "15058856b1e133a5",
+   "decision": "accepted",
+   "group": "synthetic-2026-203",
+   "id": "32467e9591d3bb8c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "58206db5b74e74a3",
+   "decision": "accepted",
+   "group": "synthetic-2026-204",
+   "id": "8496f7f69fe3ffd1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "310c23a2286a1139",
+   "decision": "accepted",
+   "group": "synthetic-2026-205",
+   "id": "88aff1d491a380d3",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d891ba80c2ab7c34",
+   "decision": "accepted",
+   "group": "synthetic-2026-206",
+   "id": "536949d645757546",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "230d713d481594b5",
+   "decision": "accepted",
+   "group": "synthetic-2026-206",
+   "id": "d8ae90c1a06220e5",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3626fff31b959d28",
+   "decision": "accepted",
+   "group": "synthetic-2026-208",
+   "id": "40fcdc0a057bc11e",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "0fc0a9026a537b1b",
+   "decision": "accepted",
+   "group": "synthetic-2026-208",
+   "id": "5b28fe863bf9be9a",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "343d6557a36f0350",
+   "decision": "accepted",
+   "group": "synthetic-2026-209",
+   "id": "95551eec64782312",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c61364f9ff5ce6fb",
+   "decision": "accepted",
+   "group": "synthetic-2026-209",
+   "id": "d2d622fe13b74e5a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9f7b5db149aacc90",
+   "decision": "accepted",
+   "group": "synthetic-2026-210",
+   "id": "d14469c65ed3cc33",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0a57cd3b4c3bfaff",
+   "decision": "accepted",
+   "group": "synthetic-2026-210",
+   "id": "09002c764ce3d4ca",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f8896152d2123d37",
+   "decision": "accepted",
+   "group": "synthetic-2026-211",
+   "id": "d7afbfae4ef12b73",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e914f8cd4dceec1a",
+   "decision": "accepted",
+   "group": "synthetic-2026-211",
+   "id": "cdfb31925d4e2880",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "87f9c1ec2fc63d6d",
+   "decision": "accepted",
+   "group": "synthetic-2026-212",
+   "id": "d725d4d1f8be9ca0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cbfeab11c3fee627",
+   "decision": "accepted",
+   "group": "synthetic-2026-213",
+   "id": "74118bd819882647",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1d68fbd6e4f3acc9",
+   "decision": "accepted",
+   "group": "synthetic-2026-213",
+   "id": "14b55d262af9dd94",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a79ede2c07ceb0df",
+   "decision": "accepted",
+   "group": "synthetic-2026-214",
+   "id": "a40649045396b79f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f99c4d38184e00cd",
+   "decision": "accepted",
+   "group": "synthetic-2026-215",
+   "id": "f765b39308a9b406",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ed5620a860f25d82",
+   "decision": "accepted",
+   "group": "synthetic-2026-216",
+   "id": "c958cf6199cc7dd0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "97602bcea3a453b1",
+   "decision": "accepted",
+   "group": "synthetic-2026-217",
+   "id": "0c704d1f3f6621cf",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "aa0220e94380f927",
+   "decision": "accepted",
+   "group": "synthetic-2026-217",
+   "id": "9016f0904f053e63",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "0a133e03b5a6223f",
+   "decision": "accepted",
+   "group": "synthetic-2026-218",
+   "id": "92999a624c64ad06",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a81ef27994bdecee",
+   "decision": "accepted",
+   "group": "synthetic-2026-218",
+   "id": "59a5be48d5be7efe",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b1ff408a5b0dbffb",
+   "decision": "accepted",
+   "group": "synthetic-2026-219",
+   "id": "49867526a6b034a0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ddeedfa344cade18",
+   "decision": "accepted",
+   "group": "synthetic-2026-219",
+   "id": "960c3d43fbb89ec1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d220d19347505dc6",
+   "decision": "accepted",
+   "group": "synthetic-2026-220",
+   "id": "23085afea3fc065a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "860eb5009e465e33",
+   "decision": "accepted",
+   "group": "synthetic-2026-220",
+   "id": "288f71a928c31b21",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7c3c28502c0c90fa",
+   "decision": "accepted",
+   "group": "synthetic-2026-221",
+   "id": "000ed64252bbaef6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d509035e52a741a2",
+   "decision": "accepted",
+   "group": "synthetic-2026-221",
+   "id": "982962e825b3747d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4632e2ae598c5cfc",
+   "decision": "accepted",
+   "group": "synthetic-2026-223",
+   "id": "bedb1947b71ac93a",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7c623e35e1c86166",
+   "decision": "accepted",
+   "group": "synthetic-2026-223",
+   "id": "c0b4cc7d555d4b08",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "aa38fe4800ea1716",
+   "decision": "accepted",
+   "group": "synthetic-2026-224",
+   "id": "18dd774633c09efc",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2a030a46b65e1127",
+   "decision": "accepted",
+   "group": "synthetic-2026-224",
+   "id": "ca2cef2079f758dc",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "61afad1e9dd456c2",
+   "decision": "accepted",
+   "group": "synthetic-2026-225",
+   "id": "a968f7904fda4c27",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "116382ad0de44657",
+   "decision": "accepted",
+   "group": "synthetic-2026-226",
+   "id": "df552f515e5a9453",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c7c371ba103bd741",
+   "decision": "accepted",
+   "group": "synthetic-2026-228",
+   "id": "649942f94decd788",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e836cff2377c3964",
+   "decision": "accepted",
+   "group": "synthetic-2026-229",
+   "id": "ee7779ae22f497f6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "626b203f2c9945a1",
+   "decision": "accepted",
+   "group": "synthetic-2026-229",
+   "id": "ac2e15f32944cff9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0d6b2ad92900d7cb",
+   "decision": "accepted",
+   "group": "synthetic-2026-230",
+   "id": "e629540864c56280",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "143acc8d5857912a",
+   "decision": "accepted",
+   "group": "synthetic-2026-231",
+   "id": "7b126c981c50be81",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f9f3269a8dd34816",
+   "decision": "accepted",
+   "group": "synthetic-2026-231",
+   "id": "7d13afcba476c00b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a2e07345e6b4f9d9",
+   "decision": "accepted",
+   "group": "synthetic-2026-232",
+   "id": "e061a8b4865db425",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "43fa5a941916d567",
+   "decision": "accepted",
+   "group": "synthetic-2026-232",
+   "id": "16306f0894c0de53",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e6a52979577091b6",
+   "decision": "accepted",
+   "group": "synthetic-2026-233",
+   "id": "d75096768c3c04c4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a626c0ff5201d7d4",
+   "decision": "accepted",
+   "group": "synthetic-2026-233",
+   "id": "7f7008de7a615efd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5d0d6eba034cd837",
+   "decision": "accepted",
+   "group": "synthetic-2026-234",
+   "id": "8387e5f36bfb0005",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "95eb6a172d495c03",
+   "decision": "accepted",
+   "group": "synthetic-2026-234",
+   "id": "eb5d4afefc0f1ed5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3598810afcc23604",
+   "decision": "accepted",
+   "group": "synthetic-2026-235",
+   "id": "a9d78af2aab0f7a3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c91d31c182bcd98f",
+   "decision": "accepted",
+   "group": "synthetic-2026-236",
+   "id": "79ee3ad0db02e769",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "983543025a65c404",
+   "decision": "accepted",
+   "group": "synthetic-2026-236",
+   "id": "657480da524c6ef3",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "9d5a60b204ed742e",
+   "decision": "accepted",
+   "group": "synthetic-2026-237",
+   "id": "f7b9a8167d87793e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "344181cb186d913f",
+   "decision": "accepted",
+   "group": "synthetic-2026-237",
+   "id": "d89fc99ebb0da529",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5bdae83246e2a48b",
+   "decision": "accepted",
+   "group": "synthetic-2026-239",
+   "id": "1b1e571619f00375",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "943c91c2dc694d9d",
+   "decision": "accepted",
+   "group": "synthetic-2026-239",
+   "id": "6f8d55c3f964f593",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "889d95a70eea18ce",
+   "decision": "accepted",
+   "group": "synthetic-2026-240",
+   "id": "5586576f1c77f9a4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f2ae0bc432e47cf9",
+   "decision": "accepted",
+   "group": "synthetic-2026-240",
+   "id": "7e06c0c710cf528b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9a0d68b165ee8135",
+   "decision": "accepted",
+   "group": "synthetic-2026-241",
+   "id": "684c82ec4d2a5f55",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "9077b2d25df5d132",
+   "decision": "accepted",
+   "group": "synthetic-2026-241",
+   "id": "6b5ff2081fdb909d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a37157997d7a6498",
+   "decision": "accepted",
+   "group": "synthetic-2026-242",
+   "id": "05f8b0d7f915ed75",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4cf74d4c1a92f0cc",
+   "decision": "accepted",
+   "group": "synthetic-2026-242",
+   "id": "04de0a0dcd27690d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2d6b86bc17a04ec3",
+   "decision": "accepted",
+   "group": "synthetic-2026-243",
+   "id": "1f866a810cd89293",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9b9a63818c5ce7d7",
+   "decision": "accepted",
+   "group": "synthetic-2026-243",
+   "id": "cd11f35af69c14aa",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a17c6c598fd60182",
+   "decision": "accepted",
+   "group": "synthetic-2026-244",
+   "id": "fec225bd7df6fd70",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "ed243098bdb3a133",
+   "decision": "accepted",
+   "group": "synthetic-2026-244",
+   "id": "b83fa9185016ed27",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "daac723d90821451",
+   "decision": "accepted",
+   "group": "synthetic-2026-246",
+   "id": "4cf7cd9ed57eb118",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e353b69ec6c43f7f",
+   "decision": "accepted",
+   "group": "synthetic-2026-246",
+   "id": "b92e9b042fb0cdde",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "5171c19f4377bc79",
+   "decision": "accepted",
+   "group": "synthetic-2026-247",
+   "id": "bb8ae1fbf9f5e2e6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b20ef58b55461fcc",
+   "decision": "accepted",
+   "group": "synthetic-2026-247",
+   "id": "d0aa02f8c04beee1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "44571cab50f39544",
+   "decision": "accepted",
+   "group": "synthetic-2026-248",
+   "id": "e8600d7f6675c4a0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "58e543f921e50b33",
+   "decision": "accepted",
+   "group": "synthetic-2026-248",
+   "id": "7e2d007832aad9bd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5c08389a1c2589e7",
+   "decision": "accepted",
+   "group": "synthetic-2026-249",
+   "id": "435bc6109d55411f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a6b1d38f7bae9b08",
+   "decision": "accepted",
+   "group": "synthetic-2026-249",
+   "id": "a0245be2e4eeff84",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "64ee2f62e18c88e1",
+   "decision": "accepted",
+   "group": "synthetic-2026-250",
+   "id": "13f50dcba5aafab7",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b4b5f930e4e30480",
+   "decision": "accepted",
+   "group": "synthetic-2026-250",
+   "id": "32b6261e8222a414",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "aa343355914069dd",
+   "decision": "accepted",
+   "group": "synthetic-2026-251",
+   "id": "10d369dc1ba46401",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8c9fe02aedde8181",
+   "decision": "accepted",
+   "group": "synthetic-2026-252",
+   "id": "4dc822ef7a8431bb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9a73c91a6020da3e",
+   "decision": "accepted",
+   "group": "synthetic-2026-252",
+   "id": "f270b2521e1db918",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "09071a6a499bf1f5",
+   "decision": "accepted",
+   "group": "synthetic-2026-254",
+   "id": "4aba870e7c820585",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "50b8127654cc187a",
+   "decision": "accepted",
+   "group": "synthetic-2026-254",
+   "id": "ac5d4f914fbe28c0",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "086d2047a89c3678",
+   "decision": "accepted",
+   "group": "synthetic-2026-255",
+   "id": "7549c2d04d3649f0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f8c9fd1dfc70bc71",
+   "decision": "accepted",
+   "group": "synthetic-2026-255",
+   "id": "46db74f8e0e5cffd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f66a373ef610d2b2",
+   "decision": "accepted",
+   "group": "synthetic-2026-256",
+   "id": "c363b536a459f46c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "77d5690e44113fff",
+   "decision": "accepted",
+   "group": "synthetic-2026-256",
+   "id": "dddb27aaf6d8df8a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2c3c9e57182402ba",
+   "decision": "accepted",
+   "group": "synthetic-2026-257",
+   "id": "792219b1f16ba848",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cae0e59e51aba178",
+   "decision": "accepted",
+   "group": "synthetic-2026-257",
+   "id": "acca906e03fac8e2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1b11604e422cf596",
+   "decision": "accepted",
+   "group": "synthetic-2026-258",
+   "id": "05984664629e6a3e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "75a744c8abb12bcc",
+   "decision": "accepted",
+   "group": "synthetic-2026-258",
+   "id": "773516abfb092d1a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1308f9308d5199b0",
+   "decision": "accepted",
+   "group": "synthetic-2026-260",
+   "id": "f18e217bd064fbfa",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3876bbaf19130257",
+   "decision": "accepted",
+   "group": "synthetic-2026-260",
+   "id": "4cfecad1868fc54a",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "bf6966a3f883905d",
+   "decision": "accepted",
+   "group": "synthetic-2026-262",
+   "id": "5bdc81616620ef1c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "bb8ebf5c106ffd6b",
+   "decision": "accepted",
+   "group": "synthetic-2026-262",
+   "id": "6f18fcdffff6dc2e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "db0fc8699a52612d",
+   "decision": "accepted",
+   "group": "synthetic-2026-264",
+   "id": "f55d1c394be8c064",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a217151dc6b0973c",
+   "decision": "accepted",
+   "group": "synthetic-2026-264",
+   "id": "83349b4b18dee67f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b7923df76402bce1",
+   "decision": "accepted",
+   "group": "synthetic-2026-265",
+   "id": "04ba0664f3e5db33",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9941e63a92a319e2",
+   "decision": "accepted",
+   "group": "synthetic-2026-265",
+   "id": "c438776fc77ce40d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f857086514d7ad5c",
+   "decision": "accepted",
+   "group": "synthetic-2026-266",
+   "id": "cc63eedb36b3b250",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "05dc98648c3de58a",
+   "decision": "accepted",
+   "group": "synthetic-2026-267",
+   "id": "8be8991e94fd11cd",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e3fc7408d7ee2710",
+   "decision": "accepted",
+   "group": "synthetic-2026-270",
+   "id": "ffe6390ff908e74b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "530183b8a68c5d7b",
+   "decision": "accepted",
+   "group": "synthetic-2026-270",
+   "id": "640f6af0e414c27e",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "464018e67e3c914e",
+   "decision": "accepted",
+   "group": "synthetic-2026-271",
+   "id": "7bb68a455044c01b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5d70d7fe0ec83dbf",
+   "decision": "accepted",
+   "group": "synthetic-2026-271",
+   "id": "f09d53a47b3e0b04",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a7e4856d12142798",
+   "decision": "accepted",
+   "group": "synthetic-2026-274",
+   "id": "2010eaef1c5d2174",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "24a560a9713e0e74",
+   "decision": "accepted",
+   "group": "synthetic-2026-274",
+   "id": "82cabb59c90b230c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e307c32dc0bb88a7",
+   "decision": "accepted",
+   "group": "synthetic-2026-275",
+   "id": "4ee45ae25ccda25b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f894f98736e85df5",
+   "decision": "accepted",
+   "group": "synthetic-2026-275",
+   "id": "fa188c1232bf5aa0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "84be4fa6277c8337",
+   "decision": "accepted",
+   "group": "synthetic-2026-276",
+   "id": "59865f9584cbc0e2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d9a1c0023fe63c30",
+   "decision": "accepted",
+   "group": "synthetic-2026-278",
+   "id": "d2a517733893a298",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cb6c5631deea39c0",
+   "decision": "accepted",
+   "group": "synthetic-2026-278",
+   "id": "0e09bab342cc315c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "412da6660d94aa40",
+   "decision": "accepted",
+   "group": "synthetic-2026-279",
+   "id": "9a0152ab2490e5ed",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "84c938356e8f3a47",
+   "decision": "accepted",
+   "group": "synthetic-2026-279",
+   "id": "12ea4b01c2c8da22",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "14e6caca864a3240",
+   "decision": "accepted",
+   "group": "synthetic-2026-280",
+   "id": "5e509ecf5d68668b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "359f2cb3afb4407e",
+   "decision": "accepted",
+   "group": "synthetic-2026-280",
+   "id": "3e9696923bcd2d77",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "02aa21adf4c3b3fd",
+   "decision": "accepted",
+   "group": "synthetic-2026-281",
+   "id": "f901c9a7b0405f5a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "23bf3df72bf039f7",
+   "decision": "accepted",
+   "group": "synthetic-2026-281",
+   "id": "e5f239cef2aa1115",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8ee878a7517e5fe6",
+   "decision": "accepted",
+   "group": "synthetic-2026-282",
+   "id": "62b2142543c050c0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "6bae40d0d0768f37",
+   "decision": "accepted",
+   "group": "synthetic-2026-282",
+   "id": "c4a623735c84f12a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "0ff1048bc26434b3",
+   "decision": "accepted",
+   "group": "synthetic-2026-283",
+   "id": "3b29419a746254dc",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6c2f9c0b0619f2af",
+   "decision": "accepted",
+   "group": "synthetic-2026-284",
+   "id": "8c165f20ddfdff79",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6f95166ba0d5b96a",
+   "decision": "accepted",
+   "group": "synthetic-2026-284",
+   "id": "b7d6b52d741e3ab8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "991fd73c09f6d474",
+   "decision": "accepted",
+   "group": "synthetic-2026-285",
+   "id": "5d04d475a8dc6fbb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "16e33983e96c22f1",
+   "decision": "accepted",
+   "group": "synthetic-2026-285",
+   "id": "099d3844b66f9c42",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6bfcaee0b115a500",
+   "decision": "accepted",
+   "group": "synthetic-2026-286",
+   "id": "534e13384300008a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9b45547282f7dd1e",
+   "decision": "accepted",
+   "group": "synthetic-2026-286",
+   "id": "4fa35210c305e4c8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ac0308eb2d994445",
+   "decision": "accepted",
+   "group": "synthetic-2026-288",
+   "id": "4df06c1ee7439aa0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4ea453bdb0081ab1",
+   "decision": "accepted",
+   "group": "synthetic-2026-290",
+   "id": "7c88b824256ee14f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8e5aa29c45bcd76b",
+   "decision": "accepted",
+   "group": "synthetic-2026-290",
+   "id": "8284b1c508b7f63e",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "cfe5d8ab5bc87fe7",
+   "decision": "accepted",
+   "group": "synthetic-2026-292",
+   "id": "9d4bc3887727ad08",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f00799fae62d6e43",
+   "decision": "accepted",
+   "group": "synthetic-2026-292",
+   "id": "a58016a34a168769",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d46ec78e152a337f",
+   "decision": "accepted",
+   "group": "synthetic-2026-293",
+   "id": "0bca9c1a61e49921",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a0e44793f0921597",
+   "decision": "accepted",
+   "group": "synthetic-2026-295",
+   "id": "7d386dc4a911c66d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8673d577d8604956",
+   "decision": "accepted",
+   "group": "synthetic-2026-296",
+   "id": "df8310148a80fb59",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "26d892366ab51d6e",
+   "decision": "accepted",
+   "group": "synthetic-2026-296",
+   "id": "61a3d5bb6ae1668b",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "6a0709b6f504e29a",
+   "decision": "accepted",
+   "group": "synthetic-2026-298",
+   "id": "8fa9a3de5b2f1418",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d70fb90884365622",
+   "decision": "accepted",
+   "group": "synthetic-2026-298",
+   "id": "5462fa6e844bb33e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8d1a6bcb25e7a65d",
+   "decision": "accepted",
+   "group": "synthetic-2026-299",
+   "id": "4c568815f7e4ea5e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "862374f0ce200636",
+   "decision": "accepted",
+   "group": "synthetic-2026-299",
+   "id": "cae2989e7bad56af",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b8704daa6758dfa6",
+   "decision": "accepted",
+   "group": "synthetic-2026-300",
+   "id": "687a9d3ec43e2c1a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "547782d604637073",
+   "decision": "accepted",
+   "group": "synthetic-2026-300",
+   "id": "38c91a8869a5722e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3ddf6e4ce3d29573",
+   "decision": "accepted",
+   "group": "synthetic-2026-301",
+   "id": "eb954e87eec4c79c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "036cf7da7757d2b7",
+   "decision": "accepted",
+   "group": "synthetic-2026-301",
+   "id": "38a39104b58396e5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8e7649e4be70816c",
+   "decision": "accepted",
+   "group": "synthetic-2026-302",
+   "id": "8a6892452e00a679",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "2f1b482aa3796fed",
+   "decision": "accepted",
+   "group": "synthetic-2026-302",
+   "id": "0f1223ea212ad330",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e2c685b35f23862c",
+   "decision": "accepted",
+   "group": "synthetic-2026-303",
+   "id": "0d4073c77b2c5011",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9538df9163b6bed6",
+   "decision": "accepted",
+   "group": "synthetic-2026-303",
+   "id": "7f7c12cb68ae8537",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a01ac1a866234de2",
+   "decision": "accepted",
+   "group": "synthetic-2026-304",
+   "id": "1add9480389b04d8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5daed1727f927ecb",
+   "decision": "accepted",
+   "group": "synthetic-2026-304",
+   "id": "f74111b4deecf0b9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1d1a09723acfda89",
+   "decision": "accepted",
+   "group": "synthetic-2026-306",
+   "id": "b549154ce8803876",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "569c4eab180f34d1",
+   "decision": "accepted",
+   "group": "synthetic-2026-307",
+   "id": "f9b87773ea63602b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "03a98b7b852103c1",
+   "decision": "accepted",
+   "group": "synthetic-2026-308",
+   "id": "6fc6f14a044cacb9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2fad089ecd4e94fc",
+   "decision": "accepted",
+   "group": "synthetic-2026-308",
+   "id": "0c65976e222cb4e2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3bbd169ce783fe50",
+   "decision": "accepted",
+   "group": "synthetic-2026-309",
+   "id": "a2d633ca12bfe6f7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f92a6ba941f94cb0",
+   "decision": "accepted",
+   "group": "synthetic-2026-310",
+   "id": "633e7ad4428ab5b4",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "528e5be3f20bfccf",
+   "decision": "accepted",
+   "group": "synthetic-2026-310",
+   "id": "41595bbbc3553d05",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e78e17a663028f98",
+   "decision": "accepted",
+   "group": "synthetic-2026-312",
+   "id": "e4696b7471d261db",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "9050251d540c12d6",
+   "decision": "accepted",
+   "group": "synthetic-2026-312",
+   "id": "d4786ab5b3f27315",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "4fe865f26f571b6f",
+   "decision": "accepted",
+   "group": "synthetic-2026-314",
+   "id": "b8d8d0c9199a689b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "112ad1ed6cf01b95",
+   "decision": "accepted",
+   "group": "synthetic-2026-314",
+   "id": "0509601f4b3187d0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "efc27c3d9d0cc85f",
+   "decision": "accepted",
+   "group": "synthetic-2026-315",
+   "id": "6b8022cc3264a298",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "223bcfec0b14c415",
+   "decision": "accepted",
+   "group": "synthetic-2026-315",
+   "id": "ce2c7d6a284ac8c2",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "97fd9e0c97c65fd5",
+   "decision": "accepted",
+   "group": "synthetic-2026-316",
+   "id": "9197187828917aa2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5c2614810f8e6ab3",
+   "decision": "accepted",
+   "group": "synthetic-2026-316",
+   "id": "21a2765710b3275e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "818355bfa817b026",
+   "decision": "accepted",
+   "group": "synthetic-2026-317",
+   "id": "950da1cb16b71ef4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5e4aaa1bf2776f91",
+   "decision": "accepted",
+   "group": "synthetic-2026-317",
+   "id": "5f79fedb1f246300",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "60ca02490dfccbd8",
+   "decision": "accepted",
+   "group": "synthetic-2026-318",
+   "id": "ebc3e8b074c05d13",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b5df465f204a949f",
+   "decision": "accepted",
+   "group": "synthetic-2026-318",
+   "id": "c98e35bfb438eb62",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0c92d7447bafec11",
+   "decision": "accepted",
+   "group": "synthetic-2026-319",
+   "id": "1a778a525e14d0c0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fd940797c173f5f5",
+   "decision": "accepted",
+   "group": "synthetic-2026-319",
+   "id": "1d1de6141e1e9c5a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "61243dbd51e297ad",
+   "decision": "accepted",
+   "group": "synthetic-2026-320",
+   "id": "f1f5984b2985e2de",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2d27ae9c1026dc3b",
+   "decision": "accepted",
+   "group": "synthetic-2026-320",
+   "id": "7c511aa36a10876f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "22ee00e4b2a92700",
+   "decision": "accepted",
+   "group": "synthetic-2026-321",
+   "id": "7dba87a35e5e09ff",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ede7e46bade4b008",
+   "decision": "accepted",
+   "group": "synthetic-2026-323",
+   "id": "642515f59cb76a79",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e783909ac5ea7e0f",
+   "decision": "accepted",
+   "group": "synthetic-2026-323",
+   "id": "a4193b7307d8aa96",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b8f7c2eae258851e",
+   "decision": "accepted",
+   "group": "synthetic-2026-324",
+   "id": "f67c378fd822b349",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b96e10fcb0dc4354",
+   "decision": "accepted",
+   "group": "synthetic-2026-324",
+   "id": "a1db7ee94141c69b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "edf25af84f388502",
+   "decision": "accepted",
+   "group": "synthetic-2026-325",
+   "id": "006ff69dd79e4d06",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "dcb1a29b3d0da028",
+   "decision": "accepted",
+   "group": "synthetic-2026-325",
+   "id": "108812dca4d772c3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fc2d6d5af62ca781",
+   "decision": "accepted",
+   "group": "synthetic-2026-326",
+   "id": "1c3ada719b50e22a",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "545754d7081f666a",
+   "decision": "accepted",
+   "group": "synthetic-2026-326",
+   "id": "bc5a376ad86c4266",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "1c488f13a33c7de1",
+   "decision": "accepted",
+   "group": "synthetic-2026-327",
+   "id": "b3f4b8ceb1bdfc6f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "febc4bdef63df7b1",
+   "decision": "accepted",
+   "group": "synthetic-2026-327",
+   "id": "030b5434ae60c9d4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9766a07c0669661c",
+   "decision": "accepted",
+   "group": "synthetic-2026-328",
+   "id": "0f52eda695a8c55e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9b6f7e8a585d68cb",
+   "decision": "accepted",
+   "group": "synthetic-2026-328",
+   "id": "4e77e42f18ce4d89",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3a4c62e04b94e7ca",
+   "decision": "accepted",
+   "group": "synthetic-2026-329",
+   "id": "695a55dbedd40c85",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1ed7ead84973c9d4",
+   "decision": "accepted",
+   "group": "synthetic-2026-330",
+   "id": "98c7f6fe4a922743",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "90f46f7c06fc9200",
+   "decision": "accepted",
+   "group": "synthetic-2026-331",
+   "id": "0f246990aedb4b12",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "356b5d8e4ebc2df4",
+   "decision": "accepted",
+   "group": "synthetic-2026-332",
+   "id": "3f5816f303b56ee8",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "a884c215cef1c3c0",
+   "decision": "accepted",
+   "group": "synthetic-2026-332",
+   "id": "920d632949a78118",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "70e260781dfebba6",
+   "decision": "accepted",
+   "group": "synthetic-2026-334",
+   "id": "9de81982db3dbbf9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f1db147c0f74900b",
+   "decision": "accepted",
+   "group": "synthetic-2026-334",
+   "id": "d7a352c5bcae6f48",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "991c8faac53c3fcb",
+   "decision": "accepted",
+   "group": "synthetic-2026-335",
+   "id": "a21e95f1d75dad75",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "214e8f822e53e514",
+   "decision": "accepted",
+   "group": "synthetic-2026-337",
+   "id": "a71fad00f0e53805",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9dfe0d7308b0abec",
+   "decision": "accepted",
+   "group": "synthetic-2026-337",
+   "id": "7f089c1a08905586",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "41c643fd938ddfc5",
+   "decision": "accepted",
+   "group": "synthetic-2026-338",
+   "id": "363830b9487dab76",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "994528c10fe4af1d",
+   "decision": "accepted",
+   "group": "synthetic-2026-338",
+   "id": "4685e6704c0cc6e6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "952efb37ac19ac12",
+   "decision": "accepted",
+   "group": "synthetic-2026-340",
+   "id": "81d6b0b15e6f5f81",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fb4d89ae9aa28380",
+   "decision": "accepted",
+   "group": "synthetic-2026-340",
+   "id": "437b470c7c08c74c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "059e5948b89adc78",
+   "decision": "accepted",
+   "group": "synthetic-2026-341",
+   "id": "16d48d1b3a85379a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1238ef6d510bf3e0",
+   "decision": "accepted",
+   "group": "synthetic-2026-342",
+   "id": "6b9df039abdc7698",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9ec50dd2b051ceab",
+   "decision": "accepted",
+   "group": "synthetic-2026-343",
+   "id": "0edd904259af2c6c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c86bdacbebb4d534",
+   "decision": "accepted",
+   "group": "synthetic-2026-343",
+   "id": "f3384cae355e44fb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2759336963db8740",
+   "decision": "accepted",
+   "group": "synthetic-2026-344",
+   "id": "8707872fae067c83",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "90988c0dd885ef0b",
+   "decision": "accepted",
+   "group": "synthetic-2026-344",
+   "id": "dbd59a7c0634f6a3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "63e73aa78c09f085",
+   "decision": "accepted",
+   "group": "synthetic-2026-345",
+   "id": "4644fbdd90b0eda2",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c3a529425060b856",
+   "decision": "accepted",
+   "group": "synthetic-2026-345",
+   "id": "974ee7e621867c68",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "24590ab1481ef988",
+   "decision": "accepted",
+   "group": "synthetic-2026-346",
+   "id": "cf52d67f96185738",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "67f4d3b9a9c30664",
+   "decision": "accepted",
+   "group": "synthetic-2026-346",
+   "id": "e8df0d49403c2498",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "df5474e6ac1c238f",
+   "decision": "accepted",
+   "group": "synthetic-2026-347",
+   "id": "96981f8c0feabda0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "63c53b636ebe27f9",
+   "decision": "accepted",
+   "group": "synthetic-2026-347",
+   "id": "df3860d8e04b462f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e59f6aec39faeb2a",
+   "decision": "accepted",
+   "group": "synthetic-2026-348",
+   "id": "dafb86931db89631",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "76e54a71acd4a361",
+   "decision": "accepted",
+   "group": "synthetic-2026-349",
+   "id": "79b48c3f174d7241",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fb038f7c85895bef",
+   "decision": "accepted",
+   "group": "synthetic-2026-349",
+   "id": "cc175a6138199d48",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "409952a4a44129b7",
+   "decision": "accepted",
+   "group": "synthetic-2026-350",
+   "id": "876a3a1b2544e3b6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fddef92b4a834d7c",
+   "decision": "accepted",
+   "group": "synthetic-2026-351",
+   "id": "03531bf3f6631d59",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0ccb30ffb2ffb11b",
+   "decision": "accepted",
+   "group": "synthetic-2026-351",
+   "id": "8798f4882fcb2080",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "431ecdbc7b15b0e3",
+   "decision": "accepted",
+   "group": "synthetic-2026-352",
+   "id": "b0b477fd1a0dc128",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3342d56c2dcecb9b",
+   "decision": "accepted",
+   "group": "synthetic-2026-352",
+   "id": "9e8fd76aa7da5c04",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "094809c67b2baf58",
+   "decision": "accepted",
+   "group": "synthetic-2026-353",
+   "id": "7ae1ef85e21eadaa",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ad7f97ddab725cc1",
+   "decision": "accepted",
+   "group": "synthetic-2026-353",
+   "id": "6f8f3d1a76a6e28b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "06d102224a4571d3",
+   "decision": "accepted",
+   "group": "synthetic-2026-354",
+   "id": "9c79a20c5542dea2",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "81a943a42fc63f20",
+   "decision": "accepted",
+   "group": "synthetic-2026-354",
+   "id": "1d053f9fbcbc4fd5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "13d1490d45080c95",
+   "decision": "accepted",
+   "group": "synthetic-2026-355",
+   "id": "5af3b7b1117a0c40",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6fd4ccadca1ce85a",
+   "decision": "accepted",
+   "group": "synthetic-2026-355",
+   "id": "42c5ae60c2188dac",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c69b4e3bb9c531b6",
+   "decision": "accepted",
+   "group": "synthetic-2026-356",
+   "id": "63555cb92b64f0e9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b8f4a853d9b7970c",
+   "decision": "accepted",
+   "group": "synthetic-2026-357",
+   "id": "48cd62cd2acc8a20",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "284b4573ccb48732",
+   "decision": "accepted",
+   "group": "synthetic-2026-357",
+   "id": "d1fe1b60131b06e6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9c02d0e95eb14443",
+   "decision": "accepted",
+   "group": "synthetic-2026-358",
+   "id": "eb8042b301509db6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "68ffcd23c8a4664d",
+   "decision": "accepted",
+   "group": "synthetic-2026-358",
+   "id": "2fc16124af6afa70",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "922b4ec66fe41136",
+   "decision": "accepted",
+   "group": "synthetic-2026-359",
+   "id": "e74406e9309d6ae7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "df9c0e81b46af4e4",
+   "decision": "accepted",
+   "group": "synthetic-2026-359",
+   "id": "9ecd30806966008b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "11548eee2a3fe3b0",
+   "decision": "accepted",
+   "group": "synthetic-2026-362",
+   "id": "3f9ff665b2ef0838",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ccb54ba913f4aa7f",
+   "decision": "accepted",
+   "group": "synthetic-2026-362",
+   "id": "4ba73d6f5e2c5ade",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "91a62ff00a8b461e",
+   "decision": "accepted",
+   "group": "synthetic-2026-363",
+   "id": "39ee293eb2298525",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "cd166d3d64c4029a",
+   "decision": "accepted",
+   "group": "synthetic-2026-364",
+   "id": "9397ad88ec79513e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "46b186f4746fe9be",
+   "decision": "accepted",
+   "group": "synthetic-2026-364",
+   "id": "5c7f7c6b56555b0d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c2e44d6dba923fa2",
+   "decision": "accepted",
+   "group": "synthetic-2026-365",
+   "id": "5a9abf090fe02744",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "300eb7c71fc88d3d",
+   "decision": "accepted",
+   "group": "synthetic-2026-365",
+   "id": "35ad14da1358909f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8d1b2c7655029ff4",
+   "decision": "accepted",
+   "group": "synthetic-2026-366",
+   "id": "ea2b8d2bd572d988",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "111a6762a607a872",
+   "decision": "accepted",
+   "group": "synthetic-2026-366",
+   "id": "5f11ab212780534a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f9c547fd985b76b2",
+   "decision": "accepted",
+   "group": "synthetic-2026-367",
+   "id": "03b9f4a37e62975a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "f7b3485f10360581",
+   "decision": "accepted",
+   "group": "synthetic-2026-368",
+   "id": "aefdf06cf7422141",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "eefecfa598eac223",
+   "decision": "accepted",
+   "group": "synthetic-2026-368",
+   "id": "c84d295a2d509ea0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "84177258843f3891",
+   "decision": "accepted",
+   "group": "synthetic-2026-369",
+   "id": "81f54f242d31a35a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "4c5f7d44e3bc19a2",
+   "decision": "accepted",
+   "group": "synthetic-2026-370",
+   "id": "2b3caf052da49c2f",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "3019025dcd562ea7",
+   "decision": "accepted",
+   "group": "synthetic-2026-370",
+   "id": "68d57376c9ae565e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "452c221c849cbadc",
+   "decision": "accepted",
+   "group": "synthetic-2026-371",
+   "id": "f160d7352cb54804",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2301cae23a350cef",
+   "decision": "accepted",
+   "group": "synthetic-2026-371",
+   "id": "d4678e4aa24aa3da",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "509eb747edf5be43",
+   "decision": "accepted",
+   "group": "synthetic-2026-372",
+   "id": "541af2c3190a2a42",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9bab735786852453",
+   "decision": "accepted",
+   "group": "synthetic-2026-372",
+   "id": "3a19c488275fee46",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "77d2d3465429ad04",
+   "decision": "accepted",
+   "group": "synthetic-2026-373",
+   "id": "e48936ba5a6f04ff",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "00d3eb0aabf2fe6c",
+   "decision": "accepted",
+   "group": "synthetic-2026-373",
+   "id": "cc33945250d1d5db",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "299396464cc9303e",
+   "decision": "accepted",
+   "group": "synthetic-2026-374",
+   "id": "1155a0258ad79ba9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f1f3aa4660e10e06",
+   "decision": "accepted",
+   "group": "synthetic-2026-375",
+   "id": "35197edcddcdcaee",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c17d015b4ca5f1e8",
+   "decision": "accepted",
+   "group": "synthetic-2026-375",
+   "id": "56153c0d8d82d35b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "690f8c1dffc12dee",
+   "decision": "accepted",
+   "group": "synthetic-2026-376",
+   "id": "ed1a2d1c2f6a41fd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1dc9e79a11633e53",
+   "decision": "accepted",
+   "group": "synthetic-2026-376",
+   "id": "13a6d66a208fc030",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3790819753c5fbcb",
+   "decision": "accepted",
+   "group": "synthetic-2026-377",
+   "id": "8d737493177f3ea4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "49a7ef3fef5c46dd",
+   "decision": "accepted",
+   "group": "synthetic-2026-377",
+   "id": "e39e30abcb778ac1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "86b37b278cdef831",
+   "decision": "accepted",
+   "group": "synthetic-2026-378",
+   "id": "f0422b39169d416c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "53d5d6e9d621564e",
+   "decision": "accepted",
+   "group": "synthetic-2026-378",
+   "id": "2d5124d34189e931",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6c366e7c307bc223",
+   "decision": "accepted",
+   "group": "synthetic-2026-379",
+   "id": "3ccdfe734955871d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1b12190ed8248d2e",
+   "decision": "accepted",
+   "group": "synthetic-2026-379",
+   "id": "aa420432909bfd21",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2cf598f75559efa6",
+   "decision": "accepted",
+   "group": "synthetic-2026-380",
+   "id": "8a70075e806a164b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "381d9a7d4957600e",
+   "decision": "accepted",
+   "group": "synthetic-2026-380",
+   "id": "550e0ecc994936e3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7e11e9e3e8dc43bb",
+   "decision": "accepted",
+   "group": "synthetic-2026-382",
+   "id": "1a0a58e24fe5170b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "80988f106a002a6a",
+   "decision": "accepted",
+   "group": "synthetic-2026-382",
+   "id": "5afaec1819e19f94",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0aa58a82cca2106d",
+   "decision": "accepted",
+   "group": "synthetic-2026-383",
+   "id": "f554a25b642767ae",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "fd710423a784badb",
+   "decision": "accepted",
+   "group": "synthetic-2026-383",
+   "id": "0e8f887fadbd92e8",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8e59375b799d1c22",
+   "decision": "accepted",
+   "group": "synthetic-2026-384",
+   "id": "35a4eae7e8298e2f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ddf90a4d6cfb6cbe",
+   "decision": "accepted",
+   "group": "synthetic-2026-386",
+   "id": "9e715cefb8d92fe3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "12e1877c9c3cfff2",
+   "decision": "accepted",
+   "group": "synthetic-2026-387",
+   "id": "d98167e4d8df30f8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "02db53cd7825b12f",
+   "decision": "accepted",
+   "group": "synthetic-2026-387",
+   "id": "2bb8624c72dd7d01",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6d18067841ae7a94",
+   "decision": "accepted",
+   "group": "synthetic-2026-388",
+   "id": "75246ffd192ba639",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c0895d0dbfa73521",
+   "decision": "accepted",
+   "group": "synthetic-2026-389",
+   "id": "b95a7db05dac1d7e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1a207ddb45902d06",
+   "decision": "accepted",
+   "group": "synthetic-2026-390",
+   "id": "c52953f8a6d78215",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "56487ed6a37f0703",
+   "decision": "accepted",
+   "group": "synthetic-2026-390",
+   "id": "ba05ee2d8e36c4fc",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d8189cb3c17804c8",
+   "decision": "accepted",
+   "group": "synthetic-2026-391",
+   "id": "e49cfd9df6450716",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f58e52bbc76cb040",
+   "decision": "accepted",
+   "group": "synthetic-2026-392",
+   "id": "a11810797cd09efc",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "76a6df64810c6c35",
+   "decision": "accepted",
+   "group": "synthetic-2026-392",
+   "id": "10df2335a4cab00d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "512135adbc09a540",
+   "decision": "accepted",
+   "group": "synthetic-2026-393",
+   "id": "d0841788efaf314f",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d52d64feb0057e01",
+   "decision": "accepted",
+   "group": "synthetic-2026-394",
+   "id": "a2b9d3a0db8befe7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b14a54a495bf787a",
+   "decision": "accepted",
+   "group": "synthetic-2026-394",
+   "id": "bb7dbdc9c668d83c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fd569badc0c0a1f9",
+   "decision": "accepted",
+   "group": "synthetic-2026-395",
+   "id": "286606c942048186",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "eaf35ae5ef112b4d",
+   "decision": "accepted",
+   "group": "synthetic-2026-395",
+   "id": "1058a338985d0f0c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "37cddbc526cb6626",
+   "decision": "accepted",
+   "group": "synthetic-2026-396",
+   "id": "acb1ddc6f3bb10f7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "34379700d2cdb597",
+   "decision": "accepted",
+   "group": "synthetic-2026-397",
+   "id": "73b027648d6ada1d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "6532911a101afb2e",
+   "decision": "accepted",
+   "group": "synthetic-2026-397",
+   "id": "9e88308910c990ac",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a2a96f6640bbb494",
+   "decision": "accepted",
+   "group": "synthetic-2026-398",
+   "id": "a21ec61a837cd1a8",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "9ee4c68a7c5abbb8",
+   "decision": "accepted",
+   "group": "synthetic-2026-398",
+   "id": "9c6d437efbd762ff",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ccc280ab507f50f7",
+   "decision": "accepted",
+   "group": "synthetic-2026-399",
+   "id": "bcd5e0d3bc1c7e16",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "9126afa511b5347d",
+   "decision": "accepted",
+   "group": "synthetic-2026-399",
+   "id": "6e75eb001ab46226",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "324693c4b096bd27",
+   "decision": "accepted",
+   "group": "synthetic-2026-402",
+   "id": "f8640a85a2c54956",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a6eabd7515bdb7f4",
+   "decision": "accepted",
+   "group": "synthetic-2026-403",
+   "id": "62c6801f2a29789e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ea2fb6cb19501181",
+   "decision": "accepted",
+   "group": "synthetic-2026-404",
+   "id": "ba43ba7f603f4746",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "59f6b6b7d9afc964",
+   "decision": "accepted",
+   "group": "synthetic-2026-404",
+   "id": "3906d530a0add052",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d6b1800a580b8a5c",
+   "decision": "accepted",
+   "group": "synthetic-2026-405",
+   "id": "7a069c977f64bdd4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3ce6100f9fb9bf66",
+   "decision": "accepted",
+   "group": "synthetic-2026-405",
+   "id": "d2af5ded3e682db5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "952e908c9b359b78",
+   "decision": "accepted",
+   "group": "synthetic-2026-406",
+   "id": "28b7150f2e85c149",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "352c82c682957cfe",
+   "decision": "accepted",
+   "group": "synthetic-2026-407",
+   "id": "0010df95067838f6",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "040ef5e631df51c5",
+   "decision": "accepted",
+   "group": "synthetic-2026-407",
+   "id": "c23dae2d71b0f497",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "700eac0955d89879",
+   "decision": "accepted",
+   "group": "synthetic-2026-408",
+   "id": "a8cb609a8196155f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "85d92d2338b6fb80",
+   "decision": "accepted",
+   "group": "synthetic-2026-408",
+   "id": "60b2cf7fe2b15723",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5e4c812263a75ae7",
+   "decision": "accepted",
+   "group": "synthetic-2026-409",
+   "id": "99d0d2a739e5799c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d47aa390cd72c47e",
+   "decision": "accepted",
+   "group": "synthetic-2026-409",
+   "id": "92271443400c55bb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c4dc68f73abf0f01",
+   "decision": "accepted",
+   "group": "synthetic-2026-410",
+   "id": "cf7c477c6b1c6eb4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6ea52c84f28b6112",
+   "decision": "accepted",
+   "group": "synthetic-2026-410",
+   "id": "7ff43e57014106f3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a0cbbf28577761fb",
+   "decision": "accepted",
+   "group": "synthetic-2026-411",
+   "id": "a6f2aaeb3fcd0cd3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ddf60229bd492d22",
+   "decision": "accepted",
+   "group": "synthetic-2026-411",
+   "id": "dfd8aaf436b99cd9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "59f0d12f31c06c42",
+   "decision": "accepted",
+   "group": "synthetic-2026-412",
+   "id": "c78ff875b187f50d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0d55b44ee7bf10d9",
+   "decision": "accepted",
+   "group": "synthetic-2026-412",
+   "id": "2d18f7e612a685b4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9d1590b7a9564a14",
+   "decision": "accepted",
+   "group": "synthetic-2026-413",
+   "id": "f269482318a3eb3b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7de42263293197d2",
+   "decision": "accepted",
+   "group": "synthetic-2026-413",
+   "id": "1834e5c43081cdb2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "dc782e5bee7b3b00",
+   "decision": "accepted",
+   "group": "synthetic-2026-414",
+   "id": "6bcf45f47aa44e18",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e2a1ab8ab649489d",
+   "decision": "accepted",
+   "group": "synthetic-2026-415",
+   "id": "bd6c0b0059e25d32",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6cc90a582e969c81",
+   "decision": "accepted",
+   "group": "synthetic-2026-415",
+   "id": "e8addaa6c5905ab2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5b60e3102c746e7c",
+   "decision": "accepted",
+   "group": "synthetic-2026-416",
+   "id": "0093963810f91064",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2fe47d05b763f7a5",
+   "decision": "accepted",
+   "group": "synthetic-2026-416",
+   "id": "636846fd73a15388",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "12dc211af713cf7a",
+   "decision": "accepted",
+   "group": "synthetic-2026-419",
+   "id": "2294b4f0dd40caee",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "60b529fb12ff588d",
+   "decision": "accepted",
+   "group": "synthetic-2026-420",
+   "id": "2bd62b6ec7ff7478",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f88fa26758f5de6f",
+   "decision": "accepted",
+   "group": "synthetic-2026-420",
+   "id": "e6e82e14a1f264e4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "90a541f9c2afdb0d",
+   "decision": "accepted",
+   "group": "synthetic-2026-421",
+   "id": "0c07a1896306eb35",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "73c0f7b036970abd",
+   "decision": "accepted",
+   "group": "synthetic-2026-422",
+   "id": "be7fd4413ae8b423",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b894f799228e02d2",
+   "decision": "accepted",
+   "group": "synthetic-2026-422",
+   "id": "f2369a00a03ea1e0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "020a682bef082de2",
+   "decision": "accepted",
+   "group": "synthetic-2026-423",
+   "id": "d6bb4d0d962c4341",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f84da467e05c6658",
+   "decision": "accepted",
+   "group": "synthetic-2026-423",
+   "id": "0f12c03471510e83",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "298ce264a61451ba",
+   "decision": "accepted",
+   "group": "synthetic-2026-424",
+   "id": "189e441c3c6a5a73",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b4af2919caf647f8",
+   "decision": "accepted",
+   "group": "synthetic-2026-425",
+   "id": "2fee99454acf2893",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a3d3ba2baa02e7e8",
+   "decision": "accepted",
+   "group": "synthetic-2026-425",
+   "id": "152b3b2415dd532f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d2ef58f304f61ca8",
+   "decision": "accepted",
+   "group": "synthetic-2026-426",
+   "id": "c0bec4a196180081",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "93827910b5af69b0",
+   "decision": "accepted",
+   "group": "synthetic-2026-426",
+   "id": "ecb27880b261362c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c20e58f1a05f6262",
+   "decision": "accepted",
+   "group": "synthetic-2026-427",
+   "id": "7750dad3a0b9aa94",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "303ed73a865da6bd",
+   "decision": "accepted",
+   "group": "synthetic-2026-427",
+   "id": "477a3f3f27689603",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1f5fd9e2b70205b9",
+   "decision": "accepted",
+   "group": "synthetic-2026-428",
+   "id": "1c190a3d9084abc4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "25f8e81d8bb7474a",
+   "decision": "accepted",
+   "group": "synthetic-2026-428",
+   "id": "59dbfe3ec79a9707",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5e1ef44bb3218df1",
+   "decision": "accepted",
+   "group": "synthetic-2026-429",
+   "id": "e5e0b7b8f0d04ac2",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a64e32ca9cc34dbf",
+   "decision": "accepted",
+   "group": "synthetic-2026-429",
+   "id": "4197814273d85018",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "4c0bad743a580377",
+   "decision": "accepted",
+   "group": "synthetic-2026-430",
+   "id": "5f2e9302ee6d860b",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "f902719148d9b508",
+   "decision": "accepted",
+   "group": "synthetic-2026-430",
+   "id": "f29db28be429d7dc",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "1adbfd80f34be4ab",
+   "decision": "accepted",
+   "group": "synthetic-2026-431",
+   "id": "e4b6f1ebdf2295f4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "352c232a19f188c1",
+   "decision": "accepted",
+   "group": "synthetic-2026-431",
+   "id": "29bc1827de5ec344",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "38935690771a5541",
+   "decision": "accepted",
+   "group": "synthetic-2026-432",
+   "id": "d1c6c60da6ee3168",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "992b976687db3745",
+   "decision": "accepted",
+   "group": "synthetic-2026-432",
+   "id": "f148f806486b7a90",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "60003c0044bb1de0",
+   "decision": "accepted",
+   "group": "synthetic-2026-434",
+   "id": "0a05859d23cda014",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e56f3f6be47575b1",
+   "decision": "accepted",
+   "group": "synthetic-2026-434",
+   "id": "9ced3cae2e50bbe3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "b712b23706e3ad63",
+   "decision": "accepted",
+   "group": "synthetic-2026-435",
+   "id": "6cec8e7d13d523df",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7f1c627dbb04e08b",
+   "decision": "accepted",
+   "group": "synthetic-2026-435",
+   "id": "775cb7e2479f7a20",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b0fb045c92c41829",
+   "decision": "accepted",
+   "group": "synthetic-2026-436",
+   "id": "adb2855573ba0972",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "da7d4e582d792d1e",
+   "decision": "accepted",
+   "group": "synthetic-2026-437",
+   "id": "b2cbfed9be71992c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "31f221562b8694d4",
+   "decision": "accepted",
+   "group": "synthetic-2026-438",
+   "id": "6ad9c683becf8ef5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "8699e39328b29df4",
+   "decision": "accepted",
+   "group": "synthetic-2026-438",
+   "id": "6b44c844e427a60d",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "3782d121570b61c0",
+   "decision": "accepted",
+   "group": "synthetic-2026-439",
+   "id": "d96b79a980ab2388",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ebc8d8509173d289",
+   "decision": "accepted",
+   "group": "synthetic-2026-440",
+   "id": "9b368c1112d60ed4",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "1c364181b6a93fef",
+   "decision": "accepted",
+   "group": "synthetic-2026-440",
+   "id": "4c9f1be806f3101e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "0c27c2873c9cd2fd",
+   "decision": "accepted",
+   "group": "synthetic-2026-441",
+   "id": "12c5369e5bbee63a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f79ca3b1e907ec37",
+   "decision": "accepted",
+   "group": "synthetic-2026-441",
+   "id": "8dbc441d9b16bf6d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d1718fdc9c2d6297",
+   "decision": "accepted",
+   "group": "synthetic-2026-442",
+   "id": "6528df00f8e9613f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0b0a76109e399109",
+   "decision": "accepted",
+   "group": "synthetic-2026-442",
+   "id": "d8365fdbabd0843d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8a5fea03659cae3d",
+   "decision": "accepted",
+   "group": "synthetic-2026-443",
+   "id": "ad120e2acc09b910",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "b67d6d1d29310e77",
+   "decision": "accepted",
+   "group": "synthetic-2026-443",
+   "id": "77cec72b454984b4",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "78c03f3d5614f02c",
+   "decision": "accepted",
+   "group": "synthetic-2026-444",
+   "id": "f1638a16d231f245",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1c999a3416302d62",
+   "decision": "accepted",
+   "group": "synthetic-2026-444",
+   "id": "a8a9cfcd45dfe58a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5d65eaa89c20a87f",
+   "decision": "accepted",
+   "group": "synthetic-2026-445",
+   "id": "a5831e244a9baf25",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0ba7e39a014b6e48",
+   "decision": "accepted",
+   "group": "synthetic-2026-446",
+   "id": "8f98ddfe18868758",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2986346d84054cbd",
+   "decision": "accepted",
+   "group": "synthetic-2026-446",
+   "id": "c93a93f06b95f4bd",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "639e5d95f01b715a",
+   "decision": "accepted",
+   "group": "synthetic-2026-447",
+   "id": "3f82c39483a235e7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a35ca6e02f92a156",
+   "decision": "accepted",
+   "group": "synthetic-2026-448",
+   "id": "b0e47b9b921d5340",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "2b36cb7b00dfeb46",
+   "decision": "accepted",
+   "group": "synthetic-2026-449",
+   "id": "ea7e0c1a66efab80",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7df185848da83ddf",
+   "decision": "accepted",
+   "group": "synthetic-2026-449",
+   "id": "8c66721236e94c72",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8fa7aae08db3e84a",
+   "decision": "accepted",
+   "group": "synthetic-2026-450",
+   "id": "fa65a070211ed562",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "36125a80e7da618d",
+   "decision": "accepted",
+   "group": "synthetic-2026-451",
+   "id": "71a610834bb51c0f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b89a0cb8611603c8",
+   "decision": "accepted",
+   "group": "synthetic-2026-451",
+   "id": "eefbd9f14585acce",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "60761e758b9003d1",
+   "decision": "accepted",
+   "group": "synthetic-2026-452",
+   "id": "e7667eb9f7c3e791",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3a944449e24d9854",
+   "decision": "accepted",
+   "group": "synthetic-2026-452",
+   "id": "1601edf05ff77476",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "48af0ed4c80c554e",
+   "decision": "accepted",
+   "group": "synthetic-2026-454",
+   "id": "7fa4ff5d72191ebc",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "dc0a8f146028caa3",
+   "decision": "accepted",
+   "group": "synthetic-2026-454",
+   "id": "320d7d992fd71525",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2dd2d0f9391de54e",
+   "decision": "accepted",
+   "group": "synthetic-2026-457",
+   "id": "fc36236a5adb8ad1",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "cca30b38313213be",
+   "decision": "accepted",
+   "group": "synthetic-2026-457",
+   "id": "4179d735f2fd3dc5",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "1d5a9f73ebb38c14",
+   "decision": "accepted",
+   "group": "synthetic-2026-458",
+   "id": "3cbfec218976358a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "fc39f3a13cfd5156",
+   "decision": "accepted",
+   "group": "synthetic-2026-458",
+   "id": "81ea004a9f453075",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "2458294b4497edf7",
+   "decision": "accepted",
+   "group": "synthetic-2026-459",
+   "id": "66987b1d7c9fdfe6",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "fe3f873ce1eeb5c6",
+   "decision": "accepted",
+   "group": "synthetic-2026-460",
+   "id": "f21309f3b579bcdd",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "929d0c56a0547b95",
+   "decision": "accepted",
+   "group": "synthetic-2026-460",
+   "id": "5cdfa87fb2813655",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b19d15248ff03474",
+   "decision": "accepted",
+   "group": "synthetic-2026-461",
+   "id": "df672ecb213cc8a0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b9cb612966be7aee",
+   "decision": "accepted",
+   "group": "synthetic-2026-461",
+   "id": "cb0a5975a3d26c59",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "39aceacf5ffda93c",
+   "decision": "accepted",
+   "group": "synthetic-2026-462",
+   "id": "5918d9035b1b5f92",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a6d64c4cadafbc9d",
+   "decision": "accepted",
+   "group": "synthetic-2026-462",
+   "id": "2ea6f67cc980ac5d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "64a2b4380fbe92fb",
+   "decision": "accepted",
+   "group": "synthetic-2026-463",
+   "id": "2d7c3f8bda44cada",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "94f934890d089ad6",
+   "decision": "accepted",
+   "group": "synthetic-2026-463",
+   "id": "9f20bd8436e5d53b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "7b0c67517ced83be",
+   "decision": "accepted",
+   "group": "synthetic-2026-464",
+   "id": "7f93fd6bcddb155f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e8b1ca3ad15fb12d",
+   "decision": "accepted",
+   "group": "synthetic-2026-464",
+   "id": "a89fac3a338ade74",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9919a4f5029dd5d4",
+   "decision": "accepted",
+   "group": "synthetic-2026-465",
+   "id": "b5d37a1b0077317d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "816272a719a88927",
+   "decision": "accepted",
+   "group": "synthetic-2026-465",
+   "id": "3772f37b9d9f4c9a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e56accba703b1b21",
+   "decision": "accepted",
+   "group": "synthetic-2026-466",
+   "id": "f6e9296fe0786107",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "329b4267f88804fc",
+   "decision": "accepted",
+   "group": "synthetic-2026-466",
+   "id": "a3bb3400a7a31361",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9521136cd7957c1d",
+   "decision": "accepted",
+   "group": "synthetic-2026-467",
+   "id": "1a2922cde0a5267a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1fc9296048087174",
+   "decision": "accepted",
+   "group": "synthetic-2026-467",
+   "id": "892623b847033f65",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "236965497f76a7b4",
+   "decision": "accepted",
+   "group": "synthetic-2026-468",
+   "id": "efd8ac533854bf70",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "58bb08485617b71c",
+   "decision": "accepted",
+   "group": "synthetic-2026-468",
+   "id": "14f87c89f74d3632",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "daea88074cfbe87f",
+   "decision": "accepted",
+   "group": "synthetic-2026-469",
+   "id": "7125b52c2b3a2063",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "67521dad0ada19a4",
+   "decision": "accepted",
+   "group": "synthetic-2026-469",
+   "id": "80ecaddea3c11f1e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "d6013c18f77f1257",
+   "decision": "accepted",
+   "group": "synthetic-2026-470",
+   "id": "6acca54d32108a5e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a05be8bf166df823",
+   "decision": "accepted",
+   "group": "synthetic-2026-470",
+   "id": "257e75870e1b5952",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b42686ab035f1935",
+   "decision": "accepted",
+   "group": "synthetic-2026-471",
+   "id": "7fb74d63a0a2b319",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ad9a22fa2eb4de53",
+   "decision": "accepted",
+   "group": "synthetic-2026-472",
+   "id": "b2311b3633851436",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2f524a7a0031287f",
+   "decision": "accepted",
+   "group": "synthetic-2026-473",
+   "id": "0d07be70bb20186f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "59699e8c0b491cbe",
+   "decision": "accepted",
+   "group": "synthetic-2026-473",
+   "id": "9e6302f704dad66b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "deacdabed7913eac",
+   "decision": "accepted",
+   "group": "synthetic-2026-474",
+   "id": "64400225d8be76b0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "3d3012ad7aebede6",
+   "decision": "accepted",
+   "group": "synthetic-2026-474",
+   "id": "46e97b78baa4bbc0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "ef2aa9742e7941a5",
+   "decision": "accepted",
+   "group": "synthetic-2026-475",
+   "id": "44e7358a21b79cec",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7a1421c579cf66a2",
+   "decision": "accepted",
+   "group": "synthetic-2026-475",
+   "id": "f3829af646321232",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6c45bd6534250786",
+   "decision": "accepted",
+   "group": "synthetic-2026-476",
+   "id": "24873095d44a5c41",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3c3a6734e113b8be",
+   "decision": "accepted",
+   "group": "synthetic-2026-476",
+   "id": "07b14bf464e67739",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "ccf8d510932f6a2e",
+   "decision": "accepted",
+   "group": "synthetic-2026-477",
+   "id": "b762e7639041be88",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "c96ab9a8bf82e8f3",
+   "decision": "accepted",
+   "group": "synthetic-2026-477",
+   "id": "30f2229775641ae7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "60f126bf18571dea",
+   "decision": "accepted",
+   "group": "synthetic-2026-478",
+   "id": "ec338b2f1006b799",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0ebded8a811d4e0d",
+   "decision": "accepted",
+   "group": "synthetic-2026-478",
+   "id": "e646cff6900334eb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "543c4011bad9752d",
+   "decision": "accepted",
+   "group": "synthetic-2026-479",
+   "id": "99bed7532f12c567",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c677def243436531",
+   "decision": "accepted",
+   "group": "synthetic-2026-480",
+   "id": "427031381ecade2e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "9fca29691a92cbe4",
+   "decision": "accepted",
+   "group": "synthetic-2026-480",
+   "id": "9f0eef878dd59d64",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "35de1daf5e5cd326",
+   "decision": "accepted",
+   "group": "synthetic-2026-481",
+   "id": "7e8296f947dca4d3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "72ad407efc0250eb",
+   "decision": "accepted",
+   "group": "synthetic-2026-482",
+   "id": "cb51b2d43c7dbbd3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "4266d8adb15ece88",
+   "decision": "accepted",
+   "group": "synthetic-2026-482",
+   "id": "c809f15c08b178b1",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e1f85642fdbf2e73",
+   "decision": "accepted",
+   "group": "synthetic-2026-483",
+   "id": "03aed4aad3afeacb",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b3b88ac39c5cd51c",
+   "decision": "accepted",
+   "group": "synthetic-2026-483",
+   "id": "5f7814b6d457832e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "cb8545e29aa4fb53",
+   "decision": "accepted",
+   "group": "synthetic-2026-485",
+   "id": "7208d98439eee57a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "dd0bfa92fdfb1bdd",
+   "decision": "accepted",
+   "group": "synthetic-2026-487",
+   "id": "032a59487d5f7f4f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "0893af2d08596c08",
+   "decision": "accepted",
+   "group": "synthetic-2026-487",
+   "id": "405e26979f848559",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e8eb79759e15ed48",
+   "decision": "accepted",
+   "group": "synthetic-2026-488",
+   "id": "25ad5e369b356b25",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5ea511ca19f902d1",
+   "decision": "accepted",
+   "group": "synthetic-2026-488",
+   "id": "bcd9e049805b23b2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4569755fc2a5cbad",
+   "decision": "accepted",
+   "group": "synthetic-2026-490",
+   "id": "a8319b8bedd28d91",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4510d81e858c0420",
+   "decision": "accepted",
+   "group": "synthetic-2026-490",
+   "id": "3a5c1f30690b2fb8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4d5ed3aca6cad89a",
+   "decision": "accepted",
+   "group": "synthetic-2026-491",
+   "id": "78cf959052f4cb9a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "537e39aba756d2f6",
+   "decision": "accepted",
+   "group": "synthetic-2026-492",
+   "id": "cd9013c1b5558c1f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "103450ec7a370d7f",
+   "decision": "accepted",
+   "group": "synthetic-2026-492",
+   "id": "27158fb2e280c8d8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "849fbece05960eb6",
+   "decision": "accepted",
+   "group": "synthetic-2026-493",
+   "id": "200c1ee5477966d7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "64a86cdea2767c04",
+   "decision": "accepted",
+   "group": "synthetic-2026-493",
+   "id": "085b9a964c8cbbf6",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "11b9f8f5f0626c5f",
+   "decision": "accepted",
+   "group": "synthetic-2026-496",
+   "id": "cf908e56b4cb878b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0ac098f3ea7e85e3",
+   "decision": "accepted",
+   "group": "synthetic-2026-496",
+   "id": "3b3541f49bebabd3",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f38b9f3d4d476222",
+   "decision": "accepted",
+   "group": "synthetic-2026-498",
+   "id": "cf2dd9208521c32e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "de2aae459660a091",
+   "decision": "accepted",
+   "group": "synthetic-2026-498",
+   "id": "536d0d1f01862109",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6fdb35b651a8316e",
+   "decision": "accepted",
+   "group": "synthetic-2026-499",
+   "id": "5b14d94ca2c7b140",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "51eb7ac61464d86f",
+   "decision": "accepted",
+   "group": "synthetic-2026-499",
+   "id": "281b8dc262205bcf",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3019674f1c44da30",
+   "decision": "accepted",
+   "group": "synthetic-2026-500",
+   "id": "5d14c12874a5dcb5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d2280a64a108f2c0",
+   "decision": "accepted",
+   "group": "synthetic-2026-500",
+   "id": "6cf63b437b4b0484",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "068a0e234664ef3a",
+   "decision": "accepted",
+   "group": "synthetic-2026-502",
+   "id": "427ab703c8ce57f5",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "a8585ab6d2738ad4",
+   "decision": "accepted",
+   "group": "synthetic-2026-502",
+   "id": "3277078edc95a643",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "927c898e40f9dad6",
+   "decision": "accepted",
+   "group": "synthetic-2026-504",
+   "id": "7d084925d2ad00a7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8fea23a695c42751",
+   "decision": "accepted",
+   "group": "synthetic-2026-504",
+   "id": "dc367f658b25a4a7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b607fa4e202c3582",
+   "decision": "accepted",
+   "group": "synthetic-2026-505",
+   "id": "557031dbf653d359",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "73240d297ea7265f",
+   "decision": "accepted",
+   "group": "synthetic-2026-505",
+   "id": "cd62a76fd6a9e5f7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b817a9f778dd3132",
+   "decision": "accepted",
+   "group": "synthetic-2026-507",
+   "id": "9f92602e6b849dde",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "8c3be644f897a852",
+   "decision": "accepted",
+   "group": "synthetic-2026-507",
+   "id": "0b11b19e276b95bd",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "920566dc0aa6d099",
+   "decision": "accepted",
+   "group": "synthetic-2026-508",
+   "id": "aa4c40c0f72f380b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f3309cefdbf19e3b",
+   "decision": "accepted",
+   "group": "synthetic-2026-510",
+   "id": "d8400c78cdecaba4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b354b5b5c2dccae4",
+   "decision": "accepted",
+   "group": "synthetic-2026-510",
+   "id": "c8278c5e7ac0a4fb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d11bf8d8f9346b3a",
+   "decision": "accepted",
+   "group": "synthetic-2026-511",
+   "id": "26d4ab190f7d3f98",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "49bca37632927643",
+   "decision": "accepted",
+   "group": "synthetic-2026-511",
+   "id": "9ee27143a046d136",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "6e10dc3bf2597017",
+   "decision": "accepted",
+   "group": "synthetic-2026-512",
+   "id": "6085742d6ca9a81c",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "005d87c20809f73a",
+   "decision": "accepted",
+   "group": "synthetic-2026-512",
+   "id": "ead93ffb2e178ea1",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "a9ff3c03ee5a2e38",
+   "decision": "accepted",
+   "group": "synthetic-2026-513",
+   "id": "f49f5d6643dbbb99",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "cb1dfd76954e8998",
+   "decision": "accepted",
+   "group": "synthetic-2026-513",
+   "id": "14f2df2272d47f33",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "fcf2278843e9a3a0",
+   "decision": "accepted",
+   "group": "synthetic-2026-515",
+   "id": "3e14c4fb7602c1ba",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a09590e2d587d1c8",
+   "decision": "accepted",
+   "group": "synthetic-2026-516",
+   "id": "59782bf795816cc1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d23904a4aa960755",
+   "decision": "accepted",
+   "group": "synthetic-2026-516",
+   "id": "a353501df9082b9d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "60396bad289ba632",
+   "decision": "accepted",
+   "group": "synthetic-2026-517",
+   "id": "2f1d6843c3a8f1fb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a98c3dcc3de40ae4",
+   "decision": "accepted",
+   "group": "synthetic-2026-518",
+   "id": "dccba0c9a779fd10",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1012ee2e13af3be8",
+   "decision": "accepted",
+   "group": "synthetic-2026-518",
+   "id": "b30e9274ef92bca5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "51eab058dc3ff4ef",
+   "decision": "accepted",
+   "group": "synthetic-2026-519",
+   "id": "d3e4a32f166818f6",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3366cbd299c3facb",
+   "decision": "accepted",
+   "group": "synthetic-2026-519",
+   "id": "5f2edbda578d092b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "98485137d6b734e2",
+   "decision": "accepted",
+   "group": "synthetic-2026-521",
+   "id": "3b0c9d166b93a7c8",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "01cbc04bae31254c",
+   "decision": "accepted",
+   "group": "synthetic-2026-521",
+   "id": "11eb15879aee6786",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "fea5322136c1160d",
+   "decision": "accepted",
+   "group": "synthetic-2026-523",
+   "id": "769a58b435c78e74",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9d316f82c5a67c62",
+   "decision": "accepted",
+   "group": "synthetic-2026-523",
+   "id": "791903160fe1f0bb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5eb3ff89b20669f6",
+   "decision": "accepted",
+   "group": "synthetic-2026-524",
+   "id": "9be20b1389da72c5",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "3a166dc39665d762",
+   "decision": "accepted",
+   "group": "synthetic-2026-524",
+   "id": "7fe39dffc2e29a1f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "04dfb73e7ebd6545",
+   "decision": "accepted",
+   "group": "synthetic-2026-525",
+   "id": "5475519e2d2556c0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "f34f9950864c152c",
+   "decision": "accepted",
+   "group": "synthetic-2026-525",
+   "id": "4b90d8a6f4a801d8",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "b320be32910bed1e",
+   "decision": "accepted",
+   "group": "synthetic-2026-527",
+   "id": "335ea40264fc3c73",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a5bdd2d8b4814b40",
+   "decision": "accepted",
+   "group": "synthetic-2026-527",
+   "id": "891a0a5557ca2adb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "eec6b20486150125",
+   "decision": "accepted",
+   "group": "synthetic-2026-528",
+   "id": "07ddd9af33b5c80b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a8de74d618421be4",
+   "decision": "accepted",
+   "group": "synthetic-2026-529",
+   "id": "9699712911ec4379",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d52ef1cc87d224c0",
+   "decision": "accepted",
+   "group": "synthetic-2026-529",
+   "id": "6fba4c2872335cad",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "52d501d9f889dcb4",
+   "decision": "accepted",
+   "group": "synthetic-2026-532",
+   "id": "5d1d7bae34818e71",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0593b5da7a3eb8ef",
+   "decision": "accepted",
+   "group": "synthetic-2026-533",
+   "id": "3581a1c795ff605b",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "6171b237ac3e4904",
+   "decision": "accepted",
+   "group": "synthetic-2026-533",
+   "id": "fa80d563dea38058",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "39718a1691706816",
+   "decision": "accepted",
+   "group": "synthetic-2026-534",
+   "id": "c3edc98fc9ae4080",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fc168f8b5ea19282",
+   "decision": "accepted",
+   "group": "synthetic-2026-534",
+   "id": "e5cb94244402d02e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "76d04bee47a71625",
+   "decision": "accepted",
+   "group": "synthetic-2026-536",
+   "id": "f95ca5a8d15b633e",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "93c2d0bb163e1283",
+   "decision": "accepted",
+   "group": "synthetic-2026-537",
+   "id": "9e866e7feaeae251",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4e5dbe345e9454dc",
+   "decision": "accepted",
+   "group": "synthetic-2026-537",
+   "id": "6c85163632c6326c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e5da40739c459462",
+   "decision": "accepted",
+   "group": "synthetic-2026-539",
+   "id": "6ad9b76f1a471ff7",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "8d291aecda0c6be4",
+   "decision": "accepted",
+   "group": "synthetic-2026-540",
+   "id": "232f580e32aa09c0",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "7ba3d0d412501a0b",
+   "decision": "accepted",
+   "group": "synthetic-2026-542",
+   "id": "bf0f077a8a6627e7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "14431d2a31b18cee",
+   "decision": "accepted",
+   "group": "synthetic-2026-543",
+   "id": "6443822184e900f1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "54cdc810cfdc9584",
+   "decision": "accepted",
+   "group": "synthetic-2026-543",
+   "id": "cf3683c9b429003d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a8e86468afcb6054",
+   "decision": "accepted",
+   "group": "synthetic-2026-544",
+   "id": "f14dd7023c561cca",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a5eba72679fe88c8",
+   "decision": "accepted",
+   "group": "synthetic-2026-544",
+   "id": "4fdd77697a3f96be",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "432697ac31664d1d",
+   "decision": "accepted",
+   "group": "synthetic-2026-545",
+   "id": "8fbfbcfc2d05fc75",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c950059d1beaf78d",
+   "decision": "accepted",
+   "group": "synthetic-2026-545",
+   "id": "b9598e5bf0775e49",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fed0c2166bfc320d",
+   "decision": "accepted",
+   "group": "synthetic-2026-546",
+   "id": "4a470e47e57a86b1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4f2361b98da3c533",
+   "decision": "accepted",
+   "group": "synthetic-2026-546",
+   "id": "937fa6d4b98ef805",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "3be783bfecfe2577",
+   "decision": "accepted",
+   "group": "synthetic-2026-547",
+   "id": "f1d060b61d4edda7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e977fdad067f50f2",
+   "decision": "accepted",
+   "group": "synthetic-2026-547",
+   "id": "a1db9bb9e575927d",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a34fcdb8950d393e",
+   "decision": "accepted",
+   "group": "synthetic-2026-548",
+   "id": "c1d0420d14f734c7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "578aa47586ab11c6",
+   "decision": "accepted",
+   "group": "synthetic-2026-548",
+   "id": "cd26272edb0456ea",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "6a8cc80932994777",
+   "decision": "accepted",
+   "group": "synthetic-2026-549",
+   "id": "fe0dbf63d5a2bf12",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fbf6c50b908c1359",
+   "decision": "accepted",
+   "group": "synthetic-2026-550",
+   "id": "f3522bd95930a941",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "ab38c488a2bdd1ed",
+   "decision": "accepted",
+   "group": "synthetic-2026-550",
+   "id": "cc9c13e031c02289",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "200ba5a3c7a50227",
+   "decision": "accepted",
+   "group": "synthetic-2026-551",
+   "id": "acfa48b7c31db35c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5e8fa836e622cf12",
+   "decision": "accepted",
+   "group": "synthetic-2026-551",
+   "id": "0c6722fce2abbb5c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "91f126653d5e24a8",
+   "decision": "accepted",
+   "group": "synthetic-2026-552",
+   "id": "8618b3bda942d0a7",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "06639687d6f5e217",
+   "decision": "accepted",
+   "group": "synthetic-2026-553",
+   "id": "b9c4e1b6a9d30fc0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "4623165b9a95de61",
+   "decision": "accepted",
+   "group": "synthetic-2026-553",
+   "id": "e7bd1cd9608482d9",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "361d4c6262c79aa3",
+   "decision": "accepted",
+   "group": "synthetic-2026-554",
+   "id": "9b82ba3df4f2143e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "955d18aa7197ff6c",
+   "decision": "accepted",
+   "group": "synthetic-2026-554",
+   "id": "b0dbbbb581f2f15a",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "cf06fd79d6f0d113",
+   "decision": "accepted",
+   "group": "synthetic-2026-555",
+   "id": "f9b5e02e64f7f43a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2812ca3f53c8a2c7",
+   "decision": "accepted",
+   "group": "synthetic-2026-555",
+   "id": "d7e384237ef19b1a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "2321487074201c8c",
+   "decision": "accepted",
+   "group": "synthetic-2026-556",
+   "id": "3f6992b03e71504f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "39bd77e824424e10",
+   "decision": "accepted",
+   "group": "synthetic-2026-557",
+   "id": "558271cbad7a644f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9a8ee442b234dd9c",
+   "decision": "accepted",
+   "group": "synthetic-2026-557",
+   "id": "54846de342091835",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a11e9b3df9e12fcf",
+   "decision": "accepted",
+   "group": "synthetic-2026-560",
+   "id": "f4d250b9a82291fb",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "7f311ea3b9775c8c",
+   "decision": "accepted",
+   "group": "synthetic-2026-560",
+   "id": "0169f76789212c4c",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "5f65d7b0942d363f",
+   "decision": "accepted",
+   "group": "synthetic-2026-561",
+   "id": "634d9c6490e7a4b7",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a4c1458e58dd806b",
+   "decision": "accepted",
+   "group": "synthetic-2026-561",
+   "id": "698d8bbc7f20319c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "be4615f418b72cdb",
+   "decision": "accepted",
+   "group": "synthetic-2026-562",
+   "id": "2b771c3ee18a647b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0b65cfe9394f2240",
+   "decision": "accepted",
+   "group": "synthetic-2026-565",
+   "id": "99052d1f431cd9a0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9b5ebca4c5c34555",
+   "decision": "accepted",
+   "group": "synthetic-2026-565",
+   "id": "ea9dff012b3dafc4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e56e57045ffd3144",
+   "decision": "accepted",
+   "group": "synthetic-2026-566",
+   "id": "ec27d16595978c66",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "d2053c7e710f49fe",
+   "decision": "accepted",
+   "group": "synthetic-2026-566",
+   "id": "c6247cdbc0a62cf5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "443eb3c9fb414680",
+   "decision": "accepted",
+   "group": "synthetic-2026-567",
+   "id": "8590e674683f233b",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "90134f0ba141020c",
+   "decision": "accepted",
+   "group": "synthetic-2026-567",
+   "id": "cf76acb3a0206938",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "167a2cd9a7e8520d",
+   "decision": "accepted",
+   "group": "synthetic-2026-568",
+   "id": "d9d8f4589c647ddb",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "67384047455c54ca",
+   "decision": "accepted",
+   "group": "synthetic-2026-568",
+   "id": "e1e05b9a3c27abed",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "55dbd83f40297773",
+   "decision": "accepted",
+   "group": "synthetic-2026-569",
+   "id": "d0cf91eb77045a01",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "51999247feee72e0",
+   "decision": "accepted",
+   "group": "synthetic-2026-570",
+   "id": "17e3746700668d08",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "398c1908aa67c911",
+   "decision": "accepted",
+   "group": "synthetic-2026-570",
+   "id": "6b8733718dc243b8",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "0a85ee2494b8fccf",
+   "decision": "accepted",
+   "group": "synthetic-2026-571",
+   "id": "b3ec64df8e5300b8",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "de27aae3a2bda4f8",
+   "decision": "accepted",
+   "group": "synthetic-2026-571",
+   "id": "3ca60bd8b0cc5d0f",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "e82dca1a51f29f10",
+   "decision": "accepted",
+   "group": "synthetic-2026-572",
+   "id": "6780b59c35c6bee4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a0d381714e01c70b",
+   "decision": "accepted",
+   "group": "synthetic-2026-572",
+   "id": "e360e5c1152a159c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8d429fd40adf8171",
+   "decision": "accepted",
+   "group": "synthetic-2026-573",
+   "id": "53734de93a623464",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9679737a570c165e",
+   "decision": "accepted",
+   "group": "synthetic-2026-573",
+   "id": "a11616ed0050da1c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "048cb9e7d8455a6e",
+   "decision": "accepted",
+   "group": "synthetic-2026-574",
+   "id": "c22308d53764fba1",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "103fb9f14abd4e27",
+   "decision": "accepted",
+   "group": "synthetic-2026-574",
+   "id": "e39392d5b567e112",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "c7ee2bb722fca705",
+   "decision": "accepted",
+   "group": "synthetic-2026-575",
+   "id": "008eb2a874440232",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8ddd87e11864321e",
+   "decision": "accepted",
+   "group": "synthetic-2026-578",
+   "id": "eb253a2a00515f39",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "a540eb985e1b71d0",
+   "decision": "accepted",
+   "group": "synthetic-2026-578",
+   "id": "20da935e64cfcde2",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "02a3c7a8d39e1363",
+   "decision": "accepted",
+   "group": "synthetic-2026-580",
+   "id": "25cc788d0767cfac",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "843a75432f4f3063",
+   "decision": "accepted",
+   "group": "synthetic-2026-581",
+   "id": "caf058ee66b88f0c",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "aec3b515c224bf6a",
+   "decision": "accepted",
+   "group": "synthetic-2026-581",
+   "id": "53acda82ba134cf9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "9f28b9dc9e5faeca",
+   "decision": "accepted",
+   "group": "synthetic-2026-582",
+   "id": "fe07418d1575529f",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "786e9048e8e50043",
+   "decision": "accepted",
+   "group": "synthetic-2026-582",
+   "id": "7710a5f1aa616af4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "fbdd50177e0f5899",
+   "decision": "accepted",
+   "group": "synthetic-2026-584",
+   "id": "e059485b335c9dd1",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "2557f2cb4ab25c59",
+   "decision": "accepted",
+   "group": "synthetic-2026-584",
+   "id": "7895a490ad7dc6e9",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "a4ce1298386d090a",
+   "decision": "accepted",
+   "group": "synthetic-2026-585",
+   "id": "f6dd707efc788518",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "39aa65da73605774",
+   "decision": "accepted",
+   "group": "synthetic-2026-585",
+   "id": "1f03103a5f90ee44",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "959a8a22506bec08",
+   "decision": "accepted",
+   "group": "synthetic-2026-586",
+   "id": "b450b5d42f0a70ca",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "e47cfa2b6a2c771b",
+   "decision": "accepted",
+   "group": "synthetic-2026-586",
+   "id": "66a68a5ae1784474",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "f171ae5d87f4de10",
+   "decision": "accepted",
+   "group": "synthetic-2026-587",
+   "id": "470d22f7e225801e",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1f0e3bf0b2a2fb06",
+   "decision": "accepted",
+   "group": "synthetic-2026-588",
+   "id": "597a35bbe0a0ad21",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "e453aa7c78597f12",
+   "decision": "accepted",
+   "group": "synthetic-2026-588",
+   "id": "60abdf6183e6ca62",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "aeee9121f50586c7",
+   "decision": "accepted",
+   "group": "synthetic-2026-589",
+   "id": "1ffc821ce8c87638",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8ee0e507cf0ed746",
+   "decision": "accepted",
+   "group": "synthetic-2026-590",
+   "id": "309fab90b76bf9e0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c50996056ab1f0d5",
+   "decision": "accepted",
+   "group": "synthetic-2026-590",
+   "id": "d29d179c2ef72694",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b7d3d24612bebdcf",
+   "decision": "accepted",
+   "group": "synthetic-2026-591",
+   "id": "03f2d1cdf21c3be3",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "351e58b00b66ab8d",
+   "decision": "accepted",
+   "group": "synthetic-2026-591",
+   "id": "14c0721662c386fd",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "f1b145fbb3736286",
+   "decision": "accepted",
+   "group": "synthetic-2026-592",
+   "id": "d4a09048aeb5b6c1",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "49cf5fc5f5ef794e",
+   "decision": "accepted",
+   "group": "synthetic-2026-592",
+   "id": "faa990b3b069cb15",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8e059650e1a3f53c",
+   "decision": "accepted",
+   "group": "synthetic-2026-593",
+   "id": "b0027e6a6dea0ca4",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "977cb361f1e91a88",
+   "decision": "accepted",
+   "group": "synthetic-2026-593",
+   "id": "cf933e2d4ce4534d",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "c49095eac152b5f9",
+   "decision": "accepted",
+   "group": "synthetic-2026-594",
+   "id": "6730857880353e84",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "9debe0e3c4489331",
+   "decision": "accepted",
+   "group": "synthetic-2026-594",
+   "id": "0709528d48982f7e",
+   "provenance": "solver_synthetic",
+   "split": "validation",
+   "used": false
+  },
+  {
+   "case_id": "044dcbcc55d9c829",
+   "decision": "accepted",
+   "group": "synthetic-2026-595",
+   "id": "ca86ef186f0790c5",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "1b3b87a325c8b7ee",
+   "decision": "accepted",
+   "group": "synthetic-2026-595",
+   "id": "81b5793fa5aa3506",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "9cd82ba8e817f430",
+   "decision": "accepted",
+   "group": "synthetic-2026-596",
+   "id": "e5860f02c0c93837",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "527ed92bb5861d13",
+   "decision": "accepted",
+   "group": "synthetic-2026-596",
+   "id": "510d14b2e2472a01",
+   "provenance": "solver_synthetic",
+   "split": "test",
+   "used": false
+  },
+  {
+   "case_id": "5931ddba1c224eff",
+   "decision": "accepted",
+   "group": "synthetic-2026-597",
+   "id": "c4cd43c234bc4433",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "97f3343dafde5dd0",
+   "decision": "accepted",
+   "group": "synthetic-2026-597",
+   "id": "1b6e06bcbf4f0152",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "b43af2f51a1b9627",
+   "decision": "accepted",
+   "group": "synthetic-2026-598",
+   "id": "dcb6707861a0ebdd",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "7a5509d479c28ee5",
+   "decision": "accepted",
+   "group": "synthetic-2026-598",
+   "id": "856bda7b91a3bf9c",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "5e80c04e09b0c1b1",
+   "decision": "accepted",
+   "group": "synthetic-2026-599",
+   "id": "f5d42c790398545a",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  },
+  {
+   "case_id": "8b7300b0444545ac",
+   "decision": "accepted",
+   "group": "synthetic-2026-599",
+   "id": "b3d9a3e3676bd1b0",
+   "provenance": "solver_synthetic",
+   "split": "train",
+   "used": false
+  }
+ ],
+ "format": "nexa.layout.manifest/v1",
+ "split_rule": "nexa.split/v1: a group's hash decides; test 1 in 5, validation 1 in 5",
+ "task": "layout.band-shares/v1",
+ "with_synthetic": false
+}

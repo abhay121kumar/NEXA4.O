@@ -24,7 +24,9 @@ struct ChangeOp {
     SetNumber,
     // Phase 8: authoring time itself. Keyframes and events make state transitions and operational sequences
     // expressible as world content, and behaviour parameters make a modification able to change future motion.
-    AddKeyframe, RemoveKeyframes, AddEvent, SetTimelineDuration, SetBehaviourParam, SetBehaviourEnabled
+    AddKeyframe, RemoveKeyframes, AddEvent, SetTimelineDuration, SetBehaviourParam, SetBehaviourEnabled,
+    // 2026-10-19: events of one type after a time (a build's stage names when its later stages are taken away)
+    RemoveEventsAfter
   };
   Kind kind = Kind::SetNumber;
   Id target = kNoId;          // entity / component / relation / ... depending on kind
@@ -83,6 +85,7 @@ inline ChangeOp addKeyframe(Id target, double t, std::string var, Property v) { 
 inline ChangeOp removeKeyframes(Id target, std::string var = {}) { ChangeOp o; o.kind = ChangeOp::Kind::RemoveKeyframes; o.target = target; o.key = std::move(var); return o; }
 inline ChangeOp addEvent(double t, std::string type, Id target = kNoId, Json payload = Json::object()) { ChangeOp o; o.kind = ChangeOp::Kind::AddEvent; o.number = t; o.type = std::move(type); o.target = target; o.extra = std::move(payload); return o; }
 // A named state is an event at a time: "foundation", "frame", "finished". Generic, and it needs no schema change.
+inline ChangeOp removeEventsAfter(double t, std::string type) { ChangeOp o; o.kind = ChangeOp::Kind::RemoveEventsAfter; o.number = t; o.type = std::move(type); return o; }
 inline ChangeOp addNamedState(double t, std::string name, Id target = kNoId) { return addEvent(t, "state", target, Json{{"name", std::move(name)}}); }
 inline ChangeOp setTimelineDuration(double seconds) { ChangeOp o; o.kind = ChangeOp::Kind::SetTimelineDuration; o.number = seconds; return o; }
 inline ChangeOp setBehaviourParam(Id behaviour, std::string param, double value) { ChangeOp o; o.kind = ChangeOp::Kind::SetBehaviourParam; o.target = behaviour; o.key = std::move(param); o.number = value; return o; }

@@ -78,6 +78,7 @@ struct SemanticPart {
   std::string provenance = "model_inferred", source, claim_id;   // claim_id (N4): the retrieved claim the part came from, when it did
   std::vector<SemanticSize> sizes;
   std::vector<SemanticPlacement> placed;   // N8 step 5: copies a person placed on a storey and a side; the rest follow the convention
+  std::vector<SemanticPlacement> taken;    // 2026-10-19: copies a person took away, by storey and side (the inverse of placed)
 };
 
 struct SemanticRelation {
@@ -280,6 +281,10 @@ struct PhysicalSystemPlan {
   std::vector<std::string> assessment_lines;                     // the understanding's assessment, as text that travels with the plan
   std::vector<std::string> ignored_operations;                   // build operations a model offered; recorded, never a requirement (N2)
   bool degraded = false;
+  // Whole parts the person took away, with the relations they had (2026-10-19). Never built; read only to judge the
+  // gate again with them put back, and by a provider that would otherwise invent one in their place (an assumed roof).
+  std::vector<SemanticPart> taken_parts;
+  std::vector<SemanticRelation> taken_relations;
 
   const SemanticPart* part(const std::string& id) const { for (const auto& p : parts) if (p.id == id) return &p; return nullptr; }
   const SemanticSystem* system(const std::string& id) const { for (const auto& s : systems) if (s.id == id) return &s; return nullptr; }
@@ -370,8 +375,10 @@ struct PhysicalSystemPlan {
       Json x{{"id", p.id}, {"name", p.name}, {"system", p.system}, {"parent", p.parent}, {"material", p.material}, {"shape", p.shape},
              {"count", p.count}, {"role", name(p.role)}, {"material_behaviour", p.material_behaviour}, {"provenance", p.provenance}, {"source", p.source}, {"sizes", sizes}};
       if (!p.placed.empty()) { x["placed"] = Json::array(); for (const auto& pl : p.placed) x["placed"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
+      if (!p.taken.empty()) { x["taken"] = Json::array(); for (const auto& pl : p.taken) x["taken"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
       j["parts"].push_back(x);
     }
+    if (!taken_parts.empty()) { j["taken_away"] = Json::array(); for (const auto& p : taken_parts) j["taken_away"].push_back({{"id", p.id}, {"name", p.name}, {"role", name(p.role)}}); }
     for (const auto& r : relations) j["relations"].push_back({{"from", r.from}, {"type", r.type}, {"to", r.to}, {"axis", r.axis}, {"provenance", r.provenance}, {"source", r.source}, {"note", r.note}});
     for (const auto& b : behaviours) {
       Json m{{"part", b.part}, {"kind", b.kind}, {"axis", b.axis}, {"driven_by", b.driven_by}, {"provenance", b.provenance}, {"note", b.note}};

@@ -197,7 +197,10 @@ class Synthesiser {
       if (c.has("state")) { stateOps(*e, id, changes); out.updated++; }
       // N9: a piece whose slot in the build moved gets its `built` keyframes written again, so the later stages follow a change
       if (c.has("construction")) {
-        changes.ops.push_back(nexa::transactions::ops::removeKeyframes(id, "built"));
+        // only keyframes that exist are removed: a piece with none ("remove 1 window on the first floor at the back",
+        // 2026-10-19) failed the whole change with "no keyframes for entity 48" though there was nothing to remove
+        const bool hasBuilt = w && std::any_of(w->timeline().keys.begin(), w->timeline().keys.end(), [&](const nexa::world::Keyframe& k) { return k.target == id && k.var == "built"; });
+        if (hasBuilt) changes.ops.push_back(nexa::transactions::ops::removeKeyframes(id, "built"));
         if (const Json* slot = componentOf(*e, "construction"))
           for (const auto& [t, v] : builtKeysOf(*slot)) changes.ops.push_back(nexa::transactions::ops::addKeyframe(id, t, "built", nexa::foundation::Property{v}));
         out.updated++;
@@ -725,8 +728,13 @@ inline RegenerationOutcome regenerate(const CreationPlan& before, const Creation
     synth.applyChanges(state, out.diff, cs, so, deferred);
     // N9: the span of the build follows the new plan (a restricted build leaves it otherwise)
     if (after.timeline.is_object() && before.timeline.is_object() && after.timeline.value("duration_s", 0.0) > 0.0
-        && std::fabs(after.timeline.value("duration_s", 0.0) - before.timeline.value("duration_s", 0.0)) > 1e-9)
-      cs.ops.push_back(nexa::transactions::ops::setTimelineDuration(after.timeline.value("duration_s", 0.0)));
+        && std::fabs(after.timeline.value("duration_s", 0.0) - before.timeline.value("duration_s", 0.0)) > 1e-9) {
+      // a shorter build (its last stages taken away, 2026-10-19 "remove the walls"): the names of stages past its new end
+      // go first, or the span could not shrink ("the duration would cut off content already placed in time")
+      const double end = after.timeline.value("duration_s", 0.0);
+      if (end < before.timeline.value("duration_s", 0.0)) cs.ops.push_back(nexa::transactions::ops::removeEventsAfter(end, "state"));
+      cs.ops.push_back(nexa::transactions::ops::setTimelineDuration(end));
+    }
     if (!cs.ops.empty()) { auto r = rec.submit(cs); if (!r.ok()) return fail(r.error().code, r.error().detail); out.updated += cs.ops.size(); }
   }
 

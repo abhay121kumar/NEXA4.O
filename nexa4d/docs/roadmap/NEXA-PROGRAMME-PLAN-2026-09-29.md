@@ -37,6 +37,9 @@ perfect geometry does not solve the product problem. Q5 is last.
 Review of 2026-09-27 (evidence in the weekly file W40 and in `docs/baseline/`):
 
 - The order N7 → N8 → N9 → N10 → N11 → N12 → N13 is correct and unchanged.
+- 2026-10-19 (owner): a prerequisite is added before N11 - the learning checkpoint L1
+  (`PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md`): a numerical layout proposal learned from reviewed examples and
+  validated by the planner's hard checks. N11's content is unchanged; N11 packaging waits for L1.
 - N8 to N13 need no change of content.
 - N7 as written could not be passed: its gate demanded 14 of 14 from the frozen evaluator, and criterion 14 (outline
   within 30 s) belongs to N10 by the programme's own text; the other four failing criteria are the model not
@@ -96,7 +99,7 @@ Roles:
 
 - **Owner (Abhay)**: product owner; judges acceptance through the real application; runs the Friday review; places the
   bets in cooldown; commits to git (the machine never commits); rules every D-decision.
-- **Claude**: executes all five lanes; keeps the board, the RAID log and the EOD; measures and reports; never claims
+- **AI agent**: executes all five lanes; keeps the board, the RAID log and the EOD; measures and reports; never claims
   "done" or "recognisable" without the engine's own picture and the frozen evaluator's numbers.
 
 Rules:

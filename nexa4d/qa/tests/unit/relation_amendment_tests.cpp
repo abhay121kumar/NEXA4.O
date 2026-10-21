@@ -290,8 +290,10 @@ int main(int argc, char** argv) {
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add a door", 12, a);
     const PhysicalPart* door = v.validated.graph.part("door");
-    h.check("P3_add_a_door_with_no_place_adds_one_where_the_door_is", a.applied && door && door->count == 2 && Has(a.explanation, "There are now 2 doors")
-            && b.admitted && partsNamed(b.w, "door") == 2, Join(a.explanation) + " / " + b.reasons); }
+    // ASK-NOT-GUESS (owner 2026-10-19): a second door with no place said is asked which floor and which side; nothing
+    // is added and the home stands as it was (before: "adds one where the door is" - a wall of NEXA's choosing)
+    h.check("P3_add_a_door_with_no_place_is_asked_which_floor_and_which_side", !a.applied && a.ask.open() && door && door->count == 1 && a.problem.find("Which floor, and which side?") != std::string::npos
+            && b.admitted && partsNamed(b.w, "door") == 1, a.problem + " / " + b.reasons); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "put a chimney on the roof", 13, a);
     const PhysicalPart* ch = v.validated.graph.part("chimney");
@@ -398,11 +400,14 @@ int main(int argc, char** argv) {
   // ---- the owner's own run of 2026-10-02 10:27: "remove the roop", "add 2 window in first floor in back side of home"
   { UnderstandingResult v = asBuilt(); Amendment a;
     amendAndBuild(v, "remove the roop", 17, a);
-    h.check("R1_taking_away_a_part_that_is_not_there_names_the_part_meant", a.understood && !a.applied && a.reply_is_final && a.suggestion.empty()
-            && a.problem.find("has no part called 'roop'") != std::string::npos && a.problem.find("Did you mean the Roof?") != std::string::npos, a.problem);
-    Amendment r; amendAndBuild(v, "remove the roof", 18, r);
-    h.check("R2_taking_a_part_away_is_refused_plainly_and_the_part_stays", r.understood && !r.applied && r.reply_is_final && v.validated.graph.part("roof_2")
-            && r.problem.find("cannot take a part away yet") != std::string::npos && r.problem.find("The Roof stays") != std::string::npos, r.problem); }
+    // since taking away is done (2026-10-19) the corrected sentence applies, so it is offered, as for every near miss
+    h.check("R1_taking_away_a_part_that_is_not_there_names_the_part_meant", a.understood && !a.applied && a.reply_is_final && a.suggestion == "remove the Roof"
+            && a.problem.find("has no part called 'roop'") != std::string::npos && a.problem.find("Did you mean the Roof? Say: remove the Roof") != std::string::npos, a.problem);
+    // owner's run 2026-10-19 18:51 ("no i wanted do it, remove the roof"): taking a part away is done now, and the home
+    // without its roof is still built and admitted - the gate counts the roof as taken away by the person
+    Amendment r; const Built rb = amendAndBuild(v, "remove the roof", 18, r);
+    h.check("R2_taking_a_part_away_takes_it_and_the_home_is_still_built", r.understood && r.applied && !v.validated.graph.part("roof_2") && v.validated.graph.taken_away.size() == 1
+            && Has(r.explanation, "Took away the Roof") && rb.admitted, Join(r.explanation) + " / " + rb.reasons); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add 2 window in first floor in back side of home", 19, a);
     // the floor is where, the wall is what it is in: the window already in the Walls gains two, nothing goes through a floor
@@ -428,7 +433,7 @@ int main(int argc, char** argv) {
   asks("put something between the two rooms", "What should it be?", "Q5_something_between_the_two_rooms_is_asked_what");
   asks("add a kitchen", "Which floor should it be on: the Ground Floor or the First Floor?", "Q6_a_room_with_two_floors_to_choose_from_is_asked_which_floor");
   asks("the first floor is a room", "NEXA keeps the floors you asked for", "Q7_saying_a_floor_is_a_room_cannot_change_the_floors_asked_for");
-  asks("there are no windows", "NEXA cannot take a part away yet", "Q8_taking_a_part_away_is_refused_plainly");
+  asks("there are no windows", "To take something away, say remove and what, for example: remove the windows.", "Q8_no_windows_is_answered_with_how_to_take_them_away");
   { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "put the door beside the window");
     h.check("Q9_put_the_door_beside_the_window_is_still_a_move_not_an_addition", !a.applied && !a.reply_is_final, a.problem); }
   // ---- the owner's run of 2026-10-02 13:04 (N7, round 4): one rule for how many windows nobody counted, sizes from

@@ -1,0 +1,2 @@
+TURN 0 applied | hash 8197885216820620819 | 128 pieces | Built 128 pieces.
+TURN 1 not applied | hash 8197885216820620819 | 128 pieces | The local model could not tell what you meant by "yes" either: it found nothing to change in those words. Nothing has changed.

@@ -1,0 +1,175 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "8197885216820620819",
+   "pieces": 128,
+   "reply": "Built 128 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add 2 windows on the ground floor at the back",
+    "needs": "level, side"
+   },
+   "decided": {
+    "ask_score": 8.122748906697357e-06,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "8197885216820620819",
+   "pieces": 128,
+   "reply": "You asked to add 2 windows, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor, and which side? For example: add 2 windows on the ground floor at the back.",
+   "say": "add windows 2",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 8,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 123
+   },
+   "hash": "5903424661250496514",
+   "pieces": 136,
+   "reply": "Added 2 windows in the Walls. There are now 10 windows. They go on the First Floor, at the back. This changed the Walls on the First Floor (4 pieces) and the window on the First Floor (1 piece), and added the Walls on the First Floor (6 pieces) and the window on the First Floor (2 pieces). Nothing else.",
+   "say": "add windows 2 on the First Floor at the back",
+   "turn": 2
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add 2 windows on the first floor at the back",
+    "needs": "side"
+   },
+   "decided": {
+    "ask_score": 6.569495950244535e-09,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "5903424661250496514",
+   "pieces": 136,
+   "reply": "You asked to add 2 window, but not where. The 2nd floor counted from the ground is the First Floor. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which side of the First Floor: front, back, left or right? For example: add 2 windows on the first floor at the back.",
+   "say": "add 2 window at 2nd floor",
+   "turn": 3
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 8,
+    "changed": 13,
+    "removed": 0,
+    "unchanged": 123
+   },
+   "hash": "402310256003282485",
+   "pieces": 144,
+   "reply": "Added 2 windows in the Walls. There are now 12 windows. They go on the First Floor, at the back. This changed the Walls on the First Floor (10 pieces) and the window on the First Floor (3 pieces), and added the Walls on the First Floor (6 pieces) and the window on the First Floor (2 pieces). Nothing else.",
+   "say": "add 2 windows on the first floor at the back",
+   "turn": 4
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add 2 windows on the first floor at the back",
+    "needs": "side"
+   },
+   "decided": {
+    "ask_score": 6.163852124608447e-09,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "402310256003282485",
+   "pieces": 144,
+   "reply": "You asked to add 2 window, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which side of the First Floor: front, back, left or right? For example: add 2 windows on the first floor at the back.",
+   "say": "add 2 window at 1st floors",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 8,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 139
+   },
+   "hash": "6217550856403203680",
+   "pieces": 152,
+   "reply": "Added 2 windows in the Walls. There are now 14 windows. They go on the First Floor, at the front. This changed the Walls on the First Floor (4 pieces) and the window on the First Floor (1 piece), and added the Walls on the First Floor (6 pieces) and the window on the First Floor (2 pieces). Nothing else.",
+   "say": "add 2 window at 1st floors at the front",
+   "turn": 6
+  },
+  {
+   "applied": false,
+   "asked": {
+    "example": "add a door on the ground floor at the back",
+    "needs": "level, side"
+   },
+   "decided": {
+    "ask_score": 0.7697482440054366,
+    "decision": "ask",
+    "from_model": true
+   },
+   "hash": "6217550856403203680",
+   "pieces": 152,
+   "reply": "You asked to add another door, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor, and which side? For example: add a door on the ground floor at the back.",
+   "say": "add another door",
+   "turn": 7
+  },
+  {
+   "applied": true,
+   "decided": {
+    "ask_score": 4.711675780987635e-06,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 0,
+    "changed": 30,
+    "removed": 0,
+    "unchanged": 122
+   },
+   "hash": "4408123441660770806",
+   "pieces": 152,
+   "reply": "The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (28 pieces) and the Roof (1 piece). Nothing else.",
+   "say": "Make the first floor 50 cm taller.",
+   "turn": 8
+  },
+  {
+   "applied": true,
+   "decided": {
+    "ask_score": 1.0,
+    "decision": "ask",
+    "from_model": false
+   },
+   "diff": {
+    "added": 16,
+    "changed": 29,
+    "removed": 0,
+    "unchanged": 123
+   },
+   "hash": "3481896565587760711",
+   "pieces": 168,
+   "reply": "Added 4 windows in the Walls. There are now 18 windows. This changed the Walls on the Ground Floor (18 pieces), the door on the Ground Floor (1 piece) and the window on the Ground Floor and the First Floor (10 pieces), and added the Walls on the Ground Floor (12 pieces) and the window on the Ground Floor and the First Floor (4 pieces). Nothing else.",
+   "say": "add four windows in the walls",
+   "turn": 9
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 66,
+    "removed": 0,
+    "unchanged": 102
+   },
+   "hash": "16561124174689370181",
+   "pieces": 169,
+   "reply": "Added a chimney on the Roof. This added the chimney (1 piece). Nothing else.",
+   "say": "put a chimney on the roof",
+   "turn": 10
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"
+}

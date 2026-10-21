@@ -589,7 +589,7 @@ Exit gate:
 
 ## N10 — Performance architecture
 
-**Status: BUILT OUT 2026-10-19, awaiting the owner's own run and ruling** (plan `N10-ENGINEERING-PLAN-2026-10-19.md`; record `docs/baseline/N10-SPEED-RECORD-2026-10-19.md`; targets frozen in `qa/tests/prompts/ACCEPTANCE-SPEED-TARGETS-v1.json` and measured by `qa/tools/measure-run.py`; the cold run is model-bound and cannot reach 5 s or 10 s, the warm run does).
+**Status: MET and closed by the owner, 2026-10-19 ("i approve N10"), after their own Studio runs of 12:49 and 15:35.** (plan `N10-ENGINEERING-PLAN-2026-10-19.md`; record `docs/baseline/N10-SPEED-RECORD-2026-10-19.md`; targets frozen in `qa/tests/prompts/ACCEPTANCE-SPEED-TARGETS-v1.json` and measured by `qa/tools/measure-run.py`; the cold run is model-bound and cannot reach 5 s or 10 s, the warm run does).
 
 Targets:
 
@@ -626,6 +626,9 @@ Pivot rule:
 If two attempts miss the same latency threshold without a newly measured bottleneck, stop tuning prompts and profile the complete pipeline.
 
 ## N11 — Packaged home acceptance
+
+Prerequisite added by the owner on 2026-10-19: the learning checkpoint L1 (`PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md`)
+comes first. The acceptance below is unchanged.
 
 The packaged application must:
 

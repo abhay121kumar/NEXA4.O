@@ -1,6 +1,6 @@
 # N10 record: speed (built 2026-10-19, for the owner's ruling)
 
-Status: BUILT OUT, awaiting the owner's own run and ruling. Plan: `docs/roadmap/N10-ENGINEERING-PLAN-2026-10-19.md`.
+Status: APPROVED by the owner on 2026-10-19 ("i approve N10"), after their runs of 12:49 and 15:35 (sections 9 and 10). Built out 2026-10-19. Plan: `docs/roadmap/N10-ENGINEERING-PLAN-2026-10-19.md`.
 Programme checkpoint: N10, "Performance architecture" (`OWNER-CHECKPOINT-PROGRAMME-2026-09-13.md`). Frozen targets:
 `qa/tests/prompts/ACCEPTANCE-SPEED-TARGETS-v1.json` (SHA256 recorded beside it).
 

@@ -133,6 +133,58 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
         }
     }
   }
+  // 0e. the one floor part that stands for the floors asked for (the owner's run of 2026-10-20 07:17, "create two floors
+  //     house": the model answered ONE part "Floors" with the role level, so NEXA built one storey, and when asked why
+  //     said "there is 1 floors"). When the request fixes how many floors there are (N > 1), and the answer's only
+  //     floor is one part whose name means the floors themselves ("Floors", "Storeys", "Levels": vocabulary
+  //     meansTheLevels) with no number of its own and no ordinal, that part is the N floors in one word, not one of
+  //     them. It becomes the lowest storey by its plain name (its id kept, so everything the answer put on the floors
+  //     stays on it) and the other N-1 storeys are made beside it, each named by its place from the ground - the same
+  //     names completion gives a storey nobody named. The inverse case (the request's floors named AND a "Floors"
+  //     part) is rule 0d above. Said in plain words for the record; nothing the person stated is overridden.
+  {
+    const auto anchor = anchorFor(g.source_prompt);
+    if (anchor.levelRequirementIsResolved() && *anchor.level_count > 1) {
+      std::vector<std::size_t> levels; for (std::size_t i = 0; i < g.parts.size(); ++i) if (g.parts[i].role == PartRole::Level) levels.push_back(i);
+      if (levels.size() == 1) {
+        PhysicalPart& one = g.parts[levels.front()];
+        const bool theFloors = nexa::planning::vocabulary::meansTheLevels(one.name) && !derive_detail::isStoreyByName(one) && !one.count_stated && one.count <= 1
+                             && !(one.provenance == Provenance::UserStated && one.source.rfind(kSaidByThePerson, 0) == 0);
+        if (theFloors) {
+          const int n = *anchor.level_count;
+          const std::string was = one.name;
+          const std::string system = one.system, oneId = one.id;
+          // what the answer said carries "the floors" carries each of them: copied to every floor made here, so the
+          // load path the answer gave reaches the top storey (the gate asks for it) and nothing is asked twice
+          std::vector<PhysicalRelation> carriers;
+          for (const auto& r : g.relationships) if (r.type == RelationType::Supports && r.to == oneId) carriers.push_back(r);
+          std::vector<std::string> made;
+          one.name = nexa::planning::vocabulary::storeyNameFor(0);
+          one.provenance = Provenance::Derived;
+          one.source = "derived: '" + was + "' stands for the " + std::to_string(n) + " floors the request asks for; this is the lowest";
+          made.push_back(one.name);
+          for (int k = 1; k < n; ++k) {
+            const std::string plain = nexa::planning::vocabulary::storeyNameFor(k);
+            bool taken = false; for (const auto& q : g.parts) if (nexa::planning::vocabulary::wordsOf(q.name) == nexa::planning::vocabulary::wordsOf(plain)) taken = true;
+            if (taken) continue;
+            PhysicalPart np; np.name = plain; np.role = PartRole::Level; np.system = system; np.count = 1;
+            np.provenance = Provenance::Derived; np.source = "derived: '" + was + "' stands for the " + std::to_string(n) + " floors the request asks for; this is floor " + std::to_string(k + 1);
+            std::string base; for (unsigned char c : plain) base += std::isalnum(c) ? static_cast<char>(std::tolower(c)) : '_';
+            std::string id = base; for (int suffix = 2; g.part(id) != nullptr; ++suffix) id = base + "_" + std::to_string(suffix);
+            np.id = id;
+            g.parts.push_back(np);   // `one` may dangle after this push: nothing below reads it
+            for (const auto& c : carriers) { PhysicalRelation r = c; r.to = id; r.provenance = Provenance::Derived; r.source = "derived: what carries the floors carries each floor"; g.relationships.push_back(r); }
+            made.push_back(plain);
+          }
+          ++changed;
+          std::string list; for (std::size_t i = 0; i < made.size(); ++i) list += (i == 0 ? "" : i + 1 == made.size() ? " and " : ", ") + made[i];
+          g.uncertainties.push_back("The answer gave one part '" + was + "' for the " + std::to_string(n) + " floors you asked for. NEXA made them " + list
+                                    + "; what the answer put on the floors is on the " + made.front() + ".");
+          NEXA_LOG_INFO("Floors by the request : '" + was + "' stood for " + std::to_string(n) + " floors; now " + list);
+        }
+      }
+    }
+  }
   // 0c. a part named as an opening is an opening (2026-10-02: a live answer of the frozen home called its "Windows" and
   //     "Doors" equipment, so the home had no door or window that counted, and nothing for a wall to host). What a word
   //     names is NEXA's knowledge (planning/vocabulary roleOfWord); the head word decides, so "Door Handles" stay what
@@ -156,6 +208,22 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   //    request asks of the model with the touching parts as the only allowed answers. Nothing here guesses.
   //    (The open questions themselves are computed by openRelationQuestions() and asked by the bounded relation
   //    completion round in the application, which records what was asked, answered and left open.)
+  // 1b. an opening the answer put IN a solid part opens through it (the owner's run of 2026-10-20 07:17: the model's
+  //     parents answer said the Windows and the Doors are mounted in the Walls, yet NEXA asked the person "Is it in
+  //     the Walls?" - a question whose answer it already had). A parent is not attachment: the parents pass asks
+  //     "the part it is mounted in or on", and an opening mounted in a solid part is an aperture in it, which is what
+  //     hosting means. Only a solid parent counts: a storey the model put an opening "in" says where it is, not what
+  //     it is in (2026-10-15), and so does the floor structure. N7R.1 stands: attachment alone is still asked, never
+  //     rewritten.
+  for (const auto& o : g.parts) {
+    if (o.role != PartRole::Opening || o.parent.empty() || !hostsOf(g, o.id).empty()) continue;
+    const PhysicalPart* host = g.part(o.parent);
+    if (!host || (host->role != PartRole::StructuralElement && host->role != PartRole::Unknown) || nexa::planning::vocabulary::namesTheFloorStructure(host->name)) continue;
+    PhysicalRelation r; r.from = o.id; r.to = host->id; r.type = RelationType::OpensThrough;
+    r.provenance = Provenance::Derived; r.source = "derived: the answer put it in the " + host->name;
+    g.relationships.push_back(r); ++changed;
+    NEXA_LOG_INFO("Opening placed : '" + o.name + "' opens through '" + host->name + "' (the answer put it in that part)");
+  }
   // 2. storeys ordered by the ordinals in their names, where the model gave no order
   std::vector<std::pair<double, std::string>> ordered;
   for (const auto& p : g.parts) if (p.role == PartRole::Level) if (auto o = derive_detail::storeyOrdinal(p.name)) ordered.push_back({*o, p.id});

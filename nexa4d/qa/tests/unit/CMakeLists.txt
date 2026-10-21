@@ -166,6 +166,26 @@ target_link_libraries(relation_amendment_tests PRIVATE nexa_application nexa_cre
 add_test(NAME unit_relation_amendment COMMAND relation_amendment_tests ${CMAKE_BINARY_DIR}/results/unit-relation-amendment.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261001 ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261002)
 
 # N8 step 1 (2026-10-03, cells C2-S1-BE, C2-S1-QA): a change reaches the world as a plan difference; the kill test
+add_executable(learning_tests learning_tests.cpp)
+target_link_libraries(learning_tests PRIVATE nexa_learning)
+add_test(NAME unit_learning COMMAND learning_tests ${CMAKE_BINARY_DIR}/results/unit-learning.json ${CMAKE_BINARY_DIR}/scratch)
+
+add_executable(asking_tests asking_tests.cpp)
+target_link_libraries(asking_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_asking COMMAND asking_tests ${CMAKE_BINARY_DIR}/results/unit-asking.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
+
+add_executable(layout_learning_tests layout_learning_tests.cpp)
+target_link_libraries(layout_learning_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_layout_learning COMMAND layout_learning_tests ${CMAKE_BINARY_DIR}/results/unit-layout-learning.json ${CMAKE_BINARY_DIR}/scratch)
+
+add_executable(derivation_tests derivation_tests.cpp)
+target_link_libraries(derivation_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_derivation COMMAND derivation_tests ${CMAKE_BINARY_DIR}/results/unit-derivation.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261020-two-floors/understanding.json)
+
+add_executable(removal_tests removal_tests.cpp)
+target_link_libraries(removal_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_removal COMMAND removal_tests ${CMAKE_BINARY_DIR}/results/unit-removal.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
+
 add_executable(modification_tests modification_tests.cpp)
 target_link_libraries(modification_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_behaviour nexa_world nexa_transactions)
 add_test(NAME unit_modification COMMAND modification_tests ${CMAKE_BINARY_DIR}/results/unit-modification.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)

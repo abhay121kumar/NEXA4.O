@@ -123,6 +123,9 @@ int main(int argc, char** argv) {
     const auto o = service.plan(v.validate(g, true, asked));
     h.check("G3_a_broken_support_chain_fails_the_load_path_requirement", !o.gate.passed && anyContains(o.gate.missing, "support path")); }
   { PhysicalGraph g = complete(); for (auto& r : g.relationships) if (r.from == "windows" && r.type == RelationType::OpensThrough) r.type = RelationType::AdjacentTo;
+    // put on a storey, not in a wall: a storey says where, not what it is in, so nothing hosts them (an opening the answer
+    // put IN a wall opens through it, and one placed nowhere goes in the only wall, since 2026-10-21 / 2026-10-02)
+    for (auto& p : g.parts) if (p.id == "windows") p.parent = "first_floor";
     const auto o = service.plan(v.validate(g, true, asked));
     h.check("G3_an_opening_not_hosted_by_a_wall_fails_the_hosting_requirement", !o.gate.passed && anyContains(o.gate.missing, "hosted") && anyContains(o.gate.missing, "windows")); }
   { PhysicalGraph g = complete(); g.parts.erase(std::remove_if(g.parts.begin(), g.parts.end(), [](const PhysicalPart& p) { return p.id == "first_floor" || p.id == "staircase"; }), g.parts.end());

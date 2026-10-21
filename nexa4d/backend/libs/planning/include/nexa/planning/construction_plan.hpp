@@ -94,6 +94,8 @@ struct ConstructionPlan {
   // Parts the roof carries or that are fixed to it (a chimney "on the roof"): they stand on the roof, never inside a
   // storey. Added 2026-10-02, when a person could first add such a part and it appeared as a block on the ground floor.
   std::vector<std::string> on_roof;
+  // What the person took away (2026-10-19): the envelope then builds without it and invents no assumed one in its place
+  bool roof_taken_away = false, openings_taken_away = false;
   std::vector<Attached> layers, members;
   std::vector<std::string> assumptions, limitations;
   // What the understanding states for each part's own size (part id -> measure -> metres, the largest when said more

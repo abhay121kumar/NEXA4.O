@@ -33,6 +33,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/planning/opening_copies.hpp"
 #include "nexa/planning/construction_plan.hpp"
 #include "nexa/planning/physical_system_plan.hpp"
 #include "nexa/planning/vocabulary.hpp"
@@ -57,20 +58,14 @@ namespace voc = nexa::planning::vocabulary;
 inline bool hasWord(const SemanticPart& p, std::initializer_list<const char*> words) { return voc::hasWord(p.name + " " + p.id, words); }
 
 /** An opening's construction kind, read from its name: construction vocabulary, not a category. */
-inline std::string openingKindOf(const SemanticPart& p) {
-  if (hasWord(p, {"door", "doors", "gate", "hatch", "entrance"})) return "door";
-  if (hasWord(p, {"window", "windows", "skylight", "glazing"})) return "window";
-  return "opening";
-}
+inline std::string openingKindOf(const SemanticPart& p) { return nexa::planning::openingKindOfName(p.name + " " + p.id); }
 
 /**
  * How many of an opening this provider builds when nobody said how many: a window on each side of each storey - the
  * layout the sketch draws when the understanding names no opening at all - and one of anything else. One rule for the
  * sketch and the build (2026-10-02: the owner's sketch had a window on every side, the finished home one window).
  */
-inline int conventionalCount(const std::string& kind, std::size_t levels) {
-  return kind == "window" ? static_cast<int>(4 * std::max<std::size_t>(1, levels)) : 1;
-}
+inline int conventionalCount(const std::string& kind, std::size_t levels) { return nexa::planning::conventionalCount(kind, levels); }   // one rule (planning/opening_copies.hpp)
 
 /**
  * Openings along one wall run: doors first, then the rest in the order given, spread evenly, each kept inside the run
@@ -93,14 +88,7 @@ inline void spreadAlong(const nexa::planning::WallRun& run, std::vector<nexa::pl
  * The run a person means by a side (N8 step 5). This envelope's front is where its door is, the south run; the back is
  * the north run; left and right are as seen from the front. A compass point is itself. Empty for anything else.
  */
-inline std::string sideOfWord(const std::string& word) {
-  if (word == "front") return "south";
-  if (word == "back" || word == "rear") return "north";
-  if (word == "left") return "west";
-  if (word == "right") return "east";
-  if (word == "north" || word == "south" || word == "east" || word == "west") return word;
-  return {};
-}
+inline std::string sideOfWord(const std::string& word) { return nexa::planning::sideOfWord(word); }   // one rule (planning/opening_copies.hpp)
 /** A number as a person reads it: "9.6", "8". */
 inline std::string num(double v) { char b[32]; std::snprintf(b, sizeof b, "%g", v); return b; }
 /** A size the understanding states for a part, in range; else the fallback (a size outside the range is not this part's). */
@@ -223,7 +211,17 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     if (!roof.empty()) cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is taken as the roof by its name; the understanding did not place it above the top storey");
   }
   cp.foundation_part_id = foundation;
-  if (roof.empty()) cp.limitations.push_back("the understanding names no roof; the envelope is given an assumed one");
+  // a roof the person took away ("remove the roof", 2026-10-19) is found among the parts taken away by the same two
+  // tests; the top storey then stands open, and no assumed roof is put in its place
+  if (roof.empty())
+    for (const auto& p : g.taken_parts) {
+      if (!canCover(p)) continue;
+      bool above = false;
+      for (const auto& r : g.taken_relations) if ((r.from == p.id && r.type == "above" && r.to == ordered.back()->id) || (r.to == p.id && r.type == "below" && r.from == ordered.back()->id)) above = true;
+      if (above || hasWord(p, {"roof", "roofs", "roofing"})) { cp.roof_taken_away = true; break; }
+    }
+  if (roof.empty() && cp.roof_taken_away) cp.limitations.push_back("the person took the roof away; the top storey is open to the sky");
+  else if (roof.empty()) cp.limitations.push_back("the understanding names no roof; the envelope is given an assumed one");
   else {
     nexa::planning::Roof R; R.part_id = roof;
     // a roof whose shape is a plate is flat (a person saying "make the roof flat" states exactly that); any other
@@ -287,7 +285,10 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   //      understanding states for the opening is the size it is built at (2026-10-02: "make the windows bigger" changed
   //      what NEXA knew and nothing on screen, because every window was 1.2 m whatever was said)
   std::map<std::string, std::vector<nexa::planning::Opening>> perRun;
-  int windowTurn = 0;
+  // where each copy stands is the planning layer's one rule (nexa::planning::placeOpeningCopies), which the amendment
+  // reader also asks (2026-10-19: "remove 1 window in front of house ground floor" must name the copy built there)
+  std::vector<nexa::planning::OpeningCopies> openingParts;
+  std::map<std::string, nexa::planning::Opening> baseOf;
   for (const auto& p : g.parts) {
     if (p.role != SemanticRole::Opening) continue;
     nexa::planning::Opening o; o.part_id = p.id; o.kind = openingKindOf(p);
@@ -305,35 +306,24 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     if (byConvention && copies > 1)
       cp.assumptions.push_back(std::to_string(copies) + " of '" + p.name + "', one on each side of each storey: nobody said how many");
     // the copies a person placed ("add 2 windows on the first floor at the back", N8 step 5) are the LAST ones, where they
-    // said; the ones before them follow the convention exactly as they did before, so placing two moves no other window
-    int placedTotal = 0; for (const auto& pl : p.placed) placedTotal += std::max(0, pl.count);
-    const int conventional = copies - std::min(placedTotal, copies);
-    for (int c = 0; c < copies; ++c) {
-      nexa::planning::Opening copy = o; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);
-      // the level: a door stands on the lowest storey; windows take the sides and storeys in turn, the front first.
-      // Until 2026-10-02 they took only the east, north and west sides, so the front a person looks at had a door and no
-      // window even after "add four windows"; a window on the door's run is spread along it beside the door.
-      int level = 0; std::string side = "south";
-      if (c >= conventional) {
-        // which placement this copy belongs to; what it does not say (the storey, the side) is the convention's
-        int nth = c - conventional; const nexa::planning::SemanticPlacement* pl = nullptr;
-        for (const auto& group : p.placed) { if (nth < std::max(0, group.count)) { pl = &group; break; } nth -= std::max(0, group.count); }
-        const int storeys = static_cast<int>(cp.levels.size());
-        if (copy.kind != "door") { level = (windowTurn / 4) % std::max(1, storeys); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; }
-        if (pl) {
-          for (const auto& L : cp.levels) if (L.part_id == pl->level) level = L.index;
-          if (const std::string s = sideOfWord(pl->side); !s.empty()) side = s;
-        }
-      }
-      else if (copy.kind != "door") { const int n = static_cast<int>(cp.levels.size()); level = (windowTurn / 4) % std::max(1, n); const char* sides[] = {"south", "east", "north", "west"}; side = sides[windowTurn % 4]; ++windowTurn; }
-      // the host: what it opens through or is attached to, when that is a wall part; else the storey's run on that side
-      std::string host;
-      for (const auto& t : g.targetsOf(p.id, "opens_through")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
-      if (host.empty()) for (const auto& t : g.targetsOf(p.id, "attached_to")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
-      const std::string owner = host.empty() ? (wallParts.empty() ? cp.levels[static_cast<std::size_t>(level)].part_id : wallParts.front()) : host;
-      copy.wall_id = owner + "/" + side + "_" + std::to_string(level);
-      perRun[copy.wall_id].push_back(copy);
-    }
+    // said; the ones before them follow the convention exactly as they did before, so placing two moves no other window.
+    // Copies a person took away keep their turn and are left out (2026-10-19), so taking one moves no other window either.
+    nexa::planning::OpeningCopies oc; oc.part_id = p.id; oc.kind = o.kind; oc.copies = copies; oc.placed = p.placed; oc.taken = p.taken;
+    openingParts.push_back(oc);
+    baseOf[p.id] = o;
+  }
+  std::vector<std::string> levelOrder; for (const auto& L : cp.levels) levelOrder.push_back(L.part_id);
+  for (const auto& at : nexa::planning::placeOpeningCopies(openingParts, levelOrder)) {
+    const nexa::planning::Opening& o = baseOf[at.part_id];
+    nexa::planning::Opening copy = o; if (at.copy > 0) copy.part_id = at.part_id + "#" + std::to_string(at.copy + 1);
+    const int level = std::clamp(at.level, 0, static_cast<int>(cp.levels.size()) - 1);
+    // the host: what it opens through or is attached to, when that is a wall part; else the storey's run on that side
+    std::string host;
+    for (const auto& t : g.targetsOf(at.part_id, "opens_through")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
+    if (host.empty()) for (const auto& t : g.targetsOf(at.part_id, "attached_to")) if (std::find(wallParts.begin(), wallParts.end(), t) != wallParts.end()) host = t;
+    const std::string owner = host.empty() ? (wallParts.empty() ? cp.levels[static_cast<std::size_t>(level)].part_id : wallParts.front()) : host;
+    copy.wall_id = owner + "/" + at.side + "_" + std::to_string(level);
+    perRun[copy.wall_id].push_back(copy);
   }
   for (auto& [runId, list] : perRun) {
     const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == runId; });
@@ -341,6 +331,9 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     spreadAlong(*it, list);
     for (const auto& o : list) cp.openings.push_back(o);
   }
+  // no opening stands because the person took them away (2026-10-19): the envelope invents none in their place
+  if (cp.openings.empty())
+    for (const auto& p : g.taken_parts) if (p.role == SemanticRole::Opening) cp.openings_taken_away = true;
 
   // ---- stairs: between the two levels a circulation part connects, else the two lowest. A part counted more than once
   //      ("add another staircase" makes the staircase's count 2) is one flight per copy, keyed "<part>#2" like openings.

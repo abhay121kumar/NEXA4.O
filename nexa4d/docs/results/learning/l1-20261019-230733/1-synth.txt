@@ -1,0 +1,1 @@
+Synthetic examples: 891 bands from 600 scenarios (seed 2026), provenance solver_synthetic - the planner's own answers, for testing the mechanism only, never evidence -> D:\personal project\NEXA-4\nexa4d\docs\results\learning\l1-20261019-230733\synthetic.jsonl

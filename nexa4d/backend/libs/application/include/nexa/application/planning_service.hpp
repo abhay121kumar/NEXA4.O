@@ -62,17 +62,30 @@ class SemanticPlanner final : public IPhysicalPlanner {
     s.subject_type = "understood." + vocabulary::slugify(s.subject.empty() ? "thing" : s.subject);
     s.purpose = g.purpose;
     for (const auto& sys : g.systems) s.systems.push_back({sys.id, sys.name, sys.purpose});
-    for (const auto& p : g.parts) {
+    auto semanticPart = [&](const PhysicalPart& p) {
       SemanticPart sp; sp.id = p.id; sp.name = p.name; sp.system = p.system; sp.parent = g.part(p.parent) ? p.parent : ""; sp.material = p.material;
       sp.shape = name(p.shape); sp.count = p.count; sp.count_stated = p.count_stated; sp.role = roleFromName(name(p.role)); sp.material_behaviour = name(p.material_behaviour); sp.provenance = name(p.provenance); sp.source = p.source; sp.claim_id = p.claim_id;
       for (const auto& pl : p.placed) sp.placed.push_back({pl.count, pl.level, pl.side});   // N8 step 5: where the person put copies
+      for (const auto& pl : p.taken) sp.taken.push_back({pl.count, pl.level, pl.side});     // 2026-10-19: copies the person took away
+      return sp;
+    };
+    auto semanticRelation = [](const PhysicalRelation& r) {
+      SemanticRelation sr; sr.from = r.from; sr.to = r.to; sr.type = name(r.type); sr.axis = name(r.axis); sr.provenance = name(r.provenance); sr.source = r.source; sr.note = r.note; sr.claim_id = r.claim_id;
+      return sr;
+    };
+    for (const auto& p : g.parts) {
+      SemanticPart sp = semanticPart(p);
       for (const auto& d : g.dimensions) if (d.part == p.id) sp.sizes.push_back({name(d.measure), d.si(), name(d.provenance)});
       s.parts.push_back(sp);
     }
     for (const auto& r : g.relationships) {
       if (!g.part(r.from) || !g.part(r.to)) continue;
-      SemanticRelation sr; sr.from = r.from; sr.to = r.to; sr.type = name(r.type); sr.axis = name(r.axis); sr.provenance = name(r.provenance); sr.source = r.source; sr.note = r.note; sr.claim_id = r.claim_id;
-      s.relations.push_back(sr);
+      s.relations.push_back(semanticRelation(r));
+    }
+    // what the person took away, with the relations it had - never built; the gate is judged again with it (2026-10-19)
+    for (const auto& t : g.taken_away) {
+      s.taken_parts.push_back(semanticPart(t.part));
+      for (const auto& r : t.relations) s.taken_relations.push_back(semanticRelation(r));
     }
     // What the understanding leaves open, with candidates ranked by the knowledge layer. Carried as data so the
     // provider can choose without reasoning: it may not include knowledge, and must not become the semantic reasoner.
@@ -275,6 +288,34 @@ class WorldPlanningService {
   /** `revision`: which build of this understanding this is (1 for the first; a preview or a rebuild after a change is the next). Recorded in every entity's origin. */
 
   /**
+   * The gate judged a second time, with what the person took away put back (2026-10-19, owner's run 18:51: "remove the
+   * roof"). A requirement that fails now and passes with the taken parts restored was met before and taken away by the
+   * person's own word: it is present as that, never missing - so completion does not refill it and admission does not
+   * refuse the home for it. A requirement that fails either way stays missing. Nothing here names a requirement.
+   */
+  static void judgeAgainWithWhatWasTaken(const nexa::planning::IConstructionProvider& provider, const nexa::planning::PhysicalSystemPlan& system,
+                                         nexa::planning::CompletenessGate& gate) {
+    if (gate.passed || system.taken_parts.empty()) return;
+    nexa::planning::PhysicalSystemPlan restored = system;
+    for (const auto& p : system.taken_parts) restored.parts.push_back(p);
+    auto known = [&](const std::string& id) { return std::any_of(restored.parts.begin(), restored.parts.end(), [&](const nexa::planning::SemanticPart& p) { return p.id == id; }); };
+    for (const auto& r : system.taken_relations) if (known(r.from) && known(r.to)) restored.relations.push_back(r);
+    const nexa::planning::CompletenessGate before = provider.gate(restored);
+    nexa::planning::CompletenessGate judged = gate; judged.missing.clear(); judged.missing_ids.clear();
+    for (std::size_t i = 0; i < gate.missing.size(); ++i) {
+      const std::string id = i < gate.missing_ids.size() ? gate.missing_ids[i] : std::string();
+      const bool metBefore = !id.empty() && std::find(before.missing_ids.begin(), before.missing_ids.end(), id) == before.missing_ids.end();
+      if (metBefore) {
+        const std::string what = gate.missing[i].substr(0, gate.missing[i].find(" ("));
+        judged.present.push_back(what + ": none, the person took it away");
+        NEXA_LOG_INFO("Construction gate : '" + what + "' is met by the person's word - they took it away");
+      } else { judged.missing.push_back(gate.missing[i]); judged.missing_ids.push_back(id); }
+    }
+    judged.passed = judged.missing.empty();
+    gate = judged;
+  }
+
+  /**
    * Plan, then fill what the chosen capability said it needs, then plan again (N7A.4). One round, never a loop.
    *
    * The first plan asks the capability what it needs and which needs are unmet. Completion fills them from the
@@ -378,6 +419,7 @@ class WorldPlanningService {
     out.design = provider->propose(out.system, revision);
     for (const auto& d : out.design.decisions) NEXA_LOG_INFO("Design decision (provisional, not a fact) : " + d.decision + " - " + d.reason);
     out.gate = provider->gate(out.system);
+    judgeAgainWithWhatWasTaken(*provider, out.system, out.gate);
     NEXA_LOG_INFO(std::string("Construction gate (") + out.gate.scope + ") : " + (out.gate.passed ? "PASSED" : "NOT PASSED") + ", "
                   + std::to_string(out.gate.present.size()) + " present, " + std::to_string(out.gate.missing.size()) + " missing");
     for (const auto& m : out.gate.missing) NEXA_LOG_WARNING("Construction gate missing : " + m);

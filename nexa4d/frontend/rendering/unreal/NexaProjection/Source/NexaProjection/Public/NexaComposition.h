@@ -28,7 +28,9 @@
 #include <vector>
 
 #include "nexa/foundation/log_paths.hpp"
+#include "nexa/application/layout_learning.hpp"
 #include "nexa/application/answer_cache.hpp"
+#include "nexa/application/ask_decider.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/construction_admission.hpp"
@@ -83,7 +85,14 @@ public:
 	{
 		// the registry: templates for the historical path, the shipped construction and behaviour providers for the
 		// capability path. This constructor is the only place in the running application that constructs a provider.
-		Registry = nexa::creation::standardRegistry();
+		// the pre-N11 learning checkpoint L1: the layout model, when the machine has one (shadow unless NEXA_LAYOUT_MODEL says
+		// use; off says off); the CLI makes the same choice, so both roots plan the same way
+		{
+			std::string Said;
+			LayoutProposer = nexa::application::layout_learning::proposerFromEnvironment(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir), Said);
+			NEXA_LOG_INFO("Layout model : " + Said);
+		}
+		Registry = nexa::creation::standardRegistry(LayoutProposer);
 		Registry->add(nexa::creation::standardTemplates());
 		Planning = std::make_unique<nexa::application::WorldPlanningService>(std::make_shared<nexa::application::SemanticPlanner>(), Registry);
 		// The runtime's own log belongs with every other log under <repo>/logs. The project folder finds the repository;
@@ -120,6 +129,9 @@ public:
 			                                     Id.weights_file + ":" + std::to_string(Id.weights_bytes), Source ? Source->name() : std::string("none"), TranscriptDir),
 			[this](std::string& Error) { const nexa::models::ModelError Started = StartModel(); if (!Started.ok()) Error = Started.detail; return Started.ok(); });
 		App = std::make_unique<nexa::application::NexaApplication>(Cached, AppConfig, Source, Validator);
+		// ASK-NOT-GUESS 4b: the learned decider's parameters, when the machine has them (else the rule decides, said so in the log)
+		if (!nexa::application::AskDecider::instance().load(nexa::application::AskDecider::defaultParameters(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir))))
+			NEXA_LOG_INFO("Ask decider : no learned parameters at " + nexa::application::AskDecider::defaultParameters(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir)).string() + "; the rule decides");
 	}
 	/** N10: what the cache did in this process so far (for the log and the tests). */
 	int AnswersFromCache() const { return Cached ? Cached->hits() : 0; }
@@ -140,6 +152,14 @@ public:
 			});
 		nexa::application::ApplicationConfig AppConfig{};
 		App = std::make_unique<nexa::application::NexaApplication>(Cached, AppConfig, Knowledge, Validator);
+	}
+	/** Tests only: another layout proposer (or none), with the registry and the planning service built again around it. */
+	void UseLayoutProposerForTests(std::shared_ptr<const nexa::planning::ILayoutProposer> Proposer)
+	{
+		LayoutProposer = std::move(Proposer);
+		Registry = nexa::creation::standardRegistry(LayoutProposer);
+		Registry->add(nexa::creation::standardTemplates());
+		Planning = std::make_unique<nexa::application::WorldPlanningService>(std::make_shared<nexa::application::SemanticPlanner>(), Registry);
 	}
 	~FNexaComposition() { StopModel(); }
 	FNexaComposition(const FNexaComposition&) = delete;
@@ -266,6 +286,7 @@ private:
 	nexa::models::LlamaCppConfig Config;
 	nexa::intent::Interpreter Interpreter;
 	nexa::intent::IntentCompiler Compiler;
+	std::shared_ptr<const nexa::planning::ILayoutProposer> LayoutProposer;   // L1: none unless a layout model is on the machine
 	std::shared_ptr<nexa::planning::CapabilityRegistry> Registry;
 	std::unique_ptr<nexa::application::WorldPlanningService> Planning;
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;

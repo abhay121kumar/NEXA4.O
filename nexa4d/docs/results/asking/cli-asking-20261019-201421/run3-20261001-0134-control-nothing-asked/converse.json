@@ -1,0 +1,28 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "10409151409948483963",
+   "pieces": 126,
+   "reply": "Built 126 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "10409151409948483963",
+   "model": {
+    "answer": "{\"action\": \"none\", \"amount\": 0, \"count\": 0, \"direction\": \"set\", \"measure\": \"size\", \"part\": \"ground_floor\", \"shape\": \"square\", \"unit\": \"m\"}",
+    "offered": false,
+    "reading": "",
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   "pieces": 126,
+   "reply": "The local model could not tell what you meant by \"yes\" either: it found nothing to change in those words. Nothing has changed.",
+   "say": "yes",
+   "turn": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run3-20261001-0134.json"
+}
