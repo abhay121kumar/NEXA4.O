@@ -1,0 +1,119 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 120,
+  "messages": [
+   {
+    "content": "A person said a sentence about a thing that is already built. Say what they want changed, choosing only from the lists given. action: resize changes a size; reshape changes the shape (flat, round, square); add means more copies of a listed part; remove takes a listed part away (count: how many of its copies, 0 for all of it); undo takes back the last change the person made. measure: higher, taller, lower or shorter in height is height; longer is length; wider or narrower is width; bigger, smaller or roomier is size. direction: more for bigger, taller, higher, longer, wider; less for the opposite; set when an exact size is given. Choose action none only when the sentence is not about changing a listed part. Reply with the JSON object and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "The thing: Two-Storey Family Home. Its parts (id and name): foundation_2 = Foundation (solid part, the lowest storey); structural_frame_2 = Structural Frame (solid part, the lowest storey); roof_2 = Roof (solid part, the lowest storey); walls_2 = Walls (solid part, the lowest storey); floors_2 = Floors (solid part, the lowest storey); ground_floor = Ground Floor (floor, the lowest storey); first_floor = First Floor (floor, the top storey); door = door (opening, the lowest storey); window = window (opening, the lowest storey); staircase = staircase (way between floors, the lowest storey); chimini = chimini (solid part, the lowest storey).\nThe sentence: \"good i am checking that how you respond\"",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "action": {
+       "enum": [
+        "resize",
+        "reshape",
+        "add",
+        "remove",
+        "undo",
+        "none"
+       ],
+       "type": "string"
+      },
+      "amount": {
+       "maximum": 1000,
+       "minimum": 0,
+       "type": "number"
+      },
+      "count": {
+       "maximum": 24,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "direction": {
+       "enum": [
+        "more",
+        "less",
+        "set",
+        "none"
+       ],
+       "type": "string"
+      },
+      "measure": {
+       "enum": [
+        "length",
+        "width",
+        "height",
+        "size",
+        "none"
+       ],
+       "type": "string"
+      },
+      "part": {
+       "enum": [
+        "none",
+        "foundation_2",
+        "structural_frame_2",
+        "roof_2",
+        "walls_2",
+        "floors_2",
+        "ground_floor",
+        "first_floor",
+        "door",
+        "window",
+        "staircase",
+        "chimini"
+       ],
+       "type": "string"
+      },
+      "shape": {
+       "enum": [
+        "flat",
+        "round",
+        "square",
+        "none"
+       ],
+       "type": "string"
+      },
+      "unit": {
+       "enum": [
+        "m",
+        "cm",
+        "mm",
+        "none"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "action",
+      "part",
+      "measure",
+      "direction",
+      "amount",
+      "unit",
+      "shape",
+      "count"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 1,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

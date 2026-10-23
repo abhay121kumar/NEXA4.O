@@ -42,6 +42,7 @@ private:
 	void StepUiShot(float DeltaSeconds);
 	TSharedPtr<class SNexaStudioPanel> UiPanel() const;   // the interface the person sees, for the picture sequence
 	void StepCameraTest(float DeltaSeconds);
+	void StepTypingTest(float DeltaSeconds);   // -NexaTypingTest=<file>: keys typed into the sentence box reach only the box (2026-10-23)
 	void StepUnderstandTest(float DeltaSeconds);
 	void WriteCameraTest();
 	void EnsureEnvironment();
@@ -69,6 +70,12 @@ private:
 	bool bCameraTest = false, CameraTestDone = false;
 	float CameraTestSeconds = 0.f;
 	TArray<FString> CameraTestLines;
+	FString TypingTestPath;
+	bool bTypingTest = false, TypingTestDone = false, bTypingPlaying0 = false;
+	int32 TypingTestStage = 0;
+	float TypingTestSeconds = 0.f, TypingDistance0 = 0.f;
+	FQuat TypingRot0 = FQuat::Identity;
+	TArray<FString> TypingTestLines;
 	FString UiShotDir;
 	bool bUiShot = false;
 	int32 UiShotStage = 0;

@@ -23,6 +23,7 @@
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/intent/model_provider.hpp"
+#include "nexa/intent/modification_interpreter.hpp"
 #include "nexa/knowledge/graph.hpp"
 #include "nexa/knowledge/relations.hpp"
 #include "nexa/planning/vocabulary.hpp"
@@ -103,6 +104,32 @@ inline bool namesSomethingHere(const nexa::knowledge::PhysicalGraph& g, const st
       for (const auto& w : said)
         if (w.size() >= 4 && pw.size() >= 4 && amendment_detail::editDistance(w, pw) <= 1) return true;
   return false;
+}
+
+/**
+ * Whether the local model is worth asking what a sentence means (owner's run of 2026-10-21: "good i am checking that how
+ * you respond" started the 7B model). Every reading the closed form can give is a change to a part of this thing, or
+ * taking the last change back, so a sentence that names nothing of this thing and holds no word of changing - an
+ * action, a size or a comparative ("I'd like the upstairs a bit higher"), a shape, a material, a colour, or a slip of
+ * one ("biger") - holds nothing the model could find. Any other sentence is asked.
+ */
+inline bool worthAskingTheModel(const nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+  using nexa::intent::ModificationInterpreter;
+  if (namesSomethingHere(g, sentence)) return true;
+  for (const auto& w : amendment_detail::wordsIn(amendment_detail::fold(sentence))) {
+    if (ModificationInterpreter::isActionWord(w)) return true;
+    if (w.size() >= 3 && ModificationInterpreter::knowsWord(w)) return true;                      // not "in" (the reader's inch)
+    if (w.size() >= 5 && !ModificationInterpreter::nearestKnownWord(w).empty()) return true;      // a slip of a word it knows
+  }
+  return false;
+}
+/** What the person hears when the model was not worth asking: what was said, what NEXA found, in plain words, and what
+ *  can be said (the frozen control: "yes" when nothing was asked is said back, ACCEPTANCE-ASKING-HOME-v1). */
+inline std::string nothingToAskAbout(const nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+  std::string s = "NEXA found nothing to change in \"" + sentence + "\": it asks for nothing to be changed and names no part of this "
+                + (g.subject.empty() ? std::string("thing") : g.subject) + ", so nothing has changed. You can add a part, say where a part is, what it is, or how big it is.";
+  if (!g.parts.empty()) s += " For example: make the " + g.parts.front().name + " 2 m long.";
+  return s;
 }
 
 inline ClosedReading readClosedAnswer(const nexa::knowledge::PhysicalGraph& g, const std::string& answer, const std::string& sentence = {}) {

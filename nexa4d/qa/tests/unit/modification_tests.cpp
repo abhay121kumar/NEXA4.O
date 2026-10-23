@@ -533,9 +533,10 @@ int main(int argc, char** argv) {
               && !hasPartNamed(ga.validated.graph, "window 2") && saidA.find("They go on the First Floor, at the back.") != std::string::npos, saidA);
       UnderstandingResult gc = u;
       const Amendment ac = amendUnderstanding(gc.validated.graph, "add window 2", &built);
-      h.check("P1b_add_window_2_alone_is_asked_which_floor_and_which_side_and_nothing_is_added",
-              !ac.applied && ac.ask.open() && ac.problem.find("Which floor, and which side?") != std::string::npos && ac.problem.find("For example: add 2 windows on the ground floor at the back") != std::string::npos
-              && windowsIn(gc.validated.graph) == windowsIn(u.validated.graph) && ac.suggestion == ac.ask.example, ac.problem);
+      std::string saidC; for (const auto& l : ac.explanation) saidC += l + " ";
+      h.check("P1b_add_window_2_alone_is_made_where_NEXA_reasons_and_said_why_owner_ruling_2026_10_22",
+              ac.applied && !ac.ask.open() && ac.assumed.open() && saidC.find("NEXA chose where: ") != std::string::npos
+              && windowsIn(gc.validated.graph) == windowsIn(u.validated.graph) + 2, saidC + ac.problem);
     }
     const PlanDiff pd = nexa::creation::diffPlans(before.plan, placedPlan.plan);
     bool onlyThere = !pd.empty();
@@ -551,12 +552,13 @@ int main(int argc, char** argv) {
     const PhysicalPart* wb = back.part(winId);
     h.check("P3_the_placement_is_kept_in_what_nexa_understands_and_survives_saving", readBack.problems.empty() && wb && wb->placed.size() == 1 && wb->placed[0].count == 2
             && wb->placed[0].level == "first_floor" && wb->placed[0].side == "back");
-    // a side alone, on a home with two floors: the floor is asked, never chosen (ASK-NOT-GUESS, owner 2026-10-19); the
-    // side already said is kept in the example offered
+    // a side alone, on a home with two floors: the side said is kept and the floor is what NEXA assumes, and says (the
+    // owner's ruling of 2026-10-22; from 2026-10-19 until then it was asked)
     UnderstandingResult s = u;
     const Amendment as = amendUnderstanding(s.validated.graph, "add a window at the back", &built);
-    h.check("P3_a_side_alone_is_asked_the_floor", !as.applied && as.ask.open() && as.ask.missing.size() == 1 && as.ask.missing[0] == "level" && as.problem.find("Which floor: Ground Floor or First Floor?") != std::string::npos
-            && as.problem.find("For example: add a window on the ground floor at the back") != std::string::npos, as.problem);
+    std::string saidS; for (const auto& l : as.explanation) saidS += l + " ";
+    h.check("P3_a_side_alone_keeps_the_side_and_the_floor_is_assumed_and_said", as.applied && as.assumed.open() && as.assumed.missing.size() == 1 && as.assumed.missing[0] == "level"
+            && saidS.find("at the back.") != std::string::npos && saidS.find("NEXA chose where: ") != std::string::npos, saidS + as.problem);
   }
 
   // ---- C1-C4, N8 step 5: a sentence the rules do not read, asked of the model in a closed form. A stand-in model gives

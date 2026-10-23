@@ -1,0 +1,7 @@
+{
+ "call": 11,
+ "error": "",
+ "http_status": 200,
+ "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"host\\\": \\\"walls_2\\\", \\\"relation\\\": \\\"opens_through\\\"}\"}}],\"created\":1792654375,\"model\":\"D:\\\\personal project\\\\NEXA-3\\\\.toolchain\\\\models\\\\qwen2.5-7b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b9964-22b69b6e9\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":17,\"prompt_tokens\":168,\"total_tokens\":185,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cJwqTkILju2wnXNI1zsqrOMABe29pgBD\",\"timings\":{\"cache_n\":0,\"prompt_n\":168,\"prompt_ms\":13422.641,\"prompt_per_token_ms\":79.89667261904762,\"prompt_per_second\":12.516165782873879,\"predicted_n\":17,\"predicted_ms\":13250.138,\"predicted_per_token_ms\":779.4198823529413,\"predicted_per_second\":1.2830055053011524}}",
+ "seconds": 26.9020725
+}

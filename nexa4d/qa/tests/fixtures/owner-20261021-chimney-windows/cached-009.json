@@ -1,0 +1,9 @@
+{
+ "cached": true,
+ "hit": 9,
+ "key": "7647c0c3262560e1",
+ "seconds_then": 105.7551764,
+ "stored_utc": "2026-10-19T07:31:27Z",
+ "text": "{\n  \"material_behaviours\": {\n    \"first_floor\": \"unknown\",\n    \"floors_2\": \"unknown\",\n    \"foundation_2\": \"rigid\",\n    \"ground_floor\": \"unknown\",\n    \"roof_2\": \"rigid\",\n    \"structural_frame_2\": \"rigid\",\n    \"walls_2\": \"unknown\"\n  },\n  \"materials\": [],\n  \"shapes\": [\n    {\n      \"part\": \"foundation_2\",\n      \"shape\": \"unknown\"\n    },\n    {\n      \"part\": \"ground_floor\",\n      \"shape\": \"unknown\"\n    },\n    {\n      \"part\": \"floors_2\",\n      \"shape\": \"unknown\"\n    },\n    {\n      \"part\": \"roof_2\",\n      \"shape\": \"unknown\"\n    },\n    {\n      \"part\": \"structural_frame_2\",\n      \"shape\": \"unknown\"\n    },\n    {\n      \"part\": \"walls_2\",\n      \"shape\": \"unknown\"\n    }\n  ],\n  \"uncertainties\": [\n    \"material_2\",\n    \"material_floors_2\",\n    \"material_ground_floor\",\n    \"material_roof_2\",\n    \"material_structural_frame_2\",\n    \"material_walls_2\",\n    \"shape_foundation_2\",\n    \"shape_ground_floor\"\n  ]\n}",
+ "tokens_then": 288
+}

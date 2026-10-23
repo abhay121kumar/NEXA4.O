@@ -82,23 +82,23 @@ int main(int argc, char** argv) {
     const auto* wb = named(back, "window");
     h.check("R1_what_was_taken_is_saved_and_read_back", read.ok && wb && wb->taken.size() == 1 && wb->taken[0].side == "front", read.problems.empty() ? "" : read.problems.front());
   }
-  // ---- R2: "remove the window" with windows on every side of both floors: asked which, nothing taken; the example applies
+  // ---- R2: "remove the window" with windows on every side of both floors: one is taken - every place has as many, so the
+  //      last the builder placed (the First Floor's left) - and NEXA says which and why (owner's ruling 2026-10-22; it was
+  //      asked from 2026-10-19); the next words name another, and that one is taken instead
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "remove the window", &built);
-    h.check("R2_which_window_is_asked_not_chosen", !a.applied && a.ask.open() && has(a.problem, "but not which") && has(a.problem, "Which floor, and which side?")
-            && has(a.problem, "Ground Floor:") && has(a.problem, "For example: remove a window on the ground floor at the front") && named(g.validated.graph, "window")->count == windowsBefore, a.problem);
-    UnderstandingResult t = u;
-    const Amendment ex = amendUnderstanding(t.validated.graph, a.ask.example, &built);
-    h.check("R2_the_offered_example_applies", ex.applied, ex.problem);
-    const std::string folded = nexa::application::answerAsk(a.ask, "first floor, back");
+    std::string words; for (const auto& l : a.explanation) words += l + " ";
+    h.check("R2_which_window_is_assumed_said_and_taken", a.applied && !a.ask.open() && a.assumed.open() && has(words, "Took away a window on the First Floor on the left side")
+            && has(words, "NEXA chose which: every place has as many, so NEXA took the last one placed.") && named(g.validated.graph, "window")->count == windowsBefore - 1, words + a.problem);
+    const std::string folded = nexa::application::answerAsk(a.assumed, "first floor, back");
     UnderstandingResult t2 = u;
     const Amendment ans = amendUnderstanding(t2.validated.graph, folded, &built);
     h.check("R2_the_answer_first_floor_back_completes_it", ans.applied && has(ans.explanation.front(), "First Floor at the back"), folded + " -> " + (ans.applied ? ans.explanation.front() : ans.problem));
   }
-  // ---- R3: the floor said, the side not, and the floor holds windows on four sides: the side is the one question
+  // ---- R3: the floor said, the side not, and the floor holds windows on four sides: the side is the one thing assumed
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "remove 1 window from the first floor", &built);
-    h.check("R3_the_side_is_the_one_question", !a.applied && a.ask.open() && a.ask.missing.size() == 1 && a.ask.missing[0] == "side" && has(a.problem, "Which side?"), a.problem);
+    h.check("R3_the_side_is_the_one_thing_assumed", a.applied && a.assumed.open() && a.assumed.missing.size() == 1 && a.assumed.missing[0] == "side", a.applied ? a.explanation.front() : a.problem);
     UnderstandingResult g2 = u;
     const Amendment b = amendUnderstanding(g2.validated.graph, "remove the windows on the ground floor", &built);
     h.check("R3_the_windows_on_a_floor_are_all_of_them_there", b.applied && named(g2.validated.graph, "window")->count == windowsBefore - 4, b.applied ? b.explanation.front() : b.problem);
@@ -117,15 +117,13 @@ int main(int argc, char** argv) {
     h.check("R4_completion_does_not_put_a_roof_back", !named(g.validated.graph, "roof") && !named(g.validated.graph, "Roof"), "");
     h.check("R4_the_windows_stand_as_before", piecesOf(after.plan, windowId) == piecesOf(first.plan, windowId), "");
   }
-  // ---- R5: the walls hold the doors and windows: named first and asked; "yes" (the example) takes them all
+  // ---- R5: the walls hold the doors and windows: taken with them at once, and said ("take that back" returns all of it;
+  //      owner's ruling 2026-10-22 - from 2026-10-19 NEXA asked "Should all of it go?" first)
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "remove the walls", &built);
-    h.check("R5_what_goes_with_the_walls_is_named_and_asked", !a.applied && a.ask.open() && has(a.problem, "hold") && has(a.problem, "windows") && has(a.problem, "Say yes")
-            && !a.suggestion.empty() && named(g.validated.graph, "Walls"), a.problem);
-    UnderstandingResult t = u;
-    const Amendment yes = amendUnderstanding(t.validated.graph, nexa::application::answerAsk(a.ask, "yes"), &built);
-    h.check("R5_yes_takes_the_walls_and_what_they_hold", yes.applied && !named(t.validated.graph, "Walls") && !named(t.validated.graph, "window") && t.validated.graph.taken_away.size() >= 3,
-            yes.applied ? yes.explanation.front() : yes.problem);
+    std::string words; for (const auto& l : a.explanation) words += l + " ";
+    h.check("R5_the_walls_go_with_what_they_hold_and_it_is_said", a.applied && !a.ask.open() && has(words, "The Walls held") && has(words, "went too") && has(words, "take that back")
+            && !named(g.validated.graph, "Walls") && !named(g.validated.graph, "window") && g.validated.graph.taken_away.size() >= 3, words + a.problem);
   }
   // ---- R6: a floor is not taken away; a part that is not there gets the near miss
   { UnderstandingResult g = u;
@@ -174,11 +172,12 @@ int main(int argc, char** argv) {
     nexa::application::TaughtWords back;
     h.check("R10_taught_words_are_saved_and_read_back", taught.save(file) && back.load(file) && back.meaning == taught.meaning, file.string());
   }
-  // ---- R11: the add question says back what was said ("add door in back" was answered "You asked to add door, but not where")
+  // ---- R11: "add door in back": the side said is kept, and the floor is the one thing assumed, said with why
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "add door in back", &built);
-    h.check("R11_the_side_said_is_said_back_and_only_the_floor_is_asked", !a.applied && a.ask.open() && has(a.problem, "You asked to add a door at the back, but not on which floor.")
-            && has(a.problem, "Which floor: Ground Floor or First Floor?") && a.ask.missing.size() == 1 && a.ask.missing[0] == "level", a.problem);
+    std::string words; for (const auto& l : a.explanation) words += l + " ";
+    h.check("R11_the_side_said_is_kept_and_only_the_floor_is_assumed", a.applied && has(words, "It goes on the Ground Floor, at the back.") && has(words, "NEXA chose where: ")
+            && a.assumed.missing.size() == 1 && a.assumed.missing[0] == "level", words + a.problem);
   }
   // ---- R12: the local model's closed form offers remove and undo; its refusal is one sentence
   { const auto& g = u.validated.graph;
@@ -194,12 +193,14 @@ int main(int argc, char** argv) {
     const auto o = nexa::application::offerReading("take back", none, g, &built, "say it");
     h.check("R12_the_refusal_is_one_plain_sentence", has(o.reply, "either: it found nothing to change in those words. Nothing has changed.") && !has(o.reply, "either ("), o.reply);
   }
-  // ---- R13 (owner's run 2026-10-19 21:47): "add bathroom" asks the floor AND waits for the answer; "ground flor" answers it
+  // ---- R13 (owner's run 2026-10-19 21:47): "add bathroom" is put on the floor with the fewest rooms (the lowest among
+  //      equals), said, and held open; "ground flor" puts it there (owner's ruling 2026-10-22; it was asked before)
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "add bathroom", &built);
-    h.check("R13_a_room_with_two_floors_asks_and_holds_the_question", !a.applied && a.ask.open() && a.ask.missing.size() == 1 && a.ask.missing[0] == "level"
-            && has(a.problem, "Which floor should it be on") && has(a.problem, "For example: add a bathroom on the ground floor") && !a.has_reading, a.problem);
-    const std::string folded = nexa::application::answerAsk(a.ask, "ground flor");
+    std::string words; for (const auto& l : a.explanation) words += l + " ";
+    h.check("R13_a_room_with_two_floors_is_put_on_one_said_and_held_open", a.applied && a.assumed.open() && a.assumed.missing.size() == 1 && a.assumed.missing[0] == "level"
+            && has(words, "Added a bathroom on the") && has(words, "NEXA chose the") && !a.has_reading, words + a.problem);
+    const std::string folded = nexa::application::answerAsk(a.assumed, "ground flor");
     UnderstandingResult t = u;
     const Amendment b = amendUnderstanding(t.validated.graph, folded, &built);
     h.check("R13_ground_flor_answers_it_and_the_bathroom_is_on_the_ground_floor", b.applied && has(folded, "on the Ground Floor"), folded + " -> " + (b.applied ? b.explanation.front() : b.problem));

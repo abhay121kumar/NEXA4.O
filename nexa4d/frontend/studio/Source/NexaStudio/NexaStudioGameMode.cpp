@@ -280,6 +280,81 @@ void ANexaStudioGameMode::WriteCameraTest()
 	NEXA_UE_LOG(Display, TEXT("NexaCameraTest: %d/%d -> %s"), Passed, CameraTestLines.Num(), *CameraTestPath);
 }
 
+// The typing check, driven through the real input path as the camera test is (owner's run of 2026-10-23 11:28: typing
+// "don't" into the sentence box opened the engine's debug overlay - the apostrophe is its key). Keys typed into the box
+// must reach the box only: not the 3D view's own keys (1 to 4 turn the camera, Space plays the timeline) and no debug
+// overlay. The control: the same "2" pressed with the 3D view focused does turn the camera, so a pass is never keys that
+// went nowhere. Writes nexa.typing-acceptance.v1 to the given file and quits.
+void ANexaStudioGameMode::StepTypingTest(float DeltaSeconds)
+{
+	TypingTestSeconds += DeltaSeconds;
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	ANexaCameraPawn* Cam = PC ? Cast<ANexaCameraPawn>(PC->GetPawn()) : nullptr;
+	UNexaProjectionSubsystem* Sub = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	const TSharedPtr<SNexaStudioPanel> Panel = UiPanel();
+	TSharedPtr<SWindow> Window = (GEngine && GEngine->GameViewport) ? GEngine->GameViewport->GetWindow() : nullptr;
+	if (!Cam || !Sub || !Panel.IsValid() || !Window.IsValid()) return;
+	FSlateApplication& Slate = FSlateApplication::Get();
+	// one key as the keyboard sends it: down, the character, up
+	auto Type = [&Slate](TCHAR C)
+	{
+		static const FKey Digits[] = {EKeys::Zero, EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
+		const FKey K = C == TEXT(' ') ? EKeys::SpaceBar : C == TEXT('\'') ? EKeys::Apostrophe : FChar::IsDigit(C) ? Digits[C - TEXT('0')] : FKey(FName(*FString::Chr(FChar::ToUpper(C))));
+		const uint32 KeyCode = C == TEXT(' ') ? 0x20u : C == TEXT('\'') ? 0xDEu : (uint32)FChar::ToUpper(C);
+		Slate.ProcessKeyDownEvent(FKeyEvent(K, FModifierKeysState(), 0, false, (uint32)C, KeyCode));
+		Slate.ProcessKeyCharEvent(FCharacterEvent(C, FModifierKeysState(), 0, false));
+		Slate.ProcessKeyUpEvent(FKeyEvent(K, FModifierKeysState(), 0, false, (uint32)C, KeyCode));
+	};
+	auto Note = [this](const TCHAR* Name, bool bPass, const FString& Detail)
+	{
+		TypingTestLines.Add(FString::Printf(TEXT("{\"test\":\"%s\",\"pass\":%s,\"detail\":\"%s\"}"), Name, bPass ? TEXT("true") : TEXT("false"), *Detail.Replace(TEXT("\""), TEXT("'"))));
+		NEXA_UE_LOG(Display, TEXT("NexaTypingTest %s: %s - %s"), Name, bPass ? TEXT("PASS") : TEXT("FAIL"), *Detail);
+	};
+	auto DebuggerActors = [this]() { int32 N = 0; for (TActorIterator<AActor> It(GetWorld()); It; ++It) if (It->GetClass()->GetName().Contains(TEXT("GameplayDebugger"))) ++N; return N; };
+	const FString Words = TEXT("add 2 windows don't 1");
+	if (TypingTestStage == 0)
+	{
+		if (TypingTestSeconds < 4.f) return;   // the world loaded and the panel shown
+		Window->BringToFront(true);
+		Slate.SetAllUserFocus(Window, EFocusCause::SetDirectly);
+		Cam->SetSmoothing(false);
+		Cam->PresetHome();
+		Panel->FocusInstructionBox();
+		TypingRot0 = Cam->WantedRot; TypingDistance0 = Cam->WantedDistanceCm; bTypingPlaying0 = Sub->IsPlaying();
+		Note(TEXT("control_the_sentence_box_has_the_keyboard"), Panel->IsTyping(), FString::Printf(TEXT("typing=%d"), Panel->IsTyping() ? 1 : 0));
+		for (TCHAR C : Words) Type(C);
+		TypingTestStage = 1; TypingTestSeconds = 0.f;
+		return;
+	}
+	if (TypingTestStage == 1)
+	{
+		if (TypingTestSeconds < 1.f) return;   // the player's input is read on the ticks after the keys
+		const FString Typed = Panel->InstructionText();
+		Note(TEXT("the_words_reach_the_sentence_box"), Typed == Words, TEXT("typed '") + Typed + TEXT("'"));
+		Note(TEXT("typing_digits_does_not_turn_the_camera"), Cam->WantedRot.Equals(TypingRot0, 1e-3f) && FMath::IsNearlyEqual(Cam->WantedDistanceCm, TypingDistance0, 0.5f),
+			FString::Printf(TEXT("rotation moved %.3f rad, distance %.1f -> %.1f cm"), Cam->WantedRot.AngularDistance(TypingRot0), TypingDistance0, Cam->WantedDistanceCm));
+		Note(TEXT("typing_a_space_does_not_play_the_timeline"), Sub->IsPlaying() == bTypingPlaying0, FString::Printf(TEXT("playing %d -> %d"), bTypingPlaying0 ? 1 : 0, Sub->IsPlaying() ? 1 : 0));
+		Note(TEXT("no_debug_overlay_is_in_the_application"), DebuggerActors() == 0, FString::Printf(TEXT("%d debugger actors"), DebuggerActors()));
+		// the control: the 3D view has the keyboard, and "2" turns the camera to the view from above
+		Slate.SetAllUserFocusToGameViewport(EFocusCause::SetDirectly);
+		Type(TEXT('2'));
+		TypingTestStage = 2; TypingTestSeconds = 0.f;
+		return;
+	}
+	if (TypingTestSeconds < 1.f) return;
+	Note(TEXT("control_with_the_3d_view_focused_2_does_turn_the_camera"), !Cam->WantedRot.Equals(TypingRot0, 1e-3f), FString::Printf(TEXT("rotation moved %.3f rad"), Cam->WantedRot.AngularDistance(TypingRot0)));
+	int32 Passed = 0; for (const FString& L : TypingTestLines) if (L.Contains(TEXT("\"pass\":true"))) ++Passed;
+	FString Json = FString::Printf(TEXT("{\n  \"schema\": \"nexa.typing-acceptance.v1\",\n  \"passed\": %d,\n  \"total\": %d,\n  \"verdict\": \"%s\",\n  \"tests\": [\n"),
+		Passed, TypingTestLines.Num(), Passed == TypingTestLines.Num() ? TEXT("PASS") : TEXT("FAIL"));
+	for (int32 i = 0; i < TypingTestLines.Num(); ++i) Json += TEXT("    ") + TypingTestLines[i] + (i + 1 < TypingTestLines.Num() ? TEXT(",\n") : TEXT("\n"));
+	Json += TEXT("  ]\n}\n");
+	FFileHelper::SaveStringToFile(Json, *TypingTestPath);
+	NEXA_UE_LOG(Display, TEXT("NexaTypingTest: %d/%d -> %s"), Passed, TypingTestLines.Num(), *TypingTestPath);
+	Cam->SetSmoothing(true);
+	TypingTestDone = true;
+	FPlatformMisc::RequestExit(false);
+}
+
 // The milestone, run by the packaged application on itself.
 //
 // Nothing here is a benchmark and nothing is a Python harness. The application types the unseen engine sentence into
@@ -644,6 +719,7 @@ void ANexaStudioGameMode::BeginPlay()
 	float UiShotDelay = 0.f;
 	if (bUiShot && FParse::Value(FCommandLine::Get(), TEXT("NexaUiShotDelay="), UiShotDelay) && UiShotDelay > 0.f) UiShotSeconds = -UiShotDelay;
 	bCameraTest = FParse::Value(FCommandLine::Get(), TEXT("NexaCameraTest="), CameraTestPath) && !CameraTestPath.IsEmpty();
+	bTypingTest = FParse::Value(FCommandLine::Get(), TEXT("NexaTypingTest="), TypingTestPath) && !TypingTestPath.IsEmpty();
 	// -NexaUnderstanding=<file>   bring back a saved understanding and show it (the restart half of the milestone)
 	// -NexaUnderstandTest=<dir>   the milestone itself, end to end in the packaged application: type the unseen engine
 	//                             prompt, wait for the local model, photograph the concept card, save the graph, report
@@ -921,6 +997,7 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 	if (!bConversationDone) StepConversation(DeltaSeconds);
 	if (bUiShot) StepUiShot(DeltaSeconds);
 	if (bCameraTest && !CameraTestDone) StepCameraTest(DeltaSeconds);
+	if (bTypingTest && !TypingTestDone) StepTypingTest(DeltaSeconds);
 	if (bUnderstandTest) StepUnderstandTest(DeltaSeconds);
 	// the camera frames the thing in the part of the view the conversation column leaves free, and keeps it there as the
 	// column is dragged wider or narrower (owner ruling 2026-10-02: the column is beside the thing, never over it)

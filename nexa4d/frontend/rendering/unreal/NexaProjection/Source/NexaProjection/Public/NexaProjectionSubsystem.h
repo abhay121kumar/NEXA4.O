@@ -123,6 +123,7 @@ public:
 	 */
 	const FString& Suggestion() const { return LastSuggestion; }
 	bool HasPendingQuestion() const { return PendingQuestion.open(); }   // ASK-NOT-GUESS: NEXA asked and waits
+	bool HasPendingAssumption() const { return PendingAssumed.open(); }   // 2026-10-22: what NEXA assumed in the last change, open to the next words
 	/**
 	 * How big each understood part was built on screen now (the last plan drawn, a sketch or a build): what a relative
 	 * change starts from when the understanding holds no size, and what the part card calls NEXA's guess (2026-10-02).
@@ -145,6 +146,7 @@ public:
 	/** L1: what the layout model proposed for each band of the plan standing now, and what became of it (JSON; "[]" when none). */
 	FString LayoutProposalsJson() const { return UTF8_TO_TCHAR(LastPlanApplied.layout_proposals.dump().c_str()); }
 	bool BuiltFromMilestone() const { return bBuiltFromMilestone; }
+	bool FinalAnswerWaiting() const { return PendingFinal.IsValid(); }   // the final answer landed while the milestone build was drawn
 	bool RefinedFromMilestone() const { return bRefinedFromMilestone; }
 	bool HasUnderstanding() const { return Understanding.IsValid() && Understanding->ok; }
 	/** Whether a sentence the rules do not read may be asked of the local model (N8 step 5). Off for a scripted run or
@@ -252,6 +254,8 @@ private:
 	struct FCreation;
 	TSharedPtr<FCreation> Creation;
 	int32 LastBuildEntities = 0; TArray<FString> LastBuildAssumptions, LastBuildLimitations; double LastBuildSeconds = 0.0;
+	// what the provider chose that nobody said, as layers with their reasons (CreationPlan::assumed; 2026-10-22)
+	nexa::foundation::Json LastBuildAssumed = nexa::foundation::Json::array();
 	TArray<FString> LastBuildNotes;        // what the admission says the person must hear although it accepted (what was left out)
 	TArray<FString> LastBuildAdded;        // the parts NEXA worked out and added for needs nobody named ("door", "window", "staircase")
 	// N8: the plan the standing world was built from and its key-to-entity map, kept when a build finishes, so the next
@@ -289,6 +293,7 @@ private:
 	FString LastSuggestion;            // see Suggestion()
 	// the question NEXA asked last (which floor, which side) and is waiting on; the next words are read as its answer first
 	nexa::application::PendingAsk PendingQuestion;
+	nexa::application::PendingAsk PendingAssumed;   // what NEXA assumed instead of asking (owner's process of 2026-10-22)
 	// ASK-NOT-GUESS 4b: every add this session, as numbers, with the decision taken; what follows (answered, dropped,
 	// taken back, stood) is written as an example to the running record the decider learns from
 	struct FAddSeen { FString Sentence; nexa::application::AddReading Reading; nexa::application::Decision Decided; bool bSettled = false; };
@@ -303,6 +308,13 @@ private:
 	int32 CacheMissesAtStart = -1, CacheHitsAtStart = 0;
 	bool bLastBuildFromKeptAnswers = false;
 	FString LastChangeRefusal;   // why the last change by difference was refused, in words (2026-10-19)
+	// 2026-10-21: the last change's PLAN was refused (it does not fit, it cannot stand): what the person hears, in plain
+	// words, and the sentence that would fit ("add 2 windows ..."), offered; the understanding then goes back as it was
+	bool bLastChangePlanRefused = false;
+	FString LastChangeRefusalWords, LastChangeOffer;
+	// 2026-10-21: why the last sentence the rules did not read was not handed to the model - it asks for nothing and names
+	// nothing of the home ("good i am checking that how you respond"); empty when it was worth asking
+	FString NotForTheModel;
 	FString TaughtFilePath;
 	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
 	int32 ActorsAtExplode = -1;        // how many actors the explode view was last applied to: a rebuild brings new ones

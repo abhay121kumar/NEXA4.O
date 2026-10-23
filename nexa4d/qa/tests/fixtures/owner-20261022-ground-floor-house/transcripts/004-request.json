@@ -1,0 +1,143 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 400,
+  "messages": [
+   {
+    "content": "Part of your previous answer did not hold together. Answer only the question below, using only the ids listed. Do not add parts. Do not rename anything. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Attempt 1 of 2.\nThe thing: ground floor house.\nParts, by id:\n  foundation_2 (Foundation)\n  structural_frame_2 (Structural Frame)\n  walls_2 (Walls)\n  roof_2 (Roof)\n  floor (Floor)\n  windows (Windows)\n  doors (Doors)\n  ceiling (Ceiling)\nProblems found:\n- SELF_PARENT at 'foundation_2': part 'foundation_2' is its own parent\n- SELF_PARENT at 'walls_2': part 'walls_2' is its own parent\n- SELF_PARENT at 'roof_2': part 'roof_2' is its own parent\n- HIERARCHY_CYCLE at 'foundation_2': following parents from 'foundation_2' goes round in a circle\n- HIERARCHY_CYCLE at 'structural_frame_2': following parents from 'structural_frame_2' goes round in a circle\n- HIERARCHY_CYCLE at 'walls_2': following parents from 'walls_2' goes round in a circle\n- HIERARCHY_CYCLE at 'roof_2': following parents from 'roof_2' goes round in a circle\n- HIERARCHY_CYCLE at 'floor': following parents from 'floor' goes round in a circle\n- HIERARCHY_CYCLE at 'windows': following parents from 'windows' goes round in a circle\n- HIERARCHY_CYCLE at 'doors': following parents from 'doors' goes round in a circle\nFor each part below give its parent: the id of the part it is mounted in or on, or \"\" when it is mounted on the thing itself. The thing itself and its systems are not parents. A part cannot be its own parent or its own descendant.\nParts: foundation_2, structural_frame_2, walls_2, roof_2, floor, windows, doors\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "parents": {
+       "additionalProperties": false,
+       "properties": {
+        "doors": {
+         "enum": [
+          "",
+          "foundation_2",
+          "structural_frame_2",
+          "walls_2",
+          "roof_2",
+          "floor",
+          "windows",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "floor": {
+         "enum": [
+          "",
+          "foundation_2",
+          "structural_frame_2",
+          "walls_2",
+          "roof_2",
+          "windows",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "foundation_2": {
+         "enum": [
+          "",
+          "structural_frame_2",
+          "walls_2",
+          "roof_2",
+          "floor",
+          "windows",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "roof_2": {
+         "enum": [
+          "",
+          "foundation_2",
+          "structural_frame_2",
+          "walls_2",
+          "floor",
+          "windows",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "structural_frame_2": {
+         "enum": [
+          "",
+          "foundation_2",
+          "walls_2",
+          "roof_2",
+          "floor",
+          "windows",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "walls_2": {
+         "enum": [
+          "",
+          "foundation_2",
+          "structural_frame_2",
+          "roof_2",
+          "floor",
+          "windows",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        },
+        "windows": {
+         "enum": [
+          "",
+          "foundation_2",
+          "structural_frame_2",
+          "walls_2",
+          "roof_2",
+          "floor",
+          "doors",
+          "ceiling"
+         ],
+         "type": "string"
+        }
+       },
+       "required": [
+        "foundation_2",
+        "structural_frame_2",
+        "walls_2",
+        "roof_2",
+        "floor",
+        "windows",
+        "doors"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "parents"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 4,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

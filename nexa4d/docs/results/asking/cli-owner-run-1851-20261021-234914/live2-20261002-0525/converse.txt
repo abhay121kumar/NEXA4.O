@@ -1,0 +1,24 @@
+TURN 0 applied | hash 1540029168197231633 | 126 pieces | Built 126 pieces.
+TURN 1 not applied | hash 1540029168197231633 | 126 pieces | You asked to add a door at the back, but not on which floor. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor: Ground Floor or First Floor? For example: add a door on the ground floor at the back.
+TURN 2 applied | hash 8525285510161957462 | 129 pieces | Added a door in the Walls. There are now 2 doors. It goes on the First Floor, at the front. This changed the Walls on the First Floor (3 pieces) and the window on the First Floor (1 piece), rebuilt the Walls on the First Floor (1 piece become 3), and added the door on the First Floor (1 piece). Nothing else.
+TURN 3 applied | hash 15066358671016935666 | 125 pieces | Took away a window on the Ground Floor at the front. There are now 7 windows. This changed the Walls on the Ground Floor (3 pieces) and the door on the Ground Floor (1 piece), and removed the Walls on the Ground Floor (3 pieces) and the window on the Ground Floor (1 piece). Nothing else.
+TURN 4 not applied | hash 15066358671016935666 | 125 pieces | This home has no part called 'rood'. Did you mean the Roof? Say: remove Roof
+TURN 5 applied | hash 1782661547768962556 | 60 pieces | Took away the Roof. Say "take that back" to have it again. This removed the Roof (65 pieces). Nothing else.
+TURN 6 applied | hash 15066358671016935666 | 125 pieces | Taken back: "remove roof". The home is as it was.
+("no i wanted do it, remove the roof i want to see how it look , after then i will take back" Read as "remove the roof".)
+TURN 7 applied | hash 1782661547768962556 | 60 pieces | Read as "remove the roof". Took away the Roof. Say "take that back" to have it again. This removed the Roof (65 pieces). Nothing else.
+TURN 8 not applied | hash 1782661547768962556 | 60 pieces | NEXA already reads "take back" as "undo": it takes back your last change.
+TURN 9 applied | hash 15066358671016935666 | 125 pieces | Taken back: "remove the roof". The home is as it was.
+TURN 10 applied | hash 1524801414633689862 | 62 pieces | The Roof is now flat. This rebuilt the Roof (64 pieces become 1). Nothing else.
+TURN 11 applied | hash 15066358671016935666 | 125 pieces | Taken back: "make roof flat". The home is as it was.
+TURN 12 not applied | hash 15066358671016935666 | 125 pieces | You asked to take away a window, but not which. The windows are on: Ground Floor: right, back, left; First Floor: front, right, back, left. Which floor, and which side? For example: remove a window on the ground floor on the right side.
+("first floor, back" read as "remove the window on the First Floor at the back" - floor First Floor, side back - for "remove the window")
+TURN 13 applied | hash 11858182577186525284 | 120 pieces | Took away a window on the First Floor at the back. There are now 6 windows. This changed the Walls on the First Floor (1 piece), and removed the Walls on the First Floor (4 pieces) and the window 7 on the First Floor (1 piece). Nothing else.
+TURN 14 not applied | hash 11858182577186525284 | 120 pieces | The Walls hold the Roof, 2 doors and 6 windows; taking them away takes them too. Should all of it go? Say yes, or say what to take away instead.
+("yes" read as "remove the Walls, the Roof, the door and the window" - the example - for "remove the walls")
+TURN 15 applied | hash 17365256397384773168 | 17 pieces | Took away the Walls, and the Roof, 2 doors and 6 windows with them. Say "take that back" to have them again. This changed the Structural Frame on the Ground Floor and the First Floor (1 piece) and the Floors on the Ground Floor and the First Floor (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (2 pieces become 8), added the Structural Frame on the Ground Floor and the First Floor (2 pieces), and removed the Walls on the Ground Floor and the First Floor (38 pieces), the door on the Ground Floor and the First Floor (2 pieces), the window 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else.
+TURN 16 applied | hash 11858182577186525284 | 120 pieces | Taken back: "remove the Walls, the Roof, the door and the window". The home is as it was.
+TURN 17 not applied | hash 11858182577186525284 | 120 pieces | NEXA cannot take a whole floor away yet. This home has the Ground Floor and the First Floor; to have fewer, ask for a new home with the floors you want.
+TURN 18 not applied | hash 11858182577186525284 | 120 pieces | You asked to add a bathroom. Which floor should it be on: the Ground Floor or the First Floor? For example: add a bathroom on the ground floor.
+("ground flor" read as "add bathroom on the Ground Floor" - floor Ground Floor - for "add bathroom")
+TURN 19 applied | hash 8748123344676184246 | 126 pieces | Added a bathroom on the Ground Floor. This added the bathroom on the Ground Floor (6 pieces). Nothing else.

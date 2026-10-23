@@ -1,0 +1,9 @@
+{
+ "cached": true,
+ "hit": 1,
+ "key": "1b816319c79f12b3",
+ "seconds_then": 0.0,
+ "stored_utc": "this process",
+ "text": "{\"relationships\":[{\"from\":\"windows\",\"to\":\"walls_2\",\"type\":\"opens_through\"},{\"from\":\"doors\",\"to\":\"walls_2\",\"type\":\"opens_through\"}]}",
+ "tokens_then": 35
+}

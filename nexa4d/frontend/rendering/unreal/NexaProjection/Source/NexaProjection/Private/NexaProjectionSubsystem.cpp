@@ -4,6 +4,7 @@
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/application/open_questions.hpp"
+#include "nexa/application/assumptions_account.hpp"
 #include "nexa/world/origin.hpp"
 #if PLATFORM_WINDOWS
 #include "Windows/AllowWindowsPlatformTypes.h"
@@ -614,8 +615,11 @@ static bool LooksLikeARequestToMake(const FString& Words)
 }
 
 /** "good nexa", "thanks", "hello": not an instruction, and not something to refuse (2026-10-02: the owner's "good nexa"
- *  was answered 'I do not know the word "good" as something to do'). Every word must be one of these. */
-static bool IsPleasantry(const FString& Words, bool& bGreeting, bool& bFarewell)
+ *  was answered 'I do not know the word "good" as something to do'). Every word must be one of these - or, for a short
+ *  remark, at least one is, and nothing in it could be a change: no word the change reader acts on or knows, no number,
+ *  no word of a part's name (`Graph`). The owner's run of 2026-10-23 14:19: "good buddy it is wroking" was refused in
+ *  red as asking for nothing. */
+static bool IsPleasantry(const FString& Words, bool& bGreeting, bool& bFarewell, const nexa::knowledge::PhysicalGraph* Graph = nullptr)
 {
 	static const TSet<FString> Kind = { TEXT("hello"), TEXT("hi"), TEXT("hey"), TEXT("thanks"), TEXT("thank"), TEXT("you"), TEXT("good"), TEXT("nice"), TEXT("great"),
 	                                    TEXT("well"), TEXT("done"), TEXT("job"), TEXT("work"), TEXT("perfect"), TEXT("ok"), TEXT("okay"), TEXT("cool"), TEXT("awesome"),
@@ -625,14 +629,34 @@ static bool IsPleasantry(const FString& Words, bool& bGreeting, bool& bFarewell)
 	                                    TEXT("bye"), TEXT("goodbye"), TEXT("i") };
 	TArray<FString> Parts;
 	Words.ToLower().Replace(TEXT("!"), TEXT(" ")).Replace(TEXT("."), TEXT(" ")).Replace(TEXT(","), TEXT(" ")).ParseIntoArrayWS(Parts);
-	if (Parts.Num() == 0 || Parts.Num() > 7) return false;
+	if (Parts.Num() == 0 || Parts.Num() > 8) return false;
 	bGreeting = false; bFarewell = false;
+	bool bAllKind = true, bAnyKind = false;
 	for (const FString& P : Parts)
 	{
-		if (!Kind.Contains(P)) return false;
+		if (!Kind.Contains(P)) { bAllKind = false; continue; }
+		bAnyKind = true;
 		if (P == TEXT("hello") || P == TEXT("hi") || P == TEXT("hey")) bGreeting = true;
 		if (P == TEXT("bye") || P == TEXT("goodbye")) bFarewell = true;
 	}
+	if (bAllKind && Parts.Num() <= 7) return true;
+	// the words that make a remark friendly - not the fillers of the list above ("i", "you", "it"), which any sentence has
+	static const TSet<FString> Warm = { TEXT("hello"), TEXT("hi"), TEXT("hey"), TEXT("thanks"), TEXT("thank"), TEXT("good"), TEXT("nice"), TEXT("great"), TEXT("perfect"),
+	                                    TEXT("cool"), TEXT("awesome"), TEXT("wow"), TEXT("super"), TEXT("fine"), TEXT("excellent"), TEXT("amazing"), TEXT("brilliant"),
+	                                    TEXT("lovely"), TEXT("beautiful"), TEXT("impressive"), TEXT("correct"), TEXT("exactly"), TEXT("love"), TEXT("bye"), TEXT("goodbye") };
+	bool bAnyWarm = false; for (const FString& P : Parts) if (Warm.Contains(P)) bAnyWarm = true;
+	if (!bAnyKind || !bAnyWarm) return false;
+	// a short remark with a kind word in it: friendly only when no other word in it could be a change
+	TSet<FString> PartWords;
+	if (Graph) for (const auto& Part : Graph->parts) for (const auto& W : nexa::planning::vocabulary::wordsOf(Part.name)) PartWords.Add(UTF8_TO_TCHAR(W.c_str()));
+	for (const FString& P : Parts)
+	{
+		if (Kind.Contains(P)) continue;
+		const std::string W = TCHAR_TO_UTF8(*P);
+		if (nexa::intent::ModificationInterpreter::isActionWord(W) || nexa::intent::ModificationInterpreter::knowsWord(W) || PartWords.Contains(P)) return false;
+		for (const TCHAR C : P) if (FChar::IsDigit(C)) return false;
+	}
+	bGreeting = false; bFarewell = false;
 	return true;
 }
 
@@ -687,6 +711,7 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 			if (StartClosedReading(Words, OutReply)) return true;
 			// not built yet (a sketch, open questions): that is the answer, not the word NEXA did not know (2026-10-15)
 			if (HomeIsASketch()) { if (bOutReplyStands) *bOutReplyStands = true; OutReply = WhyNoReading(); return false; }
+			if (!NotForTheModel.IsEmpty()) { if (bOutReplyStands) *bOutReplyStands = true; OutReply = NotForTheModel; return false; }
 			const auto& G = Understanding->validated.graph;
 			OutReply = TEXT("I did not understand that. You can add a part, say where a part is, what it is, or how big it is.");
 			if (!G.parts.empty()) OutReply += FString::Printf(TEXT(" For example: make the %s 2 m long."), UTF8_TO_TCHAR(G.parts.front().name.c_str()));
@@ -722,6 +747,13 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 {
 	FString Asked = Words.TrimStartAndEnd();
 	while (!Asked.IsEmpty() && (Asked[0] == TEXT('"') || Asked[0] == TEXT('\''))) Asked.RemoveAt(0);
+	// NEXA's own name at the start is how the person speaks to it, not part of what they ask (owner's run of 2026-10-23
+	// 14:19: "nexa create ground floor house only" was refused as "a nexa create ground floor house"); the one function
+	// the CLI calls too
+	{
+		const FString Unaddressed = UTF8_TO_TCHAR(nexa::application::withoutAddress(std::string(TCHAR_TO_UTF8(*Asked))).c_str());
+		if (Unaddressed != Asked) { NEXA_UE_LOG(Display, TEXT("NexaRead: \"%s\" read without NEXA's name: \"%s\""), *Asked, *Unaddressed); Asked = Unaddressed; }
+	}
 	const FString Lower = Asked.ToLower();
 	if (Lower == TEXT("why") || Lower.StartsWith(TEXT("why ")) || Lower.StartsWith(TEXT("why?")) || Lower.StartsWith(TEXT("why,")))
 	{
@@ -735,6 +767,17 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 	bool bAssent = false; for (const TCHAR* W : Assents) if (Bare == W) { bAssent = true; break; }
 	if (bAssent)
 	{
+		// what NEXA assumed in the last change is the newest thing it said, so "yes" answers that first and keeps it - as
+		// the CLI reads it (owner's process of 2026-10-22). Found by P10_25: "yes" after "add 2 window at 2nd floor" was
+		// answered "There is nothing to say yes to right now".
+		if (PendingAssumed.open())
+		{
+			PendingAssumed = {};
+			OutReply = TEXT("Kept as NEXA made it.");
+			History.record(TCHAR_TO_UTF8(*Words), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
+			NEXA_UE_LOG(Display, TEXT("NexaAssumptionKept: \"%s\""), *Words.Left(60));
+			return false;
+		}
 		if (LastSuggestion.IsEmpty())
 		{
 			OutReply = TEXT("There is nothing to say yes to right now. Say what to make or change.");
@@ -756,7 +799,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 	// 2026-10-19 (owner's run 18:51): a phrase being taught, a phrase taught before, or the instruction inside a longer
 	// sentence - decided before anything is read, by the one function the CLI also calls. A teaching is recognised before
 	// "take back", so "take back means ... undo" teaches and takes nothing back.
-	FString ToRead = Words, ReadNote;
+	FString ToRead = Asked, ReadNote;   // what was said, without quotes around it or NEXA's name in front (2026-10-23)
 	if (Understanding.IsValid() && Understanding->ok && !IsUnderstanding() && !Revisions.empty() && !Asked.StartsWith(TEXT("{")))
 	{
 		const bool bPerson = !GIsAutomationTesting && !nexa::application::AskDecider::recordingOff();
@@ -817,7 +860,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 	}
 	// a kind word is answered in kind, not refused
 	bool bGreeting = false, bFarewell = false;
-	if (IsPleasantry(Trimmed, bGreeting, bFarewell))
+	if (IsPleasantry(Trimmed, bGreeting, bFarewell, Understanding.IsValid() && Understanding->ok ? &Understanding->validated.graph : nullptr))
 	{
 		OutReply = bFarewell ? TEXT("Bye for now. Your work stays as it is.")
 		         : bGreeting ? TEXT("Hello. Say what to make or change.")
@@ -869,6 +912,29 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			if (const std::string Asked = nexa::intent::hypotheticalChange(std::string(TCHAR_TO_UTF8(*Trimmed))); !Asked.empty())
 				return AnswerWhatWouldChange(UTF8_TO_TCHAR(Asked.c_str()), OutReply);
 		}
+		// What NEXA assumed in the last change instead of asking (owner's process of 2026-10-22: never ask first - assume,
+		// build, say why), changed by these words: "first floor, back" after "add 2 windows" takes that change back and
+		// makes it again where they said; "yes" keeps it; anything else is a sentence of its own and the assumption stands
+		if (PendingAssumed.open())
+		{
+			const nexa::application::PendingAsk Was = PendingAssumed;
+			PendingAssumed = {};
+			const std::string Said = std::string(TCHAR_TO_UTF8(*Trimmed));
+			if (nexa::application::asking::isAssent(nexa::application::asking::wordsOf(nexa::application::asking::foldWords(Said))))
+			{
+				OutReply = TEXT("Kept as NEXA made it.");
+				History.record(Said, {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
+				return false;
+			}
+			std::string Found;
+			const std::string Again = nexa::application::answerAsk(Was, Said, &Found);
+			FString Back;
+			if (!Again.empty() && UndoInstruction(Back))
+			{
+				NEXA_UE_LOG(Display, TEXT("NexaAssumptionChanged: \"%s\" read as \"%s\" (%s) instead of what NEXA assumed for \"%s\""), *Trimmed, UTF8_TO_TCHAR(Again.c_str()), UTF8_TO_TCHAR(Found.c_str()), UTF8_TO_TCHAR(Was.sentence.c_str()));
+				Trimmed = UTF8_TO_TCHAR(Again.c_str());
+			}
+		}
 		// ASK-NOT-GUESS: NEXA asked which floor and which side; the person's next words are read as that answer first
 		// ("first floor, back" -> "add 2 windows on the First Floor at the back"); words that answer nothing of it are a
 		// sentence of their own and the question is dropped - one question at a time, never a stale one
@@ -919,13 +985,20 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			}
 			const int32 RevisionBeforeFinal = BuildRevision;
 			const bool bByDiff = ChangeByDiff(Trimmed);
-			// a part taken away that the home cannot be built without: the understanding goes back as it was and the
-			// reason is said (2026-10-19), never a sketch with questions about a part the person just took away
-			if (!bByDiff && (A.measure == "removed" || A.measure == "taken") && !LastChangeRefusal.IsEmpty())
+			// a part taken away that the home cannot be built without (2026-10-19), or a change whose plan was refused - it
+			// does not fit, it cannot stand (2026-10-21: "add 50 windows on the first floor at the front"): the
+			// understanding goes back as it was and the reason is said in plain words, with the number that does fit
+			// offered, never a sketch with the solver's words as questions
+			const bool bRemoval = A.measure == "removed" || A.measure == "taken";
+			if (!bByDiff && !LastChangeRefusal.IsEmpty() && (bRemoval || bLastChangePlanRefused))
 			{
 				Understanding->validated = Before;
 				if (!Understanding->narrative.empty()) Understanding->narrative.pop_back();
-				OutReply = TEXT("NEXA cannot take that away: ") + LastChangeRefusal + TEXT(" Nothing has changed.");
+				OutReply = bRemoval ? TEXT("NEXA cannot take that away: ") + LastChangeRefusal + TEXT(" Nothing has changed.")
+				         : !LastChangeRefusalWords.IsEmpty() ? LastChangeRefusalWords : TEXT("NEXA could not build that, so nothing has changed: ") + LastChangeRefusal;
+				if (!bRemoval) LastSuggestion = LastChangeOffer;   // "yes" or the button says the sentence that fits
+				// nothing was built, so the add says nothing about asking or acting: no example is kept of it
+				for (int32 I = AddsSeen.Num() - 1; I >= 0; --I) if (AddsSeen[I].Sentence == Trimmed && !AddsSeen[I].bSettled) { AddsSeen[I].bSettled = true; break; }   // this sentence's own add only
 				History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 				return false;
 			}
@@ -952,6 +1025,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
 			IFileManager::Get().MakeDirectory(*Dir, true);
 			SaveUnderstanding(Dir / TEXT("last.json"));
+			if (A.assumed.open()) { PendingAssumed = A.assumed; NEXA_UE_LOG(Display, TEXT("NexaAssumed: \"%s\" - NEXA chose %s; the next words can change it"), *Trimmed, UTF8_TO_TCHAR(A.assumed.what().c_str())); }
 			return true;
 		}
 		// understood, refused for a reason the person should hear (which measure, no size known yet, which part) -
@@ -1539,6 +1613,8 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		return;
 	}
 	if (!UnderstandingFuture.IsValid() || !UnderstandingFuture.IsReady()) return;
+	// what the world stands on now: the milestone's answer, when the home was built from it
+	const TSharedPtr<nexa::application::UnderstandingResult> BuiltFrom = Understanding;
 	Understanding = MakeShared<nexa::application::UnderstandingResult>(UnderstandingFuture.Get());
 	UnderstandingFuture = TFuture<nexa::application::UnderstandingResult>();
 	bUnderstandingFinished = true;
@@ -1573,7 +1649,17 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 		// N10 step 4: a home built at the sizes milestone takes the rest of the answer as a difference once its own
 		// drawing is done (a warm run's answer can land while the milestone is still being drawn); otherwise, or when
 		// the difference cannot be applied, the full build as before
-		if (bBuiltFromMilestone && (Creation.IsValid() || HasPendingProjectionWork())) { PendingFinal = Understanding; return; }
+		// While the final answer waits, what is on hand is what the world was built from: the reply the panel writes now,
+		// and every card, say what stands (owner's run of 2026-10-23 11:28: all answers came from the cache, the final
+		// one landed while the milestone build was drawn, and the reply was written from it before it was applied -
+		// "could not build it yet" beside 128 pieces, with no list of what NEXA assumed). FinishWithTheFinalAnswer
+		// takes the final one from PendingFinal and applies it.
+		if (bBuiltFromMilestone && (Creation.IsValid() || HasPendingProjectionWork()))
+		{
+			PendingFinal = Understanding;
+			if (BuiltFrom.IsValid() && BuiltFrom->ok) Understanding = BuiltFrom;
+			return;
+		}
 		FinishWithTheFinalAnswer();
 	}
 }
@@ -1640,6 +1726,8 @@ bool UNexaProjectionSubsystem::RefineByDiff(const TSharedPtr<nexa::application::
 bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 {
 	const double ChangeT0 = FPlatformTime::Seconds();   // N10: the change, measured (the programme's 2 s)
+	// what a change before this one was refused for is never read as this one's (a change that never reached the plan)
+	LastChangeRefusal.Empty(); LastChangeRefusalWords.Empty(); LastChangeOffer.Empty(); bLastChangePlanRefused = false;
 	if (!Understanding.IsValid() || !Understanding->ok || !Kernel || Creation.IsValid() || bWorldIsPreview) return false;
 	if (Revisions.empty() || LastPlanApplied.entities.empty() || LastState.ids.empty() || Kernel->view().entities().empty()) return false;
 	// The one change path the CLI also runs (nexa::revision, 2026-10-14): planned, admitted, regenerated in place - a
@@ -1649,11 +1737,15 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	const nexa::revision::Planner Plan = [this](nexa::knowledge::ValidatedPhysicalGraph& G, int Revision) { return Compose().PlanWorldCompleting(G, G.graph.source_prompt, Revision); };
 	const nexa::revision::ChangeOutcome Change = nexa::revision::changeByDiff(std::string(TCHAR_TO_UTF8(*Sentence)), *Understanding, ++BuildRevision, Plan, Revisions, World, LastEdits, CancelToken);
 	LastSelection = Change.outcome.construction;
-	LastChangeRefusal.Empty();
 	if (Change.result == nexa::revision::ChangeOutcome::Result::Refused)
 	{
 		LastChangeRefusal = UTF8_TO_TCHAR(Change.message.c_str());
-		// refused: the N7 path follows (sketch, questions), with the same outcome the gate and admission just gave
+		bLastChangePlanRefused = Change.planRefused();
+		LastChangeRefusalWords = UTF8_TO_TCHAR(Change.refusal.c_str());
+		LastChangeOffer = UTF8_TO_TCHAR(Change.fits.sentence.c_str());
+		if (bLastChangePlanRefused) NEXA_UE_LOG(Display, TEXT("NexaChangeRefused: \"%s\" - %s"), *Sentence, *LastChangeRefusalWords);
+		// refused: the caller says why and keeps the home (a plan refused, a part taken away); otherwise the N7 path
+		// follows (sketch, questions), with the same outcome the gate and admission just gave
 		--BuildRevision;
 		return false;
 	}
@@ -1673,6 +1765,7 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	LastBuildEntities = (int32)Outcome.plan.entities.size();
 	LastBuildAssumptions.Reset(); LastBuildLimitations.Reset(); LastBuildNotes.Reset(); LastBuildAdded.Reset();
 	for (const auto& A : Outcome.plan.assumptions) LastBuildAssumptions.Add(UTF8_TO_TCHAR(A.c_str()));
+	LastBuildAssumed = Outcome.plan.assumed;
 	for (const auto& L : Outcome.plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
 	for (const auto& N : Change.admission.notes) LastBuildNotes.Add(UTF8_TO_TCHAR(N.c_str()));
 	if (Outcome.completion.is_object() && Outcome.completion.contains("slots"))
@@ -1717,6 +1810,7 @@ bool UNexaProjectionSubsystem::HomeIsASketch() const
 // state of the home and what to do, never the one word NEXA did not know (owner rule 2026-10-02).
 FString UNexaProjectionSubsystem::WhyNoReading() const
 {
+	if (!NotForTheModel.IsEmpty() && !HomeIsASketch()) return NotForTheModel;   // it asks for nothing and names nothing of the home (2026-10-21)
 	if (Questions.Num() > 0)
 		return FString::Printf(TEXT("NEXA could not read that as a change, and the home is not built yet: %d question%s open above. Answer %s first."),
 			Questions.Num(), Questions.Num() == 1 ? TEXT(" is") : TEXT("s are"), Questions.Num() == 1 ? TEXT("it") : TEXT("them"));
@@ -1729,7 +1823,17 @@ FString UNexaProjectionSubsystem::WhyNoReading() const
 bool UNexaProjectionSubsystem::StartClosedReading(const FString& Words, FString& OutReply)
 {
 	FNexaComposition& C = Compose();
-	if (!bLocalModelAllowed || !C.ModelConfigured() || UnderstandingFuture.IsValid() || ClosedFuture.IsValid() || Revisions.empty() || !Understanding.IsValid()) return false;
+	NotForTheModel.Empty();
+	if (!Understanding.IsValid() || Revisions.empty()) return false;
+	// a sentence that asks for nothing and names nothing of the home holds nothing the model could find: said plainly,
+	// and the 7B model is not started for it (owner's run of 2026-10-21: "good i am checking that how you respond")
+	if (!nexa::application::worthAskingTheModel(Understanding->validated.graph, std::string(TCHAR_TO_UTF8(*Words))))
+	{
+		NotForTheModel = UTF8_TO_TCHAR(nexa::application::nothingToAskAbout(Understanding->validated.graph, std::string(TCHAR_TO_UTF8(*Words))).c_str());
+		NEXA_UE_LOG(Display, TEXT("NexaClosedReading: not asked - \"%s\" asks for nothing and names nothing of the home"), *Words);
+		return false;
+	}
+	if (!bLocalModelAllowed || !C.ModelConfigured() || UnderstandingFuture.IsValid() || ClosedFuture.IsValid()) return false;
 	const nexa::knowledge::PhysicalGraph G = Understanding->validated.graph;   // a copy: the worker reads nothing else of ours
 	const std::string Sentence = TCHAR_TO_UTF8(*Words);
 	FNexaComposition* Comp = &C;
@@ -1766,7 +1870,9 @@ void UNexaProjectionSubsystem::PollClosedReading()
 	}
 	// a reading of a home that has changed since it was asked is not offered: "take that back" for "ground flor" arrived
 	// after "make roof flat" and would have taken that back (owner's run 2026-10-19 21:48)
-	if (ContentHash() != ClosedAskedOnHash)
+	// (a reading that found nothing is said as such, whatever changed meanwhile: owner's run of 2026-10-23 11:28 was told
+	// a reading "came after the home had changed" when the model had found nothing to change at all)
+	if (R.ok && ContentHash() != ClosedAskedOnHash)
 	{
 		LateReplies.Add({FString::Printf(TEXT("The local model's reading of \"%s\" came after the home had changed, so it is not offered. Say it again if you still want it."), *ClosedAskedWords), true, FString()});
 		return;
@@ -1800,6 +1906,7 @@ void UNexaProjectionSubsystem::AdoptCurrentRevision()
 	LastBuildEntities = (int32)Now.plan.entities.size();
 	LastBuildAssumptions.Reset(); LastBuildLimitations.Reset();
 	for (const auto& A : Now.plan.assumptions) LastBuildAssumptions.Add(UTF8_TO_TCHAR(A.c_str()));
+	LastBuildAssumed = Now.plan.assumed;
 	for (const auto& L : Now.plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
 	++Shown;
 	const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
@@ -1865,7 +1972,7 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 		else
 		{
 		LastRefusal = UTF8_TO_TCHAR(Admission.message().c_str());
-		LastBuildEntities = 0; LastBuildAssumptions.Empty(); LastBuildLimitations.Empty();
+		LastBuildEntities = 0; LastBuildAssumptions.Empty(); LastBuildLimitations.Empty(); LastBuildAssumed = nexa::foundation::Json::array();
 		NEXA_UE_LOG(Display, TEXT("NexaRefused: %s"), *LastRefusal);
 		// what NEXA asks instead of the refusal text, recomputed from this very refusal (OPEN-QUESTIONS-INTERFACE-v2)
 		Questions.Reset();
@@ -1928,6 +2035,7 @@ void UNexaProjectionSubsystem::BuildFromUnderstanding(bool bPreview)
 		if (CacheMissesAtStart >= 0) { const auto St = Compose().CacheStats(); bLastBuildFromKeptAnswers = St.misses == CacheMissesAtStart && St.l1_hits + St.l2_hits > CacheHitsAtStart; }
 		LastBuildAssumptions.Reset(); LastBuildLimitations.Reset(); LastBuildNotes.Reset(); LastBuildAdded.Reset();
 		for (const auto& A : C->Plan.assumptions) LastBuildAssumptions.Add(UTF8_TO_TCHAR(A.c_str()));
+		LastBuildAssumed = C->Plan.assumed;
 		for (const auto& L : C->Plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
 		for (const auto& N : Admission.notes) LastBuildNotes.Add(UTF8_TO_TCHAR(N.c_str()));
 		// what completion worked out and added for a need nobody named (a door, a window, a staircase): announced, so the
@@ -2024,51 +2132,25 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 		? TEXT("Your ") + Thing + TEXT(" is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer.")
 		: FString(UTF8_TO_TCHAR(nexa::application::NexaApplication::statusLine(*Understanding).c_str()));
 	Line += FString::Printf(TEXT(" %d parts, %d pieces you can select and change."), (int32)Understanding->validated.graph.parts.size(), LastBuildEntities);
-	TArray<FString> Assumed;
-	for (const FString& A : LastBuildAssumptions)
-	{
-		// Only what NEXA chose for the thing itself, said as the person would say it. How NEXA read a part's name ("roof is
-		// taken as the roof by its name") is its reasoning, on the parts card, not a choice to announce (2026-10-02: the
-		// reply read "NEXA chose foundation is taken as the foundation; ... above the top storey").
-		if (A.Contains(TEXT("door on the south face"))) Assumed.Add(TEXT("a door and windows"));
-		else if (A.Contains(TEXT("pitched roof was added"))) Assumed.Add(TEXT("a roof"));
-		// how many windows when nobody said: the planner's own line, "8 of 'window', one on each side of each storey: ..."
-		else if (A.Contains(TEXT("nobody said how many")))
-		{
-			const int32 Q1 = A.Find(TEXT("'"));
-			const int32 Q2 = Q1 >= 0 ? A.Find(TEXT("'"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Q1 + 1) : INDEX_NONE;
-			const FString Name = Q1 >= 0 && Q2 > Q1 ? A.Mid(Q1 + 1, Q2 - Q1 - 1) : FString(TEXT("window"));
-			Assumed.Add(FString::Printf(TEXT("%d "), FCString::Atoi(*A)) + FString(UTF8_TO_TCHAR(nexa::application::amendment_detail::plural(std::string(TCHAR_TO_UTF8(*Name))).c_str()))
-			            + TEXT(", one on each side of each floor"));
-		}
-	}
-	// what NEXA worked out and added because nobody named it (a door, a window, a staircase - owner ruling 2026-10-03),
-	// in the plural when several were built; the count convention above already says how many windows, so a window
-	// whose number it chose is not announced twice
-	TArray<FString> Added;
-	for (const FString& Name : LastBuildAdded)
-	{
-		const nexa::knowledge::PhysicalPart* P = nullptr;
-		for (const auto& Q : Understanding->validated.graph.parts) if (Q.name == std::string(TCHAR_TO_UTF8(*Name))) P = &Q;
-		if (Assumed.ContainsByPredicate([&](const FString& A) { return A.Contains(Name.ToLower()); })) continue;
-		Added.Add(P && P->count > 1 ? FString::Printf(TEXT("%d "), P->count) + FString(UTF8_TO_TCHAR(nexa::application::amendment_detail::plural(P->name).c_str())) : TEXT("a ") + Name.ToLower());
-	}
-	// short, so it does not cover the thing it announces; the parts list carries the detail. Only what is there is said:
-	// "0 not done" told the owner nothing (2026-10-02)
-	if (Added.Num() > 0 || Assumed.Num() > 0)
-	{
-		Line += TEXT(" NEXA");
-		if (Added.Num() > 0) Line += TEXT(" added ") + FString::Join(Added, TEXT(", ")) + TEXT(", which nobody named") + (Assumed.Num() > 0 ? TEXT(", and") : TEXT(""));
-		if (Assumed.Num() > 0) Line += TEXT(" chose ") + FString::Join(Assumed, TEXT("; "));
-		Line += TEXT(". Say otherwise and NEXA changes it.");
-	}
 	// what was left out of the model's answer, so the person can correct it by talking (decision X5)
 	for (const FString& N : LastBuildNotes) Line += TEXT(" ") + N;
 	if (LastBuildLimitations.Num() > 0)
 		Line += FString::Printf(TEXT(" %d thing%s %s not done yet; \"Show the parts\" lists %s."), LastBuildLimitations.Num(), LastBuildLimitations.Num() == 1 ? TEXT("") : TEXT("s"),
 			LastBuildLimitations.Num() == 1 ? TEXT("is") : TEXT("are"), LastBuildLimitations.Num() == 1 ? TEXT("it") : TEXT("them"));
 	// "Took 0 s" after "a few minutes" needs its reason (owner's run 2026-10-19 18:51): every answer was kept from before
-	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + (bLastBuildFromKeptAnswers ? TEXT(": the local model had answered this before, and its answers were kept on this machine") : TEXT("")) + TEXT(". Click any part, or tell me what to change.");
+	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + (bLastBuildFromKeptAnswers ? TEXT(": the local model had answered this before, and its answers were kept on this machine") : TEXT("")) + TEXT(".");
+	// What NEXA assumed, point-wise: each with its reason and the sentence that changes it (owner's process of 2026-10-22:
+	// NEXA never asks first; it assumes what nobody said, builds, then says what it assumed and why). The one account the
+	// CLI prints too, read from the understanding and the plan's assumed layers. Until 2026-10-22 this searched the
+	// provider's notes for set phrases ("door on the south face", "pitched roof was added", "nobody said how many").
+	if (Understanding->construction_gate.passed && LastBuildEntities > 0)
+	{
+		const std::string Account = nexa::application::assumptionsAccount(Understanding->validated.graph, LastBuildAssumed, LastBuiltSizes);
+		if (!Account.empty()) Line += TEXT("\n\n") + FString(UTF8_TO_TCHAR(Account.c_str())) + TEXT("\n\n");
+		else Line += TEXT(" ");
+	}
+	else Line += TEXT(" ");
+	Line += TEXT("Click any part, or tell me what to change.");
 	return Line;
 }
 

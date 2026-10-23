@@ -392,7 +392,11 @@ class Validator {
     if (g.has(Pass::Hierarchy)) {
       for (const auto& p : g.parts) {
         const std::string n = detail::lower(p.name);
-        const bool group = detail::endsWith(n, " assembly") || detail::endsWith(n, " mechanism") || detail::endsWith(n, " train") || detail::endsWith(n, " unit");
+        // a part the answer itself calls equipment is one device, whatever its name ends with (the owner's run of
+        // 2026-10-23 14:19: an "Air Conditioning Unit" given the role equipment was read as an empty group of parts,
+        // and the home was refused for it)
+        const bool group = p.role != PartRole::Equipment
+                           && (detail::endsWith(n, " assembly") || detail::endsWith(n, " mechanism") || detail::endsWith(n, " train") || detail::endsWith(n, " unit"));
         const bool hasChild = std::any_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& c) { return c.parent == p.id; });
         if (group && !hasChild) add("GROUP_WITHOUT_PARTS", p.id, "'" + p.name + "' names a group of parts but nothing is mounted in it", D::StructuralSelfConsistency, false);
       }

@@ -1,0 +1,38 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "assumed": [
+    "staircase, added: 1. people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way. To change it, say: remove the staircase.",
+    "Ground Floor, height: 2.7 m. nobody said how tall it is; NEXA gives a storey 2.7 m when none is said. To change it, say: make the Ground Floor 3 m tall.",
+    "First Floor, height: 2.7 m. nobody said how tall it is; NEXA gives a storey 2.7 m when none is said. To change it, say: make the First Floor 3 m tall.",
+    "Roof, shape: pitched at 30 degrees, reaching 0.3 m past the walls. nobody said its shape; NEXA builds a pitched roof when none is said. To change it, say: make the Roof flat.",
+    "Two-Storey Family Home, floor plan: 8 m by 6 m. nobody said how big it is; NEXA's size for a small storeyed building when none is said. To change it, say: make the Walls 10 m long.",
+    "Walls, thickness: 0.25 m. nobody said how thick the walls are; NEXA's usual wall when none is said. To change it, say: make the Walls 0.3 m thick.",
+    "door, size: 0.9 m wide and 2.1 m tall. nobody said how big; NEXA's usual door size when none is said. To change it, say: make the door 1.5 m wide.",
+    "door, number and place: 1, at the front of the Ground Floor. nobody said how many or where; at the front of the Ground Floor is NEXA's convention. To change it, say: add a door on the First Floor at the back.",
+    "window, size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor. nobody said how big; NEXA's usual window size when none is said. To change it, say: make the window 1.5 m wide.",
+    "window, number and place: 8, one on each side of each floor. nobody said how many or where; one on each side of each floor is NEXA's convention. To change it, say: add a window on the First Floor at the back.",
+    "staircase, size: 1 m wide, running 3 m along the floor. nobody said how big; NEXA's usual stair when none is said. To change it, say: make the staircase 1.2 m wide.",
+    "Foundation, thickness: 0.3 m. nobody said how thick it is; NEXA's usual foundation when none is said. To change it, say: make the Foundation 0.5 m thick.",
+    "door, clear width: 0.9 m. meets at least 0.85 m, the rule for any door (Approved Document M Volume 1, page 40). To change it, say: make the door 0.95 m wide.",
+    "Foundation, thickness: 0.3 m. meets at least 0.15 m (Approved Document A, page 38). To change it, say: make the Foundation 0.35 m thick.",
+    "staircase, width: 1 m. meets at least 0.9 m, the rule for any flight (Approved Document M Volume 1, page 13). To change it, say: make the staircase 1.05 m wide."
+   ],
+   "hash": "1540029168197231633",
+   "pieces": 126,
+   "reply": "Built 126 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "1540029168197231633",
+   "pieces": 126,
+   "reply": "NEXA found nothing to change in \"yes\": it asks for nothing to be changed and names no part of this Two-Storey Family Home, so nothing has changed. You can add a part, say where a part is, what it is, or how big it is. For example: make the Foundation 2 m long.",
+   "say": "yes",
+   "turn": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live2-20261002-0525.json"
+}

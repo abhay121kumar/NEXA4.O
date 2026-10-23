@@ -62,8 +62,9 @@ struct OpeningCopies {
   int copies = 1;
   std::vector<SemanticPlacement> placed, taken;
 };
-/** Where one copy stands: its number among the part's copies (0 first), the storey's index from the ground, the run. */
-struct CopyPlace { std::string part_id; int copy = 0; int level = 0; std::string side; };
+/** Where one copy stands: its number among the part's copies (0 first), the storey's index from the ground, the run.
+ *  `placed`: a person said where this copy goes; the builder never moves it to another side (2026-10-21). */
+struct CopyPlace { std::string part_id; int copy = 0; int level = 0; std::string side; bool placed = false; };
 
 /**
  * Every standing copy of every opening part, in order. `levels`: the storeys' part ids by index from the ground. The
@@ -82,7 +83,7 @@ inline std::vector<CopyPlace> placeOpeningCopies(const std::vector<OpeningCopies
     const int conventional = total - std::min(placedTotal, total);
     std::vector<int> takenLeft; for (const auto& t : p.taken) takenLeft.push_back(std::max(0, t.count));
     for (int c = 0; c < total; ++c) {
-      int level = 0; std::string side = "south";
+      int level = 0; std::string side = "south"; bool placedHere = false;
       if (c >= conventional) {
         // which placement this copy belongs to; what it does not say (the storey, the side) is the convention's
         int nth = c - conventional; const SemanticPlacement* pl = nullptr;
@@ -91,6 +92,7 @@ inline std::vector<CopyPlace> placeOpeningCopies(const std::vector<OpeningCopies
         if (pl) {
           level = levelIndex(pl->level, level);
           if (const std::string s = sideOfWord(pl->side); !s.empty()) side = s;
+          placedHere = true;
         }
       } else if (p.kind != "door") { level = (windowTurn / 4) % storeys; side = sides[windowTurn % 4]; ++windowTurn; }
       // a copy the person took away keeps its turn and is left out
@@ -103,7 +105,7 @@ inline std::vector<CopyPlace> placeOpeningCopies(const std::vector<OpeningCopies
         const bool sideOk = ts.empty() || ts == side;
         if (levelOk && sideOk) { --takenLeft[t]; gone = true; }
       }
-      if (!gone) out.push_back({p.part_id, c, level, side});
+      if (!gone) out.push_back({p.part_id, c, level, side, placedHere});
     }
   }
   return out;

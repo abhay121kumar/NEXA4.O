@@ -33,6 +33,7 @@
 #include <vector>
 
 #include "nexa/planning/construction_plan.hpp"
+#include "nexa/planning/opening_copies.hpp"
 #include "nexa/planning/physical_system_plan.hpp"
 
 namespace nexa::creation::procedural {
@@ -67,6 +68,62 @@ inline bool finitePositive(double v) { return std::isfinite(v) && v > 0.0; }
 inline std::string num(double v) { char b[32]; std::snprintf(b, sizeof b, "%.2f", v); return b; }
 inline int levelIndex(const ConstructionPlan& cp, const std::string& partId) { for (const auto& L : cp.levels) if (L.part_id == partId) return L.index; return -1; }
 inline double runLength(const nexa::planning::WallRun& w) { return std::hypot(w.x1 - w.x0, w.y1 - w.y0); }
+
+/** A run as a person says it: "the front of the First Floor", "the left side of the Ground Floor", "a wall inside the
+ *  Ground Floor" - never its plan key ("walls_2/south_1"), which a refusal used to show (2026-10-21). */
+inline std::string runWords(const ConstructionPlan& cp, const nexa::planning::WallRun& w) {
+  std::string level = "the building";
+  for (const auto& L : cp.levels) if (L.index == w.level) level = "the " + L.name;
+  const std::string side = nexa::planning::wordOfSide(w.side);
+  if (side == "front" || side == "back") return "the " + side + " of " + level;
+  if (side == "left" || side == "right") return "the " + side + " side of " + level;
+  return "a wall inside " + level;
+}
+/** An opening as a person reads it, the way the envelope names its panel: "window 13", "door", "door of the Kitchen". */
+inline std::string openingWords(const ConstructionPlan& cp, const std::string& key) {
+  if (const std::size_t slash = key.find('/'); slash != std::string::npos) { const std::string room = key.substr(0, slash); return "door of the " + cp.nameOf(room.substr(0, room.find('#'))); }
+  const std::size_t hash = key.find('#');
+  return cp.nameOf(key.substr(0, hash)) + (hash == std::string::npos ? std::string() : " " + key.substr(hash + 1));
+}
+/** "a", "a and b", "a, b and c". */
+inline std::string spoken(const std::vector<std::string>& items) {
+  std::string s;
+  for (std::size_t i = 0; i < items.size(); ++i) s += (i == 0 ? "" : i + 1 == items.size() ? " and " : ", ") + items[i];
+  return s;
+}
+
+/** What breaks the three opening rules on one run: outside the run or its wall, overlapping, closer than the gap. */
+struct RunIssues {
+  std::vector<const nexa::planning::Opening*> outside;
+  std::vector<std::pair<const nexa::planning::Opening*, const nexa::planning::Opening*>> overlapping;
+  std::vector<std::pair<std::pair<const nexa::planning::Opening*, const nexa::planning::Opening*>, double>> close;
+  bool broken() const { return !outside.empty() || !overlapping.empty() || !close.empty(); }
+};
+/**
+ * The three opening rules, run by run: one rule for the check (evaluate) and for the repair, which touches only the
+ * runs named here (2026-10-21: four windows added at the front of the First Floor moved the Ground Floor's door and
+ * window, because every run of the home was spread again). `noRun`: openings whose run does not exist.
+ */
+inline std::map<std::string, RunIssues> openingIssues(const ConstructionPlan& cp, const SolverOptions& o, std::vector<const nexa::planning::Opening*>* noRun = nullptr) {
+  std::map<std::string, RunIssues> out;
+  std::map<std::string, std::vector<const nexa::planning::Opening*>> perRun;
+  for (const auto& op : cp.openings) {
+    const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == op.wall_id; });
+    if (it == cp.walls.end()) { if (noRun) noRun->push_back(&op); continue; }
+    const double len = runLength(*it);
+    if (op.offset_m < -1e-6 || op.offset_m + op.width_m > len + 1e-6 || op.sill_m < -1e-6 || op.sill_m + op.height_m > it->height_m - 0.05 + 1e-6) out[op.wall_id].outside.push_back(&op);
+    perRun[op.wall_id].push_back(&op);
+  }
+  for (auto& [run, list] : perRun) {
+    std::sort(list.begin(), list.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->offset_m < b->offset_m; });
+    for (std::size_t k = 1; k < list.size(); ++k) {
+      const double gap = list[k]->offset_m - (list[k - 1]->offset_m + list[k - 1]->width_m);
+      if (gap < -1e-6) out[run].overlapping.push_back({list[k - 1], list[k]});
+      else if (gap < o.min_opening_gap_m - 1e-6) out[run].close.push_back({{list[k - 1], list[k]}, gap});
+    }
+  }
+  return out;
+}
 
 /** Evaluate every constraint against the plan as it stands. Pure. */
 inline std::vector<ConstraintResult> evaluate(const ConstructionPlan& cp, const PhysicalSystemPlan& g, const SolverOptions& o) {
@@ -110,27 +167,24 @@ inline std::vector<ConstraintResult> evaluate(const ConstructionPlan& cp, const 
     std::string list; for (const auto& b : broken) { if (!list.empty()) list += "; "; list += b; }
     add("support_continuity", true, broken.empty(), broken.empty() ? "every storey rests on the one below; the lowest on the ground" : list); }
 
-  // ---- H opening_in_wall_bounds / H openings_non_overlapping / S min_clearance
+  // ---- H opening_in_wall_bounds / H openings_non_overlapping / S min_clearance, said in a person's words (2026-10-21:
+  //      "overlapping: window#22 and window#24 on walls_2/east_1" reached the owner as the reason a change was refused)
   { std::vector<std::string> outside, overlapping, close;
-    std::map<std::string, std::vector<const nexa::planning::Opening*>> perRun;
-    for (const auto& op : cp.openings) {
-      const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == op.wall_id; });
-      if (it == cp.walls.end()) { outside.push_back(op.part_id + " (no such run " + op.wall_id + ")"); continue; }
-      const double len = runLength(*it);
-      if (op.offset_m < -1e-6 || op.offset_m + op.width_m > len + 1e-6 || op.sill_m < -1e-6 || op.sill_m + op.height_m > it->height_m - 0.05 + 1e-6) outside.push_back(op.part_id);
-      perRun[op.wall_id].push_back(&op);
-    }
-    for (auto& [run, list] : perRun) {
-      std::sort(list.begin(), list.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->offset_m < b->offset_m; });
-      for (std::size_t k = 1; k < list.size(); ++k) {
-        const double gap = list[k]->offset_m - (list[k - 1]->offset_m + list[k - 1]->width_m);
-        if (gap < -1e-6) overlapping.push_back(list[k - 1]->part_id + " and " + list[k]->part_id + " on " + run);
-        else if (gap < o.min_opening_gap_m - 1e-6) close.push_back(list[k - 1]->part_id + " and " + list[k]->part_id + " (" + num(gap) + " m)");
+    std::vector<const nexa::planning::Opening*> noRun;
+    for (const auto& [run, issues] : openingIssues(cp, o, &noRun)) {
+      const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == run; });
+      const std::string where = it == cp.walls.end() ? run : runWords(cp, *it);
+      if (!issues.outside.empty()) {
+        std::vector<std::string> names; for (const auto* op : issues.outside) names.push_back(openingWords(cp, op->part_id));
+        outside.push_back(spoken(names) + (names.size() == 1 ? " does" : " do") + " not fit on " + where);
       }
+      for (const auto& [a, b] : issues.overlapping) overlapping.push_back(openingWords(cp, a->part_id) + " and " + openingWords(cp, b->part_id) + " overlap on " + where);
+      for (const auto& [ab, gap] : issues.close) close.push_back(openingWords(cp, ab.first->part_id) + " and " + openingWords(cp, ab.second->part_id) + " on " + where + " (" + num(gap) + " m apart)");
     }
-    auto join = [](const std::vector<std::string>& v) { std::string s; for (const auto& x : v) { if (!s.empty()) s += ", "; s += x; } return s; };
-    add("opening_in_wall_bounds", true, outside.empty(), outside.empty() ? std::to_string(cp.openings.size()) + " openings lie within their runs and walls" : "outside its run or wall: " + join(outside));
-    add("openings_non_overlapping", true, overlapping.empty(), overlapping.empty() ? "no two openings on a run overlap" : "overlapping: " + join(overlapping));
+    for (const auto* op : noRun) outside.push_back(openingWords(cp, op->part_id) + " has no wall to stand in");
+    auto join = [](const std::vector<std::string>& v) { std::string s; for (const auto& x : v) { if (!s.empty()) s += "; "; s += x; } return s; };
+    add("opening_in_wall_bounds", true, outside.empty(), outside.empty() ? std::to_string(cp.openings.size()) + " openings lie within their runs and walls" : join(outside));
+    add("openings_non_overlapping", true, overlapping.empty(), overlapping.empty() ? "no two openings on a run overlap" : join(overlapping));
     add("min_clearance", false, close.empty(), close.empty() ? "openings keep at least " + num(o.min_opening_gap_m) + " m between them" : "closer than " + num(o.min_opening_gap_m) + " m: " + join(close)); }
 
   // ---- H stair_connects_levels
@@ -221,9 +275,12 @@ inline SolveReport solveConstruction(nexa::planning::ConstructionPlan& cp, const
       } else if (c.name == "opening_in_wall_bounds" || c.name == "openings_non_overlapping" || c.name == "min_clearance") {
         // per run: shrink what does not fit (recording the stated size given up), spread evenly, move what still does not fit to another run of the same storey
         std::map<std::string, std::vector<nexa::planning::Opening*>> perRun; for (auto& op : cp.openings) perRun[op.wall_id].push_back(&op);
+        // only a run that breaks one of the three rules is repaired: the others keep the places the layout gave them
+        const auto issues = openingIssues(cp, o);
         for (auto& [runId, list] : perRun) {
           const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == runId; });
           if (it == cp.walls.end()) continue;
+          if (const auto broken = issues.find(runId); broken == issues.end() || !broken->second.broken()) continue;
           const double len = runLength(*it);
           for (auto* op : list) {
             const double maxH = it->height_m - 0.05 - std::max(0.0, op->sill_m);
@@ -238,13 +295,23 @@ inline SolveReport solveConstruction(nexa::planning::ConstructionPlan& cp, const
           const double free = len - used; const double gap = keep.size() > 1 ? (free - 0.2) / (keep.size() + 1) + o.min_opening_gap_m : 0.0;
           double cursor = keep.size() > 1 ? 0.1 + (free - 0.2) / (keep.size() + 1) : (len - used) / 2.0;
           for (auto* op : keep) { op->offset_m = cursor; cursor += op->width_m + gap; }
-          if (!overflow.empty()) {
+          // an opening a person placed is never moved to a side they did not say: it stays on its run, past its end, so
+          // the run is seen not to hold it and the plan is refused - the change path then says how many do fit
+          // (2026-10-21: "add 4 window on the first floor at the front" put two of them at the back and on the left, and
+          // NEXA said "They go on the First Floor, at the front")
+          std::vector<nexa::planning::Opening*> movable; double past = len + 0.1;
+          for (auto* op : overflow) {
+            if (!op->placed_by_person) { movable.push_back(op); continue; }
+            op->offset_m = past; past += op->width_m + o.min_opening_gap_m;
+            c.repair = "no room on " + runWords(cp, *it) + " for " + openingWords(cp, op->part_id) + ", which a person placed there; it was not moved to another side";
+          }
+          if (!movable.empty()) {
             std::vector<nexa::planning::WallRun*> others; for (auto& w : cp.walls) if (w.level == it->level && w.part_id == it->part_id && w.id != runId) others.push_back(&w);
-            for (std::size_t k = 0; k < overflow.size(); ++k) {
-              if (others.empty()) { c.repair = "no run of this storey has room for '" + overflow[k]->part_id + "'"; continue; }
+            for (std::size_t k = 0; k < movable.size(); ++k) {
+              if (others.empty()) { c.repair = "no run of this storey has room for '" + movable[k]->part_id + "'"; continue; }
               nexa::planning::WallRun* target = others[(o.seed + k) % others.size()];
-              overflow[k]->wall_id = target->id; overflow[k]->offset_m = 0.1 + 0.5 * k;
-              rep.trade_offs.push_back("opening '" + cp.nameOf(overflow[k]->part_id.substr(0, overflow[k]->part_id.find('#'))) + "' moved from " + runId + " to " + target->id + ": the run had no room");
+              movable[k]->wall_id = target->id; movable[k]->offset_m = 0.1 + 0.5 * k;
+              rep.trade_offs.push_back("opening '" + cp.nameOf(movable[k]->part_id.substr(0, movable[k]->part_id.find('#'))) + "' moved from " + runId + " to " + target->id + ": the run had no room");
             }
           }
         }

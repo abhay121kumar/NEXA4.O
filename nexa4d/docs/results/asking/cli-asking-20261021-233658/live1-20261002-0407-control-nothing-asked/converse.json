@@ -1,0 +1,21 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "hash": "1034909584616390570",
+   "pieces": 127,
+   "reply": "Built 127 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": false,
+   "hash": "1034909584616390570",
+   "pieces": 127,
+   "reply": "That asks for nothing to be changed and names no part of this Two-Storey Family Home, so nothing has changed. You can add a part, say where a part is, what it is, or how big it is. For example: make the Foundation 2 m long.",
+   "say": "yes",
+   "turn": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

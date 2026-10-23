@@ -40,7 +40,7 @@ struct PackChoice {
  * `environment` is the value of NEXA_KNOWLEDGE_PACK, nullptr when it is not set. `anchors` are searched in order and an
  * empty anchor is skipped. Nothing is loaded here; the caller loads `path` and passes the result to describePackChoice.
  */
-inline PackChoice choosePack(const char* environment, const std::vector<std::filesystem::path>& anchors) {
+inline PackChoice choosePack(const char* environment, const std::vector<std::filesystem::path>& anchors, const char* shippedRelative = kShippedPackRelative) {
   PackChoice choice;
   const std::string named = environment ? environment : "";
   if (named == "none") { choice.basis = PackChoice::Basis::SwitchedOff; return choice; }
@@ -51,7 +51,7 @@ inline PackChoice choosePack(const char* environment, const std::vector<std::fil
     std::filesystem::path at = anchor;
     for (int up = 0; up < kPackSearchLevels; ++up) {
       std::error_code ec;
-      const std::filesystem::path candidate = at / kShippedPackRelative;
+      const std::filesystem::path candidate = at / shippedRelative;
       if (std::filesystem::is_directory(candidate, ec)) {
         choice.basis = PackChoice::Basis::Shipped;
         choice.path = candidate.lexically_normal().string();
@@ -92,6 +92,31 @@ inline std::string describePackChoice(const PackChoice& choice, const KnowledgeP
   std::string why = "it could not be read";
   if (loaded && !loaded->store().problems().empty()) why = loaded->store().problems().front();
   return "not available " + choice.path + " (" + basis + "; " + why + ")";
+}
+
+// ---------------------------------------------------------------- the requirements pack (2026-10-22, plan step S4)
+/** Where a shipped requirements pack would sit: the regulations' size rules NEXA's model read
+ *  (machine-learning/knowledge/tools/build_pack.py). Shipping one there is the owner's decision; until then a run names
+ *  it with NEXA_REQUIREMENTS_PACK. */
+inline constexpr const char* kRequirementsPackRelative = "backend/assets/knowledge/requirements";
+
+/** The same rule as choosePack, for the requirements pack: NEXA_REQUIREMENTS_PACK names one, "none" switches it off,
+ *  else the shipped folder is looked for above the anchors. */
+inline PackChoice chooseRequirementsPack(const char* environment, const std::vector<std::filesystem::path>& anchors) {
+  return choosePack(environment, anchors, kRequirementsPackRelative);
+}
+
+/** The words both programs log after "Requirements: ": where the size rules came from and how many there are. */
+inline std::string describeRequirementsChoice(const PackChoice& choice, const LocalClaimStore* store, std::size_t rules) {
+  switch (choice.basis) {
+    case PackChoice::Basis::SwitchedOff: return "none (switched off by NEXA_REQUIREMENTS_PACK=none); no size is checked against the documents";
+    case PackChoice::Basis::NotFound: return std::string("none (NEXA_REQUIREMENTS_PACK is not set, and ") + kRequirementsPackRelative + " was not found); no size is checked against the documents";
+    default: break;
+  }
+  const std::string basis = choice.basis == PackChoice::Basis::Named ? "named by NEXA_REQUIREMENTS_PACK" : "shipped";
+  if (store && store->available())
+    return "loaded " + choice.path + " (" + basis + "; " + store->describe() + ", " + std::to_string(rules) + " size rule(s) from " + std::to_string(store->sources().size()) + " source(s))";
+  return "not available " + choice.path + " (" + basis + "; " + (store && !store->problems().empty() ? store->problems().front() : std::string("it could not be read")) + "); no size is checked against the documents";
 }
 
 }  // namespace nexa::knowledge

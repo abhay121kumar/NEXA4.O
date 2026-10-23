@@ -22,6 +22,7 @@
 
 #include "CoreMinimal.h"
 #include "Widgets/SCompoundWidget.h"
+#include "Containers/Ticker.h"
 #include "Widgets/SBoxPanel.h"
 #include "Animation/CurveSequence.h"
 #include "Widgets/Views/SListView.h"
@@ -58,6 +59,7 @@ public:
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& InArgs);
+	virtual ~SNexaStudioPanel();
 	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
 
 	// The surface the player controller uses. Unchanged from the previous interface on purpose.
@@ -67,6 +69,8 @@ public:
 	void RefreshHistory();
 	void FocusInstructionBox();
 	bool IsTyping() const;
+	/** What is typed in the sentence box now, not yet sent (the typing check of 2026-10-23 reads it). */
+	FString InstructionText() const;
 	/** Which tool the rail has active, so the controller can route a left-drag to it. */
 	ENexaTool ActiveTool() const { return Tool; }
 	/** A sentence typed into the command bar and sent, exactly as a person does it (the conversation harness, C1-W5-QA),
@@ -133,6 +137,14 @@ private:
 	FText WorkingLine() const;
 	static float ExpectedSecondsFor(int32 Index);
 	double RunStartedAt = 0.0, StepStartedAt = 0.0, NowSeconds = 0.0, LastNoteChangeAt = 0.0;
+	// The stopwatch is kept on the engine's clock, every frame, drawn or not (2026-10-22): a minimised window is not
+	// drawn, its widgets are not ticked, and every step the model went through meanwhile was charged to the step it was
+	// on when the window went away. UpdateStopwatch runs from Tick and from this core ticker; bStopwatchSawRun is its own
+	// "was a run going", so the two callers never reset each other.
+	void UpdateStopwatch(double Now);
+	bool OnStopwatchTick(float DeltaSeconds);
+	FTSTicker::FDelegateHandle StopwatchTicker;
+	bool bStopwatchSawRun = false;
 	int32 StepTimed = -1;
 	TArray<double> StepSeconds;
 	FString LastNoteSeen;

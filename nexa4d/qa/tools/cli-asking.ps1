@@ -3,16 +3,19 @@
 # in one turn is answered by the next. What is judged is what the frozen script states: applied or not, what was asked
 # (the converse record's "asked.needs"), and the words of the replies. The negative control runs in a fresh process.
 # The record goes to -Out (default docs/results/asking/cli-asking-<stamp>) with a SHA256SUMS file.
+# 2026-10-22: the owner's ruling of that day - never ask first; assume by a reason that is said, build, and let the next
+# words change it - is script v2 (ACCEPTANCE-ASKING-HOME-v2.json), the default; v1 (the ask-first rule of 2026-10-19)
+# can still be judged with -Script. A turn's "assumed" is judged against the converse record's "assumed_place.chose".
 #
-#   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-asking.ps1 [-Out <dir>]
-param([string]$Out = '')
+#   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-asking.ps1 [-Out <dir>] [-Script <frozen json>]
+param([string]$Out = '', [string]$Script = '')
 $ErrorActionPreference = 'Continue'
 $env:NEXA_LEARNING_RECORD = 'off'   # a script's adds never feed the ask decider's record (a person's do)
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
 $Nexa = Join-Path $N4 'builds\windows-x64\release\bin\nexa.exe'
 $Fixtures = Join-Path $N4 'qa\tests\fixtures\baseline-v4-20261001'
 $LiveFixtures = Join-Path $N4 'qa\tests\fixtures\live-variants-20261002'
-$ScriptFile = Join-Path $N4 'qa\tests\prompts\ACCEPTANCE-ASKING-HOME-v1.json'
+$ScriptFile = if ($Script) { $Script } else { Join-Path $N4 'qa\tests\prompts\ACCEPTANCE-ASKING-HOME-v2.json' }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 if (-not $Out) { $Out = Join-Path $N4 "docs\results\asking\cli-asking-$stamp" }
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
@@ -70,6 +73,12 @@ foreach ($answer in $answers) {
       $ok = $ok -and $okAsk
       $detail += " | asked for '$needs' (expected '$($exp.asked)')"
     }
+    if ($null -ne $exp.assumed) {
+      $chose = if ($turn.PSObject.Properties['assumed_place']) { [string]$turn.assumed_place.chose } else { '' }
+      $okAssumed = ($chose -eq [string]$exp.assumed)
+      $ok = $ok -and $okAssumed
+      $detail += " | assumed '$chose' (expected '$($exp.assumed)')"
+    }
     foreach ($s in @($exp.said_contains)) { if ($s) { $has = $turn.reply.Contains($s); $ok = $ok -and $has; $detail += " | says '$s': $(if ($has) { 'yes' } else { 'NO' })" } }
     Row $run $what $ok $detail
   }
@@ -82,8 +91,8 @@ foreach ($answer in $answers) {
 }
 
 $lines = @("# The frozen asking script through the CLI ($stamp)", '',
-  "Script: ``qa/tests/prompts/ACCEPTANCE-ASKING-HOME-v1.json`` [$($hash[1])].", '',
-  'Each frozen answer is built, then the turns are said in one ``nexa converse`` process: a question asked by one turn is answered by the next. No model, no Studio.', '',
+  "Script: ``$((Split-Path -Leaf $ScriptFile))`` [$($hash[1])].", '',
+  'Each frozen answer is built, then the turns are said in one ``nexa converse`` process: what one turn leaves open (asked, or assumed) is settled by the next. No model, no Studio.', '',
   '| answer | what | pass | detail |', '|---|---|---|---|')
 foreach ($r in $rows) { $lines += "| $($r.Answer) | $($r.What) | $(if ($r.Pass) { 'yes' } else { 'NO' }) | $(($r.Detail -replace '\|', '/') -replace '\r?\n', ' ') |" }
 $passed = @($rows | Where-Object { $_.Pass }).Count

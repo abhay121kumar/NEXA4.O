@@ -75,6 +75,14 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
   nexa::planning::PlanResult build(const nexa::planning::PhysicalSystemPlan& system, const nexa::planning::ProvisionalDesign& design) override {
     ConstructionPlan cp = planConstruction(system, defaults_, design.relations);
     if (!cp.hasEnvelope()) { nexa::planning::PlanResult r; r.error_code = "NO_ENVELOPE"; r.detail = cp.limitations.empty() ? "the construction plan has no storey or no footprint" : cp.limitations.front(); return r; }
+    fitOnRoof(cp);
+    // what cannot be built as it was asked (a person's count beyond what this provider builds) is refused in plain words
+    // before anything is laid out - never built smaller without a word (2026-10-21)
+    if (!cp.refusals.empty()) {
+      nexa::planning::PlanResult r; r.error_code = "DOES_NOT_FIT";
+      for (const auto& why : cp.refusals) r.detail += (r.detail.empty() ? "" : "; ") + why;
+      return r;
+    }
 
     // ---- the occupied spaces: divided into enclosed regions off a circulation spine, not dropped in as blocks.
     // A space that cannot be given its area, its door or its place is refused here with the reason in words. Drawing
@@ -266,11 +274,17 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
   std::vector<nexa::planning::CompletionSlot> slots(const nexa::planning::PhysicalSystemPlan& g) const override {
     using nexa::planning::CompletionSlot;
+    // Owner's process of 2026-10-22 (never ask first: assume by a reason, build, say why), applied to the three needs
+    // still left as provider policy after the rulings of 2026-10-02 and 2026-10-03: what carries the lowest storey, what
+    // encloses the rooms, and what covers the top. Each follows from the request itself, as the way in and the light do,
+    // so what NEXA supplies for it is worked out (derived), counts, and is said with its reason. Until the owner's run of
+    // 2026-10-23 14:19 an answer with no foundation was refused, and the person was asked "Should the floor have this
+    // foundation?" four questions deep.
     std::vector<CompletionSlot> out{
       {"support_to_ground", "something that carries the lowest level down to the ground",
-       "NEXA provider policy: a raised structure that rests on nothing cannot be built", "foundation", "structural_element"},
+       "every storey rests on something, and at the ground that is a foundation", "foundation", "structural_element", "", true, "level"},
       {"enclosure", "something that encloses the occupied volume and can host an opening",
-       "NEXA provider policy: an envelope with no enclosing element is not an envelope", "wall", "structural_element"},
+       "people live inside it, so it is enclosed; walls are the usual way", "wall", "structural_element", "", true},
       // Owner ruling 2026-10-03 (decision X4): a door and windows follow from the request itself - people go in and
       // out of a home, and live in daylight - so both needs are ENTAILED, like the staircase below. The door and the
       // window NEXA supplies for them are worked out by NEXA (derived), count as understood, and are announced ("NEXA
@@ -281,7 +295,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       {"daylight_opening", "an opening in the enclosure that is not the way in",
        "people live in it by daylight, so its walls need openings for light; windows are the usual way", "window", "opening", "enclosure", true},
       {"weather_protection", "something over the topmost level",
-       "NEXA provider policy: an envelope open to the sky is not an envelope", "roof", "structural_element"},
+       "people live under it, so it is covered against the weather; a roof is the usual way", "roof", "structural_element", "", true},
     };
     // vertical circulation applies only when there is more than one level to reach
     // Owner ruling 2026-10-02: this need follows from the request by reasoning - people use the upper floor, so it must be
@@ -470,12 +484,22 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     // quarter of a metre although nothing below had moved (N8 step 1, the kill test's "nothing else").
     add("root", cp.subject, cp.subject_type, "", Json{{"bounding", {{"x", X + 1.0}, {"y", Y + 1.0}, {"z", topZ + 2.0}}}, {"state", Json::object()}}, Vec{0, 0, 0});
 
-    // ---- the foundation under the lowest storey, as thick as the understanding says (0.3 m where it says nothing)
+    // ---- the foundation under the lowest storey, as thick as the understanding says (0.3 m where it says nothing). Its
+    //      thickness may be said as its height, its thickness or its depth: the best-sourced of them is built - a
+    //      person's or a document's over the model's estimate (2026-10-22: "make the foundation 0.6 m thick" changed
+    //      nothing while the model's 0.5 m height stood) - and the plan says which one it read, so a rule NEXA holds
+    //      the built thickness against is written to that measure (application/sourced_sizes.hpp)
     if (!cp.foundation_part_id.empty()) {
       const std::string& f = cp.foundation_part_id;
-      const double foundT = cp.statedOr(f, "height", cp.statedOr(f, "thickness", cp.statedOr(f, "depth", 0.3, 0.1, 3.0), 0.1, 3.0), 0.1, 3.0);
+      std::string read;
+      const double foundT = cp.statedFirstOf(f, {"height", "thickness", "depth"}, 0.3, 0.1, 3.0, &read);
       Json c{{"geometry", box(lowPlan.x_m + 0.4, lowPlan.y_m + 0.4, foundT)}, {"material", material(cp.materialOf(f, "concrete"))}, {"state", Json::object()}};
       builtSize(c, lowPlan.x_m, lowPlan.y_m, foundT);   // its plan size IS the lowest storey's (it reaches 0.2 m past it on every side)
+      c["built_size"]["thickness"] = foundT; c["built_size"]["read_from"]["thickness"] = read.empty() ? std::string("thickness") : read;
+      if (read.empty())
+        plan.assumed.push_back(Json{{"about", f}, {"about_name", cp.nameOf(f)}, {"what", "thickness"}, {"value", storey_detail::num(foundT) + " m"},
+                                    {"why", "nobody said how thick it is; NEXA's usual foundation when none is said"}, {"basis", "convention"}, {"source", ""},
+                                    {"change", "make the " + cp.nameOf(f) + " 0.5 m thick"}});
       shared(c, "length", true); shared(c, "width", true);
       range(c, "height", 0.1, 3.0); range(c, "length", defaults_.min_plan_m, defaults_.max_plan_m); range(c, "width", defaults_.min_plan_m, defaults_.max_plan_m);
       add(f, cp.nameOf(f), "understood.part", "root", c, Vec{0, 0, -slabT - foundT / 2.0});
@@ -571,6 +595,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         for (const auto& o : run) assumedOpenings.push_back(o);
       }
       plan.assumptions.push_back("a door on the south face and a window on each side of each storey were added because a building envelope has them; the understanding named no openings (marked 'assumed')");
+      // the same choice as a layer the person can read (2026-10-22); these are pieces, not parts, so no sentence names them yet
+      plan.assumed.push_back(Json{{"about", ""}, {"about_name", cp.subject}, {"what", "openings"},
+                                  {"value", "a door at the front of the lowest floor and a window on each side of each floor"},
+                                  {"why", "nobody named a way in or any opening, and walls that people live behind have them"},
+                                  {"basis", "convention"}, {"source", ""}, {"change", ""}});
     }
     std::map<std::string, std::vector<const nexa::planning::Opening*>> openingsOf;
     for (const auto& o : cp.openings) openingsOf[o.wall_id].push_back(&o);
@@ -585,6 +614,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         // the walls stand as long and wide as the floor plan their length and width set, and as tall as the floors are
         Json c{{"bounding", {{"x", X}, {"y", Y}, {"z", topZ}}}, {"state", Json::object()}};
         builtSize(c, X, Y, topZ);
+        // how thick its runs stand, read from the wall part's own thickness when it has one (planner), so a rule on wall
+        // thickness is held against what stands (2026-10-22)
+        c["built_size"]["thickness"] = w.thickness_m; c["built_size"]["read_from"]["thickness"] = "thickness";
         setBy(c, "height", "the floors", lowest);
         shared(c, "length", true); shared(c, "width", true);   // the walls ARE the floor plan: a change to them is the whole house's
         range(c, "length", defaults_.min_plan_m, defaults_.max_plan_m); range(c, "width", defaults_.min_plan_m, defaults_.max_plan_m);
@@ -678,6 +710,10 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     else {
       roofToBuild.part_id = cp.levels.back().part_id + "/assumed roof"; roofKey = roofToBuild.part_id;
       plan.assumptions.push_back("a pitched roof was added over the top storey because a building envelope has one; the understanding named no roof (marked 'assumed')");
+      // the roof is a piece here, not a part: no sentence names it yet, so none is offered (2026-10-22)
+      plan.assumed.push_back(Json{{"about", ""}, {"about_name", cp.subject}, {"what", "roof"}, {"value", "pitched, over the " + cp.levels.back().name},
+                                  {"why", "nothing in the answer is a roof, and a storey open to the sky is not built unless the person takes the roof away"},
+                                  {"basis", "convention"}, {"source", ""}, {"change", ""}});
     }
     if (haveRoof || !cp.roof_taken_away) {
       const auto& R = roofToBuild;
@@ -787,21 +823,33 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
     // ---- what stands on the roof (a chimney a person added "on the roof"): a block on the east slope with its foot in
     //      the roof, or on the deck of a flat roof; as big as the understanding says, else 0.6 m by 0.6 m and 1.5 m tall,
-    //      a size this provider assumed and listed in the plan's assumptions
+    //      a size this provider assumed and listed in the plan's assumptions. A counted part is one block per copy, keyed
+    //      "<part>#2" and named "<name> 2" like the openings (2026-10-21: "add one more chimini on the roof" counted two
+    //      and the roof stood with one). Each part's first block keeps the place it always had; the further copies take
+    //      the next places in turn (roofPlace), and fitOnRoof has already refused or capped what has no place.
     {
       const auto& R = roofToBuild;
       const bool flat = R.kind == "flat";
       const double half = RX / 2.0 + R.overhang_m, rise = flat ? 0.0 : half * std::tan(R.pitch_deg * kPi / 180.0);
+      std::vector<std::pair<std::string, int>> order;   // (part, copy) in the order they take places
+      for (const auto& id : cp.on_roof) order.push_back({id, 0});
+      for (const auto& id : cp.on_roof) for (int copy = 1; copy < cp.countOf(id); ++copy) order.push_back({id, copy});
       int k = 0;
-      for (const auto& id : cp.on_roof) {
+      for (const auto& id : cp.on_roof)   // what nobody sized is sized by this provider, and said
+        if (cp.statedOr(id, "length", -1.0, 0.1, 5.0) < 0.0 || cp.statedOr(id, "width", -1.0, 0.1, 5.0) < 0.0 || cp.statedOr(id, "height", -1.0, 0.1, 10.0) < 0.0)
+          plan.assumed.push_back(Json{{"about", id}, {"about_name", cp.nameOf(id)}, {"what", "size"},
+                                      {"value", storey_detail::num(cp.statedOr(id, "length", 0.6, 0.1, 5.0)) + " m by " + storey_detail::num(cp.statedOr(id, "width", 0.6, 0.1, 5.0)) + " m, " + storey_detail::num(cp.statedOr(id, "height", 1.5, 0.1, 10.0)) + " m tall"},
+                                      {"why", "nobody said how big; NEXA's usual size for something standing on the roof when none is said"}, {"basis", "convention"}, {"source", ""},
+                                      {"change", "make the " + cp.nameOf(id) + " 1 m wide"}});
+      for (const auto& [id, copy] : order) {
         const double bl = cp.statedOr(id, "length", 0.6, 0.1, 5.0), bw = cp.statedOr(id, "width", 0.6, 0.1, 5.0), bh = cp.statedOr(id, "height", 1.5, 0.1, 10.0);
-        const double x = flat ? 0.0 : RX / 4.0, y = -RY / 4.0 + (k % 3) * (RY / 4.0);
-        const double surface = flat ? R.thickness_m : rise * (1.0 - x / half) + R.thickness_m / 2.0;
+        const auto [x, y] = roofPlace(k++, flat, RX, RY);
+        const double surface = flat ? R.thickness_m : rise * (1.0 - std::abs(x) / half) + R.thickness_m / 2.0;
         Json c{{"geometry", box(bl, bw, bh)}, {"material", material(cp.materialOf(id, "stone"))}, {"state", Json{{"stands_on", roofKey}}}};
         builtSize(c, bl, bw, bh);
         range(c, "length", 0.1, 5.0); range(c, "width", 0.1, 5.0); range(c, "height", 0.1, 10.0);
-        add(id, cp.nameOf(id), "understood.part", roofKey, c, Vec{x, y, topZ + surface + bh / 2.0 - (flat ? 0.0 : 0.3)});
-        ++k;
+        add(copy == 0 ? id : id + "#" + std::to_string(copy + 1), copy == 0 ? cp.nameOf(id) : cp.nameOf(id) + " " + std::to_string(copy + 1), "understood.part", roofKey, c,
+            Vec{x, y, topZ + surface + bh / 2.0 - (flat ? 0.0 : 0.3)});
       }
     }
 
@@ -818,6 +866,15 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
             Json{{"geometry", box(F.x_m - 2 * 0.3, F.y_m - 2 * 0.3, 0.03)}, {"material", material(mat)}, {"state", Json{{"layer_on", level.part_id}}}}, Vec{0, 0, level.elevation_m + 0.015});
       } else if (a.host_kind == "roof") {
         add(a.part_id, cp.nameOf(a.part_id), "understood.part", roofKey, Json{{"bounding", {{"x", RX}, {"y", RY}, {"z", 0.2}}}, {"state", Json{{"layer_on", roofKey}}}}, Vec{0, 0, topZ});
+        // laid on the roof, it takes the roof's shape as built: on a flat roof one flat plate, 1 cm above the deck
+        // (2026-10-23, the owner's "make roof flat": the deck was flat, but what lay on it kept two slopes at the old
+        // pitch, so the house still looked pitched)
+        if (roofToBuild.kind == "flat") {
+          PlannedEntity e; e.key = a.part_id + "/top"; e.name = cp.nameOf(a.part_id) + ", flat top"; e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+          e.components = Json{{"geometry", box(RX + 2 * roofToBuild.overhang_m, RY + 2 * roofToBuild.overhang_m, 0.04)}, {"material", material(mat)}, {"state", Json::object()},
+                              {"placement", placement(0.0, 0.0, roofToBuild.thickness_m + 0.03)}};
+          plan.entities.push_back(std::move(e));
+        } else
         for (int side = -1; side <= 1; side += 2) {
           PlannedEntity e; e.key = a.part_id + (side < 0 ? "/west" : "/east"); e.name = cp.nameOf(a.part_id) + (side < 0 ? ", west slope" : ", east slope"); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
           const double lift = (roofToBuild.thickness_m / 2.0 + 0.03) / std::cos(roofPitch);
@@ -846,6 +903,15 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       if (a.host_kind == "roof") {
         add(a.part_id, cp.nameOf(a.part_id), "understood.part", roofKey, Json{{"bounding", {{"x", RX}, {"y", RY}, {"z", 0.3}}}, {"state", Json{{"member_under", roofKey}}}}, Vec{0, 0, topZ});
         const int n = std::max(2, static_cast<int>(RY / 2.0));
+        // under a flat roof they lie flat: one across the plan under the deck each, 1 cm below it (the same rule as above)
+        if (roofToBuild.kind == "flat")
+          for (int k = 0; k < n; ++k) {
+            PlannedEntity e; e.key = a.part_id + "/" + std::to_string(k + 1); e.name = cp.nameOf(a.part_id) + " " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
+            e.components = Json{{"geometry", box(RX, 0.12, 0.2)}, {"material", material(mat)}, {"state", Json::object()},
+                                {"placement", placement(0.0, -RY / 2.0 + RY * (k + 0.5) / n, -0.11)}};
+            plan.entities.push_back(std::move(e));
+          }
+        else
         for (int k = 0; k < n; ++k) for (int side = -1; side <= 1; side += 2) {
           PlannedEntity e; e.key = a.part_id + "/" + std::to_string(k + 1) + (side < 0 ? "w" : "e"); e.name = cp.nameOf(a.part_id) + " " + std::to_string(k + 1); e.semantic_type = "understood.piece"; e.parent_key = a.part_id;
           const double y = -RY / 2.0 + RY * (k + 0.5) / n, drop = (roofToBuild.thickness_m / 2.0 + 0.1) / std::cos(roofPitch);
@@ -907,6 +973,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
     plan.assumptions = cp.assumptions;
     for (const auto& a : assumedSlabs) plan.assumptions.push_back(a);
+    {   // the planner's assumed values first (whole thing, storeys, parts), then what this raise step chose
+      Json all = cp.assumed;
+      for (const auto& a : plan.assumed) all.push_back(a);
+      plan.assumed = all;
+    }
     plan.limitations = cp.limitations;
     // storeys of different plan sizes (N8 step 2), said as they are: what this coarse envelope does not yet build
     for (std::size_t i = 1; i < cp.levels.size(); ++i) {
@@ -991,6 +1062,50 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
  private:
   struct Vec { double x = 0, y = 0, z = 0; };
+
+  /** How many blocks stand on a roof, one to a place: a pitched roof's two slopes, three to a slope; a flat roof's three
+   *  rows of three (2026-10-21). */
+  static int roofPlaces(bool flat) { return flat ? 9 : 6; }
+  /**
+   * The k-th place on the roof, on the plan of the top storey (`rx` by `ry`): along the east slope first - the place a
+   * single chimney has always had is the first - then the west slope; on a flat roof the middle row first, then the
+   * west and the east rows. Beyond the places it starts again (fitOnRoof keeps the copies within them).
+   */
+  static std::pair<double, double> roofPlace(int k, bool flat, double rx, double ry) {
+    const int row = k % 3, column = (k / 3) % (flat ? 3 : 2);
+    const double x = flat ? (column == 0 ? 0.0 : column == 1 ? -rx / 4.0 : rx / 4.0) : (column == 0 ? rx / 4.0 : -rx / 4.0);
+    return {x, -ry / 4.0 + row * (ry / 4.0)};
+  }
+  /**
+   * The copies of what stands on the roof, kept within its places. A count a person gave beyond them is refused in plain
+   * words (the change path then says how many fit); a count the model gave is built up to them, and the plan says how
+   * many were left out. Each part's first block always stands, as it always has.
+   */
+  static void fitOnRoof(ConstructionPlan& cp) {
+    if (cp.on_roof.empty()) return;
+    const bool flat = cp.roof && cp.roof->kind == "flat";
+    const int places = roofPlaces(flat);
+    int asked = static_cast<int>(cp.on_roof.size());
+    for (const auto& id : cp.on_roof) asked += cp.countOf(id) - 1;
+    if (asked <= places) return;
+    const std::string roofName = cp.roof ? "the " + cp.nameOf(cp.roof->part_id) : std::string("the roof");
+    int room = std::max(0, places - static_cast<int>(cp.on_roof.size()));
+    bool refused = false;
+    for (const auto& id : cp.on_roof) {
+      const int more = cp.countOf(id) - 1, given = std::min(more, room);
+      room -= given;
+      if (given == more) continue;
+      const auto prov = cp.provenance.find(id);
+      if (prov != cp.provenance.end() && prov->second == "user_stated") {
+        if (!refused) cp.refusals.push_back(roofName + " has room for " + std::to_string(places) + " things standing on it, and " + std::to_string(asked) + " were asked for");
+        refused = true;
+        continue;
+      }
+      cp.counts[id] = given + 1;
+      cp.limitations.push_back(std::to_string(given + 1) + " of the " + std::to_string(more + 1) + " " + cp.nameOf(id) + " stand on " + roofName + ": it has room for " + std::to_string(places) + " things");
+    }
+  }
+
   SpatialDefaults defaults_;
   std::shared_ptr<const nexa::planning::ILayoutProposer> proposer_;
   SolverOptions solver_;

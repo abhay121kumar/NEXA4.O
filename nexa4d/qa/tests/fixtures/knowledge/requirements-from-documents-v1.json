@@ -1,0 +1,2795 @@
+{
+ "schema": "nexa.knowledge-pack.v1",
+ "pack_id": "requirements-from-documents",
+ "version": "1",
+ "built_utc": "2026-10-22T03:43:23+00:00",
+ "built_from": [
+  "machine-learning/knowledge/sources-manifest.json",
+  "builds/knowledge/requirements/*.json (read_requirements.py)"
+ ],
+ "sources": [
+  {
+   "name": "in-mbbl",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf",
+   "version": "Model Building Bye-Laws 2016",
+   "hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "Town and Country Planning Organisation, Ministry of Urban Development (now MoHUA), Government of India; jurisdiction: India (a model for state bye-laws)",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "uk-adm1",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf",
+   "version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "UK Government (DCLG), for use in England; jurisdiction: England",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "uk-adb",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf",
+   "version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "UK Government (MHCLG), for use in England; jurisdiction: England",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "vitruvius",
+   "licence": "public domain (Project Gutenberg eBook #20239)",
+   "url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt",
+   "version": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)",
+   "hash": "sha256:70f07e261b34bcdd1ec7b331d3fd9cbd7c0ea4e924fb07a9ddd1a170c3f9b0c0",
+   "retrieved_utc": "2026-10-22T01:40:50+00:00",
+   "capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "Project Gutenberg eBook #20239 (public domain in the USA); jurisdiction: none",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "uk-ada",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf",
+   "version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "UK Government (DCLG), for use in England; jurisdiction: England",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "downing",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt",
+   "version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "Internet Archive scan architectureofco00down (public domain, OCR text); jurisdiction: none",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  },
+  {
+   "name": "uk-adk",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf",
+   "version": "Approved Document K: Protection from falling, collision and impact (2013 edition)",
+   "hash": "sha256:134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51",
+   "retrieved_utc": "2026-10-22T01:40:47+00:00",
+   "capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "UK Government (DCLG), for use in England; jurisdiction: England",
+    "read by NEXA's local model; each claim checked only that its passage names the part and holds its number"
+   ]
+  }
+ ],
+ "subjects": [],
+ "claims": [
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "opening",
+    "why": "needs a opens outwards (opening): to avoid obstruction of travel along any exit"
+   },
+   "predicate": "requires",
+   "object": "opens outwards",
+   "claim_id": "in-mbbl/door/requires/opens-outwards/p80-1"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"No door when opened shall reduce the required width of stairway or landing to less than 0.90 m Overhead or sliding door shall not be installed.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "opening",
+    "why": "needs a not to obstruct travel (opening): to avoid obstruction of travel along any exit"
+   },
+   "predicate": "requires",
+   "object": "not to obstruct travel",
+   "claim_id": "in-mbbl/door/requires/not-to-obstruct-travel/p80-2"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"No door when opened shall reduce the required width of stairway or landing to less than 0.90 m Overhead or sliding door shall not be installed.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "opening",
+    "why": "needs a not to reduce the required width of the  (opening): to maintain the required width of the stairway or landing"
+   },
+   "predicate": "requires",
+   "object": "not to reduce the required width of the",
+   "claim_id": "in-mbbl/door/requires/not-to-reduce-the-required-width-of-the/p80-3"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"No door when opened shall reduce the required width of stairway or landing to less than 0.90 m Overhead or sliding door shall not be installed.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "opening",
+    "why": "needs a not to be a sliding door (opening): to avoid installation of overhead or sliding doors"
+   },
+   "predicate": "requires",
+   "object": "not to be a sliding door",
+   "claim_id": "in-mbbl/door/requires/not-to-be-a-sliding-door/p80-4"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"No door when opened shall reduce the required width of stairway or landing to less than 0.90 m Overhead or sliding door shall not be installed.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects stairway or landing: to maintain the required width of the stairway or landing"
+   },
+   "predicate": "relation:connects",
+   "object": "stairway or landing",
+   "claim_id": "in-mbbl/door/relation-connects/stairway-or-landing/p80-5"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=80",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 80, passage in-mbbl:80:5: \"c. Exit doorways shall open outwards, that is away from the room but shall not obstruct the travel along any exit. No door when opened shall reduce the required width of stairway or landing to less th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"In the case of buildings where there is a central corridor, the doors of rooms shall open inwards to permit smooth flow of traffic in the corridor\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects other rooms: to provide access to other rooms"
+   },
+   "predicate": "relation:connects",
+   "object": "other rooms",
+   "claim_id": "in-mbbl/door/relation-connects/other-rooms/p80-6"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=127",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 127, passage in-mbbl:127:1: \"and height of handrails shall be 800 mm from floor level. c) Minimum size of the clear door opening shall be 780 mm. 8.7.4 For Toilets Designed for Non-Ambulant Disabled Small Wheel Chair: The minimum s\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: it is for a case NEXA cannot judge yet (for toilets designed for)"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "clear width",
+    "si": 0.78,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "for toilets designed for non-ambulant disabled small wheel chair",
+    "of": "door opening"
+   },
+   "predicate": "has_dimension",
+   "object": "clear width",
+   "claim_id": "in-mbbl/door/has-dimension/clear-width/p127-1"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=127",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 127, passage in-mbbl:127:1: \"t wall shall be 400 mm and a minimum of 1100 mm from the other wall. Min. size of clear door opening shall be 860 mm.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: it is for a case NEXA cannot judge yet (for toilets designed for)"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "clear width",
+    "si": 0.86,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "for toilets designed for non-ambulant disabled using large wheel chair",
+    "of": "door opening"
+   },
+   "predicate": "has_dimension",
+   "object": "clear width",
+   "claim_id": "in-mbbl/door/has-dimension/clear-width/p127-2"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=40",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 40, passage uk-adm1:40:3: \"d is no longer than 2m in length, as shown in Diagram 3.4. d. Every door has a minimum clear opening width of 850mm, irrespective of the direction of entry, when measured in accordance with Diagram 3.2.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"Every door has a minimum clear opening width of 850mm, irrespective of the direction of entry, when measured in accordance with Diagram 3.2.\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 40",
+   "value": {
+    "measure": "clear width",
+    "si": 0.85,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "any door",
+    "of": "door"
+   },
+   "predicate": "has_dimension",
+   "object": "clear width",
+   "claim_id": "uk-adm1/door/has-dimension/clear-width/p40-3"
+  },
+  {
+   "subject": "door",
+   "subject_id": "",
+   "part_a": "door",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=40",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 40, passage uk-adm1:40:3: \"re an outward opening door is located close to a corner and another door is located on the return wall within 800mm of that corner, the leading edge of the outward opening door is a minimum of 800mm from\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: it is for a case NEXA cannot judge yet (where)"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at least",
+    "value": 800,
+    "unit": "mm",
+    "si": 0.8,
+    "rule": "Where an outward opening door is located close to a corner and another door is located on the return wall"
+   },
+   "predicate": "relation:away_from",
+   "object": "corner",
+   "claim_id": "uk-adm1/door/relation-away-from/corner/p40-5"
+  },
+  {
+   "subject": "first floor",
+   "subject_id": "",
+   "part_a": "first floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=120",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 120, passage uk-adb:120:1: \"108 Approved Document B Volume 1, 2019 edition Building Regulations 2010 B5 O N L I N E V E R S I O N O N L I N E V E R S I O N 15.15 The wording used on each floor identification sign should take the\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"The floor closest to the mean ground level (see Diagram D4) should be designated as either Floor 0 or Ground Floor.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "way between floors",
+    "why": "needs a floor number sign (way between floors): to designate the floor number correctly (e.g., Floor 1 for the first floor above ground level)."
+   },
+   "predicate": "requires",
+   "object": "floor number sign",
+   "claim_id": "uk-adb/first-floor/requires/floor-number-sign/p120-1"
+  },
+  {
+   "subject": "first floor",
+   "subject_id": "",
+   "part_a": "first floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=120",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 120, passage uk-adb:120:1: \"108 Approved Document B Volume 1, 2019 edition Building Regulations 2010 B5 O N L I N E V E R S I O N O N L I N E V E R S I O N 15.15 The wording used on each floor identification sign should take the\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"The floor closest to the mean ground level (see Diagram D4) should be designated as either Floor 0 or Ground Floor.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects ground floor: The first floor is above the ground floor."
+   },
+   "predicate": "relation:connects",
+   "object": "ground floor",
+   "claim_id": "uk-adb/first-floor/relation-connects/ground-floor/p120-2"
+  },
+  {
+   "subject": "first floor",
+   "subject_id": "",
+   "part_a": "first floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:3: \"3.74 If a building does not meet the criteria of paragraph 3.32, an escape stair forming part of the only escape route from an upper storey should not continue down to serve a basement storey. The bas\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Other stairs may connect with the basement storeys if there is a protected lobby or a protected corridor between the stairs and accommodation at each basement level.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects basement: If there is a basement, the first floor may connect with it through a protected lobby or corridor."
+   },
+   "predicate": "relation:connects",
+   "object": "basement",
+   "claim_id": "uk-adb/first-floor/relation-connects/basement/p49-3"
+  },
+  {
+   "subject": "floors",
+   "subject_id": "",
+   "part_a": "floors",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=16",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 16, passage uk-adb:16:1: \"4 Approved Document B Volume 1, 2019 edition Building Regulations 2010 O N L I N E V E R S I O N O N L I N E V E R S I O N Purpose groups 0.14 Building uses are classified within different purpose gro\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "surface",
+    "why": "needs a Fire safety provisions (surface): To ensure compliance with fire safety regulations for dwellings"
+   },
+   "predicate": "requires",
+   "object": "fire safety provisions",
+   "claim_id": "uk-adb/floors/requires/fire-safety-provisions/p16-1"
+  },
+  {
+   "subject": "floors",
+   "subject_id": "",
+   "part_a": "floors",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=31",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 31, passage uk-adb:31:3: \"3.4 Paragraphs 3.6 to 3.23 deal with the means of escape within each flat. Paragraphs 3.25 to 3.92 deal with the means of escape in common areas of the building (including mixed use buildings in parag\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"General provisions Mixed use buildings 3.5 In mixed use buildings, separate means of escape should be provided from any storeys or parts of storeys used for the ‘residential’ or ‘assembly and recreati\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects Common areas of the building: Means of escape in common areas are discussed in paragraphs 3.25 to 3.92"
+   },
+   "predicate": "relation:connects",
+   "object": "common areas of the building",
+   "claim_id": "uk-adb/floors/relation-connects/common-areas-of-the-building/p31-2"
+  },
+  {
+   "subject": "floors",
+   "subject_id": "",
+   "part_a": "floors",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=31",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 31, passage uk-adb:31:3: \"3.4 Paragraphs 3.6 to 3.23 deal with the means of escape within each flat. Paragraphs 3.25 to 3.92 deal with the means of escape in common areas of the building (including mixed use buildings in parag\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"General provisions Mixed use buildings 3.5 In mixed use buildings, separate means of escape should be provided from any storeys or parts of storeys used for the ‘residential’ or ‘assembly and recreati\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects Emergency escape windows or external: Emergency escape windows or external doors are discussed in paragraph 3.6"
+   },
+   "predicate": "relation:connects",
+   "object": "emergency escape windows or external",
+   "claim_id": "uk-adb/floors/relation-connects/emergency-escape-windows-or-external/p31-3"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "vitruvius",
+   "source_url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt#page=142",
+   "source_version": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)",
+   "source_hash": "sha256:70f07e261b34bcdd1ec7b331d3fd9cbd7c0ea4e924fb07a9ddd1a170c3f9b0c0",
+   "licence": "public domain (Project Gutenberg eBook #20239)",
+   "retrieved_utc": "2026-10-22T01:40:50+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 142, passage vitruvius:142:5: \"6. The following means must be taken to provide against such a defect. First, let the walls be given a thickness proportionate to the amount of filling; secondly, build counterforts or buttresses at t\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"First, let the walls be given a thickness proportionate to the amount of filling; secondly, build counterforts or buttresses at the same time as the wall, on the outer side, at distances from each oth\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a counterforts or buttresses (structure): to support the wall and distribute pressure"
+   },
+   "predicate": "requires",
+   "object": "counterforts or buttresses",
+   "claim_id": "vitruvius/foundation/requires/counterforts-or-buttresses/p142-1"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "vitruvius",
+   "source_url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt#page=143",
+   "source_version": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)",
+   "source_hash": "sha256:70f07e261b34bcdd1ec7b331d3fd9cbd7c0ea4e924fb07a9ddd1a170c3f9b0c0",
+   "licence": "public domain (Project Gutenberg eBook #20239)",
+   "retrieved_utc": "2026-10-22T01:40:50+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 143, passage vitruvius:143:2: \"7. Furthermore, inside, to meet the mass of earth, there should be saw-shaped constructions attached to the wall, the single teeth extending from the wall for a distance equivalent to what is to be th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Furthermore, inside, to meet the mass of earth, there should be saw-shaped constructions attached to the wall, the single teeth extending from the wall for a distance equivalent to what is to be the h\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a saw-shaped constructions (structure): to prevent the filling from thrusting against the wall"
+   },
+   "predicate": "requires",
+   "object": "saw-shaped constructions",
+   "claim_id": "vitruvius/foundation/requires/saw-shaped-constructions/p143-2"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "vitruvius",
+   "source_url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt#page=142",
+   "source_version": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)",
+   "source_hash": "sha256:70f07e261b34bcdd1ec7b331d3fd9cbd7c0ea4e924fb07a9ddd1a170c3f9b0c0",
+   "licence": "public domain (Project Gutenberg eBook #20239)",
+   "retrieved_utc": "2026-10-22T01:40:50+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 142, passage vitruvius:142:5: \"6. The following means must be taken to provide against such a defect. First, let the walls be given a thickness proportionate to the amount of filling; secondly, build counterforts or buttresses at t\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"First, let the walls be given a thickness proportionate to the amount of filling; secondly, build counterforts or buttresses at the same time as the wall, on the outer side, at distances from each oth\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects wall: to support and distribute pressure"
+   },
+   "predicate": "relation:connects",
+   "object": "wall",
+   "claim_id": "vitruvius/foundation/relation-connects/wall/p142-3"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "vitruvius",
+   "source_url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt#page=143",
+   "source_version": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)",
+   "source_hash": "sha256:70f07e261b34bcdd1ec7b331d3fd9cbd7c0ea4e924fb07a9ddd1a170c3f9b0c0",
+   "licence": "public domain (Project Gutenberg eBook #20239)",
+   "retrieved_utc": "2026-10-22T01:40:50+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 143, passage vitruvius:143:2: \"7. Furthermore, inside, to meet the mass of earth, there should be saw-shaped constructions attached to the wall, the single teeth extending from the wall for a distance equivalent to what is to be th\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Furthermore, inside, to meet the mass of earth, there should be saw-shaped constructions attached to the wall, the single teeth extending from the wall for a distance equivalent to what is to be the h\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects wall: to prevent the filling from thrusting against the wall"
+   },
+   "predicate": "relation:connects",
+   "object": "wall",
+   "claim_id": "vitruvius/foundation/relation-connects/wall/p143-4"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=38",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 38, passage uk-ada:38:2: \"r ii. grade ST2 or grade GEN I concrete to BS 8500-2; c. minimum thickness T of concrete foundation should be 150mm or P, whichever is the greater, where P is derived using Table 10 and Diagram 23. Trenc\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"c. minimum thickness T of concrete foundation should be 150mm or P, whichever is the greater, where P is derived using Table 10 and Diagram 23.\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 38",
+   "value": {
+    "measure": "thickness",
+    "si": 0.15,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "c. minimum thickness T of concrete foundation should be 150mm or P, whichever is",
+    "of": "foundation"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-ada/foundation/has-dimension/thickness/p38-1"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=38",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 38, passage uk-ada:38:2: \"r ii. grade ST2 or grade GEN I concrete to BS 8500-2; c. minimum thickness T of concrete foundation should be 150mm or P, whichever is the greater, where P is derived using Table 10 and Diagram 23. Trenc\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at least",
+    "value": 150,
+    "unit": "mm",
+    "si": 0.15,
+    "rule": "foundations stepped on elevation should overlap by twice the height of the step, by the thickness of the"
+   },
+   "predicate": "relation:inside",
+   "object": "wall",
+   "claim_id": "uk-ada/foundation/relation-inside/wall/p38-2"
+  },
+  {
+   "subject": "foundation",
+   "subject_id": "",
+   "part_a": "foundation",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=38",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 38, passage uk-ada:38:2: \"r ii. grade ST2 or grade GEN I concrete to BS 8500-2; c. minimum thickness T of concrete foundation should be 150mm or P, whichever is the greater, where P is derived using Table 10 and Diagram 23. Trenc\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at least",
+    "value": 150,
+    "unit": "mm",
+    "si": 0.15,
+    "rule": "the minimum thickness T of concrete foundation should be 150mm or P, whichever is the greater, where P is"
+   },
+   "predicate": "relation:through",
+   "object": "soil",
+   "claim_id": "uk-ada/foundation/relation-through/soil/p38-3"
+  },
+  {
+   "subject": "ground floor",
+   "subject_id": "",
+   "part_a": "ground floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=120",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 120, passage uk-adb:120:1: \"108 Approved Document B Volume 1, 2019 edition Building Regulations 2010 B5 O N L I N E V E R S I O N O N L I N E V E R S I O N 15.15 The wording used on each floor identification sign should take the\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"The floor closest to the mean ground level (see Diagram D4) should be designated as either Floor 0 or Ground Floor.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "way between floors",
+    "why": "needs a floor number sign (way between floors): to meet conditions for floor number designations"
+   },
+   "predicate": "requires",
+   "object": "floor number sign",
+   "claim_id": "uk-adb/ground-floor/requires/floor-number-sign/p120-1"
+  },
+  {
+   "subject": "ground floor",
+   "subject_id": "",
+   "part_a": "ground floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:3: \"3.74 If a building does not meet the criteria of paragraph 3.32, an escape stair forming part of the only escape route from an upper storey should not continue down to serve a basement storey. The bas\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects ground floor: if multiple escape stairs serve the upper storeys, only one needs to end at ground level"
+   },
+   "predicate": "relation:connects",
+   "object": "ground floor",
+   "claim_id": "uk-adb/ground-floor/relation-connects/ground-floor/p49-2"
+  },
+  {
+   "subject": "ground floor",
+   "subject_id": "",
+   "part_a": "ground floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:3: \"3.74 If a building does not meet the criteria of paragraph 3.32, an escape stair forming part of the only escape route from an upper storey should not continue down to serve a basement storey. The bas\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Other stairs may connect with the basement storeys if there is a protected lobby or a protected corridor between the stairs and accommodation at each basement level.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects basement storey: if there is a protected lobby or a protected corridor between the stairs and accommodation at each basement level"
+   },
+   "predicate": "relation:connects",
+   "object": "basement storey",
+   "claim_id": "uk-adb/ground-floor/relation-connects/basement-storey/p49-3"
+  },
+  {
+   "subject": "ground floor",
+   "subject_id": "",
+   "part_a": "ground floor",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=74",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 74, passage in-mbbl:74:3: \"3.6 m × 3 m shall be provided on the ground floor. In case the number of flats is more than\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the measure and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "length",
+    "si": 3.0,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "number of flats is more than 20",
+    "of": "Ground Floor"
+   },
+   "predicate": "has_dimension",
+   "object": "length",
+   "claim_id": "in-mbbl/ground-floor/has-dimension/length/p74-1"
+  },
+  {
+   "subject": "ground floor",
+   "subject_id": "",
+   "part_a": "ground floor",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=120",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 120, passage uk-adb:120:1: \"108 Approved Document B Volume 1, 2019 edition Building Regulations 2010 B5 O N L I N E V E R S I O N O N L I N E V E R S I O N 15.15 The wording used on each floor identification sign should take the\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: a placement without a number: shown, not built from"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at most",
+    "value": 0,
+    "unit": "m",
+    "si": 0.0,
+    "rule": "The floor closest to the mean ground level should be designated as either Floor 0 or Ground Floor"
+   },
+   "predicate": "relation:next_to",
+   "object": "ground level",
+   "claim_id": "uk-adb/ground-floor/relation-next-to/ground-level/p120-2"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=102",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 102, passage uk-adb:102:2: \"11.14 Roofs with a pitch of more than 70 degrees to the horizontal should be assessed in accordance with this section. Vertical parts of a pitched roof, such as dormer windows, should be included only\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Vertical parts of a pitched roof, such as dormer windows, should be included only if the slope of the roof exceeds 70 degrees.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a dormer windows (structure): if the slope of the roof exceeds 70 degrees"
+   },
+   "predicate": "requires",
+   "object": "dormer windows",
+   "claim_id": "uk-adb/roof/requires/dormer-windows/p102-1"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:2: \"d. Glazing in areas of fire resisting construction should be fixed shut and fire resisting (in terms of integrity but not insulation) (minimum E 30). e. Stairs more than 6m in height above ground leve\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"3.72 Access to an external escape stair may be via a flat roof, provided the flat roof meets the requirements of paragraph 3.34.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects flat roof: Access to an external escape stair may be via a flat roof, provided the flat roof meets the requirements of paragraph 3."
+   },
+   "predicate": "relation:connects",
+   "object": "flat roof",
+   "claim_id": "uk-adb/roof/relation-connects/flat-roof/p49-2"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:2: \"d. Glazing in areas of fire resisting construction should be fixed shut and fire resisting (in terms of integrity but not insulation) (minimum E 30). e. Stairs more than 6m in height above ground leve\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects ground storey or ground level: If the escape stair is an external escape stair, except where the stair connects the ground storey or ground level with"
+   },
+   "predicate": "relation:connects",
+   "object": "ground storey or ground level",
+   "claim_id": "uk-adb/roof/relation-connects/ground-storey-or-ground-level/p49-3"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=49",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 49, passage uk-adb:49:2: \"d. Glazing in areas of fire resisting construction should be fixed shut and fire resisting (in terms of integrity but not insulation) (minimum E 30). e. Stairs more than 6m in height above ground leve\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"3.72 Access to an external escape stair may be via a flat roof, provided the flat roof meets the requirements of paragraph 3.34.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects floor or flat roof: If the escape stair is an external escape stair, except where the stair connects the ground storey or ground level with"
+   },
+   "predicate": "relation:connects",
+   "object": "floor or flat roof",
+   "claim_id": "uk-adb/roof/relation-connects/floor-or-flat-roof/p49-4"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=50",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 50, passage uk-adb:50:4: \"c. If the escape stair serves any storey that has a floor level more than 18m above ground or access level. d. If the escape stair is an external escape stair, except\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "exactly",
+    "value": 18,
+    "unit": "m",
+    "si": 18.0,
+    "rule": "c. If the escape stair serves any storey that has a floor level more than 18m above ground or access level. (4"
+   },
+   "predicate": "relation:above",
+   "object": "ground or access level",
+   "claim_id": "uk-adb/roof/relation-above/ground-or-access-level/p50-1"
+  },
+  {
+   "subject": "roof",
+   "subject_id": "",
+   "part_a": "roof",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=50",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 50, passage uk-adb:50:4: \"air, except where the stair connects the ground storey or ground level with a floor or flat roof a maximum of 6m above or below ground level. e. If the escape stair is a firefighting stair.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: it is for a case NEXA cannot judge yet (except, if, where)"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "exactly",
+    "value": 6,
+    "unit": "m",
+    "si": 6.0,
+    "rule": "d. If the escape stair is an external escape stair, except where the stair connects the ground storey or地面文本处理"
+   },
+   "predicate": "relation:above",
+   "object": "ground level",
+   "claim_id": "uk-adb/roof/relation-above/ground-level/p50-2"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=34",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 34, passage uk-adm1:34:2: \"d. Every flight has a minimum clear width of 900mm. e. Top, bottom and, where necessary, intermediate landings are provided and every landing is a minimum 900mm long. f. Every flight with three or mor\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Every flight has a minimum clear width of 900mm.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a minimum clear width (structure): to ensure safe passage"
+   },
+   "predicate": "requires",
+   "object": "minimum clear width",
+   "claim_id": "uk-adm1/staircase/requires/minimum-clear-width/p34-1"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=34",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 34, passage uk-adm1:34:2: \"d. Every flight has a minimum clear width of 900mm. e. Top, bottom and, where necessary, intermediate landings are provided and every landing is a minimum 900mm long. f. Every flight with three or mor\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"This grippable handrail is 850-1000mm above the pitch line of the flight and extends at least 300mm beyond the top and bottom nosings.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a top, bottom, and intermediate landings (structure): to provide resting points"
+   },
+   "predicate": "requires",
+   "object": "top, bottom, and intermediate landings",
+   "claim_id": "uk-adm1/staircase/requires/top-bottom-and-intermediate-landings/p34-2"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=34",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 34, passage uk-adm1:34:2: \"d. Every flight has a minimum clear width of 900mm. e. Top, bottom and, where necessary, intermediate landings are provided and every landing is a minimum 900mm long. f. Every flight with three or mor\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "surface",
+    "why": "needs a handrails (surface): for support and safety"
+   },
+   "predicate": "requires",
+   "object": "handrails",
+   "claim_id": "uk-adm1/staircase/requires/handrails/p34-3"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=100",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 100, passage in-mbbl:100:3: \"b. The staircase shall be ventilated to the atmosphere at each landing and a vent at the top; the vent openings shall be of 0.5 sq.m in the external wall and the top. If the staircase cannot be ventil\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "service run",
+    "why": "needs a ventilation (service run): to maintain air quality"
+   },
+   "predicate": "requires",
+   "object": "ventilation",
+   "claim_id": "in-mbbl/staircase/requires/ventilation/p100-4"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=147",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 147, passage in-mbbl:147:2: \"The staircase and corridor lighting shall be on separate circuits and shall be independently connected so that it could be operated by one switch installation on the ground floor easily accessible to\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"The staircase and corridor lighting shall be on separate circuits and shall be independently connected so that it could be operated by one switch installation on the ground floor easily accessible to \""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "service run",
+    "why": "needs a lighting (service run): for visibility and safety"
+   },
+   "predicate": "requires",
+   "object": "lighting",
+   "claim_id": "in-mbbl/staircase/requires/lighting/p147-5"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=34",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 34, passage uk-adm1:34:2: \"d. Every flight has a minimum clear width of 900mm. e. Top, bottom and, where necessary, intermediate landings are provided and every landing is a minimum 900mm long. f. Every flight with three or mor\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects ground floor: to provide access to upper levels"
+   },
+   "predicate": "relation:connects",
+   "object": "ground floor",
+   "claim_id": "uk-adm1/staircase/relation-connects/ground-floor/p34-6"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=79",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 79, passage downing:79:3: \"The entry (see Fig. 23) is 7 feet wide. It contains a flight of st^iii-s to the second floor. At A, is a door, opening which, you descend the cellar stall's, which occupy the space mider the highest p\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"It contains a flight of st^iii-s to the second floor.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects second floor: to provide access to upper levels"
+   },
+   "predicate": "relation:connects",
+   "object": "second floor",
+   "claim_id": "downing/staircase/relation-connects/second-floor/p79-7"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=79",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 79, passage downing:79:3: \"The entry (see Fig. 23) is 7 feet wide. It contains a flight of st^iii-s to the second floor. At A, is a door, opening which, you descend the cellar stall's, which occupy the space mider the highest p\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects pantry: to provide access to kitchen area"
+   },
+   "predicate": "relation:connects",
+   "object": "pantry",
+   "claim_id": "downing/staircase/relation-connects/pantry/p79-8"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=75",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 75, passage in-mbbl:75:3: \"4.17.3 Minimum tread The minimum width of tread without nosing shall be 250 mm for residential buildings. The minimum width of tread for other buildings shall be 300\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the measure and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "thickness",
+    "si": 0.25,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "residential buildings",
+    "of": "tread"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "in-mbbl/staircase/has-dimension/thickness/p75-1"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=75",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 75, passage in-mbbl:75:3: \"out nosing shall be 250 mm for residential buildings. The minimum width of tread for other buildings shall be 300 mm. 4.17.4 Maximum riser 4.17.4.1 The maximum height of riser shall be 190 mm for residen\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the measure and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "thickness",
+    "si": 0.3,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "other buildings",
+    "of": "tread"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "in-mbbl/staircase/has-dimension/thickness/p75-2"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=75",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 75, passage in-mbbl:75:3: \"tread for other buildings shall be 300 mm. 4.17.4 Maximum riser 4.17.4.1 The maximum height of riser shall be 190 mm for residential buildings and 150 mm for other buildings and these shall be limited to\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the size is of the riser, not of the part itself: shown, not built from"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "height",
+    "si": 0.19,
+    "unit": "m",
+    "bound": "at most",
+    "bound_as_read": "at most",
+    "when": "residential buildings",
+    "of": "riser"
+   },
+   "predicate": "has_dimension",
+   "object": "height",
+   "claim_id": "in-mbbl/staircase/has-dimension/height/p75-3"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=75",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 75, passage in-mbbl:75:3: \"0 mm. 4.17.4 Maximum riser 4.17.4.1 The maximum height of riser shall be 190 mm for residential buildings and 150 mm for other buildings and these shall be limited to 12 per flight. 4.17.4.2 The minimum\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the size is of the riser, not of the part itself: shown, not built from"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "height",
+    "si": 0.15,
+    "unit": "m",
+    "bound": "at most",
+    "bound_as_read": "at most",
+    "when": "other buildings",
+    "of": "riser"
+   },
+   "predicate": "has_dimension",
+   "object": "height",
+   "claim_id": "in-mbbl/staircase/has-dimension/height/p75-4"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=13",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 13, passage uk-adm1:13:1: \"nding is provided between individual flights and at any change of direction. e. Every landing is a minimum of 1200mm long, clear of the swing of any door (or gate). External stepped approach 1.8 Where it\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the size is of 'landing', not of the part itself"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "length",
+    "si": 1.2,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "any landing",
+    "of": "landing"
+   },
+   "predicate": "has_dimension",
+   "object": "length",
+   "claim_id": "uk-adm1/staircase/has-dimension/length/p13-5"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=13",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 13, passage uk-adm1:13:1: \"dividual flight has a rise of more than 1800mm between landings. d. Every flight has a minimum clear width of 900mm.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"Every flight has a minimum clear width of 900mm.\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 13",
+   "value": {
+    "measure": "width",
+    "si": 0.9,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "any flight",
+    "of": "stair"
+   },
+   "predicate": "has_dimension",
+   "object": "width",
+   "claim_id": "uk-adm1/staircase/has-dimension/width/p13-6"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "india-a-model-for-state-bye-laws",
+   "applicability": [],
+   "negated": false,
+   "source": "in-mbbl",
+   "source_url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf#page=126",
+   "source_version": "Model Building Bye-Laws 2016",
+   "source_hash": "sha256:40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174",
+   "licence": "not stated by the publisher (Government of India, MoHUA); read on this machine only",
+   "retrieved_utc": "2026-10-22T01:40:48+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 126, passage in-mbbl:126:1: \"ently-abled, Elderly and Children b) Height of the riser shall not be more than 150 mm and width of the tread 300mm. The steps shall not have abrupt (square) nosing. c) Maximum number of risers on a flig\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the other thing and the number: \"The steps shall not have abrupt (square) nosing. c) Maximum number of risers on a flight shall be limited to 12. d) Handrails shall be provided on both sides and shall extend 300 mm on the top and bot\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Model Building Bye-Laws 2016, page 126",
+   "value": {
+    "bound": "at least",
+    "value": 300,
+    "unit": "mm",
+    "si": 0.3,
+    "rule": "handrails shall be provided on both sides"
+   },
+   "predicate": "relation:on",
+   "object": "top and bottom of each flight of steps",
+   "claim_id": "in-mbbl/staircase/relation-on/top-and-bottom-of-each-flight-of-steps/p126-7"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=13",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 13, passage uk-adm1:13:1: \"nding is provided between individual flights and at any change of direction. e. Every landing is a minimum of 1200mm long, clear of the swing of any door (or gate). External stepped approach 1.8 Where it\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at least",
+    "value": 1200,
+    "unit": "mm",
+    "si": 1.2,
+    "rule": "an intermediate landing is provided"
+   },
+   "predicate": "relation:on",
+   "object": "any change of direction",
+   "claim_id": "uk-adm1/staircase/relation-on/any-change-of-direction/p13-8"
+  },
+  {
+   "subject": "staircase",
+   "subject_id": "",
+   "part_a": "staircase",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adm1",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf#page=21",
+   "source_version": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)",
+   "source_hash": "sha256:fb66dd25e48500ad86e0ab034c94a5a1efdb2219c9eab98d9d4468a931133fd2",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:51+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 21, passage uk-adm1:21:1: \"dividual flight has a rise between landings of more than 1800mm. d. Every flight has a minimum clear width of 900mm.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the other thing and the number: \"Every flight has a minimum clear width of 900mm.\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 21",
+   "value": {
+    "bound": "at least",
+    "value": 900,
+    "unit": "mm",
+    "si": 0.9,
+    "rule": "every flight has a minimum clear width"
+   },
+   "predicate": "relation:on",
+   "object": "top and bottom of each flight",
+   "claim_id": "uk-adm1/staircase/relation-on/top-and-bottom-of-each-flight/p21-9"
+  },
+  {
+   "subject": "structural frame",
+   "subject_id": "",
+   "part_a": "structural frame",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=45",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 45, passage uk-ada:45:3: \"d. For Consequence Class 2b buildings – In addition to the Consequence Class 1 measures, provide effective horizontal ties, as described in the Standards listed under paragraph 5.2 for framed and load\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"For Consequence Class 2b buildings – In addition to the Consequence Class 1 measures, provide effective horizontal ties, as described in the Standards listed under paragraph 5.2 for framed and load-be\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "equipment",
+    "why": "needs a load-bearing construction (equipment): to ensure stability and structural integrity of the building"
+   },
+   "predicate": "requires",
+   "object": "load-bearing construction",
+   "claim_id": "uk-ada/structural-frame/requires/load-bearing-construction/p45-1"
+  },
+  {
+   "subject": "structural frame",
+   "subject_id": "",
+   "part_a": "structural frame",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=139",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 139, passage uk-adb:139:2: \"Table B1 Specific provisions of the test for fire resistance of elements of structure, etc. Alternative minimum provisions when tested to the relevant part of BS 476(2) (minutes) Loadbearing capacity(\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects floors: to support them"
+   },
+   "predicate": "relation:connects",
+   "object": "floors",
+   "claim_id": "uk-adb/structural-frame/relation-connects/floors/p139-2"
+  },
+  {
+   "subject": "structural frame",
+   "subject_id": "",
+   "part_a": "structural frame",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=45",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 45, passage uk-ada:45:3: \"d. For Consequence Class 2b buildings – In addition to the Consequence Class 1 measures, provide effective horizontal ties, as described in the Standards listed under paragraph 5.2 for framed and load\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"For Consequence Class 2b buildings – In addition to the Consequence Class 1 measures, provide effective horizontal ties, as described in the Standards listed under paragraph 5.2 for framed and load-be\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects external walls: to provide structural support"
+   },
+   "predicate": "relation:connects",
+   "object": "external walls",
+   "claim_id": "uk-ada/structural-frame/relation-connects/external-walls/p45-3"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=53",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 53, passage uk-adb:53:2: \"a. Be sited within the enclosures of a protected stairway or evacuation shaft. b. Be enclosed with fire resisting construction (minimum REI 30) when in a position that might prejudice the means of esc\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "equipment",
+    "why": "needs a fire resisting construction (minimum REI (equipment): when in a position that might prejudice the means of escape"
+   },
+   "predicate": "requires",
+   "object": "fire resisting construction (minimum rei",
+   "claim_id": "uk-adb/walls/requires/fire-resisting-construction-minimum-rei/p53-1"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=13",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 13, passage uk-ada:13:2: \"c. That the internal and external walls are adequately connected either by masonry bonding or by using mechanical connections.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"That the internal and external walls are adequately connected either by masonry bonding or by using mechanical connections.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a adequate connection (structure): either by masonry bonding or by using mechanical connections"
+   },
+   "predicate": "requires",
+   "object": "adequate connection",
+   "claim_id": "uk-ada/walls/requires/adequate-connection/p13-2"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=53",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 53, passage uk-adb:53:2: \"a. Be sited within the enclosures of a protected stairway or evacuation shaft. b. Be enclosed with fire resisting construction (minimum REI 30) when in a position that might prejudice the means of esc\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Be sited within the enclosures of a protected stairway or evacuation shaft.\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects protected stairway or evacuation shaft: sited within the enclosures of a protected stairway or evacuation shaft"
+   },
+   "predicate": "relation:connects",
+   "object": "protected stairway or evacuation shaft",
+   "claim_id": "uk-adb/walls/relation-connects/protected-stairway-or-evacuation-shaft/p53-3"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=233",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 233, passage downing:233:2: \"Of the draioing-room^ we need say little. A large apartment like this, 19 by 28 feet, looking on the lawn upon two sides, connected by a glass door with the arcade at one end and the 360 COUNTRY HOUSE\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"A large apartment like this, 19 by 28 feet, looking on the lawn upon two sides, connected by a glass door with the arcade at one end and the 360 COUNTRY HOUSES. corridor at the other, so well disposed\""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects corridor: connected by a glass door with the arcade at one end and the corridor at the other"
+   },
+   "predicate": "relation:connects",
+   "object": "corridor",
+   "claim_id": "downing/walls/relation-connects/corridor/p233-4"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=19",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 19, passage uk-ada:19:1: \"e single leaf of external walls of small single- storey non-residential buildings and of annexes need be only 90mm thick, notwithstanding paragraphs 2C38. 2C13 Modular bricks and blocks: Where walls are\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: it is for a case NEXA cannot judge yet (non residential)"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "thickness",
+    "si": 0.09,
+    "unit": "m",
+    "bound": "about",
+    "bound_as_read": "about",
+    "when": "single leaves of certain external walls of small single-storey non-residential",
+    "of": "walls"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-ada/walls/has-dimension/thickness/p19-1"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [
+    "storeys == 3"
+   ],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=19",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 19, passage uk-ada:19:1: \"ilding, carrying load from both upper storeys, which should have a thickness as determined by the equation or 140mm whichever is the greatest. 2C11 Parapet walls: The minimum thickness and maximum height\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"17 Approved Document A Structure THICKNESS OF WALLS IN CERTAIN SMALL BUILDINGS A1/2 except for a wall in the lowest storey of a three storey building, carrying load from both upper storeys, which shou\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 19",
+   "value": {
+    "measure": "thickness",
+    "si": 0.14,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "about",
+    "when": "a wall in the lowest storey of a three storey building, carrying load from both",
+    "of": "walls"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-ada/walls/has-dimension/thickness/p19-2"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [
+    "height_m <= 3.5"
+   ],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=18",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 18, passage uk-ada:18:1: \"separating walls Height of wall Length of wall Minimum thickness of wall Not exceeding 3.5m Not exceeding 12m 190mm for whole of its height Exceeding 3.5m but not exceeding 9m Not exceeding 9m 190mm for\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"16 Structure Approved Document A Table 3 \u0007Minimum thickness of certain external walls, compartment walls and separating walls Height of wall Length of wall Minimum thickness of wall Not exceeding 3.5m\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 18",
+   "value": {
+    "measure": "thickness",
+    "si": 0.19,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "about",
+    "when": "external walls of small buildings, not exceeding 3.5m in height",
+    "of": "walls"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-ada/walls/has-dimension/thickness/p18-3"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [
+    "height_m >= 9"
+   ],
+   "negated": false,
+   "source": "uk-ada",
+   "source_url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=18",
+   "source_version": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)",
+   "source_hash": "sha256:96a5a374adbb1832b8c84338ac923976490806646c05e078d9c946d4c9921040",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T02:03:49+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 18, passage uk-ada:18:1: \"of its height Exceeding 3.5m but not exceeding 9m Not exceeding 9m 190mm for whole of its height Exceeding 9m 290mm from the base for the height of but not exceeding 12m one storey and 190mm for the rest\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "used when NEXA builds: one sentence of a regulation holds the part, the measure and the number: \"16 Structure Approved Document A Table 3 \u0007Minimum thickness of certain external walls, compartment walls and separating walls Height of wall Length of wall Minimum thickness of wall Not exceeding 3.5m\""
+   ],
+   "claim_class": "normative_requirement",
+   "basis": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 18",
+   "value": {
+    "measure": "thickness",
+    "si": 0.29,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "about",
+    "when": "external walls of small buildings, exceeding 9m in height",
+    "of": "walls"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-ada/walls/has-dimension/thickness/p18-4"
+  },
+  {
+   "subject": "walls",
+   "subject_id": "",
+   "part_a": "walls",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=53",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 53, passage uk-adb:53:2: \"res of a protected stairway or evacuation shaft. b. Be enclosed with fire resisting construction (minimum REI 30) when in a position that might prejudice the means of escape.\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "about",
+    "value": 30,
+    "unit": "m",
+    "si": 30.0,
+    "rule": "be enclosed with fire resisting construction (minimum REI 30) when in a position that might prejudice the"
+   },
+   "predicate": "relation:rests_on",
+   "object": "fire resisting construction (minimum rei",
+   "claim_id": "uk-adb/walls/relation-rests-on/fire-resisting-construction-minimum-rei/p53-6"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=76",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 76, passage downing:76:1: \"hing that could never be done with good effect in a common window. Indeed, so much do we value the mullion in houses of this style that we would retain it even where rising sashes are used, and would\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: held in one sentence; what a part needs is shown, not built from, until the person marks it right: \"Indeed, so much do we value the mullion in houses of this style that we would retain it even where rising sashes are used, and would make these sashes hannonize with it by having a broad style in the \""
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "surface",
+    "why": "needs a mullion (surface): to improve the aesthetic of the window and to harmonize with the sash"
+   },
+   "predicate": "requires",
+   "object": "mullion",
+   "claim_id": "downing/window/requires/mullion/p76-1"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=76",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 76, passage downing:76:1: \"hing that could never be done with good effect in a common window. Indeed, so much do we value the mullion in houses of this style that we would retain it even where rising sashes are used, and would\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it needs are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "kind": "structure",
+    "why": "needs a brackets (structure): to support outside shutter blinds"
+   },
+   "predicate": "requires",
+   "object": "brackets",
+   "claim_id": "downing/window/requires/brackets/p76-2"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=227",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 227, passage downing:227:1: \"oes upon the porch and veranda, so that a circulation of air would always keep it cool in temperatm*e. To suit those who prefer disconnection and privacy in each of the different apartments, the plan\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects interior spaces: to allow for ventilation and privacy"
+   },
+   "predicate": "relation:connects",
+   "object": "interior spaces",
+   "claim_id": "downing/window/relation-connects/interior-spaces/p227-3"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "none",
+   "applicability": [],
+   "negated": false,
+   "source": "downing",
+   "source_url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt#page=78",
+   "source_version": "A. J. Downing, The Architecture of Country Houses (1851 edition)",
+   "source_hash": "sha256:cfb9edcdc7b9f5ee880817ed8dbc21ffd676b104a5c4394937e0430601d862d5",
+   "licence": "public domain (1851 edition, Internet Archive scan)",
+   "retrieved_utc": "2026-10-22T01:40:55+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial"
+   ],
+   "known_limitations": [
+    "page 78, passage downing:78:3: \"mode, therefore, would be to build a hollow 16 inch brick wall, with a plain stone coping to the gables, and color the whole with the wash for brick walls, described in a succeeding page. The chimney\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part and what it is related to are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "",
+    "value": 0,
+    "unit": "none",
+    "si": 0,
+    "rule": "connects exterior spaces: to provide light and ventilation"
+   },
+   "predicate": "relation:connects",
+   "object": "exterior spaces",
+   "claim_id": "downing/window/relation-connects/exterior-spaces/p78-4"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adk",
+   "source_url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf#page=43",
+   "source_version": "Approved Document K: Protection from falling, collision and impact (2013 edition)",
+   "source_hash": "sha256:134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:40:47+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 43, passage uk-adk:43:2: \"250mm Maximum area of single pane not to exceed 0.5m², small panes of annealed glass should not be less than 6mm thick max. 250mm O N L I N E V E R S I O N O N L I N E V E R S I O N O N L I N E V E R\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the size is of the glass, not of the part itself: shown, not built from"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "thickness",
+    "si": 0.006,
+    "unit": "m",
+    "bound": "at least",
+    "bound_as_read": "at least",
+    "when": "in a small annealed glass pane",
+    "of": "glass"
+   },
+   "predicate": "has_dimension",
+   "object": "thickness",
+   "claim_id": "uk-adk/window/has-dimension/thickness/p43-1"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adk",
+   "source_url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf#page=43",
+   "source_version": "Approved Document K: Protection from falling, collision and impact (2013 edition)",
+   "source_hash": "sha256:134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:40:47+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 43, passage uk-adk:43:2: \"Diagram 5.3 Dimensions and areas of small panes max. 250mm Maximum area of single pane not to exceed 0.5m², small panes of annealed glass should not be less than 6mm thick max. 250mm O N L I N E\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the size is of the single pane, not of the part itself: shown, not built from"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "area",
+    "si": 0.5,
+    "unit": "m2",
+    "bound": "at most",
+    "bound_as_read": "at most",
+    "when": "in a small pane",
+    "of": "single pane"
+   },
+   "predicate": "has_dimension",
+   "object": "area",
+   "claim_id": "uk-adk/window/has-dimension/area/p43-2"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adk",
+   "source_url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf#page=43",
+   "source_version": "Approved Document K: Protection from falling, collision and impact (2013 edition)",
+   "source_hash": "sha256:134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:40:47+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 43, passage uk-adk:43:2: \"Diagram 5.3 Dimensions and areas of small panes max. 250mm Maximum area of single pane not to exceed 0.5m², small panes of annealed glass should n\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the measure and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "measure": "width",
+    "si": 0.25,
+    "unit": "m",
+    "bound": "at most",
+    "bound_as_read": "at most",
+    "when": "in a small pane",
+    "of": "glazing"
+   },
+   "predicate": "has_dimension",
+   "object": "width",
+   "claim_id": "uk-adk/window/has-dimension/width/p43-3"
+  },
+  {
+   "subject": "window",
+   "subject_id": "",
+   "part_a": "window",
+   "scope": "england",
+   "applicability": [],
+   "negated": false,
+   "source": "uk-adb",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf#page=29",
+   "source_version": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)",
+   "source_hash": "sha256:fabdc362fd7ceadb3adddb300e766aec5eec9eede412debd281d4f4df0514a69",
+   "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "retrieved_utc": "2026-10-22T01:41:42+00:00",
+   "confidence": 0.6,
+   "source_capabilities": [
+    "functional",
+    "spatial",
+    "structural",
+    "dimensional"
+   ],
+   "known_limitations": [
+    "page 29, passage uk-adb:29:3: \"rms of integrity, but not insulation) (minimum E 30). See para 2.17 No fre resistance required for door NOTE: 1100mm above 1800mm at 6m max. stair height without top landing side of stairway weather prote\"",
+    "read by NEXA's local model and checked against its passage; not reviewed by the owner",
+    "shown, not built from: the part, the other thing it is placed by and the number are not in one sentence of the passage"
+   ],
+   "claim_class": "candidate_component",
+   "basis": "",
+   "value": {
+    "bound": "at least",
+    "value": 1100,
+    "unit": "mm",
+    "si": 1.1,
+    "rule": "for fire resisting construction"
+   },
+   "predicate": "relation:above",
+   "object": "1800mm",
+   "claim_id": "uk-adb/window/relation-above/1800mm/p29-4"
+  }
+ ]
+}

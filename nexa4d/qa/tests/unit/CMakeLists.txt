@@ -186,6 +186,60 @@ add_executable(removal_tests removal_tests.cpp)
 target_link_libraries(removal_tests PRIVATE nexa_application nexa_creation)
 add_test(NAME unit_removal COMMAND removal_tests ${CMAKE_BINARY_DIR}/results/unit-removal.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
 
+add_executable(change_fit_tests change_fit_tests.cpp)
+target_link_libraries(change_fit_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_change_fit COMMAND change_fit_tests ${CMAKE_BINARY_DIR}/results/unit-change-fit.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows)
+
+# 2026-10-22: what NEXA assumed, said after it builds (owner's process: assume, build, say why, change any of it)
+add_executable(assumptions_account_tests assumptions_account_tests.cpp)
+target_link_libraries(assumptions_account_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_assumptions_account COMMAND assumptions_account_tests ${CMAKE_BINARY_DIR}/results/unit-assumptions-account.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/understanding/stool-four-legs-fixture.json)
+
+# 2026-10-22: the owner's run of 12:46 - what the answer left open and the builder's design settles is NEXA's stated
+# assumption, never a question first (the frozen run "make ground floor house")
+add_executable(open_design_tests open_design_tests.cpp)
+target_link_libraries(open_design_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_open_design COMMAND open_design_tests ${CMAKE_BINARY_DIR}/results/unit-open-design.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261022-ground-floor-house)
+
+# 2026-10-23: the owner's run of 00:11 - "make roof flat" left what lies on the roof sloped; whatever is laid on or under
+# the roof follows the roof as built (the frozen run "make 2 floor house")
+add_executable(roof_shape_tests roof_shape_tests.cpp)
+target_link_libraries(roof_shape_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_roof_shape COMMAND roof_shape_tests ${CMAKE_BINARY_DIR}/results/unit-roof-shape.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-two-floor-house)
+
+# 2026-10-23: the owner's learning plan, steps A1 to A6 (docs/roadmap/NEXA-LEARNING-AGENT-STEPS-A1-A6-2026-10-23.md) -
+# an environment, a planner, learning from experience, a model of the world learned from experience, planning and
+# learning combined (Dyna-Q), and values beyond a table (linear, a network, a Deep Q-Network). Header-only in
+# nexa_learning; nothing of the product includes it.
+foreach(step environment planner q_learning world_model dyna approximation)
+  add_executable(agent_${step}_tests agent_${step}_tests.cpp)
+  target_link_libraries(agent_${step}_tests PRIVATE nexa_learning)
+  add_test(NAME unit_agent_${step} COMMAND agent_${step}_tests ${CMAKE_BINARY_DIR}/results/unit-agent-${step}.json)
+endforeach()
+
+# 2026-10-23: the owner's run of 11:28 - "take bake" refused, a lesson kept as the whole sentence, a part named twice in a
+# change's words (docs/baseline/OWNER-RUN-2026-10-23-1128-RECORD.md, D4 to D6)
+add_executable(owner_run_1128_tests owner_run_1128_tests.cpp)
+target_link_libraries(owner_run_1128_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_owner_run_1128 COMMAND owner_run_1128_tests ${CMAKE_BINARY_DIR}/results/unit-owner-run-1128.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows)
+
+# 2026-10-23: the owner's run of 14:19 - "nexa create ..." refused, "make ground floor" answered with four questions, "one
+# more cimini" added a new part (docs/baseline/OWNER-RUN-2026-10-23-1419-RECORD.md)
+add_executable(owner_run_1419_tests owner_run_1419_tests.cpp)
+target_link_libraries(owner_run_1419_tests PRIVATE nexa_application nexa_creation)
+add_test(NAME unit_owner_run_1419 COMMAND owner_run_1419_tests ${CMAKE_BINARY_DIR}/results/unit-owner-run-1419.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-ground-floor ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows)
+
+# 2026-10-22 (plan S4): what stands, held against the regulations NEXA's model read (the frozen requirements pack)
+add_executable(sourced_sizes_tests sourced_sizes_tests.cpp)
+target_link_libraries(sourced_sizes_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_sourced_sizes COMMAND sourced_sizes_tests ${CMAKE_BINARY_DIR}/results/unit-sourced-sizes.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/knowledge/requirements-from-documents-v1.json)
+
 add_executable(modification_tests modification_tests.cpp)
 target_link_libraries(modification_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_behaviour nexa_world nexa_transactions)
 add_test(NAME unit_modification COMMAND modification_tests ${CMAKE_BINARY_DIR}/results/unit-modification.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)

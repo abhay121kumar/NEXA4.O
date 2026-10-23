@@ -55,6 +55,11 @@ struct Opening {
   std::string wall_id;             // the WallRun it passes through
   double offset_m = 0.0;           // along the run from (x0, y0) to the opening's left edge
   double width_m = 0.9, height_m = 2.1, sill_m = 0.0;
+  // A person said which storey and side this copy goes on ("add 2 windows on the first floor at the front"): a repair
+  // may spread it along its run but never moves it to another side; when the run cannot hold it the plan is refused
+  // (2026-10-21: two of four front windows went to the back and the left while NEXA said "at the front"). Not written
+  // to the plan's JSON: where it stands is.
+  bool placed_by_person = false;
 };
 
 struct Stair {
@@ -103,6 +108,30 @@ struct ConstructionPlan {
   // and uses its own default only where nothing was said (2026-10-02: the card said "Foundation height about 0.5 m"
   // beside a foundation built 0.3 m tall).
   std::map<std::string, std::map<std::string, double>> stated_sizes;
+  // How well sourced each of those sizes is (part id -> measure -> rank): 4 the person's, 3 a document's, 2 NEXA's own
+  // working, 1 a provider's default, 0 the model's estimate. A provider that may read one extent under several measures
+  // (a slab's thickness said as its height) takes the best-sourced one first (statedFirstOf, 2026-10-22).
+  std::map<std::string, std::map<std::string, int>> stated_rank;
+  static int rankOf(const std::string& provenance) {
+    return provenance == "user_stated" ? 4 : provenance == "retrieved_reference" ? 3 : provenance == "derived" ? 2 : provenance == "provider_default" ? 1 : 0;
+  }
+  // How many of a part there are, for every part counted more than once (part id -> count): a provider building copies
+  // of something other than an opening or a stair reads it here (2026-10-21: "add one more chimini on the roof" counted
+  // two chiminis and the roof stood with one).
+  std::map<std::string, int> counts;
+  // What cannot be built as it was asked, in plain words (a person's count beyond what this provider builds): the
+  // provider refuses the plan with these rather than build fewer without a word (2026-10-21).
+  std::vector<std::string> refusals;
+  // Every value this provider chose that nobody said, as a layer the person can change (owner's process of 2026-10-22:
+  // assume, build, then say point-wise what was assumed and why): [{"about" part id or "" for the whole thing,
+  // "about_name", "what", "value", "why", "basis": "sourced" | "calculated" | "convention", "source", "change"}].
+  // `assumptions` above stays the engineering record; this is what the person is told.
+  Json assumed = Json::array();
+  void assume(const std::string& about, const std::string& what, const std::string& value, const std::string& why, const std::string& basis,
+              const std::string& change, const std::string& source = "") {
+    assumed.push_back(Json{{"about", about}, {"about_name", about.empty() ? subject : nameOf(about)}, {"what", what}, {"value", value}, {"why", why},
+                           {"basis", basis}, {"source", source}, {"change", change}});
+  }
 
   /** Enough to raise an envelope: at least one level and a footprint with area. */
   bool hasEnvelope() const { return !levels.empty() && footprint.x_m > 0.0 && footprint.y_m > 0.0; }
@@ -119,7 +148,23 @@ struct ConstructionPlan {
     auto m = p->second.find(measure); if (m == p->second.end()) return fallback;
     return m->second >= lo && m->second <= hi ? m->second : fallback;
   }
+  /** The first of `measures` stated for the part within [lo, hi], the best-sourced first and, among equals, in the order
+   *  given; `fallback` when none is. `used` names the measure read (empty for the fallback). */
+  double statedFirstOf(const std::string& part_id, const std::vector<std::string>& measures, double fallback, double lo, double hi, std::string* used = nullptr) const {
+    int best = -1; double value = fallback; if (used) used->clear();
+    const auto p = stated_sizes.find(part_id);
+    if (p == stated_sizes.end()) return fallback;
+    const auto r = stated_rank.find(part_id);
+    for (const auto& m : measures) {
+      const auto v = p->second.find(m);
+      if (v == p->second.end() || v->second < lo || v->second > hi) continue;
+      const int rank = r == stated_rank.end() || !r->second.count(m) ? 0 : r->second.at(m);
+      if (rank > best) { best = rank; value = v->second; if (used) *used = m; }
+    }
+    return value;
+  }
   std::string nameOf(const std::string& part_id) const { auto it = names.find(part_id); return it == names.end() ? part_id : it->second; }
+  int countOf(const std::string& part_id) const { auto it = counts.find(part_id); return it == counts.end() ? 1 : std::max(1, it->second); }
   std::string materialOf(const std::string& part_id, const std::string& fallback) const { auto it = materials.find(part_id); return it == materials.end() || it->second.empty() ? fallback : it->second; }
 
   Json toJson() const {

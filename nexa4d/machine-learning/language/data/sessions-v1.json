@@ -1,0 +1,1644 @@
+{
+ "schema": "nexa.language.sessions/v1",
+ "sessions": [
+  {
+   "session": "20261002-101544",
+   "log": "logs/app/run-nexa-app-20261002-101544.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 41 pieces you can select and change. 2 things assumed or read from names, 0 not done. 538 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "remove the roop",
+     "replies": [
+      "nothing here is called \"roop\""
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "make the roop flat",
+     "replies": [
+      "This home has no part called 'roop'. Did you mean the Roof? Say: make the Roof flat"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "make the roof flat",
+     "replies": [
+      "The Roof is now flat (a plate) (stated, was unknown). The thing will be planned again from this. Built again: 28 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "good nexa",
+     "replies": [
+      "I do not know the word \"good\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "make the ground floor bigger",
+     "replies": [
+      "Every known size of the Ground Floor is now 1.20 times what it was (worked out from your sentence): height 2.500 m -> 3.000 m. The thing will be planned again from this. Built again: 28 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "add 2 window in first floor in back side of home",
+     "replies": [
+      "Added 2 windows in the First Floor. NEXA cannot yet place it exactly 'in back side of home', so it goes wherever there is space in the First Floor. The thing will be planned again from this. Still not built; the reason stands.",
+      "Construction is incomplete. every opening hosted by a wall (not said to open through a wall: window in the First Floor). The current world has been kept."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261002-110833",
+   "log": "logs/app/run-nexa-app-20261002-110833.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Not built yet. NEXA has a question for you: What you see is a rough sketch of it.",
+      "Part of the model's answer did not hold together, so NEXA left it out. Ask for the home again to get a new answer."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "make the walls bigger",
+     "replies": [
+      "no size is known for the Walls yet, so there is nothing to make bigger; say a size, for example: make the Walls 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 41 pieces you can select and change. 2 things assumed or read from names, 0 not done. 311 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "“Make the ground-floor walls bigger.”",
+     "replies": [
+      "I do not know the word \"“make\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "Increase the height of the ground-floor walls by 0.5 m.",
+     "replies": [
+      "I do not know the word \"increase\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261002-130341",
+   "log": "logs/app/run-nexa-app-20261002-130341.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 41 pieces you can select and change. 2 things assumed or read from names, 0 not done. 554 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "make the wall biger",
+     "replies": [
+      "I do not know \"biger\" as something to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "make the walls bigger",
+     "replies": [
+      "no size is known for the Walls yet, so there is nothing to make bigger; say a size, for example: make the Walls 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "make the walls bigger",
+     "replies": [
+      "no size is known for the Walls yet, so there is nothing to make bigger; say a size, for example: make the Walls 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "add four windows in the walls",
+     "replies": [
+      "Added 4 windows in the Walls. There are now 5 windows. The thing will be planned again from this. Built again: 61 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "put a chimney on the roof",
+     "replies": [
+      "Added a chimney on the Roof. The thing will be planned again from this. Built again: 62 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "add a kitchen on the ground floor",
+     "replies": [
+      "Added a kitchen on the Ground Floor. The thing will be planned again from this. Built again: 69 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "make the roop flat",
+     "replies": [
+      "This home has no part called 'roop'. Did you mean the Roof? Say: make the Roof flat"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "make the Roof flat",
+     "replies": [
+      "The Roof is now flat (a plate) (stated, was unknown). The thing will be planned again from this. Built again: 56 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 10,
+     "said": "Increase the height of the ground floor by 0.5 m.",
+     "replies": [
+      "The height of the Ground Floor is now 3.000 m (derived, replacing 2.500 m unknown). The thing will be planned again from this. Built again: 56 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "Make the ground-floor walls bigger.",
+     "replies": [
+      "no size is known for the Walls yet, so there is nothing to make bigger; say a size, for example: make the Walls 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 12,
+     "said": "add 2 window in first floor in back side of home",
+     "replies": [
+      "Added 2 windows in the Walls. There are now 7 windows. NEXA cannot yet place them exactly 'in back side of home' or choose the floor, so they go where there is space in the Walls. The thing will be planned again from this. Built again: 66 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 13,
+     "said": "there are six windows?",
+     "replies": [
+      "There are now 6 windows in the Walls, as you said. The thing will be planned again from this. Built again: 61 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 3); the context stays as it was"
+    },
+    {
+     "k": 14,
+     "said": "good nexa",
+     "replies": [
+      "Thank you. Tell me what to change next, or click any part."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 15,
+     "said": "make this bigger",
+     "replies": [
+      "This home has no part called 'window 5'. Did you mean the window?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 16,
+     "said": "chimney",
+     "replies": [
+      "I do not know the word \"chimney\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 17,
+     "said": "make the chimney bigger",
+     "replies": [
+      "no size is known for the chimney yet, so there is nothing to make bigger; say a size, for example: make the chimney 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 18,
+     "said": "make the chimney bigger",
+     "replies": [
+      "no size is known for the chimney yet, so there is nothing to make bigger; say a size, for example: make the chimney 2 m long"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261002-171613",
+   "log": "logs/app/run-nexa-app-20261002-171613.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261002-180235",
+   "log": "logs/app/run-nexa-app-20261002-180235.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261002-214441",
+   "log": "logs/app/run-nexa-app-20261002-214441.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 86 pieces you can select and change. NEXA chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. Took 8 min 3 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "make the walls bigger",
+     "replies": [
+      "The Walls are now 9.6 m long and 7.2 m wide (NEXA had built them 8 m long and 6 m wide). Their height comes from the floors, so it stays 6 m. To change it, say: make the Ground Floor taller. Built again: 90 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "add four windows in the walls",
+     "replies": [
+      "Added 4 windows in the Walls. There are now 12 windows. Built again: 106 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "put a chimney on the roof",
+     "replies": [
+      "Added a chimney on the Roof. Built again: 107 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "add a kitchen on the ground floor",
+     "replies": [
+      "Added a kitchen on the Ground Floor. Built again: 114 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "make the roop flat",
+     "replies": [
+      "This home has no part called 'roop'. Did you mean the Roof? Say: make the Roof flat."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "make the Roof flat",
+     "replies": [
+      "The Roof is now flat. Built again: 87 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "Increase the height of the ground floor by 0.5 m.",
+     "replies": [
+      "The Ground Floor is now 3.5 m tall (it was 3 m). Built again: 87 pieces you can select and change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "good nexa",
+     "replies": [
+      "Thank you. Tell me what to change next, or click any part."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261014-181743",
+   "log": "logs/app/run-nexa-app-20261014-181743.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 126 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. Took 8 min 34 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "take that back",
+     "replies": [
+      "There is nothing to take back."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "buddy Make the first floor 50 cm taller",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "Make the first floor 50 cm taller",
+     "replies": [
+      "The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "take that back",
+     "replies": [
+      "Taken back: \"Make the first floor 50 cm taller\". The home is as it was."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": "Make the first floor 50 cm taller",
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "put tht back",
+     "replies": [
+      "Put back: \"Make the first floor 50 cm taller\".",
+      "NEXA's reading of \"buddy Make the first floor 50 cm taller\": make the First Floor 50 cm taller. Nothing has changed yet; click it to make the change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": "Make the first floor 50 cm taller"
+    },
+    {
+     "k": 7,
+     "said": "What would change if I make the first floor 50 cm taller?",
+     "replies": [
+      "If you say \"make the first floor 50 cm taller\": This would change the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else. Nothing has changed yet."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 3); the context stays as it was"
+    },
+    {
+     "k": 8,
+     "said": "remove roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "why?",
+     "replies": [
+      "I can say how many of a part there are, where it is, what it is and how big it is. For example: how many doors are there?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 10,
+     "said": "add a kitchen on the ground floor",
+     "replies": [
+      "Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "I'd like the upstairs to sit half a metre higher",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed.",
+      "NEXA's reading of \"I'd like the upstairs to sit half a metre higher\": make the First Floor 0.5 m taller. Nothing has changed yet; click it to make the change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    },
+    {
+     "k": 12,
+     "said": "why you can not remove the roof?",
+     "replies": [
+      "The Roof is a solid part, joining the Walls. Built 8.6 m long, 6.6 m wide and 2.48 m tall (NEXA's guess; no size was said)."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 13,
+     "said": "make it house without roof",
+     "replies": [
+      "I do not know \"roof\" as something to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261015-070830",
+   "log": "logs/app/run-nexa-app-20261015-070830.log",
+   "subject": "two-floors house",
+   "split": "test",
+   "turns": [
+    {
+     "k": 1,
+     "said": "make two floor house",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Not built yet. NEXA has 2 questions for you: What you see is a rough sketch of it.",
+      "The Windows is said to be in the Floors, which is a floor, not a solid part. Is it in the Floors?",
+      "The Doors is said to be in the Floors, which is a floor, not a solid part. Is it in the Floors?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "i said 2 Floors, you make only 1 Floors",
+     "replies": [
+      "I do not know the word \"i\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261017-073052",
+   "log": "logs/app/run-nexa-app-20261017-073052.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 11 parts, 64 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. Took 11 min 16 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "Make the first floor 50 cm taller",
+     "replies": [
+      "The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "take that back",
+     "replies": [
+      "Taken back: \"Make the first floor 50 cm taller\". The home is as it was."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": "Make the first floor 50 cm taller",
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "Make the ground floor 50 cm taller.",
+     "replies": [
+      "The Ground Floor is now 3.5 m tall (it was 3 m). This changed the Ground Floor (1 piece), the First Floor (1 piece), the Walls on the Ground Floor and the First Floor (22 pieces), the staircase (1 piece) and the Roof (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "make the first floor 50 metres taller",
+     "replies": [
+      "The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "What would change if I make the roof flat?",
+     "replies": [
+      "If you say \"make the roof flat\": This would change nothing that is built. Nothing has changed yet."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "add 2 window in first floor in back side of home",
+     "replies": [
+      "Added 2 windows in the Walls. There are now 10 windows. They go on the First Floor, at the back. This changed the Walls on the First Floor (4 pieces) and the Windows on the First Floor (1 piece), and added the Walls on the First Floor (6 pieces) and the Windows on the First Floor (2 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "make it house without roof",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed.",
+      "The local model could not tell what you meant by \"make it house without roof\" either (the model did not say which size to change). Nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "add chiminey in roof",
+     "replies": [
+      "Added a chiminey in the Roof. This added the chiminey on the Ground Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    },
+    {
+     "k": 10,
+     "said": "remove roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "remove 2nd floor ceoling",
+     "replies": [
+      "This home has no part called '2nd floor ceoling'. Its parts are: Foundation, Structural Frame, Roof, Walls, Floors, Ground Floor, First Floor, Windows, Doors, Ceiling, staircase, chiminey."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261018-225637",
+   "log": "logs/app/run-nexa-app-20261018-225637.log",
+   "subject": "home",
+   "split": "train",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 9 parts, 125 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. Took 6 min 22 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "add chiminey in roof",
+     "replies": [
+      "NEXA does not know a chiminey. Did you mean a chimney? Say: add chimney in roof."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "add chimney in roof",
+     "replies": [
+      "Added a chimney in the Roof. This added the chimney (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "remove roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "What would change if I make the roof flat?",
+     "replies": [
+      "If you say \"make the roof flat\": This would change the chimney (1 piece), and rebuild the Roof (64 pieces become 1). Nothing else. Nothing has changed yet."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "make the roof flat",
+     "replies": [
+      "The Roof is now flat. This changed the chimney (1 piece), and rebuilt the Roof (64 pieces become 1). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "Make the first floor 50 cm taller",
+     "replies": [
+      "The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "tack back",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "take back",
+     "replies": [
+      "I do not know the word \"take\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 10,
+     "said": "take that back",
+     "replies": [
+      "Taken back: \"Make the first floor 50 cm taller\". The home is as it was.",
+      "The local model could not tell what you meant by \"tack back\" either (the model could not tell what to change either). Nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": "Make the first floor 50 cm taller",
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "make two floor house",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed.",
+      "The local model could not tell what you meant by \"make two floor house\" either (the model could not tell what to change either). Nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261019-072943",
+   "log": "logs/app/run-nexa-app-20261019-072943.log",
+   "subject": "home",
+   "split": "validation",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. Took 9 min 35 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "Show the home being constructed from foundation to roof.",
+     "replies": [
+      "Playing: the Two-Storey Family Home built in 5 stages over 11 s: Foundation, Ground Floor structure, First Floor structure, Roof, openings and finish. Move the timeline to look at any moment."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "Make the first floor 50 cm taller.",
+     "replies": [
+      "The First Floor is now 3.5 m tall (it was 3 m). This changed the First Floor (1 piece), the Walls on the First Floor (16 pieces) and the Roof (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "remove the roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "why?",
+     "replies": [
+      "Because: NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "i wanted intentionaly remove this and manage everything",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261019-124945",
+   "log": "logs/app/run-nexa-app-20261019-124945.log",
+   "subject": "home",
+   "split": "validation",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. 1 thing is not done yet; \"Show the parts\" lists it. Took 9 min 9 s. Click any part, or tell me what to change.",
+      "The rest of the answer arrived: 0 of 10 parts given a material. Nothing that is built changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "add chimini",
+     "replies": [
+      "You asked to add chimini, but not where. Where should it go? For example: add a chimini on the Roof."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "yes",
+     "replies": [
+      "I do not know the word \"yes\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "add a chimni on the roof",
+     "replies": [
+      "NEXA does not know a chimni. Did you mean a chimney? Say: add a chimney on the roof."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "add a chimney on the roof",
+     "replies": [
+      "Added a chimney on the Roof. This added the chimney (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "remove the roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "why",
+     "replies": [
+      "Because: NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "add window 2",
+     "replies": [
+      "Added a window 2 in the Walls - the only place it can go. This changed the Walls on the Ground Floor (6 pieces), the door on the Ground Floor (1 piece) and the window on the Ground Floor (1 piece), and added the Walls on the Ground Floor (3 pieces) and the window 2 on the Ground Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    }
+   ]
+  },
+  {
+   "session": "20261019-153506",
+   "log": "logs/app/run-nexa-app-20261019-153506.log",
+   "subject": "home",
+   "split": "validation",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. 1 thing is not done yet; \"Show the parts\" lists it. Took 0 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "add windows 2",
+     "replies": [
+      "Added 2 windows in the Walls. There are now 10 windows. This changed the Walls on the Ground Floor (10 pieces), the door on the Ground Floor (1 piece) and the window on the Ground Floor (2 pieces), and added the Walls on the Ground Floor (6 pieces) and the window on the Ground Floor (2 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    },
+    {
+     "k": 3,
+     "said": "delete that two windows",
+     "replies": [
+      "NEXA cannot take a part away yet. The window stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "add 2 window at 1st floors",
+     "replies": [
+      "Added 2 windows at the Floors. This added the window at the Floors on the Ground Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    },
+    {
+     "k": 5,
+     "said": "add 2 window at 2nd floor",
+     "replies": [
+      "Added 2 windows at the Floors. This added the window at the Floors on the Ground Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null,
+     "replay_note": "today's reader did not apply it (exit 2); the context stays as it was"
+    }
+   ]
+  },
+  {
+   "session": "20261019-185019",
+   "log": "logs/app/run-nexa-app-20261019-185019.log",
+   "subject": "home",
+   "split": "test",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am starting the local model to work out what it is made of. On this machine that takes a few minutes; the outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. 1 thing is not done yet; \"Show the parts\" lists it. Took 0 s. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "add door in back",
+     "replies": [
+      "You asked to add door, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor: Ground Floor and First Floor? For example: add a door on the ground floor at the back."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "add a door on the first floor at the front",
+     "replies": [
+      "Added a door in the Walls. There are now 2 doors. It goes on the First Floor, at the front. This changed the Walls on the First Floor (3 pieces) and the window on the First Floor (1 piece), rebuilt the Walls on the First Floor (1 piece become 3), and added the door on the First Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "good nexa i love you",
+     "replies": [
+      "Thank you. Tell me what to change next, or click any part."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "remove 1 window in front of house ground floor",
+     "replies": [
+      "NEXA cannot take a part away yet. The 1 window in front of house ground floor stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "remove rood",
+     "replies": [
+      "This home has no part called 'rood'. Did you mean the Roof?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "remove roof",
+     "replies": [
+      "NEXA cannot take a part away yet. The Roof stays; you can change its size or shape instead."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "no i wanted do it, remove the roof i want to see how it look , after then i will take back",
+     "replies": [
+      "I do not know the word \"no\" as something to do."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "make roof flat",
+     "replies": [
+      "The Roof is now flat. This rebuilt the Roof (66 pieces become 1). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 10,
+     "said": "take back",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "take back means what ever previous recent pompt i have given you need to undo",
+     "replies": [
+      "I do not know the word \"take\" as something to do.",
+      "The local model could not tell what you meant by \"take back\" either (the model could not tell what to change either). Nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261019-214636",
+   "log": "logs/app/run-nexa-app-20261019-214636.log",
+   "subject": "home",
+   "split": "test",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one takes a few minutes here. The outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. 1 thing is not done yet; \"Show the parts\" lists it. Took 0 s: the local model had answered this before, and its answers were kept on this machine. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "add bathroom",
+     "replies": [
+      "You asked to add a bathroom. Which floor should it be on: the Ground Floor or the First Floor?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "ground flor",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "ground floor",
+     "replies": [
+      "The Ground Floor is a floor, on the Floors. 2.5 m tall (the model's estimate). You can say, for example: make the Ground Floor taller."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "add a bathroom at ground floor",
+     "replies": [
+      "Added a bathroom at the Ground Floor. This added the bathroom on the Ground Floor (6 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "make roof flat",
+     "replies": [
+      "The Roof is now flat. This rebuilt the Roof (66 pieces become 1). Nothing else.",
+      "NEXA's reading of \"ground flor\": take that back, your last change. Nothing has changed yet; click it to make the change."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "take that back",
+     "replies": [
+      "Taken back: \"make roof flat\". The home is as it was."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": "make roof flat",
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "redo",
+     "replies": [
+      "Put back: \"make roof flat\"."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": "make roof flat"
+    },
+    {
+     "k": 9,
+     "said": "increase roof height by 30meter",
+     "replies": [
+      "The Roof's height comes from its being flat, so NEXA cannot change it on the Roof itself."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261020-071521",
+   "log": "logs/app/run-nexa-app-20261020-071521.log",
+   "subject": "two-floors house",
+   "split": "test",
+   "turns": [
+    {
+     "k": 1,
+     "said": "create two floors house",
+     "replies": [
+      "I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one takes a few minutes here. The outline comes first.",
+      "Not built yet. NEXA has 2 questions for you: What you see is a rough sketch of it.",
+      "The answer does not say what the Windows is in. Is it in the Walls?",
+      "The answer does not say what the Doors is in. Is it in the Walls?"
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "i said two floors but you make 1 floor onyl why?",
+     "replies": [
+      "No: there is 1 floors, on the Structural Frame."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    }
+   ]
+  },
+  {
+   "session": "20261021-222851",
+   "log": "logs/app/run-nexa-app-20261021-222851.log",
+   "subject": "home",
+   "split": "test",
+   "turns": [
+    {
+     "k": 1,
+     "said": "Create a small two-storey family home with a ground floor and a first floor.",
+     "replies": [
+      "I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one takes a few minutes here. The outline comes first.",
+      "Your Two-Storey Family Home is built as a rough first version. Sizes are guesses; nothing was measured or checked by an engineer. 10 parts, 128 pieces you can select and change. NEXA added a staircase, which nobody named, and chose 8 windows, one on each side of each floor. Say otherwise and NEXA changes it. 1 thing is not done yet; \"Show the parts\" lists it. Took 0 s: the local model had answered this before, and its answers were kept on this machine. Click any part, or tell me what to change."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 2,
+     "said": "make roof flat",
+     "replies": [
+      "The Roof is now flat. This rebuilt the Roof (66 pieces become 1). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 3,
+     "said": "add chimini",
+     "replies": [
+      "You asked to add a chimini, but not where. Where should it go? For example: add a chimini on the Roof."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 4,
+     "said": "add a chimini on the Roof",
+     "replies": [
+      "Added a chimini on the Roof. This added the chimini (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 5,
+     "said": "add one more chimini on the roof",
+     "replies": [
+      "Added a chimini on the Roof. There are now 2 chiminis. Nothing that is built changed."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 6,
+     "said": "you are saying wrong i said one more means total 2 chiminis but in the 4d model only 1 showing",
+     "replies": [
+      "NEXA could not find something it can do in \"total 2 chiminis but in the 4d model only 1 showing\", so \"you are saying wrong i said one more\" is not kept. Say it as an instruction, for example: you are saying wrong i said one more means take that back."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 7,
+     "said": "add door",
+     "replies": [
+      "You asked to add a door, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor, and which side? For example: add a door on the ground floor at the back."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 8,
+     "said": "add door on the first floor at the front",
+     "replies": [
+      "Added a door in the Walls. There are now 2 doors. It goes on the First Floor, at the front. This changed the Walls on the First Floor (3 pieces) and the window on the First Floor (1 piece), rebuilt the Walls on the First Floor (1 piece become 3), and added the door on the First Floor (1 piece). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 9,
+     "said": "add two window",
+     "replies": [
+      "You asked to add two window, but not where. This home has Ground Floor and First Floor, each with a front, a back, a left and a right side. Which floor, and which side? For example: add 2 windows on the ground floor at the back."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 10,
+     "said": "add 2 windows on the first floor at the front",
+     "replies": [
+      "Added 2 windows in the Walls. There are now 10 windows. They go on the First Floor, at the front. This changed the Walls on the First Floor (6 pieces), the door on the First Floor (1 piece) and the window on the First Floor (1 piece), and added the Walls on the First Floor (6 pieces) and the window on the First Floor (2 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 11,
+     "said": "add 4 window on the first floor at the front",
+     "replies": [
+      "Added 4 windows in the Walls. There are now 14 windows. They go on the First Floor, at the front. This changed the Walls on the Ground Floor and the First Floor (26 pieces), the door on the Ground Floor and the First Floor (2 pieces) and the window on the Ground Floor and the First Floor (6 pieces), and added the Walls on the Ground Floor and the First Floor (12 pieces) and the window on the Ground Floor and the First Floor (4 pieces). Nothing else."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 12,
+     "said": "add 50 windows on the first floor at the front",
+     "replies": [
+      "Added 50 windows in the Walls. There are now 64 windows. They go on the First Floor, at the front. Still not built; 2 questions are still open.",
+      "NEXA could not build it: construction refused: openings_non_overlapping: overlapping: window#22 and window#24 on walls_2/east_1, window#24 and window#8 on walls_2/east_1, window#23 and window#6 on walls_2/north_1.",
+      "NEXA cannot build this part of it yet: the thing needs fitted precision to work."
+     ],
+     "applied": true,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 13,
+     "said": "good i am checking that how you respond",
+     "replies": [
+      "NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": null,
+     "put_back": null
+    },
+    {
+     "k": 14,
+     "said": "take back",
+     "replies": [
+      "Taken back: \"add 4 window on the first floor at the front\". The home is as it was."
+     ],
+     "applied": false,
+     "read_as": null,
+     "took_back": "add 4 window on the first floor at the front",
+     "put_back": null
+    }
+   ]
+  }
+ ]
+}

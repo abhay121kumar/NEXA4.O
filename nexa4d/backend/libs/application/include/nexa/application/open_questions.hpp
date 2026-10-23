@@ -301,7 +301,11 @@ inline std::vector<OpenQuestion> openQuestions(const nexa::knowledge::ValidatedP
     }
     add(q);
   }
-  for (const auto& id : outcome.unsupported_requirements) {
+  // a requirement nothing provides is a reason only when the selection is not Supported - as the admission judges it; a
+  // soft one a supported provider left out ("the thing needs fitted precision to work") refused nothing, and asking it
+  // beside a build refused for something else misled the person (owner's run of 2026-10-21)
+  const bool selectionSupported = outcome.construction.kind == nexa::planning::ProviderSelection::Kind::Supported && outcome.behaviour.kind == nexa::planning::ProviderSelection::Kind::Supported;
+  if (!selectionSupported) for (const auto& id : outcome.unsupported_requirements) {
     const std::string why = WorldPlanningService::reasonOrEmpty(outcome.system, id);
     if (why.empty()) continue;
     OpenQuestion q; q.id = "build:" + id; q.kind = "refused_statement"; q.settles = why;

@@ -1,0 +1,2 @@
+TURN 0 applied | hash 6199616086772632638 | 126 pieces | Built 126 pieces.
+TURN 1 not applied | hash 6199616086772632638 | 126 pieces | NEXA found nothing to change in "yes": it asks for nothing to be changed and names no part of this Two-Storey Family Home, so nothing has changed. You can add a part, say where a part is, what it is, or how big it is. For example: make the Foundation 2 m long.

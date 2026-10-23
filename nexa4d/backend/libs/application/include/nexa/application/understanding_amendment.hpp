@@ -70,6 +70,11 @@ struct Amendment {
   // The question NEXA asks before it adds a part it cannot place (which floor, which side): the sentence as said, what
   // is missing, the choices and an example. Open only when `problem` is that question (ASK-NOT-GUESS plan, 2026-10-19).
   PendingAsk ask;
+  // What NEXA assumed instead of asking (owner's process of 2026-10-22: never ask first - assume by a reason that is
+  // said, build, and let the next words change it): the sentence as said, what NEXA chose that it did not say (the keys
+  // of `missing`), the choices. Open only when the change was made with an assumption; the composition root keeps it,
+  // and the person's next words that name only a floor, a side or a number re-do that change with them.
+  PendingAsk assumed;
   // The add as numbers and the decision taken on it (ask or act, by the learned parameters or by the rule), so the
   // composition root can record the example with what followed (ASK-NOT-GUESS plan, section 4b).
   AddReading reading; bool has_reading = false;
@@ -101,6 +106,10 @@ struct BuiltSize {
   // N8 step 2: the range the builder builds a measure in, as the plan declares it; a size outside it is refused in words
   // rather than replaced or cut down without a word when the thing is built again
   std::map<std::string, std::pair<double, double>> range;
+  // 2026-10-22: which measure of the understanding the provider read a built measure from, when it may read one extent
+  // under another name (a foundation's thickness said as its height); a rule NEXA holds what stands against is written
+  // to that measure (sourced_sizes.hpp). Absent: the measure itself.
+  std::map<std::string, std::string> read_from;
   int copies = 0;                     // how many of it were built: a counted part's copies are that part too
   bool has(const std::string& measure) const { auto it = m.find(measure); return it != m.end() && it->second > 0.0; }
 };
@@ -121,7 +130,9 @@ inline BuiltSizes builtSizesOf(const nexa::planning::CreationPlan& plan) {
     if (!c.is_object()) continue;
     if (c.contains("built_size") && c.at("built_size").is_object()) {
       const auto& s = c.at("built_size");
-      for (const char* k : {"length", "width", "height"}) if (s.contains(k) && s.at(k).is_number()) b.m[k] = s.at(k).get<double>();
+      for (const char* k : {"length", "width", "height", "thickness"}) if (s.contains(k) && s.at(k).is_number()) b.m[k] = s.at(k).get<double>();
+      if (s.contains("read_from") && s.at("read_from").is_object())
+        for (auto it = s.at("read_from").begin(); it != s.at("read_from").end(); ++it) if (it.value().is_string()) b.read_from[it.key()] = it.value().get<std::string>();
       if (s.contains("set_by") && s.at("set_by").is_object())
         for (auto it = s.at("set_by").begin(); it != s.at("set_by").end(); ++it)
           if (it.value().is_object()) b.set_by[it.key()] = {it.value().value("by", std::string{}), it.value().value("part", std::string{})};
@@ -456,6 +467,15 @@ inline std::string plural(std::string w) {
   if (w.back() == 'x' || (w.size() >= 2 && (w.compare(w.size() - 2, 2, "ch") == 0 || w.compare(w.size() - 2, 2, "sh") == 0))) return w + "es";
   return w + "s";
 }
+/** "windows" -> "window", "balconies" -> "balcony", "boxes" -> "box"; a word already in one is kept ("glass"). */
+inline std::string singular(std::string w) {
+  for (auto& c : w) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+  auto endsWith = [&](const char* tail) { const std::string t = tail; return w.size() > t.size() && w.compare(w.size() - t.size(), t.size(), t) == 0; };
+  if (endsWith("ies")) return w.substr(0, w.size() - 3) + "y";
+  if (endsWith("sses") || endsWith("xes") || endsWith("ches") || endsWith("shes")) return w.substr(0, w.size() - 2);
+  if (endsWith("s") && !endsWith("ss")) return w.substr(0, w.size() - 1);
+  return w;
+}
 /** "1 door", "5 windows". */
 inline std::string howMany(int n, const std::string& name) {
   std::string one = name; for (auto& c : one) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
@@ -643,6 +663,43 @@ inline std::string exampleOfAdding(const nexa::knowledge::PhysicalGraph& g) {
     if (p.role == nexa::knowledge::PartRole::Opening && !p.parent.empty() && g.part(p.parent)) return ", for example: add " + withArticle(p.name) + " in the " + nameOf(g, p.parent);
   return {};
 }
+/** Where each standing copy of `partId` is, by the builder's own rule (planning/opening_copies.hpp): the storey's id and
+ *  the person's word for the side. Every opening part is laid out, because the windows share one turn of the sides. */
+struct CopyWhere { std::string level, side; };
+inline std::vector<CopyWhere> copiesOf(const nexa::knowledge::PhysicalGraph& g, const std::string& partId) {
+  using namespace nexa::knowledge;
+  const auto levels = levelsFromTheGround(g);
+  std::vector<nexa::planning::OpeningCopies> all;
+  for (const auto& q : g.parts) {
+    if (q.role != PartRole::Opening) continue;
+    nexa::planning::OpeningCopies oc; oc.part_id = q.id; oc.kind = nexa::planning::openingKindOfName(q.name + " " + q.id);
+    const bool byConvention = !q.count_stated && q.count <= 1;
+    oc.copies = std::clamp(byConvention ? nexa::planning::conventionalCount(oc.kind, levels.size()) : q.count, 1, 24);
+    for (const auto& pl : q.placed) oc.placed.push_back({pl.count, pl.level, pl.side});
+    for (const auto& pl : q.taken) oc.taken.push_back({pl.count, pl.level, pl.side});
+    all.push_back(oc);
+  }
+  std::vector<CopyWhere> out;
+  for (const auto& at : nexa::planning::placeOpeningCopies(all, levels))
+    if (at.part_id == partId) out.push_back({at.level >= 0 && at.level < static_cast<int>(levels.size()) ? levels[static_cast<std::size_t>(at.level)] : std::string(), nexa::planning::wordOfSide(at.side)});
+  return out;
+}
+/** "on the Ground Floor at the front". */
+inline std::string whereCopy(const nexa::knowledge::PhysicalGraph& g, const CopyWhere& c) {
+  return (c.level.empty() ? std::string() : "on the " + nameOf(g, c.level) + " ") + sidePhrase(c.side);
+}
+/** "Ground Floor: front, back; First Floor: left" - where the copies are, floor by floor. */
+inline std::string whereCopies(const nexa::knowledge::PhysicalGraph& g, const std::vector<CopyWhere>& copies) {
+  std::string out;
+  for (const auto& level : levelsFromTheGround(g)) {
+    std::vector<std::string> sides;
+    for (const auto& c : copies) if (c.level == level) sides.push_back(c.side);
+    if (sides.empty()) continue;
+    std::string list; for (std::size_t k = 0; k < sides.size(); ++k) list += (k == 0 ? "" : ", ") + sides[k];
+    out += (out.empty() ? "" : "; ") + nameOf(g, level) + ": " + list;
+  }
+  return out;
+}
 }  // namespace amendment_detail
 
 /**
@@ -724,10 +781,18 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
               + " with the " + levelWord(true) + " you want.";
     return a;
   }
+  std::string countNote;   // how many NEXA took when nobody said, said with the change
   if (count == 0 && !definite && (vague || (head.size() > 3 && head.back() == 's' && plural(head) == head))) {
-    a.problem = asked + ", but not how many. How many " + plural(head) + (adding ? " should NEXA add" : " are there") + "? For example: " + (adding ? "add two " : "there are two ") + plural(head)
-              + (prep.empty() ? std::string() : " " + joinWords(w, at, w.size())) + ".";
-    return a;
+    if (!adding) {   // a statement with no number tells NEXA nothing to build: it is asked back, as before
+      a.problem = asked + ", but not how many. How many " + plural(head) + " are there? For example: there are two " + plural(head)
+                + (prep.empty() ? std::string() : " " + joinWords(w, at, w.size())) + ".";
+      return a;
+    }
+    // never asked first (owner's process of 2026-10-22): two, the fewest that more than one can be; said, and the
+    // person's next words ("three") make it what they want. Until then this asked "How many ... should NEXA add?"
+    count = 2; countSaid = "two";
+    countNote = "Nobody said how many, so NEXA added two, the fewest that more than one can be.";
+    a.assumed.missing.push_back("count");
   }
 
   // where it goes: the parts after the place word, which must be parts of the understanding
@@ -819,15 +884,45 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     // "add a door" when NEXA itself assumed the one door: the person is claiming that door, not placing a new one -
     // nothing to ask (N7, approved 2026-10-02: asking for a door makes NEXA's door yours)
     const bool claimsNexasOwn = ex && amendment_detail::suppliedByNexa(*ex) && ex->count <= 1 && count <= 1;
-    // ask or act: the learned parameters decide when they are loaded, the rule when they are not (section 4b)
-    a.decision = claimsNexasOwn ? AskDecision{Decision::Act, 0.0, false, "the one part NEXA assumed, claimed as the person's own"} : AskDecider::instance().decide(a.reading);
+    // ask or act: the owner's process of 2026-10-22 decides - NEXA never asks first; it assumes what was not said, by a
+    // reason it says, builds, and the person's next words can change it. What the learned decider (section 4b) or the
+    // rule would have decided is still logged, for the record.
+    const AskDecision learned = claimsNexasOwn ? AskDecision{Decision::Act, 0.0, false, "the one part NEXA assumed, claimed as the person's own"} : AskDecider::instance().decide(a.reading);
+    a.decision = AskDecision{Decision::Act, learned.ask_score, learned.from_model, "never asked first (owner's process of 2026-10-22); the decider alone would " + std::string(learned.decision == Decision::Ask ? "have asked" : "have acted") + " - " + learned.why};
     NEXA_LOG_INFO(std::string("Decide : ") + name(a.decision.decision) + " for \"" + sentence + "\" - " + a.decision.why);
     if (a.decision.decision == Decision::Act && !spreadBySides && (floorMissing || sideMissing)) {
-      // the judgement is to act: what is unsaid is filled with the convention and SAID, never silently
+      // Where, when nobody said: the floor and side that have the fewest of this part now (where its copies stand, by the
+      // builder's own rule, copiesOf), and among equals the lowest floor, then front, right, back, left - the order the
+      // builder fills them. Said with its reason, never silently; until 2026-10-22 it was always the lowest floor's
+      // front, and before that the question was asked first.
       const auto ordered = levelsFromTheGround(g);
-      if (floorMissing && !ordered.empty()) saidLevel = ordered.front();
-      if (sideMissing) saidSide = "front";
-      storeyNote += (storeyNote.empty() ? "" : " ") + std::string("NEXA chose ") + (floorMissing ? "the " + nameOf(g, saidLevel) : std::string()) + (floorMissing && sideMissing ? " and " : "") + (sideMissing ? "the front" : "") + "; say otherwise.";
+      const std::vector<std::string> floors = !saidLevel.empty() || ordered.empty() ? std::vector<std::string>{saidLevel} : ordered;
+      const std::vector<std::string> sides = !saidSide.empty() ? std::vector<std::string>{saidSide} : std::vector<std::string>{"front", "right", "back", "left"};
+      const std::vector<CopyWhere> standing = ex ? copiesOf(g, ex->id) : std::vector<CopyWhere>{};
+      int fewest = -1, most = 0; std::string atFloor, atSide;
+      for (const auto& f : floors)
+        for (const auto& s : sides) {
+          int n = 0; for (const auto& c : standing) if ((f.empty() || c.level == f) && c.side == s) ++n;
+          most = std::max(most, n);
+          if (fewest < 0 || n < fewest) { fewest = n; atFloor = f; atSide = s; }
+        }
+      // the one part NEXA had put there itself, claimed as the person's: it stays where it stands
+      const bool claimedWhereItStands = claimsNexasOwn && !standing.empty();
+      if (claimedWhereItStands) { atFloor = standing.front().level; atSide = standing.front().side; }
+      if (floorMissing) saidLevel = atFloor;
+      if (sideMissing) saidSide = atSide;
+      const std::string many = plural(voc::headWord(ex ? ex->name : thing)), them = count > 1 ? "them" : "it";
+      const std::string startedFrom = (floorMissing ? "the lowest " + levelWord(false) : std::string()) + (floorMissing && sideMissing ? " and " : "") + (sideMissing ? "the front" : "");
+      const std::string why = claimedWhereItStands ? "it stays where NEXA had put it"
+                            : most == 0 ? "there are no " + many + " there yet, so NEXA started from " + startedFrom
+                            : fewest < most ? "that side has the fewest " + many + " (" + std::to_string(fewest) + ")"
+                                            : "every side " + (floorMissing ? "of every " + levelWord(false) + " " : std::string()) + "has as many " + many + ", so NEXA started from " + startedFrom;
+      storeyNote += (storeyNote.empty() ? "" : " ") + std::string("NEXA chose where: ") + why + ". Say another " + levelWord(false) + " or side to move " + them + ".";
+      a.assumed.sentence = sentence;
+      if (floorMissing) a.assumed.missing.push_back("level");
+      if (sideMissing) a.assumed.missing.push_back("side");
+      for (const auto& id : ordered) a.assumed.floors.push_back(nameOf(g, id));
+      a.assumed.sides = {"front", "back", "left", "right"};
     }
     if (a.decision.decision == Decision::Ask && !spreadBySides && (floorMissing || sideMissing)) {
       const auto ordered = levelsFromTheGround(g);
@@ -921,16 +1016,29 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     } else if (role == PartRole::Space || role == PartRole::Equipment) {
       if (levels.size() == 1) { hostIds = levels; prepUsed = "on"; placements = {*placementOf(role, PartRole::Level, "on")}; inferred = " - the only " + levelWord(false); }
       else if (levels.size() > 1) {
-        // the question is held like an opening's, so the next words answer it (owner's run 2026-10-19 21:47: "add
-        // bathroom", then "ground flor" went to the local model and "ground floor" was described, not taken as the answer)
+        // never asked first (owner's process of 2026-10-22): the floor that holds the fewest parts of this kind now, and
+        // among equals the lowest - said with its reason, and held open like a question, so the next words ("ground
+        // floor") move it. Until then this asked "Which floor should it be on" (owner's run 2026-10-19 21:47).
         const auto ordered = levelsFromTheGround(g);
-        std::string lowerFloor; for (unsigned char ch : nameOf(g, ordered.front())) lowerFloor += static_cast<char>(std::tolower(ch));
-        const std::string example = "add " + (count > 1 ? howMany(count, thing) : articled(thing)) + " on the " + lowerFloor;
-        a.problem = asked + ". Which " + levelWord(false) + " should it be on: " + namesJoined(g, levels) + "? For example: " + example + ".";
-        a.suggestion = example;
-        a.ask.sentence = sentence; a.ask.missing = {"level"}; a.ask.example = example;
-        for (const auto& id : ordered) a.ask.floors.push_back(nameOf(g, id));
-        return a;
+        std::string chosen; int fewest = -1, most = 0;
+        for (const auto& id : ordered) {
+          int n = 0;
+          for (const auto& p : g.parts) {
+            if (p.role != role) continue;
+            bool on = p.parent == id;
+            for (const auto& r : g.relationships) if ((r.from == p.id && r.to == id) || (r.to == p.id && r.from == id)) on = true;
+            if (on) ++n;
+          }
+          most = std::max(most, n);
+          if (fewest < 0 || n < fewest) { fewest = n; chosen = id; }
+        }
+        hostIds = {chosen}; prepUsed = "on"; placements = {*placementOf(role, PartRole::Level, "on")};
+        const std::string kind = role == PartRole::Space ? voc::plainRoleNoun("space", true) : "parts like it";
+        inferred = " - NEXA chose the " + nameOf(g, chosen) + ": " + (fewest < most ? "it has the fewest " + kind + " (" + std::to_string(fewest) + ")"
+                                                                                  : "every " + levelWord(false) + " has as many " + kind + ", so NEXA took the lowest")
+                 + ". Say another " + levelWord(false) + " to move it";
+        a.assumed.missing = {"level"};
+        for (const auto& id : ordered) a.assumed.floors.push_back(nameOf(g, id));
       }
       else { a.problem = asked + ", but not where. Where should it go?"; return a; }
     } else if (role == PartRole::Circulation) {
@@ -938,10 +1046,19 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
       if (levels.size() > 2) { a.problem = asked + ". Which two " + levelWord(true) + " should it join: " + namesJoined(g, levels, " and ") + "?"; return a; }
       // exactly two floors: NEXA joins them itself once the part exists (derivations, rule 3)
     } else {
-      std::string example; for (const auto& p : g.parts) if (voc::namesTheTopCovering(p.name)) { example = p.name; break; }
-      a.problem = asked + ", but not where. Where should " + std::string(count > 1 ? "they" : "it") + " go?" + (example.empty() ? std::string() : " For example: add " + articled(thing) + " on the " + example + ".");
-      if (!example.empty()) a.suggestion = "add " + articled(thing) + " on the " + example;   // offered as the one-click sentence; "yes" takes it (2026-10-19)
-      return a;
+      std::string example; for (const auto& p : g.parts) if (voc::namesTheTopCovering(p.name)) { example = p.id; break; }
+      const auto onTop = example.empty() ? std::nullopt : placementOf(role, g.part(example)->role, "on");
+      if (!onTop) {   // nothing to stand it on: where is the one thing NEXA cannot assume
+        a.problem = asked + ", but not where. Where should " + std::string(count > 1 ? "they" : "it") + " go?";
+        return a;
+      }
+      // never asked first (owner's process of 2026-10-22): NEXA knows nothing yet of where this part goes, so it puts it
+      // on the top of the thing - the one place every part can stand on - says that plainly, and holds the place open:
+      // the next words ("on the walls") put it there instead. Until then this asked "Where should it go?"
+      hostIds = {example}; prepUsed = "on"; placements = {*onTop};
+      inferred = " - NEXA does not know yet where " + std::string(count > 1 ? "they go" : articled(thing) + " goes") + ", so it put " + std::string(count > 1 ? "them" : "it")
+               + " on the top of the " + thingWord(g) + ". Say where " + std::string(count > 1 ? "they" : "it") + " should go instead";
+      a.assumed.missing = {"place"};
     }
   }
 
@@ -1008,6 +1125,12 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   }
   for (const auto& n : notes) a.explanation.push_back(n);
   if (!placeNote.empty()) a.explanation.push_back(placeNote);
+  if (!countNote.empty()) a.explanation.push_back(countNote + " Say how many to change it.");
+  // what NEXA assumed instead of asking stays open for the person's next words (owner's process of 2026-10-22)
+  if (!a.assumed.missing.empty()) {
+    a.assumed.sentence = sentence;
+    if (a.assumed.floors.empty()) for (const auto& id : levelsFromTheGround(g)) a.assumed.floors.push_back(nameOf(g, id));
+  } else a.assumed = {};
   a.applied = true; a.part_id = partId; a.measure = "count"; a.provenance = "user_stated";
   return a;
 }
@@ -1179,43 +1302,6 @@ inline void noSuchPart(const nexa::knowledge::PhysicalGraph& g, const std::strin
 }
 
 namespace amendment_detail {
-/** Where each standing copy of `partId` is, by the builder's own rule (planning/opening_copies.hpp): the storey's id and
- *  the person's word for the side. Every opening part is laid out, because the windows share one turn of the sides. */
-struct CopyWhere { std::string level, side; };
-inline std::vector<CopyWhere> copiesOf(const nexa::knowledge::PhysicalGraph& g, const std::string& partId) {
-  using namespace nexa::knowledge;
-  const auto levels = levelsFromTheGround(g);
-  std::vector<nexa::planning::OpeningCopies> all;
-  for (const auto& q : g.parts) {
-    if (q.role != PartRole::Opening) continue;
-    nexa::planning::OpeningCopies oc; oc.part_id = q.id; oc.kind = nexa::planning::openingKindOfName(q.name + " " + q.id);
-    const bool byConvention = !q.count_stated && q.count <= 1;
-    oc.copies = std::clamp(byConvention ? nexa::planning::conventionalCount(oc.kind, levels.size()) : q.count, 1, 24);
-    for (const auto& pl : q.placed) oc.placed.push_back({pl.count, pl.level, pl.side});
-    for (const auto& pl : q.taken) oc.taken.push_back({pl.count, pl.level, pl.side});
-    all.push_back(oc);
-  }
-  std::vector<CopyWhere> out;
-  for (const auto& at : nexa::planning::placeOpeningCopies(all, levels))
-    if (at.part_id == partId) out.push_back({at.level >= 0 && at.level < static_cast<int>(levels.size()) ? levels[static_cast<std::size_t>(at.level)] : std::string(), nexa::planning::wordOfSide(at.side)});
-  return out;
-}
-/** "on the Ground Floor at the front". */
-inline std::string whereCopy(const nexa::knowledge::PhysicalGraph& g, const CopyWhere& c) {
-  return (c.level.empty() ? std::string() : "on the " + nameOf(g, c.level) + " ") + sidePhrase(c.side);
-}
-/** "Ground Floor: front, back; First Floor: left" - where the copies are, floor by floor. */
-inline std::string whereCopies(const nexa::knowledge::PhysicalGraph& g, const std::vector<CopyWhere>& copies) {
-  std::string out;
-  for (const auto& level : levelsFromTheGround(g)) {
-    std::vector<std::string> sides;
-    for (const auto& c : copies) if (c.level == level) sides.push_back(c.side);
-    if (sides.empty()) continue;
-    std::string list; for (std::size_t k = 0; k < sides.size(); ++k) list += (k == 0 ? "" : ", ") + sides[k];
-    out += (out.empty() ? "" : "; ") + nameOf(g, level) + ": " + list;
-  }
-  return out;
-}
 /** The parts that go with `ids` when they are taken away: what is part of them (by parent), and what is in them or
  *  fixed to them (opens through, attached to, contained) - never a storey. In the graph's order. */
 inline std::vector<std::string> goesWith(const nexa::knowledge::PhysicalGraph& g, const std::set<std::string>& ids) {
@@ -1360,22 +1446,32 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
       std::set<std::string> levelsHit, sidesHit;
       for (const auto& c : match) { levelsHit.insert(c.level); sidesHit.insert(c.side); }
       const bool floorOpen = saidLevel.empty() && levelsHit.size() > 1, sideOpen = saidSide.empty() && sidesHit.size() > 1;
+      std::string chosenNote;
       if (n < static_cast<int>(match.size()) && (floorOpen || sideOpen)) {
-        // which one: asked, never chosen (ASK-NOT-GUESS) - one question, with where they are and an example that applies
-        const CopyWhere& ex = match.front();
-        std::string lowerFloor; for (unsigned char ch : nameOf(g, ex.level)) lowerFloor += static_cast<char>(std::tolower(ch));
-        const std::string example = "remove " + (n > 1 ? howMany(n, part.name) : withArticle(one)) + " on the " + lowerFloor + " " + sidePhrase(ex.side);
-        const std::string question = floorOpen && sideOpen ? "Which " + levelWord(false) + ", and which side?" : floorOpen ? "Which " + levelWord(false) + "?" : "Which side?";
-        a.problem = "You asked to take away " + (n > 1 ? howMany(n, part.name) : withArticle(one)) + saidWhere + ", but not which. The " + many + " are on: "
-                  + whereCopies(g, match) + ". " + question + " For example: " + example + ".";
-        a.suggestion = example;
-        a.ask.sentence = sentence;
-        if (floorOpen) a.ask.missing.push_back("level");
-        if (sideOpen) a.ask.missing.push_back("side");
-        for (const auto& id : levelsFromTheGround(g)) a.ask.floors.push_back(nameOf(g, id));
-        a.ask.sides = {"front", "back", "left", "right"};
-        a.ask.example = example;
-        return a;
+        // which one, when nobody said: never asked first (owner's process of 2026-10-22). The copies taken are those
+        // where there are the most of them, so what is left stays even, and among equals the last the builder placed
+        // (the highest floor, then left, back, right, front) - said with its reason; the next words that name a floor or
+        // a side take those instead. Until then this asked "Which floor, and which side?".
+        const auto ordered = levelsFromTheGround(g);
+        auto levelRank = [&](const std::string& id) { for (std::size_t k = 0; k < ordered.size(); ++k) if (ordered[k] == id) return static_cast<int>(k); return -1; };
+        auto sideRank = [](const std::string& s) { return s == "left" ? 3 : s == "back" ? 2 : s == "right" ? 1 : 0; };   // filled front, right, back, left
+        // how many stand at each place, counted before the sort (the comparator must not read the list it is sorting)
+        std::map<std::pair<std::string, std::string>, int> standingAt;
+        for (const auto& c : match) ++standingAt[{c.level, c.side}];
+        auto here = [&](const CopyWhere& c) { const auto it = standingAt.find({c.level, c.side}); return it == standingAt.end() ? 0 : it->second; };
+        std::stable_sort(match.begin(), match.end(), [&](const CopyWhere& x, const CopyWhere& y) {
+          if (here(x) != here(y)) return here(x) > here(y);
+          if (levelRank(x.level) != levelRank(y.level)) return levelRank(x.level) > levelRank(y.level);
+          return sideRank(x.side) > sideRank(y.side);
+        });
+        int most = 0, least = 1 << 30; for (const auto& [place, k] : standingAt) { most = std::max(most, k); least = std::min(least, k); }
+        chosenNote = std::string("NEXA chose which: ") + (most > least ? "where there are the most of them (" + std::to_string(most) + ")" : "every place has as many, so NEXA took the last one placed")
+                   + ". Say a " + levelWord(false) + " or side to take away another instead.";
+        if (floorOpen) a.assumed.missing.push_back("level");
+        if (sideOpen) a.assumed.missing.push_back("side");
+        for (const auto& id : ordered) a.assumed.floors.push_back(nameOf(g, id));
+        a.assumed.sides = {"front", "back", "left", "right"};
+        a.assumed.sentence = sentence;
       }
       if (n < static_cast<int>(copies.size())) {
         // the copies taken, by floor and side; the part keeps the rest, as said
@@ -1391,6 +1487,7 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
         for (std::size_t k = 0; k < groups.size(); ++k) where += (k == 0 ? "" : k + 1 == groups.size() ? " and " : ", ") + std::string(groups.size() > 1 ? std::to_string(groups[k].second) + " " : "") + whereCopy(g, groups[k].first);
         a.explanation.push_back("Took away " + (n > 1 ? howMany(n, part.name) : withArticle(one)) + " " + where + ". There " + (part.count == 1 ? "is" : "are") + " now " + howMany(part.count, part.name) + ".");
         if (!levelNote.empty()) a.explanation.push_back(levelNote);
+        if (!chosenNote.empty()) a.explanation.push_back(chosenNote);
         a.applied = true; a.part_id = partId; a.measure = "taken"; a.provenance = "user_stated";
         return a;
       }
@@ -1421,16 +1518,12 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
     const bool insideNamed = q && !q->parent.empty() && q->parent != partId && std::find(with.begin(), with.end(), q->parent) != with.end();
     if (!named && !insideNamed) unnamed.push_back(id);
   }
-  if (!unnamed.empty()) {
-    std::string listed = "remove the " + part.name;
-    for (std::size_t k = 0; k < with.size(); ++k) listed += (k + 1 == with.size() ? " and the " : ", the ") + nameOf(g, with[k]);
-    a.problem = "The " + part.name + (derive_detail::soundsPlural(part.name) || part.count > 1 ? " hold " : " holds ") + partsInWords(g, with)
-              + "; taking " + (derive_detail::soundsPlural(part.name) || part.count > 1 ? "them" : "it") + " away takes " + (with.size() == 1 && !(g.part(with[0]) && g.part(with[0])->count > 1) ? "it" : "them")
-              + " too. Should all of it go? Say yes, or say what to take away instead.";
-    a.suggestion = listed;
-    a.ask.sentence = sentence; a.ask.missing = {"confirm"}; a.ask.example = listed;
-    return a;
-  }
+  // What it holds that the person did not name goes with it, and is said: never asked first (owner's process of
+  // 2026-10-22); "take that back" returns all of it. Until then NEXA asked "Should all of it go? Say yes, or say what to
+  // take away instead."
+  const std::string heldNote = unnamed.empty() ? std::string()
+      : "The " + part.name + " held " + partsInWords(g, unnamed) + ", so "
+        + (unnamed.size() == 1 && !(g.part(unnamed[0]) && g.part(unnamed[0])->count > 1) ? "it" : "they") + " went too.";
   std::set<std::string> gone(with.begin(), with.end()); gone.insert(partId);
   std::vector<std::string> goneNames;
   for (const auto& p : g.parts) if (gone.count(p.id)) {
@@ -1453,6 +1546,7 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
     return std::none_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return p.system == sys.id; })
         && std::any_of(g.taken_away.begin(), g.taken_away.end(), [&](const TakenAway& t) { return t.part.system == sys.id; }); }), g.systems.end());
   a.explanation.push_back("Took away " + what + (withWords.empty() ? std::string() : ", and " + withWords + " with " + std::string(partMany ? "them" : "it")) + ". Say \"take that back\" to have " + (many ? "them" : "it") + " again.");
+  if (!heldNote.empty()) a.explanation.push_back(heldNote);
   a.applied = true; a.part_id = partId; a.measure = "removed"; a.provenance = "user_stated";
   return a;
 }
@@ -2028,6 +2122,33 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
  * `trial`: the caller passed a COPY to see what the sentence would do ("what would change if", the model's reading)
  * and nothing the person sees changes; the log says so, so a trial is never read as a change (audit of 2026-10-14).
  */
+/**
+ * `sentence` with the number it gives for how many ("add 50 windows on the first floor at the front", "add two window
+ * ...") said as `to` instead, and the word after it agreeing when it is the part's name ("add 2 windows", "add 1
+ * window"); everything else as the person said it. Empty when the sentence says no number equal to `from`, or `from` is
+ * below two (a, an, one, another are never rewritten). Used to try a smaller add on a copy and to offer the one that
+ * fits (owner's run of 2026-10-21: "add 50 windows" was refused with no number that would do).
+ */
+inline std::string sentenceWithCount(const std::string& sentence, int from, int to, const std::string& partName) {
+  using namespace amendment_detail;
+  if (from < 2 || to < 1) return {};
+  std::vector<std::string> tokens; std::string cur;
+  for (char c : sentence) { if (c == ' ') { if (!cur.empty()) tokens.push_back(cur); cur.clear(); } else cur += c; }
+  if (!cur.empty()) tokens.push_back(cur);
+  const auto nameWords = wordsIn(fold(partName));
+  for (std::size_t i = 0; i < tokens.size(); ++i) {
+    if (countWord(fold(tokens[i])) != from) continue;
+    tokens[i] = std::to_string(to);
+    if (i + 1 < tokens.size()) {
+      const std::string next = fold(tokens[i + 1]);
+      if (std::any_of(nameWords.begin(), nameWords.end(), [&](const std::string& w) { return sameWord(w, next); })) tokens[i + 1] = to == 1 ? singular(next) : plural(next);
+    }
+    std::string out; for (const auto& t : tokens) out += (out.empty() ? "" : " ") + t;
+    return out;
+  }
+  return {};
+}
+
 inline Amendment amendUnderstanding(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr, bool trial = false) {
   NEXA_LOG_INFO(std::string(trial ? "Amendment tried on a copy" : "Amendment requested") + " : \"" + sentence + "\"");
   Amendment a = amendUnderstandingImpl(g, sentence, built, 0);

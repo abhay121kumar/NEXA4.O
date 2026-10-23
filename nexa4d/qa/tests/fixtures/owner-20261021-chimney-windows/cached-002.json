@@ -1,0 +1,9 @@
+{
+ "cached": true,
+ "hit": 2,
+ "key": "8d1f437c036d91cf",
+ "seconds_then": 57.8942352,
+ "stored_utc": "2026-10-19T07:22:06Z",
+ "text": "{\n  \"parts\": [\n    {\"name\": \"Foundation\", \"system\": \"foundation\"},\n    {\"name\": \"Structural Frame\", \"system\": \"structural_frame\"},\n    {\"name\": \"Roof\", \"system\": \"roof\"},\n    {\"name\": \"Walls\", \"system\": \"walls\"},\n    {\"name\": \"Floors\", \"system\": \"floors\"},\n    {\"name\": \"Ground Floor\", \"system\": \"floors\"},\n    {\"name\": \"First Floor\", \"system\": \"floors\"}\n  ]\n}",
+ "tokens_then": 112
+}

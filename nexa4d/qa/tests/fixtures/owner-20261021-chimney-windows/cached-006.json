@@ -1,0 +1,9 @@
+{
+ "cached": true,
+ "hit": 6,
+ "key": "7785d9540f300add",
+ "seconds_then": 68.8331618,
+ "stored_utc": "2026-10-19T07:25:22Z",
+ "text": "{\n  \"relationships\": [\n    {\"from\": \"foundation_2\", \"to\": \"structural_frame_2\", \"type\": \"supports\"},\n    {\"from\": \"structural_frame_2\", \"to\": \"walls_2\", \"type\": \"supports\"},\n    {\"from\": \"structural_frame_2\", \"to\": \"floors_2\", \"type\": \"supports\"},\n    {\"from\": \"floors_2\", \"to\": \"ground_floor\", \"type\": \"supports\"},\n    {\"from\": \"floors_2\", \"to\": \"first_floor\", \"type\": \"supports\"},\n    {\"from\": \"ground_floor\", \"to\": \"first_floor\", \"type\": \"above\"}\n  ]\n}",
+ "tokens_then": 155
+}

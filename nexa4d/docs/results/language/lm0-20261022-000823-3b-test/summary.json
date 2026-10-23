@@ -1,0 +1,40 @@
+{
+ "examples": 28,
+ "seconds": 611.4,
+ "seconds_to_load": 4.4,
+ "json_valid": 1.0,
+ "schema_valid": 1.0,
+ "exact": 0.0,
+ "fields": {
+  "intent": 0.643,
+  "part": 0.643,
+  "new_part_name": 0.929,
+  "count": 0.536,
+  "storey": 0.321,
+  "side": 0.536,
+  "host": 0.071,
+  "measure": 0.464,
+  "direction": 0.536,
+  "amount": 0.179,
+  "shape": 0.571,
+  "missing": 0.071,
+  "said": 0.0
+ },
+ "needing_a_question": 4,
+ "asked_what_was_missing": 0.0,
+ "guessed_instead_of_asking": 4,
+ "by_label_provenance": {
+  "agent_drafted": {
+   "examples": 23,
+   "exact": 0.0,
+   "intent": 0.652
+  },
+  "owner_confirmed_next": {
+   "examples": 5,
+   "exact": 0.0,
+   "intent": 0.6
+  }
+ },
+ "errors": 0,
+ "note": "scored against labels the AI agent drafted (with the owner's rulings where they exist); no label has been reviewed by the owner as a structured proposal, so this is a baseline of the mechanism, not evidence of quality"
+}

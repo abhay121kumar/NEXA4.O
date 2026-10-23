@@ -1,0 +1,79 @@
+{
+ "schema": "nexa.language.split/v1",
+ "task": "nexa.change-proposal/v1",
+ "rule": "by session (the source) and by subject, never by row; the second subject (two-floors house) is test only; a request said in an earlier split is removed from later ones",
+ "sessions": {
+  "test": [
+   "20261019-185019",
+   "20261019-214636",
+   "20261020-071521",
+   "20261021-222851",
+   "20261015-070830"
+  ],
+  "validation": [
+   "20261019-072943",
+   "20261019-124945",
+   "20261019-153506"
+  ],
+  "train": [
+   "20261002-101544",
+   "20261002-110833",
+   "20261002-130341",
+   "20261002-171613",
+   "20261002-180235",
+   "20261002-214441",
+   "20261014-181743",
+   "20261017-073052",
+   "20261018-225637"
+  ]
+ },
+ "counts": {
+  "train": 67,
+  "validation": 14,
+  "test": 28
+ },
+ "labelled": {
+  "train": 67,
+  "validation": 14,
+  "test": 28
+ },
+ "removed_duplicates": [
+  {
+   "id": "s20261019-072943-t05",
+   "request": "why?",
+   "seen_in": "train"
+  },
+  {
+   "id": "s20261019-124945-t07",
+   "request": "why",
+   "seen_in": "train"
+  },
+  {
+   "id": "s20261019-185019-t07",
+   "request": "remove roof",
+   "seen_in": "train"
+  },
+  {
+   "id": "s20261019-185019-t10",
+   "request": "take back",
+   "seen_in": "train"
+  },
+  {
+   "id": "s20261019-214636-t07",
+   "request": "take that back",
+   "seen_in": "train"
+  },
+  {
+   "id": "s20261021-222851-t03",
+   "request": "add chimini",
+   "seen_in": "validation"
+  },
+  {
+   "id": "s20261021-222851-t14",
+   "request": "take back",
+   "seen_in": "train"
+  }
+ ],
+ "examples_sha256": "fc61a2da717be2c5c7822cc85332790e1e8204a9218e51caa47f46505d0df5dc",
+ "contexts": 107
+}

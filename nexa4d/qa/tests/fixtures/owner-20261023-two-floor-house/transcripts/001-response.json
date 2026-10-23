@@ -1,0 +1,7 @@
+{
+ "call": 1,
+ "error": "",
+ "http_status": 200,
+ "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"subject\\\": \\\"Two-Floor House\\\", \\\"systems\\\": [\\\"Foundation\\\", \\\"Structural Frame\\\", \\\"Roof\\\", \\\"Walls\\\", \\\"Floors\\\"]}\"}}],\"created\":1792694633,\"model\":\"D:\\\\personal project\\\\NEXA-3\\\\.toolchain\\\\models\\\\qwen2.5-7b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b9964-22b69b6e9\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":33,\"prompt_tokens\":69,\"total_tokens\":102,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tzm5HYTOk48HAlPNsWc9GP2UK2PeWqJw\",\"timings\":{\"cache_n\":0,\"prompt_n\":69,\"prompt_ms\":3140.099,\"prompt_per_token_ms\":45.50868115942029,\"prompt_per_second\":21.973829487541636,\"predicted_n\":33,\"predicted_ms\":10492.233,\"predicted_per_token_ms\":317.94645454545457,\"predicted_per_second\":3.14518368015655}}",
+ "seconds": 13.6566244
+}

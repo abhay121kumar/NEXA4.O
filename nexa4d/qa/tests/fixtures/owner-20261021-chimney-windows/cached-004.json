@@ -1,0 +1,9 @@
+{
+ "cached": true,
+ "hit": 4,
+ "key": "02f307cf2e5bbbab",
+ "seconds_then": 48.1962594,
+ "stored_utc": "2026-10-19T07:23:39Z",
+ "text": "{\n  \"parents\": {\n    \"floors_2\": \"\",\n    \"foundation_2\": \"\",\n    \"ground_floor\": \"\",\n    \"roof_2\": \"\",\n    \"structural_frame_2\": \"\",\n    \"walls_2\": \"\"\n  }\n}",
+ "tokens_then": 58
+}

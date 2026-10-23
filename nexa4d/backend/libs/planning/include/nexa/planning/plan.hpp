@@ -21,6 +21,9 @@ struct CreationPlan {
   Json dependencies = Json::array();
   Json solver_report = Json::object();   // N6: the constraint solver's report (constraints, trade-offs, complete), when a solver ran
   Json layout_proposals = Json::array(); // L1: what a learned layout proposer offered per band and what became of it; written only when there are some
+  // What the provider chose that nobody said, each as a layer the person can change, with its reason (2026-10-22: assume,
+  // build, then say what was assumed and why): ConstructionPlan::assumed, carried here. Written only when there are some.
+  Json assumed = Json::array();
   std::vector<std::string> assumptions, limitations;
   std::vector<std::string> validate() const {
     std::vector<std::string> errors, keys;
@@ -48,9 +51,11 @@ struct CreationPlan {
     Json r = Json::array();
     for (const auto& x : relations)
       r.push_back({{"type", x.type}, {"source_key", x.source_key}, {"target_key", x.target_key}, {"properties", x.properties}});
-    return Json{{"schema", schema}, {"purpose", purpose}, {"strategy", strategy}, {"provider_id", provider_id}, {"revision", revision},
-                {"entities", e}, {"relations", r}, {"behaviours", behaviours}, {"constraints", constraints},
-                {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}, {"solver_report", solver_report}};
+    Json doc{{"schema", schema}, {"purpose", purpose}, {"strategy", strategy}, {"provider_id", provider_id}, {"revision", revision},
+             {"entities", e}, {"relations", r}, {"behaviours", behaviours}, {"constraints", constraints},
+             {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}, {"solver_report", solver_report}};
+    if (assumed.is_array() && !assumed.empty()) doc["assumed"] = assumed;
+    return doc;
   }
   /** The document, with the layout proposals when there are any (kept apart so every plan written before L1 reads the same). */
   Json toJsonWithProposals() const { Json j = toJson(); if (!layout_proposals.empty()) j["layout_proposals"] = layout_proposals; return j; }
@@ -78,6 +83,7 @@ struct CreationPlan {
     if (j.contains("timeline")) p.timeline = j.at("timeline");
     if (j.contains("solver_report")) p.solver_report = j.at("solver_report");
     if (j.contains("layout_proposals") && j.at("layout_proposals").is_array()) p.layout_proposals = j.at("layout_proposals");
+    if (j.contains("assumed") && j.at("assumed").is_array()) p.assumed = j.at("assumed");
     if (j.contains("assumptions") && j.at("assumptions").is_array()) p.assumptions = j.at("assumptions").get<std::vector<std::string>>();
     if (j.contains("limitations") && j.at("limitations").is_array()) p.limitations = j.at("limitations").get<std::vector<std::string>>();
     return p;

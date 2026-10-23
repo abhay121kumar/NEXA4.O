@@ -1,0 +1,83 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "assumed": [
+    "staircase, added: 1. people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way. To change it, say: remove the staircase.",
+    "Roof, shape: pitched at 30 degrees, reaching 0.3 m past the walls. nobody said its shape; NEXA builds a pitched roof when none is said. To change it, say: make the Roof flat.",
+    "Two-Storey Family Home, floor plan: 8 m by 6 m. nobody said how big it is; NEXA's size for a small storeyed building when none is said. To change it, say: make the Walls 10 m long.",
+    "Walls, thickness: 0.25 m. nobody said how thick the walls are; NEXA's usual wall when none is said. To change it, say: make the Walls 0.3 m thick.",
+    "Windows, size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor. nobody said how big; NEXA's usual window size when none is said. To change it, say: make the Windows 1.5 m wide.",
+    "Windows, number and place: 8, one on each side of each floor. nobody said how many or where; one on each side of each floor is NEXA's convention. To change it, say: add 1 Windows on the First Floor at the back.",
+    "Doors, size: 0.9 m wide and 2.1 m tall. nobody said how big; NEXA's usual door size when none is said. To change it, say: make the Doors 1.5 m wide.",
+    "Doors, number and place: 1, at the front of the Ground Floor. nobody said how many or where; at the front of the Ground Floor is NEXA's convention. To change it, say: add 1 Doors on the First Floor at the back.",
+    "staircase, size: 1 m wide, running 3 m along the floor. nobody said how big; NEXA's usual stair when none is said. To change it, say: make the staircase 1.2 m wide.",
+    "Doors, clear width: 0.9 m. meets at least 0.85 m, the rule for any door (Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 40). To change it, say: make the Doors 0.95 m wide.",
+    "Foundation, thickness: 0.5 m. meets at least 0.15 m (Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 38). To change it, say: make the Foundation 0.55 m thick.",
+    "staircase, width: 1 m. meets at least 0.9 m, the rule for any flight (Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 13). To change it, say: make the staircase 1.05 m wide."
+   ],
+   "decided": {
+    "ask_score": 3.5524194018645836e-05,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "1034909584616390570",
+   "pieces": 127,
+   "reply": "Built 127 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 16,
+    "changed": 23,
+    "removed": 0,
+    "unchanged": 104
+   },
+   "hash": "15340967746327170090",
+   "pieces": 143,
+   "reply": "Added 4 windows in the Walls. There are now 12 windows. This changed the Walls on the Ground Floor (18 pieces), the Doors on the Ground Floor (1 piece) and the Windows on the Ground Floor (4 pieces), and added the Walls on the Ground Floor (12 pieces) and the Windows on the Ground Floor (4 pieces). Nothing else.",
+   "say": "add four windows in the walls",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 64,
+    "removed": 0,
+    "unchanged": 79
+   },
+   "hash": "395011099506589396",
+   "pieces": 144,
+   "reply": "Added a chimney on the Roof. This added the chimney (1 piece). Nothing else.",
+   "say": "put a chimney on the roof",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 144
+   },
+   "hash": "18431824487731364105",
+   "pieces": 150,
+   "reply": "Added a kitchen on the Ground Floor. This added the kitchen on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add a kitchen on the ground floor",
+   "turn": 3
+  },
+  {
+   "applied": false,
+   "hash": "18431824487731364105",
+   "offered": "make the First Floor 6 m tall",
+   "pieces": 150,
+   "reply": "The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.",
+   "say": "make the first floor 50 metres taller",
+   "turn": 4
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

@@ -1,0 +1,110 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 400,
+  "messages": [
+   {
+    "content": "Part of your previous answer did not hold together. Answer only the question below, using only the ids listed. Do not add parts. Do not rename anything. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Attempt 2 of 2.\nThe thing: ground floor house.\nParts, by id:\n  foundation_2 (Foundation)\n  structural_frame_2 (Structural Frame)\n  walls_2 (Walls)\n  roof_2 (Roof)\n  floor (Floor)\n  windows (Windows)\n  doors (Doors)\n  ceiling (Ceiling)\nProblems found:\n- OPENING_WITHOUT_HOST at 'isolated|windows,doors': 2 opening(s) pass through nothing: windows,doors\nThese parts are connected to nothing. A part with the role opening is an aperture in some other part: say which part it is cut into, or leave it out if you cannot tell. For each part listed, give one relationship that holds it or that it acts on: windows, doors.\nGive at most 2.\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "relationships": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "axis": {
+          "enum": [
+           "x",
+           "y",
+           "z",
+           "none"
+          ],
+          "type": "string"
+         },
+         "from": {
+          "enum": [
+           "foundation_2",
+           "structural_frame_2",
+           "walls_2",
+           "roof_2",
+           "floor",
+           "windows",
+           "doors",
+           "ceiling"
+          ],
+          "type": "string"
+         },
+         "to": {
+          "enum": [
+           "foundation_2",
+           "structural_frame_2",
+           "walls_2",
+           "roof_2",
+           "floor",
+           "windows",
+           "doors",
+           "ceiling"
+          ],
+          "type": "string"
+         },
+         "type": {
+          "enum": [
+           "attached_to",
+           "contains",
+           "supports",
+           "rotates_about",
+           "slides_in",
+           "drives",
+           "seals_against",
+           "conducts_to",
+           "adjacent_to",
+           "above",
+           "below",
+           "intersects",
+           "aligned_with",
+           "opens_through",
+           "connects",
+           "supplies",
+           "realized_by"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "from",
+         "type",
+         "to"
+        ],
+        "type": "object"
+       },
+       "maxItems": 2,
+       "minItems": 0,
+       "type": "array"
+      }
+     },
+     "required": [
+      "relationships"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 9,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

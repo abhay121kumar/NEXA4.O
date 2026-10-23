@@ -30,6 +30,7 @@
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
 #include "nexa/revision/revision_world.hpp"
+#include "nexa/revision/what_fits.hpp"
 
 namespace nexa::revision {
 
@@ -56,7 +57,12 @@ struct ChangeOutcome {
   nexa::creation::RegenerationOutcome regeneration;      // the difference and the transactions (Applied), or the failure
   std::string words;                                     // Applied: what the change did, by part and storey, ending "Nothing else."
   bool rolled_back = false;                              // NotApplied: the transactions applied before the failure were undone as one
+  // Refused by the plan itself (it does not fit, it cannot stand), 2026-10-21: how many of what the sentence added would
+  // build, with the sentence to offer, and what the person hears - plain words ending "Nothing has changed."
+  WhatFits fits;
+  std::string refusal;
   bool applied() const { return result == Result::Applied; }
+  bool planRefused() const { return result == Result::Refused && !outcome.ok; }
 };
 
 /**
@@ -74,6 +80,13 @@ inline ChangeOutcome changeByDiff(const std::string& sentence, nexa::application
   if (!out.outcome.ok || !out.admission.accepted) {
     out.result = ChangeOutcome::Result::Refused;
     out.message = out.outcome.ok ? out.admission.message() : "No plan: " + out.outcome.detail;
+    // the plan itself was refused: how many of what was added would build, tried on copies of what NEXA understood
+    // before the sentence (the standing revision's), and why, in the person's words (owner's run of 2026-10-21)
+    if (!out.outcome.ok && !revisions.empty()) {
+      const Revisions::Revision& before = revisions.current();
+      out.fits = whatFits(sentence, before.understanding, nexa::application::builtSizesOf(before.plan), revision, plan, cancel);
+      out.refusal = refusalWords(out.fits, out.message);
+    }
     return out;
   }
   if (revisions.empty()) { out.result = ChangeOutcome::Result::NotApplied; out.message = "NO_STANDING_WORLD nothing built yet to change"; return out; }

@@ -1,0 +1,38 @@
+{
+ "task": "nexa.change-proposal/v1",
+ "split": "test",
+ "examples": 28,
+ "examples_file_sha256": "fc61a2da717be2c5c7822cc85332790e1e8204a9218e51caa47f46505d0df5dc",
+ "labels_file_sha256": "95e8516dcba183b51957562c901ec4284d5a111e1429d20c737a425510020e27",
+ "model_file": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf",
+ "model_bytes": 4683074240,
+ "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "runtime_version": [
+  "built with Clang 20.1.8 for Windows x86_64"
+ ],
+ "runtime_args": [
+  "-c",
+  "4096",
+  "-t",
+  "12",
+  "--jinja",
+  "--no-warmup",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8111"
+ ],
+ "sampling": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 260,
+  "cache_prompt": true,
+  "response_format": "json_schema (strict), enums from each example's context"
+ },
+ "machine": "CPU only (13th Gen Intel Core i7-1355U, 10 cores / 12 threads, 15.7 GB RAM); no GPU",
+ "started": "2026-10-21T23:49:37",
+ "instruction": "A person said one sentence to NEXA about a thing NEXA has built. Write what the person wants as a proposal, choosing only from the lists given. NEXA checks every proposal against what it knows; nothing you write changes the thing.\nintent: add (more of a part, or a new part), remove (take a part or some copies away), resize (change a size), reshape (change a shape), undo (take back the last change), redo (put back what was taken back), question (asks about the thing or about NEXA), view (how the thing is shown or played), teach (says what a phrase means), new_thing (asks for a different thing to be made), none (nothing to change or ask).\npart: the id of the part the sentence is about (a floor is a part too); new for a part the thing does not have yet; none when it names none.\nnew_part_name: the name of a new part, as said; empty otherwise.\ncount: how many the sentence says (a, an, one, another, one more = 1); 0 when it says no number.\nstorey: the floor the sentence says, by its id (the 1st floor or the ground floor is the lowest; the 2nd floor counted from the ground is the one above it); not_said when it says none.\nside: front, back, left or right as said; not_said when it says none.\nhost: the part it goes on or in, by id, when said; none otherwise. relation: on or in, as said; none otherwise.\nmeasure: length, width, height, size, or elevation (how high it stands), when a size changes; none otherwise. direction: more or less. amount and unit: the number and unit said (0 and none when no number is said). shape: flat, round or square when a shape is said; none otherwise.\nmissing: what NEXA needs to do it that neither the sentence nor what NEXA said last settles: storey, side, count, part, host, amount. A window or a door needs a floor and a side when the thing has more than one floor; a new part needs where it goes. Never guess a field the person did not say: list it here instead.\nsaid: the fields the person's own words in this sentence state.",
+ "seconds_to_load": 22.5,
+ "finished": "2026-10-22T00:08:21"
+}

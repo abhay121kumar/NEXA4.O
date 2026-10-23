@@ -1,0 +1,70 @@
+{
+ "subject": "Two-Storey Family Home",
+ "storeys": [
+  {
+   "id": "ground_floor",
+   "name": "Ground Floor"
+  },
+  {
+   "id": "first_floor",
+   "name": "First Floor"
+  }
+ ],
+ "parts": [
+  {
+   "id": "foundation_2",
+   "name": "Foundation",
+   "kind": "structure",
+   "count": 1
+  },
+  {
+   "id": "structural_frame_2",
+   "name": "Structural Frame",
+   "kind": "structure",
+   "count": 1,
+   "on": "foundation_2"
+  },
+  {
+   "id": "roof_2",
+   "name": "Roof",
+   "kind": "structure",
+   "count": 1
+  },
+  {
+   "id": "walls_2",
+   "name": "Walls",
+   "kind": "structure",
+   "count": 1,
+   "on": "structural_frame_2"
+  },
+  {
+   "id": "floors_2",
+   "name": "Floors",
+   "kind": "structure",
+   "count": 1,
+   "on": "structural_frame_2"
+  },
+  {
+   "id": "door",
+   "name": "door",
+   "kind": "opening",
+   "count": 1,
+   "in": "walls_2"
+  },
+  {
+   "id": "window",
+   "name": "window",
+   "kind": "opening",
+   "count": 8,
+   "in": "walls_2"
+  },
+  {
+   "id": "staircase",
+   "name": "staircase",
+   "kind": "way between floors",
+   "count": 1
+  }
+ ],
+ "last_change": "Make the first floor 50 cm taller",
+ "nexa_said_last": "NEXA's reading of \"buddy Make the first floor 50 cm taller\": make the First Floor 50 cm taller. Nothing has changed yet; click it to make the change."
+}

@@ -36,9 +36,17 @@ struct ChangeImpact {
   std::string words(bool would = false) const {
     std::vector<std::string> changed, rebuilt, added, removed;
     for (const auto& g : groups) {
+      // each part is named ONCE (owner's run of 2026-10-23 11:28: "This changed the Walls on the Ground Floor (6 pieces)
+      // ... and added the Walls on the Ground Floor (6 pieces)"). A part touched in more than one way - the same part
+      // going and coming back in another form (a pitched roof made flat, 2026-10-14), or its pieces changed and more of
+      // them added (walls opened for new windows) - is rebuilt: the pieces it had there become the pieces it has now.
+      const int kinds = (g.changed ? 1 : 0) + (g.added ? 1 : 0) + (g.removed ? 1 : 0);
+      if (kinds > 1) {
+        const std::size_t before = g.changed + g.removed, after = g.changed + g.added;
+        rebuilt.push_back(phrase(g, pieces(before) + (before == 1 ? " becomes " : " become ") + std::to_string(after)));
+        continue;
+      }
       if (g.changed) changed.push_back(phrase(g, pieces(g.changed)));
-      // the same part goes and comes back in another form (a pitched roof made flat): rebuilt, not "added and removed" (2026-10-14)
-      if (g.added && g.removed) { rebuilt.push_back(phrase(g, pieces(g.removed) + " become " + std::to_string(g.added))); continue; }
       if (g.added) added.push_back(phrase(g, pieces(g.added)));
       if (g.removed) removed.push_back(phrase(g, pieces(g.removed)));
     }

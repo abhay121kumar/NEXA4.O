@@ -1,0 +1,7 @@
+{
+ "call": 5,
+ "error": "",
+ "http_status": 200,
+ "raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"parents\\\": {\\n    \\\"ceiling\\\": \\\"floor\\\",\\n    \\\"doors\\\": \\\"\\\",\\n    \\\"floor\\\": \\\"\\\",\\n    \\\"foundation_2\\\": \\\"\\\",\\n    \\\"roof_2\\\": \\\"\\\",\\n    \\\"structural_frame_2\\\": \\\"\\\",\\n    \\\"walls_2\\\": \\\"structural_frame_2\\\",\\n    \\\"windows\\\": \\\"\\\"\\n  }\\n}\"}}],\"created\":1792653640,\"model\":\"D:\\\\personal project\\\\NEXA-3\\\\.toolchain\\\\models\\\\qwen2.5-7b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b9964-22b69b6e9\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":68,\"prompt_tokens\":240,\"total_tokens\":308,\"prompt_tokens_details\":{\"cached_tokens\":51}},\"id\":\"chatcmpl-EFR1J4vuvbXJrVq0YtKR5moczGdLLPvl\",\"timings\":{\"cache_n\":51,\"prompt_n\":189,\"prompt_ms\":12524.367,\"prompt_per_token_ms\":66.26649206349207,\"prompt_per_second\":15.090583021082022,\"predicted_n\":68,\"predicted_ms\":23253.245,\"predicted_per_token_ms\":341.95948529411766,\"predicted_per_second\":2.9243230353440994}}",
+ "seconds": 35.8302558
+}

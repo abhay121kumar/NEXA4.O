@@ -113,6 +113,17 @@ inline std::string answerAsk(const PendingAsk& ask, const std::string& said, std
   const auto w = wordsOf(folded);
   if (isAssent(w)) { if (found) *found = "the example"; return ask.example; }
   auto needs = [&](const char* m) { return std::find(ask.missing.begin(), ask.missing.end(), m) != ask.missing.end(); };
+  // the place of a part NEXA put where it could, not knowing where it goes (2026-10-22): words that begin with a place
+  // word are that place - "on the walls" after "add a chimni" is "add a chimni on the walls"
+  if (needs("place") && !w.empty()) {
+    static const char* const placeWords[] = {"on", "onto", "in", "into", "inside", "under", "below", "above", "over", "beside", "next", "at", "between"};
+    for (const char* pw : placeWords)
+      if (w.front() == pw) {
+        if (found) *found = "the place '" + folded + "'";
+        std::string words; for (const auto& x : w) words += (words.empty() ? "" : " ") + x;
+        return ask.sentence + " " + words;
+      }
+  }
   const std::string floor = needs("level") ? floorIn(ask, folded, w) : std::string();
   const std::string side = needs("side") ? sideIn(w) : std::string();
   const int count = needs("count") ? countIn(w) : 0;

@@ -1,0 +1,57 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 160,
+  "messages": [
+   {
+    "content": "You are given one part of a physical thing and, by id, the parts it touches. Say which of them, if any, this part is an aperture in. A part set into another so that it passes through it opens_through that host. A part fixed onto another's surface without passing through it is mounted_on it. If neither holds, or you cannot tell, answer unknown. Use only the ids you are given. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "The thing: ground floor house.\nThe part: windows (Windows).\nThe parts it touches, by id:\n  foundation_2 (Foundation)\n  structural_frame_2 (Structural Frame)\n  walls_2 (Walls)\n  roof_2 (Roof)\n  floor (Floor)\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "host": {
+       "enum": [
+        "foundation_2",
+        "structural_frame_2",
+        "walls_2",
+        "roof_2",
+        "floor",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      "relation": {
+       "enum": [
+        "opens_through",
+        "mounted_on",
+        "unknown"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "host",
+      "relation"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 11,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

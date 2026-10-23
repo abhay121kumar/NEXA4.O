@@ -105,6 +105,10 @@ struct PhysicalPart {
   // person took away, by floor and side. `count` is what is left; the builder lays out count + taken copies exactly as
   // before and leaves these out, so taking one window away moves no other window.
   std::vector<PartPlacement> taken;
+  // NEXA added this part because the thing needs it and nobody named it (completion), whatever its provenance - a part
+  // a licensed source lists and the model never said is as much NEXA's assumption as one NEXA worked out, and the person
+  // is told so after the build (owner's process of 2026-10-22). Written only when true; last, for the same reason.
+  bool added_by_nexa = false;
 };
 
 struct PhysicalRelation {
@@ -609,6 +613,7 @@ inline Json toJson(const PhysicalGraph& g) {
     // written only when a person placed (or took away) copies, so every document written before is unchanged
     if (!p.placed.empty()) { x["placed"] = Json::array(); for (const auto& pl : p.placed) x["placed"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
     if (!p.taken.empty()) { x["taken"] = Json::array(); for (const auto& pl : p.taken) x["taken"].push_back({{"count", pl.count}, {"level", pl.level}, {"side", pl.side}}); }
+    if (p.added_by_nexa) x["added_by_nexa"] = true;
     return x;
   };
   auto relationJson = [](const PhysicalRelation& r) {
@@ -686,6 +691,7 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       part.source = detail::str(p, "source"); part.claim_id = detail::str(p, "claim_id");
       readPlacements(p, "placed", part.placed);
       readPlacements(p, "taken", part.taken);
+      part.added_by_nexa = p.contains("added_by_nexa") && p.at("added_by_nexa").is_boolean() && p.at("added_by_nexa").get<bool>();
   };
   auto readRelation = [&](const Json& x, PhysicalRelation& rel) {
       rel.from = detail::str(x, "from"); rel.to = detail::str(x, "to"); rel.note = detail::str(x, "note");

@@ -95,6 +95,17 @@ public:
 		Registry = nexa::creation::standardRegistry(LayoutProposer);
 		Registry->add(nexa::creation::standardTemplates());
 		Planning = std::make_unique<nexa::application::WorldPlanningService>(std::make_shared<nexa::application::SemanticPlanner>(), Registry);
+		// the size rules NEXA holds what it builds against (2026-10-22, plan step S4): the requirements pack the one rule
+		// finds, the same choice as the CLI's
+		{
+			std::error_code Ec;
+			const nexa::knowledge::PackChoice Rules = nexa::knowledge::chooseRequirementsPack(std::getenv("NEXA_REQUIREMENTS_PACK"),
+				{ std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) });
+			std::unique_ptr<nexa::knowledge::LocalClaimStore> Store;
+			if (!Rules.path.empty()) { Store = std::make_unique<nexa::knowledge::LocalClaimStore>(Rules.path); SizeRules = nexa::application::sizeRules(*Store); }
+			NEXA_LOG_INFO("Requirements : " + nexa::knowledge::describeRequirementsChoice(Rules, Store.get(), SizeRules.size()));
+			Planning->useSizeRules(SizeRules);
+		}
 		// The runtime's own log belongs with every other log under <repo>/logs. The project folder finds the repository;
 		// the engine's executable folder (an editor run) does not, and once sent that log to E:\ (2026-09-27).
 		if (!ProjectDir.empty()) Config.log_dir = nexa::foundation::logDir("model", ProjectDir);
@@ -160,6 +171,7 @@ public:
 		Registry = nexa::creation::standardRegistry(LayoutProposer);
 		Registry->add(nexa::creation::standardTemplates());
 		Planning = std::make_unique<nexa::application::WorldPlanningService>(std::make_shared<nexa::application::SemanticPlanner>(), Registry);
+		Planning->useSizeRules(SizeRules);
 	}
 	~FNexaComposition() { StopModel(); }
 	FNexaComposition(const FNexaComposition&) = delete;
@@ -289,6 +301,7 @@ private:
 	std::shared_ptr<const nexa::planning::ILayoutProposer> LayoutProposer;   // L1: none unless a layout model is on the machine
 	std::shared_ptr<nexa::planning::CapabilityRegistry> Registry;
 	std::unique_ptr<nexa::application::WorldPlanningService> Planning;
+	std::vector<nexa::knowledge::NormalizedClaim> SizeRules;   // the requirements pack's size rules (2026-10-22, plan step S4)
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;
 	std::unique_ptr<nexa::models::LlamaCppProcess> Runtime;
 	std::shared_ptr<nexa::models::LlamaCppClient> Client;

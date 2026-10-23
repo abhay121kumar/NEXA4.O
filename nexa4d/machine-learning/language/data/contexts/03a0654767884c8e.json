@@ -1,0 +1,102 @@
+{
+ "subject": "Two-Floor House",
+ "storeys": [
+  {
+   "id": "floors_2",
+   "name": "Ground Floor"
+  },
+  {
+   "id": "first_floor",
+   "name": "First Floor"
+  }
+ ],
+ "parts": [
+  {
+   "id": "foundation_2",
+   "name": "Foundation",
+   "kind": "structure",
+   "count": 1,
+   "shape": "box"
+  },
+  {
+   "id": "structural_frame_2",
+   "name": "Structural Frame",
+   "kind": "structure",
+   "count": 1,
+   "on": "foundation_2",
+   "shape": "box"
+  },
+  {
+   "id": "roof_2",
+   "name": "Roof",
+   "kind": "structure",
+   "count": 1,
+   "shape": "plate"
+  },
+  {
+   "id": "walls_2",
+   "name": "Walls",
+   "kind": "structure",
+   "count": 1,
+   "in": "structural_frame_2",
+   "shape": "box"
+  },
+  {
+   "id": "ceiling",
+   "name": "Ceiling",
+   "kind": "surface",
+   "count": 1,
+   "shape": "plate"
+  },
+  {
+   "id": "windows",
+   "name": "Windows",
+   "kind": "opening",
+   "count": 8,
+   "in": "walls_2",
+   "shape": "box"
+  },
+  {
+   "id": "doors",
+   "name": "Doors",
+   "kind": "opening",
+   "count": 1,
+   "in": "walls_2",
+   "shape": "box"
+  },
+  {
+   "id": "bedrooms",
+   "name": "Bedrooms",
+   "kind": "room",
+   "count": 1
+  },
+  {
+   "id": "living_room",
+   "name": "Living Room",
+   "kind": "room",
+   "count": 1,
+   "shape": "box"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "kind": "room",
+   "count": 1,
+   "shape": "box"
+  },
+  {
+   "id": "bathroom",
+   "name": "Bathroom",
+   "kind": "room",
+   "count": 1
+  },
+  {
+   "id": "staircase",
+   "name": "staircase",
+   "kind": "way between floors",
+   "count": 1
+  }
+ ],
+ "last_change": "",
+ "nexa_said_last": "The Doors is said to be in the Floors, which is a floor, not a solid part. Is it in the Floors?"
+}

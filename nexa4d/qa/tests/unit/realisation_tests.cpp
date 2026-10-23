@@ -17,6 +17,13 @@
 // (derivations.hpp rule 3), never a provider decision and never a question. The provider still decides what a way
 // between floors joins when NEXA cannot tell - three floors (Q6b') - and it still writes nothing anywhere.
 //
+// Owner ruling 2026-10-22 (never ask first: assume by a reason, build, say it), which moved sections 1-4 and changed
+// nothing they hold: the boundaries above are the builder's, on the plan before NEXA takes its choices
+// (planAndComplete). On the one path the Studio and the CLI run (planWithCompletion), NEXA then takes the builder's
+// choice as its own assumption when the thing can then be built - derived, worked out by NEXA, said in the account -
+// and asks the person nothing (section 6). Until then V3's refusal reached the person as "What carries the ground
+// floor?" (the owner's run of 22 Oct 12:46). When something else still stops the build, nothing is taken (Q6b').
+//
 //   argv[1] result json      argv[2] the 7B fixture
 #include <cmath>
 #include <fstream>
@@ -24,7 +31,9 @@
 #include <vector>
 
 #include "../support/harness.hpp"
+#include "nexa/application/assumptions_account.hpp"
 #include "nexa/application/construction_admission.hpp"
+#include "nexa/application/open_questions.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/request_anchor.hpp"
 #include "nexa/creation/standard_providers.hpp"
@@ -101,7 +110,8 @@ int main(int argc, char** argv) {
   auto u = Validator().validate(g, true, anchorFor(g.source_prompt).expectations());
   WorldPlanningService service(std::make_shared<SemanticPlanner>(), nexa::creation::standardRegistry());
   CompletionReport report;
-  PlanOutcome out = service.planWithCompletion(u, {}, {}, report, 1);
+  // the builder's plan, before NEXA takes its choices (section 6 runs the one path that does)
+  PlanOutcome out = service.planAndComplete(u, {}, {}, report, 1);
   int levels = 0; for (const auto& p : u.graph.parts) if (p.role == PartRole::Level) ++levels;
   h.check("F1_the_request_count_became_two_levels", levels == 2, std::to_string(levels));
 
@@ -357,6 +367,39 @@ int main(int argc, char** argv) {
       bool kept = false; for (const auto& r : back.relationships) if (r.type == RelationType::RealizedBy && r.from == "first_floor" && r.to == "floors_2" && r.provenance == Provenance::UserStated) kept = true;
       h.check("Q6d_a_stated_realisation_round_trips_through_the_saved_form_with_its_provenance", rd2.ok && kept, rd2.problems.empty() ? "" : rd2.problems.front());
     }
+  }
+
+  // ---- 6. the one path the Studio and the CLI run (owner ruling 2026-10-22): NEXA takes the builder's choice as its own
+  //         assumption, builds, and says it; the person is asked nothing
+  {
+    auto un = Validator().validate(g, true, anchorFor(g.source_prompt).expectations());
+    CompletionReport rn; PlanOutcome on = service.planWithCompletion(un, {}, {}, rn, 1);
+    const auto admission = nexa::application::admitConstruction(un, on);
+    h.check("N1_the_home_is_built_and_admitted", on.ok && on.gate.passed && admission.accepted, [&] { std::string s; for (const auto& x : admission.reasons) s += x + "; "; return s; }());
+    h.check("N1_no_question_is_left_for_the_person", nexa::application::openQuestions(un, on, admission).empty());
+    // each floor stands on exactly the part the builder chose for it (P2), now in the understanding as NEXA's own
+    h.check("N2_each_floor_stands_on_the_part_the_builder_chose_taken_as_nexas_own", [&] {
+      int taken = 0;
+      for (const auto& d : out.design.relations) {
+        if (d.type != "realized_by") continue;
+        bool found = false;
+        for (const auto& r : un.graph.relationships)
+          if (r.type == RelationType::RealizedBy && r.from == d.from && r.to == d.to && r.provenance == Provenance::Derived && r.source.rfind("worked out by NEXA", 0) == 0) found = true;
+        if (!found) return false;
+        ++taken;
+      }
+      return taken == 2 && Edges(un.graph, RelationType::RealizedBy) == 2;
+    }());
+    const std::string account = nexa::application::assumptionsAccount(un.graph, on.plan.assumed, nexa::application::builtSizesOf(on.plan));
+    h.check("N3_the_account_says_what_each_floor_stands_on", [&] {
+      int said = 0;
+      for (const auto& r : un.graph.relationships) {
+        if (r.type != RelationType::RealizedBy) continue;
+        const auto* level = un.graph.part(r.from); const auto* to = un.graph.part(r.to);
+        if (level && to && account.find(level->name + " stands on: the " + to->name) != std::string::npos) ++said;
+      }
+      return said == 2;
+    }(), account);
   }
 
   return h.finish(result);

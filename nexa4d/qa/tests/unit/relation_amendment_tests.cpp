@@ -290,10 +290,10 @@ int main(int argc, char** argv) {
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "add a door", 12, a);
     const PhysicalPart* door = v.validated.graph.part("door");
-    // ASK-NOT-GUESS (owner 2026-10-19): a second door with no place said is asked which floor and which side; nothing
-    // is added and the home stands as it was (before: "adds one where the door is" - a wall of NEXA's choosing)
-    h.check("P3_add_a_door_with_no_place_is_asked_which_floor_and_which_side", !a.applied && a.ask.open() && door && door->count == 1 && a.problem.find("Which floor, and which side?") != std::string::npos
-            && b.admitted && partsNamed(b.w, "door") == 1, a.problem + " / " + b.reasons); }
+    // a second door with no place said is made where NEXA reasons - where there are none yet - and said, the place held
+    // open for the next words (owner's ruling 2026-10-22; from 2026-10-19 it was asked which floor and which side)
+    h.check("P3_add_a_door_with_no_place_is_made_where_NEXA_reasons_and_said", a.applied && a.assumed.open() && door && door->count == 2 && Has(a.explanation, "NEXA chose where: ")
+            && b.admitted && partsNamed(b.w, "door") == 2, Join(a.explanation) + a.problem + " / " + b.reasons); }
   { UnderstandingResult v = asBuilt(); Amendment a;
     const Built b = amendAndBuild(v, "put a chimney on the roof", 13, a);
     const PhysicalPart* ch = v.validated.graph.part("chimney");
@@ -426,12 +426,18 @@ int main(int argc, char** argv) {
     const Amendment a = amendUnderstanding(v.validated.graph, sentence);
     h.check(label, a.understood && !a.applied && a.reply_is_final && a.problem.find(needle) != std::string::npos && toJson(v.validated.graph).dump() == before, a.problem);
   };
-  asks("add a chimney", "Where should it go? For example: add a chimney on the Roof.", "Q1_a_new_part_with_no_place_is_asked_where");
+  // a new part NEXA cannot place by reason is put on the top of the home, said plainly, and held open for the next
+  // words (owner's ruling 2026-10-22; it was asked "Where should it go?")
+  { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add a chimney");
+    h.check("Q1_a_new_part_with_no_place_is_put_on_the_top_and_said", a.applied && a.assumed.open() && Has(a.explanation, "NEXA does not know yet where a chimney goes"), Join(a.explanation) + a.problem); }
   asks("add a chimney on the garage", "has no part called 'garage'. Its parts are: ", "Q2_a_place_that_is_not_there_is_said_with_the_parts_there_are");
   asks("add a third floor", "NEXA cannot add a whole floor yet", "Q3_adding_a_floor_is_refused_in_plain_words");
-  asks("add windows", "How many windows should NEXA add?", "Q4_a_number_left_open_is_asked");
+  // a number left open is two, said (owner's ruling 2026-10-22); a place NEXA cannot reason is still the one question
+  { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add windows in the walls");
+    h.check("Q4_a_number_left_open_is_two_and_said", a.applied && Has(a.explanation, "Nobody said how many, so NEXA added two"), Join(a.explanation) + a.problem); }
   asks("put something between the two rooms", "What should it be?", "Q5_something_between_the_two_rooms_is_asked_what");
-  asks("add a kitchen", "Which floor should it be on: the Ground Floor or the First Floor?", "Q6_a_room_with_two_floors_to_choose_from_is_asked_which_floor");
+  { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add a kitchen");
+    h.check("Q6_a_room_with_two_floors_is_put_on_the_one_with_the_fewest_rooms_and_said", a.applied && a.assumed.open() && Has(a.explanation, "NEXA chose the"), Join(a.explanation) + a.problem); }
   asks("the first floor is a room", "NEXA keeps the floors you asked for", "Q7_saying_a_floor_is_a_room_cannot_change_the_floors_asked_for");
   asks("there are no windows", "To take something away, say remove and what, for example: remove the windows.", "Q8_no_windows_is_answered_with_how_to_take_them_away");
   { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "put the door beside the window");

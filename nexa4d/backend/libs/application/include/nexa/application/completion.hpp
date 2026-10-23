@@ -235,6 +235,7 @@ inline CompletionReport complete(PhysicalGraph& g,
             + ", so NEXA assumed its default '" + np.name + "'. This is NEXA's assumption, it does not count as understood, and the gate still reports the need unmet";
       ++report.assumed;
     }
+    np.added_by_nexa = !userStated;   // the person's own word is not NEXA's assumption (2026-10-22)
     o.filled_with = np.id; o.provenance = np.provenance; o.added = true;
     if (np.provenance != Provenance::ProviderDefault) ++report.added;
     filled[slot.id] = np.id; mine.insert(np.id);
@@ -252,6 +253,39 @@ inline CompletionReport complete(PhysicalGraph& g,
         np.parent = host->second;
         o.hosted_in = host->second; ++report.placed;
         o.how += ", and placed in '" + host->second + "' because " + slot.id + " must be held by " + slot.hosted_by;
+      }
+    }
+    // A part NEXA adds to carry something carries it (2026-10-23, the owner's run of 14:19). When the slot says it carries
+    // the lowest part of a role, that part is found, then what already rests on it is followed down to the part nothing
+    // carries, and NEXA's part goes under that one. The relation is NEXA's own (`derived`), made only because NEXA added
+    // this part; what the answer itself says carries what is kept as it is.
+    if (!slot.carries.empty() && mine.count(np.id)) {
+      using nexa::knowledge::RelationType;
+      auto said = [&](const std::string& a, RelationType t, const std::string& b) {
+        return std::any_of(g.relationships.begin(), g.relationships.end(), [&](const nexa::knowledge::PhysicalRelation& r) { return r.from == a && r.to == b && r.type == t; });
+      };
+      const PartRole carriedRole = cd::roleFrom(slot.carries);
+      std::vector<std::string> ofRole;
+      for (const auto& p : g.parts) if (p.role == carriedRole) ofRole.push_back(p.id);
+      // the lowest: the one that stands above none of the others
+      std::string lowest;
+      for (const auto& id : ofRole)
+        if (std::none_of(ofRole.begin(), ofRole.end(), [&](const std::string& other) { return other != id && (said(id, RelationType::Above, other) || said(other, RelationType::Below, id)); })) { lowest = id; break; }
+      // then down what carries it, to the part nothing carries
+      std::string bottom = lowest;
+      for (int guard = 0; !bottom.empty() && guard < 16; ++guard) {
+        std::string under;
+        for (const auto& r : g.relationships) if (r.type == RelationType::Supports && r.to == bottom && r.from != bottom) { under = r.from; break; }
+        if (under.empty()) break;
+        bottom = under;
+      }
+      if (!bottom.empty() && bottom != np.id) {
+        nexa::knowledge::PhysicalRelation rel;
+        rel.from = np.id; rel.to = bottom; rel.type = nexa::knowledge::RelationType::Supports;
+        rel.provenance = Provenance::Derived;
+        rel.note = "NEXA added '" + np.name + "' to carry what stands above it; the answer did not say what it carries";
+        g.relationships.push_back(rel);
+        o.how += ", under '" + bottom + "', which it carries";
       }
     }
     g.parts.push_back(np);

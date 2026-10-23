@@ -309,6 +309,8 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 	CardArrival = FCurveSequence(0.f, 0.22f, ECurveEaseFunction::CubicOut);
 	Subsystem = InArgs._Subsystem;
 	Camera = InArgs._Camera;
+	// the steps' stopwatch runs on the engine's clock, drawn or not (UpdateStopwatch)
+	StopwatchTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateSP(this, &SNexaStudioPanel::OnStopwatchTick));
 	RefreshDetails();
 
 	// The panel covers the whole viewport, and a widget that covers the whole viewport at the default visibility is
@@ -368,6 +370,52 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 
 // The size the interface is actually laid out in, reported once. If this is larger than the window, everything
 // pinned right or bottom is drawn off the screen, which is exactly what it looks like.
+SNexaStudioPanel::~SNexaStudioPanel()
+{
+	if (StopwatchTicker.IsValid()) FTSTicker::GetCoreTicker().RemoveTicker(StopwatchTicker);
+}
+
+bool SNexaStudioPanel::OnStopwatchTick(float)
+{
+	if (FSlateApplication::IsInitialized()) UpdateStopwatch(FSlateApplication::Get().GetCurrentTime());   // Tick's own clock
+	return true;   // keep ticking
+}
+
+// When a run starts, when each step starts, and when the model last said anything. Runs from Tick and from the core
+// ticker, so the steps are timed while the window is minimised too (2026-10-22: the owner's run of 12:46 showed "Naming
+// the thing and its systems 7 m 32 s" for a step that took 39 s - the window was not drawn, so this did not run, and
+// the whole time went to the first step). Unchanged otherwise: the same steps, the same log lines.
+void SNexaStudioPanel::UpdateStopwatch(double Now)
+{
+	if (!Subsystem.IsValid()) return;
+	const bool U = Subsystem->IsUnderstanding();
+	NowSeconds = Now;
+	if (U && !bStopwatchSawRun) { RunStartedAt = Now; StepStartedAt = Now; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = Now; bStepsOpen = false;
+		ActiveTab = ENexaTab::Steps;   // the run is where things happen now: its steps and their stopwatch
+		bStepsDone = false; bStepsStopped = false; StoppedAtStep = -1;   // the new run's steps start afresh
+		LastPassStep = -1; StructuringPassesSeen = 0; LastStructuringNote.Empty();   // a second request in the same session starts its steps afresh
+		NEXA_UE_LOG(Display, TEXT("NexaSteps: a run started; the step stopwatch is reset")); }
+	if (U)
+	{
+		const int32 Step = CurrentStepIndex();
+		if (Step != StepTimed)
+		{
+			// every step change is logged, so what the card shows can be checked against the log afterwards
+			if (StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed))
+			{
+				StepSeconds[StepTimed] = Now - StepStartedAt;
+				NEXA_UE_LOG(Display, TEXT("NexaSteps: step %d took %.1f s; now step %d"), StepTimed, StepSeconds[StepTimed], Step);
+			}
+			else NEXA_UE_LOG(Display, TEXT("NexaSteps: timing starts at step %d (previous %d)"), Step, StepTimed);
+			StepTimed = Step; StepStartedAt = Now;
+		}
+		const FString Note = Subsystem->UnderstandingProgress();
+		if (Note != LastNoteSeen) { LastNoteSeen = Note; LastNoteChangeAt = Now; }
+	}
+	else if (bStopwatchSawRun && StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed)) { StepSeconds[StepTimed] = Now - StepStartedAt; }
+	bStopwatchSawRun = U;
+}
+
 void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
 {
 	SCompoundWidget::Tick(AllottedGeometry, InCurrentTime, InDeltaTime);
@@ -397,31 +445,8 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 	{
 		// the run finished: say so in words, and leave the steps up, all ticked, until the person says something new
 		const bool U = Subsystem->IsUnderstanding();
-		// the stopwatch: when a run starts, when each step starts, and when the model last said anything
-		NowSeconds = InCurrentTime;
-		if (U && !bWasUnderstanding) { RunStartedAt = InCurrentTime; StepStartedAt = InCurrentTime; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = InCurrentTime; bStepsOpen = false;
-			ActiveTab = ENexaTab::Steps;   // the run is where things happen now: its steps and their stopwatch
-			bStepsDone = false; bStepsStopped = false; StoppedAtStep = -1;   // the new run's steps start afresh
-			LastPassStep = -1; StructuringPassesSeen = 0; LastStructuringNote.Empty();   // a second request in the same session starts its steps afresh
-			NEXA_UE_LOG(Display, TEXT("NexaSteps: a run started; the step stopwatch is reset")); }
-		if (U)
-		{
-			const int32 Now = CurrentStepIndex();
-			if (Now != StepTimed)
-			{
-				// every step change is logged, so what the card shows can be checked against the log afterwards
-				if (StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed))
-				{
-					StepSeconds[StepTimed] = InCurrentTime - StepStartedAt;
-					NEXA_UE_LOG(Display, TEXT("NexaSteps: step %d took %.1f s; now step %d"), StepTimed, StepSeconds[StepTimed], Now);
-				}
-				else NEXA_UE_LOG(Display, TEXT("NexaSteps: timing starts at step %d (previous %d)"), Now, StepTimed);
-				StepTimed = Now; StepStartedAt = InCurrentTime;
-			}
-			const FString Note = Subsystem->UnderstandingProgress();
-			if (Note != LastNoteSeen) { LastNoteSeen = Note; LastNoteChangeAt = InCurrentTime; }
-		}
-		else if (bWasUnderstanding && StepTimed >= 0 && StepSeconds.IsValidIndex(StepTimed)) { StepSeconds[StepTimed] = InCurrentTime - StepStartedAt; }
+		// the stopwatch: kept by UpdateStopwatch, which the core ticker also runs every frame while the window is not drawn
+		UpdateStopwatch(InCurrentTime);
 		// The reply was only ever set on this one transition - a live run finishing - so a loaded or rebuilt
 		// understanding never produced one and the refusal went to the log alone. The block on the card reads the
 		// refusal directly and does not depend on this. Here, only the colour is corrected: a refusal was being
@@ -1942,6 +1967,11 @@ bool SNexaStudioPanel::IsTyping() const
 {
 	return (InstructionBox.IsValid() && InstructionBox->HasKeyboardFocus())
 	    || (SearchBox.IsValid() && SearchBox->HasKeyboardFocus());
+}
+
+FString SNexaStudioPanel::InstructionText() const
+{
+	return InstructionBox.IsValid() ? InstructionBox->GetText().ToString() : FString();
 }
 
 // ---- rows in the drawer -----------------------------------------------------------------------------------------

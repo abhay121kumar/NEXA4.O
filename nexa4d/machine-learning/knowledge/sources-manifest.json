@@ -1,0 +1,29 @@
+{
+ "schema": "nexa.knowledge.sources/v1",
+ "purpose": "Documents NEXA's own model reads to learn what a part of a home is for, what it needs, what it depends on, its sizes and where it goes, each statement kept with the page it came from. Fetched on the owner's instruction of 2026-10-22; only documents that are free to obtain legally. The files stay on this machine (builds/knowledge-sources, not in git); this manifest says where each came from so it can be fetched again.",
+ "not_fetched": "Copyrighted design books (Ching, Building Construction Illustrated; Neufert, Architects' Data; Alexander, A Pattern Language; Architectural Graphic Standards; the Indian National Building Code 2016, sold by BIS) are not downloaded: there is no free legal copy. A copy the owner buys can be read by the same tools from a local path.",
+ "sources": [
+  {"id": "uk-adj", "title": "Approved Document J: Combustion appliances and fuel storage systems (2010 edition incorporating 2010, 2013 and 2022 amendments)", "publisher": "UK Government (DLUHC), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/6336e58be90e0772dc9651a2/ADJ_2022.pdf", "topics": ["chimney", "flue", "hearth", "fireplace", "stove", "air supply"], "jurisdiction": "England"},
+  {"id": "uk-adf1", "title": "Approved Document F Volume 1: Dwellings - Ventilation (2021 edition)", "publisher": "UK Government (DLUHC), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/61deba42d3bf7f054fcc243d/ADF1.pdf", "topics": ["window", "ventilation", "kitchen extract", "bathroom extract"], "jurisdiction": "England"},
+  {"id": "uk-adb", "title": "Approved Document B Volume 1: Dwellings - Fire safety (2026 edition)", "publisher": "UK Government (MHCLG), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/6aa3bb335f6e942efe37f150/AD_B1_2026.pdf", "topics": ["escape window", "stair", "fire"], "jurisdiction": "England"},
+  {"id": "uk-ado", "title": "Approved Document O: Overheating (2021 edition)", "publisher": "UK Government (DLUHC), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/6218c5aad3bf7f4f0b29b624/ADO.pdf", "topics": ["window", "glazing area", "orientation"], "jurisdiction": "England"},
+  {"id": "uk-adk", "title": "Approved Document K: Protection from falling, collision and impact (2013 edition)", "publisher": "UK Government (DCLG), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf", "topics": ["stair", "guarding", "window sill"], "jurisdiction": "England"},
+  {"id": "uk-ada", "title": "Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments)", "publisher": "UK Government (DCLG), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf", "topics": ["foundation", "wall", "floor", "roof structure", "loads"], "jurisdiction": "England"},
+  {"id": "uk-adm1", "title": "Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments)", "publisher": "UK Government (DCLG), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf", "topics": ["door", "entrance", "stair", "room size"], "jurisdiction": "England"},
+  {"id": "uk-adl1", "title": "Approved Document L Volume 1: Dwellings - Conservation of fuel and power (2021 edition incorporating 2023 amendments)", "publisher": "UK Government (DLUHC), for use in England",
+   "url": "https://assets.publishing.service.gov.uk/media/662a2e3e55e1582b6ca7e592/Approved_Document_L__Conservation_of_fuel_and_power__Volume_1_Dwellings__2021_edition_incorporating_2023_amendments.pdf", "topics": ["window", "wall", "roof", "insulation"], "jurisdiction": "England"},
+  {"id": "in-mbbl", "title": "Model Building Bye-Laws 2016", "publisher": "Town and Country Planning Organisation, Ministry of Urban Development (now MoHUA), Government of India",
+   "url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf", "topics": ["room size", "window", "light and ventilation", "stair", "kitchen", "bathroom"], "jurisdiction": "India (a model for state bye-laws)"},
+  {"id": "vitruvius", "title": "Vitruvius, The Ten Books on Architecture (M. H. Morgan translation, 1914)", "publisher": "Project Gutenberg eBook #20239 (public domain in the USA)",
+   "url": "https://www.gutenberg.org/cache/epub/20239/pg20239.txt", "topics": ["architecture thinking", "house", "orientation", "climate", "proportion"], "jurisdiction": "none"},
+  {"id": "downing", "title": "A. J. Downing, The Architecture of Country Houses (1851 edition)", "publisher": "Internet Archive scan architectureofco00down (public domain, OCR text)",
+   "url": "https://archive.org/download/architectureofco00down/architectureofco00down_djvu.txt", "topics": ["architecture thinking", "house plan", "chimney", "window", "room arrangement", "ventilation"], "jurisdiction": "none"}
+ ]
+}

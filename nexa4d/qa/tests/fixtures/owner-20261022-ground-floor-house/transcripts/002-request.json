@@ -1,0 +1,75 @@
+{
+ "body": {
+  "cache_prompt": true,
+  "max_tokens": 420,
+  "messages": [
+   {
+    "content": "You are given a physical thing and its systems, by id. List its essential parts, each under one of those systems, the way an engineer lists them: the dozen or so parts that make it what it is and make it work - not every fastener, and not the accessories around it. Include the parts the request does not mention. Distinct parts stay distinct - an intake valve and an exhaust valve are two parts. A system is never a part; the stages of a cycle, materials and operations are not parts. Short plain names. Reply with the JSON document and nothing else.",
+    "role": "system"
+   },
+   {
+    "content": "Original user request (preserve its counts, requirements and uncertainties):\nmake ground floor house\nThe thing: Ground Floor House. Its systems, by id:\n  foundation (Foundation)\n  structural_frame (Structural Frame)\n  walls (Walls)\n  roof (Roof)\nCandidates from wikidata (use, correct or ignore them; they are not the answer):\n  - floor\n  - window\n  - door\n  - wall\n  - roof\n  - room\n  - basement\n  - attic\n  - majlis\n  - entryway\n  - selamlik\n  - Hashti\n  - Sirong\n  - Batalan\n  - kitchen\n  - interior space\n  - wing\n  - ceiling\n  - balcony\n  - entrance\n  - bedroom\n  - façade\n  - lobby\n  - column\n",
+    "role": "user"
+   }
+  ],
+  "response_format": {
+   "json_schema": {
+    "name": "nexa_contract",
+    "schema": {
+     "$defs": {
+      "systemId": {
+       "enum": [
+        "foundation",
+        "structural_frame",
+        "walls",
+        "roof"
+       ],
+       "type": "string"
+      }
+     },
+     "$id": "nexa/physical-parts/v1",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "description": "The essential parts of the thing, each assigned to one of the systems pass A1 named - the dozen or so parts that make it what it is and make it work, not every fastener and not the accessories around it. System ids are enumerated (NEXA fills $defs.systemId at run time), so a part cannot be filed under a system that does not exist. NEXA derives part ids from the names. Distinct parts stay distinct: an intake valve and an exhaust valve are two parts. Stages of a cycle, materials and operations are not parts.",
+     "properties": {
+      "parts": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+         },
+         "system": {
+          "$ref": "#/$defs/systemId"
+         }
+        },
+        "required": [
+         "system",
+         "name"
+        ],
+        "type": "object"
+       },
+       "maxItems": 25,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "parts"
+     ],
+     "title": "Physical parts (pass A2)",
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "temperature": 0.2
+ },
+ "call": 2,
+ "runtime": "D:\\personal project\\NEXA-3\\.toolchain\\llama.cpp\\llama-server.exe",
+ "url": "http://127.0.0.1:8099/v1/chat/completions",
+ "weights": "D:\\personal project\\NEXA-3\\.toolchain\\models\\qwen2.5-7b-instruct-q4_k_m.gguf"
+}

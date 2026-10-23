@@ -107,7 +107,14 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   cp.subject_type = g.subject_type.empty() ? "understood." + voc::slugify(cp.subject.empty() ? "thing" : cp.subject) : g.subject_type;
   for (const auto& p : g.parts) {
     cp.names[p.id] = p.name; if (!p.material.empty()) cp.materials[p.id] = p.material; cp.provenance[p.id] = p.provenance; if (!p.claim_id.empty()) cp.claim_ids[p.id] = p.claim_id;
-    for (const auto& s : p.sizes) if (std::isfinite(s.si) && s.si > 0.0) { double& v = cp.stated_sizes[p.id][s.measure]; v = std::max(v, s.si); }
+    if (p.count > 1) cp.counts[p.id] = p.count;
+    for (const auto& s : p.sizes) if (std::isfinite(s.si) && s.si > 0.0) {
+      // the best-sourced size of a measure is the one kept; among equally sourced ones, the largest (as before)
+      const int rank = nexa::planning::ConstructionPlan::rankOf(s.provenance);
+      auto& sizes = cp.stated_sizes[p.id]; auto& ranks = cp.stated_rank[p.id];
+      if (!sizes.count(s.measure) || rank > ranks[s.measure]) { sizes[s.measure] = s.si; ranks[s.measure] = rank; }
+      else if (rank == ranks[s.measure]) sizes[s.measure] = std::max(sizes[s.measure], s.si);
+    }
   }
 
   // ---- levels, lowest first
@@ -149,7 +156,12 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   for (std::size_t i = 0; i < ordered.size(); ++i) {
     nexa::planning::Level L; L.part_id = ordered[i]->id; L.name = ordered[i]->name; L.index = static_cast<int>(i); L.elevation_m = z;
     const double h = g.largestOf(L.part_id, "height");
-    if (h >= d.min_storey_m && h <= d.max_storey_m) L.height_m = h; else { L.height_m = d.storey_height_m; defaultHeight = true; }
+    if (h >= d.min_storey_m && h <= d.max_storey_m) L.height_m = h;
+    else {
+      L.height_m = d.storey_height_m; defaultHeight = true;
+      cp.assume(L.part_id, "height", num(d.storey_height_m) + " m", "nobody said how tall it is; NEXA gives a storey " + num(d.storey_height_m) + " m when none is said",
+                "convention", "make the " + L.name + " 3 m tall");
+    }
     z += L.height_m;
     cp.levels.push_back(L);
   }
@@ -227,6 +239,8 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     // a roof whose shape is a plate is flat (a person saying "make the roof flat" states exactly that); any other
     // shape, or none, keeps the pitched default - a default the assumptions already name
     if (const auto* rp = g.part(roof); rp && rp->shape == "plate") { R.kind = "flat"; cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is built flat: its shape is a plate"); }
+    else cp.assume(roof, "shape", "pitched at " + num(R.pitch_deg) + " degrees, reaching " + num(R.overhang_m) + " m past the walls",
+                   "nobody said its shape; NEXA builds a pitched roof when none is said", "convention", "make the " + cp.nameOf(roof) + " flat");
     cp.roof = R;
   }
 
@@ -254,6 +268,8 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   if (fx < d.min_plan_m || fx > d.max_plan_m || fy < d.min_plan_m || fy > d.max_plan_m) {
     fx = d.footprint_x_m; fy = d.footprint_y_m;
     cp.assumptions.push_back("footprint " + std::to_string(static_cast<int>(fx)) + " m by " + std::to_string(static_cast<int>(fy)) + " m: the understanding stated no usable plan size");
+    cp.assume("", "floor plan", num(fx) + " m by " + num(fy) + " m", "nobody said how big it is; NEXA's size for a small storeyed building when none is said",
+              "convention", wallParts.empty() ? std::string() : "make the " + cp.nameOf(wallParts.front()) + " 10 m long");
   }
   cp.footprint = {fx, fy};
   // ---- each storey's own plan size (N8 step 2): a storey stating a usable length and width is built at it; one
@@ -276,10 +292,17 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     struct Side { const char* name; double x0, y0, x1, y1; } sides[] = {{"south", -hx, -hy, hx, -hy}, {"east", hx, -hy, hx, hy}, {"north", hx, hy, -hx, hy}, {"west", -hx, hy, -hx, -hy}};
     for (const auto& s : sides) {
       nexa::planning::WallRun w; w.id = owner + "/" + s.name + "_" + std::to_string(L.index); w.part_id = owner; w.level = L.index; w.side = s.name;
-      w.x0 = s.x0; w.y0 = s.y0; w.x1 = s.x1; w.y1 = s.y1; w.height_m = L.height_m; w.thickness_m = d.wall_thickness_m;
+      // as thick as the understanding says the wall part is (a person's or a document's size first), else this provider's
+      // default, said as an assumption below (2026-10-22: the walls were 0.25 m whatever was known)
+      w.x0 = s.x0; w.y0 = s.y0; w.x1 = s.x1; w.y1 = s.y1; w.height_m = L.height_m;
+      w.thickness_m = wallParts.empty() ? d.wall_thickness_m : cp.statedFirstOf(owner, {"thickness"}, d.wall_thickness_m, 0.05, 1.0);   // a floor's thickness is its slab's, never its walls' 
       cp.walls.push_back(w);
     }
   }
+  if (!cp.levels.empty() && (wallParts.empty() || cp.statedFirstOf(wallParts.front(), {"thickness"}, -1.0, 0.05, 1.0) < 0.0))
+    cp.assume(wallParts.empty() ? std::string() : wallParts.front(), "thickness", num(d.wall_thickness_m) + " m",
+              "nobody said how thick the walls are; NEXA's usual wall when none is said", "convention",
+              wallParts.empty() ? std::string() : "make the " + cp.nameOf(wallParts.front()) + " 0.3 m thick");
 
   // ---- openings: kind from construction vocabulary, host from the plan's relations, spread along the runs. A size the
   //      understanding states for the opening is the size it is built at (2026-10-02: "make the windows bigger" changed
@@ -295,16 +318,32 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     if (o.kind == "door") { o.width_m = 0.9; o.height_m = 2.1; o.sill_m = 0.0; }
     else if (o.kind == "window") { o.width_m = 1.2; o.height_m = 1.2; o.sill_m = 0.9; }
     else { o.width_m = 1.0; o.height_m = 1.0; o.sill_m = 0.6; }
+    const double saidWidth = g.largestOf(p.id, "width"), saidHeight = g.largestOf(p.id, "height");
     o.width_m = statedOr(g, p.id, "width", o.width_m, 0.3, 6.0);
     o.height_m = statedOr(g, p.id, "height", o.height_m, 0.3, 5.0);
+    if (!(saidWidth >= 0.3 && saidWidth <= 6.0) || !(saidHeight >= 0.3 && saidHeight <= 5.0))
+      cp.assume(p.id, "size", num(o.width_m) + " m wide and " + num(o.height_m) + " m tall" + (o.sill_m > 0.0 ? ", " + num(o.sill_m) + " m above the floor" : std::string()),
+                "nobody said how big; NEXA's usual " + o.kind + " size when none is said", "convention", "make the " + p.name + " 1.5 m wide");
     // how many: what someone said, else this provider's convention - the same one the sketch's assumed windows follow.
     // A count above one is always someone's (the model listing a part twice, a person's number, or this convention
     // written into the understanding); only a count of one can be nobody's.
     const bool byConvention = !p.count_stated && p.count <= 1;
     const int wanted = byConvention ? conventionalCount(o.kind, cp.levels.size()) : p.count;
     const int copies = std::clamp(wanted, 1, d.max_opening_copies);
+    // the cap stops a runaway answer; a number a person gave or placed is theirs, and building fewer of it would drop
+    // NEXA's own copies first without a word (2026-10-21: "add 50 windows" left 24, every one of them at the front)
+    if (wanted > d.max_opening_copies && (!p.placed.empty() || p.provenance == "user_stated"))
+      cp.refusals.push_back("the most NEXA builds of the " + p.name + " is " + std::to_string(d.max_opening_copies) + ", and " + std::to_string(wanted) + " were asked for");
     if (byConvention && copies > 1)
       cp.assumptions.push_back(std::to_string(copies) + " of '" + p.name + "', one on each side of each storey: nobody said how many");
+    // said whenever nobody said how many - also when completion has already written the convention's number into the
+    // understanding (2026-10-22: the 8 windows were built and never mentioned, because a count above one read as said)
+    if (!p.count_stated && p.placed.empty() && p.taken.empty()) {
+      const bool conventional = copies == conventionalCount(o.kind, cp.levels.size());
+      const std::string where = copies <= 1 ? "at the front of the " + cp.levels.front().name : conventional ? "one on each side of each floor" : "spread along the walls";
+      cp.assume(p.id, "number and place", std::to_string(copies) + ", " + where, "nobody said how many or where; " + where + " is NEXA's convention",
+                "convention", std::string(!p.name.empty() && (p.name.back() == 's' || p.name.back() == 'S') ? "add 1 " : "add a ") + p.name + " on the " + cp.levels.back().name + " at the back");
+    }
     // the copies a person placed ("add 2 windows on the first floor at the back", N8 step 5) are the LAST ones, where they
     // said; the ones before them follow the convention exactly as they did before, so placing two moves no other window.
     // Copies a person took away keep their turn and are left out (2026-10-19), so taking one moves no other window either.
@@ -316,6 +355,7 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   for (const auto& at : nexa::planning::placeOpeningCopies(openingParts, levelOrder)) {
     const nexa::planning::Opening& o = baseOf[at.part_id];
     nexa::planning::Opening copy = o; if (at.copy > 0) copy.part_id = at.part_id + "#" + std::to_string(at.copy + 1);
+    copy.placed_by_person = at.placed;
     const int level = std::clamp(at.level, 0, static_cast<int>(cp.levels.size()) - 1);
     // the host: what it opens through or is attached to, when that is a wall part; else the storey's run on that side
     std::string host;
@@ -353,6 +393,9 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);
     const double hx = W.x_m / 2.0, hy = W.y_m / 2.0;
     s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(3.0, W.x_m - 2.5), 1.0, std::max(1.0, W.x_m - 1.0));
+    if (!(g.largestOf(p.id, "width") >= 0.5 && g.largestOf(p.id, "width") <= 4.0) || !(g.largestOf(p.id, "length") >= 1.0))
+      cp.assume(p.id, "size", num(s.width_m) + " m wide, running " + num(s.run_m) + " m along the floor", "nobody said how big; NEXA's usual stair when none is said",
+                "convention", "make the " + p.name + " 1.2 m wide");
     const int copies = std::clamp(p.count, 1, d.max_stair_copies);
     for (int c = 0; c < copies; ++c) {
       nexa::planning::Stair copy = s; if (c > 0) copy.part_id = p.id + "#" + std::to_string(c + 1);

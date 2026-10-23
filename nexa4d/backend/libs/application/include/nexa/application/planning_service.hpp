@@ -24,6 +24,7 @@
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/application/completion.hpp"
 #include "nexa/application/request_anchor.hpp"
+#include "nexa/application/sourced_sizes.hpp"
 #include "nexa/planning/capability.hpp"
 #include "nexa/planning/physical_system_plan.hpp"
 #include "nexa/planning/plan.hpp"
@@ -285,6 +286,14 @@ class WorldPlanningService {
   WorldPlanningService(std::shared_ptr<const IPhysicalPlanner> planner, std::shared_ptr<const nexa::planning::ICapabilityRegistry> registry)
       : planner_(std::move(planner)), registry_(std::move(registry)) {}
 
+  /**
+   * The size rules NEXA holds what it builds against (owner's process of 2026-10-22, plan step S4): a regulation's
+   * sizes as NEXA's model read them, from the requirements pack (sizeRules). None: nothing is checked, and the
+   * composition root says so in its log. Set once, by the composition root, before planning.
+   */
+  void useSizeRules(std::vector<nexa::knowledge::NormalizedClaim> rules) { rules_ = std::move(rules); }
+  std::size_t sizeRuleCount() const { return rules_.size(); }
+
   /** `revision`: which build of this understanding this is (1 for the first; a preview or a rebuild after a change is the next). Recorded in every entity's origin. */
 
   /**
@@ -330,6 +339,109 @@ class WorldPlanningService {
                                  const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
                                  const std::vector<std::string>& request_words,
                                  CompletionReport& report, int revision = 1) const {
+    PlanOutcome out = planAndComplete(understanding, candidates, request_words, report, revision);
+    // what the answer left open and this thing's builder settles in its own design (which part a floor stands on, what a
+    // way between floors joins): NEXA takes it as its own assumption, builds, and says it (never asked first)
+    out = adoptOpenDesign(understanding, std::move(out), report, revision);
+    if (rules_.empty() || !out.ok) return out;
+    // What stands, held against the documents NEXA read (2026-10-22, plan S4): a size that breaks a rule for this case,
+    // and that nobody stated, is set to the rule's number in the understanding and the thing is planned once more, so
+    // what is built is what the rule asks; then everything is checked again against what now stands and said.
+    // the checks are amended in place: rules that cannot all hold, or a measure NEXA cannot write, are marked so there
+    const nexa::knowledge::ValidatedPhysicalGraph unamended = understanding;
+    std::vector<SourcedCheck> checks = checkAgainstSources(understanding.graph, builtSizesOf(out.plan), rules_);
+    if (amendForSources(understanding.graph, checks, builtSizesOf(out.plan))) {
+      const bool degraded = understanding.assessment.degraded;
+      const auto original = understanding.original_diagnostics;
+      const auto removed = understanding.removed_information;
+      understanding = revalidate(understanding);
+      if (degraded) understanding.markDegraded(original, removed);
+      PlanOutcome again = plan(understanding, revision);
+      if (again.ok) {
+        again.completion = out.completion;
+        if (!out.completion.is_null()) for (const auto& line : report.lines()) again.plan.assumptions.push_back(line);
+        checks = settleAfterSources(checks, checkAgainstSources(understanding.graph, builtSizesOf(again.plan), rules_));
+        out = again;
+      } else {
+        // the plan before them stands, and so does what NEXA understood before them: nothing half-applied is kept
+        NEXA_LOG_WARNING("Sizes from the documents : the thing could not be planned with them (" + again.detail + "); the plan before them stands");
+        understanding = unamended;
+        checks = checkAgainstSources(understanding.graph, builtSizesOf(out.plan), rules_);
+      }
+    }
+    int set = 0, met = 0;
+    for (const auto& c : checks) { if (c.state == SourcedCheck::State::Changed) ++set; if (c.state == SourcedCheck::State::Meets) ++met; }
+    NEXA_LOG_INFO("Sizes from the documents : " + std::to_string(checks.size()) + " rule(s) for parts of this thing; " + std::to_string(met) + " met, " + std::to_string(set) + " set by them");
+    for (const auto& layer : sourcedLayers(checks)) out.plan.assumed.push_back(layer);
+    return out;
+  }
+
+  /**
+   * A link the answer did not state, under the owner's process of 2026-10-22 (never ask first: assume by a reason, build,
+   * say it). When the construction gate is not met and the chosen builder's own provisional design settles links the
+   * answer left open - the relations it marks as its assumption, such as which part a floor stands on or what a way
+   * between floors joins - NEXA takes those links into the understanding as its own (provenance derived, the reason as
+   * the source), plans again, and keeps them only when the thing can then be built. Each is said in the account after
+   * the build (CreationPlan::assumed). Until then such a choice stayed a provisional note the gate never counted, and the
+   * person was asked first ("What carries the ground floor?", the owner's run of 22 Oct 12:46). Generic: the links are
+   * the builder's, taken by relation type; no part is named here.
+   */
+  PlanOutcome adoptOpenDesign(nexa::knowledge::ValidatedPhysicalGraph& understanding, PlanOutcome out, CompletionReport& report, int revision) const {
+    using nexa::knowledge::PhysicalRelation;
+    using nexa::knowledge::RelationType;
+    if (!out.ok || out.gate.passed || out.design.relations.empty()) return out;
+    nexa::knowledge::ValidatedPhysicalGraph trial = understanding;
+    const std::string because = "nothing in the answer says it, so NEXA took its builder's choice";
+    Json layers = Json::array();
+    for (const auto& r : out.design.relations) {
+      const auto type = nexa::knowledge::relationFrom(r.type);
+      const auto* from = trial.graph.part(r.from);
+      const auto* to = trial.graph.part(r.to);
+      if (!type || !from || !to) continue;
+      const bool stated = std::any_of(trial.graph.relationships.begin(), trial.graph.relationships.end(),
+                                      [&](const PhysicalRelation& x) { return x.from == r.from && x.to == r.to && x.type == *type; });
+      if (stated) continue;
+      PhysicalRelation rel;
+      rel.from = r.from; rel.to = r.to; rel.type = *type; rel.provenance = nexa::knowledge::Provenance::Derived;
+      rel.source = "worked out by NEXA: " + because; rel.note = r.note;
+      std::string what = *type == RelationType::RealizedBy ? "stands on" : *type == RelationType::Connects ? "joins" : nexa::knowledge::name(*type);
+      std::replace(what.begin(), what.end(), '_', ' ');
+      layers.push_back(Json{{"about", r.from}, {"about_name", from->name}, {"what", what}, {"value", "the " + to->name}, {"why", because},
+                            {"basis", "convention"}, {"source", ""}, {"change", ""}});
+      trial.graph.relationships.push_back(rel);   // after the names are read: the parts may move in memory
+    }
+    if (layers.empty()) return out;
+    const bool degraded = trial.assessment.degraded;
+    const auto original = trial.original_diagnostics;
+    const auto removed = trial.removed_information;
+    trial = revalidate(trial);
+    // every check of the understanding, read as admission reads them (before any mark that a piece was left out)
+    bool checked = true;
+    for (int i = 0; i <= static_cast<int>(nexa::knowledge::Dimension::DimensionBounds); ++i)
+      if (trial.assessment.of(static_cast<nexa::knowledge::Dimension>(i)) != nexa::knowledge::Outcome::Pass) checked = false;
+    if (degraded) trial.markDegraded(original, removed);
+    PlanOutcome again = plan(trial, revision);
+    // kept only when the thing can then be built: a choice that leaves the build refused for another reason is not
+    // written, or it would sit in the understanding unsaid and could stand against what the person then answers
+    if (!again.ok || !again.gate.passed || !checked) {
+      NEXA_LOG_INFO("Builder's choices : the thing could still not be built with them; the understanding is kept as it was");
+      return out;
+    }
+    again.completion = out.completion;
+    if (!out.completion.is_null()) for (const auto& line : report.lines()) again.plan.assumptions.push_back(line);
+    for (const auto& l : layers) {
+      again.plan.assumed.push_back(l);
+      NEXA_LOG_INFO("Builder's choice taken : " + l.value("about_name", std::string()) + " " + l.value("what", std::string()) + " " + l.value("value", std::string()) + " - " + because);
+    }
+    understanding = trial;
+    return again;
+  }
+
+  /** planWithCompletion without the documents' size rules: plan, complete what the capability needs, plan again. */
+  PlanOutcome planAndComplete(nexa::knowledge::ValidatedPhysicalGraph& understanding,
+                              const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
+                              const std::vector<std::string>& request_words,
+                              CompletionReport& report, int revision = 1) const {
     // NEXA's own reasoning first, on the UNDERSTANDING (2026-10-02): an understanding saved before a rule existed (the
     // rooms NEXA once misread as floors, a floor order the names settle) is brought up to the rules before it is judged,
     // because admission re-checks the understanding itself. The same reasoning runs again after completion below.
@@ -514,6 +626,7 @@ class WorldPlanningService {
   }
   std::shared_ptr<const IPhysicalPlanner> planner_;
   std::shared_ptr<const nexa::planning::ICapabilityRegistry> registry_;
+  std::vector<nexa::knowledge::NormalizedClaim> rules_;   // useSizeRules (2026-10-22)
 };
 
 }  // namespace nexa::application

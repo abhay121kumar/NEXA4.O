@@ -1,0 +1,270 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "assumed": [
+    "staircase, added: 1. people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way. To change it, say: remove the staircase.",
+    "Roof, shape: pitched at 30 degrees, reaching 0.3 m past the walls. nobody said its shape; NEXA builds a pitched roof when none is said. To change it, say: make the Roof flat.",
+    "Two-Storey Family Home, floor plan: 8 m by 6 m. nobody said how big it is; NEXA's size for a small storeyed building when none is said. To change it, say: make the Walls 10 m long.",
+    "Walls, thickness: 0.25 m. nobody said how thick the walls are; NEXA's usual wall when none is said. To change it, say: make the Walls 0.3 m thick.",
+    "Windows, size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor. nobody said how big; NEXA's usual window size when none is said. To change it, say: make the Windows 1.5 m wide.",
+    "Windows, number and place: 8, one on each side of each floor. nobody said how many or where; one on each side of each floor is NEXA's convention. To change it, say: add 1 Windows on the First Floor at the back.",
+    "Doors, size: 0.9 m wide and 2.1 m tall. nobody said how big; NEXA's usual door size when none is said. To change it, say: make the Doors 1.5 m wide.",
+    "Doors, number and place: 1, at the front of the Ground Floor. nobody said how many or where; at the front of the Ground Floor is NEXA's convention. To change it, say: add 1 Doors on the First Floor at the back.",
+    "staircase, size: 1 m wide, running 3 m along the floor. nobody said how big; NEXA's usual stair when none is said. To change it, say: make the staircase 1.2 m wide.",
+    "Doors, clear width: 0.9 m. meets at least 0.85 m, the rule for any door (Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 40). To change it, say: make the Doors 0.95 m wide.",
+    "Foundation, thickness: 0.5 m. meets at least 0.15 m (Approved Document A: Structure (2004 edition incorporating 2004, 2010 and 2013 amendments), page 38). To change it, say: make the Foundation 0.55 m thick.",
+    "staircase, width: 1 m. meets at least 0.9 m, the rule for any flight (Approved Document M Volume 1: Dwellings - Access to and use of buildings (2015 edition incorporating 2016 amendments), page 13). To change it, say: make the staircase 1.05 m wide."
+   ],
+   "decided": {
+    "ask_score": 0.9999836815201847,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "1034909584616390570",
+   "pieces": 127,
+   "reply": "Built 127 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "level"
+   },
+   "decided": {
+    "ask_score": 1.433323567682626e-06,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 4,
+    "changed": 4,
+    "removed": 1,
+    "unchanged": 122
+   },
+   "hash": "4721126356467807104",
+   "pieces": 130,
+   "reply": "Added a door. There are now 2 doors. It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it. This changed the Walls on the Ground Floor (3 pieces) and the Windows on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (1 piece become 3), and added the Doors on the Ground Floor (1 piece). Nothing else.",
+   "say": "add door in back",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 4,
+    "changed": 4,
+    "removed": 1,
+    "unchanged": 125
+   },
+   "hash": "9239651965268357328",
+   "pieces": 133,
+   "reply": "Added a door in the Walls. There are now 3 doors. It goes on the First Floor, at the front. This changed the Walls on the First Floor (3 pieces) and the Windows on the First Floor (1 piece), rebuilt the Walls on the First Floor (1 piece become 3), and added the Doors on the First Floor (1 piece). Nothing else.",
+   "say": "add a door on the first floor at the front",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 11,
+    "removed": 4,
+    "unchanged": 118
+   },
+   "hash": "16929785018839160371",
+   "pieces": 129,
+   "reply": "Took away a window on the Ground Floor at the front. There are now 7 windows. This changed the Walls on the Ground Floor (3 pieces) and the Doors on the Ground Floor (1 piece), and removed the Walls on the Ground Floor (3 pieces) and the Windows on the Ground Floor (1 piece). Nothing else.",
+   "say": "remove 1 window in front of house ground floor",
+   "turn": 3
+  },
+  {
+   "applied": false,
+   "hash": "16929785018839160371",
+   "offered": "remove Roof",
+   "pieces": 129,
+   "reply": "This home has no part called 'rood'. Did you mean the Roof? Say: remove Roof",
+   "say": "remove rood",
+   "turn": 4
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 5,
+    "removed": 65,
+    "unchanged": 59
+   },
+   "hash": "17582422226786873490",
+   "pieces": 64,
+   "reply": "Took away the Roof. Say \"take that back\" to have it again. This removed the Roof (65 pieces). Nothing else.",
+   "say": "remove roof",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "hash": "16929785018839160371",
+   "pieces": 129,
+   "reply": "Taken back: \"remove roof\". The home is as it was.",
+   "say": "take back",
+   "turn": 6
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 5,
+    "removed": 65,
+    "unchanged": 59
+   },
+   "hash": "17582422226786873490",
+   "pieces": 64,
+   "reply": "Read as \"remove the roof\". Took away the Roof. Say \"take that back\" to have it again. This removed the Roof (65 pieces). Nothing else.",
+   "say": "remove the roof",
+   "turn": 7
+  },
+  {
+   "applied": false,
+   "hash": "17582422226786873490",
+   "pieces": 64,
+   "reply": "NEXA already reads \"take back\" as \"undo\": it takes back your last change.",
+   "say": "take back means what ever previous recent pompt i have given you need to undo",
+   "taught": {
+    "learned": false,
+    "meaning": "undo",
+    "phrase": "take back"
+   },
+   "turn": 8
+  },
+  {
+   "applied": true,
+   "hash": "16929785018839160371",
+   "pieces": 129,
+   "reply": "Taken back: \"remove the roof\". The home is as it was.",
+   "say": "take back",
+   "turn": 9
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 0,
+    "removed": 64,
+    "unchanged": 65
+   },
+   "hash": "13325790952465638604",
+   "pieces": 66,
+   "reply": "The Roof is now flat. This rebuilt the Roof (64 pieces become 1). Nothing else.",
+   "say": "make roof flat",
+   "turn": 10
+  },
+  {
+   "applied": true,
+   "hash": "16929785018839160371",
+   "pieces": 129,
+   "reply": "Taken back: \"make roof flat\". The home is as it was.",
+   "say": "take back",
+   "turn": 11
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "level, side"
+   },
+   "diff": {
+    "added": 0,
+    "changed": 1,
+    "removed": 5,
+    "unchanged": 123
+   },
+   "hash": "925596301818610959",
+   "pieces": 124,
+   "reply": "Took away a window on the First Floor on the left side. There are now 6 windows. NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead. This changed the Walls on the First Floor (1 piece), and removed the Walls on the First Floor (4 pieces) and the Windows 8 on the First Floor (1 piece). Nothing else.",
+   "say": "remove the window",
+   "turn": 12
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 0,
+    "changed": 1,
+    "removed": 5,
+    "unchanged": 123
+   },
+   "hash": "150261377725416520",
+   "pieces": 124,
+   "reply": "Took away a window on the First Floor at the back. There are now 6 windows. This changed the Walls on the First Floor (1 piece), and removed the Walls on the First Floor (4 pieces) and the Windows 7 on the First Floor (1 piece). Nothing else.",
+   "say": "remove the window on the First Floor at the back",
+   "turn": 13
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 10,
+    "changed": 5,
+    "removed": 116,
+    "unchanged": 3
+   },
+   "hash": "9487376308717600595",
+   "pieces": 18,
+   "reply": "Took away the Walls, and the Roof, 6 windows and 3 doors with them. Say \"take that back\" to have them again. The Walls held the Roof, 6 windows and 3 doors, so they went too. This changed the Foundation (1 piece), the Floors on the Ground Floor and the First Floor (1 piece), the Structural Frame on the Ground Floor and the First Floor (1 piece), the staircase (1 piece) and the Ceiling on the Ground Floor (1 piece), rebuilt the Structural Frame on the Ground Floor and the First Floor (2 pieces become 8), added the Floors on the Ground Floor and the First Floor (2 pieces), and removed the Walls on the Ground Floor and the First Floor (40 pieces), the Doors on the Ground Floor and the First Floor (3 pieces), the Windows 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else.",
+   "say": "remove the walls",
+   "turn": 14
+  },
+  {
+   "applied": false,
+   "hash": "9487376308717600595",
+   "pieces": 18,
+   "reply": "NEXA found nothing to change in \"yes\": it asks for nothing to be changed and names no part of this Two-Storey Family Home, so nothing has changed. You can add a part, say where a part is, what it is, or how big it is. For example: make the Foundation 2 m long.",
+   "say": "yes",
+   "turn": 15
+  },
+  {
+   "applied": true,
+   "hash": "150261377725416520",
+   "pieces": 124,
+   "reply": "Taken back: \"remove the walls\". The home is as it was.",
+   "say": "take back",
+   "turn": 16
+  },
+  {
+   "applied": false,
+   "hash": "150261377725416520",
+   "pieces": 124,
+   "reply": "NEXA cannot take a whole floor away yet. This home has the Ground Floor and the First Floor; to have fewer, ask for a new home with the floors you want.",
+   "say": "remove the first floor",
+   "turn": 17
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "level"
+   },
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 124
+   },
+   "hash": "6018091220407959204",
+   "pieces": 130,
+   "reply": "Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it. This added the bathroom on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add bathroom",
+   "turn": 18
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 6,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 124
+   },
+   "hash": "514947534323023942",
+   "pieces": 130,
+   "reply": "Added a bathroom on the Ground Floor. This added the bathroom on the Ground Floor (6 pieces). Nothing else.",
+   "say": "add bathroom on the Ground Floor",
+   "turn": 19
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live1-20261002-0407.json"
+}

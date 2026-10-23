@@ -1,0 +1,613 @@
+{
+ "assessment": {
+  "capability_coverage": "NOT_CHECKED",
+  "degraded": false,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "SEMANTIC_OUTLINE",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "NOT_CHECKED",
+  "reference_integrity": "PASS",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "FAIL",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "FAIL"
+ },
+ "behaviours": [],
+ "capability_requirements": [
+  {
+   "because": "15 understood parts must each become an entity",
+   "for": "construction",
+   "hard": true,
+   "id": "concept.part-entity/v1"
+  },
+  {
+   "because": "parts are mounted in or on other parts or grouped in systems",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.hierarchy/v1"
+  },
+  {
+   "because": "the request asks for 1 stacked levels and the answer represents none",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.storey-stack/v1"
+  },
+  {
+   "because": "parts with the role opening: windows",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.host-opening/v1"
+  },
+  {
+   "because": "15 relations place parts against one another",
+   "for": "construction",
+   "hard": false,
+   "id": "assembly.relation-adjustment/v1"
+  },
+  {
+   "because": "the thing needs fitted precision to work",
+   "for": "construction",
+   "hard": false,
+   "id": "precision.fitted/v1"
+  }
+ ],
+ "capability_selection": {},
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "derived_relations": 0,
+ "diagnostics": [
+  {
+   "code": "GROUP_WITHOUT_PARTS",
+   "detail": "'Air Conditioning Unit' names a group of parts but nothing is mounted in it",
+   "dimension": "structural_self_consistency",
+   "repairable": false,
+   "where": "air_conditioning_unit"
+  },
+  {
+   "code": "LEVEL_COUNT_MISSING",
+   "detail": "the request asks for 1 stacked levels; only 0 were represented",
+   "dimension": "requested_content_coverage",
+   "repairable": false,
+   "where": "levels"
+  }
+ ],
+ "dimensions": [
+  {
+   "measure": "length",
+   "part": "floor_slab",
+   "provenance": "unknown",
+   "si": 100.0,
+   "source": "",
+   "unit": "m",
+   "value": 100.0
+  },
+  {
+   "measure": "width",
+   "part": "floor_slab",
+   "provenance": "unknown",
+   "si": 50.0,
+   "source": "",
+   "unit": "m",
+   "value": 50.0
+  },
+  {
+   "measure": "height",
+   "part": "roof_trusses",
+   "provenance": "unknown",
+   "si": 5.0,
+   "source": "",
+   "unit": "m",
+   "value": 5.0
+  }
+ ],
+ "evidence": {
+  "candidate_components": [],
+  "conflicts": [],
+  "dropped": [],
+  "external_components": [],
+  "external_relations": [],
+  "head": "floor",
+  "kept": 0,
+  "kept_by_class": {},
+  "kept_claim_ids": [],
+  "qualification": {
+   "accepted": [],
+   "rejected": [],
+   "rejection_counts": {},
+   "subject_chosen": "",
+   "subject_note": ""
+  },
+  "sources": [],
+  "store": "bot-0.3.2@1+wikidata-wikidata-probe-20260912@1",
+  "store_available": true,
+  "store_problems": [],
+  "unchecked_reason": "the store knows nothing about 'floor'"
+ },
+ "field_repairs": 0,
+ "ignored_operations": [],
+ "knowledge_claims": 0,
+ "knowledge_source": "bot-0.3.2@1+wikidata-wikidata-probe-20260912@1",
+ "model_identity": {
+  "licence": "Apache-2.0",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 4683074240,
+  "weights_file": "qwen2.5-7b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:a3392d785f213867"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Ground Floor: 5 systems",
+  "15 parts in 5 systems",
+  "Working out how the parts nest",
+  "Working out how the parts connect",
+  "14 parts mounted on others, 15 connections",
+  "Working out what each part is and how big",
+  "3 estimated sizes, every part's role settled",
+  "Estimating materials and shapes",
+  "0 of 15 parts given a material",
+  "Assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency FAIL, requested_content_coverage FAIL, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage NOT_CHECKED, generation SEMANTIC_OUTLINE"
+ ],
+ "original_diagnostics": [],
+ "parts": [
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "floor_slab",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Floor Slab",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "plate",
+   "source": "",
+   "system": "structure"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "staircase",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Staircase",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "circulation",
+   "shape": "profile",
+   "source": "",
+   "system": "structure"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "wall_panels",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Wall Panels",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "plate",
+   "source": "",
+   "system": "structure"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "roof_trusses",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Roof Trusses",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "profile",
+   "source": "",
+   "system": "structure"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "paint",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Paint",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "unknown",
+   "source": "",
+   "system": "finishes"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "curtains",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Curtains",
+   "parent": "wall_panels",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "unknown",
+   "source": "",
+   "system": "finishes"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "light_fixtures",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Light Fixtures",
+   "parent": "roof_trusses",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "fixtures"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "doors",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Doors",
+   "parent": "wall_panels",
+   "provenance": "model_inferred",
+   "role": "circulation",
+   "shape": "unknown",
+   "source": "",
+   "system": "fixtures"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "windows",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Windows",
+   "parent": "wall_panels",
+   "provenance": "model_inferred",
+   "role": "opening",
+   "shape": "unknown",
+   "source": "",
+   "system": "fixtures"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "water_heater",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Water Heater",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "services"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "plumbing_pipes",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Plumbing Pipes",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "services"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "electricity_panel",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Electricity Panel",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "services"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "air_conditioning_unit",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Air Conditioning Unit",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "services"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "refrigerator",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Refrigerator",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "appliances"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "microwave",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Microwave",
+   "parent": "floor_slab",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "unknown",
+   "source": "",
+   "system": "appliances"
+  }
+ ],
+ "precision": "fitted",
+ "protocol_version": "v4-split-b3",
+ "purpose": "",
+ "relation_completion": {
+  "accepted": 0,
+  "asked": 0,
+  "outcomes": [],
+  "repaired": 0,
+  "unanswered": 0,
+  "unresolved": 0
+ },
+ "relationships": [
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "floor_slab",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "wall_panels",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "staircase",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "slides_in"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "wall_panels",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof_trusses",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "water_heater",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "plumbing_pipes",
+   "type": "drives"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "plumbing_pipes",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "slides_in"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "electricity_panel",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "light_fixtures",
+   "type": "drives"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "air_conditioning_unit",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "slides_in"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "doors",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "opens_through"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "windows",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "opens_through"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "floor_slab",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "staircase",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "wall_panels",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "roof_trusses",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "wall_panels",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "light_fixtures",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "doors",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "windows",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor_slab",
+   "type": "above"
+  }
+ ],
+ "removed_information": [],
+ "repair_attempts": 0,
+ "requested_subject": "ground floor",
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 0.002028,
+ "seconds_to_outline": 0.004403,
+ "seconds_total": 0.011421,
+ "section_reasks": 0,
+ "source_prompt": "make ground floor",
+ "states": [],
+ "subject": "Ground Floor",
+ "systems": [
+  {
+   "id": "structure",
+   "materialised_by": [],
+   "materialization": "not_physical",
+   "name": "Structure",
+   "note": "nothing in the answer treats it as a thing; it groups parts",
+   "purpose": ""
+  },
+  {
+   "id": "finishes",
+   "materialised_by": [],
+   "materialization": "unmaterialized",
+   "name": "Finishes",
+   "note": "every part under it is a surface ('Paint', 'Curtains'), and a surface covers something; nothing under it is the thing it covers",
+   "purpose": ""
+  },
+  {
+   "id": "services",
+   "materialised_by": [],
+   "materialization": "not_physical",
+   "name": "Services",
+   "note": "nothing in the answer treats it as a thing; it groups parts",
+   "purpose": ""
+  },
+  {
+   "id": "fixtures",
+   "materialised_by": [
+    "light_fixtures"
+   ],
+   "materialization": "materialized",
+   "name": "Fixtures",
+   "note": "'Light Fixtures' answers to its own name",
+   "purpose": ""
+  },
+  {
+   "id": "appliances",
+   "materialised_by": [],
+   "materialization": "not_physical",
+   "name": "Appliances",
+   "note": "nothing in the answer treats it as a thing; it groups parts",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 0,
+ "uncertainties": [
+  "paint",
+  "curtains",
+  "light_fixtures",
+  "windows",
+  "'Finishes' is named as a system of this thing, and every part under it is a surface ('Paint', 'Curtains'), and a surface covers something; nothing under it is the thing it covers."
+ ],
+ "unsupported_requirements": []
+}

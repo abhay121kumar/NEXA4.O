@@ -1,0 +1,78 @@
+{
+ "subject": "Two-Storey Family Home",
+ "storeys": [
+  {
+   "id": "ground_floor",
+   "name": "Ground Floor"
+  },
+  {
+   "id": "first_floor",
+   "name": "First Floor"
+  }
+ ],
+ "parts": [
+  {
+   "id": "foundation_2",
+   "name": "Foundation",
+   "kind": "structure",
+   "count": 1
+  },
+  {
+   "id": "structural_frame_2",
+   "name": "Structural Frame",
+   "kind": "structure",
+   "count": 1,
+   "on": "foundation_2"
+  },
+  {
+   "id": "roof_2",
+   "name": "Roof",
+   "kind": "structure",
+   "count": 1,
+   "shape": "plate"
+  },
+  {
+   "id": "walls_2",
+   "name": "Walls",
+   "kind": "structure",
+   "count": 1,
+   "on": "structural_frame_2"
+  },
+  {
+   "id": "floors_2",
+   "name": "Floors",
+   "kind": "structure",
+   "count": 1,
+   "on": "structural_frame_2"
+  },
+  {
+   "id": "door",
+   "name": "door",
+   "kind": "opening",
+   "count": 1,
+   "in": "walls_2"
+  },
+  {
+   "id": "window",
+   "name": "window",
+   "kind": "opening",
+   "count": 8,
+   "in": "walls_2"
+  },
+  {
+   "id": "staircase",
+   "name": "staircase",
+   "kind": "way between floors",
+   "count": 1
+  },
+  {
+   "id": "chimini",
+   "name": "chimini",
+   "kind": "structure",
+   "count": 2,
+   "on": "roof_2"
+  }
+ ],
+ "last_change": "add one more chimini on the roof",
+ "nexa_said_last": "NEXA could not find something it can do in \"total 2 chiminis but in the 4d model only 1 showing\", so \"you are saying wrong i said one more\" is not kept. Say it as an instruction, for example: you are saying wrong i said one more means take that back."
+}

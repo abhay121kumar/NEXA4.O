@@ -12,6 +12,8 @@
 //                       TaughtWords on this machine, and read from then on when a sentence is not read otherwise.
 #pragma once
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -168,15 +170,24 @@ struct Teaching { bool is_teaching = false, learned = false; std::string phrase,
 /**
  * "X means Y", "by X I mean Y": the person teaching a phrase. What Y says is found with instructionWithin (or Y read
  * whole); the phrase is kept only when NEXA does not already read it. Not a teaching when there is no "means"/"mean"
- * with words on both sides.
+ * with words on both sides, or when nothing NEXA can do is in Y (2026-10-21: a complaint is not a lesson).
  */
 inline Teaching readTeaching(const nexa::knowledge::PhysicalGraph& g, const std::string& sentence, TaughtWords& taught, const BuiltSizes* built = nullptr) {
   using namespace reading_detail;
   Teaching t;
-  const auto w = wordsOf(sentence);
-  std::size_t m = w.size();
-  for (std::size_t k = 1; k + 1 < w.size(); ++k) if (w[k] == "means" || w[k] == "mean") { m = k; break; }
-  if (m >= w.size()) return t;
+  // The phrase is the words just before "means", in the clause that holds it, from after the last joining word before
+  // it (owner's run of 2026-10-23 11:28: "hmm you don't know about the take bake ? so nexa save this into your model that
+  // take bake means undo my previous suggestion" kept all twenty words before "means" as the phrase). A joining word
+  // with nothing between it and "means" is part of the phrase ("scrap that means undo" teaches "scrap that").
+  std::vector<std::string> w; std::size_t m = 0; bool found = false;
+  for (const auto& clause : clausesOf(sentence)) {
+    for (std::size_t k = 1; k + 1 < clause.size(); ++k) if (clause[k] == "means" || clause[k] == "mean") { w = clause; m = k; found = true; break; }
+    if (found) break;
+  }
+  if (!found) return t;
+  { std::size_t cut = 0;
+    for (std::size_t k = 0; k + 1 < m; ++k) if (w[k] == "that" || w[k] == "so" || w[k] == "and" || w[k] == "but" || w[k] == "because") cut = k + 1;
+    if (cut > 0) { w.erase(w.begin(), w.begin() + static_cast<std::ptrdiff_t>(cut)); m -= cut; } }
   // "I mean" is a definition only after "by X" or "when I say X"; elsewhere it corrects what came before ("remove the
   // roof, i mean the top") and is not a teaching
   if (w[m] == "mean" && !(w[0] == "by" || ((w[0] == "when" || w[0] == "if") && w.size() > 2 && w[1] == "i"))) return t;
@@ -186,21 +197,32 @@ inline Teaching readTeaching(const nexa::knowledge::PhysicalGraph& g, const std:
   if (from + 1 < to && (w[from] == "when" || w[from] == "if") && w[from + 1] == "i") from += 2;
   if (from < to && w[from] == "say") ++from;                           // "when i say take back i mean undo"
   if (from >= to) return t;
-  t.is_teaching = true;
-  t.phrase = joined(w, from, to);
+  const std::string phrase = joined(w, from, to);
   const std::string rest = joined(w, m + 1, w.size());
   std::string outcome;
-  std::string instruction = readsAsInstruction(g, rest, built, outcome) ? rest : instructionWithin(g, rest, built);
+  std::string instruction;
+  if (readsAsInstruction(g, rest, built, outcome)) {
+    // the fewest words that read the same: "undo my previous suggestion" means "undo" (2026-10-23), as instructionWithin
+    // shortens what it finds
+    const auto rw = wordsOf(rest);
+    std::size_t end = rw.size();
+    while (end > 1) { std::string shorter; if (!readsAsInstruction(g, joined(rw, 0, end - 1), built, shorter) || shorter != outcome) break; --end; }
+    instruction = joined(rw, 0, end);
+  } else instruction = instructionWithin(g, rest, built);
   if (instruction.empty()) {
     // the explanation names no instruction of its own; its last action word may be the meaning ("... you need to undo")
     const auto rw = wordsOf(rest);
     for (std::size_t k = rw.size(); k-- > 0;) if (nexa::intent::ModificationInterpreter::isActionWord(rw[k]) && readsAsInstruction(g, joined(rw, k, rw.size()), built, outcome)) { instruction = joined(rw, k, rw.size()); break; }
   }
+  // a "means" with nothing NEXA can do after it is not a phrase being taught: "you are saying wrong i said one more means
+  // total 2 chiminis but in the 4d model only 1 showing" is the person saying what they meant and what they see (owner's
+  // run of 2026-10-21, answered "... is not kept. Say it as an instruction"); it is read as any other sentence
   if (instruction.empty()) {
-    t.reply = "NEXA could not find something it can do in \"" + rest + "\", so \"" + t.phrase + "\" is not kept. Say it as an instruction, for example: "
-            + t.phrase + " means take that back.";
+    NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" has \"" + w[m] + "\" but nothing NEXA can do after it; not a phrase being taught");
     return t;
   }
+  t.is_teaching = true;
+  t.phrase = phrase;
   t.meaning = instruction;
   std::string phraseOutcome, meaningOutcome;
   const bool phraseReads = readsAsInstruction(g, t.phrase, built, phraseOutcome);
@@ -221,6 +243,171 @@ inline Teaching readTeaching(const nexa::knowledge::PhysicalGraph& g, const std:
 }
 
 
+/**
+ * A sentence the rules do not read at all, read through a slip in one word (owner's run of 2026-10-23 11:28: "take
+ * bake", "take nake" and "now take bake" were refused as 'I do not know the word "take"', a word NEXA knows). Each
+ * word NEXA does not know is put, in turn, as a word it does know that is close in spelling:
+ *   - a word of the reader's own phrases ("back", "away", "off", "out" - where the reader matches a word by its
+ *     spelling, as in "take that back"): close when at least one of its letters stands where it is and no more than
+ *     three differ, because the place in the sentence already narrows it to these few words;
+ *   - any other word the reader knows ("bigger", "flat"): one letter off for a short word, two for a longer one, as
+ *     the reader's own near-miss rule says.
+ * A corrected sentence counts only when the rules read it. The closest one wins; two equally close corrections that
+ * read differently settle nothing, and the sentence is left as it was. Returns the corrected sentence, or empty.
+ * Generic: the candidates are the reader's vocabulary; no sentence or part is named here. A misspelt PART is not this
+ * function's: the rules already answer it with a question, which stays until the owner rules on asking (2026-10-23).
+ */
+inline std::string slipRead(const nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr) {
+  using namespace reading_detail;
+  const auto w = wordsOf(sentence);
+  if (w.empty() || w.size() > 12) return {};   // a slip in a short instruction, not a reading of a long explanation
+  static const std::vector<std::string> phraseWords = {"back", "away", "off", "out"};
+  static const std::vector<std::string> fillers = {"the", "and", "now", "please", "that", "this", "you", "your", "can", "could", "would", "will", "for",
+                                                   "with", "from", "all", "one", "more", "less", "again", "just", "not", "yes", "hmm", "okay"};
+  std::vector<std::string> partWords;
+  for (const auto& p : g.parts) for (const auto& x : wordsOf(p.name)) partWords.push_back(x);
+  auto in = [](const std::vector<std::string>& v, const std::string& x) { return std::find(v.begin(), v.end(), x) != v.end(); };
+  auto sameAt = [](const std::string& a, const std::string& b) { for (std::size_t i = 0; i < a.size() && i < b.size(); ++i) if (a[i] == b[i]) return true; return false; };
+  struct Found { std::size_t d; std::string sentence, outcome; };
+  std::vector<Found> found;
+  for (std::size_t i = 0; i < w.size(); ++i) {
+    const std::string& x = w[i];
+    if (x.size() < 3 || std::any_of(x.begin(), x.end(), [](unsigned char c) { return std::isdigit(c) != 0; })) continue;
+    if (nexa::intent::ModificationInterpreter::knowsWord(x) || in(phraseWords, x) || in(fillers, x) || in(partWords, x)) continue;
+    auto tryWord = [&](const std::string& k, std::size_t d) {
+      std::vector<std::string> v = w; v[i] = k;
+      const std::string s = joined(v, 0, v.size());
+      std::string outcome;
+      if (readsAsInstruction(g, s, built, outcome)) found.push_back({d, s, outcome});
+    };
+    for (const auto& k : phraseWords) {
+      const std::size_t d = amendment_detail::editDistance(x, k);
+      if (d <= 3 && d < x.size() && sameAt(x, k)) tryWord(k, d);
+    }
+    const std::string near = nexa::intent::ModificationInterpreter::nearestKnownWord(x);
+    if (!near.empty()) tryWord(near, amendment_detail::editDistance(x, near));
+  }
+  if (found.empty()) return {};
+  std::sort(found.begin(), found.end(), [](const Found& a, const Found& b) { return a.d < b.d; });
+  for (std::size_t k = 1; k < found.size() && found[k].d == found[0].d; ++k)
+    if (found[k].outcome != found[0].outcome) { NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" has two equally close readings; neither is taken"); return {}; }
+  NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" read through a slip as \"" + found[0].sentence + "\"");
+  return found[0].sentence;
+}
+
+/**
+ * A slip in the word that says WHERE or HOW MANY, in a sentence the rules read only by assuming it (owner's run of
+ * 2026-10-23 11:28: in "add 20 windows in the fron 1st floor" the word "fron" was ignored, and the reply said NEXA chose
+ * the side because nobody said one). `read` is what the rules made of `sentence`. A word NEXA does not know, one letter
+ * from exactly one word of the kind NEXA had to assume (a side, a floor, a count - the reader's own answers to "where"
+ * and "how many"), is read as that word, but only when the sentence then reads with that assumption gone; when two such
+ * words in one sentence would each do it, neither is taken. Returns the corrected sentence, or empty.
+ */
+inline std::string slipFillsAssumption(const nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const Amendment& read, const BuiltSizes* built = nullptr) {
+  using namespace reading_detail;
+  if (!read.applied || !read.assumed.open()) return {};
+  static const std::map<std::string, std::vector<std::string>> kinds = {
+      {"side", {"front", "back", "left", "right", "north", "south", "east", "west", "rear"}},
+      {"level", {"ground", "first", "second", "third", "fourth", "top", "upper", "lower", "upstairs", "downstairs", "bottom"}},
+      {"count", {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"}}};
+  std::vector<std::string> candidates;
+  for (const auto& m : read.assumed.missing) if (const auto it = kinds.find(m); it != kinds.end()) candidates.insert(candidates.end(), it->second.begin(), it->second.end());
+  if (candidates.empty()) return {};
+  std::vector<std::string> partWords;
+  for (const auto& p : g.parts) for (const auto& x : wordsOf(p.name)) partWords.push_back(x);
+  auto in = [](const std::vector<std::string>& v, const std::string& x) { return std::find(v.begin(), v.end(), x) != v.end(); };
+  const auto w = wordsOf(sentence);
+  std::string found; int finds = 0;
+  for (std::size_t i = 0; i < w.size(); ++i) {
+    const std::string& x = w[i];
+    if (x.size() < 3 || std::any_of(x.begin(), x.end(), [](unsigned char c) { return std::isdigit(c) != 0; })) continue;
+    if (nexa::intent::ModificationInterpreter::knowsWord(x) || in(candidates, x) || in(partWords, x)) continue;
+    std::string near; std::size_t nearD = 99; bool tie = false;
+    for (const auto& k : candidates) {
+      const std::size_t d = amendment_detail::editDistance(x, k);
+      if (d < nearD) { nearD = d; near = k; tie = false; } else if (d == nearD && k != near) tie = true;
+    }
+    if (near.empty() || tie || nearD > 1) continue;
+    std::vector<std::string> v = w; v[i] = near;
+    const std::string s = joined(v, 0, v.size());
+    nexa::knowledge::PhysicalGraph trial = g;
+    const Amendment b = amendUnderstandingImpl(trial, s, built, 1);
+    if (b.applied && (!b.assumed.open() || b.assumed.missing.size() < read.assumed.missing.size())) { found = s; ++finds; }
+  }
+  if (finds != 1) return {};
+  NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" read through a slip as \"" + found + "\" - it says what NEXA would have assumed");
+  return found;
+}
+
+/**
+ * "one more X" or "another X" speaks of an X that exists (owner's run of 2026-10-23 14:19: after "add chimini", "add one
+ * more cimini" added a new part called "cimini"). `trial` is `g` after the rules read `sentence` (`read`). When that
+ * reading added exactly one new part, and the reader's own near-miss rule finds exactly one existing part whose name it
+ * is a slip of, the sentence is read with that part's name - kept only when the rules then add to that part and make
+ * no new one. Returns the corrected sentence, or empty. A thing with no such near part is still a new thing.
+ */
+inline std::string oneMoreOfAPart(const nexa::knowledge::PhysicalGraph& g, const nexa::knowledge::PhysicalGraph& trial, const std::string& sentence,
+                                  const Amendment& read, const BuiltSizes* built = nullptr) {
+  using namespace reading_detail;
+  if (!read.applied) return {};
+  const auto w = wordsOf(sentence);
+  if (std::none_of(w.begin(), w.end(), [](const std::string& x) { return x == "more" || x == "another"; })) return {};
+  const nexa::knowledge::PhysicalPart* added = nullptr; int newParts = 0;
+  for (const auto& p : trial.parts) if (!g.part(p.id)) { added = &p; ++newParts; }
+  if (newParts != 1 || !added) return {};
+  const nexa::knowledge::PhysicalPart* meant = amendment_detail::nearestPart(g, added->name);
+  if (!meant) return {};
+  const auto said = wordsOf(added->name);
+  if (said.empty()) return {};
+  // the words of the new part's name, where they stand in the sentence, put as the existing part's name
+  std::vector<std::string> v;
+  bool replaced = false;
+  for (std::size_t i = 0; i < w.size();) {
+    if (!replaced && i + said.size() <= w.size() && std::equal(said.begin(), said.end(), w.begin() + static_cast<std::ptrdiff_t>(i))) {
+      for (const auto& x : wordsOf(meant->name)) v.push_back(x);
+      i += said.size(); replaced = true;
+    } else v.push_back(w[i++]);
+  }
+  if (!replaced) return {};
+  const std::string s = joined(v, 0, v.size());
+  nexa::knowledge::PhysicalGraph again = g;
+  const Amendment b = amendUnderstandingImpl(again, s, built, 1);
+  const auto* before = g.part(meant->id); const auto* after = again.part(meant->id);
+  bool anyNew = false; for (const auto& p : again.parts) if (!g.part(p.id)) anyNew = true;
+  if (!b.applied || anyNew || !before || !after || after->count <= before->count) return {};
+  NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" read as \"" + s + "\" - one more of the " + meant->name + ", whose name it is a slip of");
+  return s;
+}
+
+/**
+ * The sentence without NEXA's name where the person opens by speaking to it (owner's run of 2026-10-23 14:19: "nexa create
+ * ground floor house only" was refused as "a nexa create ground floor house"). The name, after at most one word of
+ * greeting ("hey", "hi", "hello", "ok", "okay"), and a comma or colon after it, are not part of what is asked. The rest
+ * is returned as written. Left as said: a sentence that is only the name or a greeting, and one where the name comes
+ * later ("good nexa").
+ */
+inline std::string withoutAddress(const std::string& sentence) {
+  auto lower = [](std::string s) { for (auto& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c))); return s; };
+  std::size_t i = 0;
+  auto skipSpace = [&] { while (i < sentence.size() && std::isspace(static_cast<unsigned char>(sentence[i]))) ++i; };
+  auto word = [&](std::size_t at) { std::size_t e = at; while (e < sentence.size() && std::isalpha(static_cast<unsigned char>(sentence[e]))) ++e; return std::make_pair(lower(sentence.substr(at, e - at)), e); };
+  skipSpace();
+  auto [first, afterFirst] = word(i);
+  std::size_t nameEnd = std::string::npos;
+  if (first == "nexa") nameEnd = afterFirst;
+  else if (first == "hey" || first == "hi" || first == "hello" || first == "ok" || first == "okay") {
+    std::size_t j = afterFirst;
+    while (j < sentence.size() && (std::isspace(static_cast<unsigned char>(sentence[j])) || sentence[j] == ',')) ++j;
+    auto [second, afterSecond] = word(j);
+    if (second == "nexa") nameEnd = afterSecond;
+  }
+  if (nameEnd == std::string::npos) return sentence;
+  std::size_t rest = nameEnd;
+  while (rest < sentence.size() && (std::isspace(static_cast<unsigned char>(sentence[rest])) || sentence[rest] == ',' || sentence[rest] == ':')) ++rest;
+  if (rest >= sentence.size()) return sentence;   // only the name: nothing else was said
+  return sentence.substr(rest);
+}
+
 /** What to read for a sentence, decided before anything is read (2026-10-19): the sentence itself; or it teaches a
  *  phrase (`teaching`); or a taught phrase or the instruction inside it is read instead (`sentence`, and `note` says so). */
 struct SentenceToRead { std::string sentence, note; Teaching teaching; };
@@ -237,13 +424,20 @@ inline SentenceToRead sentenceToRead(const nexa::knowledge::PhysicalGraph& g, co
   const auto m = nexa::intent::ModificationInterpreter::read(sentence);
   if (m.understood && (m.verb == "undo" || m.verb == "redo")) return out;
   if (!nexa::intent::hypotheticalChange(sentence).empty()) return out;
-  { nexa::knowledge::PhysicalGraph trial = g; if (amendUnderstandingImpl(trial, sentence, built, 1).understood) return out; }
+  { nexa::knowledge::PhysicalGraph trial = g;
+    const Amendment a = amendUnderstandingImpl(trial, sentence, built, 1);
+    if (a.understood) {
+      if (const std::string fixed = slipFillsAssumption(g, sentence, a, built); !fixed.empty()) { out.sentence = fixed; out.note = "Read as \"" + fixed + "\"."; }
+      else if (const std::string meant = oneMoreOfAPart(g, trial, sentence, a, built); !meant.empty()) { out.sentence = meant; out.note = "Read as \"" + meant + "\"."; }
+      return out;
+    } }
   if (const std::string rw = taught.rewrite(sentence); !rw.empty() && rw != sentence) {
     out.sentence = rw; out.note = "Read as you taught: \"" + rw + "\".";
     NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" read through taught words as \"" + rw + "\"");
     return out;
   }
-  if (const std::string inner = instructionWithin(g, sentence, built); !inner.empty()) { out.sentence = inner; out.note = "Read as \"" + inner + "\"."; }
+  if (const std::string inner = instructionWithin(g, sentence, built); !inner.empty()) { out.sentence = inner; out.note = "Read as \"" + inner + "\"."; return out; }
+  if (const std::string slip = slipRead(g, sentence, built); !slip.empty()) { out.sentence = slip; out.note = "Read as \"" + slip + "\"."; }
   return out;
 }
 

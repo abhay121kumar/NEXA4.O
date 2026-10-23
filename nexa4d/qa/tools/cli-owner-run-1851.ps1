@@ -3,6 +3,9 @@
 # homes, so a question asked by one turn is answered by the next and "take back" takes back the turn before. Judged:
 # applied or not, what was asked (the record's "asked.needs"), and words of the reply. Record under -Out (default
 # docs/results/asking/cli-owner-run-1851-<stamp>) with SHA256SUMS.
+# 2026-10-22, the owner's ruling of that day (never ask first: assume by a reason that is said, build, and let the next
+# words change it): the five turns that asked first now act and say what NEXA chose - "add door in back", "remove the
+# window", "remove the walls", "add bathroom" - and their next words change what NEXA assumed, as they answered before.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-owner-run-1851.ps1 [-Out <dir>]
 param([string]$Out = '')
@@ -19,7 +22,7 @@ if (-not (Test-Path -LiteralPath $Nexa)) { "nexa.exe not found at $Nexa - build 
 
 # say, applied, asked (needs, or '' for none), words the reply must hold
 $turns = @(
-  @{ say = 'add door in back'; applied = $false; asked = 'level'; has = @('a door at the back, but not on which floor', 'Ground Floor or First Floor') },
+  @{ say = 'add door in back'; applied = $true; asked = ''; has = @('It goes on the Ground Floor, at the back.', 'NEXA chose where: ') },
   @{ say = 'add a door on the first floor at the front'; applied = $true; asked = ''; has = @('It goes on the First Floor, at the front') },
   @{ say = 'remove 1 window in front of house ground floor'; applied = $true; asked = ''; has = @('Took away a window on the Ground Floor at the front') },
   @{ say = 'remove rood'; applied = $false; asked = ''; has = @('Did you mean the') },
@@ -30,14 +33,14 @@ $turns = @(
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back: "remove the roof"') },
   @{ say = 'make roof flat'; applied = $true; asked = ''; has = @('now flat') },
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back: "make roof flat"') },
-  @{ say = 'remove the window'; applied = $false; asked = 'level, side'; has = @('but not which', 'Which floor, and which side?') },
+  @{ say = 'remove the window'; applied = $true; asked = ''; has = @('Took away a window on', 'NEXA chose which: ') },
   @{ say = 'first floor, back'; applied = $true; asked = ''; has = @('Took away a window on the First Floor at the back') },
-  @{ say = 'remove the walls'; applied = $false; asked = 'confirm'; has = @('Say yes') },
-  @{ say = 'yes'; applied = $true; asked = ''; has = @('Took away the') },
+  @{ say = 'remove the walls'; applied = $true; asked = ''; has = @('Took away the', 'so they went too') },
+  @{ say = 'yes'; applied = $false; asked = ''; has = @('nothing to change') },
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back') },
   @{ say = 'remove the first floor'; applied = $false; asked = ''; has = @('cannot take a whole floor away') },
-  # the owner's rerun of 21:47: a room's floor question is held, and a slip in the answer still answers it
-  @{ say = 'add bathroom'; applied = $false; asked = 'level'; has = @('Which floor should it be on', 'For example: add a bathroom on the ground floor') },
+  # the owner's rerun of 21:47: a room's floor, now assumed and said, and a slip in the next words still changes it
+  @{ say = 'add bathroom'; applied = $true; asked = ''; has = @('Added a bathroom', 'NEXA chose the') },
   @{ say = 'ground flor'; applied = $true; asked = ''; has = @('Added a bathroom', 'Ground Floor') }
 )
 
@@ -80,7 +83,8 @@ foreach ($answer in $answers) {
     Row $run $what $ok $detail
   }
   # what "take back" gives back is the world as it was: the hash after the last take back equals the hash before "remove the walls"
-  $beforeWalls = $t[14].hash; $afterBack = $t[16].hash
+  # (the turn before it: since 2026-10-22 "remove the walls" is made at once, so its own turn already holds the changed world)
+  $beforeWalls = $t[13].hash; $afterBack = $t[16].hash
   Row $run 'take back after the walls gives the same world back' ($beforeWalls -eq $afterBack) "hash before 'remove the walls' $beforeWalls, after 'take back' $afterBack"
 }
 

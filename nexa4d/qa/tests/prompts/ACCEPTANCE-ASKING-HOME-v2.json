@@ -1,0 +1,23 @@
+{
+  "schema": "nexa.acceptance-asking/v2",
+  "status": "FROZEN 2026-10-22 by the AI agent from the owner's ruling of 2026-10-22 (never ask first: NEXA assumes what was not said by a reason it says, builds, and the person's next words change it); the owner's approval is open. Same sentences as v1 (2026-10-19), which it supersedes; v1 stays as the record of the ask-first rule. Its SHA256 is in ACCEPTANCE-ASKING-HOME-v2.json.sha256 beside it and is checked on every run.",
+  "board_cell": "plan NEXA-UNDERSTAND-ASSUME-BUILD-EXPLAIN-PLAN-2026-10-22.md, step S7",
+  "case": "home",
+  "starts_from": "qa/tests/prompts/ACCEPTANCE-CONVERSATION-HOME-v1.json: the frozen home prompt built, from each of the six frozen answers; the turns below are said in ONE nexa converse process, so what NEXA assumed in one turn can be changed by the next",
+  "rule": "An add or a removal that leaves the floor, the side or the number unsaid is made at once with what NEXA assumes, and the reply says what it chose and why (\"NEXA chose where: ...\"), with how to change it. The next words that name only a floor, a side or a number take that change back and make it again with them; \"yes\" keeps it. Nothing is asked first.",
+  "negative_controls": [
+    {"say": "yes", "when": "nothing has been assumed", "expect": {"applied": false, "reply_contains": "yes"}}
+  ],
+  "turns": [
+    {"say": "add windows 2", "expect": {"applied": true, "assumed": "level, side", "said_contains": ["Added 2 windows", "NEXA chose where: ", "Say another floor or side to move them."]}},
+    {"say": "first floor, back", "expect": {"applied": true, "said_contains": ["Added 2 windows", "They go on the First Floor, at the back."], "note": "the place NEXA assumed, changed by the next words: taken back and made again where they said"}},
+    {"say": "add 2 window at 2nd floor", "expect": {"applied": true, "assumed": "side", "said_contains": ["The 2nd floor counted from the ground is the First Floor.", "NEXA chose where: "]}},
+    {"say": "yes", "expect": {"applied": false, "said_contains": ["Kept as NEXA made it."]}},
+    {"say": "add 2 window at 1st floors", "expect": {"applied": true, "assumed": "side", "said_contains": ["They go on the First Floor", "NEXA chose where: "]}},
+    {"say": "the front", "expect": {"applied": true, "said_contains": ["They go on the First Floor, at the front."]}},
+    {"say": "add another door", "expect": {"applied": true, "assumed": "level, side", "said_contains": ["NEXA chose where: "], "note": "one more door than the one NEXA assumed; asking for THE door claims NEXA's own (N7)"}},
+    {"say": "Make the first floor 50 cm taller.", "expect": {"applied": true, "assumed": "", "note": "a sentence of its own: what NEXA assumed before stands, and this is read as said (N8)"}},
+    {"say": "add four windows in the walls", "expect": {"applied": true, "assumed": "", "note": "N7, frozen: four windows name the four sides; nothing is assumed"}},
+    {"say": "put a chimney on the roof", "expect": {"applied": true, "assumed": "", "note": "N7, frozen: one roof, nothing to assume"}}
+  ]
+}

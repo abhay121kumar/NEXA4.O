@@ -89,7 +89,11 @@ struct CompletionSlot {
   // need is DERIVED - worked out by NEXA, said in plain words - and counts as understood. A customary need (an opening
   // for daylight) stays a provider default, which never counts. `basis` then says the reasoning, not a policy.
   bool entailed = false;
-  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}, {"entailed", entailed}}; }
+  // the role of what the part filling this slot carries, at the bottom of what already rests on it ("level": what carries
+  // the lowest level down to the ground), or "" (2026-10-23, the owner's run of 14:19: the foundation NEXA added stood
+  // unrelated beside the ground floor it was added for, and the gate asked "What carries the ground floor?")
+  std::string carries;
+  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}, {"entailed", entailed}, {"carries", carries}}; }
 };
 
 /**
