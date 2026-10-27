@@ -1,0 +1,23 @@
+STAGE 0 | site | 0.00 s to 0.50 s | 0 pieces
+STAGE 1 | Foundation | 0.50 s to 2.50 s | 1 pieces
+STAGE 2 | Ground Floor structure | 2.50 s to 4.50 s | 20 pieces
+STAGE 3 | First Floor structure | 4.50 s to 6.50 s | 17 pieces
+STAGE 4 | Roof | 6.50 s to 8.50 s | 64 pieces
+STAGE 5 | openings and finish | 8.50 s to 10.50 s | 10 pieces
+AT 0.00 s | site | 0 of 112 pieces stand, 0 rising
+AT 0.00 s | site | 0 of 112 pieces stand, 0 rising
+AT 0.25 s | site | 0 of 112 pieces stand, 0 rising
+AT 0.50 s | Foundation | 0 of 112 pieces stand, 0 rising
+AT 1.50 s | Foundation | 0 of 112 pieces stand, 1 rising
+AT 2.50 s | Ground Floor structure | 1 of 112 pieces stand, 0 rising
+AT 3.50 s | Ground Floor structure | 1 of 112 pieces stand, 20 rising
+AT 4.50 s | First Floor structure | 21 of 112 pieces stand, 0 rising
+AT 5.50 s | First Floor structure | 21 of 112 pieces stand, 17 rising
+AT 6.50 s | Roof | 38 of 112 pieces stand, 0 rising
+AT 7.50 s | Roof | 38 of 112 pieces stand, 64 rising
+AT 8.50 s | openings and finish | 102 of 112 pieces stand, 0 rising
+AT 9.50 s | openings and finish | 102 of 112 pieces stand, 10 rising
+AT 10.50 s | openings and finish | 112 of 112 pieces stand, 0 rising
+AT 0.00 s | site | 0 of 112 pieces stand, 0 rising
+Hash 1540029168197231633 before and after reading every time: the same
+RECORD {"at":[{"rising":0,"stage":"site","standing":0,"t":0.0},{"rising":0,"stage":"site","standing":0,"t":0.0},{"rising":0,"stage":"site","standing":0,"t":0.25},{"rising":0,"stage":"Foundation","standing":0,"t":0.5},{"rising":1,"stage":"Foundation","standing":0,"t":1.5},{"rising":0,"stage":"Ground Floor structure","standing":1,"t":2.5},{"rising":20,"stage":"Ground Floor structure","standing":1,"t":3.5},{"rising":0,"stage":"First Floor structure","standing":21,"t":4.5},{"rising":17,"stage":"First Floor structure","standing":21,"t":5.5},{"rising":0,"stage":"Roof","standing":38,"t":6.5},{"rising":64,"stage":"Roof","standing":38,"t":7.5},{"rising":0,"stage":"openings and finish","standing":102,"t":8.5},{"rising":10,"stage":"openings and finish","standing":102,"t":9.5},{"rising":0,"stage":"openings and finish","standing":112,"t":10.5},{"rising":0,"stage":"site","standing":0,"t":0.0}],"duration_s":10.5,"hash":"1540029168197231633","pieces":112,"stages":[{"end_s":0.5,"index":0,"name":"site","pieces":0,"start_s":0.0},{"end_s":2.5,"index":1,"name":"Foundation","pieces":1,"start_s":0.5},{"end_s":4.5,"index":2,"name":"Ground Floor structure","pieces":20,"start_s":2.5},{"end_s":6.5,"index":3,"name":"First Floor structure","pieces":17,"start_s":4.5},{"end_s":8.5,"index":4,"name":"Roof","pieces":64,"start_s":6.5},{"end_s":10.5,"index":5,"name":"openings and finish","pieces":10,"start_s":8.5}],"understanding":"D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\live-variants-20261002\\live2-20261002-0525.json"}

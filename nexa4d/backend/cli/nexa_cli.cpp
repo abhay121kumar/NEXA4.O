@@ -652,7 +652,11 @@ int cmdAmend(const std::string& understandingPath, const std::string& sentence, 
   // N8 step 1: the difference the sentence makes to what is built, before anything is built
   if (planBefore.ok) {
     const nexa::application::PlanOutcome planAfter = planFor(u, 2);
-    if (planAfter.ok) say_line(nexa::creation::impactOf(nexa::creation::diffPlans(planBefore.plan, planAfter.plan), planBefore.plan, planAfter.plan).words());
+    if (planAfter.ok) {
+      say_line(nexa::creation::impactOf(nexa::creation::diffPlans(planBefore.plan, planAfter.plan), planBefore.plan, planAfter.plan).words());
+      // what the change leaves the thing without, the same words the Studio and `converse` say (2026-10-23)
+      if (const std::string lost = nexa::revision::lostNeedsWords(planBefore.plan, planAfter.plan, nexa::application::amendment_detail::thingWord(u.validated.graph)); !lost.empty()) say_line(lost);
+    }
   }
   for (const auto& d : u.validated.diagnostics) say_line("  " + d.code + " [" + nexa::knowledge::name(d.dimension) + "]: " + d.detail);
   if (!nexa::application::NexaApplication::save(u, outPath)) { say_line("Could not save to " + outPath); return 1; }

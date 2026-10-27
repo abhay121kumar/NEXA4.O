@@ -54,7 +54,7 @@ class SemanticPlanner final : public IPhysicalPlanner {
     // What the sentence itself constrains, typed once here and carried with the plan. Planning never parses a
     // sentence: the anchor does that, and this copies the result so a requirement can be derived from the request.
     {
-      const RequestAnchor anchor = anchorFor(g.source_prompt);
+      const RequestAnchor anchor = anchorFor(g);   // with the number of floors the person said since (2026-10-23)
       s.request.level_count = anchor.level_count;
       s.request.named_level_ordinals = anchor.named_level_ordinals;
       s.request.level_conflict = anchor.level_conflict;
@@ -317,6 +317,10 @@ class WorldPlanningService {
       if (metBefore) {
         const std::string what = gate.missing[i].substr(0, gate.missing[i].find(" ("));
         judged.present.push_back(what + ": none, the person took it away");
+        // what that need is for, in the builder's own words, so the change that took it can say what it leaves (2026-10-23)
+        Json waived{{"slot", id}, {"what", what}, {"need", ""}, {"basis", ""}};
+        for (const auto& s : provider.slots(restored)) if (s.id == id) { waived["need"] = s.need; waived["basis"] = s.basis; }
+        judged.waived.push_back(waived);
         NEXA_LOG_INFO("Construction gate : '" + what + "' is met by the person's word - they took it away");
       } else { judged.missing.push_back(gate.missing[i]); judged.missing_ids.push_back(id); }
     }
@@ -540,6 +544,7 @@ class WorldPlanningService {
     auto built = provider->build(out.system, out.design);
     if (!built.ok) { out.error_code = built.error_code.empty() ? "PROVIDER_FAILED" : built.error_code; out.detail = built.detail; return out; }
     out.plan = std::move(built.plan);
+    out.plan.unmet = out.gate.waived;   // what only the person's word meets, carried with the plan (2026-10-23)
     // N7A.5: how far this actually got. The gate settles CONCEPT_COMPLETE; raising the plan settles GEOMETRY_GENERATED;
     // the capability's own constraint report settles CONSTRAINTS_SATISFIED. Nothing here may award a higher level.
     out.assessment.generation_status = out.gate.passed ? nexa::knowledge::Generation::ConceptComplete : nexa::knowledge::Generation::SemanticOutline;
@@ -602,7 +607,7 @@ class WorldPlanningService {
   }
 
   static nexa::knowledge::ValidatedPhysicalGraph revalidate(const nexa::knowledge::ValidatedPhysicalGraph& u) {
-    auto expected = anchorFor(u.graph.source_prompt).expectations();
+    auto expected = anchorFor(u.graph).expectations();
     return nexa::knowledge::Validator().validate(u.graph, true, expected);
   }
 

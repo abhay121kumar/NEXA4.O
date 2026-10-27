@@ -6,7 +6,8 @@
 // One function for the Studio and the CLI, generic: it reads only what the understanding and the plan carry - no part
 // is named here. Three kinds of assumption, in this order:
 //   1. a part NEXA added that nobody named (provenance derived from NEXA's own working, or a provider default);
-//   2. a size the model estimated (provenance estimated or model_inferred) AND the build used - an estimate the plan
+//   2. a size the model estimated (provenance estimated, model_inferred, or unknown when the model did not say) AND the
+//      build used - an estimate the plan
 //      replaced (a height the floors set, a size outside what is built) is not what stands, so it is not said;
 //   3. a value the provider chose where nothing was said (CreationPlan::assumed), with its reason and how to change it,
 //      and what was held against the documents NEXA read (sourced_sizes.hpp): set by them, or checked and meeting them.
@@ -83,7 +84,9 @@ inline std::vector<AssumedPoint> assumptionsOf(const nexa::knowledge::PhysicalGr
     for (const char* key : {"length", "width", "height", "thickness"})
       for (const auto& d : g.dimensions) {
         if (d.part != p.id || builtKey(d.measure) != key) continue;
-        if (d.provenance != Provenance::Estimated && d.provenance != Provenance::ModelInferred) continue;
+        // a size the model gave without saying how it knew ("unknown") is as much its estimate: the owner's run of
+        // 2026-10-23 14:19 built the ground floor at the model's 100 m by 50 m, labelled so, and never said it
+        if (d.provenance != Provenance::Estimated && d.provenance != Provenance::ModelInferred && d.provenance != Provenance::Unknown) continue;
         if (b->second.set_by.count(key) || !b->second.has(key) || std::abs(b->second.m.at(key) - d.si()) > 0.01) continue;   // the plan built another size
         value += (value.empty() ? "" : ", ") + sizeWords(key, d.si());
         if (first.empty()) first = key;

@@ -19,13 +19,16 @@
 // thread). Nothing is shared, nothing waits.
 #pragma once
 
+#include <algorithm>
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "nexa/application/construction_admission.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/revision_history.hpp"
+#include "nexa/application/understanding_amendment.hpp"
 #include "nexa/creation/change_impact.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
@@ -43,6 +46,28 @@ inline void revalidateAmended(nexa::knowledge::ValidatedPhysicalGraph& v) {
   const nexa::knowledge::ValidatedPhysicalGraph before = v;
   v = nexa::application::WorldPlanningService::revalidate(before);
   if (before.assessment.degraded) v.markDegraded(before.original_diagnostics, before.removed_information);
+}
+
+/**
+ * What a change left the thing without, in the builder's own words: one sentence for each need the new plan meets only
+ * by the person's word (they took away what met it) that the standing plan still met. Empty when nothing was lost.
+ * 2026-10-23, the owner's run of 22:55: "remove fornt door" took away the only door and the reply said only which
+ * pieces changed; the owner asked "how user can enter into the house?". The reason is the provider's completion slot's
+ * ("people go in and out of it, so it needs a way in"), so no part is named here.
+ */
+inline std::string lostNeedsWords(const nexa::planning::CreationPlan& before, const nexa::planning::CreationPlan& after, const std::string& thing) {
+  auto key = [](const nexa::foundation::Json& w) { return w.value("slot", std::string()) + "|" + w.value("what", std::string()); };
+  std::vector<std::string> had;
+  if (before.unmet.is_array()) for (const auto& w : before.unmet) if (w.is_object()) had.push_back(key(w));
+  std::string out;
+  if (!after.unmet.is_array()) return out;
+  for (const auto& w : after.unmet) {
+    if (!w.is_object() || std::find(had.begin(), had.end(), key(w)) != had.end()) continue;
+    const std::string need = w.value("need", std::string()), basis = w.value("basis", std::string()), what = w.value("what", std::string());
+    out += std::string(out.empty() ? "" : " ") + "Now nothing in the " + thing + " is " + (need.empty() ? "a " + what : need)
+         + (basis.empty() ? std::string(".") : ": " + basis + ".");
+  }
+  return out;
 }
 
 struct ChangeOutcome {
@@ -101,6 +126,9 @@ inline ChangeOutcome changeByDiff(const std::string& sentence, nexa::application
     return out;
   }
   out.words = nexa::creation::impactOf(out.regeneration.diff, now.plan, out.outcome.plan).words();
+  // what the change left the thing without, said with the builder's reason (2026-10-23)
+  if (const std::string lost = lostNeedsWords(now.plan, out.outcome.plan, nexa::application::amendment_detail::thingWord(amended.validated.graph)); !lost.empty())
+    out.words += " " + lost;
   revisions.push({sentence, amended, out.outcome.plan, after, out.regeneration.transactions, world.newestTransaction()});
   out.result = ChangeOutcome::Result::Applied;
   return out;

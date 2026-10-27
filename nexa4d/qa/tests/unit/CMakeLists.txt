@@ -234,6 +234,22 @@ target_link_libraries(owner_run_1419_tests PRIVATE nexa_application nexa_creatio
 add_test(NAME unit_owner_run_1419 COMMAND owner_run_1419_tests ${CMAKE_BINARY_DIR}/results/unit-owner-run-1419.json
          ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-ground-floor ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261021-chimney-windows)
 
+# 2026-10-23: the owner's run of 22:55 - a question about three chiminis, "remove the rood" asked, a floor refused, the
+# only door taken away unsaid, a complaint answered with a template, the model's unlabelled sizes unsaid
+# (docs/baseline/OWNER-RUN-2026-10-23-2255-RECORD.md)
+add_executable(owner_run_2255_tests owner_run_2255_tests.cpp)
+target_link_libraries(owner_run_2255_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_owner_run_2255 COMMAND owner_run_2255_tests ${CMAKE_BINARY_DIR}/results/unit-owner-run-2255.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-2255-two-storey ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-2255-door-taken
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-ground-floor ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/live-variants-20261002/live1-20261002-0407.json)
+
+# 2026-10-24: the owner's run of 17:44 - "create only ...", a part said again after it was taken away, a count of three
+# digits, a side or a floor said before the part's name, a room on the roof (docs/baseline/OWNER-RUN-2026-10-24-1744-RECORD.md)
+add_executable(owner_run_1744_tests owner_run_1744_tests.cpp)
+target_link_libraries(owner_run_1744_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_owner_run_1744 COMMAND owner_run_1744_tests ${CMAKE_BINARY_DIR}/results/unit-owner-run-1744.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261024-1744-ground-floor ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-2255-two-storey)
+
 # 2026-10-22 (plan S4): what stands, held against the regulations NEXA's model read (the frozen requirements pack)
 add_executable(sourced_sizes_tests sourced_sizes_tests.cpp)
 target_link_libraries(sourced_sizes_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)

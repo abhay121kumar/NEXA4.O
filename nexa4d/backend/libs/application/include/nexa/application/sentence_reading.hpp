@@ -427,6 +427,22 @@ inline SentenceToRead sentenceToRead(const nexa::knowledge::PhysicalGraph& g, co
   { nexa::knowledge::PhysicalGraph trial = g;
     const Amendment a = amendUnderstandingImpl(trial, sentence, built, 1);
     if (a.understood) {
+      // A near miss of one part's name, or of a kind of thing NEXA knows, is read with the name it is a slip of - the
+      // reader's own corrected sentence, applied on a copy first - and said; never asked first (owner's process of
+      // 2026-10-22; the owner's run of 2026-10-23 22:55: "remove the rood" was answered "Did you mean the Roof? Say:
+      // remove the Roof." and the owner said it again). The reader offers corrections only when asked at depth 0.
+      if (!a.applied && a.answer.empty()) {
+        nexa::knowledge::PhysicalGraph asked = g;
+        const Amendment offered = amendUnderstandingImpl(asked, sentence, built, 0);
+        if (offered.corrected && !offered.suggestion.empty() && offered.suggestion != sentence) {
+          nexa::knowledge::PhysicalGraph check = g;
+          if (amendUnderstandingImpl(check, offered.suggestion, built, 1).applied) {
+            out.sentence = offered.suggestion; out.note = "Read as \"" + offered.suggestion + "\".";
+            NEXA_LOG_INFO("Sentence reading : \"" + sentence + "\" read as \"" + offered.suggestion + "\" (a near miss of a name, corrected)");
+            return out;
+          }
+        }
+      }
       if (const std::string fixed = slipFillsAssumption(g, sentence, a, built); !fixed.empty()) { out.sentence = fixed; out.note = "Read as \"" + fixed + "\"."; }
       else if (const std::string meant = oneMoreOfAPart(g, trial, sentence, a, built); !meant.empty()) { out.sentence = meant; out.note = "Read as \"" + meant + "\"."; }
       return out;

@@ -344,9 +344,11 @@ bool FNexaQuestionCard::RunTest(const FString&)
 }
 
 // 2026-10-02, the owner's run: "make the roop flat" (a typo) ran the model for four minutes on a thing called "Roop" and
-// asked three questions about it. A sentence about a part this thing does not have is answered at once: it names the
-// part meant, offers the sentence to say, starts nothing and leaves the world as it is; the offered sentence then applies.
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaNearMiss, "NexaStudio.Experience.P10_12_ATypoNamesThePartMeantAndStartsNothing", NexaXFlags)
+// asked three questions about it; from then on the part meant was offered and asked about. The owner's ruling of
+// 2026-10-22 is never to ask first, and in the run of 2026-10-23 22:55 "remove the rood" was answered "Did you mean the
+// Roof?" and said again. A sentence whose only fault is a near miss of one part's name is read with that name, done, and
+// said ("Read as ..."); no model is started.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaNearMiss, "NexaStudio.Experience.P10_12_ATypoIsReadAsThePartMeantAndStartsNoModel", NexaXFlags)
 bool FNexaNearMiss::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
@@ -356,13 +358,11 @@ bool FNexaNearMiss::RunTest(const FString&)
 	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
 	int32 Guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
-	const int32 Before = P->EntityCount(); const uint64 Hash = P->ContentHash();
-	TestFalse(TEXT("the typo is refused"), P->Say(TEXT("make the roop flat"), Reply));
-	TestTrue(TEXT("the reply names the part meant and the sentence to say"), Reply.Contains(TEXT("has no part called 'roop'")) && Reply.Contains(TEXT("Did you mean the Roof?")) && Reply.Contains(TEXT("Say: make the Roof flat")));
-	TestEqual(TEXT("the sentence to say is offered"), P->Suggestion(), FString(TEXT("make the Roof flat")));
+	const int32 Before = P->EntityCount();
+	TestTrue(TEXT("the typo is read as the part meant and done"), P->Say(TEXT("make the roop flat"), Reply));
+	AddInfo(Reply);
+	TestTrue(TEXT("the reply says how it was read"), Reply.StartsWith(TEXT("Read as \"make the Roof flat\".")));
 	TestFalse(TEXT("no model run was started"), P->IsUnderstanding());
-	TestEqual(TEXT("the world is untouched"), P->ContentHash(), Hash);
-	TestTrue(TEXT("the offered sentence applies"), P->Say(P->Suggestion(), Reply));
 	Guard = 0;
 	while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 400) P->Tick(0.016f);
 	// N8: the change is applied as a difference, and the reply says what it changed instead of "built again"
@@ -773,12 +773,23 @@ bool FNexaYesTakesTheOffer::RunTest(const FString&)
 	SettleProjection(P);
 	const int32 Before = P->EntityCount();
 	TestTrue(TEXT("yes with nothing offered says so"), !P->Say(TEXT("yes"), Reply) && Reply.Contains(TEXT("nothing to say yes to")));
-	// never asked first (owner's ruling 2026-10-22): the place is no longer asked; the misspelt word still is offered
-	TestTrue(TEXT("a misspelt thing is offered the spelling NEXA knows"), !P->Say(TEXT("add chimni"), Reply) && Reply.Contains(TEXT("Did you mean a chimney")) && P->Suggestion().Contains(TEXT("chimney")));
+	// never asked first (owner's ruling 2026-10-22; the owner's run of 2026-10-23 22:55): the place is not asked, and a
+	// misspelt thing NEXA knows is read with the spelling it knows and made, and said
+	TestTrue(TEXT("a misspelt thing is read with the spelling NEXA knows, added where NEXA can put it, and said"),
+		P->Say(TEXT("add chimni"), Reply) && Reply.StartsWith(TEXT("Read as \"add chimney\".")) && Reply.Contains(TEXT("Added a chimney")) && Reply.Contains(TEXT("NEXA does not know yet where")));
 	AddInfo(Reply);
-	TestTrue(TEXT("yes takes it and adds the chimney where NEXA can put it, and says so"), P->Say(TEXT("ok"), Reply) && Reply.Contains(TEXT("Taking that as")) && Reply.Contains(TEXT("Added a chimney")) && Reply.Contains(TEXT("NEXA does not know yet where")));
 	SettleProjection(P);
 	TestEqual(TEXT("one piece more stands"), P->EntityCount(), Before + 1);
+	// the sentence NEXA offers when what was asked does not fit is what "yes" takes, as the button does; the trials of
+	// smaller numbers past NEXA's limit are refused by the admission on the way, which logs them (as in P10_29)
+	AddExpectedError(TEXT("Admission : refused"), EAutomationExpectedErrorFlags::Contains, 0);
+	AddExpectedError(TEXT("Admission refused because"), EAutomationExpectedErrorFlags::Contains, 0);
+	TestTrue(TEXT("more windows than fit are refused, with the number that fits offered"), !P->Say(TEXT("add 50 windows"), Reply) && Reply.Contains(TEXT("For example: add ")) && !P->Suggestion().IsEmpty());
+	AddInfo(Reply);
+	const FString Offered = P->Suggestion();
+	TestTrue(TEXT("yes takes the offered sentence and makes it"), P->Say(TEXT("yes"), Reply) && Reply.Contains(TEXT("Taking that as \"") + Offered + TEXT("\"")) && Reply.Contains(TEXT("Added ")));
+	AddInfo(Reply);
+	SettleProjection(P);
 	TestTrue(TEXT("add window 2 is two windows, placed where NEXA reasons and said, not a part called window 2"), P->Say(TEXT("add window 2"), Reply) && Reply.Contains(TEXT("Added 2 windows")) && Reply.Contains(TEXT("NEXA chose where: ")) && !Reply.Contains(TEXT("window 2 ")));
 	AddInfo(Reply);
 	return true;
@@ -851,7 +862,15 @@ bool FNexaOwnerRun1851::RunTest(const FString&)
 	AddInfo(Reply);
 	SettleProjection(P);
 	TestTrue(TEXT("and the world has fewer pieces"), P->EntityCount() < BeforeWindow);
-	TestTrue(TEXT("remove rood is offered the Roof"), !P->Say(TEXT("remove rood"), Reply) && Reply.Contains(TEXT("Did you mean the Roof?")));
+	// a near miss of one part's name is read with the name and done, never asked (owner's ruling 2026-10-22; the owner's
+	// run of 2026-10-23 22:55: "remove the rood" was asked "Did you mean the Roof?" and said again); take back returns it
+	const uint64 HBeforeRood = P->ContentHash();
+	TestTrue(TEXT("remove rood is read as the Roof, done and said"), P->Say(TEXT("remove rood"), Reply) && Reply.StartsWith(TEXT("Read as \"remove Roof\".")) && Reply.Contains(TEXT("Took away the Roof")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("take back gives the roof back"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("the home is as it was before"), P->ContentHash(), HBeforeRood);
 	const uint64 HWithRoof = P->ContentHash();
 	TestTrue(TEXT("the instruction inside the long sentence is found and done"),
 		P->Say(TEXT("no i wanted do it, remove the roof i want to see how it look , after then i will take back"), Reply) && Reply.StartsWith(TEXT("Read as \"remove the roof\".")) && Reply.Contains(TEXT("Took away the Roof")));
@@ -870,7 +889,16 @@ bool FNexaOwnerRun1851::RunTest(const FString&)
 	SettleProjection(P);
 	TestTrue(TEXT("first floor, back takes that one instead"), P->Say(TEXT("first floor, back"), Reply) && Reply.Contains(TEXT("Took away a window on the First Floor at the back")));
 	SettleProjection(P);
-	TestTrue(TEXT("a floor is not taken away, said plainly"), !P->Say(TEXT("remove the first floor"), Reply) && Reply.Contains(TEXT("cannot take a whole floor away")));
+	// a floor is taken away with what stood only on it, and said (the owner's runs of 18:51 and of 2026-10-23 22:55 asked
+	// for it; it was refused until then); take back returns it
+	const uint64 HTwoFloors = P->ContentHash();
+	TestTrue(TEXT("a floor is taken away and said"), P->Say(TEXT("remove the first floor"), Reply) && Reply.Contains(TEXT("Took away the")) && Reply.Contains(TEXT("take that back")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestNotEqual(TEXT("the floor is gone from the world"), P->ContentHash(), HTwoFloors);
+	TestTrue(TEXT("take back gives the floor back"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("the home has its two floors again"), P->ContentHash(), HTwoFloors);
 	TestNotEqual(TEXT("the run changed the home"), P->ContentHash(), H0);
 	// the owner's rerun of 21:47: a room's floor, now assumed and said, and "ground flor" changes it - never the local model
 	TestTrue(TEXT("add bathroom is made on the floor NEXA chose, said with why"), P->Say(TEXT("add bathroom"), Reply) && Reply.Contains(TEXT("Added a bathroom")) && Reply.Contains(TEXT("NEXA chose the")) && P->HasPendingAssumption());
@@ -1351,7 +1379,36 @@ bool FNexaWarmRunSaysItIsBuilt::RunTest(const FString&)
 			FirstReply.Contains(TEXT("is built as a rough first version")) && FirstReply.Contains(TEXT("What NEXA assumed")) && !FirstReply.Contains(TEXT("could not build it yet")));
 		TestTrue(FString::Printf(TEXT("delay %.2f s: and the home stands, as the reply says"), Delay), P->EntityCount() >= 120 && P->RefusalText().IsEmpty() && LaterReply.Contains(TEXT("is built")));
 	}
-	TestTrue(TEXT("the owner's case - the final answer parked while the first build was drawn - was reproduced at least once"), Reproduced > 0);
+	AddInfo(FString::Printf(TEXT("the timings above fell the owner's way %d time(s) of 5"), Reproduced));
+	// The owner's case made certain (2026-10-24: in the chain of 00:03 the race above never fell that way; in the chains of
+	// 2026-10-23 15:01 and 17:08 it fell so at one timing of the five, so "at least once" was a race, not a check). The
+	// answers come 0.25 s apart, the first build is started from the sizes milestone, and no frame is drawn while the last
+	// answers land - as a busy frame of a warm run does - so the final answer lands while that build is still being drawn,
+	// every time; then the reply is read exactly when the panel writes it.
+	{
+		FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+		if (!TestNotNull(TEXT("projection"), P)) return false;
+		P->GetComposition().UseAnswerCacheForTests(std::filesystem::path(TCHAR_TO_UTF8(*FixtureDir)), Fixture.value("model_identity", std::string()), Fixture.value("knowledge_source", std::string()), false, 0.25);
+		P->NewWorld(TEXT("warm, certain"));
+		FString Reply;
+		if (!TestTrue(TEXT("certain: the frozen prompt is accepted"), P->Say(TEXT("Create a small two-storey family home with a ground floor and a first floor."), Reply))) return false;
+		int32 Guard = 0;
+		// "still being built" as the subsystem itself parks on it: its staged creation is under way, or pieces wait to be drawn
+		auto StillBuilding = [P]() { return P->IsCreating() || P->HasPendingProjectionWork(); };
+		while (P->IsUnderstanding() && !(P->BuiltFromMilestone() && StillBuilding()) && Guard++ < 20000) { P->Tick(0.016f); FPlatformProcess::Sleep(0.001f); }
+		TestTrue(TEXT("certain: the first build was started from the sizes milestone and is being built while the model works"), P->BuiltFromMilestone() && StillBuilding() && P->IsUnderstanding());
+		double Waited = 0.0;
+		while (P->IsUnderstanding() && !P->UnderstandingAnswerReady() && Waited < 20.0) { FPlatformProcess::Sleep(0.01f); Waited += 0.01; }
+		P->Tick(0.016f);
+		const bool bParked = P->FinalAnswerWaiting();
+		const FString FirstReply = P->BuildAcknowledgement();
+		SettleProjection(P);
+		AddInfo(FString::Printf(TEXT("certain: waited %.2f s for the last answer; parked %d; first reply: %s"), Waited, bParked ? 1 : 0, *FirstReply.Left(160)));
+		TestTrue(TEXT("the owner's case - the final answer parked while the first build was drawn - is reproduced"), bParked);
+		TestTrue(TEXT("and the first reply says the home is built and what NEXA assumed"),
+			FirstReply.Contains(TEXT("is built as a rough first version")) && FirstReply.Contains(TEXT("What NEXA assumed")) && !FirstReply.Contains(TEXT("could not build it yet")));
+		TestTrue(TEXT("and the home stands"), P->EntityCount() >= 120 && P->RefusalText().IsEmpty());
+	}
 	return true;
 }
 
@@ -1418,6 +1475,10 @@ bool FNexaOwnerRun1419::RunTest(const FString&)
 	  P->NewWorld(TEXT("ground floor"));
 	  FString Reply;
 	  TestTrue(TEXT("the owner's sentence is taken"), P->Say(TEXT("make ground floor"), Reply));
+	  // E5: the owner's run promised "a new one takes a few minutes here" and the model took 11 minutes; the reply says
+	  // what was measured on this machine, the range the Steps tab gives
+	  TestTrue(TEXT("the first reply says how long a new answer has taken here, not \"a few minutes\""), Reply.Contains(TEXT("5 to 13 minutes")) && !Reply.Contains(TEXT("a few minutes")));
+	  AddInfo(Reply);
 	  int32 Guard = 0; FString FirstReply;
 	  while (P->IsUnderstanding() && Guard++ < 20000) { P->Tick(0.016f); FPlatformProcess::Sleep(0.001f); }
 	  FirstReply = P->BuildAcknowledgement();
@@ -1427,6 +1488,67 @@ bool FNexaOwnerRun1419::RunTest(const FString&)
 	  TestTrue(TEXT("it is built, with nothing asked"), P->RefusalText().IsEmpty() && P->OpenQuestions().Num() == 0 && P->EntityCount() > 20);
 	  TestTrue(TEXT("the reply says it is built and what NEXA added, the foundation among it, and why"),
 		FirstReply.Contains(TEXT("is built as a rough first version")) && FirstReply.Contains(TEXT("Added, because nobody named them")) && FirstReply.Contains(TEXT("foundation (every storey rests on something"))); }
+	return true;
+}
+
+// The owner's run of 2026-10-23 22:55 (docs/baseline/OWNER-RUN-2026-10-23-2255-RECORD.md), on the owner's own home
+// (qa/tests/fixtures/owner-20261023-2255-two-storey, the answers that run built from):
+//   - "why you have added three different size of chimini ? ..." is answered from what was built - all the same size -
+//     and a bare "why?" still asks about the last refusal (F2);
+//   - after "undo" of "remove the roof" the clock rests at the end of the build, so nothing is drawn before its finish (F9);
+//   - "remove fornt door" says the home now has no way in, with the builder's reason, and the owner's complaint after it
+//     is answered about the door taken away (F5, F6);
+//   - "remove first floor" takes the floor away and says what went with it; "take back" returns it (F4).
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaOwnerRun2255, "NexaStudio.Experience.P10_35_TheOwnersRunOf2255QuestionsTakingAwayAndTheClock", NexaXFlags)
+bool FNexaOwnerRun2255::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Home = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261023-2255-two-storey/understanding.json");
+	TestTrue(TEXT("the owner's home is brought back"), P->LoadUnderstanding(Home, Reply));
+	SettleProjection(P);
+	auto Floors = [&]() { int32 N = 0; if (const auto* U = P->GetUnderstanding()) for (const auto& Part : U->validated.graph.parts) if (Part.role == nexa::knowledge::PartRole::Level) ++N; return N; };
+	TestTrue(TEXT("make roof flat"), P->Say(TEXT("make roof flat"), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("add 3 chimini"), P->Say(TEXT("add 3 chimini"), Reply) && Reply.Contains(TEXT("3 chiminis")));
+	SettleProjection(P);
+	const uint64 HChim = P->ContentHash();
+	TestTrue(TEXT("the owner's question is answered from what was built: all the same size"),
+		P->Say(TEXT("why you have added three different size of chimini ? why not same size? when i am seeing the demision size then that is same but in original in ui you can see size is differ."), Reply)
+		&& Reply.Contains(TEXT("all the same size")) && !Reply.Contains(TEXT("nothing to explain")));
+	AddInfo(Reply);
+	TestEqual(TEXT("and nothing changed"), P->ContentHash(), HChim);
+	TestTrue(TEXT("a bare why still asks about the last refusal"), P->Say(TEXT("why?"), Reply) && Reply.Contains(TEXT("nothing to explain")));
+	// the clock after taking back a removal (F9)
+	TestTrue(TEXT("remove the roof"), P->Say(TEXT("remove the roof"), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("undo brings it back"), P->Say(TEXT("undo"), Reply) && Reply.Contains(TEXT("Taken back")));
+	SettleProjection(P);
+	TestEqual(TEXT("the home is as it was with its roof"), P->ContentHash(), HChim);
+	TestTrue(TEXT("and the clock rests at the end of the build, so nothing is drawn before its finish"), P->GetDuration() > 0.0 && FMath::IsNearlyEqual(P->GetTime(), P->GetDuration(), 1e-3));
+	AddInfo(FString::Printf(TEXT("clock %.2f s of %.2f s"), P->GetTime(), P->GetDuration()));
+	// the only door (F5, F6)
+	TestTrue(TEXT("remove fornt door says the home has no way in now, and why"), P->Say(TEXT("remove fornt door"), Reply) && Reply.Contains(TEXT("people go in and out of it")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("the owner's complaint is answered about the door taken away"),
+		P->Say(TEXT("you done wrong because if you remove the front door then how user can enter into the room house?"), Reply) && Reply.Contains(TEXT("taken away")) && Reply.Contains(TEXT("door")) && !Reply.Contains(TEXT("I can say how many")));
+	AddInfo(Reply);
+	TestTrue(TEXT("take back returns the door"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("the home has its door again"), P->ContentHash(), HChim);
+	// a floor (F4)
+	TestEqual(TEXT("two floors stand"), Floors(), 2);
+	TestTrue(TEXT("remove first floor takes it away and says what went with it"), P->Say(TEXT("remove first floor"), Reply) && Reply.Contains(TEXT("Took away the First Floor")) && Reply.Contains(TEXT("staircase")));
+	AddInfo(Reply);
+	SettleProjection(P);
+	TestEqual(TEXT("one floor stands"), Floors(), 1);
+	TestNotEqual(TEXT("and the world changed"), P->ContentHash(), HChim);
+	TestTrue(TEXT("take back returns the floor"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	TestEqual(TEXT("the home has its two floors again"), P->ContentHash(), HChim);
 	return true;
 }
 

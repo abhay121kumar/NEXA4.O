@@ -72,8 +72,11 @@ int main(int argc, char** argv) {
     h.check("D4_a_word_close_only_to_a_change_is_never_turned_into_that_change", nice.sentence == "make it nice" && nice.note.empty(), nice.sentence + " | " + nice.note);
     const auto plain = nexa::application::sentenceToRead(g, "make roof flat", none, &built);
     h.check("D4_a_sentence_the_rules_read_is_read_as_said", plain.sentence == "make roof flat" && plain.note.empty(), plain.sentence);
+    // Until 2026-10-23 22:55 this held the near-miss question open "until the owner rules". In the run of 22:55 the owner
+    // met it again ("remove the rood" -> "Did you mean the Roof?"), said the sentence again, and asked for every issue to
+    // be fixed: with the ruling of 22 Oct (never ask first) the part meant is read and said (OWNER-RUN-2026-10-23-2255).
     const auto roop = nexa::application::sentenceToRead(g, "make the roop flat", none, &built);
-    h.check("D4_a_misspelt_part_keeps_its_question_until_the_owner_rules", roop.sentence == "make the roop flat" && roop.note.empty(), roop.sentence + " | " + roop.note);
+    h.check("D4_a_misspelt_part_is_read_as_the_part_meant_and_said_never_asked", roop.sentence == "make the Roof flat" && has(roop.note, "Read as \"make the Roof flat\""), roop.sentence + " | " + roop.note);
     const auto back = nexa::application::sentenceToRead(g, "take back", none, &built);
     h.check("D4_take_back_itself_is_read_as_said", back.sentence == "take back" && back.note.empty(), back.sentence);
   }

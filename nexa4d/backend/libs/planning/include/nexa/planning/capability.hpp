@@ -131,7 +131,12 @@ struct CompletenessGate {
   std::string scope;                        // "storeyed dwelling envelope"
   std::vector<std::string> present, missing;
   std::vector<std::string> missing_ids;     // N7A.4: the slot id of each missing requirement, in the same order as `missing`
-  Json toJson() const { return Json{{"passed", passed}, {"scope", scope}, {"present", present}, {"missing", missing}, {"missing_ids", missing_ids}}; }
+  // Needs nothing in the thing meets now because the person took away the part that met them, judged met by their word
+  // (since 2026-10-19 18:51): each {"slot", "what", "need", "basis"}, the need and basis from the provider's completion
+  // slot. The change that took the part says them (2026-10-23, the owner's run of 22:55: the only door was taken away and
+  // the reply said nothing of what that leaves).
+  Json waived = Json::array();
+  Json toJson() const { return Json{{"passed", passed}, {"scope", scope}, {"present", present}, {"missing", missing}, {"waived", waived}, {"missing_ids", missing_ids}}; }
 };
 
 /** Turns a PhysicalSystemPlan into a CreationPlan for the requirements it declared. Chosen by the registry, never by name. */

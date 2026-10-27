@@ -582,3 +582,78 @@ came out identical to the source written with the editor and parses, which I che
 
 **Rule.** Any code, including a one-off program that writes another file, is written with the Write tool to a file on
 D: and run from there. A heredoc carries data only, never code.
+
+## Found by the replay of the owner's run of 2026-10-23 14:19, after the owner's commit
+
+**25. My account of what NEXA assumed hides sizes the model did not label, and I made a home build without looking at
+it.** On 22 Oct I wrote the account to name a size the model gave only when its provenance is "estimated" or
+"model_inferred". The 7B's answer of 14:19 labels its three sizes "unknown", so the 100 m by 50 m floor slab was built
+and never said. My fix of 14:19 made that answer build at all; Studio P10_34 checks that it is "built, admitted, with
+nothing asked", and none of that says what was built. The first picture, taken only after the owner's commit, shows a
+roof about 50 m wide with the door and windows as specks.
+
+**Rule.** The account names every value the build used that the person did not state, whatever label the model gave it,
+and is tested on a real answer, not only on labelled fixtures. A change that makes something build is looked at in its
+picture before the work is handed over; a check that it was built is not a check of what was built.
+
+**26. I wrote about pictures I had not read, again.** In the same record I wrote that the two-storey home looks right "in
+every picture after it" when I had read one of them. I read the others before going on and replaced the sentence with
+what they show, including a defect it would have hidden (the white windows after "undo"). This is item 23 again.
+
+**Rule.** A sentence about pictures names the pictures that were read, and says nothing about the ones that were not.
+
+## Found by the full chain of 2026-10-23 23:41 (the owner's run of 22:55)
+
+**27. A name in my new code hid an earlier one, and only the Studio's compiler refused it.** In the floor branch of the
+remover I declared `at`, a name the same function had already declared. The native compiler accepted it; the Studio's
+compiler treats a hidden name as an error (C4456), so the Studio did not build and the chain failed after 17 minutes. I
+also gave the Studio's new "why" check a list called `Words` inside a function whose parameter is `Words`.
+
+**Rule.** New code in a header the Studio compiles uses names that appear nowhere else in the enclosing function: before
+launching the chain, list every name the new code declares and search the enclosing function for each.
+
+**28. I searched the tests for the old reply, not for the old input.** Before changing how a near miss is read, I
+searched the tests for "Did you mean" and changed the four I found. My own check of 11:28 held the same behaviour by
+its input - "make the roop flat" read as said, until the owner rules - with no "Did you mean" in it, so the chain found
+it red.
+
+**Rule.** Before changing a behaviour, search the tests by the sentences that produce it (here "roop", "rood", "chimni")
+as well as by its words, and read each hit.
+
+**29. I rewrote a test line from what I supposed the Studio does.** In P10_24 I expected "ok" after the corrected
+chimney to keep what NEXA assumed. Adding a thing NEXA cannot place records no assumption, so "ok" had nothing to
+keep, and the chain of 00:03 failed on my line, not on NEXA. The same rewrite asked for 50 windows without declaring
+the admission's logged refusals, which P10_29 already declares for the same sentence.
+
+**Rule.** A new expectation in a test is copied from what the flow does - the CLI's output for the same sentences, or
+the code path read through - never from what it should do in my head; a sentence another test already uses comes
+with that test's declarations.
+
+## Found by the frozen CLI scripts of 2026-10-24 01:04
+
+**30. I inserted turns into a script without reading how it finds them later.** I added "take back" after "remove rood"
+in `qa/tools/cli-owner-run-1851.ps1`. Its last check compares the world before "remove the walls" with the world after
+the take back by turn NUMBER (13 and 16), so on six homes it compared the wrong turns and failed. The check now finds
+the turn by its words.
+
+**Rule.** Before inserting into an ordered list in a test, search the file for every index into that list.
+
+**31. I decided what a part is from one relation the model put on it.** My floor removal took away any part that
+"connects" the floor being removed, as a staircase does. A live answer of 2 Oct says its "Floors" part connects both
+floors and hangs both under it; removing the first floor took the floor structure too, the ground floor lost its
+parent, and the change was refused. A way between floors is circulation by its role.
+
+**Rule.** What a part is comes from its role (and, where the builder needs it, its name through the vocabulary), never
+from a single relation the model stated; and a removal never leaves a standing part with a parent that is gone.
+
+## Found while reviewing the owner's run of 2026-10-24 17:44
+
+**32. When I let floors be taken away, I did not try a floor's name followed by something on it.** In the 22:55 round
+"remove first floor" went from a refusal to an action. The remover reads the longest run of words that names a part
+exactly, so "remove ground floor window" matched the Ground Floor and took away the whole floor with the door, the
+staircase and four windows. Before my change the same sentence was refused, which was wrong but harmless. I found it
+while replaying "remove front door" from the owner's run, not from a test.
+
+**Rule.** When a change turns a refusal into an action, list the sentence shapes that reach the new action - the
+name alone, the name with words before it, the name with words after it - and check each one on a home before the
+chain, with a check that the rest of the home is still there.

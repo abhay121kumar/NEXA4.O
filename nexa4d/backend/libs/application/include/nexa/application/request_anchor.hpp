@@ -112,15 +112,17 @@ inline std::string requestedPhrase(const std::string& prompt) {
   static const char* lead[] = {"please ", "could you ", "can you ", "would you ", "i want ", "i would like ", "i'd like ", "i need ",
                                "let's ", "let us ", "lets ", "create ", "make ", "build ", "design ", "show ", "give ", "construct ",
                                "model ", "draw ", "generate ", "produce ", "sketch ", "assemble ", "me ", "us ", "a ", "an ", "the ",
-                               "some ", "one "};
+                               "some ", "one ", "only ", "just "};
   for (bool again = true; again;) {
     again = false;
     for (const char* l : lead) if (startsWith(s, l)) { s = s.substr(std::strlen(l)); again = true; }
   }
   static const char* cut[] = {", ", " and ", " with ", " that ", " which ", " showing ", " so ", " for ", " using ", " where ",
                               " to ", " in ", " on ", " at ", " then ", ";", " - "};
+  // a clause word that ends the sentence ends the thing too: "create only ground floor house where" (2026-10-24)
+  const std::string padded = s + " ";
   std::size_t best = std::string::npos;
-  for (const char* c : cut) { const std::size_t at = s.find(c); if (at != std::string::npos && at < best) best = at; }
+  for (const char* c : cut) { const std::size_t at = padded.find(c); if (at != std::string::npos && at < best) best = at; }
   if (best != std::string::npos) s = s.substr(0, best);
   return trim(s);
 }
@@ -288,6 +290,33 @@ inline RequestAnchor anchorFor(const std::string& prompt) {
                          + std::to_string(named) + ": " + list;
       }
     }
+  }
+  return a;
+}
+
+/**
+ * The anchor for a thing NEXA understands: its first sentence's, with the number of floors the person has said since
+ * (`level_count_said`; 2026-10-23, the owner's run of 22:55: "remove first floor") winning over the first sentence's.
+ * Every reader of the request's number of floors goes through this, so a floor taken away is not put back by planning,
+ * asked about, or refused as fewer than asked. The identities the first sentence named stay, as many as there are floors.
+ */
+inline RequestAnchor anchorFor(const nexa::knowledge::PhysicalGraph& g) {
+  RequestAnchor a = anchorFor(g.source_prompt);
+  if (g.level_count_said > 0) {
+    a.level_count = g.level_count_said;
+    a.explicit_total_levels = g.level_count_said;
+    a.level_conflict.clear();
+    if (a.named_level_ordinals.size() > static_cast<std::size_t>(g.level_count_said)) a.named_level_ordinals.resize(static_cast<std::size_t>(g.level_count_said));
+  }
+  // what the first sentence named and the person has since taken away is answered by their newer word, as the
+  // construction gate counts it (since 2026-10-19 18:51); it is no longer asked for (2026-10-23: after "remove first
+  // floor" the check said "the request itself names 'first floor'; no part answers to it")
+  if (!g.taken_away.empty()) {
+    auto taken = [&](const std::string& phrase) {
+      return std::any_of(g.taken_away.begin(), g.taken_away.end(), [&](const nexa::knowledge::TakenAway& t) { return nexa::knowledge::detail::answersTo(t.part, phrase); });
+    };
+    a.named_components.erase(std::remove_if(a.named_components.begin(), a.named_components.end(), taken), a.named_components.end());
+    a.requested_phrases.erase(std::remove_if(a.requested_phrases.begin(), a.requested_phrases.end(), [&](const RequestedPhrase& p) { return taken(p.text); }), a.requested_phrases.end());
   }
   return a;
 }

@@ -63,6 +63,11 @@ struct Amendment {
   // A sentence that would apply, offered when the one said named no part but came close ("make the Roof flat" for
   // "make the roop flat"); tried on a copy before it is offered. Empty when there is nothing to offer.
   std::string suggestion;
+  // `suggestion` is the same sentence with a near miss corrected - a part's name, or a kind of thing NEXA knows - and
+  // nothing else changed. Such a sentence is read in place of the one said, and said ("Read as ..."), never asked first
+  // (owner's process of 2026-10-22; the owner's run of 2026-10-23 22:55: "remove the rood" was answered "Did you mean
+  // the Roof?" and the owner had to say it again). The reader still offers it; sentenceToRead takes it.
+  bool corrected = false;
   // The reply to a sentence that ASKS, or that only names a part ("there are six windows?", "chimney"): what NEXA knows,
   // in plain words. Not a refusal and not a change - nothing in the understanding moves (2026-10-02: the owner's
   // question "there are six windows?" was applied as a statement and took a window away).
@@ -416,12 +421,13 @@ inline Amendment amendRelationImpl(nexa::knowledge::PhysicalGraph& g, const std:
 
 // ---- something added or counted, where a part is, what a part is (board cells C1-W1-BE / C1-W2-BE, 2026-10-02)
 namespace amendment_detail {
-/** "a", "an", "another", "one" .. "twelve", or a number of one or two digits: a count the person gave; 0 when none. */
+/** "a", "an", "another", "one" .. "twelve", or a whole number in digits: a count the person gave; 0 when none. Until
+ *  2026-10-24 a count had at most two digits, so "add 100 door" added one door called "100 door" (owner's run, 17:44). */
 inline int countWord(const std::string& w) {
   static const std::pair<const char*, int> words[] = {{"a", 1}, {"an", 1}, {"one", 1}, {"another", 1}, {"two", 2}, {"three", 3}, {"four", 4}, {"five", 5},
                                                       {"six", 6}, {"seven", 7}, {"eight", 8}, {"nine", 9}, {"ten", 10}, {"eleven", 11}, {"twelve", 12}};
   for (const auto& [k, v] : words) if (w == k) return v;
-  if (!w.empty() && w.size() <= 2 && std::all_of(w.begin(), w.end(), [](unsigned char c) { return std::isdigit(c) != 0; })) return std::stoi(w);
+  if (!w.empty() && w.size() <= 6 && std::all_of(w.begin(), w.end(), [](unsigned char c) { return std::isdigit(c) != 0; })) return std::stoi(w);
   return 0;
 }
 inline std::vector<std::string> wordsIn(const std::string& folded) {
@@ -476,9 +482,11 @@ inline std::string singular(std::string w) {
   if (endsWith("s") && !endsWith("ss")) return w.substr(0, w.size() - 1);
   return w;
 }
-/** "1 door", "5 windows". */
+/** "1 door", "5 windows"; one of a part named in the plural is said in the singular, "1 door" for the Doors, never
+ *  "1 doors" (owner's run of 2026-10-24 17:44). */
 inline std::string howMany(int n, const std::string& name) {
   std::string one = name; for (auto& c : one) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+  if (n == 1 && derive_detail::soundsPlural(name)) one = singular(one);
   return std::to_string(n) + " " + (n == 1 ? one : plural(name));
 }
 /** What a part is, in the words a person uses (owner ruling 2026-10-02: no "role", "level", "circulation"); the words are the construction vocabulary's. */
@@ -1099,6 +1107,7 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
       if (const std::string known = nearestPartWord(thing); !known.empty()) {
         a.understood = true; a.reply_is_final = true;
         a.suggestion = replaceWord(sentence, thing, known);
+        a.corrected = !a.suggestion.empty();
         a.problem = "NEXA does not know " + articled(thing) + ". Did you mean " + articled(known) + "?" + (a.suggestion.empty() ? std::string() : " Say: " + a.suggestion + ".");
         return a;
       }
@@ -1227,7 +1236,7 @@ inline Amendment amendIsImpl(nexa::knowledge::PhysicalGraph& g, const std::strin
   }
   // the floors the request asked for stay that number: saying a room is a floor, or a floor a room, would change it
   if (*role == PartRole::Level || p->role == PartRole::Level) {
-    const auto want = anchorFor(g.source_prompt).level_count;
+    const auto want = anchorFor(g).level_count;
     const auto levels = levelIds(g);
     const int have = static_cast<int>(levels.size());
     const int after = have + (*role == PartRole::Level ? 1 : 0) - (p->role == PartRole::Level ? 1 : 0);
@@ -1298,7 +1307,7 @@ inline void noSuchPart(const nexa::knowledge::PhysicalGraph& g, const std::strin
   const std::string rewritten = replaceWords(sentence, phrase, nearby->name, replaced);
   if (!replaced || depth > 0) return;
   nexa::knowledge::PhysicalGraph trial = g;
-  if (amendUnderstandingImpl(trial, rewritten, built, depth + 1).applied) { a.suggestion = rewritten; a.problem += " Say: " + rewritten; }
+  if (amendUnderstandingImpl(trial, rewritten, built, depth + 1).applied) { a.suggestion = rewritten; a.problem += " Say: " + rewritten; a.corrected = true; }
 }
 
 namespace amendment_detail {
@@ -1401,16 +1410,52 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
   for (std::size_t k = from + 1; k < to; ++k) if (isPlace(w[k])) { at = k; break; }
   std::vector<PhysicalPart*> hits; std::size_t thingEnd = at;
   for (std::size_t end = to; end > from && hits.empty(); --end) { hits = partsCalled(g, phraseOf(joinWords(w, from, end)), false); if (!hits.empty()) thingEnd = end; }
+  // "remove ground floor window": a floor named before a part is where that part is, never the thing taken away. The
+  // words after the floor's name, up to a place word, name the part (the owner's run of 2026-10-24 17:44 led here: once
+  // floors could be taken away, this took the whole Ground Floor).
+  if (hits.size() == 1 && hits.front()->role == PartRole::Level && thingEnd < at) {
+    const auto named = partsCalled(g, phraseOf(joinWords(w, thingEnd, at)));
+    if (named.size() == 1 && named.front()->role != PartRole::Level) { hits = named; thingEnd = at; }
+  }
   if (hits.empty()) { hits = partsCalled(g, phraseOf(joinWords(w, from, at))); thingEnd = at; }
   const std::string thing = phraseOf(joinWords(w, from, thingEnd));
-  if (hits.empty()) { noSuchPart(g, phraseOf(joinWords(w, from, at)), sentence, a); return a; }
+  if (hits.empty()) {
+    // a part the person already took away, named again: said so, with the words that took it - never "no part called",
+    // as if it had never been there (the owner's run of 2026-10-24 17:44 said "delete chimini" and "remove door" twice)
+    const std::string named = phraseOf(joinWords(w, from, at));
+    PhysicalGraph away; for (const auto& t : g.taken_away) away.parts.push_back(t.part);
+    auto gone = partsCalled(away, named, false);
+    if (gone.empty()) gone = partsCalled(away, named);
+    if (gone.size() == 1) {
+      const PhysicalPart& p = *gone.front();
+      std::string said;
+      for (const auto& t : g.taken_away) {
+        if (t.part.id != p.id) continue;
+        const auto q1 = t.source.find('"'), q2 = t.source.rfind('"');
+        said = q1 != std::string::npos && q2 > q1 ? t.source.substr(q1 + 1, q2 - q1 - 1) : std::string();   // the latest taking
+      }
+      const bool many = p.count > 1 || derive_detail::soundsPlural(p.name);
+      a.problem = "The " + p.name + (many ? " were" : " was") + " already taken away" + (said.empty() ? std::string() : " when you said \"" + said + "\"")
+                + ", so there " + (many ? "are none" : "is none") + " to take away. Nothing has changed.";
+      return a;
+    }
+    noSuchPart(g, named, sentence, a);
+    return a;
+  }
   if (hits.size() > 1) { std::vector<std::string> ids; for (auto* h : hits) ids.push_back(h->id); a.problem = "More than one part is called '" + thing + "': " + namesJoined(g, ids, " and ") + ". Which one should go?"; return a; }
   PhysicalPart& part = *hits.front();
   const std::string partId = part.id;
   // one copy in the person's words: "a window", never "a Windows" (a live answer names its part in the plural)
   const std::string one = derive_detail::soundsPlural(part.name) && part.name.size() > 1 ? [&] { std::string n = part.name; for (auto& c : n) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     if (n.size() > 3 && n.compare(n.size() - 3, 3, "ies") == 0) return n.substr(0, n.size() - 3) + "y"; return n.substr(0, n.size() - 1); }() : part.name;
-  const std::vector<std::string> placeWords(w.begin() + static_cast<std::ptrdiff_t>(thingEnd), w.begin() + static_cast<std::ptrdiff_t>(to));
+  // the words said with the part's name that are not in it say where it is: "front door" is the door at the front, "ground
+  // floor window" the window on the Ground Floor (2026-10-24: "remove front door" took the door on the right); then the
+  // words after the thing ("on the first floor at the back")
+  std::vector<std::string> placeWords;
+  { const auto own = nexa::planning::vocabulary::wordsOf(part.name);
+    for (std::size_t k = from; k < thingEnd; ++k)
+      if (std::none_of(own.begin(), own.end(), [&](const std::string& o) { return sameWord(o, w[k]); })) placeWords.push_back(w[k]); }
+  placeWords.insert(placeWords.end(), w.begin() + static_cast<std::ptrdiff_t>(thingEnd), w.begin() + static_cast<std::ptrdiff_t>(to));
   std::string levelNote;
   const std::string saidLevel = placeWords.empty() ? std::string() : levelForPhrase(g, joinWords(placeWords, 0, placeWords.size()), levelNote);
   const std::string saidSide = sideWordIn(placeWords);
@@ -1418,9 +1463,113 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
   const std::string source = std::string(kSaidByThePerson) + "\"" + sentence + "\"";
 
   if (part.role == PartRole::Level) {
+    // A floor is taken away with what stands only on it (the owner's runs of 2026-10-19 18:51 and 2026-10-23 22:55 both
+    // said "remove first floor"; until then it was refused "as a floor is not added"): the copies of the openings that
+    // stand on it, what is part of it or fixed to it alone, and a way between floors that would then join fewer than
+    // two. What it shares with a floor that stays (the floor structure that carries both) stays, on that floor. The
+    // person's word on how many floors there are now wins over the first sentence's (`level_count_said`), so planning
+    // never puts it back. The only floor is never taken away: the thing would have nothing to stand on.
     const auto levels = levelsFromTheGround(g);
-    a.problem = "NEXA cannot take a whole " + levelWord(false) + " away yet. This " + thingWord(g) + " has " + namesJoined(g, levels, " and ")
-              + "; to have fewer, ask for a new " + thingWord(g) + " with the " + levelWord(true) + " you want.";
+    if (levels.size() <= 1) {
+      a.problem = "The " + part.name + " is the only " + levelWord(false) + " of this " + thingWord(g) + ", and the " + thingWord(g)
+                + " needs one to stand on, so NEXA has not taken it away.";
+      return a;
+    }
+    std::size_t floorAt = 0; for (std::size_t k = 0; k < levels.size(); ++k) if (levels[k] == partId) floorAt = k;
+    const std::string neighbour = floorAt > 0 ? levels[floorAt - 1] : levels[floorAt + 1];   // the floor that takes over what it shares
+    auto otherLevel = [&](const std::string& id) { return id != partId && std::find(levels.begin(), levels.end(), id) != levels.end(); };
+    // the copies standing on it, counted before anything changes (the builder's own layout says which stand where)
+    struct Here { std::string id; int here = 0, total = 0; };
+    std::vector<Here> copiesHere;
+    for (const auto& p : g.parts) {
+      if (p.role != PartRole::Opening) continue;
+      const auto copies = copiesOf(g, p.id);
+      Here h{p.id, 0, static_cast<int>(copies.size())};
+      for (const auto& c : copies) if (c.level == partId) ++h.here;
+      if (h.here > 0) copiesHere.push_back(h);
+    }
+    // what is part of it or fixed to it goes with it, unless it also carries, joins or stands on a floor that stays
+    std::set<std::string> gone = {partId};
+    for (const auto& id : goesWith(g, {partId})) {
+      const bool sharesAFloor = std::any_of(g.relationships.begin(), g.relationships.end(), [&](const PhysicalRelation& r) {
+        return (r.from == id && otherLevel(r.to)) || (r.to == id && otherLevel(r.from)); });
+      if (!sharesAFloor) gone.insert(id);
+    }
+    // a way between floors that would join fewer than two - a way, by its role: a floor structure the model says
+    // "connects" both floors is no way between them (a live answer of 2026-10-02 hung both floors under its "Floors")
+    for (const auto& p : g.parts) {
+      if (p.role != PartRole::Circulation) continue;
+      std::set<std::string> joins;
+      for (const auto& r : g.relationships) {
+        if (r.type != RelationType::Connects) continue;
+        if (r.from == p.id && (r.to == partId || otherLevel(r.to))) joins.insert(r.to);
+        if (r.to == p.id && (r.from == partId || otherLevel(r.from))) joins.insert(r.from);
+      }
+      if (joins.count(partId) && joins.size() < 3) gone.insert(p.id);
+    }
+    // the copies on it: the part keeps the rest; a part with none left goes whole
+    std::vector<std::string> fewerWords;
+    for (const auto& h : copiesHere) {
+      if (gone.count(h.id)) continue;
+      if (h.here >= h.total) { gone.insert(h.id); continue; }
+      for (auto& q : g.parts) {
+        if (q.id != h.id) continue;
+        q.count = h.total - h.here; q.count_stated = true;
+        q.placed.erase(std::remove_if(q.placed.begin(), q.placed.end(), [&](const PartPlacement& pl) { return pl.level == partId; }), q.placed.end());
+        q.taken.erase(std::remove_if(q.taken.begin(), q.taken.end(), [&](const PartPlacement& pl) { return pl.level == partId; }), q.taken.end());
+        fewerWords.push_back(howMany(h.here, q.name));
+      }
+    }
+    // said before anything is erased, in the words of what was there
+    const std::string floorName = part.name;
+    std::vector<std::string> goneOthers; for (const auto& p : g.parts) if (gone.count(p.id) && p.id != partId) goneOthers.push_back(p.id);
+    std::string with = partsInWords(g, goneOthers);
+    for (std::size_t k = 0; k < fewerWords.size(); ++k) with += (with.empty() ? "" : k + 1 == fewerWords.size() ? " and " : ", ") + fewerWords[k];
+    const int left = static_cast<int>(levels.size()) - 1;
+    std::vector<std::string> leftIds; for (const auto& id : levels) if (id != partId) leftIds.push_back(id);
+    a.explanation.push_back("Took away the " + floorName + (with.empty() ? std::string() : ", and " + with + " that stood on it") + ". There "
+                            + (left == 1 ? "is" : "are") + " now " + std::to_string(left) + " " + levelWord(left != 1) + ": " + namesJoined(g, leftIds, " and ")
+                            + ". Say \"take that back\" to have it again.");
+    // what goes is kept as the person's word, with its relations; what stays and was part of it moves to the floor beside it
+    for (const auto& p : g.parts) if (gone.count(p.id)) {
+      TakenAway t; t.part = p; t.source = source;
+      for (const auto& r : g.relationships) if (r.from == p.id || r.to == p.id) t.relations.push_back(r);
+      g.taken_away.push_back(t);
+    }
+    // what stays keeps a parent that stays: the floor beside the one taken, or the nearest part above it that stays
+    for (auto& p : g.parts) {
+      if (gone.count(p.id) || p.parent.empty() || !gone.count(p.parent)) continue;
+      std::string up = p.parent;
+      for (int guard = 0; guard < 32 && !up.empty() && gone.count(up); ++guard) {
+        if (up == partId) { up = neighbour; break; }
+        const auto* above = g.part(up); up = above ? above->parent : std::string();
+      }
+      p.parent = up;
+    }
+    // a relation of something that stays to the floor taken away moves to the floor beside it, unless it is one between
+    // floors (their order comes from their names) or it is already there; a relation of what went goes with it
+    std::vector<PhysicalRelation> kept;
+    for (auto r : g.relationships) {
+      const bool fromGone = gone.count(r.from) != 0, toGone = gone.count(r.to) != 0;
+      if (!fromGone && !toGone) { kept.push_back(r); continue; }
+      if (fromGone && toGone) continue;
+      const std::string& other = fromGone ? r.to : r.from;
+      if ((fromGone ? r.from : r.to) != partId || otherLevel(other)) continue;
+      (fromGone ? r.from : r.to) = neighbour;
+      if (std::none_of(kept.begin(), kept.end(), [&](const PhysicalRelation& k) { return k.from == r.from && k.to == r.to && k.type == r.type; })
+          && std::none_of(g.relationships.begin(), g.relationships.end(), [&](const PhysicalRelation& k) { return k.from == r.from && k.to == r.to && k.type == r.type; }))
+        kept.push_back(r);
+    }
+    g.relationships = kept;
+    g.dimensions.erase(std::remove_if(g.dimensions.begin(), g.dimensions.end(), [&](const PhysicalDimension& d) { return gone.count(d.part) != 0; }), g.dimensions.end());
+    g.behaviours.erase(std::remove_if(g.behaviours.begin(), g.behaviours.end(), [&](const PhysicalBehaviour& b) { return gone.count(b.part) != 0; }), g.behaviours.end());
+    for (auto& s : g.systems) s.materialised_by.erase(std::remove_if(s.materialised_by.begin(), s.materialised_by.end(), [&](const std::string& id) { return gone.count(id) != 0; }), s.materialised_by.end());
+    g.parts.erase(std::remove_if(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return gone.count(p.id) != 0; }), g.parts.end());
+    g.systems.erase(std::remove_if(g.systems.begin(), g.systems.end(), [&](const PhysicalSystem& sys) {
+      return std::none_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return p.system == sys.id; })
+          && std::any_of(g.taken_away.begin(), g.taken_away.end(), [&](const TakenAway& t) { return t.part.system == sys.id; }); }), g.systems.end());
+    g.level_count_said = left;
+    a.applied = true; a.part_id = partId; a.measure = "removed"; a.provenance = "user_stated";
     return a;
   }
 
@@ -1756,11 +1905,41 @@ inline Amendment answerAbout(nexa::knowledge::PhysicalGraph& g, const std::strin
         const auto hits = partsCalled(g, joinWords(w, s, s + len), pass == 1);
         if (hits.size() == 1) part = hits.front();
       }
+  const std::string thing = thingWord(g);
+  // a part the person took away, named in the words: what happened to it, and how to have it again (the owner's run of
+  // 2026-10-23 22:55: "you done wrong because if you remove the front door then how user can enter into the room house?"
+  // after "remove fornt door" was answered "I can say how many of a part there are ..."). Its name said in full wins over
+  // a near miss of a part that stands: in the Studio "room" was taken for the Roof, one letter away (P10_35, 2026-10-24).
+  if (!part && !justNamed && !g.taken_away.empty()) {
+    PhysicalGraph away; for (const auto& t : g.taken_away) away.parts.push_back(t.part);
+    const PhysicalPart* gone = nullptr;
+    for (int pass = 0; pass < 2 && !gone; ++pass)
+      for (std::size_t len = std::min<std::size_t>(w.size(), 5); len >= 1 && !gone; --len)
+        for (std::size_t s = 0; s + len <= w.size() && !gone; ++s) {
+          if (len == 1 && stopWord(w[s])) continue;
+          const auto hits = partsCalled(away, joinWords(w, s, s + len), pass == 1);
+          if (hits.size() == 1) gone = hits.front();
+        }
+    if (gone) {
+      const TakenAway* t = nullptr; for (const auto& x : g.taken_away) if (x.part.id == gone->id) t = &x;
+      std::string said;
+      if (t) { const auto q1 = t->source.find('"'), q2 = t->source.rfind('"'); if (q1 != std::string::npos && q2 > q1) said = t->source.substr(q1 + 1, q2 - q1 - 1); }
+      const std::string lowerName = nexa::planning::vocabulary::lower(gone->name);
+      std::string reply = "The " + gone->name + (gone->count > 1 || derive_detail::soundsPlural(gone->name) ? " were" : " was") + " taken away"
+                        + (said.empty() ? std::string() : " when you said \"" + said + "\"") + ", so this " + thing + " has no " + lowerName + " now.";
+      if (depth == 0)
+        for (const std::string& ex : {"add " + withArticle(lowerName), "add " + lowerName}) {
+          PhysicalGraph trial = g;
+          if (amendUnderstandingImpl(trial, ex, built, depth + 1).applied) { a.suggestion = ex; reply += " To have one again, say: " + ex + "."; break; }
+        }
+      a.answer = reply;
+      return a;
+    }
+  }
   if (!part)
     for (const auto& x : w)
       if (!stopWord(x) && x.size() >= 3 && !nexa::intent::ModificationInterpreter::knowsWord(x) && nexa::intent::ModificationInterpreter::nearestKnownWord(x).empty())
         if (const auto* near = nearestPart(g, x)) { part = near; misspelt = x; break; }
-  const std::string thing = thingWord(g);
   if (!part) {
     if (justNamed) { a.understood = false; a.reply_is_final = false; return a; }
     // about the thing as a whole
@@ -1816,7 +1995,16 @@ inline Amendment answerAbout(nexa::knowledge::PhysicalGraph& g, const std::strin
   } else if (has({"many"})) reply += capitalised(howManyWords) + (where.empty() ? std::string() : ", " + where) + ".";
   else if (has({"where"})) reply += where.empty() ? "NEXA does not know where the " + name + (many ? " are" : " is") + " yet." : subject + isAre + where + ".";
   else if (has({"made", "material", "materials"})) reply += part->material.empty() ? "No one has said what the " + name + (many ? " are" : " is") + " made of yet." : subject + isAre + "made of " + part->material + ".";
-  else if (aboutSize) reply += size.empty() ? "No size is known for the " + name + " yet." : subject + isAre + size + ".";
+  else if (aboutSize) {
+    if (size.empty()) reply += "No size is known for the " + name + " yet.";
+    else if (n > 1) {
+      // the copies of one part are one size - a change to one changes them all (the owner's run of 2026-10-23 22:55:
+      // "why you have added three different size of chimini?": three identical boxes, seen up close from one side)
+      reply += subject + " are all the same size: each is " + size + ".";
+      if (has({"differ", "differs", "different", "differently", "same", "look", "looks", "see", "seeing", "seen", "ui", "view", "picture"}))
+        reply += " In a close view the nearer ones look bigger, and each is seen from another side.";
+    } else reply += subject + isAre + size + ".";
+  }
   else {
     const std::string what = part->role == PartRole::Unknown ? "part of this " + thing : plainRole(part->role, many);
     reply += subject + isAre + what + (where.empty() ? std::string() : ", " + where) + ".";
@@ -1875,7 +2063,7 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
       if (replaced) {
         PhysicalGraph trial = g;
         if (amendUnderstandingImpl(trial, rewritten, built, depth + 1).applied) {
-          a.understood = true; a.reply_is_final = true; a.suggestion = rewritten;
+          a.understood = true; a.reply_is_final = true; a.suggestion = rewritten; a.corrected = true;
           a.problem = "I do not know the word \"" + slip + "\". Did you mean \"" + fix + "\"? Say: " + rewritten;
           return a;
         }

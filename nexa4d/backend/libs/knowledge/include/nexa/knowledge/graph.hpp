@@ -175,6 +175,10 @@ struct PhysicalGraph {
   std::optional<Cycle> cycle;
   std::set<Pass> completed;
   std::vector<TakenAway> taken_away;   // whole parts the person took away, newest last (written only when there are some)
+  // How many floors the person has said there are since the first sentence (2026-10-23, the owner's run of 22:55: "remove
+  // first floor"): their newer word wins over the number the first sentence gave, wherever that number is read. 0 when
+  // the person has said nothing of it since (written only then).
+  int level_count_said = 0;
 
   bool has(Pass p) const { return completed.count(p) != 0; }
   /** The structure is known once both how the parts nest and how they connect have landed. */
@@ -632,6 +636,7 @@ inline Json toJson(const PhysicalGraph& g) {
       j["taken_away"].push_back(x);
     }
   }
+  if (g.level_count_said > 0) j["level_count_said"] = g.level_count_said;
   j["dimensions"] = Json::array();
   for (const auto& d : g.dimensions)
     j["dimensions"].push_back({{"part", d.part}, {"measure", name(d.measure)}, {"value", d.value}, {"unit", name(d.unit)},
@@ -711,6 +716,7 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       if (t.contains("relations") && t.at("relations").is_array()) for (const Json& x : t.at("relations")) { PhysicalRelation rel; readRelation(x, rel); ta.relations.push_back(rel); }
       g.taken_away.push_back(ta);
     }
+  if (j.contains("level_count_said") && j.at("level_count_said").is_number_integer()) g.level_count_said = j.at("level_count_said").get<int>();
   if (j.contains("dimensions") && j.at("dimensions").is_array())
     for (const Json& d : j.at("dimensions")) {
       PhysicalDimension dim;

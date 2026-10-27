@@ -141,6 +141,8 @@ public:
 	struct FOpenQuestion { FString Ask; FString Example; bool bAnswerable = false; };
 	const TArray<FOpenQuestion>& OpenQuestions() const { return Questions; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
+	// the worker's answer has landed and waits for the next tick to take it (tests that time a warm run: P10_32)
+	bool UnderstandingAnswerReady() const { return UnderstandingFuture.IsValid() && UnderstandingFuture.IsReady(); }
 	// N10: for the tests and the harness - the composition root (its answer cache, its runtime) and whether the home stood at the sizes milestone
 	FNexaComposition& GetComposition() { return Compose(); }
 	/** L1: what the layout model proposed for each band of the plan standing now, and what became of it (JSON; "[]" when none). */

@@ -1,0 +1,211 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "assumed": [
+    "staircase, added: 1. people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way. To change it, say: remove the staircase.",
+    "Foundation, size: 0.5 m tall. nobody gave it; it is the model's estimate. To change it, say: make the Foundation taller.",
+    "Ground Floor, size: 2.5 m tall. nobody gave it; it is the model's estimate. To change it, say: make the Ground Floor taller.",
+    "First Floor, size: 2.5 m tall. nobody gave it; it is the model's estimate. To change it, say: make the First Floor taller.",
+    "Roof, shape: pitched at 30 degrees, reaching 0.3 m past the walls. nobody said its shape; NEXA builds a pitched roof when none is said. To change it, say: make the Roof flat.",
+    "Two-Storey Family Home, floor plan: 8 m by 6 m. nobody said how big it is; NEXA's size for a small storeyed building when none is said. To change it, say: make the Walls 10 m long.",
+    "Walls, thickness: 0.25 m. nobody said how thick the walls are; NEXA's usual wall when none is said. To change it, say: make the Walls 0.3 m thick.",
+    "door, size: 0.9 m wide and 2.1 m tall. nobody said how big; NEXA's usual door size when none is said. To change it, say: make the door 1.5 m wide.",
+    "door, number and place: 1, at the front of the Ground Floor. nobody said how many or where; at the front of the Ground Floor is NEXA's convention. To change it, say: add a door on the First Floor at the back.",
+    "window, size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor. nobody said how big; NEXA's usual window size when none is said. To change it, say: make the window 1.5 m wide.",
+    "window, number and place: 8, one on each side of each floor. nobody said how many or where; one on each side of each floor is NEXA's convention. To change it, say: add a window on the First Floor at the back.",
+    "staircase, size: 1 m wide, running 3 m along the floor. nobody said how big; NEXA's usual stair when none is said. To change it, say: make the staircase 1.2 m wide.",
+    "door, clear width: 0.9 m. meets at least 0.85 m, the rule for any door (Approved Document M Volume 1, page 40). To change it, say: make the door 0.95 m wide.",
+    "Foundation, thickness: 0.5 m. meets at least 0.15 m (Approved Document A, page 38). To change it, say: make the Foundation 0.55 m thick.",
+    "staircase, width: 1 m. meets at least 0.9 m, the rule for any flight (Approved Document M Volume 1, page 13). To change it, say: make the staircase 1.05 m wide."
+   ],
+   "decided": {
+    "ask_score": 0.9999999999390985,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "14505111890337484805",
+   "pieces": 126,
+   "reply": "Built 126 pieces.",
+   "say": "(built)",
+   "turn": 0
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "level, side"
+   },
+   "decided": {
+    "ask_score": 4.192480728119898e-06,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 8,
+    "changed": 8,
+    "removed": 0,
+    "unchanged": 118
+   },
+   "hash": "11048445348700207438",
+   "pieces": 134,
+   "reply": "Added 2 windows in the Walls. There are now 10 windows. They go on the Ground Floor, at the front. NEXA chose where: every side of every floor has as many windows, so NEXA started from the lowest floor and the front. Say another floor or side to move them. This changed the door on the Ground Floor (1 piece), and rebuilt the Walls on the Ground Floor (6 pieces become 12) and the window on the Ground Floor (1 piece becomes 3). Nothing else.",
+   "say": "add windows 2",
+   "turn": 1
+  },
+  {
+   "applied": true,
+   "decided": {
+    "ask_score": 0.9999999000920028,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 8,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 121
+   },
+   "hash": "16121669415608210583",
+   "pieces": 134,
+   "reply": "Added 2 windows in the Walls. There are now 10 windows. They go on the First Floor, at the back. This rebuilt the Walls on the First Floor (4 pieces become 10) and the window on the First Floor (1 piece becomes 3). Nothing else.",
+   "say": "add windows 2 on the First Floor at the back",
+   "turn": 2
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "side"
+   },
+   "diff": {
+    "added": 8,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 129
+   },
+   "hash": "4468598556965563071",
+   "pieces": 142,
+   "reply": "Added 2 windows in the Walls. There are now 12 windows. They go on the First Floor, at the front. The 2nd floor counted from the ground is the First Floor. NEXA chose where: that side has the fewest windows (1). Say another floor or side to move them. This rebuilt the Walls on the First Floor (4 pieces become 10) and the window on the First Floor (1 piece becomes 3). Nothing else.",
+   "say": "add 2 window at 2nd floor",
+   "turn": 3
+  },
+  {
+   "applied": false,
+   "decided": {
+    "ask_score": 0.999999763744052,
+    "decision": "act",
+    "from_model": true
+   },
+   "hash": "4468598556965563071",
+   "pieces": 142,
+   "reply": "Kept as NEXA made it.",
+   "say": "yes",
+   "turn": 4
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "side"
+   },
+   "decided": {
+    "ask_score": 2.4556667105406848e-05,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 8,
+    "changed": 5,
+    "removed": 0,
+    "unchanged": 137
+   },
+   "hash": "10765197052165989353",
+   "pieces": 150,
+   "reply": "Added 2 windows in the Walls. There are now 14 windows. They go on the First Floor, on the right side. NEXA chose where: that side has the fewest windows (1). Say another floor or side to move them. This rebuilt the Walls on the First Floor (4 pieces become 10) and the window on the First Floor (1 piece becomes 3). Nothing else.",
+   "say": "add 2 window at 1st floors",
+   "turn": 5
+  },
+  {
+   "applied": true,
+   "decided": {
+    "ask_score": 0.9999999999522287,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 8,
+    "changed": 13,
+    "removed": 0,
+    "unchanged": 129
+   },
+   "hash": "84752794375996536",
+   "pieces": 150,
+   "reply": "Added 2 windows in the Walls. There are now 14 windows. They go on the First Floor, at the front. This rebuilt the Walls on the First Floor (10 pieces become 16) and the window on the First Floor (3 pieces become 5). Nothing else.",
+   "say": "add 2 window at 1st floors at the front",
+   "turn": 6
+  },
+  {
+   "applied": true,
+   "assumed_place": {
+    "chose": "level, side"
+   },
+   "diff": {
+    "added": 4,
+    "changed": 4,
+    "removed": 1,
+    "unchanged": 145
+   },
+   "hash": "461294158212977307",
+   "pieces": 153,
+   "reply": "Added a door in the Walls. There are now 2 doors. It goes on the Ground Floor, on the right side. NEXA chose where: that side has the fewest doors (0). Say another floor or side to move it. This changed the window on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (4 pieces become 6), and added the door on the Ground Floor (1 piece). Nothing else.",
+   "say": "add another door",
+   "turn": 7
+  },
+  {
+   "applied": true,
+   "decided": {
+    "ask_score": 8.822844789616926e-05,
+    "decision": "act",
+    "from_model": true
+   },
+   "diff": {
+    "added": 0,
+    "changed": 30,
+    "removed": 0,
+    "unchanged": 123
+   },
+   "hash": "9504107775169047126",
+   "pieces": 153,
+   "reply": "The First Floor is now 3 m tall (it was 2.5 m). This changed the First Floor (1 piece), the Walls on the First Floor (28 pieces) and the Roof (1 piece). Nothing else.",
+   "say": "Make the first floor 50 cm taller.",
+   "turn": 8
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 16,
+    "changed": 32,
+    "removed": 0,
+    "unchanged": 121
+   },
+   "hash": "11531156599555024429",
+   "pieces": 169,
+   "reply": "Added 4 windows in the Walls. There are now 18 windows. This changed the door on the Ground Floor (2 pieces), and rebuilt the Walls on the Ground Floor (20 pieces become 32) and the window on the Ground Floor and the First Floor (10 pieces become 14). Nothing else.",
+   "say": "add four windows in the walls",
+   "turn": 9
+  },
+  {
+   "applied": true,
+   "diff": {
+    "added": 1,
+    "changed": 64,
+    "removed": 0,
+    "unchanged": 105
+   },
+   "hash": "2271593439352980018",
+   "pieces": 170,
+   "reply": "Added a chimney on the Roof. This added the chimney (1 piece). Nothing else.",
+   "say": "put a chimney on the roof",
+   "turn": 10
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run2-20261001-0113.json"
+}

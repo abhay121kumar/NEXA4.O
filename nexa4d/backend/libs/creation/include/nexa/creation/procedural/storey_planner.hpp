@@ -454,8 +454,10 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   };
   for (const auto& p : g.parts) {
     if (consumed.count(p.id)) continue;
-    // what the roof carries, what is fixed to it or above it, what is mounted in it: on the roof, not inside a storey
-    if (!roof.empty() && (g.related(roof, "supports", p.id) || g.related(roof, "contains", p.id) || g.related(p.id, "attached_to", roof) || g.related(p.id, "above", roof) || g.related(roof, "below", p.id) || p.parent == roof)) {
+    // what the roof carries, what is fixed to it or above it, what is mounted in it: on the roof, not inside a storey. A
+    // room never stands on the roof - the roof is over it - and the space layout gives it its place (the owner's run of
+    // 2026-10-24 17:44: the model said the Roof supports a "Ceiling" it called a room, and a block stood on the flat roof)
+    if (!roof.empty() && p.role != SemanticRole::Space && (g.related(roof, "supports", p.id) || g.related(roof, "contains", p.id) || g.related(p.id, "attached_to", roof) || g.related(p.id, "above", roof) || g.related(roof, "below", p.id) || p.parent == roof)) {
       cp.on_roof.push_back(p.id);
       continue;
     }

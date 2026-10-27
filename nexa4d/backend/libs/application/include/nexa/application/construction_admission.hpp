@@ -57,7 +57,7 @@ inline ConstructionAdmission admitConstruction(const nexa::knowledge::ValidatedP
     if (outcome.gate.missing.empty()) reject("Construction completeness has not been established");
   }
   // Recheck the current graph after completion. A saved PASS or an earlier pass cannot authorize changed data.
-  auto expected = anchorFor(understanding.graph.source_prompt).expectations();
+  auto expected = anchorFor(understanding.graph).expectations();
   const auto checked = Validator().validate(understanding.graph, true, expected);
   for (int i = 0; i <= static_cast<int>(Dimension::DimensionBounds); ++i) {
     const auto dimension = static_cast<Dimension>(i);

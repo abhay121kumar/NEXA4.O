@@ -125,12 +125,19 @@ int main(int argc, char** argv) {
     h.check("R5_the_walls_go_with_what_they_hold_and_it_is_said", a.applied && !a.ask.open() && has(words, "The Walls held") && has(words, "went too") && has(words, "take that back")
             && !named(g.validated.graph, "Walls") && !named(g.validated.graph, "window") && g.validated.graph.taken_away.size() >= 3, words + a.problem);
   }
-  // ---- R6: a floor is not taken away; a part that is not there gets the near miss
+  // ---- R6: a floor is taken away with what stood only on it, and said (the owner's runs of 2026-10-19 18:51 and
+  //      2026-10-23 22:55 asked for it; until then it was refused "as a floor is not added"); the only floor is not;
+  //      a part that is not there gets the near miss from the reader (sentenceToRead reads it, owner_run_2255_tests)
   { UnderstandingResult g = u;
     const Amendment a = amendUnderstanding(g.validated.graph, "remove the first floor", &built);
-    h.check("R6_a_floor_is_not_taken_away_said_plainly", !a.applied && a.understood && has(a.problem, "cannot take a whole floor away"), a.problem);
-    const Amendment b = amendUnderstanding(g.validated.graph, "remove rood", &built);
-    h.check("R6_rood_is_offered_as_the_Roof", !b.applied && has(b.problem, "Did you mean the Roof?"), b.problem);
+    std::string words; for (const auto& l : a.explanation) words += l + " ";
+    int levels = 0; for (const auto& p : g.validated.graph.parts) if (p.role == nexa::knowledge::PartRole::Level) ++levels;
+    h.check("R6_a_floor_is_taken_away_and_said", a.applied && a.understood && has(words, "Took away the") && has(words, "take that back") && levels == 1, words + a.problem);
+    const Amendment last = amendUnderstanding(g.validated.graph, "remove the ground floor", &built);
+    h.check("R6_the_only_floor_is_not_taken_away", !last.applied && last.understood && has(last.problem, "only"), last.problem);
+    UnderstandingResult r = u;
+    const Amendment b = amendUnderstanding(r.validated.graph, "remove rood", &built);
+    h.check("R6_rood_is_offered_as_the_Roof", !b.applied && has(b.problem, "Did you mean the Roof?") && b.corrected && b.suggestion == "remove Roof", b.problem + " | " + b.suggestion);
   }
   // ---- R7: the door NEXA added: "remove the door" takes it; no assumed door appears in its place
   { UnderstandingResult g = u; Amendment a;

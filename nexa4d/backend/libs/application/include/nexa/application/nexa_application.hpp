@@ -436,7 +436,7 @@ class NexaApplication {
     if (!rd.ok) return false;
     r = UnderstandingResult{};
     r.ok = true;
-    if (!g.source_prompt.empty()) r.anchor = anchorFor(g.source_prompt);
+    if (!g.source_prompt.empty()) r.anchor = anchorFor(g);   // with the number of floors the person said since (2026-10-23)
     if (!g.requested_subject.empty()) r.anchor.requested_subject = g.requested_subject;
     nexa::knowledge::Expectations expect = r.anchor.expectations();
     expect.operates = expect.operates && g.has(nexa::knowledge::Pass::Behaviour);

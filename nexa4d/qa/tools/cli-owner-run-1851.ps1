@@ -6,6 +6,8 @@
 # 2026-10-22, the owner's ruling of that day (never ask first: assume by a reason that is said, build, and let the next
 # words change it): the five turns that asked first now act and say what NEXA chose - "add door in back", "remove the
 # window", "remove the walls", "add bathroom" - and their next words change what NEXA assumed, as they answered before.
+# 2026-10-23, the owner's run of 22:55: "remove rood" is read as the Roof and done (never asked), and "remove the first
+# floor" takes the floor away; each is taken back before the turns that follow, which stand on the roof and both floors.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-owner-run-1851.ps1 [-Out <dir>]
 param([string]$Out = '')
@@ -25,7 +27,9 @@ $turns = @(
   @{ say = 'add door in back'; applied = $true; asked = ''; has = @('It goes on the Ground Floor, at the back.', 'NEXA chose where: ') },
   @{ say = 'add a door on the first floor at the front'; applied = $true; asked = ''; has = @('It goes on the First Floor, at the front') },
   @{ say = 'remove 1 window in front of house ground floor'; applied = $true; asked = ''; has = @('Took away a window on the Ground Floor at the front') },
-  @{ say = 'remove rood'; applied = $false; asked = ''; has = @('Did you mean the') },
+  # 2026-10-23 (the owner's run of 22:55, under the ruling of 22 Oct): a near miss of one part's name is read and done, never asked
+  @{ say = 'remove rood'; applied = $true; asked = ''; has = @('Read as "remove ', 'Took away the') },
+  @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back') },
   @{ say = 'remove roof'; applied = $true; asked = ''; has = @('Took away the') },
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back: "remove roof"') },
   @{ say = 'no i wanted do it, remove the roof i want to see how it look , after then i will take back'; applied = $true; asked = ''; has = @('Read as "remove the roof"', 'Took away the') },
@@ -38,7 +42,9 @@ $turns = @(
   @{ say = 'remove the walls'; applied = $true; asked = ''; has = @('Took away the', 'so they went too') },
   @{ say = 'yes'; applied = $false; asked = ''; has = @('nothing to change') },
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back') },
-  @{ say = 'remove the first floor'; applied = $false; asked = ''; has = @('cannot take a whole floor away') },
+  # 2026-10-23 (the owner's runs of 18:51 and 22:55 asked for it): a floor is taken away with what stood only on it, and said
+  @{ say = 'remove the first floor'; applied = $true; asked = ''; has = @('Took away the', 'take that back') },
+  @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back') },
   # the owner's rerun of 21:47: a room's floor, now assumed and said, and a slip in the next words still changes it
   @{ say = 'add bathroom'; applied = $true; asked = ''; has = @('Added a bathroom', 'NEXA chose the') },
   @{ say = 'ground flor'; applied = $true; asked = ''; has = @('Added a bathroom', 'Ground Floor') }
@@ -84,7 +90,9 @@ foreach ($answer in $answers) {
   }
   # what "take back" gives back is the world as it was: the hash after the last take back equals the hash before "remove the walls"
   # (the turn before it: since 2026-10-22 "remove the walls" is made at once, so its own turn already holds the changed world)
-  $beforeWalls = $t[13].hash; $afterBack = $t[16].hash
+  # found by its words, not by its number (2026-10-24: two turns added before it moved it by one)
+  $wallsAt = -1; for ($k = 0; $k -lt $turns.Count; $k++) { if ($turns[$k].say -eq 'remove the walls') { $wallsAt = $k; break } }
+  $beforeWalls = $t[$wallsAt].hash; $afterBack = $t[$wallsAt + 3].hash
   Row $run 'take back after the walls gives the same world back' ($beforeWalls -eq $afterBack) "hash before 'remove the walls' $beforeWalls, after 'take back' $afterBack"
 }
 

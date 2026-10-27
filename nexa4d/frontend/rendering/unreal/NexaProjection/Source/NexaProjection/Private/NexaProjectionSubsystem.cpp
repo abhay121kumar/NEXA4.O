@@ -755,7 +755,21 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		if (Unaddressed != Asked) { NEXA_UE_LOG(Display, TEXT("NexaRead: \"%s\" read without NEXA's name: \"%s\""), *Asked, *Unaddressed); Asked = Unaddressed; }
 	}
 	const FString Lower = Asked.ToLower();
-	if (Lower == TEXT("why") || Lower.StartsWith(TEXT("why ")) || Lower.StartsWith(TEXT("why?")) || Lower.StartsWith(TEXT("why,")))
+	// Only a bare "why" ("why?", "why not", "why is that", "why did you do that") asks about the last refusal. A question
+	// that goes on to name what it asks about is read like any other, so the reader answers it from what was built (the
+	// owner's run of 2026-10-23 22:55: "why you have added three different size of chimini ? ..." was answered "There is
+	// nothing to explain: the last thing NEXA did was not a refusal.").
+	bool bBareWhy = false;
+	{
+		TArray<FString> WhyWords;
+		FString Plain = Lower; for (TCHAR& Ch : Plain) if (!FChar::IsAlnum(Ch)) Ch = TEXT(' ');
+		Plain.ParseIntoArray(WhyWords, TEXT(" "), true);
+		static const TCHAR* const BareWords[] = { TEXT("why"), TEXT("not"), TEXT("is"), TEXT("was"), TEXT("that"), TEXT("this"), TEXT("so"), TEXT("it"), TEXT("did"),
+		                                          TEXT("do"), TEXT("does"), TEXT("you"), TEXT("u"), TEXT("nexa"), TEXT("please"), TEXT("then"), TEXT("though") };
+		bBareWhy = WhyWords.Num() > 0 && WhyWords[0] == TEXT("why");
+		for (const FString& Wd : WhyWords) { bool bKnown = false; for (const TCHAR* Bw : BareWords) if (Wd == Bw) { bKnown = true; break; } if (!bKnown) { bBareWhy = false; break; } }
+	}
+	if (bBareWhy)
 	{
 		OutReply = LastRefusalReply.IsEmpty() ? TEXT("There is nothing to explain: the last thing NEXA did was not a refusal.") : TEXT("Because: ") + LastRefusalReply;
 		return true;
@@ -1550,9 +1564,12 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 			if (Preview && P.stage == nexa::application::Progress::Stage::SizesReady && !bMilestoneSeen) { bMilestoneSeen = true; bPendingMilestoneBuild = true; }
 		}, Cancel);
 	});
+	// How long a new answer takes is said as it was measured on this machine, the range the Steps tab gives
+	// (NexaStudioPanel.cpp, WorkingLine): "a few minutes" was said before the owner's new request of 2026-10-23 14:19
+	// took 11 minutes.
 	OutReply = C.ModelRunning()
 		? TEXT("I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.")
-		: TEXT("I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one takes a few minutes here. The outline comes first.");
+		: TEXT("I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one has taken 5 to 13 minutes here for a home. The outline comes first.");
 	return true;
 }
 
@@ -1909,6 +1926,10 @@ void UNexaProjectionSubsystem::AdoptCurrentRevision()
 	LastBuildAssumed = Now.plan.assumed;
 	for (const auto& L : Now.plan.limitations) LastBuildLimitations.Add(UTF8_TO_TCHAR(L.c_str()));
 	++Shown;
+	// the home taken back to (or put back to) stands whole, as after any change: the clock rests at the end of its build
+	// (2026-10-23: after "undo" of "remove the roof" the build was 10.5 s again and the clock stayed at 8.5 s, so the
+	// windows and the door were drawn before their finish)
+	RestAtTheEndOfTheBuild();
 	const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
 	IFileManager::Get().MakeDirectory(*Dir, true);
 	SaveUnderstanding(Dir / TEXT("last.json"));   // what is on screen is what NEXA knows, on disk as well
@@ -2137,7 +2158,7 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 	if (LastBuildLimitations.Num() > 0)
 		Line += FString::Printf(TEXT(" %d thing%s %s not done yet; \"Show the parts\" lists %s."), LastBuildLimitations.Num(), LastBuildLimitations.Num() == 1 ? TEXT("") : TEXT("s"),
 			LastBuildLimitations.Num() == 1 ? TEXT("is") : TEXT("are"), LastBuildLimitations.Num() == 1 ? TEXT("it") : TEXT("them"));
-	// "Took 0 s" after "a few minutes" needs its reason (owner's run 2026-10-19 18:51): every answer was kept from before
+	// "Took 0 s" after the first reply's waiting time needs its reason (owner's run 2026-10-19 18:51): every answer was kept from before
 	Line += TEXT(" Took ") + PlainDuration(LastBuildSeconds) + (bLastBuildFromKeptAnswers ? TEXT(": the local model had answered this before, and its answers were kept on this machine") : TEXT("")) + TEXT(".");
 	// What NEXA assumed, point-wise: each with its reason and the sentence that changes it (owner's process of 2026-10-22:
 	// NEXA never asks first; it assumes what nobody said, builds, then says what it assumed and why). The one account the

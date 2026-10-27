@@ -117,7 +117,7 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   //     Slabs"; planning/vocabulary namesTheFloorStructure) is the floor structure, not a storey. Any other extra floor
   //     ("Mezzanine Floor") is left for the person, who is asked which is not one.
   {
-    const auto anchor = anchorFor(g.source_prompt);
+    const auto anchor = anchorFor(g);
     if (anchor.levelRequirementIsResolved()) {
       int levels = 0, named = 0;
       for (const auto& p : g.parts) if (p.role == PartRole::Level) { ++levels; if (derive_detail::isStoreyByName(p)) ++named; }
@@ -143,7 +143,7 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   //     names completion gives a storey nobody named. The inverse case (the request's floors named AND a "Floors"
   //     part) is rule 0d above. Said in plain words for the record; nothing the person stated is overridden.
   {
-    const auto anchor = anchorFor(g.source_prompt);
+    const auto anchor = anchorFor(g);
     if (anchor.levelRequirementIsResolved() && *anchor.level_count > 1) {
       std::vector<std::size_t> levels; for (std::size_t i = 0; i < g.parts.size(); ++i) if (g.parts[i].role == PartRole::Level) levels.push_back(i);
       if (levels.size() == 1) {

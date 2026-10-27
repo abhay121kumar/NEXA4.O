@@ -1,0 +1,198 @@
+Added 4 windows in the Walls. There are now 12 windows.
+NEXA plans the thing again from this.
+  windows: count, provenance user_stated
+This changed the Doors on the Ground Floor (1 piece), and rebuilt the Walls on the Ground Floor (18 pieces become 30) and the Windows on the Ground Floor (4 pieces become 8). Nothing else.
+Saved the amended understanding: D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\cli-conversation-20261024-185852\live1-20261002-0407-1.understanding.json
+Knowledge: loaded D:\personal project\NEXA-4\nexa4d\backend\assets\knowledge\dwelling-candidates-20260913 (shipped; bot-0.3.2@1+wikidata-wikidata-probe-20260912@1, 84 claims from 2 source(s)), offering 24 candidates for this thing
+construction: Supported - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.foundation/v1, assembly.attached-layer/v1, assembly.relation-adjustment/v1
+  considered storey-envelope: provides every hard requirement (9 of 9), quality 0.60, cost 3.00
+  considered primitive-concept: provides 3 of 9 requirements and can yield a primitive concept: one primitive per part placed by hierarchy, no construction
+behaviour: Supported - the plan requires no behaviour
+construction gate (storeyed dwelling envelope): PASSED
+  present: foundation
+  present: 2 storeys
+  present: exterior walls
+  present: door
+  present: windows
+  present: staircase joining the storeys
+  present: roof
+  present: every opening hosted by a wall
+  present: support path from the top storey to the foundation
+Design decision: 'Ground Floor' is realised by 'Structural Frame' (provisional) - storey-envelope/3, revision 1; alternatives: Floors
+Design decision: 'First Floor' is realised by 'Structural Frame' (provisional) - storey-envelope/3, revision 1; alternatives: Floors
+Provisional design: holds under 2 provider decision(s) and 0 provider assumption(s). This is not evidence-backed constructability: the evidence gate is passed.
+Your Two-Storey Family Home reached GEOMETRY_GENERATED: the construction gate for a storeyed dwelling envelope passed and geometry was raised. It is not simulated, not checked against a reference and not engineering-verified.
+capability_coverage: PASS (settled by the registry's selection; recorded in D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\cli-conversation-20261024-185852\live1-20261002-0407-1.world.json.selection.json)
+physical system plan nexa.physical-system-plan.v1: 11 parts, 7 assemblies, 20 interfaces; containment 3, support 12, flow 0, kinematic 0 edges; 4 spatial constraints, 0 state variables, 0 unresolved -> D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\cli-conversation-20261024-185852\live1-20261002-0407-1.world.json.system.json
+solver: 8 hard and 3 soft constraints, 0 unsatisfied (soft only), 0 round(s), complete; trade-offs 0
+  ok   hard units_and_dimensions: every size is a finite positive number of metres
+  ok   hard level_ordering: 2 storeys stand in the order the plan states
+  ok   hard support_continuity: every storey rests on the one below; the lowest on the ground
+  ok   hard opening_in_wall_bounds: 13 openings lie within their runs and walls
+  ok   hard openings_non_overlapping: no two openings on a run overlap
+  ok   soft min_clearance: openings keep at least 0.30 m between them
+  ok   hard stair_connects_levels: 1 stair(s) join adjacent storeys inside the footprint
+  ok   hard roof_supported: the roof sits on the top storey 'First Floor'
+  ok   hard foundation_below: 'Foundation' lies under the lowest storey
+  ok   soft storey_height_in_range: every storey is between 2.00 and 6.00 m
+  ok   soft footprint_aspect: footprint 8.00 m by 6.00 m (aspect 1.33)
+Built from: D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\cli-conversation-20261024-185852\live1-20261002-0407-1.world.json.understanding.json
+Two-Storey Family Home
+  Foundation  [shape]
+  Ground Floor
+    Structural Frame (Ground Floor)  [shape]
+    Floors  [shape]
+    Ceiling  [shape]
+  Structural Frame
+  First Floor
+    Structural Frame (First Floor)  [shape]
+  Walls
+    south wall, Ground Floor
+      segment 1 of the south wall  [shape]
+      head 1 of the south wall  [shape]
+      Doors  [shape]
+      segment 2 of the south wall  [shape]
+      head 2 of the south wall  [shape]
+      sill 2 of the south wall  [shape]
+      Windows  [shape]
+      segment 3 of the south wall  [shape]
+      head 3 of the south wall  [shape]
+      sill 3 of the south wall  [shape]
+      Windows 9  [shape]
+      segment 4 of the south wall  [shape]
+    east wall, Ground Floor
+      segment 1 of the east wall  [shape]
+      head 1 of the east wall  [shape]
+      sill 1 of the east wall  [shape]
+      Windows 2  [shape]
+      segment 2 of the east wall  [shape]
+      head 2 of the east wall  [shape]
+      sill 2 of the east wall  [shape]
+      Windows 10  [shape]
+      segment 3 of the east wall  [shape]
+    north wall, Ground Floor
+      segment 1 of the north wall  [shape]
+      head 1 of the north wall  [shape]
+      sill 1 of the north wall  [shape]
+      Windows 3  [shape]
+      segment 2 of the north wall  [shape]
+      head 2 of the north wall  [shape]
+      sill 2 of the north wall  [shape]
+      Windows 11  [shape]
+      segment 3 of the north wall  [shape]
+    west wall, Ground Floor
+      segment 1 of the west wall  [shape]
+      head 1 of the west wall  [shape]
+      sill 1 of the west wall  [shape]
+      Windows 4  [shape]
+      segment 2 of the west wall  [shape]
+      head 2 of the west wall  [shape]
+      sill 2 of the west wall  [shape]
+      Windows 12  [shape]
+      segment 3 of the west wall  [shape]
+    south wall, First Floor
+      segment 1 of the south wall  [shape]
+      head 1 of the south wall  [shape]
+      sill 1 of the south wall  [shape]
+      Windows 5  [shape]
+      segment 2 of the south wall  [shape]
+    east wall, First Floor
+      segment 1 of the east wall  [shape]
+      head 1 of the east wall  [shape]
+      sill 1 of the east wall  [shape]
+      Windows 6  [shape]
+      segment 2 of the east wall  [shape]
+    north wall, First Floor
+      segment 1 of the north wall  [shape]
+      head 1 of the north wall  [shape]
+      sill 1 of the north wall  [shape]
+      Windows 7  [shape]
+      segment 2 of the north wall  [shape]
+    west wall, First Floor
+      segment 1 of the west wall  [shape]
+      head 1 of the west wall  [shape]
+      sill 1 of the west wall  [shape]
+      Windows 8  [shape]
+      segment 2 of the west wall  [shape]
+  staircase  [shape]
+  Roof
+    west slope of the roof  [shape]
+    east slope of the roof  [shape]
+    south gable, step 1  [shape]
+    south gable, step 2  [shape]
+    south gable, step 3  [shape]
+    south gable, step 4  [shape]
+    south gable, step 5  [shape]
+    south gable, step 6  [shape]
+    south gable, step 7  [shape]
+    south gable, step 8  [shape]
+    south gable, step 9  [shape]
+    north gable, step 1  [shape]
+    north gable, step 2  [shape]
+    north gable, step 3  [shape]
+    north gable, step 4  [shape]
+    north gable, step 5  [shape]
+    north gable, step 6  [shape]
+    north gable, step 7  [shape]
+    north gable, step 8  [shape]
+    north gable, step 9  [shape]
+    south gable, under the west slope  [shape]
+    south gable, under the east slope  [shape]
+    north gable, under the west slope  [shape]
+    north gable, under the east slope  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, west corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    south gable, east corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, west corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+    north gable, east corner  [shape]
+Assumed: This is a coarse constructed envelope: slabs, wall runs with openings, stairs and a roof from the understanding's roles and relations. Nothing here was measured.
+Assumed: 'Foundation' is taken as the foundation: named as the foundation
+Assumed: 'Roof' is taken as the roof by its name; the understanding did not place it above the top storey
+Assumed: footprint 8 m by 6 m: the understanding stated no usable plan size
+Assumed: 2 part(s) are placed inside their storey without a layout of their own: Floors, Ceiling
+Assumed: solver: 11 constraints checked in 0 round(s), 0 repaired; every hard constraint holds
+Assumed: construction gate (storeyed dwelling envelope): passed
+Assumed: selection: Supported by storey-envelope - storey-envelope can construct this: it provides concept.part-entity/v1, assembly.hierarchy/v1, construction.storey-stack/v1, assembly.host-opening/v1, construction.stair-connection/v1, construction.wall-run/v1, construction.foundation/v1, assembly.attached-layer/v1, assembly.relation-adjustment/v1
+Assumed: assessment: schema_integrity PASS, reference_integrity PASS, hierarchy_integrity PASS, structural_self_consistency PASS, requested_content_coverage PASS, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage NOT_CHECKED, generation SEMANTIC_OUTLINE
+Built 143 entities from the understanding, 0 behaviours. Saved to D:\personal project\NEXA-4\nexa4d\docs\results\cycle-1\week-5\cli-conversation-20261024-185852\live1-20261002-0407-1.world.json
+Construction Supported by storey-envelope. Nothing measured.
+What NEXA assumed, because nobody said it. Say any of it otherwise and NEXA works it out again:
+- Added, because nobody named them: staircase (people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way). To change it, say: remove the staircase.
+- Sizes the model estimated, because nobody gave them: Foundation 0.5 m tall; Ground Floor 3 m tall; First Floor 3 m tall. To change it, say: make the Foundation taller.
+- Checked against the documents NEXA read: Doors clear width: 0.9 m (meets at least 0.85 m, the rule for any door (Approved Document M Volume 1, page 40)); Foundation thickness: 0.5 m (meets at least 0.15 m (Approved Document A, page 38)); staircase width: 1 m (meets at least 0.9 m, the rule for any flight (Approved Document M Volume 1, page 13)). To change it, say: make the Doors 0.95 m wide.
+- NEXA's usual choice, because nobody said: Roof shape: pitched at 30 degrees, reaching 0.3 m past the walls; Two-Storey Family Home floor plan: 8 m by 6 m; Walls thickness: 0.25 m; Windows size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor; Doors size: 0.9 m wide and 2.1 m tall; Doors number and place: 1, at the front of the Ground Floor; staircase size: 1 m wide, running 3 m along the floor. To change it, say: make the Roof flat.

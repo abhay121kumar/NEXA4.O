@@ -24,6 +24,9 @@ struct CreationPlan {
   // What the provider chose that nobody said, each as a layer the person can change, with its reason (2026-10-22: assume,
   // build, then say what was assumed and why): ConstructionPlan::assumed, carried here. Written only when there are some.
   Json assumed = Json::array();
+  // The needs this plan meets only by the person's word - what they took away met them (CompletenessGate::waived, carried
+  // here so the change that took it can say so; 2026-10-23). Written only when there are some.
+  Json unmet = Json::array();
   std::vector<std::string> assumptions, limitations;
   std::vector<std::string> validate() const {
     std::vector<std::string> errors, keys;

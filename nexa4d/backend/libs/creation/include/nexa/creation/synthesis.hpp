@@ -703,7 +703,21 @@ inline RegenerationOutcome regenerate(const CreationPlan& before, const Creation
   const std::set<std::string> removedKeys(out.diff.removed.begin(), out.diff.removed.end());
   if (!removedKeys.empty()) {
     std::map<std::string, std::string> parentOf; for (const auto& e : before.entities) parentOf[e.key] = e.parent_key;
+    std::map<std::string, std::string> parentAfter; for (const auto& e : after.entities) parentAfter[e.key] = e.parent_key;
     WorldChangeSet cs; cs.description = "regeneration: pieces no longer planned";
+    // A piece the new plan keeps whose old parent goes is moved out first - under its new parent when that already stands,
+    // else to the top until step 4 puts it there - so removing the old parent does not take it along (2026-10-24: "remove
+    // first floor" after "add 4 windows" kept window copies that had stood in the first floor's walls; removing those walls
+    // removed them, and the change failed "TARGET_NOT_FOUND reparent")
+    for (const auto& e : before.entities) {
+      if (removedKeys.count(e.key) || !removedKeys.count(e.parent_key)) continue;
+      const auto kept = state.ids.find(e.key);
+      if (kept == state.ids.end()) continue;
+      const auto np = parentAfter.find(e.key);
+      const std::string newParent = np == parentAfter.end() ? std::string() : np->second;
+      const auto standing = (!newParent.empty() && !removedKeys.count(newParent)) ? state.ids.find(newParent) : state.ids.end();
+      cs.ops.push_back(nexa::transactions::ops::reparent(kept->second, standing != state.ids.end() ? standing->second : nexa::foundation::kNoId));
+    }
     for (const auto& key : out.diff.removed) {
       const auto it = state.ids.find(key);
       if (it == state.ids.end() || removedKeys.count(parentOf[key])) continue;

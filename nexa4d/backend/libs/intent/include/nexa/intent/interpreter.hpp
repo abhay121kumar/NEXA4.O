@@ -44,6 +44,10 @@ class Interpreter final : public IIntentProvider {
     // a sentence that opens with a greeting or a question word, and never asks to make anything, asks for nothing
     if (i == 0 && !toks.empty() && nonRequestOpeners().count(toks[0].text)) { d.limitations.push_back("this does not ask me to make anything"); return d; }
     i = stripDeterminers(toks, i);
+    // "create only ground floor house", "make just a stool": "only" or "just" between the request and the thing says that
+    // nothing more is asked for; it is not "a car, only the engine", which shows one part (the owner's run of 2026-10-24
+    // 17:44 was refused "I could not tell what to make from that")
+    while (i > 0 && i + 1 < toks.size() && (toks[i].text == "only" || toks[i].text == "just")) i = stripDeterminers(toks, i + 1);
 
     // ---- the noun phrase: what is being asked for
     std::size_t npEnd = i;
@@ -58,7 +62,9 @@ class Interpreter final : public IIntentProvider {
       if (w == "and") { k++; continue; }
       if (w == "with" || w == "including" || w == "plus") { k = readFeatures(toks, k + 1, d); continue; }
       if (w == "for") { k = readFor(toks, k + 1, d); continue; }
-      if (w == "that" || w == "which" || w == "who") { k = readRelativeClause(toks, k + 1, d); continue; }
+      // "where" with nothing after it is a sentence cut short (2026-10-24, "... house where"): said, never part of the thing
+      if (w == "where" && k + 1 == toks.size()) { d.unrecognised.push_back(w); k++; continue; }
+      if (w == "that" || w == "which" || w == "who" || w == "where") { k = readRelativeClause(toks, k + 1, d); continue; }
       if (w == "at" && k + 1 < toks.size() && toks[k + 1].number) { k = readRate(toks, k + 1, d); continue; }
       if (w == "hide" || w == "hiding" || w == "without" || w == "remove" || w == "removing") { k = readVisibility(toks, k + 1, false, d); continue; }
       if (w == "only" || w == "just" || w == "isolate" || w == "isolating") { k = readVisibility(toks, k + 1, true, d); continue; }
@@ -102,7 +108,7 @@ class Interpreter final : public IIntentProvider {
     return s;
   }
   static const std::set<std::string>& boundaryWords() {
-    static const std::set<std::string> s = {",", "with", "for", "that", "which", "who", "and", "to", "at", "holding", "holds",
+    static const std::set<std::string> s = {",", "with", "for", "that", "which", "who", "where", "and", "to", "at", "holding", "holds",
                                             "showing", "including", "plus", "hide", "hiding", "without", "remove", "removing",
                                             "only", "just", "isolate", "isolating", "show", "see", "so", "then"};
     return s;

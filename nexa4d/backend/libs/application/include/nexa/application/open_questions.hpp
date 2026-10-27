@@ -209,7 +209,7 @@ inline std::vector<OpenQuestion> openQuestions(const nexa::knowledge::ValidatedP
       }
     }
     if (slot == "levels") {
-      const auto want = anchorFor(g.source_prompt).level_count;
+      const auto want = anchorFor(g).level_count;
       q.kind = "missing_part"; q.about = levels;
       q.ask = "You asked for " + (want ? std::to_string(*want) : std::string("more")) + " " + nexa::planning::vocabulary::plainRoleWords("level", true) + ", and the answer has "
             + std::to_string(levels.size()) + ". Ask for the " + thingWord(g) + " again to get a new answer.";
@@ -222,7 +222,7 @@ inline std::vector<OpenQuestion> openQuestions(const nexa::knowledge::ValidatedP
   }
 
   // ---- 2. the understanding's own faults, as admission found them
-  const auto checked = nexa::knowledge::Validator().validate(g, true, anchorFor(g.source_prompt).expectations());
+  const auto checked = nexa::knowledge::Validator().validate(g, true, anchorFor(g).expectations());
   for (const auto& d : checked.diagnostics) {
     if (static_cast<int>(d.dimension) > static_cast<int>(nexa::knowledge::Dimension::DimensionBounds)) continue;   // admission does not refuse for these
     auto idsIn = [&](const std::string& where) {
@@ -252,7 +252,7 @@ inline std::vector<OpenQuestion> openQuestions(const nexa::knowledge::ValidatedP
       }
     }
     if (d.code == "LEVEL_COUNT_EXCEEDED") {
-      const auto want = anchorFor(g.source_prompt).level_count;
+      const auto want = anchorFor(g).level_count;
       OpenQuestion q; q.id = "fault:" + d.code; q.kind = "refused_statement"; q.about = levels; q.settles = d.detail;
       q.ask = "You asked for " + (want ? std::to_string(*want) : std::string("fewer")) + " " + nexa::planning::vocabulary::plainRoleWords("level", true) + ", and the answer has "
             + std::to_string(levels.size()) + ": " + namesJoined(g, levels, " and ") + ". Which of them is not one?";
