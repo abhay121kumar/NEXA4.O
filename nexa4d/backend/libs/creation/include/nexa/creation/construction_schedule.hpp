@@ -140,8 +140,10 @@ inline ConstructionSchedule scheduleConstruction(CreationPlan& plan, double seco
   std::stable_sort(storeys.begin(), storeys.end(), [](const Storey& a, const Storey& b) { return a.elevation < b.elevation; });
   const double tolerance = 0.3;   // a slab's thickness: a slab poured for a storey belongs to that storey's structure
 
-  // ---- every drawn piece into its band
-  enum Band { Ground = 0, StoreyBand = 1, Above = 2, Finish = 3 };
+  // ---- every drawn piece into its band. Inside the home (2026-10-27): a piece the provider marks as a service (a pipe,
+  //      a cable) is laid after the structure stands and before the finish, unless it lies in the ground, where it is
+  //      laid with the foundation; a piece marked as fit-out (a fitting, furniture, a person) comes with the finish.
+  enum Band { Ground = 0, StoreyBand = 1, Above = 2, Services = 3, Finish = 4 };
   struct Placed { std::string key, part; Band band; int storey; double base; int depth; };
   std::vector<Placed> placed;
   for (const auto& e : plan.entities) {
@@ -150,10 +152,13 @@ inline ConstructionSchedule scheduleConstruction(CreationPlan& plan, double seco
     std::set<std::string> path; const int d = depth(part, path);
     const double base = baseZ[e.key];
     const bool marker = e.components.contains("state") && e.components.at("state").is_object() && e.components.at("state").value("placed_inside", false);
+    const std::string phase = e.components.contains("construction_hint") && e.components.at("construction_hint").is_object() ? e.components.at("construction_hint").value("phase", std::string()) : std::string();
+    const bool inGround = !storeys.empty() && base < storeys.front().elevation - tolerance;
     Band band; int storey = -1;
-    if (openings.count(part) || marker) band = Finish;
+    if (openings.count(part) || marker || phase == "fit_out") band = Finish;
+    else if (phase == "services" && !inGround) band = Services;
     else if (storeys.empty()) { band = StoreyBand; storey = 0; }   // a thing without storeys (a stool): one structure stage
-    else if (base < storeys.front().elevation - tolerance) band = Ground;
+    else if (inGround) band = Ground;
     else if (base >= storeys.back().top - tolerance) band = Above;
     else {
       band = StoreyBand;
@@ -172,9 +177,19 @@ inline ConstructionSchedule scheduleConstruction(CreationPlan& plan, double seco
 
   // ---- the stages, named from the plan's own parts
   auto partName = [&](const std::string& part) { const auto it = byKey.find(part); return it == byKey.end() ? part : it->second->name; };
+  // a band is named by its structure; a service laid in it (the mains in the ground with the foundation) does not
+  // rename it, so the foundation stage keeps the foundation's name (inside the home, 2026-10-27)
+  auto isService = [&](const std::string& key) { const auto it = byKey.find(key); return it != byKey.end() && it->second->components.contains("construction_hint") && it->second->components.at("construction_hint").is_object() && it->second->components.at("construction_hint").value("phase", std::string()) == "services"; };
+  // a service piece is named by the system it belongs to (its parent, "Water supply (assumed)"), not by the storey it serves
+  auto serviceName = [&](const std::string& key) { const auto it = byKey.find(key); const auto parent = it != byKey.end() ? byKey.find(it->second->parent_key) : byKey.end(); return parent != byKey.end() ? parent->second->name : partName(key); };
   auto namesOf = [&](const std::vector<const Placed*>& items) {
     std::vector<std::string> names;
-    for (const auto* p : items) { const std::string n = partName(p->part); if (std::find(names.begin(), names.end(), n) == names.end()) names.push_back(n); }
+    const bool anyStructure = std::any_of(items.begin(), items.end(), [&](const Placed* p) { return !isService(p->key); });
+    for (const auto* p : items) {
+      if (anyStructure && isService(p->key)) continue;
+      const std::string n = isService(p->key) ? serviceName(p->key) : partName(p->part);
+      if (std::find(names.begin(), names.end(), n) == names.end()) names.push_back(n);
+    }
     std::string s;
     for (std::size_t i = 0; i < names.size(); ++i) s += (i == 0 ? "" : i + 1 == names.size() ? " and " : ", ") + names[i];
     return s;
@@ -185,6 +200,7 @@ inline ConstructionSchedule scheduleConstruction(CreationPlan& plan, double seco
     if (p.band == Ground) name = "ground";
     else if (p.band == StoreyBand) name = "storey:" + std::to_string(p.storey);
     else if (p.band == Above) name = "above";
+    else if (p.band == Services) name = "services";
     else name = "finish";
     if (bands.empty() || bands.back().first != name) bands.push_back({name, {}});
     bands.back().second.push_back(&p);
@@ -199,6 +215,7 @@ inline ConstructionSchedule scheduleConstruction(CreationPlan& plan, double seco
       s.name = i < storeys.size() ? storeys[i].name + " structure" : namesOf(items);   // without storeys the parts name the stage
     }
     else if (tag == "above") s.name = namesOf(items);
+    else if (tag == "services") s.name = namesOf(items);   // "Water supply (assumed), Drainage (assumed) and Electricity (assumed)"
     else s.name = nexa::planning::vocabulary::plainRoleNoun("opening", true) + " and finish";
     s.start_s = t; s.end_s = t + secondsPerStage;
     for (const auto* p : items) s.keys.push_back(p->key);

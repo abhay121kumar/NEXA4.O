@@ -295,6 +295,12 @@ add_test(NAME unit_protocol_v4 COMMAND protocol_v4_tests ${CMAKE_BINARY_DIR}/res
 add_executable(space_layout_tests space_layout_tests.cpp)
 target_link_libraries(space_layout_tests PRIVATE nexa_creation)
 add_test(NAME unit_space_layout COMMAND space_layout_tests ${CMAKE_BINARY_DIR}/results/unit-space-layout.json)
+
+# inside the home (2026-10-27): rooms assumed when none are named, fittings by what a room is for, water, drains and
+# wiring routed from a source to every fitting, raised as pieces with their layer and their stage
+add_executable(service_planner_tests service_planner_tests.cpp)
+target_link_libraries(service_planner_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
+add_test(NAME unit_service_planner COMMAND service_planner_tests ${CMAKE_BINARY_DIR}/results/unit-service-planner.json)
 target_link_libraries(application_tests PRIVATE nexa_application)
 # GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
 # the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.

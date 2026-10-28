@@ -1279,26 +1279,29 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildModeButtons()
 {
 	return SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot().AutoWidth() [ ModeButton(ENexaMode::RealView, TEXT("cube"),   TEXT("Real View")) ]
-		+ SHorizontalBox::Slot().AutoWidth().Padding(9, 0, 0, 0) [ ModeButton(ENexaMode::Explode,  TEXT("layers"), TEXT("Explode")) ]
+		// inside the home (2026-10-27): the one control the owner asked for - the shell as glass, the services flowing
+		// (the owner, 2026-10-28: Explode went - it pulled the pieces apart and showed nothing a person could use; Inside has its place)
+		+ SHorizontalBox::Slot().AutoWidth().Padding(9, 0, 0, 0) [ ModeButton(ENexaMode::Inside,   TEXT("inside"), TEXT("Inside")) ]
 		+ SHorizontalBox::Slot().AutoWidth().Padding(9, 0, 0, 0) [ ModeButton(ENexaMode::Timeline, TEXT("clock"),  TEXT("Timeline")) ];
 }
 
 TSharedRef<SWidget> SNexaStudioPanel::ModeButton(ENexaMode Which, const FString& Glyph, const FString& Label)
 {
 	const ENexaIcon Icon = Glyph == TEXT("cube") ? ENexaIcon::Cube
-	                     : Glyph == TEXT("layers") ? ENexaIcon::Layers : ENexaIcon::Clock;
+	                     : Glyph == TEXT("inside") ? ENexaIcon::Inside : ENexaIcon::Clock;
 	auto Ink    = [this, Which]() { return Mode == Which ? FSlateColor(Bright) : FSlateColor(Quiet); };
 	auto Ground = [this, Which]() -> const FSlateBrush*
 	{
 		return Mode == Which ? Round(AccentWash, 10.f, AccentEdge, 1.2f) : Round(Glass, 10.f, Edge, 1.f);
 	};
 
-	return SNew(SBox).HeightOverride(40.f)
+	TSharedPtr<SBox> Box;
+	SAssignNew(Box, SBox).HeightOverride(40.f)
 	[
 		SNew(SButton).ButtonStyle(Button(Clear, Clear, 10.f)).ContentPadding(FMargin(0))
 			.ToolTipText(FText::FromString(
 				Which == ENexaMode::RealView ? TEXT("The world as it is.")
-				: Which == ENexaMode::Explode ? TEXT("Pull the parts away from each other, to see inside.")
+				: Which == ENexaMode::Inside ? TEXT("Look inside: the walls nearest you and the roof turn to glass, the far walls stay, and the rooms, what is in them and the water, drains and wiring flowing are seen. Turn the home to look into any room.")
 				: TEXT("Bring time forward: play the world and watch it change.")))
 			.OnClicked_Lambda([this, Which]() { ChooseMode(Which); return FReply::Handled(); })
 		[
@@ -1312,6 +1315,18 @@ TSharedRef<SWidget> SNexaStudioPanel::ModeButton(ENexaMode Which, const FString&
 			]
 		]
 	];
+	ModeButtonWidgets.Add(Which, Box);
+	return Box.ToSharedRef();
+}
+
+bool SNexaStudioPanel::ModeButtonCentre(ENexaMode Which, FVector2D& OutCentre) const
+{
+	const TSharedPtr<SWidget>* W = ModeButtonWidgets.Find(Which);
+	if (!W || !W->IsValid()) return false;
+	const FGeometry& G = (*W)->GetCachedGeometry();
+	if (G.GetLocalSize().X < 1.f) return false;   // not laid out yet
+	OutCentre = FVector2D(G.GetAbsolutePosition()) + FVector2D(G.GetAbsoluteSize()) * 0.5f;
+	return true;
 }
 
 // ---- the footer: quiet confidence, never a dashboard ----------------------------------------------------------
@@ -1920,15 +1935,14 @@ void SNexaStudioPanel::ChooseMode(ENexaMode Which)
 	switch (Which)
 	{
 	case ENexaMode::RealView:
-		ExplodeValue = 0.f;
-		Subsystem->SetExplode(0.f);
+		Subsystem->SetSeeInside(false);
 		FrameEverything();
 		break;
-	case ENexaMode::Explode:
-		ExplodeValue = 0.55f;
-		Subsystem->SetExplode(ExplodeValue);
-		// the pieces pulled apart take more room than the thing: the camera steps back to show all of them, from the
-		// angle the person chose (2026-10-02: the exploded home ran off the top and the left of the owner's screen)
+	case ENexaMode::Inside:
+		// inside the home (2026-10-27; the second pass 2026-10-28): the envelope between the camera and the rooms as glass,
+		// the far walls solid, everything inside solid, the services flowing; the pieces stay where they are, so the camera
+		// keeps the angle the person chose and only frames the whole thing
+		Subsystem->SetSeeInside(true);
 		FrameEverything();
 		break;
 	case ENexaMode::Timeline:

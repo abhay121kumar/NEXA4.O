@@ -657,3 +657,205 @@ while replaying "remove front door" from the owner's run, not from a test.
 **Rule.** When a change turns a refusal into an action, list the sentence shapes that reach the new action - the
 name alone, the name with words before it, the name with words after it - and check each one on a home before the
 chain, with a check that the rest of the home is still there.
+
+## Found while building "inside the home", 2026-10-27
+
+**33. I made a container with children and no stand-in.** A system's container and every fitting's container were
+born with `"stand_in": false`. The geometry stage retires a container's stand-in once its children exist by removing
+its geometry; an entity that never had one failed that transaction ("entity 24 has no component of type geometry"),
+and every home in the chain stayed a field of coarse boxes - 15 suites red. The only part that may be born without a
+stand-in is one with no planned children of its own (the floors part).
+
+**Rule.** A container with planned children keeps its stand-in; `"stand_in": false` is for a part whose solid lives in
+other parents' children. Run one unit suite that synthesises a world before the chain, not only the planner's suites.
+
+**34. I keyed a piece by a bare word a model may use for a part.** The water, drainage and electricity containers were
+keyed `water_supply`, `drainage`, `electricity`; an understanding whose model named such a part makes two entities with
+one key and the plan is refused. Every piece NEXA adds is keyed under `assumed ...`, as the assumed door and roof are.
+
+**Rule.** A key NEXA invents never equals a word a model could answer; prefix it with what it is.
+
+**35. A piece outside the house stood above its roof.** The electricity's overhead cable rose to a pole 3 m before the
+front wall, higher than a flat roof; "nothing of the house stands higher than the flat deck" held for every entity, and
+rightly: a person looking at the home sees the pole. The service cable now runs in the ground, in the water's trench.
+
+**Rule.** "Nothing stands higher than" is judged over everything drawn, not over the footprint; what NEXA adds beside
+the thing is still part of the picture.
+
+**36. I attributed assumed pieces to ids that are not parts.** A pipe named `water_supply` and a room named `assumed
+kitchen` as the part they were made for; the world evaluator's rule since 2026-10-02 is that every piece names a part
+that is an entity. They are attributed to the storey they stand on, and a system to the thing itself.
+
+**Rule.** The origin of a piece NEXA adds names a part of the understanding (or the thing itself), never a key NEXA
+made up; the change words then say "the Ground Floor (6 pieces)", which is true.
+
+**37. I edited a header through a bash heredoc running Python.** Rule 24 says code goes through the Write or Edit tool,
+never a heredoc, because backslashes collapse. This one carried none and landed, which is luck, not a method.
+
+**Rule.** Rule 24 stands: no heredoc edits, even for a replacement with no backslash in it.
+
+## Found by the owner's review of 2026-10-27 (a second reviewer read the code; the owner asked why these keep happening)
+
+**38. I kept pointers into a vector I then grew.** The electricity planner collected pointers to the fittings it
+serves, then added the distribution board to the same vector, then read through the pointers. A vector that grows
+may move; the pointers were then invalid. The chain could pass or crash by luck of the vector's capacity. Indices are
+kept now, and the board is added before the served fittings are collected.
+
+**Rule.** Never hold a pointer or a reference into a container across a call that may grow it. Index it, or copy.
+
+**39. I let a dwelling rule into a generic provider without a purpose check.** The usual rooms were assumed for any
+storeyed thing with no room to live, cook, wash or sleep in - a kitchen and bedrooms for an office block. The
+completion slots already reason "people live in it" for every storeyed thing, and I copied that shortcut instead of
+asking whether it was true of the request. The rule now reads the request's own words (home, house, family, live,
+flat, ...) or a named room with such a purpose; an office gets light and power and no bedroom, and says why.
+
+**Rule.** A default that assumes what people DO in a thing is applied only when the request says they do it.
+
+**40. I called a value "sourced" that no document NEXA read had given.** Every pipe and fitting carried `basis =
+"sourced"` with a standard's name beside it, while the same file said the table was written from the standards and
+not fetched. In this codebase "sourced" means a document NEXA read (sourced_sizes.hpp), and the account shows those
+values under "Set by the documents NEXA read". That was an overstatement a person would read as a check that never
+happened. Every value is now "convention", with the standard named as what the table follows, and the plan's
+limitations say so.
+
+**Rule.** A provenance word is a claim about evidence. Use the weakest word that is true; "sourced" only when the
+claim id or the document is in the record.
+
+**41. I defined a field one way and used it another.** `step_m` was "distance from the system's source"; the drains'
+paths start at their fittings, and the stack took the longest branch's step while the recorded source was the stack's
+foot. Then I excluded drainage from the continuity check instead of defining the rule. The rule is now written in the
+contract (a path begins at the source for a system that flows in, at a fitting for one that flows out; a junction
+takes the largest step reaching it), every system is checked by it, and the chamber has an inlet and an outlet wall.
+
+**Rule.** When a check has to skip a case to pass, the definition is wrong, not the case. Fix the definition, then
+check every case by it.
+
+### Why these keep happening, in my own words
+
+Three habits, not three accidents. (1) I build the whole feature before any suite runs, so the first evidence arrives
+after thousands of lines and I read it under pressure. (2) I write the finished words ("sourced", "routed to every
+fitting", "built") while writing the code, before the code has proved them, and the words then stand as claims the
+owner reads as facts. (3) I copy an existing shortcut (the slots' "people live in it") as if it carried its own
+justification. The remedy is not more care in general; it is three rules I can follow mechanically: run one suite
+after each file, never write a provenance or completion word the evidence does not yet support, and name the
+assumption behind any rule I copy.
+
+**42. I relaunched the native build at three compiles against my own note that two is this machine's limit.** The
+third run paged (451 MB free of 16 GB, three compilers at 1.9 GB each) and did ten compile steps in fourteen minutes;
+it was stopped and relaunched at two, with the objects already built kept. The note existed since 2026-10-22.
+
+**Rule.** Before launching a build, read the harness note on parallelism and use its number; a faster-looking setting
+on a 16 GB machine is slower.
+
+**43. My own check read a JSON key that does not exist.** The origin record writes `origin_kind`; my check read `kind`,
+got an empty string for every piece, and reported the last piece in the plan as the offender. I read that name as
+a real fault in the board's pieces for two runs. A probe that printed the value showed every kind empty.
+
+**Rule.** A check that compares a stored string names the key from the writer's code, not from memory; when a check
+reports one odd piece, print the value before reading a cause into it.
+
+**44. The detail component was never a known world type.** The synthesiser's detail stage has written `detail` since
+the templates, but the world's schema registry knew only geometry, material, asset_ref and origin, so a world holding
+one failed `validate()` (`UNKNOWN_COMPONENT_TYPE detail`). Nothing validated such a world until the view put a detail
+on every drawn piece. It is registered now, with no required key.
+
+**Rule.** A component a stage writes is a component the world's registry names; the registry is the contract, and a
+new writer checks it before writing.
+
+**45. Partitions were walls to every loop that walked the walls.** The cladding and the assumed openings both ran
+over every wall run; with rooms assumed, every partition got a cladding plate (one key for all of them) and a window.
+Two loops, one wrong assumption: "a wall run is an outside wall".
+
+**Rule.** When a list gains a new kind of member (interior runs beside exterior ones), read every loop over that list
+before the chain, and make each say which kind it means.
+
+**46. The material tool was written for a hand-run editor, not for an unattended one.** Three things in a row: the
+commandlet cut the script path at the space in "personal project" (the tool is now run from a copy at
+`D:\nexa-scratch`, a path with no space); the tool deleted the existing asset and made it again, which an unattended
+editor cannot confirm, so the create failed "already exists"; and the asset registry had not scanned the plugin's
+content, so "does the asset exist" said no while the package on disk said yes. The tool now loads by object path,
+completes what exists, and creates only what the load does not find.
+
+**Rule.** A tool that runs under an unattended editor is written for that: no step that asks a question, no answer
+taken from a registry that may not have scanned yet, no path with a space. Run it once by hand before relying on it.
+
+**47. My Studio check asserted the assumed rooms on a home whose answer names its rooms.** The fixture of 23 Oct names a
+kitchen, a bathroom and a living room (the model's), so by my own rule NEXA assumes none and lays out those; the check
+wanted "Kitchen (assumed)". One red in a chain of 49, found by the chain, fixed in the check.
+
+**Rule.** Before writing what a fixture must show, read the fixture's parts; a check states what THAT answer gives.
+
+**48. Two things the pictures showed that no check did.** (a) The account says "two bedrooms and a bathroom per floor
+above" for a home with one floor: I replaced the per-attempt words with one fixed sentence to keep the account short.
+(b) At the owner's 1200x572 the fourth mode button leaves the timeline slider about twenty pixels wide. Both are left
+open in the record for the owner's ruling, with the fix named, because each costs a build cycle and the rule of the
+day is to change only what is required.
+
+**Rule.** A sentence that depends on a count is built from the count; and a control added to a row is looked at at the
+smallest window the owner uses before the chain, not after.
+
+**49. A python edit through a bash heredoc, for the third time (2026-10-28).** Rule 24 and item 37 say code goes
+through the Write tool, never a heredoc. I put a 90-line python edit script into a heredoc because it "was only
+string replacements"; the shell stopped at the first escaped quote and nothing ran. Nothing was damaged (every
+replacement asserts its anchor), but a build cycle's worth of attention went on it again. The script went into a file
+with the Write tool and ran at once.
+
+**Rule.** Any code longer than one line, in any language, is written to a file with the Write tool and run from there.
+The reason "it is only a small script" is exactly the reason that broke it the first two times.
+
+**50. The native build was launched with an unquoted path (2026-10-28).** The memory of 2026-09 says to quote
+Start-Process arguments with spaces; I passed the harness path as a bare argument, PowerShell split it at the space in
+"personal project", and the launcher died quietly. I then launched again with the path quoted - and nearly had two
+builds racing in one build folder, because the first launch's log appeared a few seconds later than I looked. One
+build is running; I checked the process list before touching anything.
+
+**Rule.** Quote every path with a space, every time; and before launching a long build a second time, list the
+processes that would run it, not the log folder.
+
+**51. A method the game mode calls was declared private (2026-10-28, Studio build 11:29, error C2248).** I added
+ModeButtonCentre to the panel next to ModeButton, the builder it belongs with by subject, which sits in the private
+section; the game mode calls it for the run report's control click. I had just re-read the whole header and the whole
+game mode and still did not check the access of the line I added, because I checked what the method does and not
+where it stands. One Studio build cycle lost (about 20 minutes).
+
+**Rule.** For every declaration added to a class, name its callers and read the access label above the line it goes
+under; a method another file calls goes in the public section, beside the other things that file calls.
+
+**52. A visual fix built on a theory, not on a measurement (2026-10-28, 11:55).** The inside pictures were pale. I
+reasoned that the white room's fog, which starts at 3.2 times the thing's reach, was whitening the far half of the
+home, changed the fog's start while looking inside, rebuilt and photographed again - and the two pictures were
+pixel-identical (mean difference 0.3 of 255). The fog was not the cause. Sampling the pictures afterwards showed the
+cause in two numbers: a sofa seen through one glass layer measured (163, 201, 225) and through four (185, 210, 228),
+and a floor (189, 156, 140) from the front against (227, 213, 194) from above - every lit glass layer adds about 17
+levels of white, and from above a room is seen through the roof deck, its covering, a slab and the near wall. One
+Studio build and one picture run lost (about 15 minutes); the change was taken out again.
+
+**Rule.** Before changing anything for how a picture looks, measure the picture: sample the pixels along the path
+from the eye to the surface and name what lies between them; a theory that predicts a change is checked by the
+difference of the before and after pictures, not by looking at them.
+
+**53. The commit line I handed over named the message file from my own folder, not from the repository's root
+(2026-10-28, 15:20).** The repository's root is `D:\personal project\NEXA-4`; I work in `nexa4d` beneath it and wrote
+the path to the commit message relative to where I stood. The owner ran the line from the root, where git runs, and
+git answered "could not read log file ... No such file or directory". Nothing was lost; one commit attempt failed and
+the owner had to come back to me. The memory of 2026-09 already says of PowerShell paths "hand over the command and
+test it as typed"; I tested nothing. (The push that failed a moment earlier was the network: github.com did not
+resolve then and resolves now, with Ethernet up; it is not a repository fault.)
+
+**Rule.** A command handed to the owner is written for the folder the owner runs it in - the repository's root, as
+`git rev-parse --show-toplevel` names it - never for the folder I happen to stand in; before handing it over, check
+every path in it from that root (Test-Path from the root), as typed.
+
+**54. The corrected commit line joined two commands with `&&` for a Windows PowerShell prompt (2026-10-28, 15:30).**
+The owner's prompt is Windows PowerShell 5.1 (5.1.26100), whose parser rejects `&&` ("not a valid statement
+separator in this version") and runs nothing; `&&` belongs to bash and PowerShell 7. My own tool notes say this for
+every PowerShell call I make, and item 53, written twenty minutes earlier, says "test it as typed" - I tested the
+path and not the line, in the shell I think in and not the one the owner types in. The owner's second failed attempt
+on one commit; the owner's words: "make sure you don't violate the rules ... don't repeat again". The replacement is
+three lines, one command each, parsed with Windows PowerShell's own parser (ParseInput, 0 errors) before the
+hand-over; nothing in the tree changed but this file (git diff against the index: one file).
+
+**Rule.** A line handed to the owner is one command per line - never `&&` or `||` - and before the hand-over the whole
+text is parsed by Windows PowerShell 5.1's parser (`[System.Management.Automation.Language.Parser]::ParseInput`, zero
+errors) with every path checked from the repository root. "Test it as typed" means the whole line in the owner's shell,
+not one part of it in mine.

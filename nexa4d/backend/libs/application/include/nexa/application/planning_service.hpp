@@ -58,6 +58,9 @@ class SemanticPlanner final : public IPhysicalPlanner {
       s.request.level_count = anchor.level_count;
       s.request.named_level_ordinals = anchor.named_level_ordinals;
       s.request.level_conflict = anchor.level_conflict;
+      // the person's own words, for a provider that assumes what people DO in the thing (2026-10-27): the sentence they
+      // said, else the subject they named - never what the model called it
+      s.request.words = g.source_prompt.empty() ? g.requested_subject : g.source_prompt + " " + g.requested_subject;
     }
     s.subject = g.subject.empty() ? g.requested_subject : g.subject;
     s.subject_type = "understood." + vocabulary::slugify(s.subject.empty() ? "thing" : s.subject);

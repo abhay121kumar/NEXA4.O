@@ -62,9 +62,35 @@ bool ANexaEntityActor::UsingOwnSurfaceMaterial()
 	return GUsingOwnSurfaceMaterial;
 }
 
+// Inside the home (2026-10-27): the plugin's own translucent material (Content/M_NexaGlass, written by the same tool)
+// exposes Color and Opacity, so the shell can be seen through. There is no engine fallback that is translucent: when
+// it is missing, seeing inside still hides nothing and the log says so once, so a package without it cannot pass quietly.
+static bool GGlassLogged = false;
+static UMaterialInterface* GlassMaterial()
+{
+	static TWeakObjectPtr<UMaterialInterface> Cache;
+	static bool Tried = false;
+	if (Cache.IsValid()) return Cache.Get();
+	if (Tried) return nullptr;
+	Tried = true;
+	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaGlass.M_NexaGlass"));
+	if (!GGlassLogged)
+	{
+		GGlassLogged = true;
+		if (M) NEXA_UE_LOG(Display, TEXT("NexaGlass: using the plugin's own translucent material, so the shell can be seen through"));
+		else NEXA_UE_LOG(Warning, TEXT("NexaGlass: MISSING - /NexaProjection/M_NexaGlass is not there, so 'Inside' cannot make the walls glass"));
+	}
+	Cache = M;
+	return M;
+}
+
+bool ANexaEntityActor::GlassMaterialAvailable() { return GlassMaterial() != nullptr; }
+
 void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCoarse)
 {
 	EntityId = Item.Entity; EntityName = Item.Name; bCoarse = bAsCoarse; BaseColor = Item.Color; MaterialName = Item.MadeOf;
+	Layer = bAsCoarse ? FString() : Item.Layer; System = Item.System; FlowStepM = Item.FlowStepM; FlowLengthM = Item.FlowLengthM;
+	SpinDegPerS = bAsCoarse ? 0.0 : Item.SpinDegPerS; SpinPivotCm = Item.SpinPivotCm; Outward = Item.Outward;
 	const TCHAR* ShapeName = TEXT("Cube");
 	bool bTorus = false;
 	switch (Item.Primitive)
@@ -121,6 +147,122 @@ void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCo
 	}
 	else if (bTorus && Proc && Proc->GetMaterial(0) != Material) Proc->SetMaterial(0, Material);
 	ApplyColor();
+	UpdateFacing();   // the piece may stand elsewhere now
+	ApplyMaterialChoice();
+	ApplyLamp();
+}
+
+// Whether the viewer is on a piece's outward side: outward · (viewpoint − piece) > 0. A small band either side of zero
+// keeps a wall seen edge-on from flickering as the camera turns. With no viewpoint yet, everything faces.
+void ANexaEntityActor::UpdateFacing()
+{
+	if (Outward.IsNearlyZero() || !bHasViewPoint) { bFacing = true; return; }
+	const FVector ToViewer = ViewPointCm - BaseTransform.GetTranslation();
+	const double Along = FVector::DotProduct(Outward, ToViewer) / FMath::Max(ToViewer.Size(), 1.0);
+	if (Along > 0.06) bFacing = true;
+	else if (Along < -0.06) bFacing = false;
+}
+
+// How the view draws this piece while looking inside (the second pass, 2026-10-28): what stands between the viewer and
+// the inside is taken out of the way. A slab is lifted away; the roof's deck and coverings (looking up) are lifted away
+// when the viewer is above them; a wall or a gable (looking out sideways) is glass when the viewer is on its outward
+// side; the old shell layer is glass; a partition, a far wall, the structure and everything inside stay as they are.
+// The selected piece keeps its highlight whatever it is.
+ENexaViewDraw ANexaEntityActor::ViewDraw() const
+{
+	if (!bSeeInside || bHighlighted || bCoarse) return ENexaViewDraw::Solid;
+	if (Layer == TEXT("slab")) return ENexaViewDraw::Lifted;
+	if (Layer == TEXT("shell")) return ENexaViewDraw::Glass;
+	if (Layer == TEXT("roof")) return !bFacing ? ENexaViewDraw::Solid : Outward.Z > 0.5 ? ENexaViewDraw::Lifted : ENexaViewDraw::Glass;
+	if (Layer == TEXT("wall")) return bFacing ? ENexaViewDraw::Glass : ENexaViewDraw::Solid;
+	return ENexaViewDraw::Solid;
+}
+
+void ANexaEntityActor::SetViewPoint(const FVector& PointCm)
+{
+	ViewPointCm = PointCm; bHasViewPoint = true;
+	if (Outward.IsNearlyZero()) return;   // nothing to decide for a piece with no outside
+	const bool Was = bFacing;
+	UpdateFacing();
+	if (Was != bFacing && bSeeInside) ApplyMaterialChoice();
+}
+
+// The surface, the glass, or nothing: by ViewDraw. The material instance is kept once made; the mesh's slots are
+// pointed at one or the other; a lifted piece is simply not drawn (RefreshVisibility) and comes back as it was.
+void ANexaEntityActor::ApplyMaterialChoice()
+{
+	const ENexaViewDraw Draw = ViewDraw();
+	const bool Lift = Draw == ENexaViewDraw::Lifted;
+	if (Lift != bLifted) { bLifted = Lift; RefreshVisibility(); }
+	const bool WantGlass = Draw == ENexaViewDraw::Glass;
+	if (WantGlass && !Glass)
+	{
+		if (UMaterialInterface* Base = GlassMaterial()) Glass = UMaterialInstanceDynamic::Create(Base, this);
+	}
+	UMaterialInstanceDynamic* GlassPtr = Glass.Get();
+	UMaterialInstanceDynamic* Use = WantGlass && GlassPtr ? GlassPtr : Material.Get();
+	if (!Use) return;
+	const bool AsGlass = (Use == GlassPtr);
+	if (AsGlass)
+	{
+		// a cool tint, not the piece's own colour (white glass over a white room is invisible, 2026-10-27), at ten percent:
+		// a lit glass layer adds about 17 levels of white at 14 percent over what lies behind it (measured 2026-10-28), so
+		// one layer, the near wall, is all a room is ever seen through; the horizontal pieces are lifted away instead
+		GlassPtr->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.58f, 0.68f, 0.80f, 1.f));
+		GlassPtr->SetScalarParameterValue(TEXT("Opacity"), 0.10f);
+	}
+	const bool Changed = AsGlass != bGlassApplied;
+	bGlassApplied = AsGlass;
+	if (!Changed && Mesh && Mesh->GetMaterial(0) == Use) return;
+	const int32 Slots = FMath::Max(Mesh ? Mesh->GetNumMaterials() : 1, 1);
+	for (int32 Slot = 0; Slot < Slots; ++Slot) if (Mesh) Mesh->SetMaterial(Slot, Use);
+	if (Proc) Proc->SetMaterial(0, Use);
+}
+
+void ANexaEntityActor::SetSeeInside(bool bOn)
+{
+	if (bSeeInside == bOn) return;
+	bSeeInside = bOn;
+	ApplyMaterialChoice();
+	ApplyLamp();
+	if (!bOn && Material && LastGlow > 0.f) { Material->SetVectorParameterValue(TEXT("Emissive"), FLinearColor::Black); LastGlow = 0.f; }
+	// back in the real view a blade stands where the world puts it, so the screen matches a fresh projection exactly
+	if (!bOn && Turns() && AmbientYawDeg != 0.0) { AmbientYawDeg = 0.0; ApplyDynamic(LastDynamic); }
+}
+
+// A light is on while looking inside (the second pass, 2026-10-28): its plate glows warm through the surface material's
+// Emissive input, and is black again in the real view or while it is the selected piece. View only; a service piece's
+// glow (below) uses the same input and is never a lamp.
+void ANexaEntityActor::ApplyLamp()
+{
+	if (!Material || !IsLamp() || bCoarse) return;
+	const bool On = bSeeInside && !bHighlighted;
+	if (On == bLit) return;
+	bLit = On;
+	Material->SetVectorParameterValue(TEXT("Emissive"), On ? FLinearColor(1.6f, 1.35f, 0.95f, 1.f) : FLinearColor::Black);
+}
+
+// A bead of light travels from the source along the route at about a metre a second, one every few metres; a piece
+// glows by how near the bead is to its middle. Drawn through the surface material's Emissive input, so the piece's
+// own colour stays what it is made of and the glow is only ever seen when the view asks for it.
+void ANexaEntityActor::ApplyFlow(double Seconds)
+{
+	if (!IsService() || !Material || !bSeeInside) return;
+	const double Speed = 1.0, Wave = 3.0;
+	const double Middle = FlowStepM + FlowLengthM / 2.0;
+	const double Phase = (Middle - Seconds * Speed) / Wave;
+	const double Near = 0.5 * (1.0 + FMath::Cos(2.0 * PI * Phase));
+	const float Glow = static_cast<float>(FMath::Pow(Near, 6.0)) * 2.5f;
+	if (FMath::Abs(Glow - LastGlow) < 0.03f) return;
+	LastGlow = Glow;
+	Material->SetVectorParameterValue(TEXT("Emissive"), FLinearColor(BaseColor.R * Glow, BaseColor.G * Glow, BaseColor.B * Glow, 1.f));
+}
+
+void ANexaEntityActor::ApplyTurning(double Seconds)
+{
+	if (!Turns()) return;
+	AmbientYawDeg = FMath::Fmod(Seconds * SpinDegPerS, 360.0);
+	ApplyDynamic(LastDynamic);
 }
 
 void ANexaEntityActor::BuildTorus(double MajorM, double MinorM)
@@ -200,6 +342,15 @@ void ANexaEntityActor::ApplyDynamic(const FTransform& Offset)
 		T.SetScale3D(FVector(S.X, S.Y, S.Z * F));
 		T.SetTranslation(T.GetTranslation() - T.GetRotation().RotateVector(FVector(0.f, 0.f, S.Z * 100.f * (1.f - F) * 0.5f)));
 	}
+	// inside the home (2026-10-27): a piece that turns is swung about its pivot by the view's own angle (a fan's blade
+	// about the hub); the pivot follows the explode offset so an exploded fan still turns about its own hub
+	if (Turns() && AmbientYawDeg != 0.0)
+	{
+		const FQuat Q(FVector::UpVector, FMath::DegreesToRadians(static_cast<float>(AmbientYawDeg)));
+		const FVector Pivot = SpinPivotCm + ExplodeOffsetCm;
+		T.SetRotation(Q * T.GetRotation());
+		T.SetTranslation(Pivot + Q.RotateVector(T.GetTranslation() - Pivot));
+	}
 	SetActorTransform(T);
 }
 
@@ -229,7 +380,7 @@ FString ANexaEntityActor::DescribeMaterial() const
 	return Out;
 }
 
-void ANexaEntityActor::SetHighlighted(bool bOn) { bHighlighted = bOn; ApplyColor(); }
+void ANexaEntityActor::SetHighlighted(bool bOn) { bHighlighted = bOn; ApplyColor(); ApplyMaterialChoice(); ApplyLamp(); }
 void ANexaEntityActor::SetIsolationVisible(bool bVisible) { bIsolationVisible = bVisible; RefreshVisibility(); }
 
 // N9: a piece not yet built is not drawn; one being built rises from its base; the two reasons to hide never fight
@@ -242,4 +393,11 @@ void ANexaEntityActor::SetBuilt(double Fraction)
 	ApplyDynamic(LastDynamic);
 }
 
-void ANexaEntityActor::RefreshVisibility() { SetActorHiddenInGame(!(bIsolationVisible && BuiltFraction > 0.001)); }
+// hidden when isolated away, not yet built, or lifted away by the inside view; the three reasons never fight. A piece
+// lifted away is not there to click either: the pick traces the visibility channel whether an actor is hidden or
+// not, so its collision goes with it and comes back with it; isolation keeps its own way, as before.
+void ANexaEntityActor::RefreshVisibility()
+{
+	SetActorHiddenInGame(!(bIsolationVisible && BuiltFraction > 0.001) || bLifted);
+	if (Mesh) Mesh->SetCollisionEnabled(bLifted ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryOnly);
+}

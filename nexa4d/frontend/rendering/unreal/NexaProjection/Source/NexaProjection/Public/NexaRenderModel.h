@@ -23,6 +23,17 @@ namespace NexaRender
 		FLinearColor Color = FLinearColor(0.72f, 0.72f, 0.72f, 1.0f);
 		FString MadeOf;                           // the material's name, which decides how the surface behaves
 		double TorusMajorM = 0.0, TorusMinorM = 0.0;
+		// Inside the home (2026-10-27): the piece's `detail` component, as the view reads it. Layer: "shell" (walls, slabs,
+		// roof, openings: can be seen through), "structure", "room", "fitting", "person", "service" (a pipe or a cable:
+		// pulses from its source along its route). A blade that turns carries its rate and the pivot it turns on.
+		FString Layer;
+		FString System;                           // "water_supply" | "drainage" | "electricity" for a service piece
+		double FlowStepM = 0.0, FlowLengthM = 0.0; // how far along its route the piece begins, and how long it is
+		double SpinDegPerS = 0.0;                 // ambient turning, view only; 0 for a piece that does not turn
+		FVector SpinPivotCm = FVector::ZeroVector; // the world point it turns about
+		// the second pass (2026-10-28): which way an envelope piece looks out of the thing (a wall its run's outward, the
+		// roof up), so the view draws as glass only what stands between the viewer and the inside; zero when it has no outside
+		FVector Outward = FVector::ZeroVector;
 	};
 
 	constexpr double kMetresToCm = 100.0;

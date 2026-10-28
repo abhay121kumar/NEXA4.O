@@ -79,7 +79,13 @@ inline Json colourFor(const std::string& material) {
     {"brick", {0.62, 0.32, 0.24}}, {"marble", {0.92, 0.92, 0.90}}, {"leather", {0.40, 0.25, 0.15}}, {"fabric", {0.55, 0.50, 0.60}},
     {"rubber", {0.15, 0.15, 0.16}}, {"carbon fibre", {0.18, 0.18, 0.20}}, {"bone", {0.92, 0.88, 0.78}}, {"plain", {0.75, 0.75, 0.75}},
     {"tile", {0.62, 0.32, 0.26}}, {"shingle", {0.35, 0.30, 0.28}}, {"asphalt", {0.25, 0.25, 0.27}}, {"plaster", {0.93, 0.90, 0.85}},
-    {"render", {0.90, 0.88, 0.82}}, {"timber", {0.70, 0.52, 0.32}}};
+    {"render", {0.90, 0.88, 0.82}}, {"timber", {0.70, 0.52, 0.32}},
+    // inside the home (2026-10-27): the colours a person reads a system by - cold water blue, waste grey-brown, a
+    // cable orange - and the colours of what is in a room
+    {"water", {0.16, 0.42, 0.88}}, {"waste", {0.44, 0.38, 0.33}}, {"cable", {0.92, 0.42, 0.08}}, {"pvc", {0.60, 0.60, 0.62}},
+    {"skin", {0.87, 0.70, 0.56}}, {"cloth", {0.30, 0.42, 0.62}}, {"linen", {0.93, 0.92, 0.86}}, {"white", {0.95, 0.95, 0.95}},
+    // the second pass (2026-10-28): a floor tile that is not a roof tile, and a lamp that glows while looking inside
+    {"ceramic", {0.80, 0.82, 0.80}}, {"lamp", {0.98, 0.95, 0.85}}};
   auto it = table.find(material);
   const auto& c = it == table.end() ? table.at("plain") : it->second;
   return Json::array({c[0], c[1], c[2]});

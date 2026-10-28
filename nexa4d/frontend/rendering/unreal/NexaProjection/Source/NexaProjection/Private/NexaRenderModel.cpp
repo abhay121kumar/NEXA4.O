@@ -62,6 +62,19 @@ namespace NexaRender
 			// a painted surface behaves like paint, whatever it is made of underneath
 			if (const auto* Painted = M.props.get<std::string>("colour_name")) Item.MadeOf = TEXT("paint");
 		}
+		// inside the home (2026-10-27): which layer the piece belongs to, and the flow and the turning the view shows
+		auto Details = World.componentsOf(Entity, "detail");
+		if (!Details.empty())
+		{
+			const nexa::world::Component& D = World.component(Details[0]);
+			if (const auto* L = D.props.get<std::string>("layer")) Item.Layer = UTF8_TO_TCHAR(L->c_str());
+			if (const auto* S = D.props.get<std::string>("system")) Item.System = UTF8_TO_TCHAR(S->c_str());
+			Item.FlowStepM = Dim(D.props, "flow_step", 0.0);
+			Item.FlowLengthM = Dim(D.props, "flow_length", 0.0);
+			Item.SpinDegPerS = Dim(D.props, "spin_deg_per_s", 0.0);
+			if (const auto* P = D.props.get<nexa::foundation::Vec3>("spin_pivot")) Item.SpinPivotCm = FVector(P->x * kMetresToCm, P->y * kMetresToCm, P->z * kMetresToCm);
+			if (const auto* O = D.props.get<nexa::foundation::Vec3>("outward")) Item.Outward = FVector(O->x, O->y, O->z);   // a direction: no unit change
+		}
 		return Item;
 	}
 

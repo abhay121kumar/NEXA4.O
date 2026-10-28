@@ -17,7 +17,7 @@ enum class ENexaIcon : uint8
 	Play, Pause,                               // the timeline
 	Minimise, Maximise, Close,                 // the window
 	Mic, Picture, Send,                        // the command bar
-	Cube, Layers, Clock,                       // the modes
+	Cube, Inside, Layers, Clock,               // the modes
 	Dots, ChevronDown, Undo, Redo, Search, Parts, Grow, Live
 };
 

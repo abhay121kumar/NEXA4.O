@@ -179,6 +179,20 @@ or, if no independent examples exist yet, the mechanism is finished and says "in
 - [ ] Independent examples: layouts you review (`nexa layout capture`) or measured plans (`nexa layout example`); none exist yet, so the verdict is "mechanism implemented; independent learning evidence pending"
 - [ ] [you] Your run and ruling on L1
 
+## Before N11 — inside the home (added by the owner, 2026-10-27)
+
+**Done when:** a home made by talking can be looked into - the walls, floors and roof seen through, the rooms with what is in them (a fan, a sofa, a bed, a person), and the water, drains and wiring from their source to every fitting, flowing - with one control, and the 4D play laying the services in their stage. Plan: `NEXA-INSIDE-THE-HOME-ENGINEERING-PLAN-2026-10-27.md`.
+
+- [x] Rooms assumed when none to live, cook, wash or sleep in is named; fewer when they do not fit; said as assumptions (built 2026-10-27)
+- [x] Fittings by what a room is for: light, switch and socket everywhere; fan, sofa, table, a person; bed; sink; basin, WC, shower (built 2026-10-27)
+- [x] Water supply, drainage and electricity routed from a source to every fitting, every piece knowing its place along the route; sizes from NEXA's reference table with the standard named (built 2026-10-27)
+- [x] The schedule lays the mains with the foundation, the services after the roof, the fittings with the finish (built 2026-10-27)
+- [x] "Inside": the shell as glass, the services pulsing, the fans turning; by the button or by "show inside" / "real view" (built 2026-10-27)
+- [x] Second pass (your run of 28 Oct): Explode gone, Inside in its place; the roof and the floors lifted away where they hide the rooms, the near walls one layer of glass, the far walls solid; floors by what each room is for; the lights on inside (built 2026-10-28; record section 8)
+- [ ] [you] Your run and ruling; whether the standards named may be fetched to check the table
+
+---
+
 ## N11 — the packaged home — Cycle 3
 
 Waits on the learning checkpoint L1 above (owner, 2026-10-19). What N11 is does not change.

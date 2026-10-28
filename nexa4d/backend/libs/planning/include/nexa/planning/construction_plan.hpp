@@ -82,6 +82,67 @@ struct PlacedInside { std::string part_id; int level = 0; std::string reason; };
  *  under a storey, trusses under the roof). host_kind: "level" | "roof" | "walls"; host: the level part id for a level. */
 struct Attached { std::string part_id, host_kind, host; };
 
+/** A point on the plan, metres: x and y as the wall runs use them, z above the ground plane. */
+struct PlanPoint { double x = 0.0, y = 0.0, z = 0.0; };
+
+/**
+ * A system that runs through the construction (inside the home, 2026-10-27): what it carries, from where, in what.
+ * One shape for water, drains and wiring - a source, a carrier, a colour a person reads it by - so a view, a schedule
+ * and a sentence need no word for any one of them. `source` is where the carrier enters: "underground" (below the
+ * ground at `source_side`), "overhead" (above the ground at that side), "roof". `basis` says where the carrier's size
+ * came from, so a size nobody said is never presented as a fact.
+ */
+struct ServiceSystem {
+  std::string id;                  // "water_supply" | "drainage" | "electricity" - the plan's own word, stable
+  std::string name;                // what a person reads: "Water supply"
+  std::string medium;              // "water" | "waste" | "electricity"
+  std::string carrier;             // "pipe" | "cable"
+  std::string material;            // the carrier's material word, for the colour it is drawn in
+  std::string source;              // "underground" | "overhead" | "roof" for a system that flows IN; "outfall" for one that flows OUT (drains)
+  std::string source_side;         // "south" | "north" | ...: the side of the plan the source (or the outfall) lies beyond
+  PlanPoint source_at;             // where every path starts, for a system that flows in; where they all end, for one that flows out
+  double main_bore_m = 0.0;        // the carrier from the source
+  double branch_bore_m = 0.0;      // the carrier to one fitting
+  std::string basis, source_note;  // "convention" with the standard the table follows; "sourced" only for a document NEXA read
+};
+
+/**
+ * One straight piece of a carrier: from one point to the next, this thick, this far along its PATH. A path begins at
+ * the system's source for a system that flows in (water, electricity) and at a fitting's outlet for one that flows
+ * out (drains); where paths join, the joined piece begins at the largest step reaching it. The view draws the flow
+ * by this step, so it moves from the mains to the taps and from the taps to the sewer.
+ */
+struct ServiceRun {
+  std::string id;                  // plan key: "assumed <system>/<n>"
+  std::string system_id;
+  PlanPoint from, to;
+  double bore_m = 0.0;
+  double step_m = 0.0;             // distance along the path to `from`: see above
+  std::string feeds;               // the fitting this run ends at, or "" for a trunk
+  std::string where;               // "ground" | "under slab" | "in wall" | "in ceiling": for the words and the schedule
+  int level = 0;                   // the storey this piece SERVES (a riser to the first floor serves the first floor, whatever it passes): what a change names
+};
+
+/**
+ * Something fixed or placed in a room (or on a storey when there are no rooms): a tap, a basin, a light, a fan, a
+ * socket, a sofa, a bed, a person. `kind` is construction vocabulary (never a category); `systems` names the systems
+ * it is served by; `mount` says what it is fixed to, which decides how it is drawn and which stage builds it.
+ */
+struct Fitting {
+  std::string id;                  // plan key: "<room or level>/assumed <kind>"
+  std::string kind;                // "sink" | "basin" | "wc" | "shower" | "light" | "fan" | "switch" | "socket" | "meter" | "sofa" | "bed" | "table" | "person" | "chamber" | "board"
+  std::string name;                // what a person reads
+  std::string room_id;             // the region it stands in, or "" for a storey without rooms
+  int level = 0;
+  PlanPoint at;                    // its centre on the plan
+  double length_m = 0.0, width_m = 0.0, height_m = 0.0;
+  double yaw_deg = 0.0;            // turned on the plan, so a bed lies along its wall
+  std::string mount;               // "floor" | "wall" | "ceiling" | "ground"
+  std::string material;
+  std::vector<std::string> systems;
+  std::string basis, source_note;  // where its size came from
+};
+
 struct ConstructionPlan {
   std::string subject, subject_type;         // "small two-storey family home", "understood.small_two_storey_family_home"
   std::map<std::string, std::string> names;  // part id -> the name a person reads, for every part the plan mentions
@@ -102,6 +163,11 @@ struct ConstructionPlan {
   // What the person took away (2026-10-19): the envelope then builds without it and invents no assumed one in its place
   bool roof_taken_away = false, openings_taken_away = false;
   std::vector<Attached> layers, members;
+  // Inside the home (2026-10-27): the systems that run through it, their straight pieces, and what is fixed or placed
+  // in its rooms. Filled by the services planner after the rooms are laid out; empty for a plan that has no storey.
+  std::vector<ServiceSystem> services;
+  std::vector<ServiceRun> runs;
+  std::vector<Fitting> fittings;
   std::vector<std::string> assumptions, limitations;
   // What the understanding states for each part's own size (part id -> measure -> metres, the largest when said more
   // than once), so a provider builds a part at the size it was given - a chimney "1 m wide", a foundation "0.5 m tall" -
@@ -177,6 +243,10 @@ struct ConstructionPlan {
     for (const auto& s : stairs) j["stairs"].push_back({{"part_id", s.part_id}, {"from_level", s.from_level}, {"to_level", s.to_level}, {"x_m", s.x_m}, {"y_m", s.y_m}, {"width_m", s.width_m}, {"run_m", s.run_m}});
     for (const auto& p : placed) j["placed"].push_back({{"part_id", p.part_id}, {"level", p.level}, {"reason", p.reason}});
     if (roof) j["roof"] = {{"part_id", roof->part_id}, {"kind", roof->kind}, {"pitch_deg", roof->pitch_deg}, {"overhang_m", roof->overhang_m}, {"thickness_m", roof->thickness_m}};
+    auto pt = [](const PlanPoint& p) { return Json{{"x", p.x}, {"y", p.y}, {"z", p.z}}; };
+    if (!services.empty()) { j["services"] = Json::array(); for (const auto& s : services) j["services"].push_back({{"id", s.id}, {"name", s.name}, {"medium", s.medium}, {"carrier", s.carrier}, {"material", s.material}, {"source", s.source}, {"source_side", s.source_side}, {"source_at", pt(s.source_at)}, {"main_bore_m", s.main_bore_m}, {"branch_bore_m", s.branch_bore_m}, {"basis", s.basis}, {"source_note", s.source_note}}); }
+    if (!runs.empty()) { j["runs"] = Json::array(); for (const auto& r : runs) j["runs"].push_back({{"id", r.id}, {"system_id", r.system_id}, {"from", pt(r.from)}, {"to", pt(r.to)}, {"bore_m", r.bore_m}, {"step_m", r.step_m}, {"feeds", r.feeds}, {"where", r.where}, {"level", r.level}}); }
+    if (!fittings.empty()) { j["fittings"] = Json::array(); for (const auto& f : fittings) j["fittings"].push_back({{"id", f.id}, {"kind", f.kind}, {"name", f.name}, {"room_id", f.room_id}, {"level", f.level}, {"at", pt(f.at)}, {"length_m", f.length_m}, {"width_m", f.width_m}, {"height_m", f.height_m}, {"yaw_deg", f.yaw_deg}, {"mount", f.mount}, {"material", f.material}, {"systems", f.systems}, {"basis", f.basis}, {"source_note", f.source_note}}); }
     return j;
   }
 };

@@ -93,6 +93,8 @@ int main(int argc, char** argv) {
   std::map<std::string, int> firstStageOfPart, lastStageOfPart;
   for (const auto& e : home.plan.entities) {
     if (!e.components.contains("construction") || marker(e)) continue;   // a part drawn only as a marker is finish, whatever carries it
+    // what is inside the home (a fitting, a pipe, an assumed room's walls) is laid after the structure and is not what carries a part (2026-10-27)
+    if (e.components.contains("construction_hint") || e.key.rfind("assumed ", 0) == 0 || e.key.rfind("layout/assumed ", 0) == 0) continue;
     const std::string part = partOf(e); const int st = e.components.at("construction").value("stage", -1);
     firstStageOfPart[part] = firstStageOfPart.count(part) ? std::min(firstStageOfPart[part], st) : st;
     lastStageOfPart[part] = lastStageOfPart.count(part) ? std::max(lastStageOfPart[part], st) : st;
@@ -115,6 +117,8 @@ int main(int argc, char** argv) {
     const std::string storey = e.components.value("on_storey", std::string());
     const std::string part = partOf(e);
     if (marker(e)) continue;
+    // what is inside the home (a fitting, a pipe) is not the storey's structure: it is laid after the structure stands (2026-10-27)
+    if (e.components.contains("construction_hint")) continue;
     if (openings.count(part)) { openingsFirst = openingsFirst < 0 ? st : std::min(openingsFirst, st); continue; }
     if (storeys.size() == 2 && storey == storeys[0].second) lowerLast = std::max(lowerLast, st);
     if (storeys.size() == 2 && storey == storeys[1].second) upperFirst = upperFirst < 0 ? st : std::min(upperFirst, st);
@@ -161,5 +165,16 @@ int main(int argc, char** argv) {
   h.check("S7_a_view_or_a_change_does_not_ask_to_play",
           !nexa::intent::playRequest("show only the roof") && !nexa::intent::playRequest("make the roof flat") && !nexa::intent::playRequest("What would change if I make the roof flat?")
           && !nexa::intent::playRequest("add a chimney in the roof") && !nexa::intent::playRequest("show all"));
+  // ---- S8 (inside the home, 2026-10-27): the sentences that ask to see inside, to see the outside again, and the ones that are neither
+  h.check("S8_plain_sentences_ask_to_see_inside",
+          nexa::intent::insideViewRequest("show inside") == 1 && nexa::intent::insideViewRequest("see inside the house") == 1 && nexa::intent::insideViewRequest("look inside") == 1
+          && nexa::intent::insideViewRequest("see through the walls") == 1 && nexa::intent::insideViewRequest("transparent view") == 1 && nexa::intent::insideViewRequest("show me the internal structure") == 1
+          && nexa::intent::insideViewRequest("x-ray view") == 1 && nexa::intent::insideViewRequest("inside") == 1);
+  h.check("S8_plain_sentences_ask_for_the_outside_again",
+          nexa::intent::insideViewRequest("real view") == -1 && nexa::intent::insideViewRequest("show the outside") == -1 && nexa::intent::insideViewRequest("stop seeing inside") == -1
+          && nexa::intent::insideViewRequest("show it from the outside") == -1);
+  h.check("S8_a_change_or_a_part_view_is_neither",
+          nexa::intent::insideViewRequest("add a fan inside the bedroom") == 0 && nexa::intent::insideViewRequest("show only the roof") == 0 && nexa::intent::insideViewRequest("hide the walls") == 0
+          && nexa::intent::insideViewRequest("make the roof flat") == 0 && nexa::intent::insideViewRequest("put a sofa inside the living room") == 0);
   return h.finish(result);
 }

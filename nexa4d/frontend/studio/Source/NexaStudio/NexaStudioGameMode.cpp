@@ -153,19 +153,21 @@ void ANexaStudioGameMode::StepCameraTest(float DeltaSeconds)
 	Cam->SetSmoothing(false);      // measure where the camera was told to go, not where the ease has reached
 
 	// The control. Before believing any result about the camera, prove that a synthetic press reaches the interface
-	// at all: click the Explode button and read the explode factor back out of the subsystem. Without this, a test
-	// suite that delivered nothing at all would report the camera as broken and look convincing doing it.
+	// at all: click the Inside button where the interface says it stands and read the view back out of the subsystem
+	// (the second pass of 2026-10-28; until then it clicked Explode, which the interface no longer has). Without this,
+	// a test suite that delivered nothing at all would report the camera as broken and look convincing doing it.
 	UNexaProjectionSubsystem* Sub = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>();
-	const float ExplodeBefore = Sub ? Sub->ExplodeFactor() : -1.f;
+	const bool InsideBefore = Sub ? Sub->SeeInside() : false;
 	{
-		const FVector2D OnExplode = Spot(0.826f, 0.902f);
-		Press(EKeys::LeftMouseButton, OnExplode);
-		Release(EKeys::LeftMouseButton, OnExplode);
+		FVector2D OnInside = Spot(0.875f, 0.902f);   // the middle of the three mode buttons, when the panel cannot say
+		if (const TSharedPtr<SNexaStudioPanel> Panel = UiPanel()) Panel->ModeButtonCentre(ENexaMode::Inside, OnInside);
+		Press(EKeys::LeftMouseButton, OnInside);
+		Release(EKeys::LeftMouseButton, OnInside);
 	}
-	const float ExplodeAfter = Sub ? Sub->ExplodeFactor() : -1.f;
-	Note(TEXT("control_a_synthetic_click_reaches_the_interface"), ExplodeAfter > ExplodeBefore,
-		FString::Printf(TEXT("explode factor %.2f -> %.2f after clicking Explode"), ExplodeBefore, ExplodeAfter));
-	if (Sub) { Sub->SetExplode(0.f); }
+	const bool InsideAfter = Sub ? Sub->SeeInside() : false;
+	Note(TEXT("control_a_synthetic_click_reaches_the_interface"), InsideAfter && !InsideBefore,
+		FString::Printf(TEXT("see inside %s -> %s after clicking Inside"), InsideBefore ? TEXT("on") : TEXT("off"), InsideAfter ? TEXT("on") : TEXT("off")));
+	if (Sub) { Sub->SetSeeInside(false); }
 
 	const float Yaw0 = Cam->TotalYawDeg;
 
@@ -1255,6 +1257,8 @@ void ANexaStudioGameMode::WriteCaptureReport()
 	// Whether a surface could look like what it is made of at all. A package that shipped without the plugin's
 	// material still produced plausible-looking frames, so the run now states this and the gate can refuse it.
 	J += FString::Printf(TEXT("  \"own_surface_material\": %s,\n"), ANexaEntityActor::UsingOwnSurfaceMaterial() ? TEXT("true") : TEXT("false"));
+	// inside the home (2026-10-27): the see-through material too, for the same reason - without it "Inside" cannot make the shell glass
+	J += FString::Printf(TEXT("  \"glass_material\": %s,\n"), ANexaEntityActor::GlassMaterialAvailable() ? TEXT("true") : TEXT("false"));
 	J += FString::Printf(TEXT("  \"then_sentence\": \"%s\",\n  \"then_applied\": %s,\n  \"then_reply\": \"%s\",\n"), *ThenSentence.ReplaceQuotesWithEscapedQuotes(), bThenApplied ? TEXT("true") : TEXT("false"), *ThenReply.Replace(TEXT("\""), TEXT("'")));
 	J += TEXT("  \"shots\": [\n");
 	for (int32 I = 0; I < Shots.Num(); ++I)

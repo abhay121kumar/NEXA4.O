@@ -170,10 +170,13 @@ struct RequestConstraints {
   std::optional<int> level_count;                 // the total to build to, stated or implied by the identities named
   std::vector<std::string> named_level_ordinals;  // "ground floor", "first floor" - in the order the sentence named them
   std::string level_conflict;
+  // The person's own words for the thing (the sentence, else the subject they named), never the model's: a provider
+  // that assumes what people DO in the thing (rooms to live in, 2026-10-27) reads these and nothing the model said.
+  std::string words;
 
   bool levelRequirementIsResolved() const { return level_count.has_value() && level_conflict.empty(); }
   Json toJson() const {
-    Json j{{"named_level_ordinals", named_level_ordinals}, {"level_conflict", level_conflict}};
+    Json j{{"named_level_ordinals", named_level_ordinals}, {"level_conflict", level_conflict}, {"words", words}};
     if (level_count) j["level_count"] = *level_count; else j["level_count"] = nullptr;
     return j;
   }

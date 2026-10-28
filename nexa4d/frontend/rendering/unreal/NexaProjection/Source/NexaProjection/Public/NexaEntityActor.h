@@ -11,6 +11,9 @@ class UStaticMeshComponent;
 class UProceduralMeshComponent;
 class UMaterialInstanceDynamic;
 
+/** How the view draws a piece while looking inside: as it is, as glass, or lifted away (not drawn). */
+enum class ENexaViewDraw : uint8 { Solid, Glass, Lifted };
+
 UCLASS()
 class NEXAPROJECTION_API ANexaEntityActor : public AActor
 {
@@ -29,6 +32,35 @@ public:
 	// A view-only displacement for explode-to-inventory. It never reaches the world, so exploding needs no undo.
 	void SetExplodeOffset(const FVector& OffsetCm);
 	FString DescribeMaterial() const;   // diagnostic: the colour asked for, the parameter names the material exposes
+
+	// Inside the home (2026-10-27), all view only - nothing here reaches the world:
+	//   see inside   a shell piece (a wall, a slab, the roof, a door, a window) is drawn as glass; everything else stays solid
+	//   flow         a service piece glows where the flow is: a bead travels from the source along the route, by the
+	//                piece's flow step; `Seconds` is the view's own clock
+	//   turning      a piece with a rate turns about its pivot (a fan's blade)
+	void SetSeeInside(bool bOn);
+	bool IsSeeInside() const { return bSeeInside; }
+	// the second pass (2026-10-28): the envelope is a wall, a partition, the roof, a slab (or the old shell layer). While
+	// inside, what stands between the viewer and the inside is taken out of the way: a slab, and the roof seen from
+	// above, are LIFTED AWAY (not drawn; the rafters and the room floors stay); a wall or a gable on the viewer's side is
+	// one layer of faint glass, so the shell's outline stays; a partition and a far wall are never touched, so every room
+	// has a back. Lifted rather than glass for the horizontal pieces because a lit glass layer adds about 17 levels of
+	// white to whatever lies behind it, and from above a room was seen through four of them (measured 2026-10-28 11:59).
+	bool IsEnvelope() const { return Layer == TEXT("wall") || Layer == TEXT("roof") || Layer == TEXT("slab") || Layer == TEXT("partition") || Layer == TEXT("shell"); }
+	bool IsService() const { return Layer == TEXT("service"); }
+	bool IsLamp() const { return MaterialName == TEXT("lamp"); }   // a light's plate: lit while looking inside
+	bool IsLit() const { return bLit; }
+	const FString& MadeOf() const { return MaterialName; }
+	bool Turns() const { return SpinDegPerS != 0.0; }
+	void SetViewPoint(const FVector& PointCm);   // where the viewer is; decides which envelope pieces are glass
+	bool FacesViewPoint() const { return bFacing; }
+	const FVector& OutwardDir() const { return Outward; }
+	void ApplyFlow(double Seconds);      // the glow for this moment; a no-op for a piece that is not a service
+	void ApplyTurning(double Seconds);   // the turn for this moment; a no-op for a piece that does not turn
+	bool UsingGlass() const { return bGlassApplied; }
+	bool LiftedByView() const { return bLifted; }   // not drawn while inside: a slab, the roof from above
+	const FString& LayerName() const { return Layer; }
+	static bool GlassMaterialAvailable();   // the plugin's own translucent material is there (a package missing it cannot see inside)
 
 	uint64 EntityId = 0;
 	bool bCoarse = true;
@@ -52,4 +84,23 @@ private:
 	void RefreshVisibility();                 // hidden when isolated away or not yet built
 	FLinearColor BaseColor = FLinearColor::Gray;
 	FLinearColor LastColor = FLinearColor(-1.f, -1.f, -1.f, -1.f);   // sentinel: no colour pushed yet
+	// inside the home (2026-10-27): what the piece is in the view, and the materials it is drawn with
+	FString Layer, System;
+	double FlowStepM = 0.0, FlowLengthM = 0.0, SpinDegPerS = 0.0;
+	FVector SpinPivotCm = FVector::ZeroVector;
+	double AmbientYawDeg = 0.0;               // the turn applied now (view only)
+	bool bSeeInside = false, bGlassApplied = false;
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Glass;   // made on first use, kept
+	float LastGlow = -1.f;
+	void ApplyMaterialChoice();               // the surface or the glass, by the view, the layer and the viewpoint
+	// the second pass (2026-10-28)
+	FVector Outward = FVector::ZeroVector;    // which way the piece looks out of the thing; zero when it has no outside
+	FVector ViewPointCm = FVector::ZeroVector;
+	bool bHasViewPoint = false;
+	bool bFacing = true;                      // the viewer is on this piece's outward side (so until a viewpoint says otherwise)
+	bool bLit = false;                        // a lamp's glow is on
+	bool bLifted = false;                     // lifted away by the view: not drawn
+	void UpdateFacing();                      // bFacing from the outward and the viewpoint, with a band against flicker
+	ENexaViewDraw ViewDraw() const;           // the rule above IsEnvelope
+	void ApplyLamp();                         // a lamp glows while inside, black in the real view
 };

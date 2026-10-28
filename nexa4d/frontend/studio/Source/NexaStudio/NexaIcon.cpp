@@ -105,6 +105,10 @@ namespace
 		case ENexaIcon::Clock:
 			return { Circle(0.5, 0.5, 0.33), { {0.50,0.50}, {0.50,0.28} }, { {0.50,0.50}, {0.66,0.58} } };
 
+		case ENexaIcon::Inside:       // a house seen through: its outline, and a person standing inside it
+			return { { {0.15,0.47}, {0.50,0.15}, {0.85,0.47}, {0.85,0.86}, {0.15,0.86}, {0.15,0.47} },
+			         Circle(0.50, 0.52, 0.06, 12), { {0.50,0.58}, {0.50,0.78} }, { {0.40,0.66}, {0.60,0.66} } };
+
 		case ENexaIcon::Dots:
 			return { Circle(0.24, 0.50, 0.05, 10), Circle(0.50, 0.50, 0.05, 10), Circle(0.76, 0.50, 0.05, 10) };
 

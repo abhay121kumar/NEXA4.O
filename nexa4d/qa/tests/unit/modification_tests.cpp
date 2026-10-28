@@ -300,8 +300,10 @@ int main(int argc, char** argv) {
     };
     int groundRuns = 0, groundRunsWider = 0, firstRuns = 0, firstRunsSame = 0;
     for (const auto& e : after3.plan.entities) {
-      if (e.name.find("wall, Ground Floor") != std::string::npos) { ++groundRuns; if (widerBy(bounds(w0, e.name), bounds(w3, e.name), 1.2)) ++groundRunsWider; }
-      if (e.name.find("wall, First Floor") != std::string::npos) { ++firstRuns; if (sameSize(bounds(w0, e.name), bounds(w3, e.name))) ++firstRunsSame; }
+      // the Walls' own runs, by side: a room's partition is the room's wall, laid out within the plan (2026-10-27)
+      const bool side = e.name.rfind("south ", 0) == 0 || e.name.rfind("north ", 0) == 0 || e.name.rfind("east ", 0) == 0 || e.name.rfind("west ", 0) == 0;
+      if (side && e.name.find("wall, Ground Floor") != std::string::npos) { ++groundRuns; if (widerBy(bounds(w0, e.name), bounds(w3, e.name), 1.2)) ++groundRunsWider; }
+      if (side && e.name.find("wall, First Floor") != std::string::npos) { ++firstRuns; if (sameSize(bounds(w0, e.name), bounds(w3, e.name))) ++firstRunsSame; }
     }
     h.check("K3_every_ground_floor_wall_is_a_fifth_longer", groundRuns > 0 && groundRunsWider == groundRuns, std::to_string(groundRunsWider) + " of " + std::to_string(groundRuns));
     h.check("K3_every_first_floor_wall_keeps_its_size", firstRuns > 0 && firstRunsSame == firstRuns, std::to_string(firstRunsSame) + " of " + std::to_string(firstRuns));

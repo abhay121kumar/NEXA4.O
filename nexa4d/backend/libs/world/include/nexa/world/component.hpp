@@ -30,6 +30,9 @@ class ComponentSchemaRegistry {
       x.add({"material", 1, {{"name", "string"}}});
       x.add({"asset_ref", 1, {{"uri", "string"}}});
       x.add({"origin", 1, {{"origin_kind", "string"}}});   // N3: where the entity came from (see origin.hpp)
+      // the synthesiser's detail stage has written this since the templates ("finish"); the view reads it since 2026-10-27
+      // (the layer a piece belongs to, the flow step of a service piece, the pivot a blade turns on). No key is required.
+      x.add({"detail", 1, {}});
       return x;
     }();
     return r;

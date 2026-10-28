@@ -1552,4 +1552,133 @@ bool FNexaOwnerRun2255::RunTest(const FString&)
 	return true;
 }
 
+// Inside the home (2026-10-27): the owner's home of 2026-10-23, brought back, has rooms, what is in them, and the water,
+// drains and wiring; "Inside" (the button, or the sentence) makes glass of the envelope that stands between the viewer
+// and the rooms (the near walls, the roof from above, every slab) and leaves the far walls and everything inside solid
+// (the second pass, 2026-10-28); the floors are finished by what each room is for and the lights are on; the flow
+// pulses along the services and the fans turn, all without the world changing; "real view" puts it back.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaInsideTheHome, "NexaStudio.Experience.P10_36_InsideIsGlassOnlyBetweenTheViewerAndTheRoomsAndTheServicesFlow", NexaXFlags)
+bool FNexaInsideTheHome::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->AllowLocalModel(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261023-two-floor-house/understanding.json");
+	TestTrue(TEXT("the owner's answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
+	SettleProjection(P);
+	if (!TestTrue(TEXT("the home is built"), P->EntityCount() > 50 && P->RefusalText().IsEmpty())) return false;
+	const nexa::world::World& W = P->GetKernel()->view();
+	auto Named = [&](const TCHAR* Part) { int32 N = 0; for (const auto& [Id, E] : W.entities()) if (FString(UTF8_TO_TCHAR(E.name.c_str())).Contains(Part)) ++N; return N; };
+	// what is inside: the rooms the model named (this answer names a kitchen, a bathroom and a living room, so none is
+	// assumed on top of them), fittings by what each is for, three systems
+	TestTrue(TEXT("the rooms the answer named are laid out"), Named(TEXT("Kitchen")) >= 1 && Named(TEXT("Bathroom")) >= 1 && Named(TEXT("Living")) >= 1);
+	TestEqual(TEXT("and none is assumed on top of them"), Named(TEXT("room (assumed)")), 0);
+	TestTrue(TEXT("a sink, a basin, a WC, a fan, a sofa and a person stand in them"), Named(TEXT("kitchen sink")) >= 1 && Named(TEXT("wash basin")) >= 1 && Named(TEXT("WC (assumed)")) >= 1
+		&& Named(TEXT("ceiling fan")) >= 1 && Named(TEXT("sofa (assumed)")) >= 1 && Named(TEXT("a person (assumed)")) >= 1);
+	TestTrue(TEXT("water, drains and wiring run through it"), Named(TEXT("Water supply")) >= 2 && Named(TEXT("Drainage")) >= 2 && Named(TEXT("Electricity")) >= 2 && Named(TEXT("inspection chamber")) >= 1);
+	AddInfo(FString::Printf(TEXT("%d entities; %d service pieces on screen"), P->EntityCount(), P->ServicePieces()));
+	TestTrue(TEXT("the service pieces are on screen"), P->ServicePieces() >= 20);
+	// the stages: the services come after the storeys and before the finish; the mains with the foundation
+	int32 ServicesStage = -1, FinishStage = -1, Stages = 0;
+	for (const auto& S : nexa::behaviour::namedStates(W)) { if (S.target != nexa::foundation::kNoId) continue; const FString N = UTF8_TO_TCHAR(S.name.c_str()); if (N.Contains(TEXT("Water supply"))) ServicesStage = Stages; if (N.Contains(TEXT("finish"))) FinishStage = Stages; ++Stages; }
+	TestTrue(FString::Printf(TEXT("a services stage stands before the finish (%d of %d, finish %d)"), ServicesStage, Stages, FinishStage), ServicesStage > 1 && ServicesStage < FinishStage);
+	// the view: nothing is glass or lifted until asked; then only the envelope that stands between the viewer and the
+	// inside is touched (the second pass, 2026-10-28): from above the south-west corner the south and west walls are
+	// glass, the roof and every slab lifted away, the north and east walls solid, nothing inside touched; from the
+	// north-east the walls change sides
+	const uint64 Before = P->ContentHash();
+	TestEqual(TEXT("nothing is glass in the real view"), P->GlassPieces(), 0);
+	if (!TestTrue(TEXT("the plugin's see-through material is in this build"), ANexaEntityActor::GlassMaterialAvailable())) return false;
+	FBox All(ForceInit); for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) All += A->GetActorLocation();
+	const FVector Centre = All.GetCenter(), Extent = All.GetExtent();
+	const FVector SouthWest = Centre + FVector(-Extent.X - 400.f, -Extent.Y - 400.f, Extent.Z + 400.f);
+	const FVector NorthEast = Centre + FVector(Extent.X + 400.f, Extent.Y + 400.f, Extent.Z + 400.f);
+	// what the rule says each piece should be from a point, held against what the actor drew; pieces within the band
+	// either side of edge-on are not judged (the actor keeps its last state there, by design)
+	auto Audit = [&](const FVector& From, int32& OutGlass, int32& OutGlassWalls, int32& OutSolidWalls, TSet<uint64>& OutGlassSet, FString& OutOdd)
+	{
+		OutGlass = 0; OutGlassWalls = 0; OutSolidWalls = 0; OutGlassSet.Empty(); bool Right = true;
+		for (uint64 E : P->ProjectedEntities())
+		{
+			const ANexaEntityActor* A = P->ActorFor(E); if (!A) continue;
+			const FString L = A->LayerName();
+			if (A->UsingGlass()) { ++OutGlass; OutGlassSet.Add(E); }
+			if (L == TEXT("wall")) { if (A->UsingGlass()) ++OutGlassWalls; else ++OutSolidWalls; }
+			const int32 Drawn = A->LiftedByView() ? 2 : A->UsingGlass() ? 1 : 0;   // 2 lifted away, 1 glass, 0 solid
+			int32 Expect = 0;   // the same, or -1 for a piece within the band either side of edge-on
+			if (L == TEXT("slab")) Expect = 2;
+			else if (L == TEXT("shell")) Expect = 1;
+			else if (L == TEXT("wall") || L == TEXT("roof"))
+			{
+				const FVector To = From - A->GetActorLocation();
+				const double Along = FVector::DotProduct(A->OutwardDir(), To) / FMath::Max(To.Size(), 1.0);
+				const int32 Facing = L == TEXT("roof") && A->OutwardDir().Z > 0.5 ? 2 : 1;   // the roof from above is lifted, a wall or a gable is glass
+				Expect = Along > 0.06 ? Facing : Along < -0.06 ? 0 : -1;
+			}
+			if (Expect >= 0 && Drawn != Expect && Right)
+			{
+				Right = false;
+				OutOdd = FString::Printf(TEXT("%s [%s] drawn=%d expected=%d"), *A->EntityName, *L, Drawn, Expect);
+			}
+		}
+		return Right;
+	};
+	P->SetViewPoint(SouthWest);
+	P->SetSeeInside(true);
+	P->Tick(0.016f);
+	int32 Glass = 0, GlassWalls = 0, SolidWalls = 0; TSet<uint64> GlassSW; FString Odd;
+	const bool FromSouthWest = Audit(SouthWest, Glass, GlassWalls, SolidWalls, GlassSW, Odd);
+	AddInfo(FString::Printf(TEXT("inside from the south-west: %d glass pieces, %d lifted away, of %d actors; walls %d glass, %d solid"), Glass, P->LiftedPieces(), P->ActorCount(), GlassWalls, SolidWalls));
+	TestTrue(FString::Printf(TEXT("only the envelope between the viewer and the inside is glass or lifted away (%s)"), *Odd), FromSouthWest && Glass >= 10 && P->LiftedPieces() >= 2 && GlassWalls >= 1 && SolidWalls >= 1);
+	P->SetViewPoint(NorthEast);
+	P->Tick(0.016f);
+	int32 Glass2 = 0, GlassWalls2 = 0, SolidWalls2 = 0; TSet<uint64> GlassNE; FString Odd2;
+	const bool FromNorthEast = Audit(NorthEast, Glass2, GlassWalls2, SolidWalls2, GlassNE, Odd2);
+	TestTrue(FString::Printf(TEXT("from the north-east the other walls are glass (%s)"), *Odd2), FromNorthEast && GlassWalls2 >= 1 && SolidWalls2 >= 1);
+	bool Flipped = false; for (uint64 E : GlassSW) if (!GlassNE.Contains(E)) { if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->LayerName() == TEXT("wall")) Flipped = true; }
+	TestTrue(TEXT("a wall that was glass from the south-west is solid from the north-east"), Flipped);
+	P->SetViewPoint(SouthWest);   // back to the first side, so the rest reads as the first audit did
+	P->Tick(0.016f);
+	// the finishes by what each room is for, and the lamps on
+	bool KitchenTiled = false, LivingOak = false; int32 Lamps = 0, Lit = 0;
+	for (uint64 E : P->ProjectedEntities())
+	{
+		const ANexaEntityActor* A = P->ActorFor(E); if (!A) continue;
+		if (A->LayerName() == TEXT("room")) { if (A->EntityName.Contains(TEXT("Kitchen")) && A->MadeOf() == TEXT("ceramic")) KitchenTiled = true; if (A->EntityName.Contains(TEXT("Living")) && A->MadeOf() == TEXT("oak")) LivingOak = true; }
+		if (A->IsLamp()) { ++Lamps; if (A->IsLit()) ++Lit; }
+	}
+	TestTrue(TEXT("the kitchen floor is tiled and the living room floor is oak"), KitchenTiled && LivingOak);
+	TestTrue(FString::Printf(TEXT("every light is on while looking inside (%d of %d)"), Lit, Lamps), Lamps >= 2 && Lit == Lamps);
+	// the fans turn and the flow moves, on the view's clock, and the world does not change
+	uint64 BladeId = 0; for (const auto& [Id, E] : W.entities()) if (E.name.find("blade 1") != std::string::npos) { BladeId = (uint64)Id; break; }
+	const ANexaEntityActor* Blade = BladeId ? P->ActorFor(BladeId) : nullptr;
+	if (TestNotNull(TEXT("a fan blade is on screen"), Blade))
+	{
+		const FVector At = Blade->GetActorLocation();
+		for (int32 i = 0; i < 20; ++i) P->Tick(0.05f);
+		TestTrue(TEXT("the blade has moved about its hub"), !Blade->GetActorLocation().Equals(At, 0.5f));
+	}
+	TestEqual(TEXT("the view changed nothing in the world"), P->ContentHash(), Before);
+	// by sentence, both ways; neither is a revision
+	TestTrue(TEXT("\"real view\" puts the shell back"), P->Say(TEXT("real view"), Reply) && Reply.Contains(TEXT("solid again")));
+	P->Tick(0.016f);
+	TestEqual(TEXT("nothing is glass again"), P->GlassPieces(), 0);
+	TestEqual(TEXT("nothing is lifted away again"), P->LiftedPieces(), 0);
+	int32 LitAfter = 0; for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->IsLit()) ++LitAfter;
+	TestEqual(TEXT("and the lights are off"), LitAfter, 0);
+	TestTrue(TEXT("\"show inside\" makes it glass again and says so"), P->Say(TEXT("show inside"), Reply) && Reply.Contains(TEXT("Looking inside")));
+	AddInfo(Reply);
+	P->Tick(0.016f);
+	TestEqual(TEXT("the same pieces are glass"), P->GlassPieces(), Glass);
+	TestEqual(TEXT("the world is still as it was"), P->ContentHash(), Before);
+	// a change while looking inside keeps the view: the new pieces arrive as glass where they stand between the viewer and the rooms
+	TestTrue(TEXT("make roof flat while inside"), P->Say(TEXT("make roof flat"), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("still looking inside after the change"), P->SeeInside() && P->GlassPieces() > 0);
+	bool DeckLifted = false; for (const auto& [Id, E] : W.entities()) if (E.name == "roof deck") if (const ANexaEntityActor* A = P->ActorFor((uint64)Id)) DeckLifted = A->LiftedByView();
+	TestTrue(TEXT("the new deck arrived lifted away, seen from above"), DeckLifted);
+	return true;
+}
+
 #endif

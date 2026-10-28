@@ -9,7 +9,7 @@
 //                        by its right edge (wider) and its top edge (taller); the box you type in is at its foot.
 //   the tool rail        select, pan, orbit, zoom, measure
 //   the timeline         time as a first-class dimension, between the card and the mode buttons
-//   the mode buttons     Real View / Explode / Timeline, bottom right
+//   the mode buttons     Real View / Inside / Timeline, bottom right
 //   the footer           a quiet line of status, never a dashboard
 //
 // A tab appears once it has something to show. Clicking a part in the world opens the Part tab; a model run opens
@@ -40,7 +40,8 @@ enum class ENexaTool : uint8 { Select, Pan, Orbit, Zoom, Measure };
 #include "NexaWorldSurface.h"
 
 /** Which way the world is being looked at. One of these is always active. */
-enum class ENexaMode : uint8 { RealView, Explode, Timeline };
+enum class ENexaMode : uint8 { RealView, Inside, Timeline };   // Inside (2026-10-27): the envelope as glass where it hides the rooms, the services
+                                                              // flowing; Explode left 2026-10-28 (the owner: it showed nothing a person can use)
 
 /** The seven plain-language steps of creation, mapped from the nine real synthesis stages. */
 enum class ENexaStep : uint8 { Understanding, Planning, Assemblies, Components, Materials, Behaviour, Finalizing };
@@ -84,6 +85,9 @@ public:
 	void ShowPartTab();
 	/** Open a tab by its place (0 Conversation .. 4 Parts) if it has something to show; the picture harness uses it. */
 	void ShowTab(int32 Index);
+	/** Where a mode button is on the screen now (absolute, pixels), for the run report's control click (the game mode
+	 *  presses Inside and reads the view back); false before the button is laid out. */
+	bool ModeButtonCentre(ENexaMode Mode, FVector2D& OutCentre) const;
 
 private:
 	// ---- the regions
@@ -191,6 +195,7 @@ private:
 	float TimelineSliderWidth() const;       // fits the room between the conversation and the view buttons
 	float TimelineRoom() const;              // that room, measured from the view buttons' own width
 	TSharedPtr<class SBox> ModeButtonsBox;
+	TMap<ENexaMode, TSharedPtr<SWidget>> ModeButtonWidgets;   // each mode's button, for ModeButtonCentre
 	FString LastAcknowledged;
 	ENexaTab ActiveTab = ENexaTab::Conversation;
 	ENexaTab TabBeforePart = ENexaTab::Conversation;   // where the card goes back to when the selection goes
@@ -241,7 +246,6 @@ private:
 	bool bTechnical = false;
 	ENexaTool Tool = ENexaTool::Select;
 	ENexaMode Mode = ENexaMode::RealView;
-	float ExplodeValue = 0.f;
 	mutable bool bReportedSize = false;
 	TSharedPtr<class SBox> ObjectCardBox;
 	FCurveSequence CardArrival;

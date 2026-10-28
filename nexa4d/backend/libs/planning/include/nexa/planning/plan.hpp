@@ -36,7 +36,7 @@ struct CreationPlan {
     if (provider_id.empty()) errors.push_back("MISSING_PROVIDER_ID");
     for (const auto& e : entities) {
       if (e.key.empty() || e.name.empty() || e.semantic_type.empty()) errors.push_back("INVALID_PLANNED_ENTITY");
-      if (std::find(keys.begin(), keys.end(), e.key) != keys.end()) errors.push_back("DUPLICATE_PLANNED_ENTITY_KEY");
+      if (std::find(keys.begin(), keys.end(), e.key) != keys.end()) errors.push_back("DUPLICATE_PLANNED_ENTITY_KEY " + e.key);
       keys.push_back(e.key);
     }
     auto exists = [&keys](const std::string& k) { return std::find(keys.begin(), keys.end(), k) != keys.end(); };

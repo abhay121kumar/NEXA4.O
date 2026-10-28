@@ -189,6 +189,21 @@ public:
 	// Explode is a view: offsets are applied to actors and never written into the world.
 	void SetExplode(float Factor);
 	float ExplodeFactor() const { return Explode; }
+	// Inside the home (2026-10-27). A view, never a change: the shell is drawn as glass, everything inside stays solid,
+	// the water, drains and wiring pulse from their source along their routes, the fans turn. Applied to every piece on
+	// screen and to every piece that arrives later; "Real View" turns it off. Nothing reaches the world and no revision
+	// is recorded. Fans turn in every view.
+	void SetSeeInside(bool bOn);
+	bool SeeInside() const { return bSeeInside; }
+	int32 GlassPieces() const;    // how many pieces are drawn as glass now (the tests and the pictures read it)
+	int32 LiftedPieces() const;   // how many pieces the inside view has lifted away (a slab, the roof from above)
+	int32 ServicePieces() const;  // how many service pieces (pipes, cables) are on screen
+	// the second pass (2026-10-28): where the viewer is, which decides which envelope pieces are glass (a wall between
+	// the viewer and the rooms, the roof seen from above, every slab) and which stay solid (a wall behind the rooms, a
+	// partition). Read from the camera each frame while inside; a test pins it, so the rule is proven from two sides
+	// without a camera. View only, like everything else here.
+	void SetViewPoint(const FVector& PointCm, bool bPin = true);
+	const FVector& ViewPoint() const { return LastViewPointCm; }
 	struct FFound { uint64 Entity = 0; FString Name, Kind; double Score = 0.0; };
 	TArray<FFound> Search(const FString& Query, int32 Limit = 20) const;
 	FString Inspect(uint64 Entity, bool bTechnical) const;
@@ -320,6 +335,11 @@ private:
 	FString TaughtFilePath;
 	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
 	int32 ActorsAtExplode = -1;        // how many actors the explode view was last applied to: a rebuild brings new ones
+	bool bSeeInside = false;           // inside the home (2026-10-27): the shell as glass, the flow shown
+	double ViewSeconds = 0.0;          // the view's own clock for the flow and the turning: never the world's time
+	FVector LastViewPointCm = FVector::ZeroVector;   // the second pass (2026-10-28): the viewer's place last pushed to the pieces
+	bool bViewPointPinned = false, bViewPointKnown = false;
+	void UpdateViewPoint(bool bForce);   // from the camera (or the fixed point of a world without one); pushed when it moved
 	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted
 	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
 	FString LastPreviewRefusal;

@@ -17,6 +17,8 @@
 #include "Engine/Engine.h"
 
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "Camera/PlayerCameraManager.h"
 #include "HAL/PlatformTime.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -323,6 +325,15 @@ void UNexaProjectionSubsystem::Tick(float DeltaTime)
 	// (2026-10-02: the Explode button stayed lit while every rebuilt home stood assembled)
 	if (Explode > 0.f && Actors.Num() != ActorsAtExplode) SetExplode(Explode);
 	ApplyDynamicState();
+	// inside the home (2026-10-27): the flow along the services and the turning of the fans, on the view's own clock,
+	// only while looking inside - in the real view every piece stands exactly where a fresh projection puts it, which is
+	// what a change applied as a difference is held to (P10_16)
+	if (bSeeInside)
+	{
+		UpdateViewPoint(false);   // the second pass: the walls between the camera and the rooms follow the camera
+		ViewSeconds += FMath::Clamp(static_cast<double>(DeltaTime), 0.0, 0.1);
+		for (auto& Pair : Actors) if (Pair.Value) { Pair.Value->ApplyFlow(ViewSeconds); Pair.Value->ApplyTurning(ViewSeconds); }
+	}
 	LastTickMs = (FPlatformTime::Seconds() - T0) * 1000.0;
 	MaxTickMs = FMath::Max(MaxTickMs, LastTickMs);
 }
@@ -338,6 +349,8 @@ ANexaEntityActor* UNexaProjectionSubsystem::Spawn(uint64 Entity)
 	ANexaEntityActor* A = W->SpawnActor<ANexaEntityActor>(ANexaEntityActor::StaticClass(), Coarse.Transform, P);
 	if (!A) return nullptr;
 	A->Configure(Coarse, true);
+	if (bViewPointKnown) A->SetViewPoint(LastViewPointCm);   // where the viewer is, before the view decides what is glass
+	A->SetSeeInside(bSeeInside);   // the view the person chose is applied to a piece as it arrives (as the explode is)
 	Actors.Add(Entity, A);
 	RefineQueue.Add(Entity);
 	SpawnedTotalCount++;
@@ -884,6 +897,24 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 	// N9: a request to SEE the thing over time ("show the home being built from foundation to roof") plays its build;
 	// read before the readers of changes, so no part word in it is taken as a change
 	if (nexa::intent::playRequest(std::string(TCHAR_TO_UTF8(*Trimmed)))) return PlayConstruction(OutReply);
+	// inside the home (2026-10-27): a request to see INSIDE ("show inside", "see through the walls") or the outside again
+	// ("real view") is a view, never a change; read before the readers of changes, so no part word in it is taken as one
+	if (const int View = nexa::intent::insideViewRequest(std::string(TCHAR_TO_UTF8(*Trimmed))); View != 0)
+	{
+		if (!Kernel || Kernel->view().entities().empty()) { OutReply = TEXT("There is nothing on screen to look inside yet. Say what to make first."); return false; }
+		SetSeeInside(View > 0);
+		if (View > 0)
+		{
+			const int32 Glass = GlassPieces(), Lifted = LiftedPieces(), Services = ServicePieces();
+			OutReply = Glass + Lifted > 0 ? FString::Printf(TEXT("Looking inside: the roof and the floors are lifted away (%d pieces), the walls nearest you are glass (%d), the walls behind the rooms stay solid, and %d pieces of water, drains and wiring show their flow. Turn the home to look into any room; say \"real view\" to see it from outside again."), Lifted, Glass, Services)
+			         : ANexaEntityActor::GlassMaterialAvailable() ? TEXT("Looking inside, but nothing here is a shell to see through yet.")
+			         : TEXT("NEXA cannot make the shell glass in this build: its see-through material is missing. The inside is still there to select.");
+		}
+		else OutReply = TEXT("Back to the real view: the walls, floors and roof are solid again.");
+		NEXA_UE_LOG(Display, TEXT("NexaView: %s -> %s"), *Trimmed, *OutReply);
+		History.record(TCHAR_TO_UTF8(*Trimmed), {TCHAR_TO_UTF8(*OutReply)}, 0, false);
+		return true;
+	}
 	// "make this taller", "make it flat" with a part selected are about that part (owner's review, 2026-10-02): its
 	// name takes the place of the pointing word, and the sentence is read as if it had been said that way. A counted
 	// part's copies are that one part, so a change to one is a change to all of them, and the reply says so.
@@ -1141,6 +1172,69 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 }
 
 void UNexaProjectionSubsystem::Hide(uint64 Entity) { Hidden.Add(Entity); RefreshIsolation(); }
+
+// ---------------- inside the home (2026-10-27): the see-inside view
+
+void UNexaProjectionSubsystem::SetSeeInside(bool bOn)
+{
+	bSeeInside = bOn;
+	if (bOn) UpdateViewPoint(true);   // the pieces know where the viewer is before they decide what is glass
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetSeeInside(bOn);
+	NEXA_UE_LOG(Display, TEXT("NexaView: see inside %s over %d actors (%d glass, %d lifted away, %d services) from (%.0f, %.0f, %.0f) cm"), bOn ? TEXT("ON") : TEXT("OFF"), Actors.Num(), GlassPieces(), LiftedPieces(), ServicePieces(), LastViewPointCm.X, LastViewPointCm.Y, LastViewPointCm.Z);
+}
+
+// The viewer's place (the second pass, 2026-10-28): the camera's when there is one; else a fixed point above the
+// south-west corner of everything on screen, so a world with no camera (the tests) still sees the rule at work and
+// from a known side. Pushed to the pieces only when it has moved more than a centimetre: one dot product per
+// envelope piece then, nothing otherwise.
+void UNexaProjectionSubsystem::UpdateViewPoint(bool bForce)
+{
+	FVector P = LastViewPointCm;
+	if (!bViewPointPinned)
+	{
+		bool FromCamera = false;
+		if (UWorld* W = GetWorld())
+			if (APlayerController* PC = W->GetFirstPlayerController())
+				if (PC->PlayerCameraManager) { P = PC->PlayerCameraManager->GetCameraLocation(); FromCamera = true; }
+		if (!FromCamera)
+		{
+			FBox All(ForceInit);
+			for (const auto& Pair : Actors) if (Pair.Value) All += Pair.Value->GetActorLocation();
+			const FVector C = All.IsValid ? All.GetCenter() : FVector::ZeroVector, E = All.IsValid ? All.GetExtent() : FVector(500.f);
+			P = C + FVector(-E.X - 300.f, -E.Y - 300.f, E.Z + 300.f);
+		}
+	}
+	if (!bForce && bViewPointKnown && FVector::DistSquared(P, LastViewPointCm) < 1.0) return;
+	LastViewPointCm = P; bViewPointKnown = true;
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetViewPoint(P);
+}
+
+void UNexaProjectionSubsystem::SetViewPoint(const FVector& PointCm, bool bPin)
+{
+	bViewPointPinned = bPin; LastViewPointCm = PointCm; bViewPointKnown = true;
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetViewPoint(PointCm);
+}
+
+int32 UNexaProjectionSubsystem::GlassPieces() const
+{
+	int32 N = 0;
+	for (const auto& Pair : Actors) if (Pair.Value && Pair.Value->UsingGlass()) ++N;
+	return N;
+}
+
+int32 UNexaProjectionSubsystem::LiftedPieces() const
+{
+	int32 N = 0;
+	for (const auto& Pair : Actors) if (Pair.Value && Pair.Value->LiftedByView()) ++N;
+	return N;
+}
+
+int32 UNexaProjectionSubsystem::ServicePieces() const
+{
+	int32 N = 0;
+	for (const auto& Pair : Actors) if (Pair.Value && Pair.Value->IsService()) ++N;
+	return N;
+}
 
 // ---------------- Phase 10: explode, search, inspection, history, progress
 

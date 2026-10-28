@@ -146,6 +146,39 @@ inline std::string plainRoleLabel(const std::string& role) {
   if (role == "anatomical_structure") return "body part";
   return {};
 }
+/**
+ * What a room is for, read from its name (inside the home, 2026-10-27): "cook" (kitchen, kitchenette, pantry), "wash"
+ * (bathroom, toilet, WC, shower, washroom, lavatory), "sleep" (bedroom, bedrooms), "live" (living room, lounge, hall,
+ * drawing room, sitting room, family room), "work" (study, office), "store" (store room, storeroom, utility, garage),
+ * "pass" (corridor, hallway, passage, landing); "" when the name says nothing of it. Construction vocabulary - what
+ * people do in a room - not a kind of building; the fittings a room gets follow from this word alone.
+ */
+inline std::string roomPurposeOf(const std::string& name) {
+  const std::string n = lower(name);
+  auto any = [&](std::initializer_list<const char*> words) { return hasWord(n, words); };
+  auto ends = [&](const char* suffix) { const std::string s = suffix; return n.size() >= s.size() && n.compare(n.size() - s.size(), s.size(), s) == 0; };
+  if (any({"kitchen", "kitchens", "kitchenette", "pantry", "scullery"})) return "cook";
+  if (any({"bathroom", "bathrooms", "bath", "toilet", "toilets", "wc", "shower", "showers", "washroom", "washrooms", "lavatory", "restroom", "ensuite"})) return "wash";
+  if (any({"bedroom", "bedrooms", "bed", "nursery", "dormitory"})) return "sleep";
+  if (any({"living", "lounge", "lounges", "sitting", "drawing", "family", "hall", "halls", "parlour", "parlor", "dining"})) return "live";
+  if (any({"study", "office", "offices", "workroom", "workshop"})) return "work";
+  if (any({"store", "storeroom", "storage", "utility", "garage", "larder", "closet"})) return "store";
+  if (any({"corridor", "corridors", "hallway", "hallways", "passage", "landing", "lobby", "porch", "verandah", "veranda"})) return "pass";
+  if (ends("room") || ends("rooms")) return "live";   // "room 2", "guest room": a room people are in
+  return "";
+}
+
+/**
+ * Whether the words say this is a place people LIVE in (inside the home, 2026-10-27): home, house, dwelling,
+ * residence, family, flat, apartment, villa, bungalow, cottage, cabin, hostel, "live"/"living". A school, an office
+ * or a workshop is not one, and gets no rooms to sleep or cook in assumed for it. What people do, not a category.
+ */
+inline bool placeToLiveIn(const std::string& text) {
+  return hasWord(text, {"home", "homes", "house", "houses", "housing", "dwelling", "dwellings", "residence", "residences", "residential", "family", "families",
+                        "flat", "flats", "apartment", "apartments", "villa", "villas", "bungalow", "bungalows", "cottage", "cottages", "cabin", "cabins",
+                        "farmhouse", "hostel", "hostels", "household", "live", "living", "lived", "shelter", "sheltering"});
+}
+
 /** A name that means the floors themselves, whatever else an answer calls "Floors": "the floors", "both storeys". */
 inline bool meansTheLevels(const std::string& phrase);
 /** A name for walls: "Walls", "Exterior Walls". */
