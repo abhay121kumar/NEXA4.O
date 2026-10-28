@@ -20,7 +20,10 @@
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
 #include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/outcome_contract.hpp"
 #include "nexa/revision/what_would_change.hpp"
+#include <map>
+#include <vector>
 #include "nexa/behaviour/states.hpp"
 #include "nexa/creation/construction_schedule.hpp"
 #include "nexa/intent/play_request.hpp"
@@ -167,7 +170,14 @@ public:
 	int32 UnderstandingStage() const;                           // nexa::application::Progress::Stage as an int, -1 when idle
 	void UnderstandingNoteAndStage(FString& OutNote, int32& OutStage) const;   // both at once, under one lock, so they always belong together
 	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
-	FString BuildAcknowledgement() const;                       // "Your two storey family home is built: ..." after the final build
+	// The outcome contract (2026-10-28): after the final build, and after every sentence, the reply is the four blocks -
+	// Requested, Assumed, Verified, Now - composed from what the path produced and what the world shows; "explain" gives
+	// the whole account (nexa/revision/outcome_contract.hpp). The older full wording stays inside the contract as its detail.
+	FString BuildAcknowledgement();                             // the first build's contract, as the reply
+	const nexa::revision::OutcomeContract& LastOutcome() const { return LastContract; }
+	bool HasOutcome() const { return bHasOutcome; }
+	FString LastOutcomeDetail() const { return bHasOutcome ? FString(UTF8_TO_TCHAR(LastContract.explain().c_str())) : FString(UTF8_TO_TCHAR(nexa::revision::nothingToExplain())); }
+	FString OutcomeLedgerFile() const { return Ledger ? FString(UTF8_TO_TCHAR(Ledger->file().string().c_str())) : FString(); }
 	static FString PlainDuration(double Seconds);               // "9 min 14 s", "45 s"
 	bool SaveUnderstanding(const FString& Path) const;
 	bool LoadUnderstanding(const FString& Path, FString& OutReply);
@@ -294,6 +304,23 @@ private:
 	// N8 step 4: what the last change applied as a difference did, in words ("This changed the Walls on the First Floor
 	// (19 pieces) and the Roof (12 pieces). Nothing else."); and "what would change if ..." answered from a copy
 	FString LastChangeWords;
+	// The outcome contract (2026-10-28). Say() fingerprints what stands, SayRead() reads and does the sentence as before
+	// and leaves what its path produced here (the kind of thing it did, the amendment, the change outcome), and
+	// ComposeOutcome() turns that and the world into the reply. One record per sentence goes to the ledger.
+	enum class ESaidKind : uint8 { Nothing, Started, Built, NotBuilt, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack };
+	ESaidKind SaidKind = ESaidKind::Nothing;
+	nexa::application::Amendment LastAmendment; bool bHasAmendment = false;
+	nexa::revision::ChangeOutcome LastChange; bool bHasChange = false;
+	FString LastCopiesNote;                    // "All 8 windows are one part, so they all change together." for the contract's Requested block
+	std::map<std::size_t, uint64> HashAtRevision;   // the world's content at each revision, so take back / put back are checked exact
+	nexa::revision::OutcomeContract LastContract; bool bHasOutcome = false;   // not "Outcome": four functions here hold a local of that name (C4458, mistake 57)
+	TUniquePtr<nexa::revision::OutcomeLedger> Ledger;
+	nexa::revision::OutcomeLedger& LedgerRef();
+	nexa::revision::Fingerprints FingerprintsNow() const;
+	bool SayRead(const FString& Words, FString& OutReply, FString& OutReadNote);   // everything Say() did until 2026-10-28; the read note comes back apart
+	void ComposeOutcome(const FString& Said, const FString& ReadNote, const FString& Old, bool bOk, const nexa::planning::CreationPlan& PlanBefore, const TArray<FString>& AddedBefore,
+	                    const nexa::revision::Fingerprints& Before, const std::vector<nexa::revision::StatedFact>& StatedBefore, double Seconds, FString& OutReply);
+	FString BuildAcknowledgementWords() const;   // the first build's account in its older words: the contract's detail
 	// N8 step 5: the closed question to the local model, on a worker thread; its reading is offered on the game thread
 	TFuture<nexa::application::ClosedReading> ClosedFuture;
 	FString ClosedAskedWords;

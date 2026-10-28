@@ -392,7 +392,7 @@ void SNexaStudioPanel::UpdateStopwatch(double Now)
 	NowSeconds = Now;
 	if (U && !bStopwatchSawRun) { RunStartedAt = Now; StepStartedAt = Now; StepTimed = -1; StepSeconds.Init(0.0, 7); LastNoteSeen.Empty(); LastNoteChangeAt = Now; bStepsOpen = false;
 		ActiveTab = ENexaTab::Steps;   // the run is where things happen now: its steps and their stopwatch
-		bStepsDone = false; bStepsStopped = false; StoppedAtStep = -1;   // the new run's steps start afresh
+		bStepsDone = false; bStepsStopped = false; StoppedAtStep = -1; bAcknowledgePending = false;   // the new run's steps start afresh; a reply owed by the last run is its own
 		LastPassStep = -1; StructuringPassesSeen = 0; LastStructuringNote.Empty();   // a second request in the same session starts its steps afresh
 		NEXA_UE_LOG(Display, TEXT("NexaSteps: a run started; the step stopwatch is reset")); }
 	if (U)
@@ -454,11 +454,21 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		if (bWasUnderstanding && !U && Subsystem->HasUnderstanding())
 		{
 			bStepsDone = true;
+			// The reply is of what stands, so it is written once the pieces stand, not here: written on this transition it
+			// said "11 of 400 planned pieces stand ... so far" and, said once, never changed (the owner's run of
+			// 2026-10-28 18:36). The steps tick and the tab comes back now; the words follow below, when the build is idle.
+			bAcknowledgePending = true;
+			// the answer is said in the conversation: back there from the steps (a tab the person chose stays)
+			if (ActiveTab == ENexaTab::Steps) ActiveTab = ENexaTab::Conversation;
+		}
+		// the owed reply, once nothing is being understood, drawn or waiting (after a milestone build the final answer is
+		// applied one tick after the drawing ends: a reply in that tick would be the milestone's, so it waits for that too)
+		if (bAcknowledgePending && !U && !Subsystem->IsCreating() && !Subsystem->HasPendingProjectionWork() && !Subsystem->FinalAnswerWaiting())
+		{
+			bAcknowledgePending = false;
 			Reply = Subsystem->BuildAcknowledgement();
 			bReplyIsARefusal = !Subsystem->RefusalText().IsEmpty();
 			Acknowledge();
-			// the answer is said in the conversation: back there from the steps (a tab the person chose stays)
-			if (ActiveTab == ENexaTab::Steps) ActiveTab = ENexaTab::Conversation;
 		}
 		// a build the person did not type for (an understanding loaded, recovered or given by the harness): said once,
 		// before its questions, so the conversation starts with what NEXA did

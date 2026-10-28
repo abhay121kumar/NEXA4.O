@@ -798,7 +798,9 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 		ANexaPlayerController* PC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController());
 		const TSharedPtr<SNexaStudioPanel> Panel = PC ? PC->GetPanel() : nullptr;
 		FString Reply; const bool bDone = Panel.IsValid() ? Panel->SendAsTyped(Sentence, Reply) : P->Say(Sentence, Reply);
-		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d said \"%s\" -> %s%s"), ConversationStep + 1, *Sentence, bDone ? TEXT("") : TEXT("(refused) "), *Reply);
+		// one log line per step, so the judge (qa/tools/judge-studio-modification.py) reads the whole reply: the contract's
+		// blocks (2026-10-28) are joined with " | "
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d said \"%s\" -> %s%s"), ConversationStep + 1, *Sentence, bDone ? TEXT("") : TEXT("(refused) "), *Reply.Replace(TEXT("\r\n"), TEXT(" | ")).Replace(TEXT("\n"), TEXT(" | ")));
 		++ConversationStep; ConversationWait = 0.f; bConversationShotTaken = false;
 		return;
 	}

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PERSON_FACING = [
     ROOT / "backend/libs/application/include/nexa/application/open_questions.hpp",
     ROOT / "backend/libs/application/include/nexa/application/understanding_amendment.hpp",
+    ROOT / "backend/libs/revision/include/nexa/revision/outcome_contract.hpp",   # the reply itself (2026-10-28)
 ]
 BUILDING_WORDS = {
     "door", "doors", "window", "windows", "wall", "walls", "roof", "roofs", "floor", "floors", "stair", "stairs",

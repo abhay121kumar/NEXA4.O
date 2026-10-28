@@ -859,3 +859,60 @@ hand-over; nothing in the tree changed but this file (git diff against the index
 text is parsed by Windows PowerShell 5.1's parser (`[System.Management.Automation.Language.Parser]::ParseInput`, zero
 errors) with every path checked from the repository root. "Test it as typed" means the whole line in the owner's shell,
 not one part of it in mine.
+
+## Found while building the outcome contract (2026-10-28, the owner's checkpoint)
+
+**55. Three expectations of my own were wrong in the new suite, and I read each as NEXA's failure first.** A build has six
+checks, not five (constraint is two: the arrangement's rules and the parts' consistency); the plan's `repositioned`
+pieces are listed among its `unchanged` too (plan_diff.hpp says so in its own comment), so the untouched count is
+preserved plus moved-with-parent; and my reader of "what do you mean" stripped the word "you" before matching. Rule 29
+of 2026-10-24 says a new expectation is copied from what the flow does; I counted the kinds and the keys by hand. Two
+runs of the suite were spent on my lines. The one real finding of those runs - the regeneration rewrites the local
+placement of a piece that only moved with its parent, which a content fingerprint reads as a change - became the rule
+the check now states (such a piece is held by its place in the world, not by its content), which is right.
+
+**Rule.** When a new check goes red, read the producer of the number first (the diff's own comment, the composer's own
+branches) and say which side is wrong before touching either; a count in a test is derived from the data it checks
+(`unchanged.size()`, `repositioned.size()`), never written as a number.
+
+**56. I typed a building word into the reply's own code.** The one line that counts the plan's laid-out spaces compared a
+layer's name with the literal "room". The plain-words check, run on the new file before the build, refused it; the word
+now comes from the vocabulary (its noun for a space). Rule 5 of 2026-10-22 stands; the check caught it because I ran
+it on the new file first, which is the habit to keep.
+
+**Rule.** A new file that writes what the person reads is added to `check-plain-words.py`'s list and run through it
+before the first compile, not after the chain.
+
+**57. A new member named like four locals, again (Studio build 16:59, error C4458 four times).** I named the subsystem's
+contract member `Outcome`; `RecordAdd`, `StepCreation`, `ChangeByDiff` and `BuildFromUnderstanding` each hold a local
+`Outcome`, and the Studio's compiler refuses a hidden name. Rule 27 of 2026-10-24 says to list every name the new code
+declares and search the enclosing scope; I searched for nothing. One Studio build cycle lost (four minutes). The
+member is `LastContract`.
+
+**Rule.** Before adding a member to a class in a header the Studio compiles, grep the class's .cpp for the bare name
+(`\bName\b`); a name that appears as a local or a parameter anywhere in that file is not used.
+
+**58. The first chain (17:07) failed on one test I had not run alone: P10_25, "yes keeps what NEXA chose".** The
+contract put an answered sentence's words into its Verified block through a helper that trims the end mark, so "Kept
+as NEXA made it." lost its full stop and the check that holds that sentence verbatim went red. The nine tests I had
+run alone (P10_3x) passed because none of their pinned sentences carried a trailing full stop. An answer is now
+carried verbatim. One chain lost (five minutes).
+
+**Rule.** Words the product already says, and that a test pins, enter the new reply unchanged - no trimming, no
+re-casing; the tests that pin a sentence are found by searching for the sentence, and the whole chain is the proof,
+never a subset run alone (rule 4 of N7 stands).
+
+**59. The reply the owner saw was a frame of the build, not the build (the owner's run of 18:36).** The panel wrote
+the first reply on the one tick the understanding ended, while the pieces were still being drawn ("11 of 400 planned
+pieces stand ... so far"), and a reply is said once, so the finished count never reached the screen; the ledger had the
+right record, the conversation did not. I had wired the contract into the subsystem and checked it there, and the
+harness test (P10_37) reads the subsystem, never the panel. Two more defects in the same run: a sentence said twice
+(Requested and Assumed both carried "NEXA chose where"), and a false "1 changed that the plan did not name (south
+wall)" because the content fingerprint carried the entity's children list. Also, running the unit suite by hand, I
+guessed the fixture folder's name instead of reading it from `qa/tests/unit/CMakeLists.txt` (one wasted run).
+
+**Rule.** A reply about what stands is written when the thing stands: the panel waits for the subsystem to be idle
+(not understanding, not creating, nothing pending, no final answer waiting), the same condition the game mode's "step
+settled" line uses. Every reply block is read on the owner's own screen, not only in the ledger, before the claim "it
+works": the pictures harness is run with the owner's sentences. A content fingerprint is a piece's own content, never
+its list of children. A path a script needs is read from where the build defines it, never guessed.

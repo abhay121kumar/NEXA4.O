@@ -240,6 +240,7 @@ private:
 	bool bReplyIsARefusal = false;
 	bool bWasUnderstanding = false;   // to see the run finish
 	bool bStepsDone = false;          // the last run finished with an answer: every step ticked, until the next run
+	bool bAcknowledgePending = false; // the run's reply is owed, and waits until the pieces stand (said once, of what stands)
 	bool bStepsStopped = false;       // the last run ended with no answer: the steps it reached ticked, the one it stopped at marked
 	int32 StoppedAtStep = -1;
 	bool bStepsOpen = false;          // after a run the steps fold to their title, so the conversation has the column; "Steps" opens them

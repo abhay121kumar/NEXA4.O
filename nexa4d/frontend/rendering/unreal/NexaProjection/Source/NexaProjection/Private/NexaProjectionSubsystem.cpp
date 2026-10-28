@@ -587,15 +587,21 @@ void UNexaProjectionSubsystem::StepCreation()
 		LastPlanApplied = Creation->Plan; LastState = Creation->State; LastEdits = Creation->Edits; LastChangeTransactions.clear(); LastChangeDiff = nexa::creation::PlanDiff();
 		// a finished build of what NEXA understood is the first revision: what is said next can be taken back to it
 		// (step 3). A preview is a sketch of an answer still coming, never something to return to.
-		if (Creation->bFromUnderstanding && !bWorldIsPreview && Understanding.IsValid() && Understanding->ok)
+		const bool bBuiltThing = Creation->bFromUnderstanding && !bWorldIsPreview && Understanding.IsValid() && Understanding->ok;
+		if (bBuiltThing)
 		{
 			Revisions.start({std::string(), *Understanding, Creation->Plan, Creation->State, {}, Kernel->newestTransaction()});
+			HashAtRevision.clear(); HashAtRevision[0] = ContentHash();
 			NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision 1 of 1, after the build"), (unsigned long long)ContentHash(), EntityCount());
 		}
 		else Revisions.forget();
 		RestAtTheEndOfTheBuild();
 		++Shown;
-		Creation.Reset(); bCreationFinished = true; return;
+		Creation.Reset(); bCreationFinished = true;
+		// the build stands whole: its contract goes to the ledger now (the panel may have asked for the words while the
+		// pieces were still being drawn; the record is of what stands)
+		if (bBuiltThing) { BuildAcknowledgement(); LedgerRef().append(LastContract); }
+		return;
 	}
 	const auto Outcome = Creation->Synthesiser->runNext(Creation->State);
 	if (Outcome.stage == nexa::creation::Stage::TimeModel) RestAtTheEndOfTheBuild();   // N9: the keys just landed; the pieces already drawn stay in view
@@ -748,6 +754,7 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 	C->Explanation = Reply;
 	Creation = C;
 	StepCreation();   // the first stage lands now, so something is visible in this very frame
+	SaidKind = ESaidKind::Built;
 	OutReply = Reply;
 	History.record(TCHAR_TO_UTF8(*Words), {TCHAR_TO_UTF8(*Reply)}, Kernel ? Kernel->generation() : 0, true);
 	return true;
@@ -756,7 +763,35 @@ bool UNexaProjectionSubsystem::BeginCreation(const FString& Words, FString& OutR
 // "why?" is answered from the last refusal, in its own words (the owner's run of 2026-10-14: "why?" after "NEXA cannot
 // take a part away yet" was answered with the roof's description). Every other sentence is read by SayImpl, whose
 // refusals are remembered here for that question.
+// The outcome contract (2026-10-28, plan docs/roadmap/NEXA-OUTCOME-CONTRACT-CHECKPOINT-PLAN-2026-10-28.md): what stands
+// before the sentence is fingerprinted, the sentence is read and done exactly as before (SayRead), and the reply is
+// composed from what its path produced and what the world now shows - Requested, Assumed, Verified, Now - never from
+// the words alone. "explain" and its kin give the whole account of the last reply and change nothing.
 bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
+{
+	const double T0 = FPlatformTime::Seconds();
+	SaidKind = ESaidKind::Nothing; bHasAmendment = false; bHasChange = false; LastCopiesNote.Empty();
+	FString Asked = Words.TrimStartAndEnd();
+	while (!Asked.IsEmpty() && (Asked[0] == TEXT('"') || Asked[0] == TEXT('\''))) Asked.RemoveAt(0);
+	const FString Unaddressed = UTF8_TO_TCHAR(nexa::application::withoutAddress(std::string(TCHAR_TO_UTF8(*Asked))).c_str());
+	if (nexa::revision::asksForDetail(std::string(TCHAR_TO_UTF8(*Unaddressed))))
+	{
+		OutReply = LastOutcomeDetail();
+		History.record(TCHAR_TO_UTF8(*Asked), {std::string(TCHAR_TO_UTF8(*OutReply.Left(200)))}, 0, false);
+		NEXA_UE_LOG(Display, TEXT("NexaExplain: \"%s\" -> the whole account of the last reply (%d characters)"), *Asked, OutReply.Len());
+		return bHasOutcome;
+	}
+	const nexa::planning::CreationPlan PlanBefore = LastPlanApplied;
+	const TArray<FString> AddedBefore = LastBuildAdded;
+	const nexa::revision::Fingerprints Before = FingerprintsNow();
+	const std::vector<nexa::revision::StatedFact> StatedBefore = Understanding.IsValid() && Understanding->ok ? nexa::revision::statedFactsOf(Understanding->validated.graph) : std::vector<nexa::revision::StatedFact>();
+	FString ReadNote, Old;
+	const bool bOk = SayRead(Words, Old, ReadNote);
+	ComposeOutcome(Unaddressed, ReadNote, Old, bOk, PlanBefore, AddedBefore, Before, StatedBefore, FPlatformTime::Seconds() - T0, OutReply);
+	return bOk;
+}
+
+bool UNexaProjectionSubsystem::SayRead(const FString& Words, FString& OutReply, FString& OutReadNote)
 {
 	FString Asked = Words.TrimStartAndEnd();
 	while (!Asked.IsEmpty() && (Asked[0] == TEXT('"') || Asked[0] == TEXT('\''))) Asked.RemoveAt(0);
@@ -800,6 +835,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		if (PendingAssumed.open())
 		{
 			PendingAssumed = {};
+			SaidKind = ESaidKind::Answered;
 			OutReply = TEXT("Kept as NEXA made it.");
 			History.record(TCHAR_TO_UTF8(*Words), {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 			NEXA_UE_LOG(Display, TEXT("NexaAssumptionKept: \"%s\""), *Words.Left(60));
@@ -815,7 +851,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		PendingQuestion = {};   // the example answers the question whole; it is read as a sentence, not folded into one
 		const double T0 = FPlatformTime::Seconds();
 		const bool bDone = SayImpl(Taken, OutReply);
-		OutReply = TEXT("Taking that as \"") + Taken + TEXT("\". ") + OutReply;
+		OutReadNote = TEXT("Taking that as \"") + Taken + TEXT("\".");
 		LastRefusalReply = bDone ? FString() : OutReply;
 		LastAckMs = (FPlatformTime::Seconds() - T0) * 1000.0;
 		NEXA_UE_LOG(Display, TEXT("NexaAck: %.1f ms from \"%s\" (taken as \"%s\") to the reply%s"), LastAckMs, *Words.Left(60), *Taken.Left(60), bDone ? TEXT("") : TEXT(" (a refusal)"));
@@ -853,7 +889,7 @@ bool UNexaProjectionSubsystem::Say(const FString& Words, FString& OutReply)
 		}
 	}
 	const bool bOk = SayImpl(ToRead, OutReply);
-	if (!ReadNote.IsEmpty()) OutReply = ReadNote + TEXT(" ") + OutReply;
+	OutReadNote = ReadNote;
 	LastRefusalReply = bOk ? FString() : OutReply;
 	LastAckMs = (FPlatformTime::Seconds() - T0) * 1000.0;
 	NEXA_UE_LOG(Display, TEXT("NexaAck: %.1f ms from \"%s\" to the reply%s"), LastAckMs, *Words.Left(60), bOk ? TEXT("") : TEXT(" (a refusal)"));
@@ -896,12 +932,13 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 	}
 	// N9: a request to SEE the thing over time ("show the home being built from foundation to roof") plays its build;
 	// read before the readers of changes, so no part word in it is taken as a change
-	if (nexa::intent::playRequest(std::string(TCHAR_TO_UTF8(*Trimmed)))) return PlayConstruction(OutReply);
+	if (nexa::intent::playRequest(std::string(TCHAR_TO_UTF8(*Trimmed)))) { SaidKind = ESaidKind::View; return PlayConstruction(OutReply); }
 	// inside the home (2026-10-27): a request to see INSIDE ("show inside", "see through the walls") or the outside again
 	// ("real view") is a view, never a change; read before the readers of changes, so no part word in it is taken as one
 	if (const int View = nexa::intent::insideViewRequest(std::string(TCHAR_TO_UTF8(*Trimmed))); View != 0)
 	{
 		if (!Kernel || Kernel->view().entities().empty()) { OutReply = TEXT("There is nothing on screen to look inside yet. Say what to make first."); return false; }
+		SaidKind = ESaidKind::View;
 		SetSeeInside(View > 0);
 		if (View > 0)
 		{
@@ -938,6 +975,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 					UTF8_TO_TCHAR(nexa::application::amendment_detail::plural(Rec->name).c_str()));
 		}
 	}
+	LastCopiesNote = CopiesNote;   // the contract says it under Requested
 	// Owner ruling 2026-09-27: a sentence about a part NEXA understood changes the UNDERSTANDING - a size or a shape,
 	// stated by the person, with provenance - and the thing is planned and built again from it. Only a sentence that
 	// is not about the understanding (a colour, a view, a part of a template world) goes to the world-level conversation.
@@ -967,6 +1005,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			const std::string Said = std::string(TCHAR_TO_UTF8(*Trimmed));
 			if (nexa::application::asking::isAssent(nexa::application::asking::wordsOf(nexa::application::asking::foldWords(Said))))
 			{
+				SaidKind = ESaidKind::Answered;
 				OutReply = TEXT("Kept as NEXA made it.");
 				History.record(Said, {TCHAR_TO_UTF8(*OutReply)}, 0, false, true);
 				return false;
@@ -1001,10 +1040,12 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 		nexa::knowledge::PhysicalGraph Trial = Understanding->validated.graph;
 		// the sizes on screen now are what a relative change starts from when the understanding holds none (2026-10-02)
 		const nexa::application::Amendment A = nexa::application::amendUnderstanding(Trial, std::string(TCHAR_TO_UTF8(*Trimmed)), &LastBuiltSizes);
+		LastAmendment = A; bHasAmendment = true;   // for the contract: what the sentence was read to mean
 		// a question, or a part's name alone: answered from what NEXA knows; nothing changes, and the part asked about
 		// is selected, so its card is beside the answer (2026-10-02: "there are six windows?" took a window away)
 		if (!A.answer.empty())
 		{
+			SaidKind = ESaidKind::Answered;
 			OutReply = UTF8_TO_TCHAR(A.answer.c_str());
 			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());
 			if (const uint64 Asked = EntityOfPart(UTF8_TO_TCHAR(A.part_id.c_str()))) Select(Asked);
@@ -1037,6 +1078,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 			const bool bRemoval = A.measure == "removed" || A.measure == "taken";
 			if (!bByDiff && !LastChangeRefusal.IsEmpty() && (bRemoval || bLastChangePlanRefused))
 			{
+				SaidKind = ESaidKind::Refused;
 				Understanding->validated = Before;
 				if (!Understanding->narrative.empty()) Understanding->narrative.pop_back();
 				OutReply = bRemoval ? TEXT("NEXA cannot take that away: ") + LastChangeRefusal + TEXT(" Nothing has changed.")
@@ -1065,6 +1107,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 				       : TEXT("Still not built; the reason stands.");
 			else if (bByDiff) Reply += LastChangeWords;   // N8 step 4: what the change did, by part and floor; nothing else changed
 			else if (BuildRevision != RevisionBeforeFinal && LastBuildEntities > 0) Reply += FString::Printf(TEXT("Built again: %d pieces you can select and change."), LastBuildEntities);
+			SaidKind = !LastRefusal.IsEmpty() ? ESaidKind::NotBuilt : bByDiff ? ESaidKind::Changed : ESaidKind::Rebuilt;
 			OutReply = Reply;
 			History.record(TCHAR_TO_UTF8(*Trimmed), A.explanation, Kernel ? Kernel->generation() : 0, true);
 			const FString Dir = FPaths::ProjectSavedDir() / TEXT("understandings");
@@ -1084,6 +1127,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 		    && A.problem.find("changes how the thing is shown") == std::string::npos)))
 		{
 			LastSuggestion = UTF8_TO_TCHAR(A.suggestion.c_str());   // "make the Roof flat" for "make the roop flat"; the panel offers it as a button
+			SaidKind = ESaidKind::Refused;
 			OutReply = UTF8_TO_TCHAR(A.problem.c_str());
 			if (A.has_reading) NEXA_UE_LOG(Display, TEXT("NexaDecide: %s for \"%s\" - %s"), UTF8_TO_TCHAR(nexa::application::name(A.decision.decision)), *Trimmed, UTF8_TO_TCHAR(A.decision.why.c_str()));
 			if (A.ask.open())
@@ -1155,6 +1199,7 @@ bool UNexaProjectionSubsystem::SayImpl(const FString& Words, FString& OutReply)
 				return false;
 			}
 			History.record(TCHAR_TO_UTF8(*Trimmed), Out.explanation, Applied.value().transaction_number, true);
+			SaidKind = ESaidKind::Changed;
 			OutReply = Reply.IsEmpty() ? TEXT("Done.") : Reply;
 			return true;
 		}
@@ -1368,7 +1413,7 @@ bool UNexaProjectionSubsystem::UndoInstruction(FString& OutReply)
 		const nexa::application::RevisionMove Moved = nexa::application::undoRevision(Revisions, World);
 		if (Moved.moved())
 		{
-			AdoptCurrentRevision(); History.markUndone();
+			AdoptCurrentRevision(); History.markUndone(); SaidKind = ESaidKind::TakenBack;
 			OutReply = UTF8_TO_TCHAR(nexa::application::takenBackWords(Moved.sentence).c_str());
 			NEXA_UE_LOG(Display, TEXT("NexaTakeBack: \"%s\" taken back - %d transactions undone as one; revision %d of %d"), UTF8_TO_TCHAR(Moved.sentence.c_str()), (int32)Moved.transactions, (int32)Revisions.cursor() + 1, (int32)Revisions.size());
 			for (FAddSeen& Seen : AddsSeen) if (Seen.Sentence == UTF8_TO_TCHAR(Moved.sentence.c_str())) RecordAdd(Seen, nexa::application::Decision::Ask, TEXT("taken back"));
@@ -1384,7 +1429,7 @@ bool UNexaProjectionSubsystem::UndoInstruction(FString& OutReply)
 		// NotNewest: something was changed on the world itself after the sentence; that goes first, below
 	}
 	if (!Kernel || !Kernel->undo()) { OutReply = TEXT("There is nothing to take back."); return false; }
-	History.markUndone();
+	History.markUndone(); SaidKind = ESaidKind::TakenBack;
 	OutReply = TEXT("Taken back.");
 	return true;
 }
@@ -1399,7 +1444,7 @@ bool UNexaProjectionSubsystem::RedoInstruction(FString& OutReply)
 		const nexa::application::RevisionMove Moved = nexa::application::redoRevision(Revisions, World);
 		if (Moved.moved())
 		{
-			AdoptCurrentRevision(); History.markRedone();
+			AdoptCurrentRevision(); History.markRedone(); SaidKind = ESaidKind::PutBack;
 			OutReply = UTF8_TO_TCHAR(nexa::application::putBackWords(Moved.sentence).c_str());
 			NEXA_UE_LOG(Display, TEXT("NexaPutBack: \"%s\" put back - %d transactions redone as one"), UTF8_TO_TCHAR(Moved.sentence.c_str()), (int32)Moved.transactions);
 			NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision %d of %d, after putting back"), (unsigned long long)ContentHash(), EntityCount(), (int32)Revisions.cursor() + 1, (int32)Revisions.size());
@@ -1407,7 +1452,7 @@ bool UNexaProjectionSubsystem::RedoInstruction(FString& OutReply)
 		}
 	}
 	if (!Kernel || !Kernel->redo()) { OutReply = TEXT("There is nothing to put back."); return false; }
-	History.markRedone();
+	History.markRedone(); SaidKind = ESaidKind::PutBack;
 	OutReply = TEXT("Put back.");
 	return true;
 }
@@ -1661,6 +1706,7 @@ bool UNexaProjectionSubsystem::BeginUnderstanding(const FString& Words, FString&
 	// How long a new answer takes is said as it was measured on this machine, the range the Steps tab gives
 	// (NexaStudioPanel.cpp, WorkingLine): "a few minutes" was said before the owner's new request of 2026-10-23 14:19
 	// took 11 minutes.
+	SaidKind = ESaidKind::Started;
 	OutReply = C.ModelRunning()
 		? TEXT("I have no ready-made way to build that, so I am working out what it is made of. The outline comes first; the rest fills in behind it.")
 		: TEXT("I have no ready-made way to build that, so I am asking the local model what it is made of. An answer it gave before is kept on this machine and comes back at once; a new one has taken 5 to 13 minutes here for a home. The outline comes first.");
@@ -1815,6 +1861,7 @@ bool UNexaProjectionSubsystem::RefineByDiff(const TSharedPtr<nexa::application::
 	auto Base = Revisions.current();
 	Base.sentence.clear(); Base.transactions.clear(); Base.log_top = Kernel->newestTransaction();
 	Revisions.forget(); Revisions.start(Base);
+	HashAtRevision.clear(); HashAtRevision[0] = ContentHash();
 	RestAtTheEndOfTheBuild();
 	const nexa::creation::PlanDiff& D = Change.regeneration.diff;
 	const double Ms = (FPlatformTime::Seconds() - T0) * 1000.0;
@@ -1847,6 +1894,7 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	FCreation::FSink World; World.Kernel = Kernel;
 	const nexa::revision::Planner Plan = [this](nexa::knowledge::ValidatedPhysicalGraph& G, int Revision) { return Compose().PlanWorldCompleting(G, G.graph.source_prompt, Revision); };
 	const nexa::revision::ChangeOutcome Change = nexa::revision::changeByDiff(std::string(TCHAR_TO_UTF8(*Sentence)), *Understanding, ++BuildRevision, Plan, Revisions, World, LastEdits, CancelToken);
+	LastChange = Change; bHasChange = true;   // for the contract: the difference, its words, what fits, what was undone
 	LastSelection = Change.outcome.construction;
 	if (Change.result == nexa::revision::ChangeOutcome::Result::Refused)
 	{
@@ -1893,6 +1941,7 @@ bool UNexaProjectionSubsystem::ChangeByDiff(const FString& Sentence)
 	RestAtTheEndOfTheBuild();   // N9: the changed home stands whole; its build can be played again
 	// the world's content hash after every change, so a run's own log shows what "take that back" must give back (audit 2026-10-14)
 	NEXA_UE_LOG(Display, TEXT("NexaWorld: hash %llu, %d pieces, revision %d of %d, after \"%s\""), (unsigned long long)ContentHash(), EntityCount(), (int32)Revisions.cursor() + 1, (int32)Revisions.size(), *Sentence);
+	HashAtRevision[Revisions.cursor()] = ContentHash();   // what "take that back" must give back, checked by the contract
 	++Shown;
 	return true;
 }
@@ -1904,6 +1953,7 @@ bool UNexaProjectionSubsystem::AnswerWhatWouldChange(const FString& Asked, FStri
 	// offered as the one-click suggestion, so the person can make it.
 	const nexa::revision::Planner Plan = [this](nexa::knowledge::ValidatedPhysicalGraph& G, int Revision) { return Compose().PlanWorldCompleting(G, G.graph.source_prompt, Revision); };
 	const nexa::revision::WhatWouldChange W = nexa::revision::whatWouldChange(std::string(TCHAR_TO_UTF8(*Asked)), *Understanding, LastPlanApplied, LastBuiltSizes, BuildRevision + 1, Plan, CancelToken);
+	SaidKind = ESaidKind::Answered;
 	OutReply = UTF8_TO_TCHAR(W.reply.c_str());
 	if (W.wouldApply()) LastSuggestion = Asked;   // the panel offers it as a button: one click makes the change
 	NEXA_UE_LOG(Display, TEXT("NexaWhatIf: \"%s\" -> %s"), *Asked, *OutReply);
@@ -1962,6 +2012,7 @@ bool UNexaProjectionSubsystem::StartClosedReading(const FString& Words, FString&
 	// against 29 s through the CLI; the rate is restored the moment the reading lands.
 	if (GEngine) { FrameRateBefore = GEngine->GetMaxFPS(); GEngine->SetMaxFPS(32.f); }
 	NEXA_UE_LOG(Display, TEXT("NexaClosedReading: asking the local model what \"%s\" means, in a closed form"), *Words);
+	SaidKind = ESaidKind::Pending;
 	OutReply = TEXT("NEXA does not know those words, so it is asking the local model what you meant. The answer comes here in a moment; nothing has changed.");
 	return true;
 }
@@ -2223,7 +2274,8 @@ void UNexaProjectionSubsystem::LogRuntimeDiagnostics(float DeltaTime)
 }
 
 // The acknowledgement a person asked for: the thing is built, what it is made of, what was assumed, how long it took.
-FString UNexaProjectionSubsystem::BuildAcknowledgement() const
+// Since 2026-10-28 these are the contract's DETAIL (the whole account, given on "explain"); the reply is the contract.
+FString UNexaProjectionSubsystem::BuildAcknowledgementWords() const
 {
 	if (!Understanding.IsValid() || !Understanding->ok) return FString();
 	// nothing was built: the reply asks NEXA's question in plain words (owner ruling 2026-10-02); the card lists them all.
@@ -2267,6 +2319,89 @@ FString UNexaProjectionSubsystem::BuildAcknowledgement() const
 	else Line += TEXT(" ");
 	Line += TEXT("Click any part, or tell me what to change.");
 	return Line;
+}
+
+// The first build's contract (2026-10-28): Requested from the request itself, Assumed with levels, Verified on the
+// built world and the checks the admission ran, Now from the parts and the pieces. The older account is its detail.
+FString UNexaProjectionSubsystem::BuildAcknowledgement()
+{
+	const FString Old = BuildAcknowledgementWords();
+	if (Old.IsEmpty() || !Understanding.IsValid() || !Understanding->ok) return Old;
+	using R = nexa::revision::OutcomeContract::Result;
+	nexa::revision::OutcomeInputs In;
+	In.said = Understanding->validated.graph.source_prompt; In.old_reply = TCHAR_TO_UTF8(*Old);
+	const bool bBuilt = LastRefusal.IsEmpty() && Understanding->construction_gate.passed && LastBuildEntities > 0;
+	In.result = bBuilt ? R::Built : R::NotBuilt;
+	In.graph = &Understanding->validated.graph; In.gate = &Understanding->construction_gate; In.assessment = &Understanding->validated.assessment;
+	In.plan = Creation.IsValid() ? &Creation->Plan : &LastPlanApplied; In.plan_before = In.plan;
+	for (const FString& L : LastBuildLimitations) In.limitations.push_back(TCHAR_TO_UTF8(*L));
+	for (const FString& N : LastBuildNotes) In.notes.push_back(TCHAR_TO_UTF8(*N));
+	for (const FOpenQuestion& Q : Questions) In.open_questions.push_back(TCHAR_TO_UTF8(*Q.Ask));
+	In.world = Kernel ? &Kernel->view() : nullptr; In.built = Creation.IsValid() ? &Creation->State : &LastState;
+	In.after = FingerprintsNow(); In.built_sizes = LastBuiltSizes; In.seconds = LastBuildSeconds; In.from_kept_answers = bLastBuildFromKeptAnswers; In.drawing = Creation.IsValid();
+	LastContract = nexa::revision::composeOutcome(In); bHasOutcome = true;
+	return UTF8_TO_TCHAR(LastContract.reply().c_str());
+}
+
+// The contract of a sentence, from what SayRead's path left behind and what the world shows now; the reply is its four blocks.
+void UNexaProjectionSubsystem::ComposeOutcome(const FString& Said, const FString& ReadNote, const FString& Old, bool bOk, const nexa::planning::CreationPlan& PlanBefore, const TArray<FString>& AddedBefore,
+                                              const nexa::revision::Fingerprints& Before, const std::vector<nexa::revision::StatedFact>& StatedBefore, double Seconds, FString& OutReply)
+{
+	using R = nexa::revision::OutcomeContract::Result;
+	nexa::revision::OutcomeInputs In;
+	In.said = TCHAR_TO_UTF8(*Said);
+	FString Note = ReadNote; if (!LastCopiesNote.IsEmpty()) { if (!Note.IsEmpty()) Note += TEXT(" "); Note += LastCopiesNote.TrimStartAndEnd(); }
+	In.read_note = TCHAR_TO_UTF8(*Note); In.old_reply = TCHAR_TO_UTF8(*Old);
+	switch (SaidKind)
+	{
+		case ESaidKind::Started: In.result = R::Started; break;
+		case ESaidKind::Built: In.result = R::Built; break;
+		case ESaidKind::NotBuilt: In.result = R::NotBuilt; break;
+		case ESaidKind::Changed: In.result = R::Changed; break;
+		case ESaidKind::Rebuilt: In.result = R::Rebuilt; break;
+		case ESaidKind::Refused: In.result = R::Refused; break;
+		case ESaidKind::NotApplied: In.result = R::NotApplied; break;
+		case ESaidKind::Answered: In.result = R::Answered; break;
+		case ESaidKind::Pending: In.result = R::Pending; break;
+		case ESaidKind::View: In.result = R::View; break;
+		case ESaidKind::TakenBack: In.result = R::TakenBack; break;
+		case ESaidKind::PutBack: In.result = R::PutBack; break;
+		default: In.result = bOk ? R::Nothing : R::Refused; break;
+	}
+	if (Understanding.IsValid() && Understanding->ok) { In.graph = &Understanding->validated.graph; In.gate = &Understanding->construction_gate; In.assessment = &Understanding->validated.assessment; }
+	In.plan_before = &PlanBefore; In.plan = Creation.IsValid() ? &Creation->Plan : &LastPlanApplied;
+	if (bHasAmendment) In.amendment = &LastAmendment;
+	if (bHasChange) In.change = &LastChange;
+	if ((SaidKind == ESaidKind::Changed || SaidKind == ESaidKind::Rebuilt) && PendingAssumed.open()) In.chose = &PendingAssumed;
+	if (PendingQuestion.open()) In.asked = &PendingQuestion;
+	for (const FString& L : LastBuildLimitations) In.limitations.push_back(TCHAR_TO_UTF8(*L));
+	for (const FString& N : LastBuildNotes) In.notes.push_back(TCHAR_TO_UTF8(*N));
+	for (const FString& A : LastBuildAdded) if (!AddedBefore.Contains(A)) In.added_parts.push_back(TCHAR_TO_UTF8(*A));
+	for (const FOpenQuestion& Q : Questions) In.open_questions.push_back(TCHAR_TO_UTF8(*Q.Ask));
+	In.world = Kernel ? &Kernel->view() : nullptr; In.built = Creation.IsValid() ? &Creation->State : &LastState;
+	In.before = Before; In.after = FingerprintsNow(); In.stated_before = StatedBefore; In.built_sizes = LastBuiltSizes;
+	In.seconds = Seconds; In.drawing = Creation.IsValid();
+	if ((In.result == R::TakenBack || In.result == R::PutBack) && !Revisions.empty()) { const auto It = HashAtRevision.find(Revisions.cursor()); if (It != HashAtRevision.end()) In.hash_expected = It->second; }
+	LastContract = nexa::revision::composeOutcome(In); bHasOutcome = true;
+	OutReply = UTF8_TO_TCHAR(LastContract.reply().c_str());
+	LedgerRef().append(LastContract);
+}
+
+nexa::revision::Fingerprints UNexaProjectionSubsystem::FingerprintsNow() const
+{
+	if (!Kernel) return nexa::revision::Fingerprints{};
+	return nexa::revision::fingerprintsOf(Kernel->view(), Creation.IsValid() ? Creation->State : LastState);
+}
+
+// one ledger per session, under logs/outcomes beside the other logs (log_paths.hpp); a test run is labelled as one
+nexa::revision::OutcomeLedger& UNexaProjectionSubsystem::LedgerRef()
+{
+	if (!Ledger)
+	{
+		Ledger = MakeUnique<nexa::revision::OutcomeLedger>(GIsAutomationTesting ? "studio-test" : "studio", std::filesystem::path(), std::filesystem::path(TCHAR_TO_UTF8(*FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()))));
+		NEXA_UE_LOG(Display, TEXT("NexaOutcome: the ledger of this session is %s"), UTF8_TO_TCHAR(Ledger->file().string().c_str()));
+	}
+	return *Ledger;
 }
 
 FString UNexaProjectionSubsystem::PlainDuration(double Seconds)

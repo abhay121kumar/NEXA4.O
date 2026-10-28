@@ -191,6 +191,24 @@ or, if no independent examples exist yet, the mechanism is finished and says "in
 - [x] Second pass (your run of 28 Oct): Explode gone, Inside in its place; the roof and the floors lifted away where they hide the rooms, the near walls one layer of glass, the far walls solid; floors by what each room is for; the lights on inside (built 2026-10-28; record section 8)
 - [ ] [you] Your run and ruling; whether the standards named may be fetched to check the table
 
+## Before N11 — the outcome contract (added by the owner, 2026-10-28)
+
+**Done when:** every reply says, in this order and point-wise, what was requested, what NEXA assumed (with its level:
+safe default, visible, ask first), what is verified on the built world (by kind: intent, geometric, constraint,
+regulatory, construction - and what needs a professional), and what stands now; the detail only on "explain"; every
+sentence recorded (attempted, changed, failed, restored) with the six first-minute measures read from the records; a
+stranger's whole journey proven with only the screen's words. Plan: `NEXA-OUTCOME-CONTRACT-CHECKPOINT-PLAN-2026-10-28.md`.
+
+- [x] The contract and its composer, one for the Studio and the CLI (`backend/libs/revision/include/nexa/revision/outcome_contract.hpp`); verified on the world piece by piece, the named part measured on its pieces (built 2026-10-28; `unit_outcome_contract` 31 of 31, 3 detection controls red on the old behaviour)
+- [x] The three levels of assumption, by what kind of value it is (built 2026-10-28)
+- [x] The Studio: every reply and the first build are the contract; "explain" / "I did not understand" give the whole account; the ledger under `logs/outcomes` (built 2026-10-28)
+- [x] The CLI: `nexa converse` prints the contract per turn and records it (built 2026-10-28)
+- [x] The six measures: the ledger's own, and `qa/tools/measure-outcomes.py` over every session on the machine; no target typed in (built 2026-10-28)
+- [x] The journey test P10_37: say, see, correct, understand, trust, keep - with only the screen's words (built 2026-10-28)
+- [x] The chain on the final source: PASSED 2026-10-28 17:14 (native 77 of 77, 297 files 0 violations, automation 50 of 50); the CLI replay and the pictures in the record
+- [ ] Not built, for your ruling: "put the kitchen on the left" - the room layout has no side yet (record, open items)
+- [ ] [you] Your run and ruling
+
 ---
 
 ## N11 — the packaged home — Cycle 3

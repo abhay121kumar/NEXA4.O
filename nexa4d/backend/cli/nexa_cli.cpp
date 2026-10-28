@@ -11,6 +11,7 @@
 //
 // Exit codes: 0 done, 2 the request was refused (the reason is printed in plain words), 1 something went wrong.
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstring>
 #include <ctime>
@@ -18,6 +19,7 @@
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <map>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -32,6 +34,7 @@
 #include "nexa/application/assumptions_account.hpp"
 #include "nexa/application/closed_reading.hpp"
 #include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/outcome_contract.hpp"
 #include "nexa/revision/what_would_change.hpp"
 #include "nexa/application/construction_admission.hpp"
 #include "nexa/application/understanding_amendment.hpp"
@@ -708,30 +711,69 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     nexa::learning::Examples::appendLine(learningRecord, nexa::application::AskDecider::exampleOf(seen.reading, outcome, "nexa converse " + nexa::foundation::runStamp(), seen.sentence + " -> " + followed));
   };
   Json record = Json::array();
-  auto line = [&](std::size_t turn, const std::string& said, bool applied, const std::string& reply, const nexa::creation::PlanDiff* d) {
-    const std::uint64_t hash = sink.world.contentHash();
-    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", readNote + reply}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}};
-    if (d) r["diff"] = Json{{"changed", d->changed.size()}, {"added", d->added.size()}, {"removed", d->removed.size()}, {"unchanged", d->unchanged.size()}};
-    record.push_back(r);
-    say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + readNote + reply);
+  // The outcome contract (2026-10-28): every turn's reply is Requested / Assumed / Verified / Now, composed from what the
+  // turn's path produced and what the world shows - the one function the Studio calls too (nexa/revision/
+  // outcome_contract.hpp). What stands is fingerprinted before each turn; the record keeps the whole contract; one line
+  // per turn goes to the ledger under logs/outcomes, with the six measures beside it.
+  nexa::revision::OutcomeLedger ledger("cli", std::filesystem::path(), g_exe_dir);
+  nexa::revision::OutcomeContract last;
+  using Kind = nexa::revision::OutcomeContract::Result;
+  nexa::planning::CreationPlan planBefore; nexa::revision::Fingerprints fpBefore; std::vector<nexa::revision::StatedFact> statedBefore;
+  std::chrono::steady_clock::time_point turnStart = std::chrono::steady_clock::now();
+  std::map<std::size_t, std::uint64_t> hashAtRevision; hashAtRevision[0] = sink.world.contentHash();
+  auto turnBegin = [&]() {
+    const auto& now = revisions.current();
+    planBefore = now.plan; fpBefore = nexa::revision::fingerprintsOf(sink.world, now.built); statedBefore = nexa::revision::statedFactsOf(now.understanding.validated.graph);
+    turnStart = std::chrono::steady_clock::now();
   };
-  line(0, "(built)", true, "Built " + std::to_string(sink.world.entities().size()) + " pieces.", nullptr);
-  {   // what NEXA assumed and why, after the first build (owner's process of 2026-10-22); kept beside the reply
+  auto finish = [&](std::size_t turn, const std::string& said, Kind kind, const std::string& oldReply, const nexa::application::Amendment* a, const nexa::revision::ChangeOutcome* change,
+                    const nexa::application::PendingAsk* chose, const nexa::application::PendingAsk* asked, std::uint64_t hashExpected) {
+    const auto& now = revisions.current();
+    nexa::revision::OutcomeInputs in;
+    std::string note = readNote; while (!note.empty() && note.back() == ' ') note.pop_back();
+    in.said = said; in.read_note = note; in.old_reply = oldReply; in.result = kind;
+    in.graph = &now.understanding.validated.graph; in.gate = &now.understanding.construction_gate; in.assessment = &now.understanding.validated.assessment;
+    in.plan_before = &planBefore; in.plan = &now.plan; in.amendment = a; in.change = change; in.chose = chose; in.asked = asked;
+    in.limitations = now.plan.limitations; if (change) in.notes = change->admission.notes;
+    in.world = &sink.world; in.built = &now.built; in.before = fpBefore; in.after = nexa::revision::fingerprintsOf(sink.world, now.built);
+    in.stated_before = statedBefore; in.built_sizes = nexa::application::builtSizesOf(now.plan); in.hash_expected = hashExpected;
+    in.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - turnStart).count();
+    last = nexa::revision::composeOutcome(in);
+    ledger.append(last);
+    const bool applied = last.applied();
+    const std::uint64_t hash = sink.world.contentHash();
+    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", last.reply()}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}, {"outcome", last.toJson()}};
+    if (change && change->applied()) { const auto& d = change->regeneration.diff; r["diff"] = Json{{"changed", d.changed.size()}, {"added", d.added.size()}, {"removed", d.removed.size()}, {"unchanged", d.unchanged.size()}}; }
+    record.push_back(r);
+    say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + last.reply());
+  };
+  {   // the first build's contract: what was asked, what NEXA assumed with its level, what stands verified, what stands;
+      // the older account (owner's process of 2026-10-22) is its detail and is kept beside the record
+    turnBegin();
+    const std::string account = nexa::application::assumptionsAccount(u.validated.graph, first.plan.assumed, nexa::application::builtSizesOf(first.plan));
+    finish(0, "(built)", Kind::Built, "Built " + std::to_string(sink.world.entities().size()) + " pieces." + (account.empty() ? std::string() : "\n" + account), nullptr, nullptr, nullptr, nullptr, 0);
     const auto points = nexa::application::assumptionsOf(u.validated.graph, first.plan.assumed, nexa::application::builtSizesOf(first.plan));
     Json assumed = Json::array(); for (const auto& p : points) assumed.push_back(p.line());
     record.back()["assumed"] = assumed;
-    if (const std::string account = nexa::application::assumptionsAccount(u.validated.graph, first.plan.assumed, nexa::application::builtSizesOf(first.plan)); !account.empty()) say_line(account);
   }
   for (std::size_t i = 0; i < sentences.size(); ++i) {
     // NEXA's own name at the start is how the person speaks to it (2026-10-23 14:19; the one function the Studio calls too)
     std::string s = nexa::application::withoutAddress(sentences[i]);
     readNote.clear();
+    turnBegin();
+    // "explain", "I did not understand": the whole account of the last reply; nothing changes
+    if (nexa::revision::asksForDetail(s)) {
+      const std::string whole = last.explain();
+      record.push_back(Json{{"turn", i + 1}, {"say", s}, {"applied", false}, {"reply", whole}, {"hash", std::to_string(sink.world.contentHash())}, {"pieces", sink.world.entities().size()}});
+      say_line("TURN " + std::to_string(i + 1) + " not applied | hash " + std::to_string(sink.world.contentHash()) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + whole);
+      continue;
+    }
     // what NEXA assumed in the last change instead of asking (owner's process of 2026-10-22), changed by these words: the
     // change is taken back and made again with them; "yes" keeps it; anything else is a sentence of its own
     if (assumedLast.open()) {
       const nexa::application::PendingAsk was = assumedLast;
       assumedLast = {};
-      if (nexa::application::asking::isAssent(nexa::application::asking::wordsOf(nexa::application::asking::foldWords(s)))) { line(i + 1, s, false, "Kept as NEXA made it.", nullptr); continue; }
+      if (nexa::application::asking::isAssent(nexa::application::asking::wordsOf(nexa::application::asking::foldWords(s)))) { finish(i + 1, s, Kind::Answered, "Kept as NEXA made it.", nullptr, nullptr, nullptr, nullptr, 0); continue; }
       std::string found;
       const std::string again = nexa::application::answerAsk(was, s, &found);
       if (!again.empty()) {
@@ -762,7 +804,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       const nexa::application::SentenceToRead r = nexa::application::sentenceToRead(now.understanding.validated.graph, s, taught, &built);
       if (r.teaching.is_teaching) {
         if (r.teaching.learned && !nexa::application::AskDecider::recordingOff()) taught.save(taughtFile);
-        line(i + 1, s, false, r.teaching.reply, nullptr);
+        finish(i + 1, s, Kind::Nothing, r.teaching.reply, nullptr, nullptr, nullptr, nullptr, 0);
         record.back()["taught"] = Json{{"phrase", r.teaching.phrase}, {"meaning", r.teaching.meaning}, {"learned", r.teaching.learned}};
         continue;
       }
@@ -772,7 +814,8 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     if (const std::string asked = nexa::intent::hypotheticalChange(s); !asked.empty()) {
       const auto& now = revisions.current();
       const nexa::revision::WhatWouldChange w = nexa::revision::whatWouldChange(asked, now.understanding, now.plan, nexa::application::builtSizesOf(now.plan), revision + 1, plannerFor(now.understanding));
-      line(i + 1, s, false, w.reply, w.wouldApply() ? &w.diff : nullptr);
+      finish(i + 1, s, Kind::Answered, w.reply, nullptr, nullptr, nullptr, nullptr, 0);
+      if (w.wouldApply()) record.back()["diff"] = Json{{"changed", w.diff.changed.size()}, {"added", w.diff.added.size()}, {"removed", w.diff.removed.size()}, {"unchanged", w.diff.unchanged.size()}};
       continue;
     }
     const nexa::intent::ModificationIntent intent = nexa::intent::ModificationInterpreter::read(s);
@@ -780,27 +823,32 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       // the same function as the Studio's Take back / Put back: the world moves through its own log, all or none
       const bool back = intent.verb == "undo";
       const nexa::application::RevisionMove moved = back ? nexa::application::undoRevision(revisions, sink) : nexa::application::redoRevision(revisions, sink);
-      if (moved.moved()) { u = revisions.current().understanding; if (back) for (auto& seen : adds) if (seen.sentence == moved.sentence) recordAdd(seen, nexa::application::Decision::Ask, "taken back"); line(i + 1, s, true, back ? nexa::application::takenBackWords(moved.sentence) : nexa::application::putBackWords(moved.sentence), nullptr); continue; }
-      if (moved.result != nexa::application::RevisionMove::Result::NothingToMove) { line(i + 1, s, false, "NEXA could not take that back: something newer was changed after it.", nullptr); continue; }
-      line(i + 1, s, false, back ? "There is nothing to take back." : "There is nothing to put back.", nullptr);
+      if (moved.moved()) {
+        u = revisions.current().understanding; if (back) for (auto& seen : adds) if (seen.sentence == moved.sentence) recordAdd(seen, nexa::application::Decision::Ask, "taken back");
+        const auto expected = hashAtRevision.find(revisions.cursor());
+        finish(i + 1, s, back ? Kind::TakenBack : Kind::PutBack, back ? nexa::application::takenBackWords(moved.sentence) : nexa::application::putBackWords(moved.sentence), nullptr, nullptr, nullptr, nullptr, expected == hashAtRevision.end() ? 0 : expected->second);
+        continue;
+      }
+      if (moved.result != nexa::application::RevisionMove::Result::NothingToMove) { finish(i + 1, s, Kind::Refused, "NEXA could not take that back: something newer was changed after it.", nullptr, nullptr, nullptr, nullptr, 0); continue; }
+      finish(i + 1, s, Kind::Refused, back ? "There is nothing to take back." : "There is nothing to put back.", nullptr, nullptr, nullptr, nullptr, 0);
       continue;
     }
     const auto& now = revisions.current();
     const nexa::application::BuiltSizes built = nexa::application::builtSizesOf(now.plan);
     UnderstandingResult trial = now.understanding;
     const auto a = nexa::application::amendUnderstanding(trial.validated.graph, s, &built);
-    if (!a.answer.empty()) { line(i + 1, s, false, a.answer, nullptr); continue; }
+    if (!a.answer.empty()) { finish(i + 1, s, Kind::Answered, a.answer, &a, nullptr, nullptr, nullptr, 0); continue; }
     // the rules did not read it at all: the local model is asked what it means, in a closed form, and its reading is
     // checked by the rules and offered - never applied (step 5)
     if (!a.understood) {
       // a sentence that asks for nothing and names nothing of the home holds nothing the model could find: said plainly,
       // and the model is not started for it (owner's run of 2026-10-21; the same function as the Studio)
       if (!nexa::application::worthAskingTheModel(now.understanding.validated.graph, s)) {
-        line(i + 1, s, false, nexa::application::nothingToAskAbout(now.understanding.validated.graph, s), nullptr);
+        finish(i + 1, s, Kind::Refused, nexa::application::nothingToAskAbout(now.understanding.validated.graph, s), &a, nullptr, nullptr, nullptr, 0);
         continue;
       }
       if (!std::filesystem::exists(modelConfig.server_exe) || !std::filesystem::exists(modelConfig.model_gguf)) {
-        line(i + 1, s, false, (a.problem.empty() ? std::string("I did not understand that.") : a.problem) + " No local model is set up here to ask what it means.", nullptr);
+        finish(i + 1, s, Kind::Refused, (a.problem.empty() ? std::string("I did not understand that.") : a.problem) + " No local model is set up here to ask what it means.", &a, nullptr, nullptr, nullptr, 0);
         continue;
       }
       if (!modelClient) {
@@ -814,12 +862,12 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       }
       const nexa::application::ClosedReading reading = nexa::application::askClosed(*modelClient, now.understanding.validated.graph, s);
       const nexa::application::ReadingOffer offer = nexa::application::offerReading(s, reading, now.understanding.validated.graph, &built, "say it");
-      line(i + 1, s, false, offer.reply, nullptr);
+      finish(i + 1, s, Kind::Answered, offer.reply, &a, nullptr, nullptr, nullptr, 0);
       record.back()["model"] = Json{{"seconds", reading.seconds}, {"tokens", reading.tokens}, {"answer", reading.raw}, {"reading", reading.sentence}, {"offered", offer.offered}};
       continue;
     }
     if (!a.applied) {
-      line(i + 1, s, false, a.problem.empty() ? "I could not change that." : a.problem, nullptr);
+      finish(i + 1, s, Kind::Refused, a.problem.empty() ? "I could not change that." : a.problem, &a, nullptr, nullptr, a.ask.open() ? &a.ask : nullptr, 0);
       if (!a.suggestion.empty()) record.back()["offered"] = a.suggestion;
       if (a.ask.open()) { pending = a.ask; record.back()["asked"] = Json{{"needs", a.ask.what()}, {"example", a.ask.example}}; if (a.has_reading) adds.push_back({s, a.reading, a.decision.decision, false}); }
       if (a.has_reading) record.back()["decided"] = Json{{"decision", nexa::application::name(a.decision.decision)}, {"ask_score", a.decision.ask_score}, {"from_model", a.decision.from_model}};
@@ -836,20 +884,21 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       // nothing was built, so the add says nothing about asking or acting: no example is kept of it (2026-10-21)
       for (auto it = adds.rbegin(); it != adds.rend(); ++it) if (it->sentence == s && !it->settled) { it->settled = true; break; }   // this turn's own add only
       // a part taken away that the home cannot stand without: said as that, never "Took away ... Nothing was changed"
-      if (a.measure == "removed" || a.measure == "taken") { line(i + 1, s, false, "NEXA cannot take that away: " + change.message + " Nothing has changed.", nullptr); continue; }
+      if (a.measure == "removed" || a.measure == "taken") { finish(i + 1, s, Kind::Refused, "NEXA cannot take that away: " + change.message + " Nothing has changed.", &a, &change, nullptr, nullptr, 0); continue; }
       // a plan refused (it does not fit, it cannot stand): why, in plain words, and how many of what was added would fit,
       // offered - never "Added 50 windows ... No plan: construction refused: openings_non_overlapping ..." (2026-10-21)
       if (change.planRefused()) {
-        line(i + 1, s, false, change.refusal, nullptr);
+        finish(i + 1, s, Kind::Refused, change.refusal, &a, &change, nullptr, nullptr, 0);
         if (!change.fits.sentence.empty()) record.back()["offered"] = change.fits.sentence;
         if (change.fits.found()) record.back()["fits"] = Json{{"asked", change.fits.asked}, {"fits", change.fits.fits}};
         continue;
       }
-      line(i + 1, s, false, reply + change.message + " Nothing was changed.", nullptr); continue;
+      finish(i + 1, s, Kind::Refused, reply + change.message + " Nothing was changed.", &a, &change, nullptr, nullptr, 0); continue;
     }
-    if (!change.applied()) { line(i + 1, s, false, "NEXA could not apply that: " + change.message + (change.rolled_back ? " What it had started was undone; the home is as it was." : ""), nullptr); continue; }
+    if (!change.applied()) { finish(i + 1, s, Kind::NotApplied, "NEXA could not apply that: " + change.message + (change.rolled_back ? " What it had started was undone; the home is as it was." : ""), &a, &change, nullptr, nullptr, 0); continue; }
     u = trial;
-    line(i + 1, s, true, reply + change.words, &change.regeneration.diff);
+    hashAtRevision[revisions.cursor()] = sink.world.contentHash();   // what "take that back" must give back, checked by the contract
+    finish(i + 1, s, Kind::Changed, reply + change.words, &a, &change, a.assumed.open() ? &a.assumed : nullptr, nullptr, 0);
     if (a.assumed.open()) { assumedLast = a.assumed; record.back()["assumed_place"] = Json{{"chose", a.assumed.what()}}; }
   }
   if (modelRuntime) modelRuntime->stop();

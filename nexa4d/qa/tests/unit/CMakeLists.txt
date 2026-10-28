@@ -301,6 +301,12 @@ add_test(NAME unit_space_layout COMMAND space_layout_tests ${CMAKE_BINARY_DIR}/r
 add_executable(service_planner_tests service_planner_tests.cpp)
 target_link_libraries(service_planner_tests PRIVATE nexa_application nexa_creation nexa_knowledge)
 add_test(NAME unit_service_planner COMMAND service_planner_tests ${CMAKE_BINARY_DIR}/results/unit-service-planner.json)
+
+# the outcome contract (2026-10-28): every reply says Requested / Assumed / Verified / Now, verified on the built world;
+# the ledger and the six measures of the first minute
+add_executable(outcome_contract_tests outcome_contract_tests.cpp)
+target_link_libraries(outcome_contract_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_outcome_contract COMMAND outcome_contract_tests ${CMAKE_BINARY_DIR}/results/unit-outcome-contract.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_BINARY_DIR}/scratch/outcomes)
 target_link_libraries(application_tests PRIVATE nexa_application)
 # GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
 # the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.

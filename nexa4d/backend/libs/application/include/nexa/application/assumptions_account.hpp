@@ -40,6 +40,21 @@ struct AssumedPoint {
   }
 };
 
+// The three levels of an assumption (the owner's note of 2026-10-28, "a rigorous definition of the obvious"): a SAFE
+// DEFAULT is a convention or a checked rule with a sentence that changes it, reversible and low in cost; a VISIBLE
+// assumption is one the person must see every time - a part NEXA added, a place or a count it chose, a room it laid
+// out, a size the model estimated, or anything no sentence can change yet; ASK FIRST is where NEXA stops instead of
+// acting (the decider's question, the number that fits). Decided by what kind of value it is, never by a part's name.
+enum class AssumptionLevel { SafeDefault, Visible, AskFirst };
+inline const char* name(AssumptionLevel l) { return l == AssumptionLevel::SafeDefault ? "safe default" : l == AssumptionLevel::Visible ? "visible" : "ask first"; }
+inline AssumptionLevel levelOf(const AssumedPoint& p) {
+  if (p.what == "added") return AssumptionLevel::Visible;
+  if (p.basis == "the model's estimate") return AssumptionLevel::Visible;
+  if (p.change.empty()) return AssumptionLevel::Visible;   // nothing a sentence can change yet: the person must know
+  for (const char* w : {"place", "number", "rooms", "where", "which", "layout"}) if (p.what.find(w) != std::string::npos) return AssumptionLevel::Visible;
+  return AssumptionLevel::SafeDefault;   // a convention, a checked or sourced size, a worked-out value, with a sentence that changes it
+}
+
 namespace account_detail {
 inline std::string metres(double v) {
   char b[32]; std::snprintf(b, sizeof b, "%.2f", v); std::string s = b;

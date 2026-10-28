@@ -50,10 +50,12 @@ def main(log_path, out_path):
         f"refused={s.get('refused')}; hash {'unchanged' if after == before else 'CHANGED'}; {s.get('reply', '(no line)')}")
     before_turn1 = hashes.get(5)
     s, after1, _ = turn(6)
+    # since 2026-10-28 the reply is the outcome contract (Requested / Assumed / Verified / Now, joined with " | " in the
+    # log); the change's words "... Nothing else." stand inside its Verified block, and the reply ends with the Now line
     names = 'the Walls on the First Floor' in s.get('reply', '') and 'the Roof' in s.get('reply', '')
-    ends = s.get('reply', '').rstrip().endswith('Nothing else.')
+    ends = 'Nothing else' in s.get('reply', '')
     row("'Make the first floor 50 cm taller.'", s and not s['refused'] and after1 != before_turn1 and names and ends,
-        f"names the first floor's walls and the roof: {'yes' if names else 'NO'}; ends 'Nothing else.': {'yes' if ends else 'NO'}; {s.get('reply', '(no line)')}")
+        f"names the first floor's walls and the roof: {'yes' if names else 'NO'}; says 'Nothing else': {'yes' if ends else 'NO'}; {s.get('reply', '(no line)')}")
     s, h, _ = turn(7)
     row("'take that back'", s and not s['refused'] and h == before_turn1 and 'as it was' in s.get('reply', ''),
         f"hash {'equals' if h == before_turn1 else 'DIFFERS FROM'} the world before turn 1; {s.get('reply', '(no line)')}")

@@ -83,10 +83,12 @@ foreach ($answer in $answers) {
     if ($exp.said_contains) { $has = $turn.reply.Contains($exp.said_contains); $ok = $ok -and $has; $detail += " | says '$($exp.said_contains)': $(if ($has) { 'yes' } else { 'NO' })" }
     if ($exp.said) {
       # the frozen expectation, in its own words: "names the first-floor walls and the roof, and ends: Nothing else."
+      # Since 2026-10-28 the reply is the outcome contract (Requested / Assumed / Verified / Now) and the change's words,
+      # "... Nothing else.", stand inside its Verified block, checked piece by piece; the reply ends with the Now line.
       $names = $turn.reply.Contains('the Walls on the First Floor') -and $turn.reply.Contains('the Roof')
-      $ends = $turn.reply.TrimEnd().EndsWith('Nothing else.')
+      $ends = $turn.reply.Contains('Nothing else')
       $ok = $ok -and $names -and $ends
-      $detail += " | names the first floor's walls and the roof: $(if ($names) { 'yes' } else { 'NO' }); ends 'Nothing else.': $(if ($ends) { 'yes' } else { 'NO' })"
+      $detail += " | names the first floor's walls and the roof: $(if ($names) { 'yes' } else { 'NO' }); says 'Nothing else': $(if ($ends) { 'yes' } else { 'NO' })"
     }
     Row $run $what $ok $detail
   }
