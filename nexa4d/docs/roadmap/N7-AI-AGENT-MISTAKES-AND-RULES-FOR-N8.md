@@ -916,3 +916,34 @@ guessed the fixture folder's name instead of reading it from `qa/tests/unit/CMak
 settled" line uses. Every reply block is read on the owner's own screen, not only in the ledger, before the claim "it
 works": the pictures harness is run with the owner's sentences. A content fingerprint is a piece's own content, never
 its list of children. A path a script needs is read from where the build defines it, never guessed.
+
+**60. I handed the owner a test command to run (2026-10-29, after the outcome-contract commit).** Twice in a row -
+in the account of the three fixes and again in the status report - I told the owner to run the check chain
+(`devops/build/friday-chain.ps1`) on mains power before committing, and I wrote "ask the owner to rerun the chain"
+into my own memory note. The owner's role on this project is the client's: Abhay runs only the final NEXA
+application, as a person using the product would, and judges whether it works. Building, testing, measuring and
+proving are the agent's work, every time, whatever the machine's state. The owner's words: "never ever give the
+command to test by the owner or client ... you need to check by yourself".
+
+**Rule.** No message to the owner ever contains a command that builds, tests, measures, replays or checks anything:
+not the chain, not a single test, not a harness, not a CLI replay, not a script. The agent runs every check itself
+and reports the result. When a check cannot be completed here (the laptop on battery, the machine busy), the agent
+says what it ran, what came out and what it could not prove - it never hands the check over. The only things the
+owner is ever asked to do are: run the NEXA application as a user would, give a ruling, and run the two git lines
+for a commit (the owner's own, by an earlier rule). Before sending any message, search it for a fenced command block
+and for the words "run", "rerun" and ".ps1"; anything that is not the app or the commit is removed and done by the
+agent instead.
+
+**61. I told the owner three N8 items were open without reading their records (2026-10-29).** In the status report I
+copied the roadmap's line "Open beside it: I15, I16, I17" into plain words. I15 ("the stairs and upper windows do not
+yet move when the ground floor changes") was false: it was done on 3 Oct and is tested (`modification_tests.cpp` K2,
+the frozen modification script). And I wrote I16 as '"Take back" does not yet work after reopening the app', which
+the owner read as "take back does not work" - the owner's run then proved that it works, and the owner was right for
+everything said while the app is open. Two of the three points were wrong or unclear, and the owner did not
+understand the rest.
+
+**Rule.** Before telling the owner that anything is open, not built or not working, read its record and its tests
+(the record's "not done" section, the test that names it) and confirm it in the code; a roadmap line is a pointer,
+never the evidence. Say every open item as a short thing a user can try and what happens, in the product's words
+("close NEXA, open it again, say take back: nothing before the close comes back"), never as an id or a phrase that
+can be read two ways.

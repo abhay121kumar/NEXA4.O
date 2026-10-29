@@ -6,6 +6,8 @@ One line per item. Use it to check that what I finish is what the roadmap says, 
 
 Status as of 2026-10-19. N7 is closed; N8 is closed by the owner (approved 2026-10-18 after their runs of 14, 17 and 18 Oct); N9 is closed by the owner (approved 2026-10-19 after their run of 19 Oct); N10 is closed by the owner (approved 2026-10-19 after their runs of 12:49 and 15:35). The asking work (ask, do not guess) is built the same day (`ASK-NOT-GUESS-ENGINEERING-PLAN-2026-10-19.md`) and waits for the owner's run and ruling; its learned decision is a narrow prototype trained mostly on the rule's own answers, not the learning layer. Before N11 (owner, 2026-10-19): the learning checkpoint L1 (`PRE-N11-LEARNING-CHECKPOINT-PLAN-2026-10-19.md`); N11 packaging waits for it.
 
+Status as of 2026-10-29: the outcome contract and inside the home are approved by the owner for what was tested (29 Oct); L1 waits for the owner's choice; N11 waits for L1; the N8 leftovers I16 and I17 are next, oldest first (I15 was done on 3 Oct).
+
 ---
 
 ## The goal
@@ -139,6 +141,9 @@ Started 2026-10-03 (early). The engineering plan with its six steps and tests: `
   (10 of 10 at both sizes); the N8 record for your ruling (`docs/baseline/N8-CHANGE-THE-HOME-BY-TALKING-RECORD-2026-10-03.md`);
   the leftovers closed (refused sketches logged as information, "Only this" kept, the gable's lower corners closed)
 - [x] Your own run and your ruling on N8: approved 2026-10-18 ("i N8 approve"), after your runs of 14, 17 and 18 Oct and the fixes of 14 and 18 Oct (record, section 8). Open beside it: I15 (stairs and upper windows move with the ground floor), I16 (take back after reopening), I17 (support for an overhanging storey).
+  - I15 is done, and was done on 3 Oct: "Make the ground floor 50 cm taller" raises the first floor, its windows, the roof and the top of the stairs, and keeps the ground floor's door and windows; tested in `qa/tests/unit/modification_tests.cpp` (K2) and the frozen script `qa/tests/prompts/ACCEPTANCE-MODIFICATION-HOME-v1.json` (corrected 2026-10-29: the line above kept it as open)
+  - Take back inside one session: confirmed again in your run of 29 Oct 15:31 ("take back" after "make roof flat", "take bake" after "remove roof": the home exactly as it was both times)
+  - Still open: I16 (close NEXA, open it again, then "take back": what was said before closing cannot be taken back), I17 (a storey made bigger than the one below hangs out over nothing; said as not done, nothing built to hold it)
 
 ## N9 — the home through time — Cycle 2
 
@@ -189,7 +194,8 @@ or, if no independent examples exist yet, the mechanism is finished and says "in
 - [x] The schedule lays the mains with the foundation, the services after the roof, the fittings with the finish (built 2026-10-27)
 - [x] "Inside": the shell as glass, the services pulsing, the fans turning; by the button or by "show inside" / "real view" (built 2026-10-27)
 - [x] Second pass (your run of 28 Oct): Explode gone, Inside in its place; the roof and the floors lifted away where they hide the rooms, the near walls one layer of glass, the far walls solid; floors by what each room is for; the lights on inside (built 2026-10-28; record section 8)
-- [ ] [you] Your run and ruling; whether the standards named may be fetched to check the table
+- [x] Your run and ruling: approved 2026-10-29 for what was tested ("what we have tested and it is working i am approving that point"): the Inside view used throughout your run of 29 Oct 15:31, with the rooms, fittings and services showing through the glass
+- [ ] [you] Still open: whether the standards named may be fetched from the internet to check NEXA's size table
 
 ## Before N11 — the outcome contract (added by the owner, 2026-10-28)
 
@@ -199,15 +205,16 @@ regulatory, construction - and what needs a professional), and what stands now; 
 sentence recorded (attempted, changed, failed, restored) with the six first-minute measures read from the records; a
 stranger's whole journey proven with only the screen's words. Plan: `NEXA-OUTCOME-CONTRACT-CHECKPOINT-PLAN-2026-10-28.md`.
 
-- [x] The contract and its composer, one for the Studio and the CLI (`backend/libs/revision/include/nexa/revision/outcome_contract.hpp`); verified on the world piece by piece, the named part measured on its pieces (built 2026-10-28; `unit_outcome_contract` 31 of 31, 3 detection controls red on the old behaviour)
+- [x] The contract and its composer, one for the Studio and the CLI (`backend/libs/revision/include/nexa/revision/outcome_contract.hpp`); verified on the world piece by piece, the named part measured on its pieces (built 2026-10-28; `unit_outcome_contract` 34 of 34 after the fixes of your 18:36 run, 3 detection controls red on the old behaviour)
 - [x] The three levels of assumption, by what kind of value it is (built 2026-10-28)
 - [x] The Studio: every reply and the first build are the contract; "explain" / "I did not understand" give the whole account; the ledger under `logs/outcomes` (built 2026-10-28)
 - [x] The CLI: `nexa converse` prints the contract per turn and records it (built 2026-10-28)
 - [x] The six measures: the ledger's own, and `qa/tools/measure-outcomes.py` over every session on the machine; no target typed in (built 2026-10-28)
 - [x] The journey test P10_37: say, see, correct, understand, trust, keep - with only the screen's words (built 2026-10-28)
 - [x] The chain on the final source: PASSED 2026-10-28 17:14 (native 77 of 77, 297 files 0 violations, automation 50 of 50); the CLI replay and the pictures in the record
+- [x] Your run of 28 Oct 18:36 found three defects; fixed the same evening (record, section 8); the chain of 29 Oct 04:55 on the committed code PASSED (77 of 77, 0 violations, 50 of 50)
+- [x] Your run and ruling: approved 2026-10-29 ("what we have tested and it is working i am approving that point"), after your runs of 29 Oct 04:44 and 15:31 (every reply Requested / Assumed / Verified / Now; "make roof flat", "remove roof", "take back", "take bake" read as "take back")
 - [ ] Not built, for your ruling: "put the kitchen on the left" - the room layout has no side yet (record, open items)
-- [ ] [you] Your run and ruling
 
 ---
 

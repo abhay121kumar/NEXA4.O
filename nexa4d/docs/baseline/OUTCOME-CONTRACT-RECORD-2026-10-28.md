@@ -209,6 +209,11 @@ against `logs/build/tests-20261028-114703.log` of the chain of 17:14 that passed
 Not changed because of this: the two tests (their budgets are the owner's), the milestone path, the power plan (a
 system setting; the owner's). The chain has to be run again on mains power; the three fixes do not depend on it.
 
+Closed 2026-10-29 04:55, on the committed code (bdaa9eb), by the agent: `logs/build/friday-chain-20261029-045507.md`
+PASSED - native 77 of 77, 297 files 0 violations, automation 50 of 50. Still on battery at 1.7 GHz, but with the
+machine idle: P3_8's longest tick 82.7 ms (under 100), P10_32's home built at the sizes milestone 2.0 s into the
+understanding, as at 17:14. The two evening failures were the machine's load on battery, not the code.
+
 ### 8c. The owner's run replayed through the app, read on the screen
 
 `third_party/ai_agent_debugging/harness/pictures-outcome.ps1` took a `-Sentences` parameter (its default is the
