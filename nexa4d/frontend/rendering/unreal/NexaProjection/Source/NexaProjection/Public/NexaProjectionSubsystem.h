@@ -20,7 +20,9 @@
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/cancellation.hpp"
 #include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/cost_estimate.hpp"
 #include "nexa/revision/outcome_contract.hpp"
+#include "nexa/revision/proposal.hpp"
 #include "nexa/revision/what_would_change.hpp"
 #include <map>
 #include <vector>
@@ -119,6 +121,10 @@ public:
 	 * went to the log and the person was shown a generic line instead.
 	 */
 	const FString& RefusalText() const { return LastRefusal; }
+	/** What stands in the world when it was not built from the current understanding (2026-10-30, checkpoint 6 of the owner's
+	 *  review): a new request was refused, and the earlier thing is kept as it was. Its name; empty when the world is this
+	 *  understanding's, a sketch of it, or empty. */
+	FString EarlierThingStanding() const;
 	/**
 	 * A sentence NEXA offers after a refused one, when what was said came close to a part it has ("make the Roof flat"
 	 * for "make the roop flat"); already tried on a copy of the understanding. Empty when there is nothing to offer.
@@ -177,6 +183,33 @@ public:
 	const nexa::revision::OutcomeContract& LastOutcome() const { return LastContract; }
 	bool HasOutcome() const { return bHasOutcome; }
 	FString LastOutcomeDetail() const { return bHasOutcome ? FString(UTF8_TO_TCHAR(LastContract.explain().c_str())) : FString(UTF8_TO_TCHAR(nexa::revision::nothingToExplain())); }
+	// ---- Proposals (2026-10-30, the owner's budget-aware design): a sentence that would change the design that stands is
+	// planned, checked and priced as a PROPOSAL on that design's version and drawn over it as glass (green what it would add,
+	// red what it would take away or change); nothing is built until the person approves it ("approve", or "approve over
+	// budget" past their budget), "reject" drops it, and words said meanwhile change the proposal. The design that stands
+	// keeps its version until an approved proposal is built; an approval on a version that no longer stands builds nothing.
+	// A test or a scripted run about the change path itself approves every proposal as it is made (the old immediate
+	// change): SetApproveEveryProposal, or NEXA_APPROVE_EVERY_PROPOSAL=1 for a scripted run - never the person's app.
+	bool HasOpenProposal() const { return OpenProposal.IsValid() && OpenProposal->open(); }
+	const nexa::revision::Proposal* GetOpenProposal() const { return OpenProposal.Get(); }
+	uint64 DesignVersion() const { return Revisions.empty() ? 0 : Revisions.current().version; }
+	void SetApproveEveryProposal(bool bOn) { bApproveEveryProposal = bOn; }
+	bool ApprovesEveryProposal() const { return bApproveEveryProposal; }
+	int32 ProposalGhostCount() const { return ProposalGhosts.Num(); }
+	int32 ProposalMarkedCount() const { return ProposalMarked.Num(); }
+	int32 ProposalGreenCount() const { return LastProposalGreen; }   // new pieces of the last change drawn green: nothing of the house stood where they would
+	int32 SketchGhostCount() const { return SketchGhosts.Num(); }   // a sketch drawn while the model works (checkpoint C)
+	bool SketchIsAHouse() const { return bSketchIsAHouse; }          // the sketch is the house it would be, solid (2026-11-04), not the parts as glass
+	/** While the model works (2026-11-04, the owner's run of 2026-10-31: "why it is taking much time?" was refused in red):
+	 *  what it is doing, how long it has taken, and why it is taking longer than usual when that is known - the model's
+	 *  speed now against what it reaches on this machine, and the answers it had to be asked again. Empty reasons: "". */
+	FString ProgressAnswer() const;
+	FString WhyItTakesThisLong() const;
+	/** A proposal or a sketch was just drawn as glass (checkpoint C); read once. The game mode frames it when nothing stands
+	 *  yet, as it frames a build that finished: there is no built thing to frame. */
+	bool ProposalJustDrawn() { const bool bWas = bProposalJustDrawn; bProposalJustDrawn = false; return bWas; }
+	FBox OverlayBounds() const;   // what is drawn as glass, proposal and sketch
+	nexa::revision::CostEstimate EstimateOfStandingDesign();   // the design on screen, priced with the rates NEXA has
 	FString OutcomeLedgerFile() const { return Ledger ? FString(UTF8_TO_TCHAR(Ledger->file().string().c_str())) : FString(); }
 	static FString PlainDuration(double Seconds);               // "9 min 14 s", "45 s"
 	bool SaveUnderstanding(const FString& Path) const;
@@ -307,7 +340,57 @@ private:
 	// The outcome contract (2026-10-28). Say() fingerprints what stands, SayRead() reads and does the sentence as before
 	// and leaves what its path produced here (the kind of thing it did, the amendment, the change outcome), and
 	// ComposeOutcome() turns that and the world into the reply. One record per sentence goes to the ledger.
-	enum class ESaidKind : uint8 { Nothing, Started, Built, NotBuilt, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack };
+	enum class ESaidKind : uint8 { Nothing, Started, Built, NotBuilt, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack, Proposed, Dropped };
+	// proposals (2026-10-30): the open one, the next id, the pieces drawn for it, and what the last proposing produced
+	TSharedPtr<nexa::revision::Proposal> OpenProposal;
+	uint64 NextProposalId = 1;
+	bool bApproveEveryProposal = false;
+	TArray<TWeakObjectPtr<ANexaEntityActor>> ProposalGhosts;   // what it would add: actors of their own, with no entity
+	TArray<uint64> ProposalGhostTrialIds;                  // each ghost's entity in the proposal's trial world (0: none), for its build time
+	TArray<uint64> ProposalMarked;                         // standing pieces it would take away or change
+	// the draft's own history (2026-10-31, the owner's run of 09:15: "take back" on a draft was refused as "not built yet"):
+	// the proposal each edit replaced, so "take back" undoes the edit and "put back" redoes it; with no edit, "take back"
+	// withdraws the draft. Forgotten when the proposal is approved, rejected or replaced by a new design.
+	TArray<TSharedPtr<nexa::revision::Proposal>> DraftHistory, DraftRedo;
+	void ForgetDraftHistory() { DraftHistory.Reset(); DraftRedo.Reset(); }
+	// the draft's own clock (2026-10-31): a whole design proposed while nothing stands has a build schedule in its trial world,
+	// and the Timeline plays it over the ghosts; the world's clock is empty until approval
+	double DraftTime = 0.0; bool bDraftPlaying = false;
+	bool DraftTimelineActive() const;
+	double DraftDuration() const;
+	void ApplyDraftState();
+	// an appearance said of the draft or the design that stands (2026-10-31): "make the house look real" names the finishes
+	// NEXA drew it with and their sources; "paint the walls white" colours the draft's pieces; true when the words were that
+	bool AnswerAppearance(const FString& Words, FString& OutReply, bool& bHandled);
+	bool bProposalTurnedInsideOn = false;                  // the proposal turned the inside view on; it goes off with the proposal
+	nexa::revision::Proposal LastProposalSeen; bool bHasProposalSeen = false;   // for the contract: the proposal this sentence made, changed, approved or dropped
+	nexa::revision::EstimateContext EstimateContextNow();
+	bool ProposeFromAmended(const FString& Sentence, const nexa::application::Amendment& Reading, const nexa::knowledge::PhysicalGraph& Amended, FString& OutReply);
+	bool AnswerProposal(nexa::revision::ProposalWord Word, FString& OutReply);
+	// where it is built (2026-10-30, checkpoint E): words that name a listed place and ask for no change. An open whole design
+	// is planned and priced again for the place; the design that stands takes it into every version when the place's rules
+	// size nothing differently, and is priced again (bPricedAnswer: this answer's reply carries the price)
+	bool AnswerPlace(const FString& Sentence, const nexa::application::place::PlaceRead& Where, FString& OutReply);
+	bool bPricedAnswer = false;
+	void ShowProposalOverlay();
+	void ClearProposalOverlay();
+	// a whole design proposed (2026-10-30, the owner's ruling of 20:30, checkpoint C): the first brief - and a design asked
+	// for anew - is a proposal too. While the model works its sketch is drawn as glass, never written into the world; its
+	// final answer is planned and admitted as a build is, built apart from the world for its checks, priced, and drawn as
+	// glass; nothing is built until the person approves it, and then it is built whole and becomes the active design
+	TArray<TWeakObjectPtr<ANexaEntityActor>> SketchGhosts;   // the sketch of what the model has given so far
+	nexa::revision::Fingerprints RequestStartPrint;          // what stood on screen when the request began (nothing, or the approved house)
+	bool bBuildingApprovedDesign = false;                    // an approved whole design is being built: the approval's reply records it
+	bool bProposalJustDrawn = false;                         // glass was just drawn: the game mode frames it when nothing stands
+	void ProposeNewDesign(const nexa::application::PlanOutcome& Outcome, const nexa::application::ConstructionAdmission& Admission);
+	bool ApproveNewDesign(nexa::revision::Proposal& P, FString& OutReply);
+	void FillDesignInputs(nexa::revision::OutcomeInputs& In, const nexa::revision::Proposal& P);
+	void ShowSketchOverlay(const nexa::planning::CreationPlan& Plan, bool bAsHouse);
+	void ClearSketchOverlay();
+	bool bSketchIsAHouse = false;
+	int32 LastProposalGreen = 0;
+	double UnderstandingStartedAt = 0.0;   // when the request now in flight began (FPlatformTime seconds)
+	int32 AnswersAskedAgain = 0;           // under ProgressLock: the model's answers this request had to be asked for again
 	ESaidKind SaidKind = ESaidKind::Nothing;
 	nexa::application::Amendment LastAmendment; bool bHasAmendment = false;
 	nexa::revision::ChangeOutcome LastChange; bool bHasChange = false;

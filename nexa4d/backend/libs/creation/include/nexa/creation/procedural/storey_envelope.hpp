@@ -91,6 +91,56 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     // A space that cannot be given its area, its door or its place is refused here with the reason in words. Drawing
     // it smaller, or as a loose primitive, would be pretending to have built something nobody asked for.
     std::vector<nexa::planning::RequestedSpace> programme = spaceProgramme(system, cp);
+    // what the model alone put inside other spaces is laid out beside them, and said (2026-10-30)
+    if (const auto nested = nestedByTheModel(system, programme); !nested.empty()) {
+      std::string list; for (std::size_t i = 0; i < nested.size() && i < 4; ++i) list += (i ? ", " : "") + nested[i].first + " (in " + nested[i].second + ")";
+      if (nested.size() > 4) list += " and " + std::to_string(nested.size() - 4) + " more";
+      cp.assume("", "rooms inside rooms", "laid out as rooms of their own, each off the corridor: " + list,
+                "the answer put them inside other rooms; you did not ask for that, and no document NEXA has says they belong there",
+                "convention", "");
+    }
+    // A room that is the answer's own name for a group of its rooms - named as its own system is, a system that holds other
+    // rooms too, and named by the word for a room itself ("Interior Spaces") - is not one more room (2026-10-30, the
+    // owner's second brief in the app: it was laid out beside the kitchen with a door, a light and a switch of its own).
+    // Its rooms are laid out; it stands as a part with nothing of its own drawn (raise), and that is said.
+    if (const auto groupedRooms = groupsOfRooms(system, programme); !groupedRooms.empty()) {
+      std::string groupsSaid;
+      for (const auto& group : groupedRooms) {
+        const std::string& groupId = group.first;   // a name, not a structured binding: a lambda below captures it
+        const std::string& members = group.second;
+        programme.erase(std::remove_if(programme.begin(), programme.end(), [&](const nexa::planning::RequestedSpace& asked) { return asked.part_id == groupId; }), programme.end());
+        cp.placed.erase(std::remove_if(cp.placed.begin(), cp.placed.end(), [&](const nexa::planning::PlacedInside& marker) { return marker.part_id == groupId; }), cp.placed.end());
+        cp.groups.push_back(groupId);
+        groupsSaid += (groupsSaid.empty() ? "" : "; ") + cp.nameOf(groupId) + " (" + members + ")";
+      }
+      cp.assume("", "rooms named as a group", "not laid out as rooms of their own: " + groupsSaid,
+                "the answer gives each the name of the group that holds those rooms, and the rooms themselves are laid out", "convention", "");
+    }
+    // A room whose name is itself a storey below or above every floor built - a basement, an attic (their ordinals in
+    // planning/vocabulary) - is not laid out as a room on one of those floors (2026-10-29, the owner's brief: the answer
+    // listed a Basement as big as the whole plot among the rooms, and the layout refused the whole house for it). It
+    // stays where the planner put it, a marker inside its floor, with the reason said: NEXA builds no storey below the
+    // floors it builds, or inside the roof, yet. A room on a named floor ("First Floor Bedroom") is not one of these.
+    {
+      namespace voc = nexa::planning::vocabulary;
+      std::optional<double> lowest, highest;
+      for (const auto& L : cp.levels)
+        if (const auto o = voc::storeyOrdinal(L.name)) { lowest = lowest ? std::min(*lowest, *o) : *o; highest = highest ? std::max(*highest, *o) : *o; }
+      std::string notLaidOut;
+      if (lowest && highest)
+        programme.erase(std::remove_if(programme.begin(), programme.end(), [&](const nexa::planning::RequestedSpace& want) {
+                          const auto o = voc::storeyOrdinal(voc::headWord(want.name));
+                          if (!o || (*o >= *lowest && *o <= *highest)) return false;
+                          const bool below = *o < *lowest;
+                          for (auto& p : cp.placed)
+                            if (p.part_id == want.part_id)
+                              p.reason = below ? "named as a storey below the floors built; NEXA builds no storey below them yet"
+                                               : "named as a storey above the floors built; NEXA builds no storey inside the roof yet";
+                          notLaidOut += (notLaidOut.empty() ? "" : ", ") + want.name + (below ? " (below the floors built)" : " (above the floors built)");
+                          return true;
+                        }), programme.end());
+      if (!notLaidOut.empty()) cp.limitations.push_back("not laid out as rooms: " + notLaidOut + "; NEXA builds no storey there yet, so each stands as a marker inside its floor");
+    }
     nexa::planning::LayoutPlan layout;
     // Inside the home (2026-10-27): a place people live in has rooms. When the understanding names none, NEXA assumes
     // the usual ones for the storeys it has - pieces, never understood parts, said in the assumptions - and tries fewer
@@ -136,9 +186,28 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       if (!roomsAssumed) cp.limitations.push_back("the footprint is too small for any assumed room; the storeys stand open inside");
     } else if (!livedIn && programme.empty()) cp.limitations.push_back("no room is assumed: nothing in the request says people live in it");
     if (!programme.empty() && !roomsAssumed) {
+      // Which floor each room stands on, where nobody said (2026-10-30, the owner's second brief: by an even spread in the
+      // order the rooms were named, the duplex had its kitchen and living room upstairs). In a place people live in, NEXA's
+      // convention, said as one: from the floor people enter upwards, the rooms they live, cook and work in first, then the
+      // rest, the rooms they sleep in last; each floor takes its share in turn. A layout it cannot fit keeps the even spread.
+      std::vector<nexa::planning::RequestedSpace> byUse = programme;
+      std::string onFloors;
+      if (livedIn && cp.levels.size() >= 2) onFloors = floorsByUse(byUse, cp);
+      // two rooms asked to stand beside each other stand on one floor: the one the room they stand beside is on (checkpoint G)
+      for (auto& w : byUse) if (!w.beside.empty()) for (const auto& o : byUse) if (o.part_id == w.beside && o.level >= 0 && w.level != o.level) w.level = o.level;
+      bool usedByUse = false;
+      if (!onFloors.empty()) {
+        nexa::planning::LayoutPlan trial = layoutSpaces(byUse, cp.levels, cp.footprint, defaults_.wall_thickness_m, LayoutOptions{}, proposer_.get());
+        if (trial.complete()) { layout = trial; programme = byUse; usedByUse = true; }
+      }
+      if (usedByUse) {
+        std::string upstairs; for (const auto& w : byUse) if (w.level > 0 && w.inside_of.empty()) { upstairs = w.name; break; }
+        cp.assume("", "which floor each room is on", onFloors, "nobody said which floor each room is on; NEXA puts the rooms people live, cook and wash in on the floor they enter, and the rooms they sleep in above",
+                  "convention", upstairs.empty() ? std::string() : "put the " + upstairs + " on the " + cp.levels.front().name);
+      }
       // a learned proposer, when the composition root gave one, proposes how each band is shared; the hard checks decide
       // (pre-N11 learning checkpoint L1); none by default
-      layout = layoutSpaces(programme, cp.levels, cp.footprint, defaults_.wall_thickness_m, LayoutOptions{}, proposer_.get());
+      if (!usedByUse) layout = layoutSpaces(programme, cp.levels, cp.footprint, defaults_.wall_thickness_m, LayoutOptions{}, proposer_.get());
       if (!layout.complete()) {
         nexa::planning::PlanResult r; r.error_code = "SPACES_NOT_LAID_OUT";
         std::string why; for (const auto& u : layout.unresolved) { if (!why.empty()) why += "; "; why += u; }
@@ -174,7 +243,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     if (!programme.empty()) {
       r.plan.solver_report["space_layout"] = layout.toJson();
       r.plan.assumptions.push_back("space layout: " + std::to_string(layout.regions.size()) + " space(s) enclosed off a circulation spine, each with one door; every region checked for containment, overlap, requested count and access");
-      r.plan.limitations.push_back("space layout: rectilinear regions on horizontal storeys only - curved, open-plan, split-level and nested spaces are not laid out");
+      r.plan.limitations.push_back("space layout: rectilinear regions on horizontal storeys only - curved, open-plan and split-level spaces are not laid out, and a space is put inside another only where the person said so");
     }
     int repaired = 0; for (const auto& c : report.constraints) if (!c.repair.empty()) ++repaired;
     r.plan.assumptions.push_back("solver: " + std::to_string(report.constraints.size()) + " constraints checked in " + std::to_string(report.iterations) + " round(s), " + std::to_string(repaired) + " repaired; every hard constraint holds"
@@ -223,6 +292,10 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     std::set<std::string> taken; for (const auto& w : cp.walls) taken.insert(w.part_id);
     if (!cp.foundation_part_id.empty()) taken.insert(cp.foundation_part_id);
     if (cp.roof) taken.insert(cp.roof->part_id);
+    // a member - beams, columns, joists, a frame laid along a storey - is not a floor slab either (2026-10-31, the live run
+    // of 14:43: "structural beams and columns" was chosen to realise the Ground Floor and planned as its members too, and
+    // the plan refused itself for the one key planned twice)
+    for (const auto& m : cp.members) taken.insert(m.part_id);
     const std::string me = describe().provider_id + "/" + describe().version;
 
     // The ranking is this provider's DESIGN POLICY, named so it can be seen, argued with and replaced. It is not
@@ -261,6 +334,33 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       out.decisions.push_back(d);
     }
 
+    // What carries the lowest storey, when nothing the answer says carries it (2026-10-31, the live run of the owner's exact
+    // example at 04:59: the answer said only that the Structure is attached to the Foundation, and NEXA asked "What carries
+    // the Ground Floor?"). This provider raises the lowest storey on the foundation (the solver's foundation_below), so the
+    // foundation carries the part that realises that storey - chosen above, or given by the answer - or the storey itself
+    // when nothing realises it. A "supports" the answer states wins by being there. What else the foundation carries does not
+    // matter (2026-11-04, the live run of the owner's own brief at 01:57: the Foundation carried a Basement, so the choice was
+    // never made, the Ground Floor NEXA added stood related to nothing, and the house was refused with "What carries it?").
+    if (!cp.foundation_part_id.empty() && !cp.levels.empty()) {
+      const std::string lowest = cp.levels.front().part_id;
+      std::string target = lowest;
+      for (const auto& r : plan.relations) if (r.type == "realized_by" && r.from == lowest) target = r.to;
+      for (const auto& r : out.relations) if (r.type == "realized_by" && r.from == lowest) target = r.to;
+      const bool carried = std::any_of(plan.relations.begin(), plan.relations.end(), [&](const nexa::planning::SemanticRelation& r) { return r.type == "supports" && r.to == target; });
+      if (!carried && target != cp.foundation_part_id && plan.part(target)) {
+        nexa::planning::SemanticRelation onFoundation; onFoundation.from = cp.foundation_part_id; onFoundation.to = target; onFoundation.type = "supports";
+        onFoundation.provenance = "provider_assumption"; onFoundation.source = me;
+        onFoundation.note = "nothing in the answer carries the lowest storey; this provider raises it on the foundation";
+        out.relations.push_back(onFoundation);
+        nexa::planning::DesignDecision carry;
+        carry.id = "structure.carries-lowest-storey/" + lowest; carry.provider_id = describe().provider_id; carry.provider_version = describe().version;
+        carry.decision = "'" + plan.nameOf(cp.foundation_part_id) + "' carries '" + plan.nameOf(target) + "' (provisional)";
+        carry.reason = "nothing in the answer says what carries '" + plan.nameOf(lowest) + "', and this provider raises the lowest storey on the foundation";
+        carry.generation_revision = revision; carry.user_requested = false;
+        out.decisions.push_back(carry);
+      }
+    }
+
     // What a circulation part joins, when nothing says: a decision for ANY such part - the provider's own default
     // staircase or a part the answer named. A stated connection is never touched: a part that already connects
     // anything is skipped, so a person's "the lift joins the ground and first floors" wins by simply being there.
@@ -288,6 +388,24 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
 
   std::vector<nexa::planning::CompletionDemand> demands(const nexa::planning::PhysicalSystemPlan& g) const override {
     std::vector<nexa::planning::CompletionDemand> out;
+    // The occupied spaces the person's brief asks for, by kind and how many (2026-10-30, the owner's direction of 12:10:
+    // gather, keep as relations, decide). The answer's spaces that answer to the kind by one of its names count; a number
+    // that differs either way is a demand completion settles - too few are added, too many the model alone named are taken
+    // out - each said with its reason. Any kind of space: the kinds and their names are the request's data.
+    for (const auto& ask : g.request.spaces) {
+      if (ask.count <= 0 || ask.names.empty()) continue;
+      int have = 0;
+      for (const auto& p : g.parts)
+        if (p.role == nexa::planning::SemanticRole::Space && nexa::planning::vocabulary::holdsAny(p.name + " " + p.id, ask.names)) have += std::max(1, p.count);
+      nexa::planning::CompletionDemand d;
+      d.slot_id = "space:" + ask.kind;
+      d.need = "the " + ask.kind + " the request asks for, and how many";
+      d.basis = ask.basis;
+      d.required = ask.count; d.represented = have;
+      d.role = "space"; d.fills_with = ask.kind; d.names = ask.names;
+      d.source_constraint_id = "request.brief.space/" + nexa::planning::vocabulary::slugify(ask.kind);
+      out.push_back(d);
+    }
     // How many windows, where nobody said: this provider's convention, the same number planConstruction builds and the
     // sketch's assumed windows show (storey_detail::conventionalCount), so the understanding can say what is built.
     const std::size_t levels = g.idsWithRole(nexa::planning::SemanticRole::Level).size();
@@ -305,7 +423,29 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         c.source_constraint_id = "provider.convention.one-window-per-side-per-storey";
         out.push_back(c);
       }
-    if (!g.request.levelRequirementIsResolved()) return out;
+    if (!g.request.levelRequirementIsResolved()) {
+      // Rooms and no floor, with nothing said of floors (2026-10-29, the owner's brief): the planner required the storey
+      // stack because rooms stand on a floor - the ontology says a storey contains spaces, so AT LEAST one. That it is ONE
+      // is this provider's assumption, not the ontology's (the review of 2026-10-29), and the reason says so and how to
+      // have more: NEXA cannot add a whole floor to a built thing yet, so a new request that says how many builds that
+      // many. A count the person says replaces it; a count that contradicts itself is reported and never built to. The
+      // same three conditions as the planner's requirement.
+      if (levels == 0 && !g.request.level_count && g.request.level_conflict.empty() && !g.idsWithRole(nexa::planning::SemanticRole::Space).empty()
+          && nexa::planning::vocabulary::placeToLiveIn(g.request.words)) {
+        nexa::planning::CompletionDemand d;
+        d.slot_id = "levels";
+        d.need = "a floor for the rooms to stand on";
+        d.basis = "nobody said how many floors, and rooms need at least one, so NEXA built one; to have more, ask for it anew saying how many floors";
+        d.required = 1;
+        d.represented = 0;
+        d.role = "level";
+        d.fills_with = "level";
+        d.assumed = true;
+        d.source_constraint_id = "provider.rooms-stand-on-a-floor";
+        out.push_back(d);
+      }
+      return out;
+    }
     const int want = *g.request.level_count;
     if (want <= 0) return out;
     nexa::planning::CompletionDemand d;
@@ -313,12 +453,14 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     d.need = "the stacked heights the request asks for";
     d.basis = "NEXA provider policy: a storeyed thing is raised level by level, so each level the request asks for "
               "must be an identity of its own before anything can stand on it";
+    // a number of floors a word of the brief means (2026-10-30: "duplex", as a source defines it) says where it came from
+    if (!g.request.level_basis.empty()) d.basis = std::to_string(want) + " " + nexa::planning::vocabulary::plainRoleNoun("level", want != 1) + " from " + g.request.level_basis;
     d.required = want;
     d.represented = static_cast<int>(g.idsWithRole(nexa::planning::SemanticRole::Level).size());
     d.role = "level";
     d.fills_with = "level";
     d.names = g.request.named_level_ordinals;   // the person's own words win over any name this provider would choose
-    d.source_constraint_id = "request.constraint.level_count";
+    d.source_constraint_id = g.request.level_basis.empty() ? "request.constraint.level_count" : "request.brief.level_count";
     out.push_back(d);
     return out;
   }
@@ -346,7 +488,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       {"daylight_opening", "an opening in the enclosure that is not the way in",
        "people live in it by daylight, so its walls need openings for light; windows are the usual way", "window", "opening", "enclosure", true},
       {"weather_protection", "something over the topmost level",
-       "people live under it, so it is covered against the weather; a roof is the usual way", "roof", "structural_element", "", true},
+       "people live under it, so it is covered against the weather; a roof is the usual way", "roof", "structural_element", "", true, "", "level"},
     };
     // vertical circulation applies only when there is more than one level to reach
     // Owner ruling 2026-10-02: this need follows from the request by reasoning - people use the upper floor, so it must be
@@ -422,7 +564,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     std::string roof;
     // a roof is never a storey, a room, an opening, a way between floors or equipment (as in the storey planner)
     for (const auto& p : g.parts) { if (!understood(p) || p.role == SemanticRole::Level || p.role == SemanticRole::Space || p.role == SemanticRole::Opening || p.role == SemanticRole::Circulation
-                                         || p.role == SemanticRole::Equipment || p.id == foundation) continue; bool above = false; for (const auto& l : levels) if (g.related(p.id, "above", l) || g.related(l, "below", p.id)) above = true; if (above || voc::hasWord(p.name + " " + p.id, {"roof", "roofs"})) { roof = p.id; break; } }
+                                         || p.role == SemanticRole::Equipment || p.id == foundation) continue; bool above = false; for (const auto& l : levels) if (g.related(p.id, "above", l) || g.related(l, "below", p.id)) above = true; if (above || voc::hasWord(p.name + " " + p.id, {"roof", "roofs", "roofing"})) { roof = p.id; break; } }   // "roofing" as the storey planner reads it (the live run of 2026-10-31 12:45 named the roof so)
     req(!roof.empty(), "roof", "no part is above the top storey or named as a roof; an assumed roof does not count", "weather_protection");
     // hosted openings: every opening opens through a wall
     std::vector<std::string> unhosted;
@@ -618,8 +760,12 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
       // the plate is the room's floor, finished by what the room is for (the second pass, 2026-10-28): oak where people
       // live or sleep, tile where they cook or wash; a material the understanding names for the room wins
+      // a room with rooms inside it keeps the floor they leave it (2026-10-30); its plate is its whole plan, and theirs lie
+      // on it, a centimetre higher, so each shows its own finish
       Json c{{"geometry", box(region.width_m(), region.depth_m(), 0.02)}, {"material", material(cp.materialOf(region.part_id, floorFinishOf(purposeOfRoom(cp, region.part_id, region.name))))},
-             {"state", Json{{"space_on", level.part_id}, {"area_m2", region.area_m2()}, {"reached_through", region.access_wall_id}, {"adjacent", region.adjacent}}}};
+             {"state", Json{{"space_on", level.part_id}, {"area_m2", layout.netArea(region)}, {"reached_through", region.access_wall_id}, {"adjacent", region.adjacent}}}};
+      if (!region.inside.empty()) c["state"]["inside"] = region.inside;   // in that room and entered from it (2026-10-30)
+      const double lift = region.inside.empty() ? 0.01 : 0.02;
       builtSize(c, region.width_m(), region.depth_m(), level.height_m);
       setBy(c, "height", "the floor it is on", level.part_id); sizeIsItsPlan(c);
       // relative to the level container, which stands at the level's elevation (add() works that out from the world
@@ -628,7 +774,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const bool assumedRoom = region.part_id.rfind("assumed ", 0) == 0;
       c["detail"] = Json{{"layer", "room"}};
       add(region.id, assumedRoom ? region.name + " (assumed)" : region.name, assumedRoom ? "understood.piece" : "understood.part", level.part_id, c,
-          Vec{(region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, level.elevation_m + 0.01});
+          Vec{(region.x0 + region.x1) / 2.0, (region.y0 + region.y1) / 2.0, level.elevation_m + lift});
     }
 
     // ---- wall parts (containers), their runs, and the openings in them
@@ -1015,6 +1161,12 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
           Vec{std::min(x, PX / 2.0 - 0.5), std::min(y, PY / 2.0 - 0.5), level.elevation_m + 0.2});
     }
 
+    // ---- a part that is the answer's own name for a group of its rooms (2026-10-30): an entity, so the part is there and
+    //      can be found by its name, with nothing drawn of its own and no stand-in - its rooms are the regions above
+    for (const auto& groupId : cp.groups)
+      if (!worldOf.count(groupId) && !ownEntityElsewhere(groupId))
+        add(groupId, cp.nameOf(groupId), "understood.part", "root", Json{{"stand_in", false}, {"state", Json{{"names_a_group", true}}}}, Vec{0, 0, 0});
+
     // ---- inside the home (2026-10-27): the systems that run through it, and what is fixed or placed in its rooms.
     //      A system is one container at the top ("Water supply (assumed)") with a straight piece per run under it, each
     //      knowing how far along its route it lies, so the view can show the flow. A fitting is a container at its
@@ -1123,7 +1275,8 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
    * What occupied spaces this understanding asks for, as data. Quantity is the part's own count, so "three bedrooms"
    * recorded as one part with count 3 comes out as three regions. The storey comes from the part's parent when that
    * parent is a storey, or from a storey that contains it; -1 leaves the choice to the layout, which records that it
-   * chose rather than presenting it as something the person asked for. An area is used only when one was given.
+   * chose rather than presenting it as something the person asked for. An area is used only when the person, a document
+   * or NEXA's own working gave one (2026-10-29); a model's estimate is not a requirement.
    *
    * Nothing here names a kind of room. A space is a part with the role Space, whatever it happens to be called.
    */
@@ -1144,15 +1297,118 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       want.level = levelIndexOf(p.parent);
       if (want.level < 0)
         for (const auto& holder : system.sourcesOf(p.id, "contains")) { const int idx = levelIndexOf(holder); if (idx >= 0) { want.level = idx; break; } }
+      // Only a size the person, a document or NEXA's own working gave is an area the room must have; a model's estimate is
+      // its proposal, never a requirement the layout refuses for (the review of 2026-10-29: the model's Basement, as big
+      // as the whole plot, would have made the layout refuse the house). Such a room shares its floor like one nobody sized.
       double length = 0.0, width = 0.0;
       for (const auto& size : p.sizes) {
+        if (ConstructionPlan::rankOf(size.provenance) < ConstructionPlan::rankOf("derived")) continue;
         if (size.measure == "length") length = size.si;
         else if (size.measure == "width") width = size.si;
       }
       if (length > 0.0 && width > 0.0) want.min_area_m2 = length * width;
+      // Inside another space only where the PERSON said so (2026-10-30, the owner's direction of 12:10): their word is the
+      // strongest evidence there is. A space the model alone put inside another (its parent, or its own "contains") is laid
+      // out as a space of its own, and build() says so: nobody asked for it, and no document NEXA has says it belongs there.
+      for (const auto& r : system.relations) {
+        if (r.type != "contains" || r.to != p.id || r.provenance != "user_stated") continue;
+        const nexa::planning::SemanticPart* host = system.part(r.from);
+        if (!host || host->role != nexa::planning::SemanticRole::Space || host->id == p.id) continue;
+        want.inside_of = host->id; want.inside_name = host->name.empty() ? host->id : host->name; want.inside_by = r.provenance;
+        break;
+      }
       programme.push_back(want);
     }
+    // Two kinds of space the brief says stand beside each other (2026-10-31, checkpoint G): the first space answering to the
+    // one stands beside the first answering to the other - both off the spine, neither inside another - so the layout keeps
+    // them together. The kinds and their names are the request's data.
+    for (const auto& t : system.request.together) {
+      nexa::planning::RequestedSpace* first = nullptr; const nexa::planning::RequestedSpace* other = nullptr;
+      for (auto& w : programme) if (!first && w.inside_of.empty() && nexa::planning::vocabulary::holdsAny(w.name + " " + w.part_id, t.a)) first = &w;
+      for (const auto& w : programme) if (!other && first && &w != first && w.inside_of.empty() && nexa::planning::vocabulary::holdsAny(w.name + " " + w.part_id, t.b)) other = &w;
+      if (first && other) first->beside = other->part_id;
+    }
     return programme;
+  }
+
+  /**
+   * Floors for the rooms nobody put on one, by what each is for (2026-10-30): from the floor people enter upwards, the
+   * rooms to live, cook and work in first, then the rest, the rooms to sleep in last; each floor takes its share of the
+   * rooms in turn, a room already on a floor counting towards that floor's share. A room inside another goes where its
+   * host goes (the layout puts it there). NEXA's convention, not a document's. Returns the floors in words for the account
+   * ("Ground Floor: Living Room, Kitchen; First Floor: Bedroom (3)"); empty when there was nothing to decide.
+   */
+  static std::string floorsByUse(std::vector<nexa::planning::RequestedSpace>& programme, const ConstructionPlan& cp) {
+    namespace voc = nexa::planning::vocabulary;
+    static const std::map<std::string, int> order = {{"live", 0}, {"cook", 1}, {"work", 2}, {"pass", 3}, {"store", 4}, {"wash", 5}, {"", 6}, {"sleep", 7}};
+    const int floors = static_cast<int>(cp.levels.size());
+    std::vector<std::size_t> open;
+    std::vector<int> onFloor(static_cast<std::size_t>(std::max(0, floors)), 0);
+    int total = 0;
+    for (std::size_t i = 0; i < programme.size(); ++i) {
+      const auto& w = programme[i];
+      if (!w.inside_of.empty()) continue;
+      total += std::max(1, w.quantity);
+      if (w.level >= 0 && w.level < floors) onFloor[static_cast<std::size_t>(w.level)] += std::max(1, w.quantity);
+      else open.push_back(i);
+    }
+    if (open.empty() || floors < 1) return {};
+    auto rankOf = [&](const nexa::planning::RequestedSpace& w) { const auto it = order.find(voc::roomPurposeOf(w.name + " " + w.part_id)); return it == order.end() ? 6 : it->second; };
+    std::stable_sort(open.begin(), open.end(), [&](std::size_t a, std::size_t b) { return rankOf(programme[a]) < rankOf(programme[b]); });
+    const int share = (total + floors - 1) / floors;
+    int f = 0;
+    for (const std::size_t i : open) {
+      // a kind is kept together on one floor ("Bedroom (3)"); it goes up a floor when it would pass this floor's share
+      const int q = std::max(1, programme[i].quantity);
+      while (f < floors - 1 && onFloor[static_cast<std::size_t>(f)] > 0 && onFloor[static_cast<std::size_t>(f)] + q > share) ++f;
+      programme[i].level = f;
+      onFloor[static_cast<std::size_t>(f)] += q;
+    }
+    std::string words;
+    for (int k = 0; k < floors; ++k) {
+      std::string here;
+      for (const auto& w : programme) if (w.level == k && w.inside_of.empty()) here += (here.empty() ? "" : ", ") + w.name + (w.quantity > 1 ? " (" + std::to_string(w.quantity) + ")" : "");
+      if (!here.empty()) words += (words.empty() ? "" : "; ") + cp.levels[static_cast<std::size_t>(k)].name + ": " + here;
+    }
+    return words;
+  }
+
+  /** The spaces the model put inside other spaces, which are laid out as spaces of their own (2026-10-30): each with the
+   *  space it was put in, for the account. Empty when the answer nests none, or only where the person said so. */
+  static std::vector<std::pair<std::string, std::string>> nestedByTheModel(const nexa::planning::PhysicalSystemPlan& system, const std::vector<nexa::planning::RequestedSpace>& programme) {
+    std::vector<std::pair<std::string, std::string>> out;
+    for (const auto& want : programme) {
+      if (!want.inside_of.empty()) continue;
+      const nexa::planning::SemanticPart* p = system.part(want.part_id);
+      if (!p) continue;
+      std::string host;
+      if (const auto* parent = system.part(p->parent); parent && parent->role == nexa::planning::SemanticRole::Space) host = parent->name;
+      for (const auto& r : system.relations)
+        if (host.empty() && r.type == "contains" && r.to == p->id)
+          if (const auto* h = system.part(r.from); h && h->role == nexa::planning::SemanticRole::Space && h->id != p->id) host = h->name;
+      if (!host.empty()) out.push_back({want.name, host});
+    }
+    return out;
+  }
+
+  /** The rooms that are the answer's own name for a group of its rooms (2026-10-30): a room named as its own system is,
+   *  by the word for a room itself, in a system that holds other rooms too; never one the person named or put inside
+   *  another. Each with those rooms' names, for the account. Empty when the answer names no such group. */
+  static std::vector<std::pair<std::string, std::string>> groupsOfRooms(const nexa::planning::PhysicalSystemPlan& system, const std::vector<nexa::planning::RequestedSpace>& programme) {
+    namespace voc = nexa::planning::vocabulary;
+    std::vector<std::pair<std::string, std::string>> out;
+    for (const auto& want : programme) {
+      if (!want.inside_of.empty() || want.provenance == "user_stated") continue;
+      const nexa::planning::SemanticPart* p = system.part(want.part_id);
+      if (!p || p->system.empty() || !voc::namesOnlyItsRole(p->name, nexa::planning::name(p->role))) continue;
+      const auto own = std::find_if(system.systems.begin(), system.systems.end(), [&](const nexa::planning::SemanticSystem& s) { return s.id == p->system; });
+      if (own == system.systems.end() || voc::wordsOf(own->name) != voc::wordsOf(p->name)) continue;
+      std::string members;
+      for (const auto& q : system.parts)
+        if (q.id != p->id && q.system == p->system && q.role == p->role) members += (members.empty() ? "" : ", ") + (q.name.empty() ? q.id : q.name);
+      if (!members.empty()) out.push_back({p->id, members});
+    }
+    return out;
   }
 
   /**

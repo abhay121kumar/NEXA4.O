@@ -16,6 +16,7 @@
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformProcess.h"
+#include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
 #include "NexaCameraPawn.h"
 #include "NexaEntityActor.h"
@@ -1247,7 +1248,11 @@ bool FNexaSaysWhatItAssumed::RunTest(const FString&)
 	const FString Whole = P->LastOutcomeDetail();
 	TestTrue(TEXT("the reply lists what NEXA assumed, point-wise, under Assumed"), Said.StartsWith(TEXT("Requested:")) && Said.Contains(TEXT("\nAssumed:\n- ")) && Said.Contains(TEXT("\nVerified:\n- ")) && Said.Contains(TEXT("\nNow: ")));
 	TestTrue(TEXT("with the parts it added, as assumptions to check"), Said.Contains(TEXT("assumed, check it: ")) && Said.Contains(TEXT("added ")));
-	TestTrue(TEXT("and the sizes it held against the documents NEXA's model read, with their page, in the whole account"), Whole.Contains(TEXT("Checked against the documents NEXA read: ")) && Whole.Contains(TEXT("page 38")));
+	// checkpoint E (2026-10-31): nobody said where this house is built, so no document's rule is the rule here - the UK's
+	// Approved Documents are for England - and the account says why nothing was held against one (a rule held against a
+	// house where it is the rule, with its page, is unit_sourced_sizes' R1)
+	TestTrue(TEXT("and why no document's rule was held against it, with no place said"), Whole.Contains(TEXT("no building rule was checked: you did not say where it is built"))
+		&& !Whole.Contains(TEXT("Checked against the documents NEXA read: ")));
 	TestTrue(TEXT("and how to change it, in the whole account"), Whole.Contains(TEXT("To change it, say: ")) && Whole.Contains(TEXT("[safe default]")) && Whole.Contains(TEXT("[visible]")));
 	TestTrue(TEXT("and what is verified, by kind, with construction left to a professional"), Said.Contains(TEXT("planned pieces stand, counted in the built world")) && Said.Contains(TEXT("needs a professional: ")));
 	TestFalse(TEXT("never the builder's own notes"), Said.Contains(TEXT("door on the south face")) || Said.Contains(TEXT("pitched roof was added")) || Whole.Contains(TEXT("door on the south face")));
@@ -1752,6 +1757,205 @@ bool FNexaStrangersJourney::RunTest(const FString&)
 	FString MeasuresText;
 	TestTrue(TEXT("   and the six measures beside it, read from the records"), FFileHelper::LoadFileToString(MeasuresText, *MeasuresFile) && MeasuresText.Contains(TEXT("time_to_first_verified_change_s")) && MeasuresText.Contains(TEXT("preservation_rate")));
 	AddInfo(MeasuresText.Left(600));
+	return true;
+}
+
+// Finding A4 of the owner's checkpoint A (2026-10-30): every in-engine test approved each proposal as it was made, so none
+// held the approval itself. Here approval is the person's, as in the app (the owner's ruling of 2026-10-30, answer 16): the
+// first design is proposed and nothing is built; "approve" builds it; a change is proposed and the world keeps its content;
+// "reject" leaves the house as it was; the change proposed again and approved is built as the next version.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaApprovalIsThePersons, "NexaStudio.Experience.P10_38_NothingIsBuiltUntilTheProposalIsApproved", NexaXFlags)
+bool FNexaApprovalIsThePersons::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	P->LoadUnderstanding(Frozen, Reply);
+	SettleProjection(P);
+	AddInfo(Reply.Left(400));
+	TestTrue(TEXT("1. the first design is proposed and nothing is built"), P->HasOpenProposal() && P->DesignVersion() == 0 && P->EntityCount() == 0);
+	TestTrue(TEXT("2. \"approve\" builds it"), P->Say(TEXT("approve"), Reply));
+	SettleProjection(P);
+	const uint64 FirstVersion = P->DesignVersion(), FirstHash = P->ContentHash();
+	TestTrue(TEXT("   as the first version, with its pieces, and no proposal open"), FirstVersion > 0 && P->EntityCount() > 8 && !P->HasOpenProposal());
+	P->Say(TEXT("make the roof flat"), Reply);
+	SettleProjection(P);
+	AddInfo(Reply.Left(400));
+	TestTrue(TEXT("3. a change is proposed and the house is not touched"), P->HasOpenProposal() && P->ContentHash() == FirstHash && P->DesignVersion() == FirstVersion);
+	P->Say(TEXT("reject"), Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("4. rejected, the house stands as it was"), !P->HasOpenProposal() && P->ContentHash() == FirstHash && P->DesignVersion() == FirstVersion);
+	P->Say(TEXT("make the roof flat"), Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("5. proposed again and approved"), P->HasOpenProposal() && P->Say(TEXT("approve"), Reply));
+	SettleProjection(P);
+	AddInfo(Reply.Left(400));
+	TestTrue(TEXT("   it is built as the next version"), !P->HasOpenProposal() && P->ContentHash() != FirstHash && P->DesignVersion() > FirstVersion);
+	return true;
+}
+
+// The owner's own run of 2026-10-31 (mistakes 123 to 128): a draft is a thing on screen - drawn solid, looked inside, played,
+// edited, taken back and put back - while nothing is built and nothing on screen changes.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaDraftIsAThingOnScreen, "NexaStudio.Experience.P10_39_ADraftIsLookedInsidePlayedEditedAndTakenBackWhileNothingIsBuilt", NexaXFlags)
+bool FNexaDraftIsAThingOnScreen::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	P->LoadUnderstanding(Frozen, Reply);
+	SettleProjection(P);
+	const uint64 NothingBuilt = P->ContentHash();
+	TestTrue(TEXT("1. the first design is a draft: drawn, not built"), P->HasOpenProposal() && P->DesignVersion() == 0 && P->EntityCount() == 0 && P->ProposalGhostCount() > 8);
+	const uint64 FirstId = P->GetOpenProposal() ? P->GetOpenProposal()->id : 0;
+	TestTrue(TEXT("2. in Real View the draft is solid"), !P->SeeInside() && P->GlassPieces() == 0);
+	P->SetSeeInside(true); P->Tick(0.016f);
+	TestTrue(TEXT("3. Inside makes the draft's shell glass and lifts the roof"), P->SeeInside() && P->GlassPieces() > 0 && P->LiftedPieces() > 0);
+	P->SetSeeInside(false); P->Tick(0.016f);
+	TestTrue(TEXT("   and Real View makes it solid again"), P->GlassPieces() == 0 && P->LiftedPieces() == 0);
+	const double Duration = P->GetDuration();
+	TestTrue(TEXT("4. the draft has a build to play"), Duration > 0.0);
+	P->SetTime(Duration * 0.5);
+	TestTrue(TEXT("   the slider moves its clock"), FMath::IsNearlyEqual(P->GetTime(), Duration * 0.5, 0.01));
+	P->Play(); P->Tick(0.5f);
+	TestTrue(TEXT("   and play advances it"), P->IsPlaying() && P->GetTime() > Duration * 0.5);
+	P->Pause();
+	TestTrue(TEXT("5. \"make the roof flat\" edits the draft into another"), P->Say(TEXT("make the roof flat"), Reply));
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	const uint64 SecondId = P->GetOpenProposal() ? P->GetOpenProposal()->id : 0;
+	TestTrue(TEXT("   a new draft stands open; still nothing built"), P->HasOpenProposal() && SecondId != FirstId && P->EntityCount() == 0 && P->ContentHash() == NothingBuilt);
+	TestTrue(TEXT("6. \"take back\" undoes the edit"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	TestTrue(TEXT("   the first draft stands again"), P->HasOpenProposal() && P->GetOpenProposal()->id == FirstId && Reply.Contains(TEXT("Taken back")));
+	TestTrue(TEXT("7. \"put back\" restores the edit"), P->Say(TEXT("put back"), Reply));
+	SettleProjection(P);
+	TestTrue(TEXT("   the edited draft stands again"), P->HasOpenProposal() && P->GetOpenProposal()->id == SecondId && Reply.Contains(TEXT("Put back")));
+	P->Say(TEXT("take back"), Reply); SettleProjection(P);
+	TestTrue(TEXT("8. \"take back\" with no edit left withdraws the draft"), P->Say(TEXT("take back"), Reply));
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	TestTrue(TEXT("   nothing stands, nothing was built, nothing on screen changed"), !P->HasOpenProposal() && P->ProposalGhostCount() == 0 && P->EntityCount() == 0 && P->DesignVersion() == 0 && P->ContentHash() == NothingBuilt);
+	return true;
+}
+
+// The owner's run of 2026-10-31 17:49 (RCA of 2026-11-04): "add 2 windows" on the approved house rebuilt the wall around them,
+// and the old wall in red and the new one in green were drawn in one place - the house looked blurred - with the view
+// switched to Inside for a change of the outside alone. A new piece in the place of a standing one is drawn once; nothing
+// is red that has something new in its place; a change of the walls and their windows keeps the view the person had.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaChangeIsDrawnOnce, "NexaStudio.Experience.P10_40_AChangeIsDrawnOnceInItsPlaceAndKeepsTheView", NexaXFlags)
+bool FNexaChangeIsDrawnOnce::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
+	P->LoadUnderstanding(Frozen, Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("approved and built"), P->Say(TEXT("approve"), Reply));
+	SettleProjection(P);
+	const uint64 Built = P->ContentHash();
+	TestTrue(TEXT("1. the house stands, seen from outside"), P->DesignVersion() > 0 && !P->SeeInside());
+	TestTrue(TEXT("2. \"add 2 windows\" is proposed"), P->Say(TEXT("add 2 windows"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	int32 Red = 0, InItsPlace = 0;
+	for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) { if (A->ProposalMark() == ENexaProposalMark::Removed) ++Red; if (A->ProposalMark() == ENexaProposalMark::Replaced) ++InItsPlace; }
+	TestTrue(FString::Printf(TEXT("3. what the new pieces take the place of is not drawn twice (%d in their place, %d red)"), InItsPlace, Red), Red == 0);
+	TestTrue(FString::Printf(TEXT("   and the new windows are green: nothing of the house stood where they will (%d green)"), P->ProposalGreenCount()), P->ProposalGreenCount() > 0);
+	TestTrue(TEXT("4. a change of the walls and their windows keeps the real view"), !P->SeeInside());
+	TestEqual(TEXT("5. nothing is built"), P->ContentHash(), Built);
+	TestTrue(TEXT("6. \"take back\" withdraws it"), P->Say(TEXT("take back"), Reply) && !P->HasOpenProposal());
+	SettleProjection(P);
+	int32 Marked = 0; for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->ProposalMark() != ENexaProposalMark::None) ++Marked;
+	TestTrue(TEXT("   every standing piece is drawn as it was"), Marked == 0 && P->ContentHash() == Built && !P->SeeInside());
+	// the live run of the owner's words (2026-11-04 02:35): a floor added on top is seen from outside - the view is kept, the
+	// new floor green on top; a room added inside the house is seen from inside - the view looks in while it is proposed
+	TestTrue(TEXT("7. \"add 1floor more\" is proposed"), P->Say(TEXT("add 1floor more"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	TestTrue(FString::Printf(TEXT("   a floor on top keeps the real view, and is green (%d green)"), P->ProposalGreenCount()), !P->SeeInside() && P->ProposalGreenCount() > 0);
+	TestTrue(TEXT("   \"reject\" keeps the house"), P->Say(TEXT("reject"), Reply) && !P->HasOpenProposal() && P->ContentHash() == Built);
+	SettleProjection(P);
+	TestTrue(TEXT("8. \"add a toilet\" is proposed"), P->Say(TEXT("add a toilet"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	TestTrue(TEXT("   a room inside the house is looked at from inside"), P->SeeInside());
+	TestTrue(TEXT("   \"reject\" keeps the house and the view comes back"), P->Say(TEXT("reject"), Reply) && !P->HasOpenProposal() && P->ContentHash() == Built);
+	SettleProjection(P);
+	TestTrue(TEXT("   seen from outside again"), !P->SeeInside());
+	// the live run of 03:53: a block put on the roof is seen from outside; a bedroom said on that open draft is seen from inside,
+	// where most of what is new stands
+	TestTrue(TEXT("9. \"add a balcony\" is proposed"), P->Say(TEXT("add a balcony"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	TestTrue(TEXT("   a block on the roof keeps the real view"), !P->SeeInside());
+	TestTrue(TEXT("10. \"make another bedroom\" changes the open draft"), P->Say(TEXT("make another bedroom"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	AddInfo(Reply.Left(300));
+	TestTrue(TEXT("   the bedroom, inside the house, is looked at from inside"), P->SeeInside());
+	TestTrue(TEXT("   \"reject\" keeps the house and the view comes back"), P->Say(TEXT("reject"), Reply) && !P->HasOpenProposal() && P->ContentHash() == Built);
+	SettleProjection(P);
+	TestTrue(TEXT("   seen from outside again"), !P->SeeInside());
+	return true;
+}
+
+// The live run of the owner's words (2026-11-04 02:35, the answer kept as a fixture): Inside on the pitched draft drew 52 pieces
+// as glass, the near walls among them; after "make roof flat" it drew none, and on the approved two-floor house none - the near
+// walls stayed solid and the rooms could only be seen from above. The plan replayed off the engine has ten wall pieces facing
+// that viewer either way. Seen from the place the camera stood.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaInsideAfterAFlatRoof, "NexaStudio.Experience.P10_41_InsideSeesThroughTheNearWallsAfterTheRoofIsMadeFlat", NexaXFlags)
+bool FNexaInsideAfterAFlatRoof::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-briefs-20261030/owner-brief-25-lakh-live-answer-20261104-0214.json");
+	P->LoadUnderstanding(Frozen, Reply);
+	SettleProjection(P);
+	TestTrue(TEXT("1. the brief is a draft, not built"), P->HasOpenProposal() && P->EntityCount() == 0);
+	P->SetViewPoint(FVector(-1411.f, -2590.f, 1669.f), true);   // where the camera stood in the live run
+	auto WallsGlass = [P]()
+	{
+		int32 N = 0;
+		for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->LayerName() == TEXT("wall") && A->UsingGlass()) ++N;
+		return N;
+	};
+	P->SetSeeInside(true); P->Tick(0.016f);
+	const int32 PitchedGlass = P->GlassPieces();
+	TestTrue(FString::Printf(TEXT("2. Inside on the pitched draft: the near walls and gables are glass (%d)"), PitchedGlass), PitchedGlass > 0);
+	P->SetSeeInside(false); P->Tick(0.016f);
+	TestTrue(TEXT("3. \"make roof flat\" changes the draft"), P->Say(TEXT("make roof flat"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	// the pieces that were drawn as glass are gone with the first draft; the engine's collector runs when it will (in the live
+	// runs, minutes in, on a machine short of memory) - here it runs now, as it does in the app: the editor this test runs in
+	// keeps a loaded asset alive (RF_Standalone), the app run with -game does not
+	auto CollectAsTheAppDoes = []()
+	{
+		if (UMaterialInterface* GlassAsset = FindObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaGlass.M_NexaGlass"))) GlassAsset->ClearFlags(RF_Standalone);
+		CollectGarbage(GARBAGE_COLLECTION_KEEPFLAGS);
+	};
+	CollectAsTheAppDoes();
+	P->SetSeeInside(true); P->Tick(0.016f);
+	const int32 FlatGlass = P->GlassPieces();
+	TestTrue(FString::Printf(TEXT("4. Inside on the flat-roofed draft: the near walls are glass (%d pieces)"), FlatGlass), FlatGlass > 0);
+	P->SetSeeInside(false); P->Tick(0.016f);
+	TestTrue(TEXT("5. \"add 1floor more\" changes the draft"), P->Say(TEXT("add 1floor more"), Reply) && P->HasOpenProposal());
+	SettleProjection(P);
+	P->Say(TEXT("approve"), Reply);
+	TestTrue(TEXT("6. \"approve\" is refused over the 25 lakh budget, as in the live run"), P->DesignVersion() == 0 && Reply.Contains(TEXT("approve over budget")));
+	TestTrue(TEXT("   \"approve over budget\" builds it"), P->Say(TEXT("approve over budget"), Reply) && P->DesignVersion() > 0);
+	SettleProjection(P);
+	AddInfo(Reply.Left(200));
+	CollectAsTheAppDoes();   // the draft's pieces are gone with the approval
+	P->SetSeeInside(true); P->Tick(0.016f);
+	TestTrue(FString::Printf(TEXT("7. Inside on the built two-floor house: the near walls are glass (%d wall pieces)"), WallsGlass()), WallsGlass() > 0);
+	P->SetSeeInside(false);
 	return true;
 }
 

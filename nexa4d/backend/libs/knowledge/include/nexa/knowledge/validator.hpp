@@ -266,11 +266,19 @@ inline std::vector<std::string> wordsOf(const std::string& s) {
   return out;
 }
 inline bool endsWith(const std::string& s, const char* suffix) { const std::string x(suffix); return s.size() >= x.size() && s.compare(s.size() - x.size(), x.size(), x) == 0; }
-/** "engine" is in "Single-cylinder four-stroke engines"; "cycle" is not in "engine". Plurals are tolerated, substrings are not. */
+/** "engine" is in "Single-cylinder four-stroke engines"; "cycle" is not in "engine". Plurals are tolerated, substrings are not:
+ *  the plurals English makes of a head - +s, +es, y to ies ("storey"/"stories"), f or fe to ves ("bookshelf"/"bookshelves",
+ *  2026-10-30: "Make three bookshelves" has the head "bookshelf", which "+s" never reached). */
 inline bool namesTheHead(const std::string& subject, const std::string& head) {
   const std::string h = lower(head);
-  for (const auto& w : wordsOf(subject))
-    if (w == h || w == h + "s" || w == h + "es" || w + "s" == h || w + "es" == h) return true;
+  std::vector<std::string> forms{h, h + "s", h + "es"};
+  if (h.size() > 1 && h.back() == 'y') forms.push_back(h.substr(0, h.size() - 1) + "ies");
+  if (h.size() > 1 && h.back() == 'f') forms.push_back(h.substr(0, h.size() - 1) + "ves");
+  if (h.size() > 2 && h.compare(h.size() - 2, 2, "fe") == 0) forms.push_back(h.substr(0, h.size() - 2) + "ves");
+  for (const auto& w : wordsOf(subject)) {
+    if (std::find(forms.begin(), forms.end(), w) != forms.end()) return true;
+    if (w + "s" == h || w + "es" == h) return true;
+  }
   return false;
 }
 inline std::string relationWhere(const PhysicalRelation& r) { return r.from + "|" + name(r.type) + "|" + r.to; }

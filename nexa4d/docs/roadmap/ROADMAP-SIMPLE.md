@@ -216,6 +216,20 @@ stranger's whole journey proven with only the screen's words. Plan: `NEXA-OUTCOM
 - [x] Your run and ruling: approved 2026-10-29 ("what we have tested and it is working i am approving that point"), after your runs of 29 Oct 04:44 and 15:31 (every reply Requested / Assumed / Verified / Now; "make roof flat", "remove roof", "take back", "take bake" read as "take back")
 - [ ] Not built, for your ruling: "put the kitchen on the left" - the room layout has no side yet (record, open items)
 
+## Before N11 — a design from any brief, learned, never hard-coded (the owner's decision, 2026-10-29: option A)
+
+**Done when:** an ordinary brief in any words ("a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 30 lakh") is read whole, the numbers are worked out from rules NEXA's own model read in its documents and from what it learned from checked examples, the house is laid out inside its plot and verified against every value of the brief - on a wide generated exam whose held-out half the agent never reads while building, and on the owner's own briefs in the app. No example, plot size, budget or room list in the code. Plan: `NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md`.
+
+- [x] G1. Read a brief's numbers (a reading checkpoint only): numbers, units, what each is about; a word NEXA does not know is asked of its local model and saved as the model's proposal (no model is trained); my own template exam with a held-out half; the check that keeps domain numbers and words out of the reading code (2026-10-29/30; held-out half of the template exam 801 right, 67 said as not understood, 0 wrong, 0 missed with nothing said; record `docs/baseline/DESIGN-FROM-ANY-BRIEF-G1-RECORD-2026-10-29.md`)
+- [x] A brief whose answer names rooms and no floor is built, on one floor NEXA assumes and says; the reply holds the house against the plot given (2026-10-30; the chain of 01:06 PASSED, 79 of 79, 0 violations, 50 of 50; the owner's brief built in the app; record `docs/baseline/BRIEF-HOUSE-BUILT-RECORD-2026-10-29.md`). NOT designed from the brief: it covers the whole plot and its foundation, walls and roof reach past it; one bedroom; every room the same size; budget and road not used (G2 to G5)
+- [ ] [you] Your run and ruling: type your brief in the app; NEXA builds a house and says plainly, under Verified, what of your brief it does not use yet and that parts of the house reach past your plot
+- [ ] G2. NEXA learns what a brief needs from its documents (plots, setbacks, coverage, floor area ratio, room sizes, parking)
+- [ ] G3. The numbers: buildable area, floors, floor area, least room sizes, each with its premises
+- [ ] G4. The rooms, from the brief, learned examples and the documents
+- [ ] G5. The layout inside the plot, not only one corridor
+- [ ] G6. Verify every brief value on the world; learn from accepted designs; the owner's briefs in the app
+- [ ] [you] Decisions, each when its checkpoint needs it: a cost source (G3), examples to learn from (G4, G5), which city's bye-laws (G2)
+
 ---
 
 ## N11 — the packaged home — Cycle 3

@@ -577,7 +577,12 @@ void ANexaStudioGameMode::BeginPlay()
 			{
 				Fits = FIntPoint(FMath::Min(AskedW, RoomW), FMath::Min(AskedH, RoomH));
 			}
-			if (Settings->GetFullscreenMode() != EWindowMode::Windowed || Settings->GetScreenResolution() != Fits)
+			// Held against the window as it IS, not only the size saved from the last run (2026-11-04, the owner's run of 07:06:
+			// the run before had saved 1200x572, so the saved size already matched and nothing was resized - the window stayed
+			// at the launcher's 1600x900 on a 1280x672 desktop, and the owner saw a grey screen with the name alone; the run
+			// after would have worked, the one after that failed again)
+			const FIntPoint Actual = (GEngine && GEngine->GameViewport && GEngine->GameViewport->Viewport) ? GEngine->GameViewport->Viewport->GetSizeXY() : Fits;
+			if (Settings->GetFullscreenMode() != EWindowMode::Windowed || Settings->GetScreenResolution() != Fits || Actual != Fits)
 			{
 				Settings->SetFullscreenMode(EWindowMode::Windowed);
 				Settings->SetScreenResolution(Fits);
@@ -624,6 +629,10 @@ void ANexaStudioGameMode::BeginPlay()
 		bConversationDone = ConversationSentences.Num() == 0;
 		NEXA_UE_LOG(Display, TEXT("NexaConversation: %d sentence(s) to say once the request is understood"), ConversationSentences.Num());
 	}
+	FParse::Value(FCommandLine::Get(), TEXT("NexaWaitShots="), WaitShotEvery);
+	FParse::Value(FCommandLine::Get(), TEXT("NexaWaitSayAfter="), WaitSayAfter);
+	if (FParse::Value(FCommandLine::Get(), TEXT("NexaWaitSay="), WaitSay) && !WaitSay.IsEmpty())
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: \"%s\" is said once while the model works, after %.0f s"), *WaitSay, WaitSayAfter);
 	if (P && bSpoken)
 	{
 		// the product loop: a sentence typed by a person becomes the thing on screen
@@ -771,6 +780,7 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 	if (!P) return;
 	// a step is settled when the model has answered and every build it started has landed
 	const bool bSettled = P->HasUnderstanding() && !P->IsUnderstanding() && !P->IsCreating() && !P->HasPendingProjectionWork();
+	if (P->IsUnderstanding()) StepWaiting(DeltaSeconds, P); else { WaitClock = 0.f; LastWaitShotAt = 0.f; }
 	if (!bSettled) { ConversationWait = 0.f; return; }
 	ConversationWait += DeltaSeconds;
 	if (!bConversationShotTaken)
@@ -784,7 +794,12 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 		// the world's content hash at every step, so a run can be judged exactly from its log (N8: taken back = the same hash)
 		const FString State = (P->RefusalText().IsEmpty() ? FString::Printf(TEXT("admitted, %d entities in the world"), P->EntityCount()) : TEXT("refused: ") + P->RefusalText())
 		                    + FString::Printf(TEXT(", hash %llu"), P->ContentHash());
-		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s"), ConversationStep, *Name, *State);
+		// the view, the clock and the draft as they stand at this picture (2026-10-31), so a picture can be judged from the log
+		const nexa::revision::Proposal* Open = P->HasOpenProposal() ? P->GetOpenProposal() : nullptr;
+		const FString Shown = FString::Printf(TEXT("version %llu, proposal %s, inside %s, time %.2f of %.2f s%s, %d draft pieces (%d glass, %d lifted)"),
+			(unsigned long long)P->DesignVersion(), Open ? *FString::Printf(TEXT("#%llu open (%s)"), (unsigned long long)Open->id, Open->new_design ? TEXT("a whole design") : TEXT("a change")) : TEXT("none"),
+			P->SeeInside() ? TEXT("on") : TEXT("off"), P->GetTime(), P->GetDuration(), P->IsPlaying() ? TEXT(" playing") : TEXT(""), P->ProposalGhostCount(), P->GlassPieces(), P->LiftedPieces());
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s; %s"), ConversationStep, *Name, *State, *Shown);
 		bConversationShotTaken = true;
 		return;
 	}
@@ -792,11 +807,20 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 	if (ConversationStep < ConversationSentences.Num())
 	{
 		const FString Sentence = ConversationSentences[ConversationStep].TrimStartAndEnd();
+		ANexaPlayerController* PC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController());
+		const TSharedPtr<SNexaStudioPanel> Panel = PC ? PC->GetPanel() : nullptr;
+		// "@realview", "@inside", "@timeline", "@play", "@pause", "@scrub:0.5", "@takeback", "@putback": a control pressed, not
+		// words said (2026-10-31, the owner's run of 09:15: the buttons had never been pressed by any run of mine)
+		if (Sentence.StartsWith(TEXT("@")))
+		{
+			const FString After = PressControl(Sentence.Mid(1));
+			NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d pressed \"%s\" -> %s"), ConversationStep + 1, *Sentence, *After);
+			++ConversationStep; ConversationWait = 0.f; bConversationShotTaken = false;
+			return;
+		}
 		// through the command bar, as a person types it, so the reply line in the next picture is NEXA's answer to this
 		// sentence (until 2026-10-02 it went to the subsystem directly, and every later picture still showed the first
 		// build's reply); the subsystem alone when no panel is up
-		ANexaPlayerController* PC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController());
-		const TSharedPtr<SNexaStudioPanel> Panel = PC ? PC->GetPanel() : nullptr;
 		FString Reply; const bool bDone = Panel.IsValid() ? Panel->SendAsTyped(Sentence, Reply) : P->Say(Sentence, Reply);
 		// one log line per step, so the judge (qa/tools/judge-studio-modification.py) reads the whole reply: the contract's
 		// blocks (2026-10-28) are joined with " | "
@@ -806,6 +830,62 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 	}
 	NEXA_UE_LOG(Display, TEXT("NexaConversation: done after %d sentence(s); the picture sequence continues"), ConversationSentences.Num());
 	bConversationDone = true;
+}
+
+// While the model works (2026-11-04): what a person sees in those minutes, photographed every WaitShotEvery seconds with
+// the progress note, the sketch and the card beside each picture; and one sentence said part-way, through the command bar.
+// No picture before the model has answered once: a readback while its 5 GB load ran crashed D3D12 (2026-09).
+void ANexaStudioGameMode::StepWaiting(float DeltaSeconds, UNexaProjectionSubsystem* P)
+{
+	WaitClock += DeltaSeconds;
+	if (P->UnderstandingStage() < 1) return;
+	FString Note; int32 Stage = -1; P->UnderstandingNoteAndStage(Note, Stage);
+	ANexaPlayerController* PC = Cast<ANexaPlayerController>(GetWorld()->GetFirstPlayerController());
+	const TSharedPtr<SNexaStudioPanel> Panel = PC ? PC->GetPanel() : nullptr;
+	if (bUiShot && WaitShotEvery > 0.f && WaitClock - LastWaitShotAt >= WaitShotEvery)
+	{
+		LastWaitShotAt = WaitClock;
+		const FString Name = FString::Printf(TEXT("waiting-%d-%02d"), ConversationStep, WaitShotIndex++);
+		FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, Name + TEXT(".png")), true, false);
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: waiting (%s) %.0f s into the request - stage %d \"%s\"; %d sketch pieces (%s); card \"%s\""), *Name, WaitClock, Stage, *Note,
+			P->SketchGhostCount(), P->SketchIsAHouse() ? TEXT("a house") : TEXT("parts as glass"), Panel.IsValid() ? *Panel->CardLabel() : TEXT("no panel"));
+	}
+	if (!WaitSay.IsEmpty() && !bWaitSaid && WaitClock >= WaitSayAfter)
+	{
+		bWaitSaid = true;
+		FString Reply; const bool bDone = Panel.IsValid() ? Panel->SendAsTyped(WaitSay, Reply) : P->Say(WaitSay, Reply);
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: during the wait said \"%s\" -> %s%s"), *WaitSay, bDone ? TEXT("") : TEXT("(refused) "), *Reply.Replace(TEXT("\r\n"), TEXT(" | ")).Replace(TEXT("\n"), TEXT(" | ")));
+		if (bUiShot) { LastWaitShotAt = WaitClock - WaitShotEvery + 4.f; }   // the next picture, four seconds on, shows the reply
+	}
+}
+
+// A control pressed for the picture harness (2026-10-31). A mode button is clicked where the panel says it stands - the
+// pointer moved there and pressed, as the camera report clicks Inside - so the picture shows what a click shows; the slider,
+// play, pause, take back and put back go through the panel's own handlers, the same code their widgets run.
+FString ANexaStudioGameMode::PressControl(const FString& Name)
+{
+	const TSharedPtr<SNexaStudioPanel> Panel = UiPanel();
+	if (!Panel.IsValid()) return TEXT("no panel to press");
+	const FString N = Name.ToLower().TrimStartAndEnd();
+	ENexaMode Mode = ENexaMode::RealView; bool bMode = true;
+	if (N == TEXT("realview")) Mode = ENexaMode::RealView; else if (N == TEXT("inside")) Mode = ENexaMode::Inside; else if (N == TEXT("timeline")) Mode = ENexaMode::Timeline; else bMode = false;
+	FVector2D At;
+	TSharedPtr<SWindow> Window = (GEngine && GEngine->GameViewport) ? GEngine->GameViewport->GetWindow() : nullptr;
+	if (bMode && Window.IsValid() && Panel->ModeButtonCentre(Mode, At))
+	{
+		FSlateApplication& Slate = FSlateApplication::Get();
+		Window->BringToFront(true);
+		Slate.SetAllUserFocus(Window, EFocusCause::SetDirectly);
+		Slate.SetCursorPos(At);
+		FPointerEvent Hover(0, At, At, TSet<FKey>(), EKeys::Invalid, 0.f, FModifierKeysState());
+		Slate.ProcessMouseMoveEvent(Hover);
+		FPointerEvent Down(0, At, At, TSet<FKey>(), EKeys::LeftMouseButton, 0.f, FModifierKeysState());
+		Slate.ProcessMouseButtonDownEvent(Window->GetNativeWindow(), Down);
+		FPointerEvent Up(0, At, At, TSet<FKey>(), EKeys::LeftMouseButton, 0.f, FModifierKeysState());
+		Slate.ProcessMouseButtonUpEvent(Up);
+		return FString::Printf(TEXT("clicked at (%.0f, %.0f): %s"), At.X, At.Y, *Panel->PressControl(TEXT("state")));
+	}
+	return (bMode ? TEXT("button not laid out, pressed through its handler: ") : TEXT("through its handler: ")) + Panel->PressControl(N);
 }
 
 void ANexaStudioGameMode::StepUiShot(float DeltaSeconds)
@@ -1034,6 +1114,22 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 					NEXA_UE_LOG(Display, TEXT("NexaFrame: %s"), !bSameThing ? TEXT("a new thing, framed from the home angle") : bStillFits ? TEXT("the same thing built again; the view is kept") : TEXT("the same thing, grown; fitted again from the same angle"));
 				}
 			NEXA_UE_LOG(Display, TEXT("NexaCreated: %d parts"), P->EntityCount());
+		}
+		// a design proposed or sketched while nothing stands (2026-10-30, checkpoint C): nothing was built to frame, so the
+		// glass it is drawn as is framed from the home angle, with the ground under it
+		else if (P->ProposalJustDrawn() && P->EntityCount() == 0)
+		{
+			if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+				if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn()))
+				{
+					const FBox B = P->OverlayBounds();
+					if (B.IsValid)
+					{
+						if (!LastFramedBounds.IsValid || !LastFramedBounds.ExpandBy(LastFramedBounds.GetExtent().Size() * 0.1f).IsInside(B)) { Cam->FitTo(B); Cam->PresetHome(); LastFramedBounds = B; }
+						PlaceGround(B);
+						NEXA_UE_LOG(Display, TEXT("NexaFrame: a design drawn as glass, nothing built; framed from the home angle"));
+					}
+				}
 		}
 	}
 	if (bCapture) StepCapture(DeltaSeconds);

@@ -1,0 +1,36 @@
+{
+  "schema": "nexa.no-domain-literals.v1",
+  "purpose": "Rule 3 of docs/roadmap/NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md: the design code holds no number and no word about a kind of building or room. Every file listed under 'files' is scanned by qa/tools/check-no-domain-literals.py with the native suites. A word or number allowed here is allowed for the reason written beside it, which the owner can read; nothing else is.",
+  "files": [
+    "backend/libs/application/include/nexa/application/brief.hpp",
+    "backend/libs/application/include/nexa/application/brief_reply.hpp",
+    "backend/libs/application/include/nexa/application/brief_programme.hpp",
+    "backend/libs/planning/include/nexa/planning/contained_spaces.hpp"
+  ],
+  "forbidden_words_from": [
+    "qa/tests/prompts/BRIEF-EXAM-TEMPLATES-v1.json",
+    "backend/assets/knowledge/vocabulary/brief-vocabulary-v1.json"
+  ],
+  "allowed_words": {
+    "side": "a field of the vocabulary's schema and of a brief item: the side of the site a road meets (the value comes from the data file)",
+    "length": "a dimension id of the vocabulary's schema ('length', 'area', 'money', 'count'); the units that have it are data",
+    "size": "part of the vocabulary's schema key 'names_a_size' (a role flag the data file sets)"
+  },
+  "allowed_numbers": {
+    "0": "zero",
+    "1": "one: a single token, word or step",
+    "2": "two: the two numbers of an extent, or a tens word and a ones word making one number",
+    "3": "thousands are grouped in threes when a sum is written out (3,000,000)",
+    "5": "the slip rule: one letter off a learned word of five letters or more (the same rule as the sentence reader's slips)",
+    "10": "base ten: a tens number word and a ones number word below ten make one number ('twenty five')",
+    "48": "the size of a character buffer for printing one number",
+    "128": "0x80: the first byte of a character written in more than one byte (UTF-8), so a symbol such as the rupee sign is read whole",
+    "1e-9": "a tolerance: two numbers are taken as the same number when they differ by less than this; not a size"
+  },
+  "debt": {
+    "backend/libs/creation/include/nexa/creation/procedural/service_planner.hpp": "the fixed room set (line 180) and the plot edge 3 m beyond the walls (line 46)",
+    "backend/libs/creation/include/nexa/creation/procedural/storey_planner.hpp": "the 8 m by 6 m footprint when nothing is sized (line 44) and the planner's other conventions",
+    "backend/libs/planning/include/nexa/planning/vocabulary.hpp": "word lists for kinds of rooms (line 160)",
+    "backend/libs/application/include/nexa/application/request_anchor.hpp": "the quality words that swallow 'budget' (line 154) and the other word lists"
+  }
+}

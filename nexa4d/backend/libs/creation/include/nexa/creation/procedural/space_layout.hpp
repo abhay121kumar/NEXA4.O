@@ -17,9 +17,13 @@
 // Nothing here is about dwellings. A level, a spine and enclosed regions off it describe a school corridor, a ward
 // block, a workshop mezzanine or an office floor equally well. There is no category word in this file.
 //
+// A space someone said is INSIDE another (2026-10-30) is not put on a band: once the band stands it is placed in its
+// host's far corner, against the outer wall, and entered from the host (planning/contained_spaces.hpp). The host's share
+// of the band holds both, so the host keeps the area it was asked for.
+//
 // What it cannot do, and reports as unresolved rather than approximating: curved or non-rectangular boundaries,
-// open-plan regions with no door, split levels, spaces that must be inside other spaces, and any level whose area
-// cannot give every space the area it was asked for.
+// open-plan regions with no door, split levels, a space inside a space that is itself inside another, and any level
+// whose area cannot give every space the area it was asked for.
 #pragma once
 
 #include <algorithm>
@@ -30,6 +34,7 @@
 
 #include "nexa/foundation/logger.hpp"
 #include "nexa/planning/band_layout.hpp"
+#include "nexa/planning/contained_spaces.hpp"
 #include "nexa/planning/layout_proposer.hpp"
 #include "nexa/planning/space_programme.hpp"
 
@@ -86,9 +91,11 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
     return out;
   }
 
+  // a space asked to stand beside another (checkpoint G): which part it goes beside, for its band
+  std::map<std::string, std::string> besideOf;
+  for (const auto& want : programme) if (!want.beside.empty()) besideOf[want.part_id] = want.beside;
   // ---- quantities become instances, and every instance ends up on a level
   std::vector<detail::SpaceInstance> instances;
-  std::size_t unassigned = 0;
   for (const auto& want : programme) {
     if (want.quantity <= 0) { out.unresolved.push_back(want.name + " was asked for " + std::to_string(want.quantity) + " times"); continue; }
     for (int n = 1; n <= want.quantity; ++n) {
@@ -98,11 +105,45 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
       inst.name = want.quantity > 1 ? want.name + " " + std::to_string(n) : want.name;
       inst.min_area_m2 = want.min_area_m2;
       inst.level = want.level;
-      if (inst.level < 0 || inst.level >= static_cast<int>(levels.size())) { inst.level = -1; ++unassigned; }
+      if (inst.level < 0 || inst.level >= static_cast<int>(levels.size())) inst.level = -1;
       instances.push_back(inst);
     }
   }
   if (instances.empty()) return out;
+
+  // ---- a space asked to be inside another (2026-10-30) goes in one of its host's instances, in turn, and is carved from
+  //      it once its band stands; the host's share of the band holds both. A host that is itself inside another, or that
+  //      is not laid out, is said and nothing is carved.
+  std::map<std::string, std::vector<nexa::planning::ContainedSpace>> innerOf;   // host instance -> what goes inside it
+  std::map<std::string, double> ownArea;                                          // host instance -> its own least area
+  {
+    std::map<std::string, const RequestedSpace*> wantOf;
+    for (const auto& want : programme) wantOf[want.part_id] = &want;
+    std::map<std::string, std::vector<std::string>> hostInstances;
+    for (const auto& inst : instances) hostInstances[inst.part_id].push_back(inst.id);
+    std::map<std::string, int> placed;
+    std::vector<detail::SpaceInstance> outer;
+    for (const auto& inst : instances) {
+      const RequestedSpace& want = *wantOf.at(inst.part_id);
+      if (want.inside_of.empty()) { outer.push_back(inst); continue; }
+      const auto hosts = hostInstances.find(want.inside_of);
+      const auto hostWant = wantOf.find(want.inside_of);
+      if (hosts == hostInstances.end() || hostWant == wantOf.end()) {
+        out.unresolved.push_back(inst.name + " was asked to be inside " + want.inside_name + ", which is not laid out as a room");
+        continue;
+      }
+      if (!hostWant->second->inside_of.empty()) {
+        out.unresolved.push_back(inst.name + " was asked to be inside " + want.inside_name + ", which is itself inside " + hostWant->second->inside_name + "; a room in a room in a room is not laid out yet");
+        continue;
+      }
+      const std::string& host = hosts->second[static_cast<std::size_t>(placed[inst.part_id]++) % hosts->second.size()];
+      innerOf[host].push_back({{inst.id, inst.part_id, inst.name, inst.min_area_m2, inst.min_area_m2 > 0.0}, host});
+    }
+    instances.swap(outer);
+    for (const auto& inst : instances) ownArea[inst.id] = inst.min_area_m2;
+  }
+  std::size_t unassigned = 0;
+  for (const auto& inst : instances) if (inst.level < 0) ++unassigned;
 
   // Nothing said which level a space belongs on. Spreading them evenly is NEXA's choice, not the request's, so it is
   // recorded as an assumption with that provenance rather than presented as something the person asked for.
@@ -129,7 +170,12 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
     // the frame (a spine along the longer axis, a band each side) and the split of the spaces between the bands, largest
     // first to the emptier band: planning/band_layout.hpp levelBands, the same rule the synthetic cases use (L1)
     std::vector<nexa::planning::BandSpaceCase> spacesHere;
-    for (const auto& inst : here) spacesHere.push_back({inst.id, inst.part_id, inst.name, inst.min_area_m2, inst.min_area_m2 > 0.0});
+    for (const auto& inst : here) {
+      // a host's share holds what goes inside it as well as itself (2026-10-30)
+      double area = inst.min_area_m2;
+      if (const auto in = innerOf.find(inst.id); in != innerOf.end()) for (const auto& s : in->second) area += s.space.min_area_m2;
+      spacesHere.push_back({inst.id, inst.part_id, inst.name, area, area > 0.0, besideOf.count(inst.part_id) ? besideOf.at(inst.part_id) : std::string()});
+    }
     // as tall as its storey, so a room's walls reach the floor above (N8 step 2: they stood 2.7 m in a 3.5 m storey)
     const double storeyHeight = levels[li].height_m > 0.0 ? levels[li].height_m : opt.wall_height_m;
     const nexa::planning::LevelBands lb = nexa::planning::levelBands(level, levels[li].name, storeyHeight, lx0, ly0, lx1, ly1, spacesHere, opt);
@@ -154,6 +200,15 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
       }
       const std::string failed = nexa::planning::buildBand(bc, cuts, opt, out);
       if (!failed.empty()) { out.unresolved.push_back(failed); break; }
+      // what goes inside a room of this band, carved from it now that it stands (2026-10-30)
+      std::string carved;
+      for (const auto& s : bc.spaces) {
+        const auto in = innerOf.find(s.id);
+        if (in == innerOf.end()) continue;
+        carved = nexa::planning::carveContained(bc, s.id, ownArea[s.id], in->second, opt, out);
+        if (!carved.empty()) break;
+      }
+      if (!carved.empty()) { out.unresolved.push_back(carved); break; }
     }
   }
 
@@ -171,8 +226,10 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
       if (touch_vertically || touch_horizontally) { a.adjacent.push_back(b.id); b.adjacent.push_back(a.id); }
     }
 
-  // ---- and the result is checked against the request, not trusted because the algorithm ran to the end
-  const auto failures = nexa::planning::checkLayout(out, programme, ix0, iy0, ix1, iy1);
+  // ---- and the result is checked against the request, not trusted because the algorithm ran to the end: a space asked
+  //      to be inside another must adjoin it and be entered from it
+  auto failures = nexa::planning::checkLayout(out, programme, ix0, iy0, ix1, iy1);
+  for (const auto& f : nexa::planning::checkContained(out, programme)) failures.push_back(f);
   for (const auto& f : failures)
     if (std::find(out.unresolved.begin(), out.unresolved.end(), f) == out.unresolved.end()) out.unresolved.push_back(f);
   return out;

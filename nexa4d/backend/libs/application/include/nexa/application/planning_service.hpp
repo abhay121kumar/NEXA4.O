@@ -14,6 +14,10 @@
 // thing is called: a part with the role 'level' requires a storey stack whether the subject is "home" or "xyz".
 #pragma once
 
+#include <cmath>
+#include <cstdio>
+#include <functional>
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -21,6 +25,7 @@
 #include "nexa/application/derivations.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/knowledge/graph.hpp"
+#include "nexa/knowledge/relations.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/application/completion.hpp"
 #include "nexa/application/request_anchor.hpp"
@@ -61,6 +66,27 @@ class SemanticPlanner final : public IPhysicalPlanner {
       // the person's own words, for a provider that assumes what people DO in the thing (2026-10-27): the sentence they
       // said, else the subject they named - never what the model called it
       s.request.words = g.source_prompt.empty() ? g.requested_subject : g.source_prompt + " " + g.requested_subject;
+      s.request.level_basis = anchor.level_basis;
+      // the occupied spaces the person's brief asks for, by kind and how many, with who gave each meaning (2026-10-30)
+      for (const auto& b : g.brief.spaces) {
+        const std::string who = b.source.substr(0, b.source.find(", \""));
+        RequestConstraints::SpaceAsk ask; ask.kind = b.kind; ask.count = b.count; ask.names = b.names;
+        // with why the number is what it is when none was said ("separate toilet": one, named once; checkpoint D)
+        ask.basis = "your \"" + b.said + "\"" + (b.count_basis.empty() ? std::string() : " (" + b.count_basis + ")");
+        if (!b.word.empty() && b.word != b.kind)
+          ask.basis += ", read by what \"" + b.word + "\" means" + (b.meaning_by == "document" ? ", as " + who + " defines it"
+                                                                   : b.meaning_by == "model" ? ", as NEXA's model read it (not checked by a person)" : std::string());
+        s.request.spaces.push_back(ask);
+      }
+      // the kinds of space the brief says stand beside each other or share a wall (checkpoint G, 2026-10-31): a layout keeps
+      // them together; the relation is the knowledge layer's stored one, never read from words here
+      auto namesOf = [&](const std::string& kind) { for (const auto& b : g.brief.spaces) if (b.kind == kind) return b.names; return std::vector<std::string>{kind}; };
+      for (const auto& r : g.brief.relations) {
+        const auto* spec = nexa::knowledge::specNamed(r.predicate);
+        if (r.denied || r.from.empty() || !spec || (spec->type != nexa::knowledge::RelationType::AdjacentTo && spec->type != nexa::knowledge::RelationType::AttachedTo)) continue;
+        RequestConstraints::KeepTogether t; t.a = namesOf(r.from); t.b = namesOf(r.to); t.shares_wall = r.shares_wall; t.said = r.said;
+        s.request.together.push_back(t);
+      }
     }
     s.subject = g.subject.empty() ? g.requested_subject : g.subject;
     s.subject_type = "understood." + vocabulary::slugify(s.subject.empty() ? "thing" : s.subject);
@@ -161,6 +187,17 @@ class SemanticPlanner final : public IPhysicalPlanner {
     else if (s.request.levelRequirementIsResolved() && *s.request.level_count > 0)
       need("construction.storey-stack/v1", "the request asks for " + std::to_string(*s.request.level_count)
                                            + " stacked levels and the answer represents none");
+    // Rooms stand on a floor (2026-10-29, the owner's brief "a house for a family of 4 on a 60 by 30 feet plot beside the
+    // road, budget 30 lakh"): the answer named a bedroom, a kitchen and a living room and no floor, the request said
+    // nothing of floors, so the one provider that lays rooms out was never considered and every room was refused. A
+    // storey is what contains spaces (the Building Topology Ontology: a storey "is intended to contain one or more
+    // spaces"), so rooms need at least one floor and require the storey stack. How many floors - one - is that
+    // provider's assumption, not the ontology's, said with its reason (demands()). Only for a place the PERSON's words
+    // say people live in, as the rooms assumed for a home are; never when the floors asked for contradict each other,
+    // which is reported and never built to.
+    else if (!s.request.level_count && s.request.level_conflict.empty() && vocabulary::placeToLiveIn(s.request.words)
+             && !s.idsWithRole(SemanticRole::Space).empty())
+      need("construction.storey-stack/v1", "rooms stand on a floor, and the answer names rooms but no floor: " + joined(s.idsWithRole(SemanticRole::Space)));
     const auto openings = s.idsWithRole(SemanticRole::Opening);
     std::vector<std::string> opensThrough; for (const auto& r : s.relations) if (r.type == "opens_through") opensThrough.push_back(r.from + " opens_through " + r.to);
     if (!openings.empty() || !opensThrough.empty()) need("assembly.host-opening/v1", openings.empty() ? joined(opensThrough) : "parts with the role opening: " + joined(openings));
@@ -296,6 +333,9 @@ class WorldPlanningService {
    */
   void useSizeRules(std::vector<nexa::knowledge::NormalizedClaim> rules) { rules_ = std::move(rules); }
   std::size_t sizeRuleCount() const { return rules_.size(); }
+  /** How a brief is read into what the design holds (2026-10-30): the composition root's reader (application/
+   *  brief_programme.hpp over its vocabulary and the meanings it has). Without one nothing is read, as before. */
+  void useBriefReader(std::function<nexa::knowledge::BriefRead(const std::string&)> reader) { brief_reader_ = std::move(reader); }
 
   /** `revision`: which build of this understanding this is (1 for the first; a preview or a rebuild after a change is the next). Recorded in every entity's origin. */
 
@@ -346,10 +386,19 @@ class WorldPlanningService {
                                  const std::vector<nexa::knowledge::KnowledgeClaim>& candidates,
                                  const std::vector<std::string>& request_words,
                                  CompletionReport& report, int revision = 1) const {
+    // what the person's brief asks the design to hold (2026-10-30): read from their first sentence and kept in the
+    // understanding, so the plan, admission and the account all read the same facts
+    if (brief_reader_ && understanding.graph.brief.empty() && !understanding.graph.source_prompt.empty()) {
+      // where it is built, when the person said it after the brief (checkpoint E): kept, the first sentence does not say it
+      const nexa::knowledge::BriefPlace said = understanding.graph.brief.place;
+      understanding.graph.brief = brief_reader_(understanding.graph.source_prompt);
+      if (understanding.graph.brief.place.empty()) understanding.graph.brief.place = said;
+    }
     PlanOutcome out = planAndComplete(understanding, candidates, request_words, report, revision);
     // what the answer left open and this thing's builder settles in its own design (which part a floor stands on, what a
     // way between floors joins): NEXA takes it as its own assumption, builds, and says it (never asked first)
     out = adoptOpenDesign(understanding, std::move(out), report, revision);
+    out = fitThePlot(understanding, std::move(out), report, revision);
     if (rules_.empty() || !out.ok) return out;
     // What stands, held against the documents NEXA read (2026-10-22, plan S4): a size that breaks a rule for this case,
     // and that nobody stated, is set to the rule's number in the understanding and the thing is planned once more, so
@@ -393,6 +442,110 @@ class WorldPlanningService {
    * person was asked first ("What carries the ground floor?", the owner's run of 22 Oct 12:46). Generic: the links are
    * the builder's, taken by relation type; no part is named here.
    */
+  /**
+   * The thing inside the plot the person gave (2026-10-31, checkpoint G of the owner's ruling; answer 16: "verify plot
+   * bounds"). Its pieces are measured on the plan - the services NEXA runs out to the street and the sewer left aside, as
+   * they leave the house on purpose - long side against long side. When they reach past the plot, every plan size nobody
+   * stated that makes the storeys, the foundation and the walls as large as they are is made smaller by as much as the
+   * pieces reach past, and the thing is planned once more; what was done is said as NEXA's. A size the person stated is
+   * never changed (the account then says it reaches past), and a plan the smaller sizes break keeps the one before.
+   */
+  PlanOutcome fitThePlot(nexa::knowledge::ValidatedPhysicalGraph& understanding, PlanOutcome out, CompletionReport& report, int revision) const {
+    using nexa::knowledge::Measure;
+    const std::vector<double>& site = understanding.graph.brief.site_m;
+    if (!out.ok || site.size() != 2 || site[0] <= 0.0 || site[1] <= 0.0) return out;
+    // a size the person stated that no side of the plot can hold (2026-10-31, the owner's "add a bedroom 50 m wide" on a
+    // 12.19 m by 9.14 m plot: first drawn as a block on the roof, then laid out inside the floor as if 50 m had not been
+    // said): refused by the plan with the size and the plot named, before anything is measured on the plan - the room
+    // layout keeps every room inside its floor whatever was said, so the plan's reach cannot show it; never made smaller
+    // (the size is theirs) and never kept and merely said - a stated size wins unless a hard rule is broken (the owner's
+    // answer 9), and the plot's edge is one
+    const double plotLongSide = std::max(site[0], site[1]), plotShortSide = std::min(site[0], site[1]);
+    for (const auto& d : understanding.graph.dimensions) {
+      if (d.provenance != nexa::knowledge::Provenance::UserStated || (d.measure != Measure::Length && d.measure != Measure::Width)) continue;
+      if (d.si() <= plotLongSide + 0.01) continue;
+      const auto* p = understanding.graph.part(d.part);
+      char said[240];
+      std::snprintf(said, sizeof said, "the %s you asked for is %.2f m %s, and no side of the plot you gave (%.2f m by %.2f m) is that long; say a size that fits, or a bigger plot",
+                    p ? p->name.c_str() : d.part.c_str(), d.si(), d.measure == Measure::Length ? "long" : "wide", plotLongSide, plotShortSide);
+      out.ok = false; out.error_code = "PLOT_TOO_SMALL"; out.detail = said;
+      NEXA_LOG_INFO("Plot : refused - " + out.detail);
+      return out;
+    }
+    auto reach = [](const nexa::planning::CreationPlan& p, double& ex, double& ey) {
+      std::map<std::string, const nexa::planning::PlannedEntity*> byKey; for (const auto& e : p.entities) byKey[e.key] = &e;
+      double x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+      for (const auto& e : p.entities) {
+        if (!e.components.is_object() || !e.components.contains("detail") || !e.components.at("detail").is_object()) continue;
+        const std::string layer = e.components.at("detail").value("layer", std::string());
+        if (layer.empty() || layer == "service") continue;
+        if (!e.components.contains("geometry") || !e.components.at("geometry").is_object() || e.components.at("geometry").value("primitive", std::string()) != "box") continue;
+        const Json& gm = e.components.at("geometry");
+        const nexa::foundation::Transform w = nexa::planning::plan_frames::worldOf(byKey, e.key);
+        const double hx = gm.value("x", 0.0) / 2.0, hy = gm.value("y", 0.0) / 2.0, hz = gm.value("z", 0.0) / 2.0;
+        for (int k = 0; k < 8; ++k) {
+          const nexa::foundation::Vec3 c = w.apply(nexa::foundation::Vec3{(k & 1) ? hx : -hx, (k & 2) ? hy : -hy, (k & 4) ? hz : -hz});
+          x0 = std::min(x0, c.x); x1 = std::max(x1, c.x); y0 = std::min(y0, c.y); y1 = std::max(y1, c.y);
+        }
+      }
+      ex = x1 - x0; ey = y1 - y0;
+      return x1 > x0 && y1 > y0;
+    };
+    double ex = 0.0, ey = 0.0;
+    if (!reach(out.plan, ex, ey)) return out;
+    const double plotLong = std::max(site[0], site[1]), plotShort = std::min(site[0], site[1]);
+    const bool xLong = ex >= ey;
+    const double cutX = std::max(0.0, (xLong ? ex - plotLong : ex - plotShort)), cutY = std::max(0.0, (xLong ? ey - plotShort : ey - plotLong));
+    if (cutX <= 1e-3 && cutY <= 1e-3) return out;
+    // the plan sizes that make it as large as it is: the largest length and width the storeys, the foundation and the walls
+    // carry (nothing a person stated), each made smaller by as much as the pieces reach past, and a centimetre
+    double fx = 0.0, fy = 0.0;
+    for (const auto& d : understanding.graph.dimensions) {
+      const auto* p = understanding.graph.part(d.part);
+      if (!p || (p->role != nexa::knowledge::PartRole::Level && p->role != nexa::knowledge::PartRole::StructuralElement)) continue;
+      if (d.measure == Measure::Length) fx = std::max(fx, d.si()); else if (d.measure == Measure::Width) fy = std::max(fy, d.si());
+    }
+    const nexa::knowledge::ValidatedPhysicalGraph before = understanding;
+    bool changed = false, stated = false;
+    for (auto& d : understanding.graph.dimensions) {
+      const auto* p = understanding.graph.part(d.part);
+      if (!p || (p->role != nexa::knowledge::PartRole::Level && p->role != nexa::knowledge::PartRole::StructuralElement)) continue;
+      const bool isX = d.measure == Measure::Length && cutX > 1e-3 && std::fabs(d.si() - fx) < 0.01;
+      const bool isY = d.measure == Measure::Width && cutY > 1e-3 && std::fabs(d.si() - fy) < 0.01;
+      if (!isX && !isY) continue;
+      if (d.provenance == nexa::knowledge::Provenance::UserStated) { stated = true; continue; }
+      d.value = d.si() - (isX ? cutX : cutY) - 0.01; d.unit = nexa::knowledge::Unit::M;
+      d.provenance = nexa::knowledge::Provenance::Derived; d.source = "made smaller so it stands inside the plot you gave";
+      changed = true;
+    }
+    if (!changed) {
+      NEXA_LOG_INFO("Plot : the pieces reach past the plot you gave and " + std::string(stated ? "the size is yours, so NEXA keeps it" : "no plan size of it can be made smaller") + "; said in the account");
+      return out;
+    }
+    PlanOutcome again = plan(understanding, revision);
+    double ax = 0.0, ay = 0.0;
+    if (!again.ok || !reach(again.plan, ax, ay)) {
+      NEXA_LOG_WARNING("Plot : the thing could not be planned smaller (" + again.detail + "); the plan before stands");
+      understanding = before;
+      return out;
+    }
+    again.completion = out.completion;
+    if (!out.completion.is_null()) for (const auto& line : report.lines()) again.plan.assumptions.push_back(line);
+    // what the plan before said that planning again does not say anew (the builder's choices taken above), once each
+    for (const auto& a : out.plan.assumed) {
+      const bool said = std::any_of(again.plan.assumed.begin(), again.plan.assumed.end(), [&](const Json& b) {
+        return b.value("about", std::string()) == a.value("about", std::string()) && b.value("what", std::string()) == a.value("what", std::string()); });
+      if (!said) again.plan.assumed.push_back(a);
+    }
+    char words[200];
+    std::snprintf(words, sizeof words, "%.2f m by %.2f m, to stand inside the plot you gave (%.2f m by %.2f m); it reached %.2f m by %.2f m", ax, ay, site[0], site[1], ex, ey);
+    // first among NEXA's own choices, so the short account shows it: the thing was made smaller than the answer had it
+    again.plan.assumed.insert(again.plan.assumed.begin(), Json{{"about", ""}, {"about_name", ""}, {"what", "plan size"}, {"value", std::string(words)},
+                                      {"why", "nobody said how big it is, and the size NEXA had would reach past your plot"}, {"basis", "fitted"}, {"source", ""}, {"change", ""}});
+    NEXA_LOG_INFO("Plot : made smaller to stand inside the plot you gave - " + std::string(words));
+    return again;
+  }
+
   PlanOutcome adoptOpenDesign(nexa::knowledge::ValidatedPhysicalGraph& understanding, PlanOutcome out, CompletionReport& report, int revision) const {
     using nexa::knowledge::PhysicalRelation;
     using nexa::knowledge::RelationType;
@@ -424,14 +577,24 @@ class WorldPlanningService {
     trial = revalidate(trial);
     // every check of the understanding, read as admission reads them (before any mark that a piece was left out)
     bool checked = true;
+    std::string failingChecks;   // named in the log line below when the choices are not taken (2026-10-30)
     for (int i = 0; i <= static_cast<int>(nexa::knowledge::Dimension::DimensionBounds); ++i)
-      if (trial.assessment.of(static_cast<nexa::knowledge::Dimension>(i)) != nexa::knowledge::Outcome::Pass) checked = false;
+      if (trial.assessment.of(static_cast<nexa::knowledge::Dimension>(i)) != nexa::knowledge::Outcome::Pass) {
+        checked = false;
+        failingChecks += (failingChecks.empty() ? "" : ", ") + std::string(nexa::knowledge::name(static_cast<nexa::knowledge::Dimension>(i)));
+      }
     if (degraded) trial.markDegraded(original, removed);
     PlanOutcome again = plan(trial, revision);
     // kept only when the thing can then be built: a choice that leaves the build refused for another reason is not
     // written, or it would sit in the understanding unsaid and could stand against what the person then answers
     if (!again.ok || !again.gate.passed || !checked) {
-      NEXA_LOG_INFO("Builder's choices : the thing could still not be built with them; the understanding is kept as it was");
+      // which of the three held the choices back, so the log and the saved understanding read together (2026-10-30:
+      // a floor's "stands on" was not taken because an unrelated check failed, and the log said only "could not")
+      std::string heldBack;
+      if (!again.ok) heldBack = "no plan: " + again.detail;
+      else if (!again.gate.passed) { heldBack = "the gate still misses "; for (std::size_t i = 0; i < again.gate.missing.size(); ++i) heldBack += (i ? "; " : "") + again.gate.missing[i]; }
+      if (!checked) heldBack += (heldBack.empty() ? "" : "; ") + std::string("the understanding still fails ") + failingChecks;
+      NEXA_LOG_INFO("Builder's choices : the thing could still not be built with them (" + heldBack + "); the understanding is kept as it was");
       return out;
     }
     again.completion = out.completion;
@@ -463,7 +626,7 @@ class WorldPlanningService {
     // The same round settles a count nobody stated (how many windows), by the capability's own convention.
     const auto demands = provider->demands(first.system);
     bool changed = false;
-    for (const auto& d : demands) if (d.missing() > 0 || d.changesACount()) changed = true;
+    for (const auto& d : demands) if (d.missing() > 0 || d.changesACount() || d.reconcilesSpaces()) changed = true;
     if (changed) {
       completeDemands(understanding.graph, demands, report);
       // revalidated, and a degraded mark kept: an answer that lost information stays one, whatever completion adds
@@ -503,7 +666,21 @@ class WorldPlanningService {
       for (const auto& d : provider->demands(planner_->plan(understanding))) if (d.changesACount()) counts.push_back(d);
       if (!counts.empty()) completeDemands(understanding.graph, counts, report);
     }
-    if (report.outcomes.empty()) return first;
+    // a system the answer listed that nothing fills, now that completion has had its chance to recover a part from it
+    // (2026-10-31, the live run of the owner's exact example at 14:59: a "Utilities" system with no part, and the house
+    // was refused for it - "NEXA found something in the answer it cannot settle by itself"). An empty grouping is no fact
+    // about the thing: it is left out and said; the water, drains and wiring a home needs are worked out by NEXA from its
+    // rooms whatever the answer groups.
+    int emptied = 0;
+    for (auto it = understanding.graph.systems.begin(); it != understanding.graph.systems.end();) {
+      const bool empty = std::none_of(understanding.graph.parts.begin(), understanding.graph.parts.end(), [&](const nexa::knowledge::PhysicalPart& p) { return p.system == it->id; })
+                      && it->materialised_by.empty();
+      if (!empty) { ++it; continue; }
+      understanding.graph.uncertainties.push_back("The answer listed '" + it->name + "' as a system with nothing in it, so NEXA left it out.");
+      NEXA_LOG_INFO("Empty system left out : '" + it->name + "' names a system and nothing in the answer belongs to it");
+      it = understanding.graph.systems.erase(it); ++emptied;
+    }
+    if (report.outcomes.empty() && emptied == 0) return first;
     // NEXA's own reasoning over what completion added (owner ruling 2026-10-02): the staircase it worked out joins the
     // two floors, a floor order the names settle is corrected. Written into the UNDERSTANDING with provenance derived,
     // because admission re-checks the understanding itself and must see what the plan sees. A degraded answer stays
@@ -635,6 +812,7 @@ class WorldPlanningService {
   std::shared_ptr<const IPhysicalPlanner> planner_;
   std::shared_ptr<const nexa::planning::ICapabilityRegistry> registry_;
   std::vector<nexa::knowledge::NormalizedClaim> rules_;   // useSizeRules (2026-10-22)
+  std::function<nexa::knowledge::BriefRead(const std::string&)> brief_reader_;   // useBriefReader (2026-10-30)
 };
 
 }  // namespace nexa::application

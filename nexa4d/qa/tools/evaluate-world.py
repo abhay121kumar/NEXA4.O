@@ -4,7 +4,8 @@ The outcome evaluator judges what the model said. This judges what NEXA made of 
 coarse envelope cannot pass on names alone. Criteria, each PASS/FAIL with a reason:
 
   every_part_has_an_entity          each graph part is an entity of category understood.part (name match)
-  every_entity_traces_to_a_part     every understood.part entity names a graph part; pieces hang under a part
+  every_entity_traces_to_a_part     every understood.part entity names a graph part; pieces hang under a part, or (v2.1)
+                                    are NEXA's assumptions or their pieces whose origin names a graph part
   storeys_stand_at_different_heights levels (parts with role level) are entities whose world heights differ, and any
                                     'above' relation between two levels holds in the world (from higher than to)
   openings_are_hosted_by_walls      each opening part's entity descends from the entity of the part it opens through
@@ -18,7 +19,8 @@ coarse envelope cannot pass on names alone. Criteria, each PASS/FAIL with a reas
   assumptions_are_distinguishable_by_origin_not_by_name   v3: what is assumed carries origin provider_assumption with an assumption id
   a_second_sentence_can_change_it   optional: pass --modified <world.json> to check exactly one geometry component differs
 
-Versioned: v2-2026-09-13 (checkpoint N3) added the three origin criteria; earlier criteria are unchanged.
+Versioned: v2-2026-09-13 (checkpoint N3) added the three origin criteria; earlier criteria are unchanged. v2.1-2026-10-31
+(finding A2): an assumed piece hung on the thing itself traces to the part its origin names.
 
     python qa/tools/evaluate-world.py <understanding.json> <world.json> [--modified <world2.json>] [--out result.json]
 """
@@ -26,7 +28,7 @@ Versioned: v2-2026-09-13 (checkpoint N3) added the three origin criteria; earlie
 import argparse, json, sys
 from pathlib import Path
 
-EVALUATOR_VERSION = "v2-2026-09-13"
+EVALUATOR_VERSION = "v2.1-2026-10-31"
 SEMANTIC_ORIGIN_KINDS = {"user_stated", "retrieved_claim", "model_hypothesis", "validated_derivation"}
 REALISING_ORIGIN_KINDS = {"generated_piece", "provider_assumption", "provider_default"}
 
@@ -102,7 +104,18 @@ def evaluate(understanding, world, modified=None):
     missing = [p["id"] for p in parts if p["id"] not in entity_of]
     crit("every_part_has_an_entity", not missing, "missing: " + ", ".join(missing) if missing else f"all {len(parts)} parts have an entity")
     stray = [e["name"] for e in W.parts() if not any(same_name(e.get("name"), p.get("name")) or same_name(e.get("name"), p.get("id")) or same_name(" ".join(words(e.get("name"))[:-1]), p.get("name")) for p in parts)]
-    orphan_pieces = [e["name"] for e in W.pieces() if not any(W.descends_from(e["id"], pid) for pid in entity_of.values())]
+    # v2.1 (2026-10-31, finding A2 of the owner's checkpoint A): what NEXA assumed inside a home - the water, the drains and
+    # the wiring - hangs on the thing itself, not under a part (the services planner, 2026-10-27), and every one of those
+    # pieces names in its origin the part it was made for. Such a piece traces to that part through its origin; a piece with
+    # no part above it and no origin naming a part still fails. Until this, every world of cli-conversation failed here.
+    part_ids = {p.get("id") for p in parts}
+    traced_by_origin = set()
+    if world.get("format") == "nexa-world-v3":
+        for c in W.components:
+            if c.get("type") != "origin": continue
+            o = {k: typed(v) for k, v in c.get("props", {}).items()}
+            if o.get("origin_kind") in REALISING_ORIGIN_KINDS and o.get("semantic_entity_id") in part_ids: traced_by_origin.add(c.get("owner"))
+    orphan_pieces = [e["name"] for e in W.pieces() if not any(W.descends_from(e["id"], pid) for pid in entity_of.values()) and e["id"] not in traced_by_origin]
     crit("every_entity_traces_to_a_part", not stray and not orphan_pieces, ("stray parts: " + ", ".join(stray) if stray else "") + ("; pieces under no part: " + ", ".join(orphan_pieces) if orphan_pieces else "") or "every entity traces to a graph part")
 
     levels = [p for p in parts if p.get("role") == "level"]

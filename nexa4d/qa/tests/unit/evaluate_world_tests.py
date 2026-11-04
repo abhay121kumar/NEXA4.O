@@ -105,6 +105,17 @@ class WorldEvaluatorTests(unittest.TestCase):
         w2 = good_world(); w2["entities"].append(ent(31, "loose piece", "understood.piece", 1, 1.0))
         self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w2))["every_entity_traces_to_a_part"]["pass"])
 
+    # ---- v2.1 (2026-10-31, finding A2): NEXA's assumed services hang on the thing itself and name in their origin the part
+    #      they were made for; that traces them. One whose origin names no part of the understanding still fails.
+    def test_an_assumed_piece_on_the_thing_traces_to_the_part_its_origin_names(self):
+        w = good_world()
+        w["entities"] += [ent(32, "Water supply (assumed)", "understood.piece", 1, 0.0), ent(33, "Water supply pipe 1 (20 mm)", "understood.piece", 32, -0.75)]
+        w["components"] += [origin(34, 32, "provider_assumption", "ground_floor", "assumed-water"), origin(35, 33, "generated_piece", "ground_floor")]
+        self.assertTrue(by_name(ev.evaluate(UNDERSTANDING, w))["every_entity_traces_to_a_part"]["pass"], by_name(ev.evaluate(UNDERSTANDING, w))["every_entity_traces_to_a_part"]["detail"])
+        for c in w["components"]:
+            if c["type"] == "origin" and c["owner"] == 33: c["props"]["semantic_entity_id"] = {"t": "string", "v": "chimney"}
+        self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["every_entity_traces_to_a_part"]["pass"])
+
     def test_storeys_at_one_height_fail_and_an_inverted_above_fails(self):
         w = good_world(); [e for e in w["entities"] if e["name"] == "first floor"][0]["local"]["position"]["z"] = -2.7
         self.assertFalse(by_name(ev.evaluate(UNDERSTANDING, w))["storeys_stand_at_different_heights"]["pass"])

@@ -73,6 +73,11 @@ inline std::string purposeOfRoom(const nexa::planning::ConstructionPlan& cp, con
   const std::string p = nexa::planning::vocabulary::roomPurposeOf(base);
   return p.empty() ? nexa::planning::vocabulary::roomPurposeOf(regionName) : p;
 }
+/** Whether the room's words say people bathe in it (vocabulary roomSaysBathing), read from what purposeOfRoom reads. */
+inline bool bathingInRoom(const nexa::planning::ConstructionPlan& cp, const std::string& partId, const std::string& regionName) {
+  const std::string base = partId.rfind("assumed ", 0) == 0 ? partId.substr(8) : cp.nameOf(partId) + " " + partId;
+  return nexa::planning::vocabulary::roomSaysBathing(base) || nexa::planning::vocabulary::roomSaysBathing(regionName);
+}
 /**
  * The floor a room gets by what it is for (the second pass, 2026-10-28): oak where people live, sleep, work or store;
  * ceramic tile where they cook or wash; stone where they pass; plaster when nothing says. A material the understanding
@@ -98,6 +103,7 @@ inline double len(const PlanPoint& a, const PlanPoint& b) { return std::sqrt((a.
 /** One room as the fittings see it: its rectangle, which edge is the corridor and which the outer wall. */
 struct RoomFrame {
   std::string id, name, purpose;
+  bool bathing = false;          // its words say people bathe in it: a shower (the owner's ruling of 2026-10-30, answer 6)
   int level = 0;
   double x0 = 0, y0 = 0, x1 = 0, y1 = 0;
   bool spine_along_x = true;     // the corridor runs along x: the room's outer wall is a y edge
@@ -226,6 +232,7 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     RoomFrame f; f.id = region.id; f.name = region.name; f.level = region.level;
     f.x0 = region.x0; f.y0 = region.y0; f.x1 = region.x1; f.y1 = region.y1;
     f.purpose = purposeOfRoom(cp, region.part_id, region.name);
+    f.bathing = bathingInRoom(cp, region.part_id, region.name);
     // the corridor side: the access run lies on it; it is horizontal when the spine runs along x
     bool found = false;
     for (const auto& p : layout.partitions) {
@@ -237,6 +244,12 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     if (!found) { f.spine_along_x = (region.x1 - region.x0) >= (region.y1 - region.y0); f.corridor_edge = f.spine_along_x ? (std::fabs(region.y0) < std::fabs(region.y1) ? region.y0 : region.y1) : (std::fabs(region.x0) < std::fabs(region.x1) ? region.x0 : region.x1); }
     if (f.spine_along_x) f.outer_edge = std::fabs(f.corridor_edge - region.y0) < 1e-6 ? region.y1 : region.y0;
     else f.outer_edge = std::fabs(f.corridor_edge - region.x0) < 1e-6 ? region.x1 : region.x0;
+    // the spaces inside this one (2026-10-30) take its far end along the corridor (planning/contained_spaces.hpp): what
+    // this room's fittings stand on keeps clear of them
+    for (const auto& in : layout.regions) {
+      if (in.inside != region.id) continue;
+      if (f.spine_along_x) f.x1 = std::min(f.x1, in.x0); else f.y1 = std::min(f.y1, in.y0);
+    }
     rooms.push_back(f);
   }
 
@@ -248,6 +261,7 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     cp.fittings.push_back(f);
   };
   int lights = 0, fans = 0, furniture = 0, people = 0;
+  std::vector<std::string> noBathing;   // washing rooms whose words do not say bathing: no shower, and that is said
   for (const RoomFrame& r : rooms) {
     const nexa::planning::Level& L = levelOf(r.level);
     const double E = L.elevation_m, H = L.height_m, ceiling = E + H;
@@ -273,7 +287,9 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     if (r.purpose == "wash") {
       if (along >= 1.2 && across >= 1.2) fitting(key + "basin", "basin", "wash basin", &r, r.level, r.at(r.along0() + 0.45, 0.25, E + 0.40), 0.55, 0.45, 0.80, r.yawAlong(), "floor", "marble", {"water_supply", "drainage"}, "basin 550 by 450 mm, rim 800 mm, after Neufert");
       if (along >= 1.6 && across >= 1.2) fitting(key + "wc", "wc", "WC", &r, r.level, r.at(r.along1() - 0.45, 0.37, E + 0.20), 0.40, 0.70, 0.40, r.yawAlong(), "floor", "marble", {"water_supply", "drainage"}, "WC pan 400 by 700 mm, seat 400 mm, after Neufert");
-      if (along >= 2.2 && across >= 2.2) fitting(key + "shower", "shower", "shower", &r, r.level, r.atCorridor(r.along1() - 0.5, 0.5, E + 0.025), 0.90, 0.90, 0.05, 0.0, "floor", "marble", {"water_supply", "drainage"}, "shower tray 900 by 900 mm, after Neufert");
+      // a shower only where the room's words say bathing (answer 6: "separate toilet" says a toilet, not a bath)
+      if (!r.bathing) noBathing.push_back(r.name);
+      else if (along >= 2.2 && across >= 2.2) fitting(key + "shower", "shower", "shower", &r, r.level, r.atCorridor(r.along1() - 0.5, 0.5, E + 0.025), 0.90, 0.90, 0.05, 0.0, "floor", "marble", {"water_supply", "drainage"}, "shower tray 900 by 900 mm, after Neufert");
     }
     if (r.purpose == "sleep") {
       if (along >= 1.9 && across >= 2.3) { fitting(key + "bed", "bed", "bed", &r, r.level, r.at(r.mid(), 1.0, E + 0.25), 1.50, 1.90, 0.50, r.yawAlong(), "floor", "fabric", {}, "double bed 1500 by 1900 mm, after Neufert"); ++furniture; }
@@ -483,12 +499,18 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     inside.push_back(std::to_string(furniture) + " piece" + (furniture == 1 ? "" : "s") + " of furniture and " + std::to_string(people) + (people == 1 ? " person" : " people") + " by what each room is for");
   // the floors by what each room is for (the second pass, 2026-10-28), raised by the envelope from floorFinishOf
   if (!rooms.empty()) inside.push_back("floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass");
+  if (!noBathing.empty()) {
+    std::string names; for (std::size_t i = 0; i < noBathing.size(); ++i) names += (i == 0 ? "" : i + 1 == noBathing.size() ? " and " : ", ") + noBathing[i];
+    inside.push_back("no shower in the " + names + ": bathing there was not said");
+  }
   // one layer the person reads: NEXA's convention, with the standards its table follows named as the source (the table
   // was written from them, not fetched; "sourced" is for the documents NEXA read)
   if (!inside.empty()) {
     std::string value; for (std::size_t i = 0; i < inside.size(); ++i) value += (i == 0 ? "" : "; ") + inside[i];
-    // "calculated": the routes are worked out from the rooms and the structure; the sizes they use are the table's
-    cp.assume("", "inside", value, livedIn ? "routed by NEXA from the rooms; a place people live in has these" : "routed by NEXA from the rooms; a place people use has light and power", "calculated", "",
+    // "calculated": the routes are worked out from the rooms and the structure; the sizes they use are the table's. The
+    // reason says what is NOT worked out (the review of 2026-10-29): no flow, pressure or fall - a drawn layout
+    const std::string drawn = "; the sizes are drawn, not calculated";   // the account keeps each point short (A2: at most 600 characters)
+    cp.assume("", "inside", value, (livedIn ? std::string("routed by NEXA from the rooms; a place people live in has these") : std::string("routed by NEXA from the rooms; a place people use has light and power")) + drawn, "calculated", "",
               "sizes from NEXA's table after IS 1172, NBC 2016 Parts 8 and 9, IS 732, IS 374 and Neufert, not fetched");
   }
   if (!cp.fittings.empty()) {

@@ -1,0 +1,102 @@
+{
+  "schema": "nexa.plinth-area-rates.v1",
+  "purpose": "Rates NEXA prices a design with, each from an official, dated document of a named place, read page by page from its own pages (2026-10-30, the owner's costing checkpoint). A rough cost estimate by plinth area: the area of each storey, measured on the design, times the rate for that storey's place in the building. Nothing here is a universal price; what a source does not price is said as not priced.",
+  "read": "2026-10-30, by the AI agent, from page images drawn from each file (scanned pages); every number below was checked against the image; the files and their pictures are kept under builds/knowledge/costs on D:",
+  "sources": [
+    {
+      "id": "odisha-works-par-2024",
+      "publisher": "Government of Odisha, Works Department",
+      "title": "Office Memorandum No. 07559600152022 1951/W, Adoption of an uniform Plinth Area Rate (PAR) while preparing rough cost estimates",
+      "dated": "2024-01-30",
+      "place": "Odisha, India",
+      "url": "https://works.odisha.gov.in/sites/default/files/2024-04/Adoption%20of%20an%20uniform%20Plinth%20Area%20Rate%20(PAR)%20while%20preparing%20rough%20cost%20estimate%20dt%2030.01.2024.pdf",
+      "retrieved": "2026-10-30",
+      "sha256": "404a090dae3ccee352f59e0403cfa49b33aeb12e1a7c6177c2850deaa8c9a706",
+      "quotes": [
+        {"page": 1, "text": "The Plinth Area Rate of building is derived basing upon the Current Schedule of Rate-2022, enhanced labour rate effective from 01.10.2023, royalty, additional charge, DMF & EMF."},
+        {"page": 1, "text": "The Plinth Area Rate per Square Meter (excluding GST) is to be adopted for deriving the Civil Cost of a building for preparation of rough cost estimates."},
+        {"page": 1, "text": "Prevailing GST on work proper is to be added extra to arrive the total project cost."},
+        {"page": 1, "text": "Provisional cost of E.I, P.H and Centages as per Government norms are to be added to arrive at the project cost."},
+        {"page": 1, "text": "The rates are applicable up to floor height of 3.6 mtr and it can be suitably increased beyond 3.6 mtr of floor height."},
+        {"page": 1, "text": "The enclosed Plint Area Rate is inclusive of the labour rate as notified by Government in Labour & ESI Department."},
+        {"page": 4, "text": "STATEMENT OF PLINTH AREA RATE (Plinth Area Rate (in Rs.) per Square Meter)"}
+      ]
+    },
+    {
+      "id": "uppwd-dsr-2023-adoption",
+      "publisher": "Government of Uttar Pradesh, Public Works Department (Buildings), office of the Engineer-in-Chief, Lucknow",
+      "title": "Office Memorandum No. 294 Camp/M.A.(Bhawan)/2023: CPWD Delhi Schedule of Rates (Civil) 2023 adopted for building works",
+      "dated": "2023-10-26",
+      "place": "Uttar Pradesh, India",
+      "url": "https://uppwd.gov.in/site/writereaddata/siteContent/202310271349026510CPWD%20plinth.pdf",
+      "retrieved": "2026-10-30",
+      "sha256": "3e22cb5660045faffb18099a85e54b818cb0acc6380085540966833e8c6087b1",
+      "quotes": [
+        {"page": 1, "text": "GST Factor: 21.27 % for 18% GST", "where": "the table on page 1 (Talika-2); the order's text, in Hindi, says the 2023 rates take in the GST raised from 12% to 18% (18% - 12% = 6%)"}
+      ]
+    }
+  ],
+  "rate_tables": [
+    {
+      "source": "odisha-works-par-2024",
+      "currency": "INR",
+      "per": "square metre of plinth area",
+      "prices": "base_work",
+      "excludes_tax": true,
+      "max_storey_height_m": 3.6,
+      "not_priced": [
+        {"what": "electrical installation (E.I.)", "kind": "services", "why": "the source adds its provisional cost by Government norms that are not on this machine"},
+        {"what": "water supply and sanitary installation (P.H.)", "kind": "services", "why": "the source adds its provisional cost by Government norms that are not on this machine"},
+        {"what": "centages (a department's own charges on government works)", "kind": "fees", "why": "the source adds them by Government norms that are not on this machine"}
+      ],
+      "structures": [
+        {"structure": "rcc_frame", "use": "residential",
+         "ground_by_storeys_carried": {"1": 16613.00, "2": 18045.00, "3": 19443.00},
+         "upper_from_first_floor": [15559.00, 18045.00, 20358.00, 21133.00, 22273.00, 24081.00, 26028.00]},
+        {"structure": "rcc_frame", "use": "non_residential",
+         "ground_by_storeys_carried": {"1": 17819.00, "2": 19433.00, "3": 20885.00},
+         "upper_from_first_floor": [16700.00, 19346.00, 21821.00, 22661.00, 23898.00, 25813.00, 27890.00]},
+        {"structure": "load_bearing_walls", "use": "residential",
+         "ground_by_storeys_carried": {"1": 15182.00, "2": 16162.00},
+         "upper_from_first_floor": [14644.00, 16162.00, 17819.00]},
+        {"structure": "load_bearing_walls", "use": "non_residential",
+         "ground_by_storeys_carried": {"1": 16162.00, "2": 17819.00},
+         "upper_from_first_floor": [15182.00, 17808.00, 19346.00]}
+      ],
+      "rows_as_printed": "page 4: Single storey; Single storey with double storeyed foundation (GF); Single storey with three storeyed foundation (GF); First Floor; Second Floor; Third Floor; Fourth Floor; Fifth Floor; Sixth Floor; Seventh Floor - columns: Building with RCC frame structure (Non-Residential, Residential), Building with load bearing wall footing (Non-Residential, Residential); load bearing rows end at the Third Floor, and the three storeyed foundation row has no load bearing rate",
+      "ground_row_names": {"1": "Single storey", "2": "Single storey with double storeyed foundation (GF)", "3": "Single storey with three storeyed foundation (GF)"},
+      "upper_row_names": ["First Floor", "Second Floor", "Third Floor", "Fourth Floor", "Fifth Floor", "Sixth Floor", "Seventh Floor"],
+      "structure_names": {"rcc_frame": "Building with RCC frame structure", "load_bearing_walls": "Building with load bearing wall footing"},
+      "use_names": {"residential": "Residential", "non_residential": "Non-Residential"},
+      "extras": [
+        {"item": "Marble stone flooring", "per": "square metre", "rate": 1119.00},
+        {"item": "Marble stone dado", "per": "square metre", "rate": 1420.00},
+        {"item": "Chequered tile flooring", "per": "square metre", "rate": 301.00},
+        {"item": "Kota stone flooring", "per": "square metre", "rate": 861.00},
+        {"item": "Kota stone dado", "per": "square metre", "rate": 1140.00},
+        {"item": "Granite stone flooring", "per": "square metre", "rate": 2636.00},
+        {"item": "Ceramic tile flooring", "per": "square metre", "rate": 613.00},
+        {"item": "Glazed tile dado", "per": "square metre", "rate": 785.00},
+        {"item": "Vitrified tile flooring", "per": "square metre", "rate": 1065.00},
+        {"item": "Vitrified tile dado", "per": "square metre", "rate": 1237.00},
+        {"item": "Portico", "per": "square metre", "rate": 10706.00},
+        {"item": "Compound wall having brick wall with width 0.25mt but height 1.5mt", "per": "running metre", "rate": 16362.00},
+        {"item": "Compound wall having brick wall with width 0.125mt but height 1.5mt", "per": "running metre", "rate": 9688.00}
+      ]
+    }
+  ],
+  "tax": {"name": "GST", "rate": 0.18, "source": "uppwd-dsr-2023-adoption", "category": "tax", "says": "the GST rate on works that the UP PWD order of 26 Oct 2023 names; the GST on a person's own contract may differ",
+          "rates_say": "Prevailing GST on work proper is to be added extra to arrive the total project cost.",
+          "applies": "only where its source is the rule (checkpoint F of the owner's ruling of 2026-10-30: 'Do not apply a tax rate from another jurisdiction as universal'): the order is Uttar Pradesh's, so elsewhere the tax is said as not priced, with the rate book's own words on it"},
+  "categories": {
+    "source": "the owner's ruling of 2026-10-30, checkpoint F: 'Separate base work, services, equipment, tax, fees and contingency' (docs/baseline/OWNER-RULING-2026-10-30-2030-WORD-FOR-WORD.md)",
+    "list": [
+      {"id": "base_work", "name": "base work", "means": "the building itself - structure, walls, floors, roof and finishes - as the plinth-area rate prices it"},
+      {"id": "services", "name": "services", "means": "electrical installation, water supply and sanitary installation"},
+      {"id": "equipment", "name": "equipment", "means": "fixed equipment beyond the building's own services (pumps, water heaters, lifts, kitchen fittings)", "why_not": "no source NEXA has prices it"},
+      {"id": "tax", "name": "tax", "means": "the tax on the works contract"},
+      {"id": "fees", "name": "fees", "means": "charges beyond the work: a department's centages, approval and permit fees, design fees", "why_not": "no source NEXA has prices approval, permit or design fees"},
+      {"id": "contingency", "name": "contingency", "means": "an allowance for what is not foreseen", "why_not": "no source NEXA has gives one, and NEXA does not make a percentage up"}
+    ]
+  }
+}

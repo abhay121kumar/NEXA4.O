@@ -431,7 +431,18 @@ int main(int argc, char** argv) {
   { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add a chimney");
     h.check("Q1_a_new_part_with_no_place_is_put_on_the_top_and_said", a.applied && a.assumed.open() && Has(a.explanation, "NEXA does not know yet where a chimney goes"), Join(a.explanation) + a.problem); }
   asks("add a chimney on the garage", "has no part called 'garage'. Its parts are: ", "Q2_a_place_that_is_not_there_is_said_with_the_parts_there_are");
-  asks("add a third floor", "NEXA cannot add a whole floor yet", "Q3_adding_a_floor_is_refused_in_plain_words");
+  // adding floors (2026-10-30, the owner's requirement; until then this was refused "NEXA cannot add a whole floor yet"):
+  // "a third floor" is the floor named Third Floor, counted from the ground as NEXA names its floors - on this home of two
+  // floors the Second and the Third go on top, each above the one below it (this answer orders its floors by relations),
+  // and the person's word on how many floors there are now is kept; a statement of how many there are adds nothing
+  { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add a third floor");
+    const nexa::knowledge::PhysicalGraph& g = v.validated.graph;
+    int floors = 0; std::string second, third;
+    for (const auto& p : g.parts) if (p.role == PartRole::Level) { ++floors; if (p.name == "Second Floor") second = p.id; if (p.name == "Third Floor") third = p.id; }
+    const bool stacked = !second.empty() && !third.empty() && Find(g, RelationType::Above, second, "first_floor") && Find(g, RelationType::Above, third, second);
+    h.check("Q3_adding_a_floor_puts_it_on_top_counted_from_the_ground_and_says_so", a.applied && a.measure == "added" && floors == 4 && stacked && g.level_count_said == 4
+            && Has(a.explanation, "Added the Second Floor and the Third Floor above the First Floor") && Has(a.explanation, "counted from the ground"), Join(a.explanation) + a.problem); }
+  asks("there are three floors", "To have more, say: add one more floor.", "Q3b_saying_how_many_floors_there_are_adds_none");
   // a number left open is two, said (owner's ruling 2026-10-22); a place NEXA cannot reason is still the one question
   { UnderstandingResult v = asBuilt(); const Amendment a = amendUnderstanding(v.validated.graph, "add windows in the walls");
     h.check("Q4_a_number_left_open_is_two_and_said", a.applied && Has(a.explanation, "Nobody said how many, so NEXA added two"), Join(a.explanation) + a.problem); }

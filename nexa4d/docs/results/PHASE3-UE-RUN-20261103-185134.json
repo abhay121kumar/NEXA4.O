@@ -1,0 +1,14 @@
+{
+    "run_utc":  "2026-11-03T18:51:34.8882676Z",
+    "steps":  {
+                  "build_exit":  0,
+                  "tests_exit":  255,
+                  "tests":  {
+                                "succeeded":  23,
+                                "failed":  2,
+                                "not_run":  0,
+                                "total":  null,
+                                "report":  "D:\\personal project\\NEXA-4\\nexa4d\\builds\\ue\\automation\\index.json"
+                            }
+              }
+}

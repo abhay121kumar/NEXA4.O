@@ -216,5 +216,18 @@ int main(int argc, char** argv) {
     nexa::knowledge::PhysicalDimension d; d.part = "box"; d.measure = nexa::knowledge::Measure::Length; d.value = 1.0; d.provenance = nexa::knowledge::Provenance::UserStated; d.source = "the request"; g.dimensions.push_back(d);
     nexa::application::BuiltSizes b; b["box"].m["length"] = 1.0;
     h.check("A7_nothing_assumed_nothing_said", assumptionsAccount(g, nexa::foundation::Json::array(), b).empty()); }
+
+  // ---- A8 (2026-10-29): a floor NEXA added because rooms stand on one is said, and no sentence offers to remove it - the
+  //      rooms would bring it back; any other part NEXA added still offers "remove the ..."
+  { nexa::knowledge::PhysicalGraph g; g.subject = "house";
+    nexa::knowledge::PhysicalPart floor; floor.id = "ground_floor"; floor.name = "Ground Floor"; floor.role = nexa::knowledge::PartRole::Level;
+    floor.provenance = nexa::knowledge::Provenance::Derived; floor.source = "worked out by NEXA: rooms stand on a floor"; floor.added_by_nexa = true; g.parts.push_back(floor);
+    nexa::knowledge::PhysicalPart door; door.id = "door"; door.name = "Door"; door.role = nexa::knowledge::PartRole::Opening;
+    door.provenance = nexa::knowledge::Provenance::Derived; door.source = "worked out by NEXA: people go in and out"; door.added_by_nexa = true; g.parts.push_back(door);
+    const auto points = assumptionsOf(g, nexa::foundation::Json::array(), nexa::application::BuiltSizes{});
+    std::string floorChange = "?", doorChange = "?";
+    for (const auto& p : points) { if (p.about == "Ground Floor" && p.what == "added") floorChange = p.change; if (p.about == "Door" && p.what == "added") doorChange = p.change; }
+    h.check("A8_an_added_floor_is_said_with_no_sentence_to_remove_it_and_an_added_door_keeps_its_sentence", floorChange.empty() && doorChange == "remove the Door",
+            "floor: '" + floorChange + "' door: '" + doorChange + "'"); }
   return h.finish(result);
 }

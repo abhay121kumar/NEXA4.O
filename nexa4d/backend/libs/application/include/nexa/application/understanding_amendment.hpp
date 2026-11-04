@@ -116,6 +116,9 @@ struct BuiltSize {
   // to that measure (sourced_sizes.hpp). Absent: the measure itself.
   std::map<std::string, std::string> read_from;
   int copies = 0;                     // how many of it were built: a counted part's copies are that part too
+  // the floor its first copy stands on as built (the plan's `on_storey`: a floor's part id), empty when none: what keeps a
+  // room on its floor when a floor is added (2026-10-30)
+  std::string storey;
   bool has(const std::string& measure) const { auto it = m.find(measure); return it != m.end() && it->second > 0.0; }
 };
 using BuiltSizes = std::map<std::string, BuiltSize>;   // understood part id -> how it was built
@@ -133,6 +136,7 @@ inline BuiltSizes builtSizesOf(const nexa::planning::CreationPlan& plan) {
     if (++b.copies > 1) continue;   // the first copy stands for them all: copies are built alike
     const auto& c = e.components;
     if (!c.is_object()) continue;
+    if (c.contains(nexa::planning::kOnLevelComponent) && c.at(nexa::planning::kOnLevelComponent).is_string()) b.storey = c.at(nexa::planning::kOnLevelComponent).get<std::string>();
     if (c.contains("built_size") && c.at("built_size").is_object()) {
       const auto& s = c.at("built_size");
       for (const char* k : {"length", "width", "height", "thickness"}) if (s.contains(k) && s.at(k).is_number()) b.m[k] = s.at(k).get<double>();
@@ -275,11 +279,38 @@ inline std::vector<nexa::knowledge::PhysicalPart*> partsCalled(nexa::knowledge::
     for (std::size_t k = 1; agree && k <= n; ++k) agree = sameWord(have[have.size() - k], want[want.size() - k]);
     if (agree) hits.push_back(&p);
   }
+  if (!hits.empty()) return hits;
+  // the ONE part whose name holds every word said, wherever they stand (2026-10-31, the live run of the owner's exact
+  // example at 07:49: the model named the store "Store Room", and "remove the store" was answered "This house has no part
+  // called 'store'" with "Store Room" in the list it gave). Only when it is the only one: "add a bedroom" beside Bedroom 1
+  // to 3 is a new bedroom, as before, never a question which of them was meant
+  for (auto& p : g.parts) if (nexa::planning::vocabulary::holdsAll(p.name, phrase)) hits.push_back(&p);
+  if (hits.size() == 1) return hits;
+  hits.clear();
+  // the ONE part whose name is built on the word said, with "ing" (2026-11-04, the live run of the owner's words at 04:46:
+  // the model named the roof "Roofing", and "make roof flat" was read as "make Living Room flat", one letter from "room";
+  // the builder had already taken the Roofing as the roof by its name). Only one word said, and only when nothing above
+  // answered to it.
+  if (want.size() == 1) {
+    const std::string& said = want.front();
+    const std::string stem = said.size() > 1 && said.back() == 's' ? said.substr(0, said.size() - 1) : said;
+    for (auto& p : g.parts)
+      for (const auto& h : nexa::planning::vocabulary::wordsOf(p.name))
+        if (h == said + "ing" || h == stem + "ing") { hits.push_back(&p); break; }
+    if (hits.size() != 1) hits.clear();
+  }
   return hits;
 }
 /** "home" for "small two-storey family home": how a reply names the thing ("This home has no part called ..."). */
 inline std::string thingWord(const nexa::knowledge::PhysicalGraph& g) {
-  const std::string w = nexa::planning::vocabulary::headWord(g.subject.empty() ? g.requested_subject : g.subject);
+  // the head of the name, read as the request's own reader reads it: "3 bhk duplex house facing east" is a house, never
+  // "an east" (2026-10-30: the last word of the name was taken, past what ties the thing to something else, and the
+  // replies said "This east has 2 floors"); the last word only when that reader finds none
+  const std::string name = g.subject.empty() ? g.requested_subject : g.subject;
+  std::string words;   // letters, digits, hyphens and spaces only: "House (3 BHK)" reads as "house 3 bhk"
+  for (const char ch : anchor_detail::lower(name)) words += std::isalnum(static_cast<unsigned char>(ch)) || ch == '-' ? ch : ' ';
+  std::string w = anchor_detail::headOf(words);
+  if (w.empty()) w = nexa::planning::vocabulary::headWord(name);
   return w.empty() ? std::string("thing") : w;
 }
 /** Edit distance between two folded words: "roop" is one letter from "roof". */
@@ -302,10 +333,17 @@ inline const nexa::knowledge::PhysicalPart* nearestPart(const nexa::knowledge::P
   const std::string want = fold(phrase);
   if (want.size() < 3) return nullptr;
   const std::size_t allowed = want.size() <= 5 ? 1 : 2;
+  // a word that is itself a kind of part is no slip for a name of another kind (2026-11-04, the live run of the owner's
+  // words at 04:46: "roof" is one letter from "room", and "make roof flat" was read as "make Living Room flat")
+  const std::string wantKind = nexa::planning::vocabulary::roleOfWord(want);
   const nexa::knowledge::PhysicalPart* best = nullptr; std::size_t bestD = allowed + 1; bool tie = false;
   for (const auto& p : g.parts) {
     const std::string whole = fold(p.name);
     const auto words = nexa::planning::vocabulary::wordsOf(whole);
+    if (!wantKind.empty() && !words.empty()) {
+      const std::string kind = nexa::planning::vocabulary::roleOfWord(words.back());
+      if (!kind.empty() && kind != wantKind) continue;
+    }
     std::size_t d = editDistance(want, whole);
     if (!words.empty()) {
       d = std::min(d, editDistance(want, words.back()));
@@ -665,11 +703,17 @@ inline std::string withArticle(const std::string& word) {
   const char c = word.empty() ? 'x' : static_cast<char>(std::tolower(static_cast<unsigned char>(word[0])));
   return std::string(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ? "an " : "a ") + word;
 }
-/** ", for example: add a window in the Walls" - from this answer's own parts; empty when it has no placed opening. */
+/** ", for example: add a window in the Walls" - from this answer's own parts, an opening in a part named as a wall first
+ *  (2026-10-30: the model hung a Window under the Foundation and the example read "add a Window in the Foundation");
+ *  empty when it has no placed opening. */
 inline std::string exampleOfAdding(const nexa::knowledge::PhysicalGraph& g) {
+  const nexa::knowledge::PhysicalPart* first = nullptr;
   for (const auto& p : g.parts)
-    if (p.role == nexa::knowledge::PartRole::Opening && !p.parent.empty() && g.part(p.parent)) return ", for example: add " + withArticle(p.name) + " in the " + nameOf(g, p.parent);
-  return {};
+    if (p.role == nexa::knowledge::PartRole::Opening && !p.parent.empty() && g.part(p.parent)) {
+      if (nexa::planning::vocabulary::namesWalls(nameOf(g, p.parent) + " " + p.parent)) return ", for example: add " + withArticle(p.name) + " in the " + nameOf(g, p.parent);
+      if (!first) first = &p;
+    }
+  return first ? ", for example: add " + withArticle(first->name) + " in the " + nameOf(g, first->parent) : std::string{};
 }
 /** Where each standing copy of `partId` is, by the builder's own rule (planning/opening_copies.hpp): the storey's id and
  *  the person's word for the side. Every opening part is laid out, because the windows share one turn of the sides. */
@@ -708,6 +752,121 @@ inline std::string whereCopies(const nexa::knowledge::PhysicalGraph& g, const st
   }
   return out;
 }
+
+/**
+ * Floors added on top of the thing (2026-10-30, the owner's requirement: "add a fourth floor" extends the current house and
+ * is priced before it is built; until then every added floor was refused). The inverse of a floor taken away, one generic
+ * operation on the understanding:
+ *   - each new floor goes on top, named by its place from the ground as NEXA names the floors it adds (planning/vocabulary
+ *     storeyNameFor), unless a floor already has that name, and said ABOVE the floor below it when the floors' order is
+ *     given by relations (otherwise their names order them, as before);
+ *   - a way up joins each new floor to the one below when the thing already has a way between floors (the way's own
+ *     kind, as the model or NEXA named it); a thing of one floor gets its first way up from completion, as any two-floor
+ *     thing does;
+ *   - every room keeps the floor it stands on now (the plan's own record of where it was built): its floor becomes its
+ *     parent, and a grouping the model held it in is no longer its holder - so adding a floor moves no room nobody named;
+ *   - the person's word on how many floors there are now wins over the first sentence's (`level_count_said`).
+ * The new floors are open: no room is put on them, and that is said. `built`: how the thing stands now (null: rooms are
+ * left to be placed as before, and that is said).
+ */
+inline void addFloorsOnTop(nexa::knowledge::PhysicalGraph& g, int count, const std::string& sentence, const BuiltSizes* built, Amendment& a) {
+  using namespace nexa::knowledge;
+  namespace voc = nexa::planning::vocabulary;
+  const std::string source = std::string(kSaidByThePerson) + "\"" + sentence + "\"";
+  const auto before = levelsFromTheGround(g);
+  if (before.empty()) { a.problem = "This " + thingWord(g) + " has no " + levelWord(false) + " to add another above."; return; }
+  auto isLevel = [&](const std::string& id) { const PhysicalPart* p = g.part(id); return p && p->role == PartRole::Level; };
+  bool orderedByRelations = false;
+  for (const auto& r : g.relationships) if ((r.type == RelationType::Above || r.type == RelationType::Below) && isLevel(r.from) && isLevel(r.to)) orderedByRelations = true;
+  // every room on the floor it stands on now
+  std::vector<std::string> keptOnTheirFloor;
+  if (built)
+    for (auto& p : g.parts) {
+      if (p.role != PartRole::Space) continue;
+      const PhysicalPart* parent = g.part(p.parent);
+      if (parent && (parent->role == PartRole::Level || parent->role == PartRole::Space)) continue;
+      bool held = false;
+      for (const auto& r : g.relationships) if (r.type == RelationType::Contains && r.to == p.id) { const PhysicalPart* h = g.part(r.from); if (h && (h->role == PartRole::Level || h->role == PartRole::Space)) held = true; }
+      if (held) continue;
+      const auto it = built->find(p.id);
+      if (it == built->end() || it->second.storey.empty() || !isLevel(it->second.storey)) continue;
+      p.parent = it->second.storey;
+      const std::string roomId = p.id, floorId = it->second.storey;
+      g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [&](const PhysicalRelation& r) {
+        return r.type == RelationType::Contains && r.to == roomId && r.from != floorId; }), g.relationships.end());
+      keptOnTheirFloor.push_back(roomId);
+    }
+  const PhysicalPart* way = nullptr;
+  for (const auto& p : g.parts) if (p.role == PartRole::Circulation) { way = &p; break; }
+  const PhysicalPart wayKind = way ? *way : PhysicalPart{};
+  const bool hasWay = way != nullptr && before.size() >= 2;
+  std::vector<std::string> added, ways;
+  std::string below = before.back();
+  const PhysicalPart topFloor = *g.part(below);
+  for (int k = 0; k < count; ++k) {
+    const int place = static_cast<int>(before.size()) + k;   // its place from the ground: 0 is the floor people enter
+    std::string name = voc::storeyNameFor(place);
+    for (const auto& p : g.parts) if (p.role == PartRole::Level && voc::wordsOf(p.name) == voc::wordsOf(name)) { name = topFloor.name + " " + std::to_string(k + 2); break; }
+    PhysicalPart floor;
+    floor.id = newPartId(g, name); floor.name = name; floor.role = PartRole::Level; floor.count = 1;
+    floor.system = topFloor.system; floor.parent = topFloor.parent;
+    floor.provenance = Provenance::UserStated; floor.source = source;
+    g.parts.push_back(floor);
+    // it stands on what the floor below it stands on (2026-10-30, checkpoint A, finding A1: a floor added on the frozen
+    // two-storey home stood on nothing, and the gate refused it - "no chain of 'supports' leads from the top storey down to
+    // the foundation"): what supports the floor below supports it too; a floor that is held by the floor beneath it is
+    // held the same way, by the floor beneath it now. Nothing is supposed where the floor below has no support said:
+    // completion decides that, as it does for the first floor.
+    {
+      std::vector<std::string> holders;
+      for (const auto& r : g.relationships)
+        if (r.type == RelationType::Supports && r.to == below) {
+          const std::string holder = isLevel(r.from) ? below : r.from;
+          if (std::find(holders.begin(), holders.end(), holder) == holders.end()) holders.push_back(holder);
+        }
+      for (const auto& holder : holders) {
+        PhysicalRelation r; r.from = holder; r.to = floor.id; r.type = RelationType::Supports; r.provenance = Provenance::Derived;
+        r.source = source + "; it stands on what the " + levelWord(false) + " below it stands on";
+        g.relationships.push_back(r);
+      }
+    }
+    if (orderedByRelations) {
+      PhysicalRelation r; r.from = floor.id; r.to = below; r.type = RelationType::Above; r.provenance = Provenance::UserStated; r.source = source;
+      g.relationships.push_back(r);
+    }
+    if (hasWay) {
+      PhysicalPart up;
+      // named with its own kind last ("Second Floor staircase"): a name read by its last word, as every name is, must not
+      // read as a floor (2026-10-30: "staircase to the Second Floor" was taken for a fourth floor by its last word, and the
+      // gate refused three floors that were four)
+      up.name = name + " " + wayKind.name; up.id = newPartId(g, up.name); up.role = PartRole::Circulation; up.count = 1;
+      up.system = wayKind.system; up.parent = wayKind.parent; up.material = wayKind.material; up.shape = wayKind.shape;
+      up.provenance = Provenance::Derived; up.source = source + "; a new " + levelWord(false) + " needs a way up to it";
+      g.parts.push_back(up);
+      for (const std::string& end : {below, floor.id}) {
+        PhysicalRelation r; r.from = up.id; r.to = end; r.type = RelationType::Connects; r.provenance = Provenance::Derived; r.source = up.source;
+        g.relationships.push_back(r);
+      }
+      ways.push_back(up.id);
+    }
+    added.push_back(floor.id);
+    below = floor.id;
+  }
+  const int now = static_cast<int>(before.size()) + count;
+  g.level_count_said = now;
+  std::vector<std::string> all = before; all.insert(all.end(), added.begin(), added.end());
+  // namesJoined says each name with its "the" ("the Second Floor and the Third Floor")
+  std::string said = "Added " + namesJoined(g, added, " and ") + " above the " + topFloor.name;
+  if (!ways.empty()) said += ", with " + namesJoined(g, ways, " and ") + " from the " + levelWord(false) + " below";
+  said += ". There are now " + std::to_string(now) + " " + levelWord(true) + ": " + namesJoined(g, all, " and ") + ".";
+  a.explanation.push_back(said);
+  if (!keptOnTheirFloor.empty())
+    a.explanation.push_back("Every " + voc::plainRoleNoun("space", false) + " stays on the " + levelWord(false) + " it is on; the new " + levelWord(count != 1) + " " + (count != 1 ? "are" : "is") + " open, with no "
+                            + voc::plainRoleNoun("space", true) + " on " + (count != 1 ? "them" : "it") + " until you add some.");
+  else
+    a.explanation.push_back("The new " + levelWord(count != 1) + " " + (count != 1 ? "are" : "is") + " open, with no " + voc::plainRoleNoun("space", true) + " on " + (count != 1 ? "them" : "it") + " until you add some.");
+  a.applied = true; a.part_id = added.front(); a.measure = "added"; a.provenance = "user_stated";
+}
 }  // namespace amendment_detail
 
 /**
@@ -724,17 +883,56 @@ inline std::string whereCopies(const nexa::knowledge::PhysicalGraph& g, const st
  * to a built home (N8) and is refused too. `understood` is false when the sentence is not one of these forms, and the
  * graph is changed only when `applied` is true.
  */
-inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr) {
   using namespace nexa::knowledge;
   using namespace amendment_detail;
   namespace voc = nexa::planning::vocabulary;
   Amendment a;
-  const auto w = wordsIn(fold(sentence));
+  // What is said after the instruction to restate it is not part of what is added (2026-11-04, the owner's run of
+  // 2026-10-31 17:49: "i want to create one more floor , means total 2 floor"): the instruction is read up to the clause
+  // that restates it, and a total said there is held against what the change makes.
+  std::string instruction = sentence; int totalSaid = 0; std::string totalOf;
+  {
+    std::size_t cut = std::string::npos;
+    for (std::size_t k = 0; k < sentence.size() && cut == std::string::npos; ++k) {
+      if (sentence[k] != ',' && sentence[k] != ';') continue;
+      const auto r = wordsIn(fold(sentence.substr(k + 1)));
+      const bool restates = !r.empty() && (oneOf(r[0], {"means", "meaning", "ie", "total", "making"})
+                                           || (r.size() > 1 && ((r[0] == "i" && r[1] == "e") || (r[0] == "that" && r[1] == "is") || (r[0] == "in" && r[1] == "total")
+                                                                || (r[0] == "so" && oneOf(r[1], {"total", "in"})) || (r[0] == "which" && oneOf(r[1], {"makes", "is", "means"})))));
+      if (!restates) continue;
+      cut = k;
+      for (std::size_t j = 0; j + 1 < r.size(); ++j) {
+        if (r[j] == "total" && countWord(r[j + 1]) > 0) { totalSaid = countWord(r[j + 1]); if (j + 2 < r.size()) totalOf = r[j + 2]; break; }
+        if (countWord(r[j]) > 0 && j + 2 < r.size() && r[j + 2] == "in" && j + 3 < r.size() && r[j + 3] == "total") { totalSaid = countWord(r[j]); totalOf = r[j + 1]; break; }
+      }
+    }
+    if (cut != std::string::npos) instruction = sentence.substr(0, cut);
+  }
+  // a word glued to a number is two words (the owner's run of 2026-10-31 17:48: "add 1floor more" was added as a part
+  // called "1floor more", on the roof); an ordinal ("1st", "2nd") is one
+  std::vector<std::string> w;
+  for (const auto& t : wordsIn(fold(instruction))) {
+    std::size_t k = 1;
+    while (k < t.size() && (std::isdigit(static_cast<unsigned char>(t[k])) != 0) == (std::isdigit(static_cast<unsigned char>(t[0])) != 0)) ++k;
+    const std::string lead = t.substr(0, k), rest = t.substr(std::min(k, t.size()));
+    if (rest.empty() || (std::isdigit(static_cast<unsigned char>(t[0])) && oneOf(rest, {"st", "nd", "rd", "th"}))) { w.push_back(t); continue; }
+    w.push_back(lead); w.push_back(rest);
+  }
   std::size_t i = 0;
-  while (i < w.size() && oneOf(w[i], {"please", "can", "could", "you", "now", "also", "and", "then"})) ++i;
+  // how a person opens a request ("please", "can you", "i want to", "i would like to", "we need") is not what is asked
+  while (i < w.size() && oneOf(w[i], {"please", "kindly", "pls", "plz", "can", "could", "you", "now", "also", "and", "then", "just",
+                                      "i", "we", "want", "wanted", "wanna", "would", "like", "need", "to", "let", "lets", "us", "me"})) ++i;
   if (i >= w.size()) return a;
   bool adding = false;
+  // "create one more floor", "build another bedroom", "make 2 more windows": a word for making with "more" or "another"
+  // after it adds to the thing; without one it is a new thing to make, or a change of what stands ("make the roof flat")
+  auto moreAhead = [&](std::size_t k) {
+    return k < w.size() && (oneOf(w[k], {"another", "more", "extra", "additional"})
+                            || (countWord(w[k]) > 0 && k + 1 < w.size() && oneOf(w[k + 1], {"more", "extra", "additional"})));
+  };
   if (w[i] == "add") { adding = true; ++i; }
+  else if (oneOf(w[i], {"create", "build", "construct", "make", "include"}) && moreAhead(i + 1)) { adding = true; ++i; }
   // "put a chimney on the roof" adds one; "put the door beside the window" moves a part, which is not this
   else if (w[i] == "put" && i + 1 < w.size() && (countWord(w[i + 1]) > 0 || oneOf(w[i + 1], {"more", "some", "extra", "something", "anything"}))) { adding = true; ++i; }
   else if (i + 1 < w.size() && w[i] == "there" && oneOf(w[i + 1], {"is", "are"})) i += 2;
@@ -761,6 +959,9 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   // a number after the thing is its count too: "add window 2" is two windows, not a part called "window 2" (the
   // owner's run of 2026-10-19 13:04 made a part of that name); "a"/"an"/"another"/"one" after a thing are not counts
   std::size_t thingEnd = at;
+  // "more", "again", "too" after the thing say how it is added, not what it is ("add 1 floor more", the owner's run of
+  // 2026-10-31 17:48, read as a thing called "floor more")
+  while (thingEnd > i + 1 && oneOf(w[thingEnd - 1], {"more", "extra", "additional", "again", "too", "also", "please", "now"})) --thingEnd;
   if (count == 0 && thingEnd > i + 1) {
     const int trailing = countWord(w[thingEnd - 1]);
     if (trailing > 1 || (trailing == 1 && std::isdigit(static_cast<unsigned char>(w[thingEnd - 1][0])))) { count = trailing; countSaid = w[thingEnd - 1]; --thingEnd; }
@@ -783,10 +984,40 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   const std::string roleWord = voc::roleOfWord(head);
   const std::optional<PartRole> knownRole = roleWord.empty() ? std::optional<PartRole>{} : roleFrom(roleWord);
   const auto levels = levelIds(g);
+  // the total the person restated (", means total 2 floor") held against what the change made, and said either way
+  auto holdTotal = [&](int now, const std::string& noun) {
+    if (totalSaid <= 0 || totalOf.empty()) return;
+    const std::string of = voc::headWord(totalOf);
+    if (!(voc::sameWord(of, head) || (!roleWord.empty() && voc::roleOfWord(of) == roleWord))) return;
+    a.explanation.push_back(now == totalSaid ? "That makes the " + std::to_string(totalSaid) + " " + noun + " in total you said."
+                                             : "You said " + std::to_string(totalSaid) + " " + noun + " in total; there " + std::string(now == 1 ? "is" : "are") + " now "
+                                               + std::to_string(now) + ". Say how many there should be to change it.");
+  };
   if (roleWord == "level") {
-    a.problem = asked + ". This " + thingWord(g) + " has " + std::to_string(levels.size()) + " " + levelWord(levels.size() != 1)
-              + (levels.empty() ? std::string() : ": " + namesJoined(g, levels, " and ")) + ". NEXA cannot add a whole " + levelWord(false) + " yet; ask for a new " + thingWord(g)
-              + " with the " + levelWord(true) + " you want.";
+    // floors added on top (2026-10-30, the owner's requirement; until then refused "NEXA cannot add a whole floor yet"):
+    // "add one more floor", "add two floors"; a floor named by its order ("add a fourth floor") is reached counted from the
+    // ground as NEXA names its floors (the Fourth Floor is the one above the Third), and that is said. A statement of how
+    // many there are is not an addition.
+    if (!adding) {
+      a.problem = asked + ". This " + thingWord(g) + " has " + std::to_string(levels.size()) + " " + levelWord(levels.size() != 1)
+                + (levels.empty() ? std::string() : ": " + namesJoined(g, levels, " and ")) + ". To have more, say: add one more " + levelWord(false) + ".";
+      return a;
+    }
+    int more = count > 0 ? count : 1;
+    std::string reachNote;
+    if (const std::optional<double> o = voc::storeyOrdinal(thing); o && *o >= 1.0 && *o < 50.0 && count <= 1) {
+      const int target = static_cast<int>(*o), top = static_cast<int>(levels.size()) - 1;
+      if (target <= top) {
+        a.problem = asked + ", but this " + thingWord(g) + " already has " + std::to_string(levels.size()) + " " + levelWord(levels.size() != 1) + ": "
+                  + namesJoined(g, levelsFromTheGround(g), " and ") + ". To add one above them, say: add one more " + levelWord(false) + ".";
+        return a;
+      }
+      more = target - top;
+      if (more > 1) reachNote = "The " + voc::storeyNameFor(target) + " is counted from the ground as NEXA names its " + levelWord(true) + ", so " + std::to_string(more) + " were added to reach it.";
+    }
+    addFloorsOnTop(g, more, sentence, built, a);
+    if (!reachNote.empty()) a.explanation.push_back(reachNote);
+    if (a.applied) { int floorsNow = 0; for (const auto& p : g.parts) if (p.role == PartRole::Level) floorsNow += std::max(1, p.count); holdTotal(floorsNow, levelWord(totalSaid != 1)); }
     return a;
   }
   std::string countNote;   // how many NEXA took when nobody said, said with the change
@@ -865,7 +1096,14 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
   if (role == PartRole::Opening)
     for (auto& h : hostIds)
       if (const auto* hp = g.part(h); hp && hp->role == PartRole::Level) {
-        const auto walls = wallsFor(g);
+        auto walls = wallsFor(g);
+        // the answer hung its openings on more than one part (2026-10-30, the owner's journey: a Window under the
+        // Foundation, the Door in the Exterior Wall): the one whose name says it is a wall is where an opening goes
+        if (walls.size() > 1) {
+          std::vector<std::string> named;
+          for (const auto& id : walls) if (nexa::planning::vocabulary::namesWalls(nameOf(g, id) + " " + id)) named.push_back(id);
+          if (named.size() == 1) walls = named;
+        }
         if (walls.size() == 1) { saidLevel = h; h = walls[0]; placePrep = "in"; floorAsPlace = true; }
         else { a.problem = asked + " " + prep + " the " + hp->name + ", but " + articled(thing) + " goes in one of this " + thingWord(g) + "'s solid parts, and NEXA cannot yet choose the " + levelWord(false) + " for it. Say which part it is in" + exampleOfAdding(g) + "."; return a; }
       }
@@ -1118,7 +1356,13 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     np.provenance = Provenance::UserStated; np.source = source;
     if (honourPlace) np.placed.push_back({given, saidLevel, saidSide});
     if (!hostIds.empty()) np.system = g.part(hostIds.front())->system;
-    if (!knownRole && !ex) g.uncertainties.push_back("NEXA does not know what " + articled(thing) + " is, so it is drawn as a plain block.");
+    // a kind of thing NEXA has no word for (the owner's "chimini" of 2026-10-21 to 23, kept as the owner's word) is added
+    // as a plain block and said so in the reply, not only in the record (2026-11-04: "add 1floor more" was answered
+    // "Added a 1floor more on the Roof", which reads as if NEXA knew what that was)
+    if (!knownRole && !ex) {
+      g.uncertainties.push_back("NEXA does not know what " + articled(thing) + " is, so it is drawn as a plain block.");
+      inferred += std::string(inferred.empty() ? " - " : ". ") + "NEXA does not know what " + articled(thing) + " is, so it is a plain block; say what it is like, or take it back";
+    }
     partId = np.id;
     g.parts.push_back(np);   // hosts are kept by id: this may move every part in memory
     a.explanation.push_back("Added " + (given == 1 ? articled(thing) : howMany(given, thing)) + (hostIds.empty() ? std::string() : " " + prepUsed + " " + namesJoined(g, hostIds, " and ")) + inferred + ".");
@@ -1140,6 +1384,7 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
     a.assumed.sentence = sentence;
     if (a.assumed.floors.empty()) for (const auto& id : levelsFromTheGround(g)) a.assumed.floors.push_back(nameOf(g, id));
   } else a.assumed = {};
+  if (const PhysicalPart* made = g.part(partId)) holdTotal(made->count, totalSaid == 1 ? head : plural(head));
   a.applied = true; a.part_id = partId; a.measure = "count"; a.provenance = "user_stated";
   return a;
 }
@@ -2031,6 +2276,51 @@ inline Amendment answerAbout(nexa::knowledge::PhysicalGraph& g, const std::strin
  * sitting beside it). A relative change of a part the understanding gives no size starts from the size it was BUILT at
  * (`built`, 2026-10-02), and a measure another part decides is never written here: the reply names the part to change.
  */
+/**
+ * A size among the words of a thing added - "add a bedroom 50 m wide", "add a 4 m by 3 m store beside the kitchen" - is the
+ * thing's size, never part of its name (2026-10-31: the owner's "add a bedroom 50 m wide" added a part CALLED "bedroom 50 m
+ * wide", 0.6 m wide, standing on the roof). The size words are lifted out and returned in `sizeTail`; what is left is the
+ * add sentence for the add reader, and the size is then read by the size reader on the part just added ("make the
+ * <part> 50 m wide") - one sentence, two readers, each doing what it does. Only an add sentence is split: anything else
+ * comes back unchanged with an empty tail.
+ */
+inline std::string splitSizeFromAdd(const std::string& sentence, std::string& sizeTail) {
+  sizeTail.clear();
+  std::vector<std::string> t; std::string cur;   // the sentence's own words, lower-cased, "2.5" kept whole
+  for (char c : sentence) { if (std::isspace(static_cast<unsigned char>(c))) { if (!cur.empty()) t.push_back(cur); cur.clear(); } else cur += static_cast<char>(std::tolower(static_cast<unsigned char>(c))); }
+  if (!cur.empty()) t.push_back(cur);
+  for (auto& w : t) while (!w.empty() && (w.back() == ',' || w.back() == '.' || w.back() == ';' || w.back() == '!')) w.pop_back();
+  std::size_t i = 0;
+  while (i < t.size() && amendment_detail::oneOf(t[i], {"please", "can", "could", "you", "now", "also", "and", "then"})) ++i;
+  if (i >= t.size() || (t[i] != "add" && t[i] != "put")) return sentence;
+  auto isNumber = [](const std::string& w) { if (w.empty()) return false; int dots = 0; for (char c : w) { if (c == '.') { if (++dots > 1) return false; } else if (!std::isdigit(static_cast<unsigned char>(c))) return false; } return std::isdigit(static_cast<unsigned char>(w[0])) != 0 || (w.size() > 1 && w[0] == '.'); };
+  auto isUnit = [](const std::string& w) { return amendment_detail::oneOf(w, {"m", "metre", "metres", "meter", "meters", "cm", "mm", "ft", "feet", "foot", "inch", "inches"}); };
+  auto isMeasure = [](const std::string& w) { return amendment_detail::oneOf(w, {"wide", "long", "tall", "high", "deep", "thick", "width", "length", "height"}); };
+  // the first size among the words after the verb, and how many words it spans: "50 m wide", "4 m by 3 m", "4 by 3 m",
+  // each possibly followed by "and" or "by" another
+  std::size_t from = t.size(), to = t.size();
+  for (std::size_t k = i + 1; k < t.size(); ++k) {
+    std::size_t span = 0;
+    if (!isNumber(t[k])) continue;
+    if (k + 2 < t.size() && isUnit(t[k + 1]) && isMeasure(t[k + 2])) span = 3;
+    else if (k + 4 < t.size() && isUnit(t[k + 1]) && (t[k + 2] == "by" || t[k + 2] == "x") && isNumber(t[k + 3]) && isUnit(t[k + 4])) span = 5;
+    else if (k + 3 < t.size() && (t[k + 1] == "by" || t[k + 1] == "x") && isNumber(t[k + 2]) && isUnit(t[k + 3])) span = 4;
+    if (span == 0) continue;
+    from = k; to = k + span;
+    for (bool more = true; more;) {   // "... and 3 m tall", "... by 3 m tall"
+      more = false;
+      if (to + 3 < t.size() + 0 && (t[to] == "and" || t[to] == "by" || t[to] == ",") && isNumber(t[to + 1]) && isUnit(t[to + 2]) && isMeasure(t[to + 3])) { to += 4; more = true; }
+    }
+    break;
+  }
+  if (from == t.size()) return sentence;
+  sizeTail = amendment_detail::joinWords(t, from, to);
+  std::vector<std::string> rest(t.begin(), t.begin() + static_cast<std::ptrdiff_t>(from));
+  rest.insert(rest.end(), t.begin() + static_cast<std::ptrdiff_t>(to), t.end());
+  // "add a 4 m by 3 m store": the article stays with the thing ("add a store")
+  return amendment_detail::joinWords(rest, 0, rest.size());
+}
+
 inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built, int depth) {
   using namespace nexa::knowledge;
   using namespace amendment_detail;
@@ -2040,8 +2330,20 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
   // something added or counted is read first: "put a chimney on the roof" would otherwise read as moving a part called
   // "chimney", and "add" is no verb of the sentence reader at all
   {
-    Amendment added = amendAddImpl(g, sentence);
-    if (added.understood) { added.intent = nexa::intent::ModificationInterpreter::read(sentence); return added; }
+    std::string sizeTail;
+    const std::string addSentence = splitSizeFromAdd(sentence, sizeTail);
+    Amendment added = amendAddImpl(g, addSentence, built);
+    if (added.understood) {
+      // the size said with the thing, read on the part just added by the size reader; a size it cannot read is said, and
+      // the thing stands at its usual size until the person says it again
+      if (added.applied && !sizeTail.empty() && !added.part_id.empty() && depth < 3) {
+        const std::string sizeSentence = "make the " + nameOf(g, added.part_id) + " " + sizeTail;
+        const Amendment sized = amendUnderstandingImpl(g, sizeSentence, built, depth + 1);
+        if (sized.applied) for (const auto& line : sized.explanation) added.explanation.push_back(line);
+        else added.explanation.push_back("The size \"" + sizeTail + "\" was not read" + (sized.problem.empty() ? std::string() : " (" + sized.problem + ")") + "; to size it, say: " + sizeSentence + ".");
+      }
+      added.intent = nexa::intent::ModificationInterpreter::read(sentence); return added;
+    }
     Amendment removed = amendRemoveImpl(g, sentence);
     if (removed.understood) { removed.intent = nexa::intent::ModificationInterpreter::read(sentence); return removed; }
   }

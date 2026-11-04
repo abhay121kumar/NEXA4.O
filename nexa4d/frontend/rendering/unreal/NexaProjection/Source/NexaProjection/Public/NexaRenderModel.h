@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 
+#include "nexa/planning/plan.hpp"
 #include "nexa/runtime/kernel.hpp"
 
 namespace NexaRender
@@ -44,4 +45,8 @@ namespace NexaRender
 	NEXAPROJECTION_API FTransform DynamicOffset(const nexa::foundation::PropertyBag& Vars);             // *_deg -> yaw, *_m -> vertical offset
 	NEXAPROJECTION_API double DynamicBuilt(const nexa::foundation::PropertyBag& Vars);                   // `built` 0..1: how much of the piece stands at this time (N9); 1 when the piece has no build story
 	NEXAPROJECTION_API FBox WorldBounds(const nexa::world::World& World);                                // for camera framing, centimetres
+	// A piece of a PLAN, not of the world (2026-10-30: a proposal is drawn over the design that stands before anything is
+	// built): its shape from the plan's geometry, placed at `WorldT` (the plan's own placements composed up its parents).
+	// No entity: Entity is 0, and bHasGeometry is false when the plan gives it no shape.
+	NEXAPROJECTION_API FRenderItem BuildPlanItem(const nexa::planning::PlannedEntity& E, const nexa::foundation::Transform& WorldT);
 }

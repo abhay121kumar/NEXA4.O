@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/application/place.hpp"
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/foundation/serialization.hpp"
 #include "nexa/knowledge/claim_store.hpp"
@@ -33,7 +34,9 @@ namespace nexa::application {
 struct SourcedCheck {
   // Breaks: found broken and nobody stated the size (amendForSources sets it); Changed / NotHonoured: what that came to
   // once planned again (settleAfterSources)
-  enum class State { Meets, Breaks, Changed, NotHonoured, PersonsSizeBreaksIt, NotForThisCase, NotBuilt, Conflicting };
+  // NotForThisPlace (2026-10-30, checkpoint E): the rule is not the rule where the thing is built - another place's, a model
+  // for rules only, or nobody said where it is built - so it neither sizes nor checks anything
+  enum class State { Meets, Breaks, Changed, NotHonoured, PersonsSizeBreaksIt, NotForThisCase, NotBuilt, Conflicting, NotForThisPlace };
   State state = State::NotBuilt;
   std::string part_id, part_name;
   std::string measure;             // as the document writes it: "thickness", "height", ...
@@ -46,7 +49,7 @@ struct SourcedCheck {
   std::string claim_id;
   std::string when;                // the case the rule is for, in the document's words as read ("for toilets ..."); may be empty
   std::string note;                // NotForThisCase / Conflicting: why, in plain words
-  bool applies() const { return state != State::NotForThisCase; }
+  bool applies() const { return state != State::NotForThisCase && state != State::NotForThisPlace; }
 };
 
 namespace sourced_detail {
@@ -108,14 +111,21 @@ inline nexa::knowledge::RequestContext caseOf(const nexa::knowledge::PhysicalGra
   return ctx;
 }
 
-/** Only the claims that may size what NEXA builds: a regulation's size rules, as the pack marks them. */
+/** Only the claims that may size what NEXA builds: a regulation's size rules, as the pack marks them - each with what its
+ *  source says of where it is the rule ("jurisdiction: England"), copied from the source when the claim does not carry it
+ *  (2026-10-30, checkpoint E), so a rule is held against a design only where it is the rule. */
 inline std::vector<nexa::knowledge::NormalizedClaim> sizeRules(const nexa::knowledge::LocalClaimStore& store) {
   std::vector<nexa::knowledge::NormalizedClaim> out;
   for (const auto& pack : store.packs())
     for (const auto& c : pack.claims)
       if (c.predicate == "has_dimension" && c.claim_class == nexa::knowledge::ClaimClass::NormativeRequirement && !c.negated && c.value.is_object()
-          && c.value.contains("si") && c.value.at("si").is_number() && c.value.at("si").get<double>() > 0.0)
-        out.push_back(c);
+          && c.value.contains("si") && c.value.at("si").is_number() && c.value.at("si").get<double>() > 0.0) {
+        nexa::knowledge::NormalizedClaim kept = c;
+        if (place::jurisdictionOf(kept.known_limitations).empty())
+          for (const auto& s : pack.sources)
+            if (s.name == kept.source) for (const auto& note : s.known_limitations) kept.known_limitations.push_back(note);
+        out.push_back(kept);
+      }
   return out;
 }
 
@@ -137,6 +147,10 @@ inline std::vector<SourcedCheck> checkAgainstSources(const nexa::knowledge::Phys
       k.source = c.basis.empty() ? c.source : c.basis;
       k.url = c.source_url;
       k.when = c.value.value("when", std::string());
+      // the rule where it is built, or none (checkpoint E): another place's rule, a model for rules, or a rule of a place
+      // when nobody said where it is built, sizes nothing and checks nothing
+      const place::Applicability where = place::applies(place::jurisdictionOf(c.known_limitations), g.brief.place.name, g.brief.place.in);
+      if (where.fit != place::Fit::Applies) { k.state = SourcedCheck::State::NotForThisPlace; k.note = where.why; out.push_back(k); continue; }
       const auto kept = filter.apply({c}, ctx);
       if (kept.kept.empty()) { k.state = SourcedCheck::State::NotForThisCase; k.note = kept.dropped.empty() ? std::string() : kept.dropped.front().why; out.push_back(k); continue; }
       const std::string key = builtKey(k.measure);

@@ -32,6 +32,12 @@ struct RequestedSpace {
   double min_area_m2 = 0.0;          // 0 when nothing said; the layout then shares the level out evenly
   bool needs_exterior_access = false;  // a space reached from outside rather than from the circulation spine
   std::string provenance = "model_inferred";
+  // Inside another space (2026-10-30): the host's part id and name, and who said so. Such a space is carved from its
+  // host's region and entered from it (contained_spaces.hpp); empty for a space off the circulation spine.
+  std::string inside_of, inside_name, inside_by;
+  // Beside another space (2026-10-31, checkpoint G: "store beside kitchen"): that space's part id. The layout puts the two on
+  // one level and one after the other in one band, so they share a wall; empty for a space nothing is said to stand beside.
+  std::string beside;
 };
 
 /** Where one instance of a requested space ended up. Coordinates are metres in the footprint's frame (origin centred). */
@@ -43,6 +49,7 @@ struct SpaceRegion {
   std::string access_wall_id;        // the partition run this space's door passes through
   double door_offset_m = 0.0;        // along that run, to the door's near edge
   std::vector<std::string> adjacent; // region ids sharing an edge, for later adjacency requirements
+  std::string inside;                // the region it was carved from and is entered through (2026-10-30); empty: off the spine
 
   double width_m() const { return x1 - x0; }
   double depth_m() const { return y1 - y0; }
@@ -80,15 +87,23 @@ struct LayoutPlan {
   std::size_t regionsFor(const std::string& part_id) const {
     return static_cast<std::size_t>(std::count_if(regions.begin(), regions.end(), [&](const SpaceRegion& r) { return r.part_id == part_id; }));
   }
+  /** The floor a region keeps for itself: its own, less the spaces inside it (2026-10-30). */
+  double netArea(const SpaceRegion& r) const {
+    double a = r.area_m2();
+    for (const auto& in : regions) if (in.inside == r.id) a -= in.area_m2();
+    return std::max(0.0, a);
+  }
 
   Json toJson() const {
     Json j{{"regions", Json::array()}, {"doors", Json::array()}, {"partitions", Json::array()},
            {"unresolved", unresolved}, {"assumptions", assumptions}, {"complete", complete()}};
     if (!learning.empty()) j["learning"] = learning;
-    for (const auto& r : regions)
+    for (const auto& r : regions) {
       j["regions"].push_back({{"id", r.id}, {"part_id", r.part_id}, {"name", r.name}, {"level", r.level},
                               {"x0", r.x0}, {"y0", r.y0}, {"x1", r.x1}, {"y1", r.y1},
                               {"area_m2", r.area_m2()}, {"access_wall_id", r.access_wall_id}, {"adjacent", r.adjacent}});
+      if (!r.inside.empty()) j["regions"].back()["inside"] = r.inside;
+    }
     for (const auto& d : doors)
       j["doors"].push_back({{"part_id", d.part_id}, {"kind", d.kind}, {"wall_id", d.wall_id}, {"offset_m", d.offset_m}, {"width_m", d.width_m}});
     for (const auto& w : partitions)
@@ -115,9 +130,11 @@ inline std::vector<std::string> checkLayout(const LayoutPlan& layout, const std:
       failures.push_back(r.name + " falls outside the level it is on");
     if (r.access_wall_id.empty()) failures.push_back(r.name + " has no way in");
   }
+  // a space inside another lies within it by design (2026-10-30): that pair is checked by checkContained, every other
+  // pair must not share floor
   for (std::size_t i = 0; i < layout.regions.size(); ++i)
     for (std::size_t k = i + 1; k < layout.regions.size(); ++k)
-      if (layout.regions[i].overlaps(layout.regions[k]))
+      if (layout.regions[i].overlaps(layout.regions[k]) && layout.regions[i].inside != layout.regions[k].id && layout.regions[k].inside != layout.regions[i].id)
         failures.push_back(layout.regions[i].name + " and " + layout.regions[k].name + " occupy the same floor space");
 
   for (const auto& want : programme) {
@@ -126,7 +143,7 @@ inline std::vector<std::string> checkLayout(const LayoutPlan& layout, const std:
       failures.push_back("the request asked for " + std::to_string(want.quantity) + " " + want.name + " but the layout has " + std::to_string(got));
     if (want.min_area_m2 > 0.0)
       for (const auto& r : layout.regions)
-        if (r.part_id == want.part_id && r.area_m2() + 1e-6 < want.min_area_m2)
+        if (r.part_id == want.part_id && layout.netArea(r) + 1e-6 < want.min_area_m2)
           failures.push_back(r.name + " is smaller than the area it was asked to have");
   }
 

@@ -173,11 +173,26 @@ struct RequestConstraints {
   // The person's own words for the thing (the sentence, else the subject they named), never the model's: a provider
   // that assumes what people DO in the thing (rooms to live in, 2026-10-27) reads these and nothing the model said.
   std::string words;
+  // Where a level count no number of the sentence states came from, in words (2026-10-30: a word of the brief, as a
+  // source defines it); empty when the sentence states it
+  std::string level_basis;
+  /** Occupied spaces of a kind the person's brief asks for, and how many (2026-10-30): the kind, the other names its
+   *  meaning gives it, and why NEXA reads it so. A provider that lays spaces out turns each into a demand. */
+  struct SpaceAsk { std::string kind; int count = 0; std::vector<std::string> names; std::string basis; };
+  std::vector<SpaceAsk> spaces;
+  /** Two kinds of space the brief says stand beside each other (2026-10-31, checkpoint G of the owner's ruling, answer 7:
+   *  "Show the resulting relationship and verify it in the built layout"): the names of each, whether a shared wall was
+   *  asked, and the person's words. A provider that lays spaces out keeps them together. */
+  struct KeepTogether { std::vector<std::string> a, b; bool shares_wall = false; std::string said; };
+  std::vector<KeepTogether> together;
 
   bool levelRequirementIsResolved() const { return level_count.has_value() && level_conflict.empty(); }
   Json toJson() const {
     Json j{{"named_level_ordinals", named_level_ordinals}, {"level_conflict", level_conflict}, {"words", words}};
     if (level_count) j["level_count"] = *level_count; else j["level_count"] = nullptr;
+    if (!level_basis.empty()) j["level_basis"] = level_basis;
+    if (!spaces.empty()) { j["spaces"] = Json::array(); for (const auto& s : spaces) j["spaces"].push_back({{"kind", s.kind}, {"count", s.count}, {"names", s.names}, {"basis", s.basis}}); }
+    if (!together.empty()) { j["together"] = Json::array(); for (const auto& t : together) j["together"].push_back({{"a", t.a}, {"b", t.b}, {"shares_wall", t.shares_wall}, {"said", t.said}}); }
     return j;
   }
 };

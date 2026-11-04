@@ -1,0 +1,32 @@
+{
+  "schema": "nexa.brief-word-definitions.v1",
+  "version": 1,
+  "written_utc": "2026-10-30T07:30:00Z",
+  "purpose": "What a word of a brief means, as a published source defines it, with the source's own sentence and link. A meaning here is read before the one NEXA's model learned for the same word (builds/learning/brief-words.json): a person's word first, then a document's, then the model's (the owner's direction of 2026-10-30 12:10: gather the information, keep it as relations, then decide). Each entry is a claim of the page it quotes, not a regulation; where a page or another source gives a second meaning, it is kept and said to the person, who can choose it. The fields are those of a learned word (application/brief.hpp WordMeaning): role and kind from the brief vocabulary's roles, count, also (more kinds one word brings, one of each). same_as: other names the source gives the same kind of space, so a room the model calls by one of them counts as it, and a brief that names the kind by one of them is read as it (2026-10-30, checkpoint D). page: where in the source the quote stands. A source's by says who gave the meaning: person for the owner's own ruling on their words, document otherwise.",
+  "sources": [
+    {"id": "lnt-bhk", "title": "BHK Full Form in Flats & Houses | Meaning, Types & Buying Tips Explained", "publisher": "L&T Realty", "publisher_is": "a property developer's guide page, not a regulation", "url": "https://www.lntrealty.com/blogs/bhk-full-form-in-flats-and-houses", "date": "2025-11-13", "fetched": "2026-10-30", "kind": "glossary"},
+    {"id": "lnt-duplex", "title": "What Does Duplex House Mean? Types and Room Layouts Explained", "publisher": "L&T Realty", "publisher_is": "a property developer's guide page, not a regulation", "url": "https://www.lntrealty.com/blogs/duplex-house-meaning-types-difference-flats-rooms/", "date": "2025-11-13", "fetched": "2026-10-30", "kind": "glossary"},
+    {"id": "kotak-duplex", "title": "Duplex House: Types, Pros, Cons, Finance, and Ownership Explained", "publisher": "Kotak Mahindra Bank", "publisher_is": "a lender's guide page, not a regulation", "url": "https://www.kotak.bank.in/en/stories-in-focus/loans/home-loan/what-is-duplex-house.html", "date": "", "fetched": "2026-10-30", "kind": "glossary"},
+    {"id": "in-mbbl", "title": "Model Building Bye-Laws 2016", "publisher": "Town and Country Planning Organisation, Ministry of Urban Development (now MoHUA), Government of India", "publisher_is": "a national model for state bye-laws: reference material, not the legal rules of any one site (the owner's ruling of 2026-10-30, answer 3)", "url": "https://www.mohua.gov.in/static/uploads/2026/07/0e33558a9326c8a89f945cae00cc3647.pdf", "date": "2016", "fetched": "2026-10-22T01:40:48Z", "sha256": "40dfd3fdb0f81be498aba34b7b1ec45eeb3a7a9edb358ae6c8bb242d416a3174", "kind": "model bye-laws", "read_from": "builds/knowledge-sources/in-mbbl.pdf (its text: in-mbbl.pages.jsonl); the same source as backend/assets/knowledge/requirements/requirements-from-documents-v1.json"},
+    {"id": "owner-2026-10-30", "title": "The owner's ruling of 2026-10-30, about 20:30", "publisher": "the owner", "by": "person", "publisher_is": "the person NEXA is designing for: their meaning of their own words", "url": "docs/baseline/OWNER-RULING-2026-10-30-2030-WORD-FOR-WORD.md", "date": "2026-10-30", "kind": "owner ruling"}
+  ],
+  "definitions": [
+    {"word": "bhk", "role": "space", "kind": "bedroom", "also": ["hall", "kitchen"], "count": 0, "written_out": "bedroom hall kitchen",
+     "source": "lnt-bhk", "quote": "The term BHK stands for Bedroom, Hall, and Kitchen. ... For example, a 2BHK indicates that the property has two bedrooms, one hall (living room), and one kitchen."},
+    {"word": "hall", "role": "space", "kind": "hall", "count": 0, "written_out": "living room", "same_as": ["living room"],
+     "source": "lnt-bhk", "quote": "a 2BHK indicates that the property has two bedrooms, one hall (living room), and one kitchen."},
+    {"word": "duplex", "role": "storeys", "count": 2, "written_out": "two floors connected by an internal staircase",
+     "source": "lnt-duplex", "quote": "A standard duplex house typically includes two floors connected by an internal staircase.",
+     "other_meaning": "two homes in one building, each with its own entrance", "other_source": "kotak-duplex",
+     "other_quote": "A duplex is a residential building comprising two separate living units."},
+    {"word": "kitchen", "role": "space", "kind": "kitchen", "count": 0, "written_out": "kitchen",
+     "source": "in-mbbl", "page": "PDF page 70 (printed 52), 4.4.3",
+     "quote": "Every room to be used as kitchen shall have: a) unless separately provided in a pantry, means for the washing of kitchen utensils which shall lead directly or through a sink to a grated and trapped connection to the waste pipe;"},
+    {"word": "store", "role": "space", "kind": "store", "count": 0, "written_out": "store room", "same_as": ["store room"],
+     "source": "in-mbbl", "page": "PDF page 70 (printed 52), 4.4.2; the room's own rules: PDF page 72 (printed 54), 4.8 Store Room",
+     "quote": "Where there is a separate store, the area of the kitchen may be reduced to 4.5 m2."},
+    {"word": "toilet", "role": "space", "kind": "toilet", "count": 0, "written_out": "toilet room",
+     "source": "owner-2026-10-30", "page": "answer 6",
+     "quote": "“Separate toilet”: Interpret as a toilet room separate from the other rooms. Do not assume whether bathing is included unless the prompt or selected option says so; expose that as a simple choice if it changes the design or cost."}
+  ]
+}

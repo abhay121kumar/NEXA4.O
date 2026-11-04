@@ -28,6 +28,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cctype>
 #include <map>
 #include <set>
 #include <string>
@@ -99,7 +100,9 @@ inline PartRole roleFrom(const std::string& s) {
 inline bool answersTo(const std::string& text, const std::string& word) {
   if (word.empty()) return false;
   const auto have = voc::wordsOf(text), want = voc::wordsOf(word);
-  for (const auto& w : want) for (const auto& h : have) if (voc::sameWord(w, h)) return true;
+  // the work named by the thing names the thing: "Roofing" answers to a roof, "Flooring" to a floor (the live run of
+  // 2026-10-31 12:45 named the roof "Roofing", and NEXA added a second roof beside it)
+  for (const auto& w : want) for (const auto& h : have) if (voc::sameWord(w, h) || h == w + "ing" || w == h + "ing") return true;
   return false;
 }
 inline std::string uniqueId(const PhysicalGraph& g, std::string base) {
@@ -288,11 +291,156 @@ inline CompletionReport complete(PhysicalGraph& g,
         o.how += ", under '" + bottom + "', which it carries";
       }
     }
+    // A part NEXA adds to stand over something stands over it (2026-10-31, the live run of 12:45: the roof NEXA added for
+    // an answer with no roof word stood related to nothing, the understanding failed its own isolated-part check, and the
+    // house was refused with "Where is the roof?"). When the slot says what role it stands over, the topmost part of that
+    // role is found - the one none of the others is above - and NEXA's part goes above it. The relation is NEXA's own
+    // (`derived`), made only because NEXA added this part.
+    if (!slot.above.empty() && mine.count(np.id)) {
+      using nexa::knowledge::RelationType;
+      auto said = [&](const std::string& a, RelationType t, const std::string& b) {
+        return std::any_of(g.relationships.begin(), g.relationships.end(), [&](const nexa::knowledge::PhysicalRelation& r) { return r.from == a && r.to == b && r.type == t; });
+      };
+      const PartRole overRole = cd::roleFrom(slot.above);
+      std::vector<std::string> ofRole;
+      for (const auto& p : g.parts) if (p.role == overRole) ofRole.push_back(p.id);
+      std::string top;
+      for (const auto& id : ofRole)
+        if (std::none_of(ofRole.begin(), ofRole.end(), [&](const std::string& other) { return other != id && (said(other, RelationType::Above, id) || said(id, RelationType::Below, other)); })) { top = id; break; }
+      if (!top.empty() && top != np.id) {
+        nexa::knowledge::PhysicalRelation rel;
+        rel.from = np.id; rel.to = top; rel.type = RelationType::Above;
+        rel.provenance = Provenance::Derived;
+        rel.note = "NEXA added '" + np.name + "' over what stands highest; the answer did not say what it covers";
+        g.relationships.push_back(rel);
+        o.how += ", over '" + top + "', which it covers";
+      }
+    }
     g.parts.push_back(np);
     if (aggregate) for (auto& s : g.systems) if (s.id == aggregate->id) { s.materialization = nexa::knowledge::Materialization::Materialized; s.materialised_by.push_back(np.id); }
     report.outcomes.push_back(o);
   }
   return report;
+}
+
+/**
+ * Occupied spaces of a kind the person's brief asks for, and how many (2026-10-30, the owner's direction of 12:10:
+ * gather, keep as relations, decide). The answer's spaces that answer to the kind by one of its names are counted.
+ *   - Too few: one such space whose number nobody stated takes the person's number; otherwise a space is added, named by
+ *     the person's word for the kind, with as many as are missing.
+ *   - Too many: spaces only the model named, and named by the kind's own word, are taken out from the last, or their
+ *     number lowered - never one the person named, and never one another part hangs in.
+ * Provenance Derived: the person gave the number, through what a word means; never the parts or their names. Any kind of
+ * space: the kind, its names and the number are the demand's data.
+ */
+inline void completeSpaces(PhysicalGraph& g, const nexa::planning::CompletionDemand& d, CompletionReport& report) {
+  namespace voc = nexa::planning::vocabulary;
+  auto answers = [&](const PhysicalPart& p) { return p.role == PartRole::Space && voc::holdsAny(p.name + " " + p.id, d.names); };
+  auto many = [](const std::string& kind, int n) { return std::to_string(n) + " " + kind + (n != 1 && !kind.empty() && kind.back() != 's' ? "s" : ""); };
+  int have = 0; std::vector<std::string> ids;
+  for (const auto& p : g.parts) if (answers(p)) { have += std::max(1, p.count); ids.push_back(p.id); }
+  if (have == d.required || d.required < 1) return;
+  SlotOutcome o;
+  o.slot_id = d.slot_id; o.need = d.need; o.basis = d.basis; o.source = d.source_constraint_id;
+  o.provenance = Provenance::Derived; o.satisfies_gate = true; o.counted = true;
+  const std::string asked = many(d.fills_with, d.required) + ", as you asked (" + d.basis + ")";
+  // the person's own word since the brief is newer than the brief's count (2026-10-30, the owner's journey: "add a bedroom"
+  // on a brief of 3 bedrooms took out the model's Bedroom 3 to keep 3): a room of this kind they added, or one they took
+  // away, keeps the number they made, and that is said
+  const bool personAdded = std::any_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& p) { return answers(p) && p.provenance == Provenance::UserStated; });
+  const bool personTookOne = std::any_of(g.taken_away.begin(), g.taken_away.end(), [&](const nexa::knowledge::TakenAway& t) { return answers(t.part); });
+  if ((have > d.required && personAdded) || (have < d.required && personTookOne)) {
+    o.how = asked + ": there are " + std::to_string(have) + " now, by your own words since, so NEXA keeps " + (have == 1 ? "it" : "them");
+    report.outcomes.push_back(o);
+    return;
+  }
+  if (have < d.required) {
+    const int missing = d.required - have;
+    PhysicalPart* only = nullptr;
+    if (ids.size() == 1) for (auto& p : g.parts) if (p.id == ids.front() && p.provenance != Provenance::UserStated && !p.count_stated) only = &p;
+    if (only) {
+      only->count += missing; only->count_stated = true;
+      o.filled_with = only->id;
+      o.how = asked + ": the answer had " + std::to_string(have) + " (" + only->name + "); NEXA made it " + std::to_string(d.required);
+    } else {
+      PhysicalPart np;
+      std::string name = d.fills_with; if (!name.empty()) name[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(name[0])));
+      if (have > 0) name += " " + std::to_string(have + 1);
+      np.name = name; np.id = completion_detail::uniqueId(g, name); np.role = PartRole::Space; np.count = missing; np.count_stated = true;
+      np.provenance = Provenance::Derived; np.source = "from your words: " + d.basis;
+      // listed with the spaces the answer has, else under the first system
+      for (const auto& p : g.parts) if (p.role == PartRole::Space && !p.system.empty()) { np.system = p.system; break; }
+      if (np.system.empty() && !g.systems.empty()) np.system = g.systems.front().id;
+      // Where it hangs (2026-10-30, checkpoint D: a kind of room the answer did not have - the owner's "separate toilet",
+      // "store beside kitchen" - was added connected to nothing, and the whole house was refused for it). On the only storey
+      // there is, when there is one: a storey contains its spaces (bot:Storey, the vocabulary's source). Otherwise where the
+      // answer hangs its own rooms that stand in no other room, so the layout chooses its floor as it does theirs. Said.
+      std::vector<std::string> levels; for (const auto& p : g.parts) if (p.role == PartRole::Level) levels.push_back(p.id);
+      if (levels.size() == 1) np.parent = levels.front();
+      else
+        for (const auto& p : g.parts) {
+          const PhysicalPart* holder = p.role == PartRole::Space ? g.part(p.parent) : nullptr;
+          if (holder && holder->role != PartRole::Space) { np.parent = holder->id; break; }
+        }
+      const PhysicalPart* hung = g.part(np.parent);
+      const std::string where = !hung ? std::string() : hung->role == PartRole::Level ? (levels.size() == 1 ? " on the " + hung->name + ", the only floor" : " on the " + hung->name)
+                                                                                     : " with the answer's own rooms, under the " + hung->name;
+      g.parts.push_back(np);
+      o.filled_with = np.id; o.added = true; ++report.added;
+      o.how = asked + ": the answer had " + std::to_string(have) + "; NEXA added " + (missing == 1 ? "'" + np.name + "'" : many(d.fills_with, missing) + " as '" + np.name + "'") + where;
+    }
+    report.outcomes.push_back(o);
+    return;
+  }
+  // too many: what only the model named as a plain copy of the kind ("Bedroom 4": the kind's own words and a number), the
+  // last first; a room named as one of its own ("Master Bedroom", "Dining Hall") stays, and so does one another part
+  // hangs in
+  auto plainCopy = [&](const PhysicalPart& p) {
+    // the kind's words with a number, apart or run on ("Bedroom 4", "Bedroom4" - the live answer of 2026-10-31 04:59)
+    std::vector<std::string> words;
+    for (auto w : voc::wordsOf(p.name)) {
+      while (!w.empty() && std::isdigit(static_cast<unsigned char>(w.back()))) w.pop_back();
+      if (!w.empty()) words.push_back(w);
+    }
+    const auto kind = voc::wordsOf(d.fills_with);
+    if (words.size() != kind.size()) return false;
+    for (std::size_t i = 0; i < words.size(); ++i) if (!voc::sameWord(words[i], kind[i])) return false;
+    return true;
+  };
+  // a room NEXA itself added for the person's number before ("from your words: ..."), when the answer's own rooms now
+  // answer to the kind (2026-10-31: the model's "Bedroom1" to "Bedroom3" read as no bedrooms until then, so an
+  // understanding saved before held NEXA's Bedroom for three beside them): taken out or counted fewer first
+  auto nexasOwn = [&](const PhysicalPart& p) { return p.provenance == Provenance::Derived && p.source.rfind("from your words: ", 0) == 0; };
+  int extra = have - d.required;
+  std::vector<std::string> lowered, removed;
+  auto settle = [&](bool own) {
+    for (auto it = ids.rbegin(); it != ids.rend() && extra > 0; ++it) {
+      PhysicalPart* p = nullptr; for (auto& q : g.parts) if (q.id == *it) p = &q;
+      if (!p || nexasOwn(*p) != own) continue;
+      if (!own && (p->provenance == Provenance::UserStated || p->count_stated || !plainCopy(*p))) continue;
+      const bool holdsOthers = std::any_of(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& c) { return c.parent == p->id; });
+      const int count = std::max(1, p->count);
+      if (holdsOthers || count > extra) {
+        if (count > 1) { const int by = std::min(extra, count - 1); p->count -= by; extra -= by; lowered.push_back(p->name); }
+        continue;
+      }
+      const std::string id = p->id, name = p->name;
+      g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [&](const nexa::knowledge::PhysicalRelation& r) { return r.from == id || r.to == id; }), g.relationships.end());
+      g.dimensions.erase(std::remove_if(g.dimensions.begin(), g.dimensions.end(), [&](const nexa::knowledge::PhysicalDimension& x) { return x.part == id; }), g.dimensions.end());
+      g.behaviours.erase(std::remove_if(g.behaviours.begin(), g.behaviours.end(), [&](const nexa::knowledge::PhysicalBehaviour& b) { return b.part == id; }), g.behaviours.end());
+      for (auto& s : g.systems) s.materialised_by.erase(std::remove(s.materialised_by.begin(), s.materialised_by.end(), id), s.materialised_by.end());
+      g.parts.erase(std::remove_if(g.parts.begin(), g.parts.end(), [&](const PhysicalPart& q) { return q.id == id; }), g.parts.end());
+      removed.push_back(name); extra -= count;
+    }
+  };
+  settle(true);
+  settle(false);
+  std::string done;
+  if (!removed.empty()) { done += "NEXA took out "; for (std::size_t i = 0; i < removed.size(); ++i) done += (i ? ", " : "") + std::string("'") + removed[i] + "'"; }
+  if (!lowered.empty()) { done += std::string(done.empty() ? "NEXA" : ", and") + " counted fewer of "; for (std::size_t i = 0; i < lowered.size(); ++i) done += (i ? ", " : "") + std::string("'") + lowered[i] + "'"; }
+  o.how = asked + ": the answer had " + std::to_string(have) + (done.empty() ? std::string() : "; " + done)
+        + (extra > 0 ? "; " + std::to_string(extra) + " more stay as named, because each has a name of its own, you named it, or other parts are in it" : std::string());
+  report.outcomes.push_back(o);
 }
 
 /**
@@ -330,7 +478,8 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
       }
       continue;
     }
-    if (d.role != "level") continue;   // the only repeated need of instances any capability declares today
+    if (d.role == "space") { completeSpaces(g, d, report); continue; }
+    if (d.role != "level") continue;   // the other repeated need of instances any capability declares today
     const auto role = completion_detail::roleFrom(d.role);
 
     // ---- 1. normalise an aggregate into instances
@@ -379,7 +528,10 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
       np.system = system;
       np.count = 1;
       np.provenance = Provenance::Derived;
-      np.source = d.source_constraint_id;
+      // a number nobody stated (2026-10-29: rooms and no floor): the part is NEXA's own working, said with its reason in
+      // the account after the build (assumptions_account.hpp reads "worked out by NEXA" and added_by_nexa)
+      np.source = d.assumed ? "worked out by NEXA: " + d.basis : d.source_constraint_id;
+      np.added_by_nexa = d.assumed;
       g.parts.push_back(np);
 
       SlotOutcome o;
@@ -388,11 +540,19 @@ inline void completeDemands(PhysicalGraph& g, const std::vector<nexa::planning::
       o.filled_with = np.id;
       o.provenance = Provenance::Derived;
       o.added = true;
-      o.satisfies_gate = true;   // derived from a count the person stated, not guessed by a provider
+      o.satisfies_gate = true;   // derived from a count the person stated, or worked out from what the answer names; never guessed
       o.source = d.source_constraint_id;
-      o.how = "level " + std::to_string(k + 1) + " of " + std::to_string(d.required) + " derived from the count the request states ("
-            + d.source_constraint_id + "); " + (named ? "named by the request" : !plain.empty() ? "named by its place from the ground" : "named by " + std::string("provider policy"))
-            + ". The person stated how many, not which parts or what they are called.";
+      // a number of floors a word of the brief means (2026-10-30: "duplex", as a source defines it) is said as that, never
+      // as a count the person stated
+      const bool fromBrief = d.source_constraint_id == "request.brief.level_count";
+      o.how = d.assumed
+            ? "worked out by NEXA: " + d.basis + "; added '" + np.name + "' (" + d.source_constraint_id + ")"
+            : fromBrief
+            ? "level " + std::to_string(k + 1) + " of " + std::to_string(d.required) + ": " + d.basis + "; " + (!plain.empty() ? "named by its place from the ground" : "named by " + std::string("provider policy"))
+              + ". To have another number of floors, ask anew saying how many."
+            : "level " + std::to_string(k + 1) + " of " + std::to_string(d.required) + " derived from the count the request states ("
+              + d.source_constraint_id + "); " + (named ? "named by the request" : !plain.empty() ? "named by its place from the ground" : "named by " + std::string("provider policy"))
+              + ". The person stated how many, not which parts or what they are called.";
       report.outcomes.push_back(o);
       ++report.added;
     }

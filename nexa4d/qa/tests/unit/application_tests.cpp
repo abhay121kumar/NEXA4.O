@@ -128,6 +128,55 @@ int main(int argc, char** argv) {
             && anchorFor("Create a classroom for thirty children.").requested_subject == "classroom" && !anchorFor("Create a classroom for thirty children.").operates
             && anchorFor("Build a bicycle drivetrain and show how pedalling turns the rear wheel.").head == "drivetrain"); }
 
+  // ---- the owner's second brief (2026-10-30): the name and its head from ONE reading of the sentence. The head had come
+  //      from another reader that ran past "on" ("duplex house facing east on roadside") and took "roadside"; no name of
+  //      the house held it, so the subject check failed on two equal names and the house could not be built. What
+  //      follows the noun - facing, plot, road, budget - is a modifier, never the thing.
+  {
+    const std::string second = "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 45 lakh";
+    const RequestAnchor a = anchorFor(second);
+    h.check("A0d_the_second_brief_is_a_house", a.requested_subject == "3 bhk duplex house facing east" && a.head == "house", a.requested_subject + " / " + a.head);
+    const std::vector<std::pair<std::string, std::string>> heads = {
+        {second, "house"},
+        {"I want a 3 BHK duplex house on a roadside 30 by 40 feet plot, facing east, for 5 people, budget 45 lakh", "house"},
+        {"Build an east-facing 3 BHK duplex house on a 30 by 40 feet roadside plot for 5 people with a budget of 45 lakh", "house"},
+        {"For 5 people, I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot, budget 45 lakh", "house"},
+        {"On a roadside 30 by 40 feet plot, build a 3 BHK duplex house facing east", "house"},
+        {"Make a duplex house facing east please", "house"},
+        {"Make a 30 by 40 feet house", "house"},
+        {"Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 30 lakh.", "house"},
+        {"Design a villa overlooking the sea", "villa"},
+        {"Make a house on stilts", "house"},
+        {"Make a chair made of oak", "chair"},
+        {"Create a housing estate", "estate"},
+        {"Make three bookshelves", "bookshelf"},
+        {kPrompt, "engine"},
+        {"Create a small two-storey family home with a ground floor and a first floor.", "home"},
+        {"Show a human knee and how it bends.", "knee"},
+        {"Create a classroom for thirty children.", "classroom"},
+        {"Build a bicycle drivetrain and show how pedalling turns the rear wheel.", "drivetrain"}};
+    std::string wrong, notInName;
+    for (const auto& [sentence, want] : heads) {
+      const RequestAnchor b = anchorFor(sentence);
+      if (b.head != want) wrong += "\n  " + sentence + " -> '" + b.head + "' (wanted '" + want + "')";
+      if (!kn::detail::namesTheHead(b.requested_subject, b.head)) notInName += "\n  " + sentence + " -> name '" + b.requested_subject + "', head '" + b.head + "'";
+    }
+    h.check("A0d_the_head_is_read_from_the_name_in_every_word_order", wrong.empty(), wrong);
+    h.check("A0d_the_name_always_holds_its_head", notInName.empty(), notInName);
+    // the check itself is kept: the house named as asked passes, an answer about something else is still caught
+    auto subjectDrift = [&](const std::string& sentence, const std::string& modelSubject) {
+      kn::PhysicalGraph g; g.source_prompt = sentence; g.requested_subject = anchorFor(sentence).requested_subject; g.subject = modelSubject;
+      g.completed.insert(kn::Pass::Systems);
+      const auto r = kn::Validator().validate(g, true, anchorFor(sentence).expectations());
+      for (const auto& d : r.diagnostics) if (d.code == "SUBJECT_DRIFT") return true;
+      return false;
+    };
+    h.check("A0d_the_house_named_as_asked_is_not_drift", !subjectDrift(second, "3 bhk duplex house facing east") && !subjectDrift(second, "Duplex House"));
+    h.control("A0d_an_answer_about_the_plot_is_still_drift", subjectDrift(second, "Roadside plot"));
+    h.control("A0d_an_answer_about_the_view_is_still_drift", subjectDrift(second, "East facing garden"));
+    h.control("A0d_the_packaged_engine_fault_is_still_drift_through_the_anchor", subjectDrift(kPrompt, "Operating cycle"));
+  }
+
   // ---- no model: an honest refusal, not a crash and not a stool
   { NexaApplication app(nullptr, cfg); auto r = app.understand(kPrompt);
     h.check("A0_no_model_refuses_plainly", !r.ok && r.error_code == "NO_MODEL"); }

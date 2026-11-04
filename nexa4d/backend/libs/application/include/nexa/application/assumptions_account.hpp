@@ -89,8 +89,11 @@ inline std::vector<AssumedPoint> assumptionsOf(const nexa::knowledge::PhysicalGr
                     : p.provenance == Provenance::RetrievedReference && !p.source.empty() ? p.source + " lists it for this kind of thing"
                     : p.provenance == Provenance::ProviderDefault ? std::string("the thing needs it, and nothing better was known")
                     : std::string("the answer's own words name it");
+    // a floor NEXA added because rooms stand on one (2026-10-29) is not offered for removal: with the rooms still there it
+    // would be worked out again, so "remove the Ground Floor" would change nothing; no sentence is offered instead
+    const bool aFloor = p.role == nexa::knowledge::PartRole::Level;
     out.push_back({p.name, "added", p.count > 1 ? std::to_string(p.count) : std::string("1"), why,
-                   workedOut ? "worked out" : p.provenance == Provenance::RetrievedReference ? "sourced" : "convention", "remove the " + p.name});
+                   workedOut ? "worked out" : p.provenance == Provenance::RetrievedReference ? "sourced" : "convention", aFloor ? std::string() : "remove the " + p.name});
   }
   for (const auto& p : g.parts) {
     const auto b = built.find(p.id);

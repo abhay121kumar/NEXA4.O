@@ -1,14 +1,42 @@
 #pragma once
 
 #include <algorithm>
+#include <map>
 #include <string>
 #include <vector>
 
+#include "nexa/foundation/math.hpp"
 #include "nexa/foundation/serialization.hpp"
 
 namespace nexa::planning {
 using nexa::foundation::Json;
+/** The plan component a builder writes on each entity it raises on a level: that level's part id (an id, read by code that
+ *  must know where a part stands as built - the change words, a floor added on top). Named here, once. */
+inline constexpr const char* kOnLevelComponent = "on_storey";
 struct PlannedEntity { std::string key, name, semantic_type, parent_key; Json components = Json::object(); };
+
+namespace plan_frames {
+/** A planned placement as a transform: {x, y, z, rotation: [rx, ry, rz]} in the parent's frame (as the synthesiser reads it).
+ *  Here since 2026-10-31 (checkpoint G: the planning service measures a plan against the plot, and may not include creation);
+ *  creation's plan_diff_detail forwards to it - one implementation. */
+inline nexa::foundation::Transform localOf(const PlannedEntity& e) {
+  nexa::foundation::Transform t;
+  if (!e.components.is_object() || !e.components.contains("placement") || !e.components.at("placement").is_object()) return t;
+  const Json& p = e.components.at("placement");
+  t.position.x = p.value("x", 0.0); t.position.y = p.value("y", 0.0); t.position.z = p.value("z", 0.0);
+  if (p.contains("rotation") && p.at("rotation").is_array() && p.at("rotation").size() == 3)
+    t.rotation_deg = {p.at("rotation")[0].get<double>(), p.at("rotation")[1].get<double>(), p.at("rotation")[2].get<double>()};
+  return t;
+}
+/** Where a planned entity stands in the world: its placement composed up its parents' (the plan's own frame tree). */
+inline nexa::foundation::Transform worldOf(const std::map<std::string, const PlannedEntity*>& byKey, const std::string& key, int guard = 0) {
+  const auto it = byKey.find(key);
+  if (it == byKey.end() || guard > 64) return {};
+  const nexa::foundation::Transform mine = localOf(*it->second);
+  if (it->second->parent_key.empty()) return mine;
+  return worldOf(byKey, it->second->parent_key, guard + 1).compose(mine);
+}
+}  // namespace plan_frames
 struct PlannedRelation { std::string type, source_key, target_key; Json properties = Json::object(); };
 struct CreationPlan {
   std::string schema = "nexa.creation-plan.v1", purpose, strategy, provider_id;

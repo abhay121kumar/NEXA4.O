@@ -106,6 +106,29 @@ inline PackChoice chooseRequirementsPack(const char* environment, const std::vec
   return choosePack(environment, anchors, kRequirementsPackRelative);
 }
 
+// ---------------------------------------------------------------- the brief vocabulary (2026-10-29, plan G1)
+/** Where the words a brief is read with sit: units, number words, grammar words and roles, each with its source
+ *  (docs/roadmap/NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md). The only place in NEXA this path is written. */
+inline constexpr const char* kVocabularyPackRelative = "backend/assets/knowledge/vocabulary";
+inline constexpr const char* kBriefVocabularyFile = "brief-vocabulary-v1.json";
+/** What published sources define a brief's words to mean, each with its own sentence and link (2026-10-30), in the same
+ *  folder: read before what NEXA's model learned. */
+inline constexpr const char* kBriefDefinitionsFile = "brief-word-definitions-v1.json";
+/** The rates a design is priced with (2026-10-30, the owner's budget-aware design), in the same folder: one official, dated
+ *  document of a named place, each rate with its page (nexa/revision/cost_estimate.hpp reads it). */
+inline constexpr const char* kPlinthAreaRatesFile = "plinth-area-rates-v1.json";
+/** The places NEXA recognises in a person's words (2026-10-30, checkpoint E: India's official list of states and union
+ *  territories, and the places its documents say they are for), in the same folder (nexa/application/place.hpp reads it). */
+inline constexpr const char* kPlacesFile = "places-v1.json";
+/** The finishes and colours NEXA draws materials with, each with its source (2026-10-31). */
+inline constexpr const char* kFinishesFile = "finishes-v1.json";
+
+/** The same rule as choosePack: NEXA_VOCABULARY_PACK names a folder, "none" switches it off, else the shipped folder is
+ *  looked for above the anchors. */
+inline PackChoice chooseVocabularyPack(const char* environment, const std::vector<std::filesystem::path>& anchors) {
+  return choosePack(environment, anchors, kVocabularyPackRelative);
+}
+
 /** The words both programs log after "Requirements: ": where the size rules came from and how many there are. */
 inline std::string describeRequirementsChoice(const PackChoice& choice, const LocalClaimStore* store, std::size_t rules) {
   switch (choice.basis) {

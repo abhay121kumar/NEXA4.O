@@ -23,6 +23,7 @@
 
 #include <ctime>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <vector>
@@ -31,6 +32,8 @@
 #include "nexa/application/layout_learning.hpp"
 #include "nexa/application/answer_cache.hpp"
 #include "nexa/application/ask_decider.hpp"
+#include "nexa/application/brief_reply.hpp"
+#include "nexa/application/brief_programme.hpp"
 #include "nexa/application/nexa_application.hpp"
 #include "nexa/application/planning_service.hpp"
 #include "nexa/application/construction_admission.hpp"
@@ -43,6 +46,7 @@
 #include "nexa/knowledge/pack_location.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/planning/capability.hpp"
+#include "nexa/revision/cost_estimate.hpp"
 #include "nexa/runtime/kernel.hpp"
 #include "nexa/runtime/projector.hpp"
 
@@ -106,6 +110,33 @@ public:
 			NEXA_LOG_INFO("Requirements : " + nexa::knowledge::describeRequirementsChoice(Rules, Store.get(), SizeRules.size()));
 			Planning->useSizeRules(SizeRules);
 		}
+		// G1 (2026-10-29): the words a brief is read with (the same rule as the CLI's) and what NEXA learned on this machine
+		{
+			std::error_code Ec;
+			const nexa::knowledge::PackChoice VocabChoice = nexa::knowledge::chooseVocabularyPack(std::getenv("NEXA_VOCABULARY_PACK"),
+				{ std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) });
+			if (!VocabChoice.path.empty()) BriefVocab = nexa::application::brief::Vocabulary::load(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kBriefVocabularyFile);
+			// where a thing can be built, India's official list and the places NEXA's documents are for (checkpoint E, 2026-10-30)
+			if (!VocabChoice.path.empty()) BriefVocab.loadPlaces(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kPlacesFile);
+			// what published sources define a brief's words to mean, read before what the model learned (2026-10-30)
+			if (!VocabChoice.path.empty()) BriefLearned.loadDefinitions(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kBriefDefinitionsFile);
+			// the finishes NEXA draws materials with, each with its source (2026-10-31); the table in templates.hpp is the fallback
+			if (!VocabChoice.path.empty())
+			{
+				std::ifstream In(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kFinishesFile);
+				if (In) { try { const std::string Why = nexa::creation::loadFinishes(nexa::foundation::Json::parse(In)); if (!Why.empty()) NEXA_LOG_WARNING("Finishes : " + Why); } catch (const std::exception& E) { NEXA_LOG_WARNING(std::string("Finishes : not read - ") + E.what()); } }
+			}
+			BriefLearned.load(nexa::application::brief::LearnedWords::defaultFile(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir)));
+			NEXA_LOG_INFO("Brief vocabulary : " + (BriefVocab.loaded() ? BriefVocab.file : std::string("not available")) + "; words defined by published sources: " + std::to_string(BriefLearned.defined.size())
+				+ "; words learned on this machine: " + std::to_string(BriefLearned.words.size()) + " (" + BriefLearned.file.string() + ")");
+			// the rates a design is priced with (2026-10-30, the owner's budget-aware design): an official, dated document
+			// of a named place, read page by page; without it every estimate says it is not priced
+			if (!VocabChoice.path.empty()) Rates = nexa::revision::RateBook::load(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kPlinthAreaRatesFile);
+			NEXA_LOG_INFO("Rates : " + (Rates.loaded() ? Rates.publisher + ", " + Rates.dated + " (" + Rates.place + "), " + std::to_string(Rates.tables.size()) + " kinds of building" : std::string("not available: nothing can be priced")));
+		}
+		// what a brief asks the design to hold - rooms by kind and how many, floors a word means - read with the same words
+		// (2026-10-30; the CLI's same reader)
+		Planning->useBriefReader(BriefReader());
 		// The runtime's own log belongs with every other log under <repo>/logs. The project folder finds the repository;
 		// the engine's executable folder (an editor run) does not, and once sent that log to E:\ (2026-09-27).
 		if (!ProjectDir.empty()) Config.log_dir = nexa::foundation::logDir("model", ProjectDir);
@@ -172,6 +203,13 @@ public:
 		Registry->add(nexa::creation::standardTemplates());
 		Planning = std::make_unique<nexa::application::WorldPlanningService>(std::make_shared<nexa::application::SemanticPlanner>(), Registry);
 		Planning->useSizeRules(SizeRules);
+		Planning->useBriefReader(BriefReader());
+	}
+	/** How this composition reads a brief into what the design holds (2026-10-30): the words it holds now, so a word the
+	 *  Studio learns later in the run is read too. */
+	std::function<nexa::knowledge::BriefRead(const std::string&)> BriefReader() const
+	{
+		return [this](const std::string& Sentence) { return nexa::application::brief::briefRead(Sentence, BriefVocab, BriefLearned); };
 	}
 	~FNexaComposition() { StopModel(); }
 	FNexaComposition(const FNexaComposition&) = delete;
@@ -238,6 +276,10 @@ public:
 	/** What this run's knowledge is, in the words the CLI also prints: "loaded <path> (...)", "none (...)", "not available <path> (...)". */
 	const std::string& KnowledgeStatus() const { return KnowledgeLine; }
 	const nexa::planning::ICapabilityRegistry& Capabilities() const { return *Registry; }
+	/** G1: what a brief is read with, and the words NEXA learned on this machine. */
+	const nexa::application::brief::Vocabulary& GetBriefVocabulary() const { return BriefVocab; }
+	const nexa::application::brief::LearnedWords& GetBriefWords() const { return BriefLearned; }
+	const nexa::revision::RateBook& GetRates() const { return Rates; }
 
 	// ---- the world kernel and its projector
 	nexa::runtime::WorldKernel* Kernel() { return WorldKernel.get(); }
@@ -302,6 +344,9 @@ private:
 	std::shared_ptr<nexa::planning::CapabilityRegistry> Registry;
 	std::unique_ptr<nexa::application::WorldPlanningService> Planning;
 	std::vector<nexa::knowledge::NormalizedClaim> SizeRules;   // the requirements pack's size rules (2026-10-22, plan step S4)
+	nexa::application::brief::Vocabulary BriefVocab;          // G1: units, number words, grammar words, roles (data with sources)
+	nexa::revision::RateBook Rates;                           // what a design is priced with: one official, dated document's rates (2026-10-30)
+	nexa::application::brief::LearnedWords BriefLearned;      // G1: what NEXA's model learned a brief's words mean, on this machine
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;
 	std::unique_ptr<nexa::models::LlamaCppProcess> Runtime;
 	std::shared_ptr<nexa::models::LlamaCppClient> Client;

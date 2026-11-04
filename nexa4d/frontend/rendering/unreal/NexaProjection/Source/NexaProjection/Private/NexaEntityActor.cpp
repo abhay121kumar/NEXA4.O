@@ -68,11 +68,15 @@ bool ANexaEntityActor::UsingOwnSurfaceMaterial()
 static bool GGlassLogged = false;
 static UMaterialInterface* GlassMaterial()
 {
+	// Held for the whole run (2026-11-04, the live run of the owner's words): the cache was weak and the load was tried only
+	// once, so when every piece drawn as glass had gone - a draft redrawn, or approved and built - the engine's collector
+	// could take the material (the app runs with -game, where a loaded asset is not kept for its own sake), and from then on
+	// no piece could be glass: Inside on the built house had 15 walls facing the viewer and none of them glass. Rooted, it
+	// stays; if it is ever gone all the same, it is loaded again. Only an asset that is not there at all is given up on.
 	static TWeakObjectPtr<UMaterialInterface> Cache;
-	static bool Tried = false;
+	static bool Missing = false;
 	if (Cache.IsValid()) return Cache.Get();
-	if (Tried) return nullptr;
-	Tried = true;
+	if (Missing) return nullptr;
 	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaGlass.M_NexaGlass"));
 	if (!GGlassLogged)
 	{
@@ -80,6 +84,9 @@ static UMaterialInterface* GlassMaterial()
 		if (M) NEXA_UE_LOG(Display, TEXT("NexaGlass: using the plugin's own translucent material, so the shell can be seen through"));
 		else NEXA_UE_LOG(Warning, TEXT("NexaGlass: MISSING - /NexaProjection/M_NexaGlass is not there, so 'Inside' cannot make the walls glass"));
 	}
+	else if (M) NEXA_UE_LOG(Warning, TEXT("NexaGlass: the translucent material had been released and is loaded again"));
+	if (!M) { Missing = true; return nullptr; }
+	M->AddToRoot();
 	Cache = M;
 	return M;
 }
@@ -170,6 +177,11 @@ void ANexaEntityActor::UpdateFacing()
 // The selected piece keeps its highlight whatever it is.
 ENexaViewDraw ANexaEntityActor::ViewDraw() const
 {
+	// a proposed change (2026-10-30) is glass, green or red, while looking inside; in the real view it is solid in its own
+	// material with a tint of the same colour (ApplyColor), so the view the person chose is never overridden by a mark
+	// (2026-10-31, the owner's run of 09:15: the whole house was green glass with Real View selected)
+	if (Mark == ENexaProposalMark::Replaced) return ENexaViewDraw::Lifted;   // its new form is drawn in its place
+	if (Mark != ENexaProposalMark::None) return bSeeInside ? ENexaViewDraw::Glass : ENexaViewDraw::Solid;
 	if (!bSeeInside || bHighlighted || bCoarse) return ENexaViewDraw::Solid;
 	if (Layer == TEXT("slab")) return ENexaViewDraw::Lifted;
 	if (Layer == TEXT("shell")) return ENexaViewDraw::Glass;
@@ -185,6 +197,16 @@ void ANexaEntityActor::SetViewPoint(const FVector& PointCm)
 	const bool Was = bFacing;
 	UpdateFacing();
 	if (Was != bFacing && bSeeInside) ApplyMaterialChoice();
+}
+
+// Diagnostic (2026-11-04, the live run of the owner's words: Inside on a flat-roofed draft drew no wall as glass, where the
+// same plan replayed off the engine has ten facing the viewer): everything ViewDraw reads, for the log. Changes nothing.
+FString ANexaEntityActor::DescribeView() const
+{
+	const FVector At = BaseTransform.GetTranslation();
+	return FString::Printf(TEXT("%s: layer=%s outward=(%.2f, %.2f, %.2f) at=(%.0f, %.0f, %.0f) cm viewpoint=%s(%.0f, %.0f, %.0f) facing=%d inside=%d highlighted=%d coarse=%d mark=%d glass=%d lifted=%d"),
+		*EntityName, *Layer, Outward.X, Outward.Y, Outward.Z, At.X, At.Y, At.Z, bHasViewPoint ? TEXT("") : TEXT("none "), ViewPointCm.X, ViewPointCm.Y, ViewPointCm.Z,
+		bFacing ? 1 : 0, bSeeInside ? 1 : 0, bHighlighted ? 1 : 0, bCoarse ? 1 : 0, static_cast<int32>(Mark), bGlassApplied ? 1 : 0, bLifted ? 1 : 0);
 }
 
 // The surface, the glass, or nothing: by ViewDraw. The material instance is kept once made; the mesh's slots are
@@ -203,7 +225,14 @@ void ANexaEntityActor::ApplyMaterialChoice()
 	UMaterialInstanceDynamic* Use = WantGlass && GlassPtr ? GlassPtr : Material.Get();
 	if (!Use) return;
 	const bool AsGlass = (Use == GlassPtr);
-	if (AsGlass)
+	if (AsGlass && Mark != ENexaProposalMark::None)
+	{
+		// a proposed change (2026-10-30): green for what it would add, red for what it would take away or change, strong
+		// enough to read against the solid house around it; the design that stands keeps its own surfaces
+		GlassPtr->SetVectorParameterValue(TEXT("Color"), Mark == ENexaProposalMark::Added ? FLinearColor(0.20f, 0.78f, 0.38f, 1.f) : FLinearColor(0.92f, 0.28f, 0.24f, 1.f));
+		GlassPtr->SetScalarParameterValue(TEXT("Opacity"), 0.45f);
+	}
+	else if (AsGlass)
 	{
 		// a cool tint, not the piece's own colour (white glass over a white room is invisible, 2026-10-27), at ten percent:
 		// a lit glass layer adds about 17 levels of white at 14 percent over what lies behind it (measured 2026-10-28), so
@@ -217,6 +246,14 @@ void ANexaEntityActor::ApplyMaterialChoice()
 	const int32 Slots = FMath::Max(Mesh ? Mesh->GetNumMaterials() : 1, 1);
 	for (int32 Slot = 0; Slot < Slots; ++Slot) if (Mesh) Mesh->SetMaterial(Slot, Use);
 	if (Proc) Proc->SetMaterial(0, Use);
+}
+
+void ANexaEntityActor::SetProposalMark(ENexaProposalMark InMark)
+{
+	if (Mark == InMark) return;
+	Mark = InMark;
+	ApplyMaterialChoice();
+	ApplyColor();   // the solid surface's tint follows the mark too (2026-10-31)
 }
 
 void ANexaEntityActor::SetSeeInside(bool bOn)
@@ -310,7 +347,14 @@ static void SurfaceOf(const FString& Name, float& OutRoughness, float& OutMetall
 void ANexaEntityActor::ApplyColor()
 {
 	if (!Material) return;
-	const FLinearColor C = bHighlighted ? FLinearColor(1.0f, 0.85f, 0.1f, 1.0f) : (bCoarse ? FLinearColor(0.55f, 0.55f, 0.6f, 1.0f) : BaseColor);
+	FLinearColor C = bHighlighted ? FLinearColor(1.0f, 0.85f, 0.1f, 1.0f) : (bCoarse ? FLinearColor(0.55f, 0.55f, 0.6f, 1.0f) : BaseColor);
+	// a proposed change drawn solid (the real view): its own colour, leaning a third of the way to the proposal's green or
+	// red, so what the proposal would add or change is still told from what stands
+	if ((Mark == ENexaProposalMark::Added || Mark == ENexaProposalMark::Removed) && !bHighlighted)
+	{
+		const FLinearColor Tint = Mark == ENexaProposalMark::Added ? FLinearColor(0.20f, 0.78f, 0.38f, 1.f) : FLinearColor(0.92f, 0.28f, 0.24f, 1.f);
+		C = FLinearColor(C.R * 0.65f + Tint.R * 0.35f, C.G * 0.65f + Tint.G * 0.35f, C.B * 0.65f + Tint.B * 0.35f, 1.f);
+	}
 	if (C == LastColor && MaterialName == LastMaterialName) return;
 	LastColor = C;
 	LastMaterialName = MaterialName;

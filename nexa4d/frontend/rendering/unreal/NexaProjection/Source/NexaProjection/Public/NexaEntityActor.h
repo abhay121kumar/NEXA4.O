@@ -14,6 +14,13 @@ class UMaterialInstanceDynamic;
 /** How the view draws a piece while looking inside: as it is, as glass, or lifted away (not drawn). */
 enum class ENexaViewDraw : uint8 { Solid, Glass, Lifted };
 
+/** A proposed change drawn over the design that stands (2026-10-30, the owner's requirement): a piece the proposal would add
+ *  (green, an actor of its own with no entity), one of the standing pieces it would take away (red), or a standing piece a
+ *  new piece of the proposal takes the place of (Replaced: not drawn while the proposal is, 2026-11-04 - the owner's run of
+ *  2026-10-31 17:49: a wall rebuilt around two new windows was drawn twice, red and green in one place, and the house looked
+ *  blurred). View only: nothing here reaches the world, and the mark goes when the proposal is approved or rejected. */
+enum class ENexaProposalMark : uint8 { None, Added, Removed, Replaced };
+
 UCLASS()
 class NEXAPROJECTION_API ANexaEntityActor : public AActor
 {
@@ -32,6 +39,7 @@ public:
 	// A view-only displacement for explode-to-inventory. It never reaches the world, so exploding needs no undo.
 	void SetExplodeOffset(const FVector& OffsetCm);
 	FString DescribeMaterial() const;   // diagnostic: the colour asked for, the parameter names the material exposes
+	FString DescribeView() const;       // diagnostic: what decides how the inside view draws this piece (2026-11-04)
 
 	// Inside the home (2026-10-27), all view only - nothing here reaches the world:
 	//   see inside   a shell piece (a wall, a slab, the roof, a door, a window) is drawn as glass; everything else stays solid
@@ -59,6 +67,8 @@ public:
 	void ApplyTurning(double Seconds);   // the turn for this moment; a no-op for a piece that does not turn
 	bool UsingGlass() const { return bGlassApplied; }
 	bool LiftedByView() const { return bLifted; }   // not drawn while inside: a slab, the roof from above
+	void SetProposalMark(ENexaProposalMark InMark);   // drawn as the proposal's glass while marked (view only)
+	ENexaProposalMark ProposalMark() const { return Mark; }
 	const FString& LayerName() const { return Layer; }
 	static bool GlassMaterialAvailable();   // the plugin's own translucent material is there (a package missing it cannot see inside)
 
@@ -100,6 +110,7 @@ private:
 	bool bFacing = true;                      // the viewer is on this piece's outward side (so until a viewpoint says otherwise)
 	bool bLit = false;                        // a lamp's glow is on
 	bool bLifted = false;                     // lifted away by the view: not drawn
+	ENexaProposalMark Mark = ENexaProposalMark::None;   // a proposed change drawn over the design that stands (2026-10-30)
 	void UpdateFacing();                      // bFacing from the outward and the viewpoint, with a band against flicker
 	ENexaViewDraw ViewDraw() const;           // the rule above IsEnvelope
 	void ApplyLamp();                         // a lamp glows while inside, black in the real view

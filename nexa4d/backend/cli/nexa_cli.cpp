@@ -25,6 +25,8 @@
 #include <vector>
 
 #include "nexa/application/sentence_reading.hpp"
+#include "nexa/application/brief_reply.hpp"
+#include "nexa/application/brief_programme.hpp"
 #include "nexa/application/layout_learning.hpp"
 #include "nexa/application/ask_decider.hpp"
 #include "nexa/application/pending_ask.hpp"
@@ -34,7 +36,9 @@
 #include "nexa/application/assumptions_account.hpp"
 #include "nexa/application/closed_reading.hpp"
 #include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/cost_estimate.hpp"
 #include "nexa/revision/outcome_contract.hpp"
+#include "nexa/revision/proposal.hpp"
 #include "nexa/revision/what_would_change.hpp"
 #include "nexa/application/construction_admission.hpp"
 #include "nexa/application/understanding_amendment.hpp"
@@ -123,11 +127,66 @@ const std::vector<nexa::knowledge::NormalizedClaim>& sizeRulesForThisRun() {
   }();
   return rules;
 }
+/** The words a brief is read with in this run (G1, 2026-10-29): the shipped vocabulary, what published sources define a
+ *  brief's words to mean (read first, 2026-10-30), and what NEXA learned on this machine - the Studio's same choice. */
+struct BriefWords { nexa::application::brief::Vocabulary vocab; nexa::application::brief::LearnedWords words; };
+const BriefWords& briefWordsForThisRun() {
+  static const BriefWords w = [] {
+    BriefWords out;
+    std::error_code ec;
+    const nexa::knowledge::PackChoice choice = nexa::knowledge::chooseVocabularyPack(std::getenv("NEXA_VOCABULARY_PACK"), {g_exe_dir, std::filesystem::current_path(ec)});
+    if (!choice.path.empty()) {
+      out.vocab = nexa::application::brief::Vocabulary::load(std::filesystem::path(choice.path) / nexa::knowledge::kBriefVocabularyFile);
+      out.vocab.loadPlaces(std::filesystem::path(choice.path) / nexa::knowledge::kPlacesFile);   // checkpoint E: where it is built
+      out.words.loadDefinitions(std::filesystem::path(choice.path) / nexa::knowledge::kBriefDefinitionsFile);
+      // the finishes NEXA draws materials with, each with its source (2026-10-31), as the app loads them
+      std::ifstream fin(std::filesystem::path(choice.path) / nexa::knowledge::kFinishesFile);
+      if (fin) { try { nexa::creation::loadFinishes(Json::parse(fin)); } catch (const std::exception&) {} }
+    }
+    out.words.load(nexa::application::brief::LearnedWords::defaultFile(g_exe_dir));
+    NEXA_LOG_INFO("Brief vocabulary : " + (out.vocab.loaded() ? out.vocab.file : std::string("not available")) + "; words defined by published sources: "
+                  + std::to_string(out.words.defined.size()) + "; learned on this machine: " + std::to_string(out.words.words.size()));
+    return out;
+  }();
+  return w;
+}
+/** How this run reads a brief into what the design holds (2026-10-30): brief_programme.hpp over the words above. */
+std::function<nexa::knowledge::BriefRead(const std::string&)> briefReaderForThisRun() {
+  return [](const std::string& sentence) { const BriefWords& w = briefWordsForThisRun(); return nexa::application::brief::briefRead(sentence, w.vocab, w.words); };
+}
+/** The rates a design is priced with (2026-10-30, the owner's budget-aware design): the same file the Studio reads, in the
+ *  vocabulary folder; without it every estimate says it is not priced. */
+const nexa::revision::RateBook& ratesForThisRun() {
+  static const nexa::revision::RateBook book = [] {
+    std::error_code ec;
+    const nexa::knowledge::PackChoice choice = nexa::knowledge::chooseVocabularyPack(std::getenv("NEXA_VOCABULARY_PACK"), {g_exe_dir, std::filesystem::current_path(ec)});
+    nexa::revision::RateBook b;
+    if (!choice.path.empty()) b = nexa::revision::RateBook::load(std::filesystem::path(choice.path) / nexa::knowledge::kPlinthAreaRatesFile);
+    NEXA_LOG_INFO("Rates : " + (b.loaded() ? b.publisher + ", " + b.dated + " (" + b.place + ")" : std::string("not available: nothing can be priced")));
+    return b;
+  }();
+  return book;
+}
+/** What an estimate of this thing is for: a place people live in by the person's words, the structure NEXA assumes, and the
+ *  money the brief says - the same reading as the Studio's (NexaProjectionSubsystem::EstimateContextNow). */
+nexa::revision::EstimateContext estimateContextFor(const nexa::knowledge::PhysicalGraph& g) {
+  nexa::revision::EstimateContext ctx;
+  ctx.residential = nexa::planning::vocabulary::placeToLiveIn(g.source_prompt + " " + g.requested_subject);
+  ctx.structure = "rcc_frame"; ctx.structure_why = "NEXA's assumption: nobody said what holds it up";
+  const BriefWords& w = briefWordsForThisRun();
+  if (!g.source_prompt.empty() && w.vocab.loaded()) {
+    const nexa::application::brief::Brief said = nexa::application::brief::read(g.source_prompt, w.vocab, w.words);
+    for (const auto& it : said.items) if (!it.currency.empty() && it.amount > 0.0) { ctx.budget = it.amount; ctx.budget_currency = it.currency; break; }
+  }
+  // where it is built, as the brief or the person's answer named it (checkpoint E): the rates apply only there
+  ctx.place_name = g.brief.place.name; ctx.place_in = g.brief.place.in; ctx.place_said = g.brief.place.said;
+  return ctx;
+}
 struct Composition {
   std::shared_ptr<nexa::planning::CapabilityRegistry> registry = nexa::creation::standardRegistry(layoutProposerForThisRun());
   nexa::application::WorldPlanningService planning{std::make_shared<nexa::application::SemanticPlanner>(), registry};
   nexa::runtime::NullProjector projector;
-  Composition() { registry->add(nexa::creation::standardTemplates()); planning.useSizeRules(sizeRulesForThisRun()); }
+  Composition() { registry->add(nexa::creation::standardTemplates()); planning.useSizeRules(sizeRulesForThisRun()); planning.useBriefReader(briefReaderForThisRun()); }
 };
 Composition& compose() { static Composition c; return c; }
 
@@ -684,17 +743,31 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   nexa::application::NexaApplication::recordSelection(u, first);
   const auto admitted = nexa::application::admitConstruction(u.validated, first);
   if (!first.ok || !admitted.accepted) { say_line(first.ok ? admitted.message() : "No plan: " + first.detail); return 1; }
+  // proposals (2026-10-30, the owner's budget-aware design and the ruling of 20:30): every design - the first one too - is
+  // priced and proposed, and built only on "approve"; the same functions as the Studio's. A scripted run about the change
+  // path itself sets NEXA_APPROVE_EVERY_PROPOSAL=1: the first design is built at once and every change as said, as before
+  const char* everyEnv = std::getenv("NEXA_APPROVE_EVERY_PROPOSAL");
+  const bool approveEvery = everyEnv && std::string(everyEnv) == "1";
   LogSink sink; nexa::creation::UserEdits none; nexa::creation::SynthesisState state;
-  { nexa::creation::Synthesiser synth(first.plan, sink, none);
-    for (const auto& o : synth.runAll(state)) if (!o.ok) { say_line("Building stopped at the " + std::string(nexa::creation::stageName(o.stage)) + " step: " + o.detail); return 1; } }
   nexa::application::RevisionHistory<nexa::creation::SynthesisState> revisions;
-  revisions.start({"", u, first.plan, state, {}, sink.log.newest()});
+  // a design built for real, and made the active one: the first revision of the history
+  auto buildFirst = [&](const UnderstandingResult& understood, const nexa::planning::CreationPlan& plan) -> bool {
+    state = {};
+    nexa::creation::Synthesiser synth(plan, sink, none);
+    for (const auto& o : synth.runAll(state)) if (!o.ok) { say_line("Building stopped at the " + std::string(nexa::creation::stageName(o.stage)) + " step: " + o.detail); return false; }
+    revisions.start({"", understood, plan, state, {}, sink.log.newest()});
+    return true;
+  };
+  if (approveEvery && !buildFirst(u, first.plan)) return 1;
   // N8 step 5: the local model, for words the rules do not read - started only when such a sentence comes
   const nexa::models::LlamaCppConfig modelConfig = nexa::models::LlamaCppConfig::resolve(g_exe_dir);
   std::unique_ptr<nexa::models::LlamaCppProcess> modelRuntime;
   std::shared_ptr<nexa::application::CachedModel> modelClient;
   nexa::application::PendingAsk pending;   // ASK-NOT-GUESS: the question NEXA asked last, answered by the next sentence
   nexa::application::PendingAsk assumedLast;   // 2026-10-22: what NEXA assumed in the last change instead of asking
+  std::optional<nexa::revision::Proposal> open;
+  std::uint64_t nextProposalId = 1;
+  const nexa::revision::Proposal* turnProposal = nullptr;   // the proposal this turn made, changed, approved or dropped
   // the learned decider's parameters, when the machine has them; the record of every add with what followed (4b)
   nexa::application::AskDecider::instance().load(nexa::application::AskDecider::defaultParameters(g_exe_dir));
   const std::string learningRecord = nexa::application::AskDecider::defaultRecord(g_exe_dir).string();
@@ -705,6 +778,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   const std::filesystem::path taughtFile = nexa::application::TaughtWords::defaultFile(g_exe_dir);
   if (!nexa::application::AskDecider::recordingOff()) taught.load(taughtFile);
   std::string readNote;   // "Read as ..." when the sentence read is not the one said (2026-10-19)
+  bool pricedAnswer = false;   // this turn's answer prices the design again (checkpoint E: where it is built was said)
   auto recordAdd = [&](AddSeen& seen, nexa::application::Decision outcome, const std::string& followed) {
     if (seen.settled) return; seen.settled = true;
     if (nexa::application::AskDecider::recordingOff()) return;   // a script's run is not a person's
@@ -717,6 +791,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
   // per turn goes to the ledger under logs/outcomes, with the six measures beside it.
   nexa::revision::OutcomeLedger ledger("cli", std::filesystem::path(), g_exe_dir);
   nexa::revision::OutcomeContract last;
+  nexa::application::brief::ReplyPart briefPart;   // G1: filled before the first build's reply (below)
   using Kind = nexa::revision::OutcomeContract::Result;
   nexa::planning::CreationPlan planBefore; nexa::revision::Fingerprints fpBefore; std::vector<nexa::revision::StatedFact> statedBefore;
   std::chrono::steady_clock::time_point turnStart = std::chrono::steady_clock::now();
@@ -725,6 +800,7 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     const auto& now = revisions.current();
     planBefore = now.plan; fpBefore = nexa::revision::fingerprintsOf(sink.world, now.built); statedBefore = nexa::revision::statedFactsOf(now.understanding.validated.graph);
     turnStart = std::chrono::steady_clock::now();
+    turnProposal = nullptr;
   };
   auto finish = [&](std::size_t turn, const std::string& said, Kind kind, const std::string& oldReply, const nexa::application::Amendment* a, const nexa::revision::ChangeOutcome* change,
                     const nexa::application::PendingAsk* chose, const nexa::application::PendingAsk* asked, std::uint64_t hashExpected) {
@@ -738,16 +814,34 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     in.world = &sink.world; in.built = &now.built; in.before = fpBefore; in.after = nexa::revision::fingerprintsOf(sink.world, now.built);
     in.stated_before = statedBefore; in.built_sizes = nexa::application::builtSizesOf(now.plan); in.hash_expected = hashExpected;
     in.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - turnStart).count();
+    if (kind == Kind::Built || kind == Kind::NotBuilt) { in.brief_lines = briefPart.lines; in.brief_unread = briefPart.unread; in.brief_site_m = briefPart.site_m; }
+    // the budget-aware design (2026-10-30): the proposal of this turn, what the design built costs, the version standing
+    in.proposal = turnProposal;
+    in.estimate_context = estimateContextFor(now.understanding.validated.graph);
+    in.design_version = now.version;
+    if (kind == Kind::Built || kind == Kind::Dropped || (kind == Kind::Answered && pricedAnswer)) in.estimate = nexa::revision::estimateCost(now.plan, ratesForThisRun(), in.estimate_context);
+    pricedAnswer = false;
     last = nexa::revision::composeOutcome(in);
     ledger.append(last);
     const bool applied = last.applied();
     const std::uint64_t hash = sink.world.contentHash();
-    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", last.reply()}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}, {"outcome", last.toJson()}};
+    Json r{{"turn", turn}, {"say", said}, {"applied", applied}, {"reply", last.reply()}, {"hash", std::to_string(hash)}, {"pieces", sink.world.entities().size()}, {"outcome", last.toJson()}, {"version", now.version}};
+    if (turnProposal)
+      r["proposal"] = Json{{"id", turnProposal->id}, {"status", nexa::revision::name(turnProposal->status)}, {"base_version", turnProposal->base_version},
+                           {"added", turnProposal->diff.added.size()}, {"changed", turnProposal->diff.changed.size()}, {"removed", turnProposal->diff.removed.size()},
+                           {"before", turnProposal->before.toJson()}, {"after", turnProposal->after.toJson()}};
     if (change && change->applied()) { const auto& d = change->regeneration.diff; r["diff"] = Json{{"changed", d.changed.size()}, {"added", d.added.size()}, {"removed", d.removed.size()}, {"unchanged", d.unchanged.size()}}; }
     record.push_back(r);
     say_line("TURN " + std::to_string(turn) + (applied ? " applied" : " not applied") + " | hash " + std::to_string(hash) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + last.reply());
   };
-  {   // the first build's contract: what was asked, what NEXA assumed with its level, what stands verified, what stands;
+  // G1 (2026-10-29): the brief's part of the first build's reply, read with the shipped vocabulary and the words learned
+  // on this machine - the one function the Studio calls too (nexa/application/brief_reply.hpp)
+  {
+    const BriefWords& w = briefWordsForThisRun();   // the same words the planning service read the brief with (2026-10-30)
+    briefPart = nexa::application::brief::replyPart(u.validated.graph, w.vocab, w.words);
+  }
+  std::size_t startAt = 0;   // the first sentence the conversation on an approved design reads
+  if (approveEvery) {   // the first build's contract: what was asked, what NEXA assumed with its level, what stands verified, what stands;
       // the older account (owner's process of 2026-10-22) is its detail and is kept beside the record
     turnBegin();
     const std::string account = nexa::application::assumptionsAccount(u.validated.graph, first.plan.assumed, nexa::application::builtSizesOf(first.plan));
@@ -755,8 +849,128 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     const auto points = nexa::application::assumptionsOf(u.validated.graph, first.plan.assumed, nexa::application::builtSizesOf(first.plan));
     Json assumed = Json::array(); for (const auto& p : points) assumed.push_back(p.line());
     record.back()["assumed"] = assumed;
+  } else {
+    // The first design is a PROPOSAL (2026-10-30, checkpoint C of the owner's ruling): planned and admitted above, built
+    // apart from the world for its checks, priced, and NOT built; the world stays empty. Words change it (planned and
+    // checked again), "approve" builds it and makes it the active design, "reject" drops it - the Studio's functions.
+    nexa::revision::EstimateContext ctx0 = estimateContextFor(u.validated.graph);   // priced again when the place is said (checkpoint E)
+    const nexa::creation::SynthesisState emptyState;
+    const nexa::revision::Fingerprints nothingBuilt = nexa::revision::fingerprintsOf(sink.world, emptyState);
+    auto composeDesign = [&](std::size_t turn, const std::string& said, Kind kind, const std::string& oldReply) {
+      nexa::revision::OutcomeInputs in;
+      in.said = said; in.old_reply = oldReply; in.result = kind;
+      if (open) {
+        in.proposal = &*open;
+        in.graph = &open->proposed.validated.graph; in.gate = &open->proposed.construction_gate; in.assessment = &open->proposed.validated.assessment;
+        in.plan = &open->plan; in.built_sizes = nexa::application::builtSizesOf(open->plan); in.limitations = open->plan.limitations;
+        if (open->trial) { in.world = &open->trial->world; in.built = &open->trial->state; in.planned_only = true; }
+      }
+      in.before = nothingBuilt; in.after = nexa::revision::fingerprintsOf(sink.world, emptyState);
+      in.brief_lines = briefPart.lines; in.brief_unread = briefPart.unread; in.brief_site_m = briefPart.site_m;
+      in.estimate_context = ctx0; in.design_version = 0;
+      last = nexa::revision::composeOutcome(in);
+      ledger.append(last);
+      Json r{{"turn", turn}, {"say", said}, {"applied", false}, {"reply", last.reply()}, {"hash", std::to_string(sink.world.contentHash())}, {"pieces", sink.world.entities().size()}, {"outcome", last.toJson()}, {"version", 0}};
+      if (open) r["proposal"] = Json{{"id", open->id}, {"status", nexa::revision::name(open->status)}, {"base_version", open->base_version}, {"new_design", true},
+                                     {"planned_pieces", open->trial ? open->trial->state.ids.size() : 0}, {"after", open->after.toJson()}};
+      record.push_back(r);
+      say_line("TURN " + std::to_string(turn) + " not applied | hash " + std::to_string(sink.world.contentHash()) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + last.reply());
+    };
+    {
+      const nexa::revision::ProposeOutcome made = nexa::revision::proposeDesign(u.validated.graph.source_prompt, u, first, admitted, revisions, sink.world.contentHash(),
+                                                                                nullptr, nullptr, nextProposalId, ratesForThisRun(), ctx0);
+      if (made.result != nexa::revision::ProposeOutcome::Result::Proposed) { say_line(made.reply); return 1; }
+      ++nextProposalId; open = made.proposal;
+      composeDesign(0, u.validated.graph.source_prompt, Kind::Proposed, made.reply);
+    }
+    bool approved = false;
+    for (; startAt < sentences.size() && !approved; ++startAt) {
+      const std::string s = nexa::application::withoutAddress(sentences[startAt]);
+      const std::size_t turn = startAt + 1;
+      if (nexa::revision::asksForDetail(s)) {
+        const std::string whole = last.explain();
+        record.push_back(Json{{"turn", turn}, {"say", s}, {"applied", false}, {"reply", whole}, {"hash", std::to_string(sink.world.contentHash())}, {"pieces", sink.world.entities().size()}});
+        say_line("TURN " + std::to_string(turn) + " not applied | hash " + std::to_string(sink.world.contentHash()) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + whole);
+        continue;
+      }
+      const bool isOpen = open && open->open();
+      const nexa::revision::ProposalWord word = isOpen ? nexa::revision::proposalWordOrAssent(s) : nexa::revision::proposalWord(s);
+      if (word == nexa::revision::ProposalWord::Reject && isOpen) {
+        open->status = nexa::revision::Proposal::Status::Rejected;
+        composeDesign(turn, s, Kind::Dropped, "Rejected: \"" + open->sentence() + "\". Nothing was built; nothing stands.");
+        continue;
+      }
+      if ((word == nexa::revision::ProposalWord::Approve || word == nexa::revision::ProposalWord::ApproveOverBudget) && isOpen) {
+        const std::string blocked = nexa::revision::approvalBlocked(*open, revisions, sink.world.contentHash(), ctx0, word == nexa::revision::ProposalWord::ApproveOverBudget);
+        if (!blocked.empty()) { composeDesign(turn, s, Kind::Refused, blocked); continue; }
+        // checked again before anything is built (checkpoint H): the understanding validated anew, the plan still whole
+        if (const std::string again = nexa::revision::revalidationBlocked(*open); !again.empty()) {
+          open->status = nexa::revision::Proposal::Status::Failed;
+          composeDesign(turn, s, Kind::Refused, again);
+          continue;
+        }
+        // built for real from the plan its checks were made on, and made the active design
+        if (!buildFirst(open->proposed, open->plan)) { open->status = nexa::revision::Proposal::Status::Failed; composeDesign(turn, s, Kind::Refused, "NEXA could not build it, so nothing was built."); continue; }
+        open->status = nexa::revision::Proposal::Status::Approved;
+        u = open->proposed;
+        hashAtRevision.clear(); hashAtRevision[0] = sink.world.contentHash();
+        planBefore = {}; fpBefore = nothingBuilt; statedBefore = {}; turnStart = std::chrono::steady_clock::now();
+        turnProposal = &*open;
+        finish(turn, s, Kind::Built, "Approved and built " + std::to_string(sink.world.entities().size()) + " pieces.", nullptr, nullptr, nullptr, nullptr, 0);
+        turnProposal = nullptr;
+        approved = true;
+        continue;
+      }
+      if (word != nexa::revision::ProposalWord::None || !isOpen) {
+        composeDesign(turn, s, Kind::Refused, isOpen ? "Say \"approve\", \"reject\", or what to change in the proposal."
+                                                     : "Nothing is proposed or built now: the proposal was " + std::string(open ? nexa::revision::name(open->status) : "not made") + ".");
+        continue;
+      }
+      // where it is built, answering NEXA's question (checkpoint E): a sentence that names a listed place and asks for no change
+      // sets the place, and the proposal is planned and priced again for it - its rates and its rules; nothing is built
+      {
+        const nexa::application::BuiltSizes placeSizes = nexa::application::builtSizesOf(open->plan);
+        const nexa::knowledge::BriefPlace where = nexa::application::brief::placeAnswer(s, open->proposed.validated.graph, briefWordsForThisRun().vocab, &placeSizes);
+        if (!where.empty()) {
+          UnderstandingResult placed = open->proposed;
+          placed.validated.graph.brief.place = where;
+          placed.narrative.push_back("where it is built: " + where.name + " (" + s + ")");
+          ctx0 = estimateContextFor(placed.validated.graph);
+          nexa::application::PlanOutcome replacedPlan = plannerFor(placed)(placed.validated, ++revision);
+          nexa::application::NexaApplication::recordSelection(placed, replacedPlan);
+          const auto placedAdmission = nexa::application::admitConstruction(placed.validated, replacedPlan);
+          nexa::revision::ProposeOutcome placedMade = nexa::revision::proposeDesign(s, placed, replacedPlan, placedAdmission, revisions, sink.world.contentHash(), &*open, nullptr, nextProposalId, ratesForThisRun(), ctx0);
+          if (placedMade.result != nexa::revision::ProposeOutcome::Result::Proposed) { composeDesign(turn, s, Kind::Refused, placedMade.reply + " The proposal before stays open."); continue; }
+          // the step it records is the place set, not a design made anew
+          nexa::revision::ProposedOperation& step = placedMade.proposal.operations.back();
+          step.verb = "set"; step.part = "where it is built"; step.measure = "place"; step.said = s;
+          ++nextProposalId; open = placedMade.proposal;
+          composeDesign(turn, s, Kind::Proposed, "Where it is built: " + where.name + (where.in.empty() ? std::string() : ", " + where.in) + ". " + placedMade.reply);
+          continue;
+        }
+      }
+      // words said to the open design change it: its understanding is amended, planned and checked again; nothing is built
+      UnderstandingResult trial = open->proposed;
+      const nexa::application::BuiltSizes bs = nexa::application::builtSizesOf(open->plan);
+      const nexa::application::Amendment a = nexa::application::amendUnderstanding(trial.validated.graph, s, &bs);
+      if (!a.applied) { composeDesign(turn, s, Kind::Refused, !a.answer.empty() ? a.answer : a.problem.empty() ? std::string("I could not change that.") : a.problem); continue; }
+      nexa::revision::revalidateAmended(trial.validated);
+      trial.narrative.push_back("amended: " + s);
+      nexa::application::PlanOutcome replanned = plannerFor(trial)(trial.validated, ++revision);
+      nexa::application::NexaApplication::recordSelection(trial, replanned);
+      const auto readmitted = nexa::application::admitConstruction(trial.validated, replanned);
+      const nexa::revision::ProposeOutcome made = nexa::revision::proposeDesign(s, trial, replanned, readmitted, revisions, sink.world.contentHash(), &*open, &a, nextProposalId, ratesForThisRun(), ctx0);
+      if (made.result != nexa::revision::ProposeOutcome::Result::Proposed) { composeDesign(turn, s, Kind::Refused, made.reply + " The proposal before stays open."); continue; }
+      ++nextProposalId; open = made.proposal;
+      composeDesign(turn, s, Kind::Proposed, made.reply);
+    }
+    if (!approved) {
+      writeFile((std::filesystem::path(outDir) / "converse.json").string(), Json{{"understanding", understandingPath}, {"turns", record}}.dump(1));
+      writeFile((std::filesystem::path(outDir) / "converse.world.json").string(), sink.world.dump());
+      return 0;
+    }
   }
-  for (std::size_t i = 0; i < sentences.size(); ++i) {
+  for (std::size_t i = startAt; i < sentences.size(); ++i) {
     // NEXA's own name at the start is how the person speaks to it (2026-10-23 14:19; the one function the Studio calls too)
     std::string s = nexa::application::withoutAddress(sentences[i]);
     readNote.clear();
@@ -768,15 +982,85 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       say_line("TURN " + std::to_string(i + 1) + " not applied | hash " + std::to_string(sink.world.contentHash()) + " | " + std::to_string(sink.world.entities().size()) + " pieces | " + whole);
       continue;
     }
+    // a proposal is open (2026-10-30): "approve" (or yes) builds it through the one change path while the version it was
+    // priced on still stands, "approve over budget" past the person's budget, "reject" (or no) drops it - read before every
+    // other meaning of yes; the same words and checks as the Studio's
+    if (!approveEvery) {
+      const bool proposalOpen = open && open->open();
+      const nexa::revision::ProposalWord word = proposalOpen ? nexa::revision::proposalWordOrAssent(s) : nexa::revision::proposalWord(s);
+      if (word != nexa::revision::ProposalWord::None) {
+        if (!proposalOpen) { finish(i + 1, s, Kind::Refused, "There is no proposal to approve or reject right now. Say what to change, and NEXA prices it before anything is built.", nullptr, nullptr, nullptr, nullptr, 0); continue; }
+        assumedLast = {};
+        const std::string thing = nexa::application::amendment_detail::thingWord(revisions.current().understanding.validated.graph);
+        const std::uint64_t versionBefore = revisions.current().version;
+        turnProposal = &*open;
+        if (word == nexa::revision::ProposalWord::Reject) {
+          open->status = nexa::revision::Proposal::Status::Rejected;
+          finish(i + 1, s, Kind::Dropped, "Rejected: \"" + open->sentence() + "\". Nothing was built; the " + thing + " stands as it was (version " + std::to_string(versionBefore) + ").", nullptr, nullptr, nullptr, nullptr, 0);
+          continue;
+        }
+        const std::string blocked = nexa::revision::approvalBlocked(*open, revisions, sink.world.contentHash(), estimateContextFor(revisions.current().understanding.validated.graph), word == nexa::revision::ProposalWord::ApproveOverBudget);
+        if (!blocked.empty()) {
+          const bool stale = nexa::revision::isStale(*open, revisions, sink.world.contentHash());
+          if (stale) open->status = nexa::revision::Proposal::Status::Stale;
+          finish(i + 1, s, stale ? Kind::Dropped : Kind::Refused, blocked, nullptr, nullptr, nullptr, nullptr, 0);
+          continue;
+        }
+        UnderstandingResult approved = open->proposed;
+        approved.narrative.push_back("approved: " + open->sentence());
+        const nexa::revision::ChangeOutcome change = nexa::revision::changeByDiff(open->sentence(), approved, ++revision, plannerFor(approved), revisions, sink, none);
+        if (!change.applied()) {
+          open->status = nexa::revision::Proposal::Status::Failed;
+          finish(i + 1, s, Kind::Refused, "NEXA could not build it, so nothing was built: " + (change.planRefused() ? change.refusal : change.message) + " The " + thing + " stands as it was (version " + std::to_string(versionBefore) + ").",
+                 &open->reading, &change, nullptr, nullptr, 0);
+          continue;
+        }
+        open->status = nexa::revision::Proposal::Status::Approved;
+        u = approved;
+        hashAtRevision[revisions.cursor()] = sink.world.contentHash();
+        finish(i + 1, s, Kind::Changed, change.words + " Approved and built: version " + std::to_string(versionBefore) + " became version " + std::to_string(revisions.current().version) + ".",
+               &open->reading, &change, nullptr, nullptr, 0);
+        continue;
+      }
+    }
+    // where it is built, said after a design was approved (checkpoint E): a fact about the thing, written into every version
+    // and priced again, when the place's rules size nothing that stands differently; when they would, NEXA says so and sets
+    // nothing - a standing design is changed only through a proposal the person approves
+    if (!approveEvery) {
+      const auto& now = revisions.current();
+      const nexa::application::BuiltSizes placeSizes = nexa::application::builtSizesOf(now.plan);
+      const nexa::knowledge::BriefPlace where = nexa::application::brief::placeAnswer(s, now.understanding.validated.graph, briefWordsForThisRun().vocab, &placeSizes);
+      if (!where.empty()) {
+        UnderstandingResult placed = now.understanding;
+        placed.validated.graph.brief.place = where;
+        const nexa::application::PlanOutcome withRules = plannerFor(placed)(placed.validated, revision + 1);
+        const std::string named = where.name + (where.in.empty() ? std::string() : ", " + where.in);
+        if (!withRules.ok || !nexa::creation::diffPlans(now.plan, withRules.plan).empty()) {
+          finish(i + 1, s, Kind::Refused, "Where it is built: " + named + ". Its building rules would change the design that stands, and NEXA changes a standing design only through a proposal; "
+                 "the place is not set yet.", nullptr, nullptr, nullptr, nullptr, 0);
+          continue;
+        }
+        revisions.noteOnEvery([&](UnderstandingResult& r) { r.validated.graph.brief.place = where; });
+        u.validated.graph.brief.place = where;
+        pricedAnswer = true;
+        finish(i + 1, s, Kind::Answered, "Where it is built: " + named + ". Nothing in the design changes; it is priced again for that place.", nullptr, nullptr, nullptr, nullptr, 0);
+        continue;
+      }
+    }
     // what NEXA assumed in the last change instead of asking (owner's process of 2026-10-22), changed by these words: the
-    // change is taken back and made again with them; "yes" keeps it; anything else is a sentence of its own
+    // change is taken back and made again with them; "yes" keeps it; anything else is a sentence of its own. With proposals
+    // (2026-10-30) the choice was made in a proposal, not built: that proposal is replaced by one made the way they said
     if (assumedLast.open()) {
       const nexa::application::PendingAsk was = assumedLast;
       assumedLast = {};
       if (nexa::application::asking::isAssent(nexa::application::asking::wordsOf(nexa::application::asking::foldWords(s)))) { finish(i + 1, s, Kind::Answered, "Kept as NEXA made it.", nullptr, nullptr, nullptr, nullptr, 0); continue; }
       std::string found;
       const std::string again = nexa::application::answerAsk(was, s, &found);
-      if (!again.empty()) {
+      if (!again.empty() && !approveEvery && open && open->open()) {
+        open->status = nexa::revision::Proposal::Status::Rejected;
+        say_line("(\"" + s + "\" read as \"" + again + "\" - " + found + " - in place of the proposal NEXA made for \"" + was.sentence + "\")");
+        s = again;
+      } else if (!again.empty()) {
         const nexa::application::RevisionMove back = nexa::application::undoRevision(revisions, sink);
         if (back.moved()) {
           u = revisions.current().understanding;
@@ -834,8 +1118,11 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
       continue;
     }
     const auto& now = revisions.current();
-    const nexa::application::BuiltSizes built = nexa::application::builtSizesOf(now.plan);
-    UnderstandingResult trial = now.understanding;
+    // with a proposal open (2026-10-30), the words change the PROPOSAL: its understanding is the one amended, from the sizes
+    // it would build at; the design that stands is not touched
+    const bool onProposal = !approveEvery && open && open->open();
+    const nexa::application::BuiltSizes built = nexa::application::builtSizesOf(onProposal ? open->plan : now.plan);
+    UnderstandingResult trial = onProposal ? open->proposed : now.understanding;
     const auto a = nexa::application::amendUnderstanding(trial.validated.graph, s, &built);
     if (!a.answer.empty()) { finish(i + 1, s, Kind::Answered, a.answer, &a, nullptr, nullptr, nullptr, 0); continue; }
     // the rules did not read it at all: the local model is asked what it means, in a closed form, and its reading is
@@ -876,6 +1163,27 @@ int cmdConverse(const std::string& understandingPath, const std::string& outDir,
     if (a.has_reading) { adds.push_back({s, a.reading, a.decision.decision, false}); record.back()["decided"] = Json{{"decision", nexa::application::name(a.decision.decision)}, {"ask_score", a.decision.ask_score}, {"from_model", a.decision.from_model}}; }
     nexa::revision::revalidateAmended(trial.validated);
     trial.narrative.push_back("amended: " + s);
+    // the owner's requirement of 2026-10-30: the change is a priced PROPOSAL on the design that stands; nothing is built
+    // until "approve" (above). The same function as the Studio's.
+    if (!approveEvery) {
+      const nexa::revision::ProposeOutcome made = nexa::revision::proposeChange(s, a, trial, revisions, sink.world.contentHash(), onProposal ? &*open : nullptr, nextProposalId, revision + 1,
+                                                                               plannerFor(trial), ratesForThisRun(), estimateContextFor(now.understanding.validated.graph));
+      if (made.result == nexa::revision::ProposeOutcome::Result::Proposed) {
+        ++nextProposalId; open = made.proposal; turnProposal = &*open;
+        finish(i + 1, s, Kind::Proposed, made.reply, &a, nullptr, a.assumed.open() ? &a.assumed : nullptr, nullptr, 0);
+        if (a.assumed.open()) assumedLast = a.assumed;
+        continue;
+      }
+      if (made.result == nexa::revision::ProposeOutcome::Result::NothingChanges) {
+        // not a question: a change with nothing to do, said as not done with the reason (as the Studio, 2026-10-30)
+        if (onProposal) open->status = nexa::revision::Proposal::Status::Rejected;
+        finish(i + 1, s, Kind::Refused, made.reply, &a, nullptr, nullptr, nullptr, 0);
+        continue;
+      }
+      finish(i + 1, s, Kind::Refused, made.reply, &a, nullptr, nullptr, nullptr, 0);
+      if (!made.fits.sentence.empty()) record.back()["offered"] = made.fits.sentence;
+      continue;
+    }
     std::string reply; for (const auto& l : a.explanation) reply += l + " ";
     // the change reaches the standing home as a difference, through the one function the Studio also calls: planned,
     // admitted, regenerated in place (a failure part-way is undone as one), said in words, kept as a revision
@@ -934,6 +1242,7 @@ nexa::application::PlanOutcome planWithLayoutProposer(nexa::application::Underst
   registry->add(nexa::creation::standardTemplates());
   nexa::application::WorldPlanningService planning{std::make_shared<nexa::application::SemanticPlanner>(), registry};
   planning.useSizeRules(sizeRulesForThisRun());
+  planning.useBriefReader(briefReaderForThisRun());
   const std::string head = u.anchor.head.empty() ? u.validated.graph.requested_subject : u.anchor.head;
   std::vector<nexa::knowledge::KnowledgeClaim> candidates;
   { const nexa::knowledge::PackChoice packChoice = knowledgePack();
@@ -1359,6 +1668,90 @@ int cmdPackShow(const std::string& path, const std::string& head) {
   return store.available() ? 0 : 1;
 }
 
+/**
+ * G1 (docs/roadmap/NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md): what a brief says, read with the shipped vocabulary
+ * and the words NEXA has learned on this machine. --learn asks NEXA's model one closed question for every word it has
+ * not learned (through the answer cache; the runtime starts on the first question the cache cannot answer) and keeps
+ * the meanings with their source; --file reads JSON lines {"id","sentence"} and writes one reading a line to --out;
+ * --words names the learned words file (else builds/learning/brief-words.json, or NEXA_BRIEF_WORDS).
+ */
+int usage();
+int cmdBrief(int argc, char** argv) {
+  namespace br = nexa::application::brief;
+  std::string sentence, file, outPath, wordsPath; bool learnWords = false;
+  for (int i = 2; i < argc; ++i) {
+    const std::string a = argv[i];
+    if (a == "--learn") learnWords = true;
+    else if (a == "--file" && i + 1 < argc) file = argv[++i];
+    else if (a == "--out" && i + 1 < argc) outPath = argv[++i];
+    else if (a == "--words" && i + 1 < argc) wordsPath = argv[++i];
+    else if (sentence.empty()) sentence = a;
+  }
+  if (sentence.empty() && (file.empty() || outPath.empty())) return usage();
+  std::error_code ec;
+  const nexa::knowledge::PackChoice choice = nexa::knowledge::chooseVocabularyPack(std::getenv("NEXA_VOCABULARY_PACK"), {g_exe_dir, std::filesystem::current_path(ec)});
+  br::Vocabulary vocab = br::Vocabulary::load(std::filesystem::path(choice.path) / nexa::knowledge::kBriefVocabularyFile);
+  if (!vocab.loaded()) { say_line("The brief vocabulary could not be read: " + (vocab.problems.empty() ? choice.path : vocab.problems.front())); return 1; }
+  vocab.loadPlaces(std::filesystem::path(choice.path) / nexa::knowledge::kPlacesFile);   // checkpoint E: where it is built
+  say_line("Vocabulary: " + vocab.file + " (version " + vocab.version + ")");
+  br::LearnedWords words;
+  const std::filesystem::path wordsFile = wordsPath.empty() ? br::LearnedWords::defaultFile(g_exe_dir) : std::filesystem::path(wordsPath);
+  words.load(wordsFile);
+  // what published sources define a brief's words to mean, read before the learned words (2026-10-30), as the build reads them
+  words.loadDefinitions(std::filesystem::path(choice.path) / nexa::knowledge::kBriefDefinitionsFile);
+  say_line("Learned words: " + wordsFile.string() + " (" + std::to_string(words.words.size()) + " words); defined by published sources: " + std::to_string(words.defined.size()));
+
+  // the model, through the answer cache; started on the first question the cache cannot answer (N10)
+  const nexa::models::LlamaCppConfig modelConfig = nexa::models::LlamaCppConfig::resolve(g_exe_dir);
+  std::unique_ptr<nexa::models::LlamaCppProcess> runtime;
+  std::shared_ptr<nexa::application::CachedModel> model;
+  std::string identity;
+  int learnedCount = 0, failedCount = 0; double modelSeconds = 0.0;
+  auto readOne = [&](const std::string& s) {
+    br::Brief b = br::read(s, vocab, words);
+    if (!learnWords || b.unknown_words.empty()) return b;
+    if (!model) {
+      if (!std::filesystem::exists(modelConfig.server_exe) || !std::filesystem::exists(modelConfig.model_gguf)) { say_line("No local model is set up here to learn words with."); learnWords = false; return b; }
+      runtime = std::make_unique<nexa::models::LlamaCppProcess>(modelConfig);
+      const nexa::models::ModelIdentity mid = nexa::models::identify(modelConfig.model_gguf, modelConfig.server_exe);
+      identity = mid.weights_file + ":" + std::to_string(mid.weights_bytes);
+      model = std::make_shared<nexa::application::CachedModel>(std::make_shared<nexa::models::LlamaCppClient>(modelConfig),
+          nexa::application::answerCacheConfig(g_exe_dir, identity, "brief-vocabulary"),
+          [&](std::string& error) { if (runtime->running()) return true; say_line("Starting the local model (" + modelConfig.model_gguf.filename().string() + ") ..."); const auto started = runtime->start(); if (!started.ok()) error = started.detail; return started.ok(); });
+    }
+    const br::LearnOutcome o = br::learn(*model, b.unknown_words, s, vocab, words, identity);
+    learnedCount += static_cast<int>(o.learned.size()); failedCount += static_cast<int>(o.failed.size()); modelSeconds += o.seconds;
+    for (const auto& w : o.learned) { const br::WordMeaning& m = words.words[w]; say_line("  learned \"" + w + "\": " + m.role + (m.kind.empty() ? "" : ", " + m.kind) + (m.count ? ", " + std::to_string(m.count) : "") + (m.unit.empty() || m.unit == "none" ? "" : ", the unit " + m.unit)); }
+    for (const auto& f : o.failed) say_line("  not learned: " + f);
+    return br::read(s, vocab, words);
+  };
+
+  if (!file.empty()) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) { say_line("Cannot read " + file); return 1; }
+    std::filesystem::create_directories(std::filesystem::path(outPath).parent_path(), ec);
+    std::ofstream out(outPath, std::ios::binary | std::ios::trunc);
+    int n = 0, withUnknown = 0;
+    for (std::string line; std::getline(in, line);) {
+      if (line.empty()) continue;
+      Json j; try { j = Json::parse(line); } catch (...) { continue; }
+      const br::Brief b = readOne(j.value("sentence", std::string()));
+      Json r = b.toJson(); r["id"] = j.value("id", std::string());
+      out << r.dump() << "\n";
+      ++n; if (!b.unknown_words.empty()) ++withUnknown;
+    }
+    say_line(std::to_string(n) + " briefs read into " + outPath + "; " + std::to_string(withUnknown) + " still hold a word not learned; "
+             + std::to_string(learnedCount) + " words learned, " + std::to_string(failedCount) + " not; the model took " + std::to_string(static_cast<int>(modelSeconds)) + " s");
+    return 0;
+  }
+  const br::Brief b = readOne(sentence);
+  for (const auto& l : br::lines(b, vocab)) say_line("  " + l);
+  for (const auto& n : b.not_understood) say_line("  not understood: " + n);
+  for (const auto& u : b.unknown_words) say_line("  not learned yet: " + u);
+  say_line(b.toJson().dump(1));
+  return 0;
+}
+
 int usage() {
   say_line("nexa create  \"<sentence>\" <world.json>");
   say_line("nexa explain \"<sentence>\"");
@@ -1383,6 +1776,7 @@ int usage() {
   say_line("nexa pack-build bot      <dir|bot.ttl> <pack.json> <retrieved-utc>  (N7A.3: the BOT vocabulary -> predicate definitions)");
   say_line("nexa pack-show  <pack.json|dir> [head]                           (what a store holds and what it may let NEXA expect)");
   say_line("nexa pack-alias <pack.json> <subject> \"<where it comes from>\" <alias>...  (N7A.3: one word reaches another, with its source recorded)");
+  say_line("nexa brief \"<sentence>\" [--learn] [--words W] | --file <briefs.jsonl> --out <readings.jsonl> [--learn] [--words W]   (G1: what a brief says; --learn: NEXA's model learns the words it does not know)");
   return 1;
 }
 
@@ -1437,5 +1831,6 @@ int run(int argc, char** argv) {
   if (cmd == "pack-build" && argc >= 5) return cmdPackBuild(argv[2], argv[3], argv[4], argc >= 6 ? argv[5] : "");
   if (cmd == "pack-show" && argc >= 3) return cmdPackShow(argv[2], argc >= 4 ? argv[3] : "");
   if (cmd == "pack-alias" && argc >= 6) { std::vector<std::string> aliases; for (int i = 5; i < argc; ++i) aliases.push_back(argv[i]); return cmdPackAlias(argv[2], argv[3], argv[4], aliases); }
+  if (cmd == "brief" && argc >= 3) return cmdBrief(argc, argv);
   return usage();
 }

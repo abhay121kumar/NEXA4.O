@@ -1299,20 +1299,23 @@ TSharedRef<SWidget> SNexaStudioPanel::ModeButton(ENexaMode Which, const FString&
 {
 	const ENexaIcon Icon = Glyph == TEXT("cube") ? ENexaIcon::Cube
 	                     : Glyph == TEXT("inside") ? ENexaIcon::Inside : ENexaIcon::Clock;
-	auto Ink    = [this, Which]() { return Mode == Which ? FSlateColor(Bright) : FSlateColor(Quiet); };
+	auto Ink    = [this, Which]() { return ShownMode() == Which ? FSlateColor(Bright) : FSlateColor(Quiet); };
 	auto Ground = [this, Which]() -> const FSlateBrush*
 	{
-		return Mode == Which ? Round(AccentWash, 10.f, AccentEdge, 1.2f) : Round(Glass, 10.f, Edge, 1.f);
+		return ShownMode() == Which ? Round(AccentWash, 10.f, AccentEdge, 1.2f) : Round(Glass, 10.f, Edge, 1.f);
 	};
 
 	TSharedPtr<SBox> Box;
 	SAssignNew(Box, SBox).HeightOverride(40.f)
 	[
 		SNew(SButton).ButtonStyle(Button(Clear, Clear, 10.f)).ContentPadding(FMargin(0))
-			.ToolTipText(FText::FromString(
+			// the Timeline is a button only when there is a build to play (2026-10-31: it stood at 0.00 s and did nothing on a draft)
+			.IsEnabled_Lambda([this, Which]() { return Which != ENexaMode::Timeline || (Subsystem.IsValid() && Subsystem->GetDuration() > 0.0); })
+			.ToolTipText_Lambda([this, Which]() { return FText::FromString(
 				Which == ENexaMode::RealView ? TEXT("The world as it is.")
 				: Which == ENexaMode::Inside ? TEXT("Look inside: the walls nearest you and the roof turn to glass, the far walls stay, and the rooms, what is in them and the water, drains and wiring flowing are seen. Turn the home to look into any room.")
-				: TEXT("Bring time forward: play the world and watch it change.")))
+				: (Subsystem.IsValid() && Subsystem->GetDuration() > 0.0) ? TEXT("Bring time forward: play the build and watch it rise; move the slider to any moment.")
+				: TEXT("Nothing to play yet: no design is proposed or built, so there is no build to show over time.")); })
 			.OnClicked_Lambda([this, Which]() { ChooseMode(Which); return FReply::Handled(); })
 		[
 			SNew(SBorder).BorderImage_Lambda(Ground).Padding(FMargin(16, 0)).VAlign(VAlign_Center)
@@ -1480,7 +1483,9 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildPartsDrawer()
 				// offered only where they do what they say (2026-10-02; taking back a sentence about an understood thing is N8)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
 				[
-					SNew(SHorizontalBox).Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->HasUnderstanding() ? EVisibility::Collapsed : EVisibility::Visible; })
+					// shown for an understood thing too since 2026-10-31: a sentence is taken back whole (N8 step 3) and a draft's edit
+					// or the draft itself (UndoInstruction), so the buttons do what they say in every state
+					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().FillWidth(1.f)
 					[ QuietAction(TEXT("Take back"), TEXT("Undo the last change."), [this]
 						{ if (Subsystem.IsValid()) { bReplyIsARefusal = !Subsystem->UndoInstruction(Reply);
@@ -1778,6 +1783,9 @@ FText SNexaStudioPanel::CreationTitle() const
 		// N7: "built" only when the construction gate passed; otherwise a coarse concept, and said so
 		const auto* U = Subsystem->GetUnderstanding();
 		const FString Thing = Human(UTF8_TO_TCHAR(U->validated.graph.subject.c_str())).ToLower();
+		// a draft is not built (2026-10-31: the tab said "is built" over a proposal)
+		if (Subsystem->HasOpenProposal() && Subsystem->GetOpenProposal() && Subsystem->GetOpenProposal()->new_design)
+			return FText::FromString(TEXT("Proposed - your ") + Thing + TEXT(" is drawn, not built; say \"approve\" to build it"));
 		return FText::FromString(U->construction_gate.passed && Subsystem->RefusalText().IsEmpty() ? TEXT("Done - your ") + Thing + TEXT(" is built")
 		                         : TEXT("Done - NEXA understood the ") + Thing + TEXT(" but has not built it yet") + (Subsystem->OpenQuestions().Num() > 0 ? FString(TEXT("; it has a question for you")) : FString()));
 	}
@@ -1825,6 +1833,12 @@ FText SNexaStudioPanel::LiveLabel() const
 // Which world is loaded, said plainly. There is nothing to choose between, so this is a label and not a menu.
 FText SNexaStudioPanel::WorldLabel() const
 {
+	// a sketch drawn while the model works is named as one (2026-11-04): a house on screen that is neither built nor the draft yet
+	if (Subsystem.IsValid() && Subsystem->IsUnderstanding() && Subsystem->SketchGhostCount() > 0 && Subsystem->HasUnderstanding())
+		return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())) + (Subsystem->SketchIsAHouse() ? TEXT(" - sketch, still working") : TEXT(" - parts so far, still working")));
+	// a draft on screen is named as one (2026-10-31, the owner's run of 09:15: a solid-looking house with nothing to say it was not built)
+	if (Subsystem.IsValid() && Subsystem->HasOpenProposal() && Subsystem->GetOpenProposal() && Subsystem->GetOpenProposal()->new_design)
+		return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetOpenProposal()->proposed.validated.graph.subject.c_str())) + TEXT(" - draft, not built"));
 	if (Subsystem.IsValid() && Subsystem->HasUnderstanding() && (!Subsystem->GetKernel() || Subsystem->GetKernel()->view().entities().empty()))
 		return FText::FromString(Human(UTF8_TO_TCHAR(Subsystem->GetUnderstanding()->validated.graph.subject.c_str())));
 	if (!Subsystem.IsValid() || !Subsystem->GetKernel()) return FText::FromString(TEXT("4D World"));
@@ -1938,6 +1952,34 @@ void SNexaStudioPanel::ExploreParts()
 
 void SNexaStudioPanel::ChooseTool(ENexaTool Which) { Tool = Which; }
 
+ENexaMode SNexaStudioPanel::ShownMode() const
+{
+	if (Mode == ENexaMode::Timeline || !Subsystem.IsValid()) return Mode;
+	return Subsystem->SeeInside() ? ENexaMode::Inside : ENexaMode::RealView;
+}
+
+// A control pressed by the picture harness through the same handler its widget runs (2026-10-31, the owner's run of 09:15:
+// the harness had never pressed Real View, Inside, Timeline, Take back or Put back). The mode buttons are clicked through
+// Slate by the game mode where it can; this is for the rest: the slider, play and pause, take back and put back.
+FString SNexaStudioPanel::PressControl(const FString& Name)
+{
+	const FString N = Name.ToLower().TrimStartAndEnd();
+	if (!Subsystem.IsValid()) return TEXT("no subsystem");
+	if (N == TEXT("realview")) ChooseMode(ENexaMode::RealView);
+	else if (N == TEXT("inside")) ChooseMode(ENexaMode::Inside);
+	else if (N == TEXT("timeline")) ChooseMode(ENexaMode::Timeline);
+	else if (N == TEXT("play")) { if (Subsystem->GetDuration() > 0.0) Subsystem->Play(); }
+	else if (N == TEXT("pause")) Subsystem->Pause();
+	else if (N.StartsWith(TEXT("scrub:"))) OnTimelineChanged(FMath::Clamp(FCString::Atof(*N.Mid(6)), 0.f, 1.f));
+	else if (N == TEXT("takeback")) { bReplyIsARefusal = !Subsystem->UndoInstruction(Reply); RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); }
+	else if (N == TEXT("putback")) { bReplyIsARefusal = !Subsystem->RedoInstruction(Reply); RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); }
+	else if (N == TEXT("state")) {}   // read the state only
+	else return TEXT("unknown control ") + Name;
+	return FString::Printf(TEXT("mode=%s inside=%s time=%.2f/%.2f playing=%s reply=\"%s\""),
+		ShownMode() == ENexaMode::RealView ? TEXT("real") : ShownMode() == ENexaMode::Inside ? TEXT("inside") : TEXT("timeline"),
+		Subsystem->SeeInside() ? TEXT("on") : TEXT("off"), Subsystem->GetTime(), Subsystem->GetDuration(), Subsystem->IsPlaying() ? TEXT("yes") : TEXT("no"), *Reply.Left(160));
+}
+
 void SNexaStudioPanel::ChooseMode(ENexaMode Which)
 {
 	Mode = Which;
@@ -1967,6 +2009,8 @@ void SNexaStudioPanel::FrameEverything()
 	FBox All(ForceInit);
 	for (const uint64 Entity : Subsystem->ProjectedEntities())
 		if (const ANexaEntityActor* Actor = Subsystem->ActorFor(Entity)) All += Actor->GetComponentsBoundingBox(true);
+	const FBox Drawn = Subsystem->OverlayBounds();   // a draft, or a sketch, when nothing stands (2026-10-31)
+	if (Drawn.IsValid) All += Drawn;
 	if (All.IsValid) Camera->FitTo(All);
 }
 
@@ -2081,6 +2125,10 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildConceptCard()
 				const bool bBuilt = Subsystem.IsValid() && Subsystem->GetKernel() && !Subsystem->GetKernel()->view().entities().empty();
 				const auto* U = Subsystem.IsValid() ? Subsystem->GetUnderstanding() : nullptr;
 				const bool bOpen = Subsystem.IsValid() && !Subsystem->RefusalText().IsEmpty();
+				// a new request refused beside an earlier thing: the world is that earlier thing, kept as it was, never a
+				// sketch of this one (2026-10-30, checkpoint 6 of the owner's review)
+				if (const FString Earlier = Subsystem.IsValid() ? Subsystem->EarlierThingStanding() : FString(); bBuilt && bOpen && !Earlier.IsEmpty())
+					return FText::FromString(TEXT("Not built. What stands beside this card is the earlier ") + Earlier + TEXT(", kept as it was"));
 				if (bBuilt && U && U->construction_gate.passed && !bOpen) return FText::FromString(TEXT("Built from what NEXA understood. A rough first version: sizes are guesses, nothing is measured"));
 				if (bBuilt && bOpen) return FText::FromString(Subsystem->OpenQuestions().Num() > 0 ? TEXT("A rough sketch, not built yet. NEXA needs your answer first") : TEXT("A rough sketch, not built yet"));
 				if (bBuilt) return FText::FromString(TEXT("A rough sketch, not built yet"));
@@ -2215,7 +2263,11 @@ FText SNexaStudioPanel::ConceptVerdict() const
 	// "built" only when admission let it through: a refused answer (one that lost information, say) has a sketch on
 	// screen, not a build, whatever the gate found (the owner's 11:24 run read "Built as 87 pieces" beside "not built yet")
 	const FString Took = UNexaProjectionSubsystem::PlainDuration(R.seconds_total);
+	// a new request refused beside an earlier thing: its pieces are that thing's, never a sketch of this one (2026-10-30,
+	// checkpoint 6 of the owner's review)
+	const FString Earlier = Subsystem.IsValid() ? Subsystem->EarlierThingStanding() : FString();
 	if (Built > 0 && R.construction_gate.passed && Subsystem->RefusalText().IsEmpty()) Line += FString::Printf(TEXT(" Built as %d pieces you can select and change. A rough first version; nothing is measured. Understood in %s."), Built, *Took);
+	else if (Built > 0 && !Earlier.IsEmpty()) Line += FString::Printf(TEXT(" Not built. The %d pieces on screen are the earlier %s, kept as it was. %s so far."), Built, *Earlier, *Took);
 	else if (Built > 0) Line += FString::Printf(TEXT(" A rough sketch of %d pieces; not built yet. %s so far."), Built, *Took);
 	else Line += FString::Printf(TEXT(" Nothing here is built. %s so far."), *Took);
 	return FText::FromString(Line);
@@ -2427,7 +2479,13 @@ FText SNexaStudioPanel::WorkingLine() const
 	FString Line = FString::Printf(TEXT("Working for %s. This step usually takes about %s here; a whole run 5 to 13 minutes for a home. The model last answered %s ago."),
 		*Clock(NowSeconds - RunStartedAt), *Clock(Expected), *Clock(NowSeconds - LastNoteChangeAt));
 	if (StepTimed == static_cast<int32>(ENexaStep::Understanding) && !Subsystem->UnderstandingProgress().Contains(TEXT("systems"))) Line += TEXT(" The first step includes starting the local model, 20 s to 4 min on this machine.");
-	if (InStep > Expected) Line += TEXT(" Longer than usual for this step: the model is still answering, nothing is stuck while these seconds move.");
+	if (InStep > Expected)
+	{
+		// why, when the run knows (2026-11-04, the owner's run of 2026-10-31: 17 minutes against "5 to 13" with no reason given)
+		const FString Why = Subsystem->WhyItTakesThisLong();
+		Line += Why.IsEmpty() ? TEXT(" Longer than usual for this step: the model is still answering, nothing is stuck while these seconds move.")
+		                      : TEXT(" Longer than usual: ") + Why + TEXT(". Nothing is stuck while these seconds move.");
+	}
 	return FText::FromString(Line);
 }
 

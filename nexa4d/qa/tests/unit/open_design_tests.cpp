@@ -8,6 +8,7 @@
 //   D3  it is said in the account after the build, point-wise
 //   D4  the evidence check itself is unchanged: the plain plan of the answer as it was still misses the support path
 //   D5  a link that settles nothing is not kept: the understanding is left as it was
+//   D6  a foundation the answer left carrying nothing carries the lowest storey by the builder's choice, said (2026-10-31)
 //
 //   argv[1] result json      argv[2] the fixture folder qa/tests/fixtures/owner-20261022-ground-floor-house
 #include <algorithm>
@@ -73,15 +74,31 @@ int main(int argc, char** argv) {
   const std::string account = nexa::application::assumptionsAccount(t.validated.graph, o.plan.assumed, nexa::application::builtSizesOf(o.plan));
   h.check("D3_the_account_says_what_the_floor_stands_on", taken && has(account, "stands on: the " + t.validated.graph.part(taken->to)->name), account);
 
-  // ---- D5: a link that settles nothing is not kept - with no foundation, nothing the builder chooses reaches one
+  // ---- D5: a link that settles nothing is not kept - the builder's choices cannot give the home the door and windows the
+  //      answer does not have (an assumed one does not count), so its choice for the floor is not taken. Until 2026-10-31
+  //      the case was a foundation with its links taken away; the builder now raises the lowest storey on such a
+  //      foundation, which settles it (D6).
   { UnderstandingResult v = u;
     auto& g = v.validated.graph;
-    std::string foundation; for (const auto& rel : g.relationships) if (rel.type == RelationType::Supports && std::none_of(g.relationships.begin(), g.relationships.end(), [&](const auto& x) { return x.type == RelationType::Supports && x.to == rel.from; })) foundation = rel.from;
-    g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [&](const auto& x) { return x.from == foundation || x.to == foundation; }), g.relationships.end());
+    std::vector<std::string> openings; for (const auto& p : g.parts) if (p.role == PartRole::Opening) openings.push_back(p.id);
+    auto isOpening = [&](const std::string& id) { return std::find(openings.begin(), openings.end(), id) != openings.end(); };
+    g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [&](const auto& x) { return isOpening(x.from) || isOpening(x.to); }), g.relationships.end());
+    g.parts.erase(std::remove_if(g.parts.begin(), g.parts.end(), [&](const auto& p) { return isOpening(p.id); }), g.parts.end());
     const auto relationsBefore = g.relationships.size();
     CompletionReport r5; PlanOutcome o5 = service.planWithCompletion(v.validated, {}, {}, r5, 1);
     bool realisedByNexa = false; for (const auto& rel : v.validated.graph.relationships) if (rel.from == level && rel.type == RelationType::RealizedBy && rel.provenance == Provenance::Derived) realisedByNexa = true;
-    h.check("D5_a_link_that_settles_nothing_is_not_kept", !foundation.empty() && !o5.gate.passed && !realisedByNexa,
-            "foundation '" + foundation + "', relations " + std::to_string(relationsBefore) + " -> " + std::to_string(v.validated.graph.relationships.size()) + " / " + joined(o5.gate.missing)); }
+    h.check("D5_a_link_that_settles_nothing_is_not_kept", !openings.empty() && !o5.gate.passed && !realisedByNexa,
+            std::to_string(openings.size()) + " openings taken away, relations " + std::to_string(relationsBefore) + " -> " + std::to_string(v.validated.graph.relationships.size()) + " / " + joined(o5.gate.missing)); }
+  // ---- D6 (2026-10-31, the live run of the owner's exact example at 04:59): a foundation the answer left with no links
+  //      carries the lowest storey by the builder's choice - what it already builds - and the account says so
+  { UnderstandingResult kept = u;
+    auto& g = kept.validated.graph;
+    std::string foundation; for (const auto& rel : g.relationships) if (rel.type == RelationType::Supports && std::none_of(g.relationships.begin(), g.relationships.end(), [&](const auto& x) { return x.type == RelationType::Supports && x.to == rel.from; })) foundation = rel.from;
+    g.relationships.erase(std::remove_if(g.relationships.begin(), g.relationships.end(), [&](const auto& x) { return x.from == foundation || x.to == foundation; }), g.relationships.end());
+    CompletionReport r6; PlanOutcome o6 = service.planWithCompletion(kept.validated, {}, {}, r6, 1);
+    bool carriedByNexa = false; for (const auto& rel : kept.validated.graph.relationships) if (rel.from == foundation && rel.type == RelationType::Supports && rel.provenance == Provenance::Derived) carriedByNexa = true;
+    const std::string account6 = nexa::application::assumptionsAccount(kept.validated.graph, o6.plan.assumed, nexa::application::builtSizesOf(o6.plan));
+    h.check("D6_a_foundation_that_carries_nothing_carries_the_lowest_storey_by_the_builders_choice_and_that_is_said",
+            !foundation.empty() && o6.ok && o6.gate.passed && carriedByNexa && has(account6, "supports: the "), joined(o6.gate.missing) + " / " + account6.substr(0, 600)); }
   return h.finish(result);
 }

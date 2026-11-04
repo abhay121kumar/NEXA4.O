@@ -82,6 +82,10 @@ class Interpreter final : public IIntentProvider {
     return d;
   }
 
+  /** The singular of one word, by the rule the interpreter reads heads with ("shelves" -> "shelf"); for a reader of the
+   *  request's head that does not run the whole interpreter (request_anchor.hpp, 2026-10-30). */
+  static std::string singularOf(const std::string& w) { return singular(w); }
+
  private:
   struct Tok { std::string text; bool number = false; double value = 0.0; };
 

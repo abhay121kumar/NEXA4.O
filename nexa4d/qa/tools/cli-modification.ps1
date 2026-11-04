@@ -15,6 +15,7 @@
 param([string]$Out = '')
 $ErrorActionPreference = 'Continue'
 $env:NEXA_LEARNING_RECORD = 'off'   # a script's adds never feed the ask decider's record (a person's do)
+$env:NEXA_APPROVE_EVERY_PROPOSAL = '1'   # 2026-10-30: this script is about the change path; each proposal is approved as made (the old immediate change)
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
 $Nexa = Join-Path $N4 'builds\windows-x64\release\bin\nexa.exe'
 $Fixtures = Join-Path $N4 'qa\tests\fixtures\baseline-v4-20261001'

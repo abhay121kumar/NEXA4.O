@@ -2,7 +2,8 @@
 # itself, logging under third_party\ai_agent_debugging\logs\build only, with the marker written in finally (2026-10-19).
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File third_party\ai_agent_debugging\harness\native-targets-watched.ps1 -Targets "nexa,asking_tests" -Suites "^unit_asking$"
-param([string]$Targets = 'nexa', [string]$Suites = '', [string]$Preset = 'windows-x64-release')
+# -Parallel: compiles at a time. Two is this 16 GB machine's limit (mistake 42, 2026-10-27: three paged); it was 6 here.
+param([string]$Targets = 'nexa', [string]$Suites = '', [string]$Preset = 'windows-x64-release', [int]$Parallel = 2)
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
 $DK = 'D:\personal project\NEXA-4\only_for_testing\future_testing\tools\w64devkit\bin'
@@ -14,7 +15,7 @@ $Mark = "$LogDir\targets.done"
 $host.UI.RawUI.WindowTitle = "NEXA targets: $Targets"
 if (Test-Path -LiteralPath $Mark) { Remove-Item -LiteralPath $Mark -Force }
 $env:PATH = "$DK;" + $env:PATH
-$env:CMAKE_BUILD_PARALLEL_LEVEL = '6'
+$env:CMAKE_BUILD_PARALLEL_LEVEL = "$Parallel"
 $env:TMP = "$Root\builds\ue\tmp"; $env:TEMP = $env:TMP
 $env:NEXA_LEARNING_RECORD = 'off'
 $code = -1

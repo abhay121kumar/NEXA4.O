@@ -1,0 +1,794 @@
+{
+ "assessment": {
+  "capability_coverage": "NOT_CHECKED",
+  "degraded": true,
+  "dimension_bounds": "PASS",
+  "external_knowledge_coverage": "NOT_CHECKED",
+  "generation_status": "SEMANTIC_OUTLINE",
+  "hierarchy_integrity": "PASS",
+  "physical_system_completeness": "NOT_CHECKED",
+  "reference_integrity": "PASS_AFTER_DROPPING_DATA",
+  "relationship_consistency": "PASS",
+  "requested_content_coverage": "FAIL",
+  "schema_integrity": "PASS",
+  "structural_self_consistency": "FAIL"
+ },
+ "behaviours": [],
+ "capability_requirements": [
+  {
+   "because": "18 understood parts must each become an entity",
+   "for": "construction",
+   "hard": true,
+   "id": "concept.part-entity/v1"
+  },
+  {
+   "because": "parts are mounted in or on other parts or grouped in systems",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.hierarchy/v1"
+  },
+  {
+   "because": "rooms stand on a floor, and the answer names rooms but no floor: living_room, bedroom_1, bedroom_2, bedroom_3, kitchen, bathroom_1, bathroom_2, bathroom_3",
+   "for": "construction",
+   "hard": true,
+   "id": "construction.storey-stack/v1"
+  },
+  {
+   "because": "parts with the role opening: east_facing_windows",
+   "for": "construction",
+   "hard": true,
+   "id": "assembly.host-opening/v1"
+  },
+  {
+   "because": "occupied spaces need their own boundaries, placement and access: living_room, bedroom_1, bedroom_2, bedroom_3, kitchen, bathroom_1, bathroom_2, bathroom_3",
+   "for": "construction",
+   "hard": true,
+   "id": "spatial.space-layout/v1"
+  },
+  {
+   "because": "16 relations place parts against one another",
+   "for": "construction",
+   "hard": false,
+   "id": "assembly.relation-adjustment/v1"
+  }
+ ],
+ "capability_selection": {},
+ "completed": [
+  "systems",
+  "outline",
+  "hierarchy",
+  "relationships",
+  "dimensions"
+ ],
+ "derived_relations": 0,
+ "diagnostics": [
+  {
+   "code": "SUBJECT_DRIFT",
+   "detail": "the request is about '3 bhk duplex house facing east'; the answer's subject '3 bhk duplex house facing east' is about something else",
+   "dimension": "requested_content_coverage",
+   "repairable": true,
+   "where": "subject"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Central Heating and Cooling System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "central_heating_and_cooling_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Water Supply System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "water_supply_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Electricity Supply System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "electricity_supply_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Plumbing System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "plumbing_system"
+  },
+  {
+   "code": "SYSTEM_WITHOUT_PARTS",
+   "detail": "system 'Foundation' has no parts",
+   "dimension": "structural_self_consistency",
+   "repairable": false,
+   "where": "foundation"
+  },
+  {
+   "code": "SYSTEM_WITHOUT_PARTS",
+   "detail": "system 'Utilities' has no parts",
+   "dimension": "structural_self_consistency",
+   "repairable": false,
+   "where": "utilities"
+  }
+ ],
+ "dimensions": [
+  {
+   "measure": "length",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 12.2,
+   "source": "",
+   "unit": "m",
+   "value": 12.2
+  },
+  {
+   "measure": "width",
+   "part": "walls",
+   "provenance": "estimated",
+   "si": 9.1,
+   "source": "",
+   "unit": "m",
+   "value": 9.1
+  },
+  {
+   "measure": "height",
+   "part": "roof",
+   "provenance": "estimated",
+   "si": 4.5,
+   "source": "",
+   "unit": "m",
+   "value": 4.5
+  }
+ ],
+ "evidence": {
+  "candidate_components": [],
+  "conflicts": [],
+  "dropped": [],
+  "external_components": [],
+  "external_relations": [],
+  "head": "roadside",
+  "kept": 0,
+  "kept_by_class": {},
+  "kept_claim_ids": [],
+  "qualification": {
+   "accepted": [],
+   "rejected": [],
+   "rejection_counts": {},
+   "subject_chosen": "",
+   "subject_note": ""
+  },
+  "sources": [],
+  "store": "bot-0.3.2@1+wikidata-wikidata-probe-20260912@1",
+  "store_available": true,
+  "store_problems": [],
+  "unchecked_reason": "the store knows nothing about 'roadside'"
+ },
+ "field_repairs": 3,
+ "ignored_operations": [],
+ "knowledge_claims": 0,
+ "knowledge_source": "bot-0.3.2@1+wikidata-wikidata-probe-20260912@1",
+ "model_identity": {
+  "licence": "Apache-2.0",
+  "runtime_bytes": 9216,
+  "runtime_file": "llama-server.exe",
+  "weights_bytes": 4683074240,
+  "weights_file": "qwen2.5-7b-instruct-q4_k_m.gguf",
+  "weights_fingerprint": "fnv1a64:a3392d785f213867"
+ },
+ "narrative": [
+  "Understanding the request",
+  "Asking again for subject: 1 problem (attempt 1 of 2)",
+  "Asking again for subject: 1 problem (attempt 2 of 2)",
+  "1 part of the answer could not be made to hold together and was left out",
+  "3 bhk duplex house facing east: 5 systems",
+  "Asking the question again: 4 problems (attempt 1 of 2)",
+  "Asking the question again: 4 problems (attempt 2 of 2)",
+  "4 parts of the answer could not be made to hold together and were left out",
+  "18 parts in 5 systems",
+  "Working out how the parts nest",
+  "Asking again for parents: 9 problems (attempt 1 of 2)",
+  "Working out how the parts connect",
+  "8 parts mounted on others, 15 connections",
+  "Working out what each part is and how big",
+  "3 estimated sizes, every part's role settled",
+  "Estimating materials and shapes",
+  "8 of 18 parts given a material",
+  "1 open relation asked as bounded questions: 1 answered, 0 left open",
+  "Assessment: schema_integrity PASS, reference_integrity PASS_AFTER_DROPPING_DATA, hierarchy_integrity PASS, structural_self_consistency FAIL, requested_content_coverage FAIL, relationship_consistency PASS, dimension_bounds PASS, external_knowledge_coverage NOT_CHECKED, physical_system_completeness NOT_CHECKED, capability_coverage NOT_CHECKED, generation SEMANTIC_OUTLINE, degraded"
+ ],
+ "original_diagnostics": [
+  {
+   "code": "SUBJECT_DRIFT",
+   "detail": "the request is about '3 bhk duplex house facing east'; the answer's subject '3 bhk duplex house facing east' is about something else",
+   "dimension": "requested_content_coverage",
+   "repairable": true,
+   "where": "subject"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Central Heating and Cooling System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "central_heating_and_cooling_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Water Supply System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "water_supply_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Electricity Supply System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "electricity_supply_system"
+  },
+  {
+   "code": "SYSTEM_AS_PART",
+   "detail": "'Plumbing System' is a system listed as a part; a system groups parts and is not one",
+   "dimension": "structural_self_consistency",
+   "repairable": true,
+   "where": "plumbing_system"
+  }
+ ],
+ "parts": [
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "foundation_2",
+   "material": "concrete",
+   "material_behaviour": "rigid",
+   "name": "Foundation",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "walls",
+   "material": "brick",
+   "material_behaviour": "rigid",
+   "name": "Walls",
+   "parent": "foundation_2",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "floor",
+   "material": "",
+   "material_behaviour": "rigid",
+   "name": "Floor",
+   "parent": "foundation_2",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "roof",
+   "material": "wood",
+   "material_behaviour": "rigid",
+   "name": "Roof",
+   "parent": "walls",
+   "provenance": "model_inferred",
+   "role": "structural_element",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "living_room",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Living Room",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bedroom_1",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bedroom 1",
+   "parent": "bedroom_2",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bedroom_2",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bedroom 2",
+   "parent": "bedroom_3",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bedroom_3",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bedroom 3",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "kitchen",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Kitchen",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bathroom_1",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bathroom 1",
+   "parent": "bathroom_2",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bathroom_2",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bathroom 2",
+   "parent": "bathroom_3",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "bathroom_3",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "Bathroom 3",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "space",
+   "shape": "box",
+   "source": "",
+   "system": "interior_spaces"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "east_facing_facade",
+   "material": "",
+   "material_behaviour": "unknown",
+   "name": "East Facing Facade",
+   "parent": "east_facing_windows",
+   "provenance": "model_inferred",
+   "role": "surface",
+   "shape": "box",
+   "source": "",
+   "system": "exterior_facade"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "east_facing_windows",
+   "material": "glass",
+   "material_behaviour": "unknown",
+   "name": "East Facing Windows",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "opening",
+   "shape": "box",
+   "source": "",
+   "system": "exterior_facade"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "central_heating_and_cooling_system",
+   "material": "metal",
+   "material_behaviour": "rigid",
+   "name": "Central Heating and Cooling System",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "water_supply_system",
+   "material": "metal",
+   "material_behaviour": "rigid",
+   "name": "Water Supply System",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "electricity_supply_system",
+   "material": "metal",
+   "material_behaviour": "rigid",
+   "name": "Electricity Supply System",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  },
+  {
+   "claim_id": "",
+   "count": 1,
+   "count_stated": false,
+   "id": "plumbing_system",
+   "material": "metal",
+   "material_behaviour": "unknown",
+   "name": "Plumbing System",
+   "parent": "",
+   "provenance": "model_inferred",
+   "role": "equipment",
+   "shape": "box",
+   "source": "",
+   "system": "structural_framework"
+  }
+ ],
+ "precision": "coarse",
+ "protocol_version": "v4-split-b3",
+ "purpose": "",
+ "relation_completion": {
+  "accepted": 1,
+  "asked": 1,
+  "outcomes": [
+   {
+    "allowed": [
+     "foundation_2",
+     "walls",
+     "floor",
+     "roof"
+    ],
+    "attempts": [
+     {
+      "accepted": true,
+      "added": [
+       {
+        "from": "east_facing_windows",
+        "provenance": "model_inferred",
+        "source": "bounded relation completion (hosting), attempt 1",
+        "to": "walls",
+        "type": "opens_through"
+       }
+      ],
+      "answer": {
+       "host": "walls",
+       "relation": "opens_through"
+      },
+      "attempt": 1,
+      "problems": [],
+      "unresolved": false
+     }
+    ],
+    "destination": "",
+    "how": "'east_facing_windows' opens through 'walls', by the model's own answer to a bounded question",
+    "kind": "hosting",
+    "subject": "east_facing_windows",
+    "why": "'East Facing Windows' is an opening and nothing is said to host it"
+   }
+  ],
+  "repaired": 0,
+  "unanswered": 0,
+  "unresolved": 0
+ },
+ "relationships": [
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "foundation_2",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "walls",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "walls",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "floor",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "roof",
+   "type": "supports"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "central_heating_and_cooling_system",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "floor",
+   "type": "drives"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "water_supply_system",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "plumbing_system",
+   "type": "drives"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "electricity_supply_system",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "plumbing_system",
+   "type": "drives"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bedroom_1",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bedroom_2",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bedroom_3",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "kitchen",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bathroom_1",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bathroom_2",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "living_room",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "bathroom_3",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "east_facing_facade",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "east_facing_windows",
+   "type": "contains"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "roof",
+   "note": "",
+   "provenance": "model_inferred",
+   "source": "",
+   "to": "east_facing_facade",
+   "type": "above"
+  },
+  {
+   "axis": "none",
+   "claim_id": "",
+   "from": "east_facing_windows",
+   "note": "asked which touching part 'east_facing_windows' is an aperture in; the model answered 'walls'",
+   "provenance": "model_inferred",
+   "source": "bounded relation completion (hosting), attempt 1",
+   "to": "walls",
+   "type": "opens_through"
+  }
+ ],
+ "removed_information": [
+  "the model's name for it, '3 bhk duplex house facing east'; the name you asked for is kept",
+  "a decomposition of 'Central Heating and Cooling System', which was listed as a part and stays as listed",
+  "a decomposition of 'Water Supply System', which was listed as a part and stays as listed",
+  "a decomposition of 'Electricity Supply System', which was listed as a part and stays as listed",
+  "a decomposition of 'Plumbing System', which was listed as a part and stays as listed"
+ ],
+ "repair_attempts": 5,
+ "requested_subject": "3 bhk duplex house facing east",
+ "retrieved_kept": 0,
+ "schema": "nexa.physical-graph.v1",
+ "seconds_to_first_response": 0.003723,
+ "seconds_to_outline": 289.054554,
+ "seconds_total": 822.302923,
+ "section_reasks": 2,
+ "source_prompt": "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 45 lakh",
+ "states": [],
+ "subject": "3 bhk duplex house facing east",
+ "systems": [
+  {
+   "id": "foundation",
+   "materialised_by": [],
+   "materialization": "unmaterialized",
+   "name": "Foundation",
+   "note": "no part is listed under it, and 'Foundation' elsewhere in the answer answers to its name",
+   "purpose": ""
+  },
+  {
+   "id": "structural_framework",
+   "materialised_by": [],
+   "materialization": "not_physical",
+   "name": "Structural Framework",
+   "note": "nothing in the answer treats it as a thing; it groups parts",
+   "purpose": ""
+  },
+  {
+   "id": "interior_spaces",
+   "materialised_by": [],
+   "materialization": "not_physical",
+   "name": "Interior Spaces",
+   "note": "nothing in the answer treats it as a thing; it groups parts",
+   "purpose": ""
+  },
+  {
+   "id": "exterior_facade",
+   "materialised_by": [
+    "east_facing_facade"
+   ],
+   "materialization": "materialized",
+   "name": "Exterior Facade",
+   "note": "'East Facing Facade' answers to its own name",
+   "purpose": ""
+  },
+  {
+   "id": "utilities",
+   "materialised_by": [],
+   "materialization": "unmaterialized",
+   "name": "Utilities",
+   "note": "no part is listed under it, so it is a grouping of nothing",
+   "purpose": ""
+  }
+ ],
+ "tokens_total": 2539,
+ "uncertainties": [
+  "The model called this '3 bhk duplex house facing east'; the name you asked for is kept.",
+  "material",
+  "material",
+  "material",
+  "material",
+  "material",
+  "material",
+  "material",
+  "material",
+  "'Foundation' is named as a system of this thing, and no part is listed under it, and 'Foundation' elsewhere in the answer answers to its name.",
+  "'Utilities' is named as a system of this thing, and no part is listed under it, so it is a grouping of nothing."
+ ],
+ "unsupported_requirements": []
+}

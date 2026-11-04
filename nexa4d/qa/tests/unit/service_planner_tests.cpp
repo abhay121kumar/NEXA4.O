@@ -395,6 +395,20 @@ int main(int argc, char** argv) {
     bool assumedRoom = false; for (const auto& e : named.plan.entities) if (e.key.rfind("assumed living", 0) == 0) assumedRoom = true;
     h.check("S10_a_named_kitchen_is_laid_out_with_its_sink_and_no_room_is_assumed", named.ok && kitchenSink && !assumedRoom, named.ok ? "" : named.detail); }
 
+  // ---- S14 (2026-10-31, the owner's ruling of 2026-10-30, answer 6: "Do not assume whether bathing is included unless the
+  //      prompt or selected option says so"): a toilet the understanding names gets a basin and a WC and no shower, and the
+  //      account says bathing there was not said; a bathroom is a room to bathe in by its name
+  { PhysicalGraph g = storeyed();
+    PhysicalPart t; t.id = "toilet"; t.name = "Toilet"; t.system = "structure"; t.role = PartRole::Space; t.parent = "ground_floor"; g.parts.push_back(t);
+    auto named = provider.build(planner.plan(v.validate(g, true, asked)));
+    bool shower = false; for (const auto& e : named.plan.entities) if (e.key.rfind("toilet#", 0) == 0 && e.key.find("/assumed shower") != std::string::npos) shower = true;
+    std::string inside; for (const auto& a : named.plan.assumed) if (a.value("what", "") == "inside") inside = a.value("value", "");
+    h.check("S14_a_named_toilet_gets_a_wc_and_no_shower_and_that_is_said", named.ok && entity(named.plan, "toilet#1/assumed wc") && !shower
+                && inside.find("no shower in the Toilet: bathing there was not said") != std::string::npos,
+            named.ok ? inside : named.detail);
+    h.check("S14_bathing_is_read_from_the_rooms_own_words", nexa::planning::vocabulary::roomSaysBathing("Bathroom") && nexa::planning::vocabulary::roomSaysBathing("assumed bathroom")
+                && !nexa::planning::vocabulary::roomSaysBathing("Toilet") && !nexa::planning::vocabulary::roomSaysBathing("separate toilet") && !nexa::planning::vocabulary::roomSaysBathing("WC")); }
+
   // ---- S12: a storeyed thing nobody lives in gets no bedroom, no kitchen and no person assumed for it
   { PhysicalGraph g = storeyed(); g.subject = "two-storey office block"; g.requested_subject = g.subject; g.purpose = "space to work in"; g.source_prompt = "make a two-storey office block";
     Expectations askedOffice; askedOffice.requested_head = "office block"; askedOffice.requested_subject = g.subject;

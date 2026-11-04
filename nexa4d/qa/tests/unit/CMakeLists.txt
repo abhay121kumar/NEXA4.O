@@ -286,7 +286,7 @@ add_test(NAME unit_vertical_slice COMMAND vertical_slice_tests ${CMAKE_BINARY_DI
 
 add_executable(level_completion_tests level_completion_tests.cpp)
 target_link_libraries(level_completion_tests PRIVATE nexa_application nexa_creation)
-add_test(NAME unit_level_completion COMMAND level_completion_tests ${CMAKE_BINARY_DIR}/results/unit-level-completion.json)
+add_test(NAME unit_level_completion COMMAND level_completion_tests ${CMAKE_BINARY_DIR}/results/unit-level-completion.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-briefs-20261030 ${CMAKE_SOURCE_DIR}/backend/assets/knowledge/vocabulary)
 
 add_executable(protocol_v4_tests protocol_v4_tests.cpp)
 target_link_libraries(protocol_v4_tests PRIVATE nexa_knowledge)
@@ -307,6 +307,18 @@ add_test(NAME unit_service_planner COMMAND service_planner_tests ${CMAKE_BINARY_
 add_executable(outcome_contract_tests outcome_contract_tests.cpp)
 target_link_libraries(outcome_contract_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
 add_test(NAME unit_outcome_contract COMMAND outcome_contract_tests ${CMAKE_BINARY_DIR}/results/unit-outcome-contract.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001 ${CMAKE_BINARY_DIR}/scratch/outcomes)
+
+# one active house, every design a proposal first (2026-10-30, the owner's ruling of 20:30, checkpoints B, C and H): the
+# approved design apart from any draft; a draft's base version and world, operations, assumptions and checks; stale drafts
+add_executable(active_design_tests active_design_tests.cpp)
+target_link_libraries(active_design_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_active_design COMMAND active_design_tests ${CMAKE_BINARY_DIR}/results/unit-active-design.json ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/baseline-v4-20261001)
+
+# reading any brief (2026-10-29, checkpoint G1 of the plan for a design from any brief): every number with its unit and
+# what it is about, from the shipped vocabulary and the words NEXA learned; a word not learned is said, never guessed
+add_executable(brief_tests brief_tests.cpp)
+target_link_libraries(brief_tests PRIVATE nexa_application)
+add_test(NAME unit_brief COMMAND brief_tests ${CMAKE_BINARY_DIR}/results/unit-brief.json ${CMAKE_SOURCE_DIR}/backend/assets/knowledge/vocabulary/brief-vocabulary-v1.json ${CMAKE_BINARY_DIR}/scratch/brief)
 target_link_libraries(application_tests PRIVATE nexa_application)
 # GCC reports a false array-bounds finding inside nlohmann::json::dump() when it is inlined into a destructor here;
 # the code is correct and the same header is warning-free everywhere else. Silenced for this one target only.
@@ -324,4 +336,7 @@ if(Python3_Interpreter_FOUND)
   add_test(NAME unit_separation COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tools/check-separation.py --root ${CMAKE_SOURCE_DIR} --out ${CMAKE_BINARY_DIR}/results/unit-separation.json)
   # C1-W3-BE: no building word is written in the code that talks to the person (its own self-test proves it can see one)
   add_test(NAME unit_plain_words COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tools/check-plain-words.py --self-test --out ${CMAKE_BINARY_DIR}/results/unit-plain-words.json)
+  # 2026-10-29, rule 3 of the plan for a design from any brief: no domain word or number in the design code (its own
+  # control plants a room word and a plot size and must find both)
+  add_test(NAME unit_no_domain_literals COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/qa/tools/check-no-domain-literals.py --report ${CMAKE_BINARY_DIR}/results/unit-no-domain-literals.json)
 endif()

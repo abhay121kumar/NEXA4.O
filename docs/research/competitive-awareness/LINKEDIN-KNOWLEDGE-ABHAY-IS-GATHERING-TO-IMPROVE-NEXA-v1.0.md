@@ -1,7 +1,7 @@
 # LinkedIn knowledge Abhay is gathering to improve the NEXA product
 
 **Created:** 12 September 2026
-**Last updated:** 13 October 2026, sources 14 and 15 added (source 13 added 2 October 2026; source 12 added 1 October 2026; source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
+**Last updated:** 4 November 2026, source 17 added (source 16 added 29 October 2026; sources 14 and 15 added 13 October 2026; source 13 added 2 October 2026; source 12 added 1 October 2026; source 11 added 20 September 2026; source 10 added 18 September 2026; sources 7, 8 and 9 added 12 September 2026)
 **Purpose:** one place holding every piece of LinkedIn-sourced learning for the NEXA
 product.
 **Nature of this file:** mixed, and the difference matters. Sources 1 to 6 are verbatim
@@ -39,6 +39,8 @@ never in the competitive-awareness note at all. This file gathers all of it.
 | 13 | none - written here | Fredgolm.ai (post observed 2 Oct 2026): a wind turbine fan from a sentence to a scored mesh, sliders and a live Onshape feature tree in about 75 s of the company's clock. Company and founders verified on their own site (early access, ex-Google staff engineer); eight-clause classification; where they lag and eight learning candidates; Fredgolm joins the Q11 watch list | ORIGINAL RECORD, not a copy |
 | 14 | none - written here | MecAgent V2.0.0 driving SolidWorks 2026 with GPT-6 Astra (post observed 13 Oct 2026): an RC helicopter the post calls spec-to-CAD and the video shows as a part-by-part rebuild from supplied reference CAD; 41 unique parts, 56 instances, ~5 h, $205 of tokens; two-way boolean verification; seven comment exchanges; eight-clause classification and the owner's "should I be worried" answered | ORIGINAL RECORD, not a copy |
 | 15 | none - written here | MecAgent V2.0.0 full product film (post observed 13 Oct 2026): architecture, mechanism and product surface extracted front end and back end across 35 frames; corrects source 14 because this film shows the spec-to-CAD run itself; nine places NEXA fails and lags, nine improvements, and why NEXA plays a different game | ORIGINAL RECORD, not a copy |
+| 16 | none - written here | Simulon Reality-Aware Rendering (post observed 29 Oct 2026): a mammoth and a neanderthal on a real desk, acted out with an iPhone and regenerated after recording; the capture-cheap regenerate-well architecture, the comment thread that accused it of being faked, and the five ideas that transfer to NEXA | ORIGINAL RECORD, not a copy |
+| 17 | none - written here | TakeApart (post observed 4 Nov 2026): a motorcycle and an Eiffel Tower made of 200k particles, exploded and explored with bare hands in a browser, fully on-device. Its 34 subjects are hand-authored, which answers the question the thread asked and nobody answered; the challenge, reality and constraints of having this in NEXA | ORIGINAL RECORD, not a copy |
 
 ## The LinkedIn posts themselves, in the order they were observed
 
@@ -75,6 +77,8 @@ never in the competitive-awareness note at all. This file gathers all of it.
     1 Oct 2026, observed 2 Oct 2026.
 15. **MecAgent V2.0.0 post** by Alexandre Senet, co-founder and CPO, on an agent harness running GPT-6 Astra inside SolidWorks 2026 to rebuild an RC helicopter part by part; the owner asked whether this means his product is already built - posted 5 Oct 2026, observed 13 Oct 2026.
 16. **MecAgent V2.0.0 product film** by Alexandre Senet, a second post the same week: the full feature reel including the spec-to-CAD run, the knowledge folders, background tasks and the 500-automation library; the owner asked for the architecture and whether to stop building - posted 13 Oct 2026, observed 13 Oct 2026.
+17. **Simulon Reality-Aware Rendering**, posted by Emilia Voicu with the comment thread captured from a second repost by Swapratim Roy; built by Divesh Naidoo of Simulon; the owner asked whether this technology would make NEXA outstanding - announced 28 Oct 2026, observed 29 Oct 2026.
+18. **TakeApart post** by John Robert, hand-tracked exploration of 3D models in the browser with MediaPipe and a WebGL2 particle engine, credited as inspired by Akbar Sheikh's MIT-licensed wondersnap; the owner asked for this to be saved as something he wants NEXA to become - posted 3 Nov 2026, observed 4 Nov 2026.
 
 ## Standing caution that applies to everything below
 
@@ -90,7 +94,7 @@ names an approved interface, closes a checkpoint or amends the charter.
 ---
 ---
 
-# SOURCE 1 of 15 - verbatim copy
+# SOURCE 1 of 17 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SHAPR3D-PRIOR-SYSTEM-NOTE-2026-08-29.md`
 **Copied:** whole file, lines 1-83
@@ -184,7 +188,7 @@ frozen boundary, no stage verdict, and admits nothing into any evidence corpus.
 ---
 ---
 
-# SOURCE 2 of 15 - verbatim copy
+# SOURCE 2 of 17 - verbatim copy
 
 **Original file:** `docs/research/competitive-awareness/SCANPLAN-AND-GPT6-ASTRA-OBSERVATION-2026-09-05.md`
 **Copied:** whole file, lines 1-984 (Parts 1-7, including the Part 5 correction)
@@ -1179,7 +1183,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 3 of 15 - verbatim copy
+# SOURCE 3 of 17 - verbatim copy
 
 **Original file:** `docs/research/my_personal_addon_research.txt`
 **Copied:** whole file, lines 1-2191
@@ -3392,7 +3396,7 @@ The real experiment would be: **take one concrete CATIA engineering task, identi
 ---
 ---
 
-# SOURCE 4 of 15 - verbatim extract
+# SOURCE 4 of 17 - verbatim extract
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-FRAMEWORK-v0.1.md`
 **Copied:** lines 73-86, the fixed candidate set. This is where the rocket video and
@@ -3418,7 +3422,7 @@ research code may be reused as product-foundation evidence, but it cannot be cou
 ---
 ---
 
-# SOURCE 5 of 15 - verbatim extracts
+# SOURCE 5 of 17 - verbatim extracts
 
 **Original file:** `stool/docs/PROOF-SAMPLE-SELECTION-DECISION-v0.1.md`
 **Copied:** three ranges, each marked below. The material between these ranges in the
@@ -3528,7 +3532,7 @@ as a factual basis for selection.
 ---
 ---
 
-# SOURCE 6 of 15 - verbatim extracts
+# SOURCE 6 of 17 - verbatim extracts
 
 **Original file:** `only_for_testing/future_testing/future_plan/intent-driven-creation-research-charter.md`
 **Copied:** two ranges. These are the two places where the 4D Gaussian Splatting
@@ -3557,7 +3561,7 @@ A representation can hold **anything** (4D Gaussian splats prove content was nev
 ---
 ---
 
-# SOURCE 7 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 7 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Sources 1-6 above are verbatim copies of records that live elsewhere.
 This section is the record itself, authored here on 12 September 2026 on the owner's
@@ -3823,7 +3827,7 @@ not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 8 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 8 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4246,7 +4250,7 @@ market census and proves no moat.
 ---
 ---
 
-# SOURCE 9 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 9 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 12 September 2026.
 
@@ -4578,7 +4582,7 @@ no moat.
 ---
 ---
 
-# SOURCE 10 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 10 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 18 September 2026.
 
@@ -4937,7 +4941,7 @@ missing and dropped parts. This observation is not a market census and proves no
 ---
 ---
 
-# SOURCE 11 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 11 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 20 September 2026.
 
@@ -5757,7 +5761,7 @@ Added for the second batch of comments (20 Sep 2026):
 - Reverse engineering and patent infringement -
   <https://www.upcounsel.com/reverse-engineering-patent-infringement>
 
-# SOURCE 12 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 12 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 1 October 2026.
 
@@ -6209,7 +6213,7 @@ NEXA's own records read for this entry:
 - The LinkedIn post itself is behind login and was not fetched; the text above is the
   owner's verbatim paste and the owner's screenshots.
 
-# SOURCE 13 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 13 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 2 October 2026.
 
@@ -6566,7 +6570,7 @@ NEXA's own records read for this entry:
 ---
 ---
 
-# SOURCE 14 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 14 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 13 October 2026.
 
@@ -7242,7 +7246,7 @@ This observation is not a market census and proves no moat.
 ---
 ---
 
-# SOURCE 15 of 15 - ORIGINAL RECORD, written directly in this file
+# SOURCE 15 of 17 - ORIGINAL RECORD, written directly in this file
 
 **Not a copy.** Authored here on 13 October 2026.
 
@@ -8087,10 +8091,964 @@ market census and proves no moat.
 ---
 ---
 
+# SOURCE 16 of 17 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 29 October 2026.
+
+## Simulon "Reality-Aware Rendering": acting a scene and having the world regenerate it (observed 29 October 2026)
+
+### Status and scope
+
+The owner supplied nineteen screenshots: a LinkedIn post, fourteen frames from the
+attached video, and four frames of a comment thread. He asked for the usual full
+extraction, a proper search, and the learning for NEXA, with one specific framing: **if
+this technology could be brought into NEXA it would make the product outstanding.** That
+question is answered directly in its own section, separating what genuinely transfers
+from what does not.
+
+This is a `Q11` external-capability observation. It amends no charter, approves no
+dependency, adds no interface, closes no checkpoint and changes no R0-R8, N0-N13 or
+nexa4d verdict. The Part 5 correction boundary copied in source 2 governs. This section
+is self-contained.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text;
+- `COMMENTER_ASSERTED`: stated by a named commenter, a third party;
+- `FOUNDER_ASSERTED`: stated by Simulon's founder in his own announcement;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by Simulon's site, App Store listing, a developer
+  write-up or trade coverage read on 29 October 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here;
+- `OWNER_STATED`: the owner's own words.
+
+**One structural note.** The screenshots come from **two different reposts of the same
+Simulon demo**. The post text is from **Emilia Voicu**. The comment thread is from a
+separate post by **Swapratim Roy**, who appears throughout marked `Author`. Neither is
+the maker. The maker is credited inside the thread.
+
+### Who posted it, and who actually made it
+
+**The post** (`SCREENSHOT_OBSERVED`). Emilia Voicu, verified, 3rd-degree, headline
+`Branding | Digital Marketing | AI & Automation | 12+ Years of Hands-On ...`, posted
+`18h` before capture, so on 28 or 29 October 2026. A `+ Follow` button is shown, so the
+owner does not follow her. The right rail carries a promoted advertisement for `Radiant`,
+"Follow The Story Behind The AI Boom". Captured at `08:58:48 PM, 29-10-2026`.
+
+**The comment thread** is on Swapratim Roy's repost, headline
+`Enterprise Architecture & IT Strategy ★ AI Transformation & Automation ★ ...`. The
+thread shows `See 69 more comments`, so what the owner captured is a fraction of it.
+
+**The maker**, named in the thread by Swapratim Roy himself:
+
+> Dharm Choudhary credit goes to **Divesh Naidoo**, the founder of Simulon
+
+So neither poster built it. Both are amplifying. The man performing in the video is
+Divesh Naidoo.
+
+### What the post says, verbatim (`POST_ASSERTED`)
+
+> It's just the start.
+> You won't believe what's coming in the next few months, starting with this new
+> Reality-Aware Rendering in @Simulon.
+>
+> Place neural assets with your iPhone and simply act out the scene.
+> Speak, gesture, interact with real objects.
+>
+> Simulon understands everything: what you do, what you say, and the space around you.
+>
+> When you stop recording, it doesn't just add graphics.
+>
+> **It regenerates a full new performance where the digital assets intelligently respond
+> to the real world.**
+>
+> Physical actions affect the digital. Digital elements react to the physical.
+>
+> Available now on iPhone. Android coming soon.
+>
+> This is only the beginning.
+
+The sentence in bold is the whole architecture, and it is the key to reading both the
+video and the scepticism in the comments.
+
+### What was observed, frame by frame (`SCREENSHOT_OBSERVED`)
+
+The video is a vertical split screen. The **top half** is the rendered output, a
+first-person view through the phone. The **bottom half** is the real room, filmed from a
+second angle, showing the performer. Burned-in captions carry his narration.
+
+The room: a desk with a Mac Studio, a wide keyboard, two monitors, a desk fan, a large
+green plant, a lamp, a red notebook, a mirror, and a window with daylight. The performer
+is seated, bearded, in a grey jacket over a white shirt, holding an iPhone.
+
+The subjects: a photorealistic **woolly mammoth** and a **neanderthal** standing on the
+real desk, at roughly cat and doll scale against the real keyboard.
+
+| Time | Top half, rendered | Bottom half, real room | Caption |
+|---|---|---|---|
+| 0:04 | Mammoth and neanderthal stand on the desk beside the keyboard, lit by the window | He gestures with his free hand, phone in the other | "they responded to my voice command. I can make" |
+| 0:04 | Same pair, slightly shifted | He holds the phone with both hands, looking at it | "they responded to my voice command. I can make" |
+| 0:09 | His real hand enters the frame, reaching toward the mammoth | He extends his right arm across the desk | "physical contact with the digital asset," |
+| 0:09 | His hand is **on the mammoth's head**, fingers in the fur, which parts around them. The neanderthal stands behind | Same reach, hand hovering over the empty desk | "physical contact with the digital asset," |
+| 0:18 | His hand has **picked the neanderthal up** by the torso. The figure dangles from his fingers | He gestures, phone in hand | "one digital asset interact with another by doing" |
+| 0:20 | He is **placing the neanderthal onto the mammoth's back** | He holds the phone, other hand extended | "some gesture like this. I can offer my" |
+| 0:25 | The neanderthal now **rides the mammoth**. His real hand brings a **real glass of water** into frame | He lifts a real glass from the desk | "some gesture like this. I can offer my" |
+| - | The glass is held up beside the mammoth's head | He holds the glass steady | "physical water to our digital woolly mammoth." |
+| - | The mammoth's **trunk is inside the real glass**, curled into the water | He holds the glass level | "Here we go. And he can take a convincing" |
+| - | Trunk still in the glass, rider in place | Same | "drink of that water. I can use my real-world" |
+| 0:4x | He holds a **real torch** in frame, beam toward the pair. The **neanderthal raises an arm to shield his eyes** | He holds the torch | "torch to illuminate the digital" |
+| - | The torch now lies on the desk, beam across the scene, lighting both figures from the side. The neanderthal crouches | He talks, gesturing | "actually, I can turn this on myself and have them use my" |
+| - | The **mammoth is holding the lit torch in its trunk**, beam pointing out. His real hand is raised in the beam | Both his hands are raised | "and just illuminating my hand. There we go. So," |
+
+Six distinct interaction classes are demonstrated: **voice command**, **touch** (petting),
+**pick up and place** (one asset onto another), **offering a real object** (water), **real
+light affecting digital subjects** (the torch, and the neanderthal shielding his eyes),
+and **a digital subject operating a real object** (the mammoth holding the torch and
+lighting the performer's hand).
+
+### The comment thread (`COMMENTER_ASSERTED`)
+
+Four frames, nine exchanges, out of a thread showing `See 69 more comments`.
+
+**Ulrich Buckenlei**, verified, 2nd-degree, `Digital Transformation Expert (MBA) |
+Specializing in AR/VR, 3D Real-Tim...`, 5 hours. **11 reactions.**
+
+> Fascinating development, Swapratim Roy! This is where Spatial Computing and generative
+> AI start to converge in a really meaningful way. The exciting part is not just making
+> digital characters react to real-world input, but giving them a deeper understanding of
+> space, context and human interaction. Imagine combining this with persistent digital
+> twins and real-time... [truncated]
+
+Author reply: "I was sellbound for a while looking at this. A spectacular development in
+the realm of XR & digital reality is ongoing and such a project shows the tip of the
+futuristic possibilities with app like Simulon."
+
+**Thiago Ribeiro**, 3rd-degree, `AI Architect & Enterprise (Corporate) Architect | Azure,
+Integration & ...`, 3 hours. **This is the sharpest comment in the thread.**
+
+> Digital content that responds to the world is event-driven architecture with better
+> lighting, and I love where this is heading.
+> **What excites me most is the contract behind it: what the scene listens to, how...**
+> [truncated]
+
+**Three commenters challenge whether it is real.**
+
+**Midhat Avdagic**, 3rd-degree, `Co-Founder at Notso AI: Personalised AI-Mascot for your
+organisation`, 2 hours. **1 reaction, 3 replies.**
+
+> This is real? The hand in the video vs the video?
+
+**Thomas Peine**, verified, 3rd-degree, `Former Deputy Sheriff & PIO | Partnerships &
+Integrations at ...`, 1 hour. **1 reaction.**
+
+> Igor Belayev Actually, it appears to be two different videos rather than two different
+> perspectives. The presenter's gestures don't match the gestures in the VR view.
+
+**John Watts**, 3rd-degree, `Aviation Teacher at Hosanna House Inc.`, 1 hour.
+
+> There's no way this is realtime and not heavily prompt refined. This is Genie 4 quality
+> but with with a more complex task.
+
+**One commenter finds a specific defect.**
+
+**Aanal Kumar**, 3rd-degree, `Freelance Graphic Designer | Animation, Interactive
+Technology`, 2 hours.
+
+> One thing i noticed that the human character's size changed, once hi jumped back to the
+> ground from the mammoth's back.
+
+**Two commenters name the market consequence.**
+
+**Hasnain Qadir**, 3rd-degree, `Helping Creators grow 10X faster with Premium Video
+Editing | Generat...`, 2 hours.
+
+> If lighting and placement just work, VFX for small creators changes completely.
+
+**Jeroen C Commandeur**, verified, 3rd-degree, `Founder at Figuro | Building 3D Learning
+Experiences | Full-Stack Softwa...`, 4 hours: "This is awesome work!" Author reply:
+"100%".
+
+Also present: **Dharm Choudhary**, verified, 2nd-degree, "Appreciate the effort and
+quality of your work", which drew the credit to Divesh Naidoo; **Michael K.**, "Meanwhile
+I doing plots in matplotlib. . ."; and **Jessica Lindstrand**, verified, IBM, 3 hours,
+text not captured.
+
+### Resolving the scepticism, because the answer is in the post itself
+
+Three people independently questioned whether the two halves of the video show the same
+event. Thomas Peine is the most specific: the presenter's gestures do not match the
+gestures in the rendered view.
+
+**He observed a real artifact and drew the wrong conclusion.** The post states the
+mechanism plainly: "When you stop recording, it doesn't just add graphics. It regenerates
+a full new performance." The founder's own announcement goes further
+(`FOUNDER_ASSERTED`):
+
+> His 3D placement sets his starting position and scale. **When the recording starts, he
+> becomes a ghost, leaving me to shape the performance through actions, gestures and
+> spoken instructions.**
+
+and
+
+> What he says is **generated from his personality and the context of the shot**.
+
+and
+
+> Simulon renders the take, reading everything in it (what you do, what you say and the
+> place around you), and your assets respond to all of it. **The final is regenerated from
+> your recording.**
+
+So the top half is **not a composite of the bottom half**. It is a new performance
+generated from the capture. Timing and interaction can differ from what was acted. The
+mismatch Peine spotted is the product working as designed.
+
+John Watts is also correct that it is not realtime, and the product does not claim to be.
+Capture is live on the phone; rendering happens after you stop.
+
+**The important part for this record is not who was right.** It is that **a regenerated
+artifact that looks like a recording, carrying no label saying so, caused three
+professionals in a public thread to accuse it of being faked.** The information needed to
+resolve it existed, in the post text, and was not attached to the thing itself.
+
+### What primary sources support (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The company.** Simulon trades under Beamm Technologies, Inc., with Divesh Naidoo as a
+director; sources describe him variously as founder and co-founder. Public funding
+trackers disagree and none shows a 2026 round: roughly 1.07 to 1.3 million dollars across
+about four rounds, the most recent dated around January 2023. Naidoo has described the
+project as "a huge undertaking" in development for **four years**, aimed at letting
+independent creators make photorealistic visual effects without large budgets.
+
+**The feature and its date.** Reality-Aware Rendering was announced by Naidoo on **28
+October 2026**, live on iPhone, Android stated as coming.
+
+**The earlier pipeline**, documented in a developer write-up and the App Store listing,
+and worth setting out because it shows what the "reality aware" part is built on:
+
+1. **Assets** are uploaded as glTF, USDZ or full Blender files, and the uploader creates
+   linked variants, a light one for mobile and a full-quality one for cloud and desktop,
+   with transforms and animation states kept in sync.
+2. **Environment lighting** is captured by turning through 360 degrees; machine learning
+   converts that capture into a 360-degree 32-bit HDRI used for image-based lighting, with
+   a live preview on the phone that the creator can adjust.
+3. **Geometry** comes from a LiDAR scan producing a scale-accurate mesh with world
+   anchors, used for occlusion and shadows.
+4. **Composition** happens in a live AR session, where the virtual camera emulates the real
+   camera's response so exposure tracks the physical sensor. Each scene stores its physical
+   location, so returning to the same spot finds the assets where they were left.
+5. **Final render** goes to a distributed cloud renderer, path-traced to 4K with
+   multi-layer EXR output, returning composited video.
+6. **Desktop path**: Blender sync, local rendering, an automated scene graph and
+   compositing nodes.
+
+**Simulon 2.0**, the current product, has shifted toward neural assets built from photos,
+sketches or a few words, with "Processing happens in the cloud" as the only statement
+about where work runs.
+
+**Pricing.** Free gives 100 one-time starter credits and library subjects only. Plus is
+14.99 dollars a month for custom subjects, AR placement, realistic video and individual
+commercial use. Pro is 39.99 dollars a month. Credit top-ups run from 4.99 to 24.99
+dollars, never expire, and survive cancellation. Scene images on the site are labelled
+"Illustrative scenes".
+
+**Not verified.** Naidoo states the demo short used no prompting and took an afternoon; no
+independent testing was found. Nothing published describes how speech, gesture or object
+interaction are detected, what model regenerates the performance, or what fraction of
+takes succeed.
+
+### Classification against the vision sentence (the eight clauses of source 12)
+
+This is a different domain from the CAD systems in sources 11 to 15, and the classification
+is interesting precisely because it fails and succeeds on the opposite clauses.
+
+| Clause | Simulon Reality-Aware Rendering | Verdict |
+|---|---|---|
+| **C1** a normal person | An iPhone, no training, no licence, no jargon. You point, speak and act. This is the **strongest C1 of anything recorded in this file** | **yes** |
+| **C2** any physical thing | It places and animates neural assets for imagery. It does not create a physical thing that exists afterward | **no** |
+| **C3** natural language | Yes, spoken instruction during capture directs the performance | **yes** |
+| **C4** created immediately and persistently | Not immediate: capture then cloud render. Partly persistent: scenes store their physical location and assets are found where they were left, but the deliverable is a video, not an editable thing | **partly** |
+| **C5** explore every part | No. The asset is a rendered subject with no inspectable parts, roles or relations | **no** |
+| **C6** change it conversationally after it exists | Partly. You direct during capture. There is no evidence you can tell a finished result to change | **partly** |
+| **C7** behaves and changes through time | Yes, and this is its strongest clause by far. The entire product is behaviour over time, reacting to events: a hand, water, a torch beam, a spoken line | **yes** |
+| **C8** through understanding | Partly. It understands the space, the light, speech and gesture, and generates dialogue from a character's personality and shot context. It does not understand what a thing is for or why it should exist | **partly** |
+
+Three yes, three partly, two no. **H8 holds.**
+
+**The observation worth keeping.** MecAgent, in sources 14 and 15, scored strongly on
+persistence, parts and editability and failed C1 outright. Simulon scores strongly on C1,
+natural language and behaviour through time, and fails on parts and on making a physical
+thing. **The eight clauses are being approached from two opposite directions, and the
+middle, where a normal person makes a real explorable thing that behaves and can be
+changed by talking, is still unoccupied.**
+
+### The owner's question: would this technology make NEXA outstanding? (`OWNER_STATED`)
+
+> "see the attached screenshot and get full google search because if we bring this tech to
+> nexa then it became outstanding"
+
+**The rendering stack would not transfer, and chasing it would be a mistake.** It is a
+path-traced cloud renderer fed by a LiDAR mesh and a machine-learning HDRI, built over
+four years by a team whose whole purpose is photorealistic compositing. NEXA has no GPU,
+runs a local model at about nine tokens a second, and its charter forbids putting a
+third-party tool or cloud service in the middle. Copying the pipeline is neither possible
+nor wanted.
+
+**But five ideas in it transfer directly, and one of them is the most useful architectural
+idea recorded in this file.**
+
+#### 1. Capture cheap, regenerate well, and say which is which
+
+This is the big one. Simulon's answer to "a phone cannot path-trace in real time" is not to
+make the phone faster. It is to **split the experience in two**: a rough live preview while
+you act, then a regenerated final afterward. The user is told plainly that the final is
+regenerated, not the preview improved.
+
+NEXA already has the first half of this. The owner's ruling of 27 September is that
+previews draw while the model works. What NEXA does not yet have is the second half stated
+as a contract: **the preview is explicitly not the answer, the answer is regenerated, and
+the surface says so at both moments.** On a CPU-only machine this is not a workaround, it
+is the correct architecture, and a four-year-old company reached the same conclusion from
+the opposite constraint.
+
+#### 2. The world is an input, not a setting
+
+Real light falls on the digital. Real water is drunk. A real torch casts a real beam and a
+digital character shields his eyes. Nothing is configured; the world is simply present and
+everything reacts to it.
+
+NEXA's equivalent inputs already exist and are invisible: the site, the orientation, the
+climate, the regulation sizes, the neighbouring structures. NEXA computes against them and
+does not show the moment where the world changes the answer. The demonstrable version is
+the one that would land: change something about the world and watch the thing respond.
+
+#### 3. Reaction in both directions is the headline, and NEXA already has it hidden
+
+"Physical actions affect the digital. Digital elements react to the physical." Two
+directions, stated as the product.
+
+NEXA has both and shows neither. Changing one part propagates to others. An addition that
+does not fit is refused with a statement of what does fit, which is the world pushing back
+on the person, recorded on 21 October. That refusal is the most NEXA-like behaviour in the
+product and it is buried in a sentence.
+
+#### 4. Placement sets the initial state, then the thing becomes autonomous
+
+The founder's sentence is precise: "His 3D placement sets his starting position and scale.
+When the recording starts, he becomes a ghost, leaving me to shape the performance through
+actions, gestures and spoken instructions."
+
+That is a clean separation between **authored initial conditions** and **generated
+behaviour**, with the person steering by instruction rather than by parameter. It is
+exactly the owner's assume-build-explain ruling, expressed as an interaction model: the
+brief sets the starting state, NEXA generates, the person corrects by talking.
+
+#### 5. Publish the contract: what the system listens to
+
+Thiago Ribeiro's comment is the best engineering sentence in the thread: "what excites me
+most is the contract behind it: what the scene listens to."
+
+Nobody can say what Simulon listens to. NEXA can, and should: here are the things that
+change the answer, here is what was read from your sentence, here is what was taken from
+the regulations, here is what was assumed. The assumption list already exists from the 22
+October build. Framing it as a published contract rather than a post-hoc list is a small
+change with a large effect on trust.
+
+### Where NEXA can be better than this, and it is the same gap the thread exposed
+
+Three professionals publicly accused this demo of being two different videos. One found a
+scale-continuity defect. The information that would have resolved the accusation existed in
+the post text and was not attached to the artifact.
+
+**That is the failure NEXA's whole evidence discipline exists to prevent**, and it points
+at four concrete things:
+
+1. **Mark what was captured and what was generated, on the artifact.** A regenerated
+   performance that looks like a recording and says nothing is a trust problem, not a
+   feature. NEXA's equivalent is marking which parts of an answer came from the person,
+   which were computed, and which the model proposed.
+2. **State the mechanism where the claim is made.** "The final is regenerated from your
+   recording" belongs on the video, not only in a caption on a social post.
+3. **Catch continuity defects before a stranger does.** A character changing size between
+   shots is precisely what evaluation against frozen expectations is for, and NEXA already
+   has that machinery.
+4. **Keep the work on the machine.** Simulon captures your room, your lighting, your
+   geometry and your speech, and processes it in the cloud behind a paid tier. NEXA's
+   position, that nothing leaves the machine, is a stronger answer for anything involving a
+   person's own home or site, which is exactly NEXA's domain.
+
+### What NEXA must not adopt
+
+- **An unlabelled regenerated artifact.** The single clearest negative lesson here.
+- **Generating content from "personality and the context of the shot"** with no record of
+  why it said what it said. NEXA must be able to answer "why that" for everything it emits.
+- **Claiming or implying realtime for a capture-then-render pipeline.** The product does
+  not do this; a reader of the post reasonably could.
+- **Cloud processing of the person's own space** as the only path.
+- **Custom capability behind a subscription** where the free tier can only use a library.
+- **Any dependency here.** Simulon, Beamm Technologies, the App Store, Blender, KeenTools
+  and every named platform are recorded for understanding only. Nothing is approved and
+  nothing is to be fetched.
+
+### Sharpened risk, honest
+
+This is the most emotionally convincing demonstration recorded in this file, and it was
+made by a small team on roughly a million dollars over four years. A woolly mammoth drinks
+from a real glass of water and a neanderthal shields his eyes from a real torch, and the
+believability comes almost entirely from the lighting and the occlusion being right.
+
+It is not a competitor to NEXA. It makes imagery; NEXA makes things. It has no parts, no
+properties, no record and no account of why anything happened. Its own thread shows what
+that costs: when people could not tell what they were looking at, they accused it of being
+fake, and nothing in the artifact could answer them.
+
+The honest risk is the opposite of the usual one. It is not that Simulon will take NEXA's
+ground. It is that the public is being trained to expect this standard of believability
+from a phone, which raises what a NEXA result has to look like before anyone will take it
+seriously. NEXA's answer to that is not better rendering. It is that NEXA can say what it
+is showing and why, which this cannot.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. H8 unchanged. Simulon joins the `Q11` watch
+list.
+
+Do not install, subscribe to, upload to or integrate Simulon or any component named here.
+Do not add rendering, compositing or AR capture to NEXA on the strength of this observation.
+
+Carry the five transferable ideas into the next owner checkpoint as candidate acceptance
+criteria, with **item 1, capture cheap and regenerate well with both states named on the
+surface**, flagged as the highest-value item because it fits a CPU-only machine and NEXA
+already owns half of it. Carry the four "where NEXA can be better" items into the display
+and evidence work already queued from sources 14 and 15.
+
+This observation is not a market census and proves no moat.
+
+### Sources checked (29 October 2026)
+
+- Owner screenshots, the post text and the comment thread, supplied 29 Oct 2026
+- Simulon 2.0, product site, neural assets, pipeline and pricing - <https://simulon.com/>
+- Simulon on the App Store - <https://apps.apple.com/us/app/simulon/id6670765943>
+- Simulon terms of service, naming Beamm Technologies, Inc. -
+  <https://simulon.com/legal/terms-conditions>
+- Divesh Naidoo, the Reality-Aware Rendering announcement of 28 Oct 2026 -
+  <https://x.com/diveshnaidoo/status/2115477721455214623>
+- AGTP, a breakdown of the launch - <https://x.com/AGTPinsights/status/2115612502679855528>
+- Runtimewire, Simulon turns acted iPhone footage into regenerated VFX scenes -
+  <https://runtimewire.com/article/simulon-reality-aware-rendering-iphone>
+- 80.lv, the developer write-up of the capture and render pipeline -
+  <https://80.lv/articles/simulon-developing-an-app-that-can-insert-3d-models-into-videos>
+- School of Motion, The Future of Mobile VFX, with Divesh Naidoo -
+  <https://schoolofmotion.com/blog/simulon>
+- Gabriele Romagnoli, a creator's behind-the-scenes account of light-map then LiDAR capture
+  - <https://x.com/GabRoXR/status/1786392762075459953>
+- Crustdata company profile, funding - <https://profiles.crustdata.com/company/simulon>
+- PitchBook company profile - <https://pitchbook.com/profiles/company/453570-40>
+- Digit, generative AR explained, with the pricing tiers -
+  <https://www.digit.in/features/general/generative-ar-explained-the-next-step-after-ai-image-generators.html>
+
+---
+---
+
+# SOURCE 17 of 17 - ORIGINAL RECORD, written directly in this file
+
+**Not a copy.** Authored here on 4 November 2026.
+
+## TakeApart: exploding a machine into named parts with bare hands, in a browser, entirely on-device (observed 4 November 2026)
+
+### Status and scope
+
+The owner supplied thirteen screenshots: the LinkedIn post, eight frames of the attached
+video, and four frames of the comment thread. His instruction was different from the
+usual one. He is not asking whether NEXA is beaten. He wrote: **"i want same thng in
+future for nexa, save the learning because at the end i want to build this nexa like that
+only"**, and **"write the challeneg and reality , constraint everything"**.
+
+So this record ends with a long, honest section on what it would actually cost to have
+this in NEXA, what is already there, and what the hard part really is. That section is
+the point of the entry.
+
+This is a `Q11` external-capability observation. It amends no charter, approves no
+dependency, adds no interface, closes no checkpoint and changes no R0-R8, N0-N13 or
+nexa4d verdict. The Part 5 correction boundary copied in source 2 governs. The section is
+self-contained.
+
+Evidence classes:
+
+- `SCREENSHOT_OBSERVED`: visible in the owner's screenshots;
+- `POST_ASSERTED`: stated in the LinkedIn post text;
+- `COMMENTER_ASSERTED`: stated by a named commenter, a third party;
+- `AUTHOR_REPLIED`: the poster's own reply in his thread;
+- `PRIMARY_SOURCE_SUPPORTED`: supported by a public repository, the GitHub API, the app's
+  own page or Google's MediaPipe documentation, read on 4 November 2026;
+- `NOT_INDEPENDENTLY_VERIFIED`: not established by the material inspected here;
+- `OWNER_STATED`: the owner's own words.
+
+### Who posted it, and what it says (`POST_ASSERTED`)
+
+**John Robert**, verified, 3rd-degree, headline `Lead AI & Data Engineer | AI and Data
+Security | AI Forward Deployed ...`, posted `22h` before capture, so on 3 November 2026.
+A `+ Follow` button is shown, so the owner does not follow him. Engagement at capture:
+**1,480 reactions, 172 comments, 59 reposts**, by a wide margin the most-engaged post in
+this file.
+
+> I created takeapart.app to let you interact with 3D models using nothing but your hands.
+>
+> Here's how it works under the hood:
+>
+> **1. Computer Vision:** MediaPipe tracks your hands through your webcam, detecting 21
+> landmarks per hand.
+>
+> **2. Gesture Recognition:** It interprets movements like pinching, pointing, opening your
+> hand and making a fist as commands.
+>
+> **3. GPU Computing:** A custom WebGL2 particle engine simulates up to 250,000 particles,
+> allowing 3D objects to form, explode and transform in real time.
+>
+> **Privacy matters:** Hand tracking runs locally in your browser. Your webcam video isn't
+> sent to a remote server.
+>
+> Imagine exploring human anatomy, taking apart an engine or learning how complex machines
+> work simply by moving your hands.
+>
+> Inspired by Akbar Sheikh
+>
+> Try it: https://takeapart.app
+
+**This is the first post recorded in this file that explains its own architecture in three
+numbered layers, unprompted.** It is also the first that states a privacy position in the
+post body rather than burying it in a policy page.
+
+### What was observed, frame by frame (`SCREENSHOT_OBSERVED`)
+
+The video is a browser window in full screen, running the app over a live webcam feed of
+the author in a room with bookshelves behind him.
+
+| Time | Model | Interface state | What is in the view |
+|---|---|---|---|
+| 0:00 | Motorcycle | Scene `Formed`, Hand `Pinch`, openness **20%**, **Exploded view 98%** | Fully exploded particle motorcycle, fourteen labelled parts with leader lines, a gold selection ring round the engine, one hand in frame |
+| 0:05 | Motorcycle | Hand `Moving + 🖐` (two hands), openness **29%**, **Exploded view 1%** | Assembled particle motorcycle, both hands drawn as 21-point skeletons, a dashed line between them reading `zoom 0.80×` |
+| 0:11 | Motorcycle | openness **62%**, Exploded view 1% | Same bike, smaller, hands closer, `zoom 0.59×` |
+| 0:16 | Motorcycle | openness **76%**, **Exploded view 94%** | Exploded again with all labels, one hand reaching into the engine |
+| 0:18 | **Eiffel Tower** | openness **67%**, **no Exploded view control at all** | Particle Eiffel Tower in white and pink, lattice visible, both hands tracked, `zoom 0.67×` |
+| 0:21 | Eiffel Tower | Hand `Moving` (one), openness **73%** | One hand appearing to cradle the tower |
+| 0:25 | Eiffel Tower | openness **76%** | Open palm beside the tower |
+| 0:27 | Eiffel Tower | openness **80%** | Open palm, tower rotated |
+
+#### The complete interface, read off the frames
+
+**Left panel, top.** The model's name and a one-line identity:
+`Motorcycle` / `210 cm · V-twin · chain drive`, and
+`Eiffel Tower` / `Paris · 330 m · 125 m base`. Real dimensions and defining
+characteristics, not a category label.
+
+**Left panel, live state.** Four readings that update continuously:
+
+| Field | Observed values |
+|---|---|
+| `Scene` | `● Formed` (green dot) |
+| `Hand` | `🤏 Pinch`, `🖐 Moving`, `🖐 Moving + 🖐` |
+| `Gesture sensitivity` | `Standard` (a dropdown) |
+| `Hand openness` | 20%, 29%, 62%, 67%, 73%, 76%, 80%, as a filled bar |
+| `Exploded view` | 1%, 94%, 98%, as a slider; **absent on the Eiffel Tower** |
+
+With the note: `"More forgiving" helps recognize less distinct hand poses.`
+
+**Left panel, buttons.** `Snap`, `Form`, `Release`, `Next`.
+
+**Left panel, the gesture list, which changes with the model.**
+
+| Gesture | On the Motorcycle | On the Eiffel Tower |
+|---|---|---|
+| 🤏 Snap | summon particles / dissolve | summon particles / dissolve |
+| ✊ Fist | **put it together** | **build it** |
+| 🖐 Open | **Open slowly — explode it, see inside** | **Open hand — morph to the next landmark** |
+| 🔄 Twist / raise hand | rotate & tilt it | rotate & tilt it |
+| 👆 Point | **at a part to learn it · pinch 🤏 pulls it out** | **not offered** |
+| 🙌 Two hands | apart / together — zoom | apart / together — zoom |
+| ✌️ Peace | jump to the next model | jump to the next model |
+
+**Top-right telemetry, on screen the whole time.** This is unusual enough to tabulate in
+full, because it is measured data the product chooses to show its user:
+
+| Frame | fps | particles | cam fps | hands GPU | zoom |
+|---|---|---|---|---|---|
+| 0:00 | 53 | 200k | 58 | 21 ms | 0.93× |
+| 0:05 | 43 | 200k | 43 | 21 ms | 0.80× |
+| 0:11 | 47 | 200k | 46 | 20 ms | 0.56× |
+| 0:16 | 43 | 200k | 43 | 21 ms | 0.84× |
+| 0:18 | 47 | 200k | 46 | 20 ms | 0.67× |
+| 0:21 | 46 | 200k | 46 | 28 ms | 0.70× |
+| 0:25 | 39 | 200k | 44 | 29 ms | 0.67× |
+| 0:27 | 45 | 200k | 36 | 22 ms | 0.67× |
+
+Note that the post claims "up to 250,000 particles" and every observed frame runs at
+**200k**. Frame rate holds between 39 and 53. Hand tracking costs 20 to 29 milliseconds.
+
+**Bottom centre.** A model counter: `● Motorcycle 29/34` and `● Eiffel Tower 2/34`. So the
+catalogue holds **34 models** and the user can see where they are in it.
+
+**The part labels, and this is the most important thing in the frames.** Every label on the
+exploded motorcycle states **what the part is for**, not merely what it is called:
+
+- `Seat` — foam saddle over the rear frame
+- `Fuel tank` — ~17 litres of petrol
+- `Headlight & dash` — lights and speedometer
+- `Front fork & handlebar` — steers and soaks up bumps
+- `Fenders` — keep water and mud off
+- `Frame` — steel trellis that holds everything
+- `Radiator` — cools the engine
+- `Swingarm & rear shock` — lets the rear wheel ride over bumps
+- `Rear wheel` — the chain drives this wheel
+- `Exhaust` — carries hot gases out, muffles noise
+- `V-twin engine` — two cylinders in a 45 degree V
+- `Chain & sprockets` — carry engine power to the rear wheel
+- `Disc brakes` — squeeze steel discs to stop
+- `Front wheel` — spoked rim and hub
+
+Several of those are **relations**, not descriptions. The chain carries power *to the rear
+wheel*. The swingarm lets *the rear wheel* ride over bumps. The radiator cools *the
+engine*. That is a part graph with roles, rendered as readable English.
+
+### The comment thread (`COMMENTER_ASSERTED` and `AUTHOR_REPLIED`)
+
+Four frames out of 172 comments.
+
+**Richard Kenneth Enajite, MBA**, `Business Administration | Leadership & Management |
+Research & ...`. **5 reactions, 2 replies.**
+
+> Impressive initiative!
+> One of the first applications I can imagine is translating sign language directly into
+> full-text communication in real time, potentially eliminating the need for intermediate
+> systems and making communication far more seamless and accessible.
+> Great potential John Robert 👍
+
+**Kevin Conner**, 3rd-degree, `People-First Lead Product Manager | Creative Systems
+Thinker`, 2 hours. **1 reaction.**
+
+> Richard Kenneth Enajite, MBA I actually worked with a guy wanting to do exactly that. I
+> wish I was still on that project!
+
+**Andrii Kuratov**, verified, 3rd-degree, `AI Automation Specialist & AI Product Builder |
+Project Manager, 5 yrs`, 2 hours.
+
+> Looks cool! Do you plan to extend it to VR? :)
+
+Author reply, 2 hours:
+
+> Andrii Kuratov VR is [a dir]ection to explore. Imagine combining WebXR with the existing
+> gesture recognition and 3D particle engine.
+> You could put on a Meta Quest headset, select a 3D model, grab individual components with
+> your hands, pull them apart, rotate them, zoom in and inspect internal structures.
+> You could even have interactive labels, animations and AI-powered explanations that tell
+> you what each component does.
+
+**Sonya S.**, 2nd-degree, `Technical Support Engineer | ServiceNow CSA | 85% FCR`, 5 hours.
+
+> This is giving major Tony Stark vibes! The hand-tracking with MediaPipe + 250k particle
+> WebGL engine is incredible. Exploring anatomy / engines just with gestures is the future.
+> Love that it all runs locally in-browser for privacy too. Brilliant build!
+
+Author reply, 49 minutes:
+
+> Sonya S. Thank you! Really appreciate it! What excites me most is that these technologies
+> are now accessible directly in the browser. **No specialised hardware or cloud processing
+> required.** Imagine taking this further into medical education, engineering and eventually
+> VR. We're only scratching the surface!
+
+**Yogesh S Awate**, verified, 2nd-degree, `Senior Data Scientist at NIQ`, 6 hours. **This
+is the most important question in the thread, and the owner should read it twice.**
+
+> Wow! this is interesting!
+> **what model did you use to create that bike into different parts?**
+
+No answer to that question appears in the captured frames. The answer is below, and it is
+the whole lesson.
+
+### What primary sources establish (`PRIMARY_SOURCE_SUPPORTED`)
+
+**The credited inspiration is public, and it answers Yogesh's question.** The post credits
+`Inspired by Akbar Sheikh`. That is the repository `AkbarSheikh-debug/wondersnap`, which
+the GitHub API dates as created **28 September 2026**, last pushed **1 October 2026**,
+**MIT licensed**, JavaScript, 100 stars, about 7 MB. Its own description:
+
+> Gesture-controlled 3D models made of 200k glowing GPU particles. MediaPipe hand tracking
+> + hand-written WebGL2, runs in the browser.
+
+Its README states the thing that matters most:
+
+> **Models**: **33 procedural models built from real measurements and sampled into point
+> clouds**, with named parts that can explode, glow and be pulled out.
+
+and
+
+> Every model is **deterministic, finite and fast**, with real measurements and correctly
+> exploding parts.
+
+**So the answer to "what model did you use to create that bike into different parts" is:
+no model at all.** The thirty-three subjects are written by hand as procedural
+descriptions from real measurements, then sampled into point clouds. The categories are
+Wonders (11), Anatomy (10), Biology (2), Engines (4), Vehicles (4) and Machines (2). The
+app the owner watched shows `34`, one more than the public repository.
+
+**The rest of the stack, confirmed from the same README:**
+
+- Renderer: "A hand-written WebGL2 renderer. Particle physics runs on the GPU with
+  transform feedback: **no Three.js, no game engine, no framework**."
+- Hand tracking: "MediaPipe Hand Landmarker tracks up to two hands (21 landmarks each)
+  from the webcam, **fully on-device**." The model file ships inside the repository.
+- Gesture layer: "Custom classifiers" turn landmarks into poses (fist, open, point, pinch,
+  peace) plus a finger-snap detector, hand twist and tilt, and two-hand zoom, "fed through
+  a **debouncer and a state machine**".
+- Privacy: "Nothing is sent anywhere: the video never leaves your machine."
+- Tests: "**39 end-to-end and unit tests with Playwright**."
+- Behaviour over time: the heart "contracts in a lub-dub rhythm at **72 bpm**", the lungs
+  "inflate every **4.5 s**".
+- Performance advice rather than figures: low frame rate is answered with
+  `?n=100000&dpr=1`, so the particle count is a user-tunable escape hatch.
+
+**Google's documentation confirms the computer-vision claims.** MediaPipe Hand Landmarker
+outputs **21 landmarks per hand** from a bundle of a palm detector plus a landmark model,
+and in video mode the palm detector runs only when tracking fails. Google's published
+latency for the full pipeline on a Pixel 6 is about **17.12 ms on CPU and 12.27 ms on
+GPU**. The 20 to 29 millisecond figures visible in the owner's frames are consistent with
+a browser running this on a laptop.
+
+**TakeApart's own source is not public.** The app's page links to
+`github.com/trojrobert/takeapart/blob/main/docs/models.md` for "how to write one", and
+both that file and the repository root return **HTTP 404**, with the GitHub API returning
+nothing. So the repository is private, renamed or removed. What the page does reveal is
+the extension mechanism: **"Add your own object: drop a `.json` file anywhere."** New
+subjects are authored as JSON documents.
+
+**On the relationship between the two.** The post opens "I created takeapart.app" and
+closes "Inspired by Akbar Sheikh". The earlier project is MIT licensed, which permits
+derivative work, and the credit is present. Both share the particle count, the renderer
+approach, the MediaPipe wiring, the gesture set, the sensitivity control and the wording of
+the privacy claim. This record states that factually and takes no position beyond it.
+
+### Classification against the vision sentence (the eight clauses of source 12)
+
+| Clause | TakeApart | Verdict |
+|---|---|---|
+| **C1** a normal person | A browser, a webcam, no install, no account, no training. Gestures are listed on screen with plain-English meanings | **yes** |
+| **C2** any physical thing | Thirty-four subjects, hand-authored. Nothing outside the catalogue exists | **no** |
+| **C3** described in natural language | No. Direction is by gesture. Voice exists in the sibling project for commands, not for description | **no** |
+| **C4** created immediately and persistently | Immediate to summon, but nothing is created: the subject already exists. Not persistent, nothing is saved | **no** |
+| **C5** explore every part | Named parts, each labelled with what it is for, several with relations, a continuous explode, point to select, pinch to pull out. **This is the best C5 in the entire file by a wide margin** | **yes** |
+| **C6** change it conversationally after it exists | No. You can explode, rotate, zoom and select. You cannot change the thing | **no** |
+| **C7** behaves and changes through time | Partly. The heart beats at 72 bpm and the lungs inflate every 4.5 s, so behaviour over time exists for some subjects, but it is scripted animation, not recorded state | **partly** |
+| **C8** through understanding | No. The understanding was done by a human author in advance and written into the model file | **no** |
+
+Two yes, one partly, five no. **H8 holds.**
+
+**The shape of this result is the lesson.** It is the inverse of MecAgent in sources 14 and
+15. MecAgent generates and cannot be used by a normal person. TakeApart is perfect for a
+normal person and generates nothing. **Each one solves exactly the half the other fails,
+and the half each solves is presented beautifully.** NEXA is the only thing recorded in
+this file attempting both at once, and that is why it is hard.
+
+### The owner's instruction (`OWNER_STATED`)
+
+> "i want same thng in future for nexa, save the learning because at the end i want to
+> build this nexa like that only"
+> "write the challeneg and reality , constraint everything"
+
+Recorded as a direction, not a decision. What follows is the honest account he asked for.
+
+### Challenge, reality and constraints
+
+#### The reality that governs everything else
+
+**The beautiful half is the cheap half.** A particle engine, a hand tracker and a gesture
+state machine are roughly 7 MB of JavaScript written by one person, public under MIT, built
+in days. What makes the demo land is not that machinery. It is that a human being sat down
+and wrote, for thirty-three subjects, which parts exist, what each one is for, how big it
+is, where it sits, and which direction it flies when the hand opens.
+
+**NEXA cannot hand-author that, and must not.** The standing rule is build categories one
+at a time through one generic path, with no per-category code. A catalogue of thirty-four
+hand-written subjects is the exact thing the charter forbids: a template list presented as
+capability. So the transferable part of this observation is the **presentation**, and the
+part NEXA still has to solve alone is the **content**.
+
+Put plainly: **TakeApart makes NEXA's hard problem invisible by not having it.**
+
+#### Constraint 1: the part graph must be generated, and it is not reliable yet
+
+The labels are the product. `Chain & sprockets — carry engine power to the rear wheel` is a
+part, a role and a relation in six words. NEXA's understanding already has that shape:
+typed parts, parents, relations and roles, with sourced sizes. But the bench record is
+that the 3B and the 7B both miss nesting and essential parts, and the N7 history is of
+missing parts found by evaluation.
+
+A hand-opening explode exposes **every** missing or wrongly parented part at once, in front
+of the person, with a label attached. It is the most unforgiving possible display of the
+understanding. That is an argument for building it, and a warning that it will show
+everything that is wrong.
+
+#### Constraint 2: explode direction has to come from somewhere
+
+Wondersnap advertises "correctly exploding parts" and tests them. A part must know which
+way to move and how far, or the explode is a scatter. NEXA is better placed here than it
+might look: the construction schedule derived from relations in N9 is the same information
+read a different way. What assembles in an order can usually be taken apart in the reverse
+of that order, away from its parent. That is a real asset already built, not new work.
+
+#### Constraint 3: the machine, stated precisely
+
+The language model runs CPU-only at about nine tokens a second, and heavy work on the
+machine starves it. Rendering is a separate matter and the engine does render. So the
+constraint is not that a dense view is impossible; it is that **a live particle view and a
+model pass compete for the same laptop**, and the measured rule is that wall time equals
+completion tokens divided by 3.5.
+
+The honest consequence: a dense explode view is affordable **after** the understanding is
+settled, not during a pass. That fits the existing ruling that previews draw while the
+model works, with the preview coarse and the full view later.
+
+#### Constraint 4: a camera is a new dependency and a new first minute
+
+Hand tracking needs a webcam, a permission prompt, light on the user's face and a free
+hand. The owner's own product direction is easy like WhatsApp, one box, type, see, nothing
+to learn or set up, judged by a stranger in the first minute. A camera permission in the
+first minute is the opposite of that.
+
+The resolution is that **the gesture layer is optional and the explode is not**. The
+valuable thing is the continuous explode with named, purposeful parts. The hand is one way
+to drive it. A slider, which this app also has, does the same job with no camera.
+
+#### Constraint 5: scale
+
+The motorcycle shows fourteen labelled parts. A home has floors, rooms, fittings and
+services, and the Inside view already built lifts roofs and floors away. Fourteen labels
+with leader lines is legible. Two hundred is not. Any NEXA explode has to work level by
+level, which is what the Inside view already does, rather than scattering everything at
+once.
+
+#### Constraint 6: NEXA had an explode and removed it
+
+This has to be said plainly because it is the single most relevant fact in NEXA's own
+record. The Inside work of 27 and 28 October built two passes, rooms, fittings and
+services, and an Inside view that lifts the roof and floors away, and **Explode was
+removed**.
+
+This observation is evidence worth weighing against that decision, not a reason to reverse
+it. What TakeApart demonstrates is that an explode is only valuable when **every separated
+part carries a label saying what it is for**. An explode without labels is a scatter, and
+removing one may well have been right. The question to put to the owner is narrower than
+"bring Explode back": it is whether a labelled, level-by-level separation would say more
+than the Inside view does today.
+
+#### Constraint 7: the particle aesthetic is a choice, not a requirement
+
+A quarter of a million glowing points is why the demo is beautiful and also why nothing in
+it is dimensioned, measurable or editable. NEXA's output must stay a real thing with sizes
+and provenance. The presentation lesson transfers; the representation must not.
+
+### What NEXA should take, ordered by value against cost
+
+1. **A purpose line on every part, in plain English, visible on the thing.** `Radiator —
+   cools the engine`. NEXA's understanding already holds the role; this is display work and
+   it is the highest-value item here.
+2. **State the relation in the label where one exists.** `carry engine power to the rear
+   wheel`. NEXA has the relations from N9. Rendering them as English is nearly free.
+3. **Show the system's reading of the input, continuously.** `Hand: Pinch`,
+   `Hand openness 62%`, `Scene: Formed`. NEXA's equivalent is showing what it understood
+   from the sentence as the person types, so a misread is visible before it costs anything.
+4. **Put the measured telemetry on screen and leave it there.** fps, item count, latency.
+   The 27 September ruling asks for a stopwatch with measured expectations; this is that
+   ruling shipped, and it builds trust rather than spending it.
+5. **A continuous separation control with a percentage**, level by level, every separated
+   part labelled. Not a reversal of the Explode decision, a sharper version of the question.
+6. **A header line of real identity.** `210 cm · V-twin · chain drive`. NEXA has sourced
+   sizes and does not lead with them.
+7. **A sensitivity control that admits recognition is imperfect**, with the note that
+   explains what it does. NEXA's equivalent is how literally to take an ambiguous
+   instruction.
+8. **Let the vocabulary follow the thing.** The motorcycle explodes, the tower morphs, and
+   the control list changes. A home and a stool should not offer the same actions.
+9. **Say the local-first property out loud.** "Hand tracking runs on this device. Video
+   never leaves your computer." NEXA runs its model on the owner's machine with nothing
+   downloaded and does not say so anywhere a person can see.
+10. **Deterministic, finite, tested.** Thirty-nine end-to-end tests and a claim that every
+    model is deterministic. NEXA has frozen expectations and an answer cache; the phrasing
+    is worth borrowing for how results are described.
+
+### What NEXA must not adopt
+
+- **A curated catalogue presented as capability.** Thirty-four hand-written subjects is a
+  template list, and the standing rule forbids per-category content.
+- **A camera dependency in the first minute**, against the stranger test.
+- **Particles as the representation.** Beautiful, and dimensionless.
+- **Claiming a number the product does not run.** The post says up to 250,000 particles and
+  every observed frame reads 200k. NEXA publishes the count the product printed.
+- **Any dependency here.** MediaPipe, WebGL2, the two repositories and the app are recorded
+  for understanding only. Nothing is approved and nothing is to be fetched.
+
+### Sharpened risk, honest
+
+This is the most-liked post in this file, by a factor of three, and it was built on top of
+a public MIT project a month old. The interaction is genuinely excellent, the privacy
+position is stated plainly in the post body, and the architecture is explained in three
+numbered points that are all true.
+
+It is not a competitor. It creates nothing, understands nothing, changes nothing and saves
+nothing. Its thirty-four subjects were understood by a human being in advance and written
+down.
+
+The risk it poses is one of expectation. Fourteen hundred people have now seen that
+exploring a machine part by part, with every part explaining itself, is something a browser
+can do in an afternoon. When NEXA shows a thing it generated, that is the bar it will be
+measured against, and NEXA's generated part graph is not yet as clean as a hand-written
+one. The gap is real, it is in the understanding and not the display, and no amount of
+presentation work closes it.
+
+The encouraging half is that the presentation work is genuinely cheap, NEXA holds the
+material for all ten items above, and the thing this demo makes look effortless is exactly
+the thing NEXA is already trying to generate.
+
+### Present decision
+
+`HOLD [NO_APPROVED_USE_CASE_OR_BENCHMARK]`. H8 unchanged. TakeApart and Wondersnap join
+the `Q11` watch list.
+
+Do not install, fetch, clone or integrate TakeApart, Wondersnap, MediaPipe or any component
+named here. Do not add hand tracking or a particle renderer to NEXA on the strength of this
+observation.
+
+Carry items 1 to 4 into the next owner checkpoint as candidate acceptance criteria, since
+all four are display work over material NEXA already holds. Put item 5 to the owner as a
+narrow question about the removed Explode rather than as a proposal. Record the central
+reality, that the part graph is hand-authored here and must be generated in NEXA, as the
+standing caution for reading any demo of this kind.
+
+This observation is not a market census and proves no moat.
+
+### Sources checked (4 November 2026)
+
+- Owner screenshots, the post text and the comment thread, supplied 4 Nov 2026
+- TakeApart, the application page - <https://www.takeapart.app/>
+- Akbar Sheikh, wondersnap, the credited inspiration, MIT, 33 procedural models -
+  <https://github.com/AkbarSheikh-debug/wondersnap>
+- Wondersnap repository metadata via the GitHub API, created 28 Sep 2026, pushed 1 Oct 2026
+  - <https://api.github.com/repos/AkbarSheikh-debug/wondersnap>
+- TakeApart repository and model-format documentation, both HTTP 404 on 4 Nov 2026 -
+  <https://github.com/trojrobert/takeapart>
+- Google, MediaPipe Hand Landmarker, 21 landmarks and published latency -
+  <https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker>
+- MediaPipe hand landmark GPU graph -
+  <https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/hand_landmark/hand_landmark_gpu.pbtxt>
+- Comparable public projects, for context on how common the stack is -
+  <https://github.com/FIQTOR/particle-handtracker> and
+  <https://github.com/collidingScopes/threejs-handtracking-101>
+
+---
+---
+
 # End of record
 
 Sources 1 to 6 are verbatim copies from the six files named in the table at the top.
-No source file was edited, moved or deleted to produce those copies. Sources 7 to 15 are
+No source file was edited, moved or deleted to produce those copies. Sources 7 to 17 are
 original records written directly in this file.
 
 **If you add a new LinkedIn observation:** add it here as the next numbered source,

@@ -7,11 +7,18 @@
 # (qa/tools/evaluate-world.py), and the first build's understanding by the frozen outcome evaluator. The record goes to
 # -Out (default docs/results/cycle-1/week-5/cli-conversation-<stamp>) with a SHA256SUMS file.
 #
-#   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-conversation.ps1 [-Out <dir>]
-param([string]$Out = '')
+#   powershell -NoProfile -ExecutionPolicy Bypass -File qa\tools\cli-conversation.ps1 [-Out <dir>] [-Python <python.exe>]
+#
+# The two evaluators need only Python's own library, so they run with the Python inside the repository on D: unless
+# -Python (or NEXA_PYTHON) names another; never whatever "python" the PATH finds first (2026-10-30, checkpoint 9 of the
+# owner's review: that was C:\Python313).
+param([string]$Out = '', [string]$Python = '')
 $ErrorActionPreference = 'Continue'
 $env:NEXA_LEARNING_RECORD = 'off'   # a script's adds never feed the ask decider's record (a person's do)
+$env:NEXA_APPROVE_EVERY_PROPOSAL = '1'   # 2026-10-30: this script is about the change path; each proposal is approved as made (the old immediate change)
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
+$Py = if ($Python) { $Python } elseif ($env:NEXA_PYTHON) { $env:NEXA_PYTHON } else { 'D:\personal project\NEXA-4\.tools\python-embed\python.exe' }
+if (-not (Test-Path -LiteralPath $Py)) { "Python not found at $Py - pass -Python"; exit 1 }
 $Nexa = Join-Path $N4 'builds\windows-x64\release\bin\nexa.exe'
 $Fixtures = Join-Path $N4 'qa\tests\fixtures\baseline-v4-20261001'
 $LiveFixtures = Join-Path $N4 'qa\tests\fixtures\live-variants-20261002'
@@ -45,7 +52,7 @@ function Run([string]$Label, [string[]]$Arguments) {
 }
 function Judge([string]$Understanding, [string]$World, [string]$Label) {
   $res = Join-Path $Out "$Label.world-eval.json"
-  & python (Join-Path $N4 'qa\tools\evaluate-world.py') $Understanding $World --out $res | Out-Null
+  & $Py (Join-Path $N4 'qa\tools\evaluate-world.py') $Understanding $World --out $res | Out-Null
   if (-not (Test-Path -LiteralPath $res)) { return 'no world evaluation' }
   $j = Get-Content -LiteralPath $res -Raw -Encoding UTF8 | ConvertFrom-Json
   $fails = @($j.criteria | Where-Object { $_.pass -eq $false } | ForEach-Object { $_.name })
@@ -62,7 +69,7 @@ foreach ($answer in $answers) {
   $b = Run "$run-0-build" @('build', $src, $w0)
   $built0 = $b.Exit -eq 0   # nexa build and nexa amend exit 0 only when admission accepted and the world was written
   $outcome = Join-Path $Out "$run-0.outcome.json"
-  & python (Join-Path $N4 'qa\tools\evaluate-outcome.py') $src --case home --prompts $Prompts --out $outcome | Out-Null
+  & $Py (Join-Path $N4 'qa\tools\evaluate-outcome.py') $src --case home --prompts $Prompts --out $outcome | Out-Null
   # a world is judged against the understanding it was built from (NEXA's reasoning and completion included), which
   # nexa build writes beside it; the conversation then continues from that understanding, as the Studio does
   $u0 = "$w0.understanding.json"
@@ -87,8 +94,14 @@ $md = @("# C1-W5-BE: the N7 conversation through the CLI, $stamp", '',
         '| answer | turn | said | exit | built | world |', '|---|---|---|---|---|---|')
 foreach ($r in $rows) { $md += "| $($r.Run) | $($r.Turn) | $($r.Said) | $($r.Exit) | $(if ($r.Built) { 'yes' } else { 'NO' }) | $($r.World) |" }
 $allBuilt = @($rows | Where-Object { -not $_.Built }).Count -eq 0
+# a world the evaluator fails fails the run (2026-10-31, finding A2 of the owner's checkpoint A: every world failed it from
+# 27 Oct to 30 Oct while this script exited 0, so nothing that reads exit codes saw it)
+$worldFails = @($rows | Where-Object { $_.World -like 'world evaluator FAILED*' }).Count
 $md += ''; $md += "Every turn built: $(if ($allBuilt) { 'yes' } else { 'NO - see the rows marked NO and their .txt files' })."
+$md += "Every world passed the world evaluator: $(if ($worldFails -eq 0) { 'yes' } else { "NO - $worldFails world(s) failed it" })."
 Set-Content -LiteralPath (Join-Path $Out 'SUMMARY.md') -Value ($md -join "`n") -Encoding utf8
 Get-ChildItem -LiteralPath $Out -File | Where-Object { $_.Name -ne 'SHA256SUMS' } | Sort-Object Name | ForEach-Object { "$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content -LiteralPath (Join-Path $Out 'SHA256SUMS') -Encoding utf8
 "done: $Out"
-if ($allBuilt) { exit 0 } else { exit 2 }
+if (-not $allBuilt) { exit 2 }
+if ($worldFails -gt 0) { exit 3 }
+exit 0

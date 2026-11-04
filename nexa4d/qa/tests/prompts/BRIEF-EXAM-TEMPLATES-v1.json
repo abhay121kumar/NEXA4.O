@@ -1,0 +1,152 @@
+{
+  "schema": "nexa.brief-exam-templates.v1",
+  "written_utc": "2026-10-29T12:30:00Z",
+  "purpose": "Checkpoint G1 of docs/roadmap/NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md: the exam for reading any brief. Written before the reader, so the reader cannot be shaped to it. The 'heldout' split is never read by the agent while building; only its score is. Nothing in this file is copied into NEXA's code or knowledge (rule 1 of the plan).",
+  "ranges": {
+    "plot_side_ft": [15, 120],
+    "plot_side_m": [5, 36],
+    "plot_area_sqft": [600, 6000],
+    "lakh": [8, 99],
+    "crore": [1, 5],
+    "people": [2, 9],
+    "storeys": [1, 4],
+    "bedrooms": [1, 5],
+    "bathrooms": [1, 4]
+  },
+  "splits": {
+    "dev": {
+      "verbs": ["Make", "Build", "Design", "Create", "I want", "Need", "Plan"],
+      "things": ["house", "home", "villa", "bungalow", "independent house", "residence"],
+      "joins": [", ", ", ", " and "],
+      "case": "as written",
+      "slots": {
+        "site": [
+          {"text": "on a {a} by {b} {len_ft} plot", "measure": "extent", "unit": "ft"},
+          {"text": "on a {a}x{b} {len_ft} plot", "measure": "extent", "unit": "ft"},
+          {"text": "on a plot of {a} x {b} {len_ft}", "measure": "extent", "unit": "ft"},
+          {"text": "plot size {a}x{b} {len_ft}", "measure": "extent", "unit": "ft"},
+          {"text": "on a {am} by {bm} {len_m} plot", "measure": "extent", "unit": "m"},
+          {"text": "on a {area} {area_ft} plot", "measure": "area", "unit": "sqft"}
+        ],
+        "money": [
+          {"text": "budget {money}"},
+          {"text": "budget of {money}"},
+          {"text": "with a budget of {money}"},
+          {"text": "{money} budget"},
+          {"text": "within {money}"}
+        ],
+        "money_forms": [
+          {"text": "{n} lakh", "scale": "lakh"},
+          {"text": "{n} lakhs", "scale": "lakh"},
+          {"text": "Rs {indian}", "scale": "rupee"},
+          {"text": "₹{n} lakh", "scale": "lakh"},
+          {"text": "{c} crore", "scale": "crore"}
+        ],
+        "people": [
+          {"text": "for a family of {k}"},
+          {"text": "for {k} people"},
+          {"text": "{k} member family"},
+          {"text": "for {k} members"}
+        ],
+        "storeys": [
+          {"text": "{s} floors", "min": 2},
+          {"text": "{s} storey"},
+          {"text": "{s_word}-storey"},
+          {"text": "G+{g}", "min": 2}
+        ],
+        "rooms": [
+          {"text": "{bed}BHK", "kinds": ["bhk"]},
+          {"text": "{bed} BHK", "kinds": ["bhk"]},
+          {"text": "{bed} bedrooms", "kinds": ["bedroom"], "min": 2},
+          {"text": "{bed} bedrooms and {bath} bathrooms", "kinds": ["bedroom", "bathroom"], "min": 2}
+        ],
+        "facing": [
+          {"text": "{dir} facing"},
+          {"text": "facing {dir}"}
+        ],
+        "access": [
+          {"text": "beside the road", "side": "not said"},
+          {"text": "on the main road", "side": "not said"},
+          {"text": "with a road on the {side} side", "side": "{side}"}
+        ],
+        "len_ft": ["ft", "feet", "foot"],
+        "len_m": ["m", "metres", "meters"],
+        "area_ft": ["sq ft", "sqft", "square feet"],
+        "dirs": ["north", "east", "south", "west"],
+        "sides": ["front", "back", "left", "right"],
+        "number_words": false
+      }
+    },
+    "heldout": {
+      "verbs": ["we need", "please make", "construct", "i am planning", "suggest", "draw", "build me", "want to build"],
+      "things": ["house", "home", "villa", "independent home", "residential building", "bungalow", "row house"],
+      "joins": [", ", " ", " with ", "; ", " and "],
+      "case": "lower, sometimes no full stop",
+      "slots": {
+        "site": [
+          {"text": "on {a}*{b} {len_ft} land", "measure": "extent", "unit": "ft"},
+          {"text": "site {a} {len_ft} by {b} {len_ft}", "measure": "extent", "unit": "ft"},
+          {"text": "on a {a}{len_ft_short} x {b}{len_ft_short} site", "measure": "extent", "unit": "ft"},
+          {"text": "plot of {area} {area_ft}", "measure": "area", "unit": "sqft"},
+          {"text": "land measuring {am} by {bm} {len_m}", "measure": "extent", "unit": "m"},
+          {"text": "on a {a} x {b} plot", "measure": "extent", "unit": "not said"},
+          {"text": "length {a} and breadth {b}", "measure": "extent", "unit": "not said", "of": "not said"}
+        ],
+        "money": [
+          {"text": "cost should not cross {money}"},
+          {"text": "under {money}"},
+          {"text": "around {money} total"},
+          {"text": "{money} is my budget"},
+          {"text": "max {money}"},
+          {"text": "budget {money}"}
+        ],
+        "money_forms": [
+          {"text": "{n}L", "scale": "lakh"},
+          {"text": "{n} lac", "scale": "lakh"},
+          {"text": "INR {plain}", "scale": "rupee"},
+          {"text": "{c} cr", "scale": "crore"},
+          {"text": "Rs. {western}", "scale": "rupee"},
+          {"text": "{n_word} lakh", "scale": "lakh"},
+          {"text": "{n}lakh", "scale": "lakh"}
+        ],
+        "people": [
+          {"text": "family of {k_word}"},
+          {"text": "{k} persons"},
+          {"text": "for {k_word} people"},
+          {"text": "we are {k} members"},
+          {"text": "{k} memeber family"}
+        ],
+        "storeys": [
+          {"text": "G + {g}", "min": 2},
+          {"text": "ground plus {g}", "min": 2},
+          {"text": "{s} storeys", "min": 2},
+          {"text": "{s_word} floor"},
+          {"text": "duplex", "fixed": 2}
+        ],
+        "rooms": [
+          {"text": "{bed} bhk", "kinds": ["bhk"]},
+          {"text": "{bed_word} bedroom", "kinds": ["bedroom"]},
+          {"text": "{bed} bedrooms, {bath} toilets", "kinds": ["bedroom", "toilet"], "min": 2}
+        ],
+        "facing": [
+          {"text": "{dir}-facing"},
+          {"text": "front towards {dir}"},
+          {"text": "{dir} face"}
+        ],
+        "access": [
+          {"text": "roadside", "side": "not said"},
+          {"text": "at road side", "side": "not said"},
+          {"text": "next to the street", "side": "not said"},
+          {"text": "road on {side}", "side": "{side}"}
+        ],
+        "len_ft": ["ft", "feet"],
+        "len_ft_short": ["ft", "'"],
+        "len_m": ["m", "mtr", "metre"],
+        "area_ft": ["sq ft", "sq.ft", "sft", "square foot"],
+        "dirs": ["north", "east", "south", "west"],
+        "sides": ["front", "back", "left", "right"],
+        "number_words": true
+      }
+    }
+  }
+}

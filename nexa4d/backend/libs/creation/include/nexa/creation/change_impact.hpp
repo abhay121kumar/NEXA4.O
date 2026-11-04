@@ -65,9 +65,13 @@ struct ChangeImpact {
   static std::string pieces(std::size_t n) { return std::to_string(n) + (n == 1 ? " piece" : " pieces"); }
   static std::string phrase(const ImpactGroup& g, const std::string& count) {
     std::string s = "the " + g.part;
-    if (!g.storeys.empty()) {
+    // a part already named by the storey it is on (a second part of a name, named by where it is: "bedroom on the First
+    // Floor") is not said to be on it again (2026-10-30: "add the bedroom on the First Floor on the First Floor")
+    std::vector<std::string> storeys;
+    for (const auto& st : g.storeys) if (g.part.find(st) == std::string::npos) storeys.push_back(st);
+    if (!storeys.empty()) {
       s += " on the ";
-      for (std::size_t i = 0; i < g.storeys.size(); ++i) s += (i == 0 ? "" : i + 1 == g.storeys.size() ? " and the " : ", the ") + g.storeys[i];
+      for (std::size_t i = 0; i < storeys.size(); ++i) s += (i == 0 ? "" : i + 1 == storeys.size() ? " and the " : ", the ") + storeys[i];
     }
     return s + " (" + count + ")";
   }

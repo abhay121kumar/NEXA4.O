@@ -51,6 +51,7 @@ NormalizedClaim rule(const std::string& subject, const std::string& measure, con
   c.value = nexa::foundation::Json{{"measure", measure}, {"si", si}, {"unit", "m"}, {"bound", bound}};
   c.claim_class = nexa::knowledge::ClaimClass::NormativeRequirement; c.basis = "Test rule book, page 1";
   c.source = "test"; c.source_url = "file:///test#page=1"; c.applicability = std::move(when); c.confidence = 0.6;
+  c.known_limitations = {"jurisdiction: England"};   // a rule book for one place, as every document's own notes say (checkpoint E)
   return c;
 }
 const nexa::knowledge::PhysicalDimension* dim(const nexa::knowledge::PhysicalGraph& g, const std::string& part, nexa::knowledge::Measure m) {
@@ -82,6 +83,10 @@ int main(int argc, char** argv) {
   UnderstandingResult home; const bool loaded = app.load((dir / "understanding.json").string(), home);
   h.check("R0_the_owners_answer_loads", loaded);
   if (!loaded) return h.finish(result);
+  // R1 to R6 test how a rule sizes and checks what stands, where it is the rule (checkpoint E, 2026-10-30: a document's rules
+  // apply only where they are the law - the pack's Approved Documents are for use in England); R9 to R11 test where it is not
+  const UnderstandingResult unplaced = home;
+  home.validated.graph.brief.place.name = "England"; home.validated.graph.brief.place.in = "United Kingdom";
   auto service = [](std::vector<NormalizedClaim> rules) {
     auto s = std::make_unique<WorldPlanningService>(std::make_shared<SemanticPlanner>(), nexa::creation::standardRegistry());
     s->useSizeRules(std::move(rules));
@@ -186,5 +191,45 @@ int main(int argc, char** argv) {
             off.basis == nexa::knowledge::PackChoice::Basis::SwitchedOff && named.basis == nexa::knowledge::PackChoice::Basis::Named && named.path == argv[3]
             && (lost.basis == nexa::knowledge::PackChoice::Basis::NotFound || lost.basis == nexa::knowledge::PackChoice::Basis::Shipped)
             && has(nexa::knowledge::describeRequirementsChoice(off, nullptr, 0), "no size is checked")); }
+
+  // ---- R9 to R11 (checkpoint E, 2026-10-30): a rule sizes and checks nothing where it is not the rule. The frozen home's
+  //      foundation estimate (0.5 m) made 0.12 m, against a rule of at least 0.15 m: set by it in England (R2), and at no
+  //      place, at a place of another country, or by a model for rules only, left as it stands and said as not the rule there
+  { auto s = service({rule("foundation", "thickness", "at least", 0.15)});
+    auto lowered = [&](UnderstandingResult u) {
+      for (auto& d : u.validated.graph.dimensions) if (d.part == foundation && d.measure == nexa::knowledge::Measure::Height) { d.value = 0.12; d.unit = nexa::knowledge::Unit::M; }
+      return u;
+    };
+    UnderstandingResult nowhere = lowered(unplaced);
+    const PlanOutcome o = planned(*s, nowhere);
+    const auto why = nexa::application::checkAgainstSources(nowhere.validated.graph, builtSizesOf(o.plan), {rule("foundation", "thickness", "at least", 0.15)});
+    h.check("R9_with_no_place_said_no_rule_sizes_or_checks_anything_and_why_is_kept",
+            o.ok && std::abs(builtOf(o, foundation, "thickness") - 0.12) < 1e-6 && layers(o).empty() && !why.empty()
+                && why.front().state == SourcedCheck::State::NotForThisPlace && has(why.front().note, "where it is built is not known"),
+            why.empty() ? layers(o) : why.front().note);
+    UnderstandingResult odisha = lowered(unplaced);
+    odisha.validated.graph.brief.place.name = "Odisha"; odisha.validated.graph.brief.place.in = "India";
+    const PlanOutcome p = planned(*s, odisha);
+    const auto whyThere = nexa::application::checkAgainstSources(odisha.validated.graph, builtSizesOf(p.plan), {rule("foundation", "thickness", "at least", 0.15)});
+    h.check("R10_a_rule_of_england_sizes_nothing_in_odisha_and_says_whose_rule_it_is",
+            p.ok && std::abs(builtOf(p, foundation, "thickness") - 0.12) < 1e-6 && layers(p).empty() && !whyThere.empty()
+                && whyThere.front().state == SourcedCheck::State::NotForThisPlace && has(whyThere.front().note, "a rule of England, not of Odisha"),
+            whyThere.empty() ? layers(p) : whyThere.front().note);
+    NormalizedClaim modelRule = rule("foundation", "thickness", "at least", 0.15); modelRule.known_limitations = {"jurisdiction: India (a model for state bye-laws)"};
+    auto m = service({modelRule});
+    UnderstandingResult modelled = lowered(unplaced);
+    modelled.validated.graph.brief.place.name = "Odisha"; modelled.validated.graph.brief.place.in = "India";
+    const PlanOutcome q = planned(*m, modelled);
+    const auto whyModel = nexa::application::checkAgainstSources(modelled.validated.graph, builtSizesOf(q.plan), {modelRule});
+    h.check("R11_a_model_for_rules_is_reference_only_and_sizes_nothing_even_in_its_own_country",
+            q.ok && std::abs(builtOf(q, foundation, "thickness") - 0.12) < 1e-6 && !whyModel.empty() && whyModel.front().state == SourcedCheck::State::NotForThisPlace
+                && has(whyModel.front().note, "reference only"),
+            whyModel.empty() ? layers(q) : whyModel.front().note);
+    // the same rule in England sets it (R2's mechanism, where it is the rule): the place, and nothing else, held it back above
+    UnderstandingResult england = lowered(home);
+    const PlanOutcome inEngland = planned(*s, england);
+    h.check("R9b_the_same_rule_in_england_sets_it_so_the_place_is_what_held_it_back", std::abs(builtOf(inEngland, foundation, "thickness") - 0.15) < 1e-6,
+            std::to_string(builtOf(inEngland, foundation, "thickness")));
+  }
   return h.finish(result);
 }

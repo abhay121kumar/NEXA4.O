@@ -1,0 +1,53 @@
+{
+  "schema": "nexa.places.v1",
+  "version": 1,
+  "written_utc": "2026-10-30T18:05:00Z",
+  "purpose": "Where a thing can be built, as NEXA recognises a place in a person's words (checkpoint E of the owner's ruling of 2026-10-30, docs/baseline/OWNER-RULING-2026-10-30-2030-WORD-FOR-WORD.md, answers 2 and 3): the places of India's official list of states and union territories, and the places NEXA's documents themselves say they are for. A place said in a brief or in an answer is matched by its name, whole words, ignoring case; a town said with it is kept as said and not matched. Which of NEXA's sources apply to a place is decided by each source's own jurisdiction (the rates' place; a document's 'jurisdiction: ...'), never by this file: a place listed here is only a name NEXA can recognise and the country it is in.",
+  "sources": [
+    {"id": "india-web-directory", "publisher": "National Informatics Centre (NIC), Ministry of Electronics and Information Technology, Government of India", "title": "India.gov.in Web Directory: State / UT Government, States (36 states and union territories, each with its two-letter code)", "url": "https://igod.gov.in/sg/states", "served_from": "https://www.india.gov.in/directory/web-directory", "fetched": "2026-10-30T18:00:00Z", "sha256": "6357ba9c1af8158dff60b14f8b70a08ba1e954c0a729f39367543cb97c141822", "file": "builds/knowledge-sources/fetched-states-20261030/igod-sg-states.html", "read_by": "the names with a two-letter code in brackets, as the page prints them (builds/knowledge-sources/fetched-states-20261030/states-from-igod.txt)"},
+    {"id": "uk-approved-documents", "publisher": "UK Government (DCLG, MHCLG)", "title": "The Approved Documents NEXA's requirements pack read (A, B, K, M): each says it is for use in England", "url": "backend/assets/knowledge/requirements/requirements-from-documents-v1.json", "fetched": "", "read_by": "each source's own 'jurisdiction: England'"}
+  ],
+  "countries": [
+    {"name": "India", "source": "india-web-directory"},
+    {"name": "United Kingdom", "source": "uk-approved-documents"}
+  ],
+  "places": [
+      {"name": "Andaman and Nicobar Islands", "code": "AN", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Andhra Pradesh", "code": "AP", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Arunachal Pradesh", "code": "AR", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Assam", "code": "AS", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Bihar", "code": "BR", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Chandigarh", "code": "CH", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Chhattisgarh", "code": "CG", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Dadra and Nagar Haveli and Daman and Diu", "code": "ND", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Delhi", "code": "DL", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Goa", "code": "GA", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Gujarat", "code": "GJ", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Haryana", "code": "HR", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Himachal Pradesh", "code": "HP", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Jammu and Kashmir", "code": "JK", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Jharkhand", "code": "JH", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Karnataka", "code": "KA", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Kerala", "code": "KL", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Ladakh", "code": "LA", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Lakshadweep", "code": "LD", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Madhya Pradesh", "code": "MP", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Maharashtra", "code": "MH", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Manipur", "code": "MN", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Meghalaya", "code": "ML", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Mizoram", "code": "MZ", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Nagaland", "code": "NL", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Odisha", "code": "OD", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Puducherry", "code": "PY", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Punjab", "code": "PB", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Rajasthan", "code": "RJ", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Sikkim", "code": "SK", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Tamil Nadu", "code": "TN", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Telangana", "code": "TS", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Tripura", "code": "TR", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Uttar Pradesh", "code": "UP", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "Uttarakhand", "code": "UK", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "West Bengal", "code": "WB", "in": "India", "kind": "state or union territory", "source": "india-web-directory"},
+      {"name": "England", "code": "", "in": "United Kingdom", "kind": "country of the United Kingdom", "source": "uk-approved-documents"}
+  ]
+}

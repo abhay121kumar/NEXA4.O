@@ -5,7 +5,9 @@
 // and the model may refine that name but may not replace it. Two things are taken from the sentence:
 //
 //   requested_subject   the noun phrase after the verb and before the first clause: "single-cylinder four-stroke engine"
-//   head                its singular head noun, from the same interpreter the template path uses: "engine"
+//   head                its singular head noun, read from that same phrase: "engine". One reading gives both, so the
+//                       name always holds its head (2026-10-30: the head had come from another reader of the sentence,
+//                       which ran past "on" and took "roadside" for a house; the check then failed on two equal names)
 //
 // The validator then asks one question of the model's subject: does it name the head? "Single-cylinder four-stroke
 // petrol engine" does; "Operating cycle" does not, and that is SUBJECT_DRIFT - sent back once or twice, and if the
@@ -64,6 +66,9 @@ struct RequestAnchor {
   // when the sentence says nothing about levels. It is set even when there is a conflict, so the validator can still
   // report against something - but nothing may be GENERATED from it while `level_conflict` is non-empty.
   std::optional<int> level_count;
+  // Where a total no number of the sentence states came from (2026-10-30): a word of the brief whose meaning holds one
+  // ("duplex": 2, as a document defines it), in words for the account; empty when the sentence states it or names none
+  std::string level_basis;
 
   /** A level requirement may be acted on only when a total is known and nothing in the sentence contradicts it. */
   bool levelRequirementIsResolved() const { return level_count.has_value() && level_conflict.empty(); }
@@ -96,6 +101,39 @@ inline bool asksToSeeItWork(const std::string& text) {
   for (const char* w : words) if (hay.find(w) != std::string::npos) return true;
   return false;
 }
+
+/**
+ * The head noun of a requested phrase: its last word before what follows the noun - a preposition or a participle that
+ * ties the thing to something else ("house facing east", "villa overlooking the sea", "home near the station", "chair
+ * made of oak") - with numbers ("3 bhk", "30 by 40") and closing fillers ("please") passed over, made singular by the
+ * interpreter's rule. A word of that kind that comes before any noun is part of the name ("housing estate"). Grammar
+ * words only: nothing here names a kind of thing. Empty when the phrase holds no word that can be a head.
+ */
+inline std::string headOf(const std::string& phrase) {
+  static const std::set<std::string> after = {
+      "facing", "overlooking", "fronting", "adjoining", "near", "beside", "behind", "opposite", "along", "alongside", "across",
+      "between", "beyond", "under", "over", "above", "below", "beneath", "inside", "outside", "within", "of", "by", "from",
+      "toward", "towards", "around", "against", "like", "per", "via", "next", "off", "into", "onto", "upon", "among", "amid",
+      "about", "except", "without", "after", "before", "during", "through", "having", "featuring", "containing", "including",
+      "housing", "holding", "measuring", "costing", "priced", "worth", "located", "situated", "built", "made", "standing"};
+  static const std::set<std::string> filler = {"please", "pls", "plz", "now", "today", "asap", "quickly", "thanks"};
+  std::vector<std::string> words;
+  { std::string cur; for (char c : phrase) { if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); } else cur += c; } if (!cur.empty()) words.push_back(cur); }
+  auto isNumber = [](const std::string& w) {
+    return !w.empty() && std::isdigit(static_cast<unsigned char>(w.front()))
+        && std::all_of(w.begin(), w.end(), [](unsigned char c) { return std::isdigit(c) || c == '.' || c == 'x'; });
+  };
+  std::string head;
+  for (std::size_t i = 0; i < words.size(); ++i) {
+    const std::string& w = words[i];
+    if (isNumber(w)) continue;
+    if (w == "by" && i > 0 && isNumber(words[i - 1])) continue;   // "30 by 40": a size, not what follows the thing
+    if (!head.empty() && after.count(w)) break;
+    if (filler.count(w)) continue;
+    head = w;
+  }
+  return head.empty() ? head : nexa::intent::Interpreter::singularOf(head);
+}
 }  // namespace anchor_detail
 
 /**
@@ -109,12 +147,27 @@ inline std::string requestedPhrase(const std::string& prompt) {
   using namespace anchor_detail;
   std::string s = lower(trim(prompt));
   while (!s.empty() && (s.back() == '.' || s.back() == '!' || s.back() == '?')) s.pop_back();
-  static const char* lead[] = {"please ", "could you ", "can you ", "would you ", "i want ", "i would like ", "i'd like ", "i need ",
-                               "let's ", "let us ", "lets ", "create ", "make ", "build ", "design ", "show ", "give ", "construct ",
-                               "model ", "draw ", "generate ", "produce ", "sketch ", "assemble ", "me ", "us ", "a ", "an ", "the ",
-                               "some ", "one ", "only ", "just "};
+  static const char* asking[] = {"please ", "could you ", "can you ", "would you ", "i want ", "i would like ", "i'd like ", "i need ",
+                                 "let's ", "let us ", "lets ", "create ", "make ", "build ", "design ", "show ", "give ", "construct ",
+                                 "model ", "draw ", "generate ", "produce ", "sketch ", "assemble "};
+  static const char* lead[] = {"me ", "us ", "a ", "an ", "the ", "some ", "one ", "only ", "just "};
+  // A sentence that opens with where or for whom - "For 5 people, I want a 3 BHK house", "On a roadside plot, build a
+  // villa" - asks for the thing in the part that begins as a request does (2026-10-30, the owner's second brief said in
+  // other orders). Only an opening that starts with such a word moves the reading; "A small house, please ..." stays.
+  {
+    static const char* opening[] = {"for ", "on ", "in ", "at ", "near ", "beside ", "along ", "with ", "within ", "by ", "facing ",
+                                    "behind ", "opposite ", "next to ", "close to ", "inside ", "outside ", "under ", "over "};
+    auto opensWith = [&](const std::string& part, const char* const* list, std::size_t n) {
+      for (std::size_t i = 0; i < n; ++i) if (startsWith(part, list[i])) return true;
+      return false;
+    };
+    if (opensWith(s, opening, sizeof opening / sizeof *opening))
+      for (std::size_t at = s.find(", "); at != std::string::npos; at = s.find(", ", at + 2))
+        if (opensWith(s.substr(at + 2), asking, sizeof asking / sizeof *asking)) { s = s.substr(at + 2); break; }
+  }
   for (bool again = true; again;) {
     again = false;
+    for (const char* l : asking) if (startsWith(s, l)) { s = s.substr(std::strlen(l)); again = true; }
     for (const char* l : lead) if (startsWith(s, l)) { s = s.substr(std::strlen(l)); again = true; }
   }
   static const char* cut[] = {", ", " and ", " with ", " that ", " which ", " showing ", " so ", " for ", " using ", " where ",
@@ -228,15 +281,14 @@ inline RequestAnchor anchorFor(const std::string& prompt) {
   a.requested_subject = requestedPhrase(prompt);
   a.requested_phrases = requestedPhrases(prompt);
   for (const auto& p : a.requested_phrases) if (p.kind == RequestedPhrase::Kind::Component) a.named_components.push_back(p.text);
-  nexa::intent::Interpreter interpreter;
-  nexa::intent::IntentCompiler compiler(interpreter);
-  const auto compiled = compiler.compile(prompt);
-  if (compiled.ok && !compiled.document.head.empty()) a.head = compiled.document.head;
+  // the head from the same phrase as the name (2026-10-30); the interpreter reads it only when the sentence gives no
+  // phrase at all, and then the name is its head too
+  a.head = anchor_detail::headOf(a.requested_subject);
   if (a.head.empty()) {
-    // the last word of the phrase, made singular the plain way
-    std::string last; for (char c : a.requested_subject) { if (c == ' ') last.clear(); else last += c; }
-    if (last.size() > 3 && last.back() == 's' && last[last.size() - 2] != 's') last.pop_back();
-    a.head = last;
+    nexa::intent::Interpreter interpreter;
+    nexa::intent::IntentCompiler compiler(interpreter);
+    const auto compiled = compiler.compile(prompt);
+    if (compiled.ok && !compiled.document.head.empty()) a.head = compiled.document.head;
   }
   if (a.requested_subject.empty()) a.requested_subject = a.head;
   a.operates = anchor_detail::asksToSeeItWork(prompt);
@@ -302,7 +354,18 @@ inline RequestAnchor anchorFor(const std::string& prompt) {
  */
 inline RequestAnchor anchorFor(const nexa::knowledge::PhysicalGraph& g) {
   RequestAnchor a = anchorFor(g.source_prompt);
+  // A number of floors a word of the brief means, when the sentence states none and names none (2026-10-30, the owner's
+  // second brief: "duplex", two floors joined by a stair inside, as a published source defines it). A number the sentence
+  // states, or floors it names, win over it; the person's word since wins over both (below).
+  if (!a.level_count && g.brief.level_count > 0) {
+    a.level_count = g.brief.level_count;
+    // the source by its publisher only (the whole title and link stay in the understanding)
+    const std::string who = g.brief.level_source.substr(0, g.brief.level_source.find(", \""));
+    a.level_basis = "\"" + g.brief.level_word + "\", " + (g.brief.level_by == "document" ? "as " + who + " defines it"
+                                                                                       : "as NEXA's model read it (not checked by a person)");
+  }
   if (g.level_count_said > 0) {
+    a.level_basis.clear();
     a.level_count = g.level_count_said;
     a.explicit_total_levels = g.level_count_said;
     a.level_conflict.clear();

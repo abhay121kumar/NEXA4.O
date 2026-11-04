@@ -215,10 +215,20 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
   //     hosting means. Only a solid parent counts: a storey the model put an opening "in" says where it is, not what
   //     it is in (2026-10-15), and so does the floor structure. N7R.1 stands: attachment alone is still asked, never
   //     rewritten.
+  //     The same when what the answer says the opening passes through are rooms or floors only (2026-10-31, the live run of
+  //     the owner's exact example at 1920x1080: the Window and the Door were put in the Wall and also said to open through
+  //     the Kitchen, the Hall and the bedrooms - rooms, which an opening opens onto, not through - and the house was refused
+  //     for an unhosted door). Those statements stay as the model gave them; an opening already through a solid part is
+  //     left as it is.
+  auto solid = [](const PhysicalPart* p) {
+    return p && (p->role == PartRole::StructuralElement || p->role == PartRole::Unknown) && !nexa::planning::vocabulary::namesTheFloorStructure(p->name);
+  };
   for (const auto& o : g.parts) {
-    if (o.role != PartRole::Opening || o.parent.empty() || !hostsOf(g, o.id).empty()) continue;
+    if (o.role != PartRole::Opening || o.parent.empty()) continue;
+    const auto through = hostsOf(g, o.id);
+    if (std::any_of(through.begin(), through.end(), [&](const std::string& h) { return solid(g.part(h)); })) continue;
     const PhysicalPart* host = g.part(o.parent);
-    if (!host || (host->role != PartRole::StructuralElement && host->role != PartRole::Unknown) || nexa::planning::vocabulary::namesTheFloorStructure(host->name)) continue;
+    if (!solid(host)) continue;
     PhysicalRelation r; r.from = o.id; r.to = host->id; r.type = RelationType::OpensThrough;
     r.provenance = Provenance::Derived; r.source = "derived: the answer put it in the " + host->name;
     g.relationships.push_back(r); ++changed;
@@ -333,19 +343,64 @@ inline int deriveFromRoles(nexa::knowledge::PhysicalGraph& g) {
       for (const auto& p : g.parts) if ((p.role == PartRole::StructuralElement || p.role == PartRole::Unknown) && nexa::planning::vocabulary::namesWalls(p.name)) keep(p.id);
     // a thing with floors only, as for rule 0c: an opening in a wall is construction vocabulary
     const bool hasFloors = std::any_of(g.parts.begin(), g.parts.end(), [](const PhysicalPart& q) { return q.role == PartRole::Level; });
-    if (walls.size() == 1 && hasFloors)
+    //   The same for an opening the answer put in no solid part (2026-10-31, the live run of the owner's exact example at
+    //   04:59: the Door was put in the "Structure" - a name that also means the floor structure, so rule 1b does not take
+    //   it - and said to open through the "Interior", a room; NEXA asked "Is it in the Wall?", the one answer it offered).
+    //   What the answer said of it stays; what it was said to be in or to pass through is named in the note.
+    //   Among several wall parts (2026-10-31, the live run at 14:59: a Door put in the "Structure" beside an Exterior Wall
+    //   and an Interior Wall, and NEXA asked "Is it in the Exterior Wall?" - the one answer it offered): the outer wall by
+    //   its name, or else the wall the answer already put the thing's other openings through, is the one; with neither,
+    //   the question stays.
+    std::string host, hostWhy;
+    if (walls.size() == 1) { host = walls.front(); hostWhy = "There is one wall part, the " + nameOf(host) + ", so NEXA put "; }
+    else if (walls.size() > 1) {
+      std::vector<std::string> outer;
+      for (const auto& w : walls) if (const PhysicalPart* wp = g.part(w)) if (nexa::planning::vocabulary::hasWord(wp->name + " " + wp->id, {"exterior", "external", "outer", "outside", "perimeter"})) outer.push_back(w);
+      if (outer.size() == 1) { host = outer.front(); hostWhy = "There are " + std::to_string(walls.size()) + " wall parts, and the " + nameOf(host) + " is the outer one, so NEXA put "; }
+      else {
+        std::map<std::string, int> holds;
+        for (const auto& r : g.relationships) if (r.type == RelationType::OpensThrough && std::find(walls.begin(), walls.end(), r.to) != walls.end()) ++holds[r.to];
+        std::string most; int n = 0; bool tie = false;
+        for (const auto& [w, k] : holds) { if (k > n) { most = w; n = k; tie = false; } else if (k == n) tie = true; }
+        if (!most.empty() && !tie) { host = most; hostWhy = "There are " + std::to_string(walls.size()) + " wall parts, and the answer put the other openings in the " + nameOf(host) + ", so NEXA put "; }
+      }
+    }
+    if (!host.empty() && hasFloors)
       for (auto& o : g.parts) {
-        if (o.role != PartRole::Opening || (!o.parent.empty() && g.part(o.parent))) continue;
-        bool hosted = false;
-        for (const auto& r : g.relationships) if (r.from == o.id && (r.type == RelationType::OpensThrough || r.type == RelationType::AttachedTo)) hosted = true;
+        if (o.role != PartRole::Opening) continue;
+        bool hosted = false, ontoRoom = false;
+        std::string through;   // the rooms or floors the answer said it opens through
+        for (const auto& r : g.relationships) {
+          if (r.from != o.id) continue;
+          const PhysicalPart* to = g.part(r.to);
+          if (r.type == RelationType::AttachedTo) hosted = true;
+          else if (r.type == RelationType::OpensThrough) {
+            if (to && (to->role == PartRole::StructuralElement || to->role == PartRole::Unknown)) hosted = true;
+            else through += (through.empty() ? "the " : " and the ") + nameOf(r.to);
+            if (to && to->role == PartRole::Space) ontoRoom = true;
+          }
+        }
         if (hosted) continue;
-        PhysicalRelation r; r.from = o.id; r.to = walls.front(); r.type = RelationType::OpensThrough;
-        r.provenance = Provenance::Derived; r.source = "derived: an opening is in a wall, and there is one";
-        g.relationships.push_back(r); ++changed;
+        const PhysicalPart* in = o.parent.empty() ? nullptr : g.part(o.parent);
+        // placed nowhere at all, or said to open through a room (which it opens onto); an opening put in or on a floor says
+        // where it is, and stays a question (the owner's run of 2026-10-15; open_questions Q9, construction_gate G3)
+        //   an opening put in the "Structure" - the frame, which rule 1b does not take as its host - and nowhere else is
+        //   placed nowhere too (2026-10-31, the live run at 14:59: the Door's only place was the Structure, said to open
+        //   through nothing, beside an Exterior Wall and an Interior Wall)
+        const bool inTheFrame = in && (in->role == PartRole::StructuralElement || in->role == PartRole::Unknown) && nexa::planning::vocabulary::namesTheFloorStructure(in->name);
+        if (!(( !in && through.empty()) || ontoRoom || (inTheFrame && through.empty()))) continue;
+        if (in && (in->role == PartRole::StructuralElement || in->role == PartRole::Unknown) && !nexa::planning::vocabulary::namesTheFloorStructure(in->name)) continue;   // rule 1b's
         const bool many = derive_detail::soundsPlural(o.name);
-        g.uncertainties.push_back("The answer did not say what the " + o.name + (many ? " are" : " is") + " in. There is one wall part, the " + nameOf(walls.front()) + ", so NEXA put "
-                                  + (many ? "them" : "it") + " there.");
-        NEXA_LOG_INFO("Opening placed : '" + o.name + "' opens through '" + nameOf(walls.front()) + "' (worked out by NEXA: the only wall part)");
+        const std::string them = many ? "them" : "it";
+        std::string said;   // " (the answer put it in the Structure and said it opens through the Interior)"
+        if (in) said = "put " + them + " in the " + in->name;
+        if (!through.empty()) said += (said.empty() ? "" : " and ") + std::string("said ") + them + (many ? " open" : " opens") + " through " + through;
+        if (!said.empty()) said = " (the answer " + said + ")";
+        PhysicalRelation r; r.from = o.id; r.to = host; r.type = RelationType::OpensThrough;
+        r.provenance = Provenance::Derived; r.source = walls.size() == 1 ? "derived: an opening is in a wall, and there is one" : "derived: an opening is in the outer wall when nothing says which";
+        g.relationships.push_back(r); ++changed;
+        g.uncertainties.push_back("The answer did not say which wall the " + o.name + (many ? " are" : " is") + " in" + said + ". " + hostWhy + them + " there.");
+        NEXA_LOG_INFO("Opening placed : '" + o.name + "' opens through '" + nameOf(host) + "' (worked out by NEXA: " + (walls.size() == 1 ? "the only wall part" : "the outer wall") + ")");
       }
   }
   return changed;

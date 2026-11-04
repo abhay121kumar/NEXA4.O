@@ -55,8 +55,12 @@
 #include "nexa/foundation/log_paths.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/foundation/serialization.hpp"
+#include "nexa/knowledge/relations.hpp"
+#include "nexa/planning/band_layout.hpp"
 #include "nexa/planning/vocabulary.hpp"
 #include "nexa/revision/change_by_diff.hpp"
+#include "nexa/revision/cost_estimate.hpp"
+#include "nexa/revision/proposal.hpp"
 #include "nexa/world/geometry_query.hpp"
 #include "nexa/world/origin.hpp"
 #include "nexa/world/world.hpp"
@@ -96,6 +100,7 @@ inline std::vector<StatedFact> statedFactsOf(const nexa::knowledge::PhysicalGrap
 struct Fingerprints {
   std::map<std::string, std::uint64_t> by_key;    // the entity's own content (its canonical form, hashed)
   std::map<std::string, std::uint64_t> pose_by_key;   // where it stands in the world (its composed transform, hashed): a piece that only moved with its parent keeps this
+  std::map<std::string, std::uint64_t> timeline_by_key;   // its keyframes on the world's timeline (when it rises in the build), hashed (2026-10-30)
   std::uint64_t hash = 0;
   std::size_t pieces = 0;
   bool known = false;
@@ -117,18 +122,32 @@ inline std::uint64_t ownContentHash(const nexa::world::World& w, nexa::foundatio
 }
 inline Fingerprints fingerprintsOf(const nexa::world::World& w, const nexa::creation::SynthesisState& built) {
   Fingerprints f; f.known = true; f.hash = w.contentHash(); f.pieces = w.entities().size();
-  for (const auto& [key, id] : built.ids) if (w.hasEntity(id)) { f.by_key[key] = ownContentHash(w, id); f.pose_by_key[key] = poseHash(nexa::world::worldTransform(w, id)); }
+  // each entity's keyframes, in the timeline's own order: the moment it rises in the build is held there, not in its content
+  std::map<nexa::foundation::Id, std::string> story;
+  for (const auto& k : w.timeline().keys) story[k.target] += std::to_string(k.t) + "|" + k.var + "|" + nexa::foundation::propertyToJson(k.value).dump() + ";";
+  for (const auto& [key, id] : built.ids) if (w.hasEntity(id)) {
+    f.by_key[key] = ownContentHash(w, id); f.pose_by_key[key] = poseHash(nexa::world::worldTransform(w, id));
+    const auto s = story.find(id); f.timeline_by_key[key] = nexa::foundation::fnv1a64(s == story.end() ? std::string() : s->second);
+  }
   return f;
 }
 
 struct OutcomeContract {
-  enum class Result { Built, NotBuilt, Started, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack, Explained, Nothing };
+  // Proposed: a change priced and drawn over the design that stands, not built; Dropped: a proposal rejected, or stale (its
+  // design version no longer stands), nothing built (2026-10-30, the owner's budget-aware design)
+  enum class Result { Built, NotBuilt, Started, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack, Explained, Proposed, Dropped, Nothing };
   Result result = Result::Nothing;
   std::string said, read_as;                 // the person's words; the sentence read in their place, when one was
   std::vector<std::string> requested;        // point-wise
   std::vector<Assumed> assumed;
   std::vector<Check> verified;
   std::string now;                           // the thing as it stands, one line
+  // what it costs (2026-10-30): a few lines between Verified and Now - the estimate and what it leaves out, a proposal's
+  // increment and revised total, the budget compared; the per-floor lines and every basis only in the whole account
+  std::vector<std::string> cost, cost_full;
+  std::uint64_t design_version = 0;          // the design version standing after the sentence (0: none kept)
+  std::uint64_t proposal_id = 0;             // the proposal the sentence made, changed, approved or dropped (0: none)
+  std::string proposal_status;
   std::string attempted, changed, failed, restored;   // the record (the owner's failure policy)
   std::string detail;                        // the whole account in NEXA's older words, for "explain"
   std::vector<std::string> open_questions;
@@ -144,6 +163,7 @@ struct OutcomeContract {
       case Result::Built: return "built"; case Result::NotBuilt: return "not built"; case Result::Started: return "started"; case Result::Changed: return "changed";
       case Result::Rebuilt: return "rebuilt"; case Result::Refused: return "refused"; case Result::NotApplied: return "not applied"; case Result::Answered: return "answered"; case Result::Pending: return "pending";
       case Result::View: return "view"; case Result::TakenBack: return "taken back"; case Result::PutBack: return "put back"; case Result::Explained: return "explained";
+      case Result::Proposed: return "proposed"; case Result::Dropped: return "dropped";
       default: return "nothing";
     }
   }
@@ -159,6 +179,7 @@ struct OutcomeContract {
     s += "\nVerified:";
     if (verified.empty()) s += "\n- nothing to check: nothing was changed";
     for (const auto& v : verified) s += "\n- " + prefix(v.status) + v.what;
+    if (!cost.empty()) { s += "\nCost:"; for (const auto& c : cost) s += "\n- " + c; }
     s += "\nNow: " + (now.empty() ? std::string("nothing stands yet") : now) + " (say \"explain\" for every detail)";
     return s;
   }
@@ -173,6 +194,7 @@ struct OutcomeContract {
     s += "\nVerified, by kind:";
     for (const auto& v : verified) s += std::string("\n- ") + revision::name(v.kind) + ", " + revision::name(v.status) + ": " + v.what;
     if (verified.empty()) s += "\n- nothing to check: nothing was changed";
+    if (!cost.empty() || !cost_full.empty()) { s += "\nCost:"; for (const auto& c : cost) s += "\n- " + c; for (const auto& c : cost_full) s += "\n- " + c; }
     if (!open_questions.empty()) { s += "\nOpen questions:"; for (const auto& q : open_questions) s += "\n- " + q; }
     s += "\nRecord: attempted " + (attempted.empty() ? std::string("nothing") : attempted) + "; changed " + (changed.empty() ? std::string("nothing") : changed)
        + "; failed " + (failed.empty() ? std::string("nothing") : failed) + "; restored " + (restored.empty() ? std::string("nothing") : restored)
@@ -189,7 +211,8 @@ struct OutcomeContract {
                 {"hash_before", std::to_string(hash_before)}, {"hash_after", std::to_string(hash_after)}, {"pieces_before", pieces_before}, {"pieces_after", pieces_after},
                 {"changed_pieces", changed_pieces}, {"added_pieces", added_pieces}, {"removed_pieces", removed_pieces}, {"untouched_pieces", untouched_pieces},
                 {"preserved_pieces", preserved_pieces}, {"moved_with_parent_pieces", moved_with_parent_pieces}, {"overreached_pieces", overreached_pieces}, {"intent_verified", intent_verified},
-                {"preservation_checked", preservation_checked}, {"preserved_all", preserved_all}, {"reply", reply()}};
+                {"preservation_checked", preservation_checked}, {"preserved_all", preserved_all}, {"cost", cost}, {"design_version", design_version},
+                {"proposal_id", proposal_id}, {"proposal_status", proposal_status}, {"reply", reply()}};
   }
 
  private:
@@ -244,6 +267,22 @@ struct OutcomeInputs {
   bool from_kept_answers = false;
   bool drawing = false;                                                   // the pieces are still being drawn
   std::uint64_t hash_expected = 0;                                        // take back / put back: the content the thing must have now (0: unknown)
+  bool draft_open = false;                                                // take back / put back on a draft (2026-10-31): nothing built changes; with no built thing there is no content to compare
+  // G1 (2026-10-29): what the brief reader read that the request's own reader does not say, and what it could not read
+  // (nexa/application/brief_reply.hpp); a build or a start only
+  std::vector<std::string> brief_lines, brief_unread;
+  // the plot the person gave, its two plan sizes in metres (brief_reply.hpp ReplyPart::site_m); empty when none was read.
+  // A build holds its floors against it (2026-10-29, the review: a plot is not a footprint).
+  std::vector<double> brief_site_m;
+  // the budget-aware design (2026-10-30): the proposal the sentence made, changed, approved or dropped (null: none); what the
+  // design built costs (a build); what the estimate is for (the person's money, the use); the design version after it
+  const Proposal* proposal = nullptr;
+  std::optional<CostEstimate> estimate;
+  EstimateContext estimate_context;
+  std::uint64_t design_version = 0;
+  // `world` and `built` are a proposal's trial world - its plan built apart from what is on screen (2026-10-30, checkpoint
+  // C): the checks measured on them say "planned", never "stand"; what is on screen is judged by `before` and `after`
+  bool planned_only = false;
 };
 
 namespace outcome_detail {
@@ -310,9 +349,12 @@ inline std::string nowLine(const nexa::knowledge::PhysicalGraph* g, const nexa::
     if (role == "level" || role == "space" || role == "opening") byRole[role] += std::max(1, p.count);
     else others.push_back(p.count > 1 ? std::to_string(p.count) + " " + p.name : p.name);
   }
-  // the spaces the plan laid out that the answer never named (assumed, 2026-10-27): counted by their own layer, whose
-  // name is the vocabulary's noun for a space (no building word is typed here)
-  if (plan) { const std::string spaceLayer = voc::plainRoleNoun("space", false); int spaces = 0; for (const auto& e : plan->entities) if (e.components.is_object() && e.components.contains("detail") && e.components.at("detail").is_object() && e.components.at("detail").value("layer", std::string()) == spaceLayer) ++spaces; if (spaces > 0) byRole["space"] += spaces; }
+  // the rooms the plan laid out, counted by their own layer, whose name is the vocabulary's noun for a space (no building
+  // word is typed here); the ones the answer never named are NEXA's assumed rooms (2026-10-27).
+  // When the plan lays rooms out, the rooms that stand are its rooms - the ones the answer named and the ones NEXA assumed -
+  // and a room it could not lay out (a marker) is not one that stands. Until 2026-10-29 the laid-out regions were added
+  // to the understood rooms, which counted every named room twice: a brief's four named rooms, laid out, read "10 rooms".
+  if (plan) { const std::string spaceLayer = voc::plainRoleNoun("space", false); int spaces = 0; for (const auto& e : plan->entities) if (e.components.is_object() && e.components.contains("detail") && e.components.at("detail").is_object() && e.components.at("detail").value("layer", std::string()) == spaceLayer) ++spaces; if (spaces > 0) byRole["space"] = spaces; }
   std::string items;
   for (const char* role : {"level", "space", "opening"}) if (byRole.count(role)) items += (items.empty() ? "" : ", ") + std::to_string(byRole[role]) + " " + voc::plainRoleNoun(role, byRole[role] != 1);
   if (!others.empty()) items += (items.empty() ? "" : "; ") + joinNames(others, 6);
@@ -374,10 +416,17 @@ inline Check consistencyCheck(const nexa::knowledge::Assessment* a) {
   c.what = passed == checked ? "the parts, how they nest and connect, and their sizes are consistent (" + std::to_string(checked) + " checks)" : std::to_string(checked - passed) + " of " + std::to_string(checked) + " consistency checks did not pass outright";
   return c;
 }
-inline Check regulatoryCheck(const nexa::planning::CreationPlan* plan) {
+/** Why no size was held against a building rule (2026-10-30, checkpoint E: a document is the rule only where it is the law -
+ *  the place it is built decides, and NEXA does not assume one). */
+inline std::string noRuleWords(const nexa::knowledge::PhysicalGraph* g) {
+  if (!g || g->brief.place.empty())
+    return "no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules";
+  return "no building rule was checked: NEXA has no building rules of " + g->brief.place.name + " - the documents it has are another place's, or a model for rules only";
+}
+inline Check regulatoryCheck(const nexa::planning::CreationPlan* plan, const nexa::knowledge::PhysicalGraph* g = nullptr) {
   Check c; c.kind = CheckKind::Regulatory;
   const auto items = regulatoryItems(plan);
-  if (items.empty()) { c.status = CheckStatus::NotChecked; c.what = "no building rule was checked"; return c; }
+  if (items.empty()) { c.status = CheckStatus::NotChecked; c.what = noRuleWords(g); return c; }
   c.status = CheckStatus::Flagged;
   c.what = std::to_string(items.size()) + (items.size() == 1 ? " size" : " sizes") + " held against the documents NEXA read (" + joinNames(items, 1) + "); a check, not an approval";
   return c;
@@ -387,7 +436,298 @@ inline Check constructionCheck() {
   c.what = "not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built";
   return c;
 }
-inline bool isSizeMeasure(const std::string& m) { return m == "length" || m == "width" || m == "height" || m == "thickness" || m == "diameter"; }
+/** G1: what the brief reader read is said under Requested; here, that it is not used yet, and what it could not read. */
+inline void briefChecks(const OutcomeInputs& in, OutcomeContract& c) {
+  if (!in.brief_lines.empty()) {
+    Check k; k.kind = CheckKind::Intent; k.status = CheckStatus::NotChecked;
+    // the brief reader's reading is not used by the design, except the rooms and floors it holds (2026-10-30, checked
+    // below on what stands); the model reads the same sentence and may use a number of it on its own (the owner's brief
+    // in the app, 2026-10-29: the foundation came out the plot's 18.29 m by 9.14 m), so the line never says the design
+    // does not follow them
+    const bool someUsed = in.graph && !in.graph->brief.empty();
+    namespace voc = nexa::planning::vocabulary;
+    // nothing stands or is planned (a build refused, or the model still working): nothing below holds the design against
+    // the brief, so the line says only that (checkpoint I, the live run of 2026-10-31 01:32: a refused first brief read
+    // "the rooms and floors NEXA read from your words are built and checked below" over 0 pieces)
+    if (c.result != OutcomeContract::Result::Built && !in.planned_only) {
+      k.what = "nothing is built yet, so nothing NEXA read from your words is held against a design";
+      c.verified.push_back(k);
+      for (const auto& u : in.brief_unread) { Check n; n.kind = CheckKind::Intent; n.status = CheckStatus::NotChecked; n.what = "not understood: " + u; c.verified.push_back(n); }
+      return;
+    }
+    // what else of the brief this reply holds the design against (checkpoint D, 2026-10-30: the line said "not used yet"
+    // of the plot and the money while the same reply measured the house against the plot and the price against the money)
+    std::string held;
+    if (in.brief_site_m.size() == 2) held = "the plot is not designed from yet, but the " + (in.graph ? thingWord(*in.graph) : std::string("thing")) + " is held against it below";
+    if (in.estimate_context.budget > 0.0) held += (held.empty() ? std::string("the money is held against the price below") : ", and the money against the price");
+    std::string used = someUsed ? "the " + voc::plainRoleNoun("space", true) + " and " + voc::plainRoleNoun("level", true) + " NEXA read from your words are " + (in.planned_only ? "planned" : "built") + " and checked below" : std::string();
+    if (!held.empty()) used += (used.empty() ? "" : "; ") + held;
+    k.what = (used.empty() ? std::string("not used yet: ") : used + "; the rest of what it read is not used yet: ")
+           + "NEXA read these from your words, but does not yet design from them or check the design against them (a size the model chose by itself can still match one)";
+    c.verified.push_back(k);
+  }
+  for (const auto& u : in.brief_unread) { Check k; k.kind = CheckKind::Intent; k.status = CheckStatus::NotChecked; k.what = "not understood: " + u; c.verified.push_back(k); }
+}
+/** The plot the person gave, held against the house as built (2026-10-29, the review of the brief's account: the plot is
+ *  not the house's footprint, and the model had put the plot's size on the foundation). How much open space a city's
+ *  rules ask for around a house is not known to NEXA, so a house inside the plot is said as not checked, one covering the
+ *  whole plot is flagged, and one larger than the plot fails. Long side against long side: the house may stand either way.
+ *  Every part the answer names is also measured on its own built pieces in the world (2026-10-30, mistake 80: the floors
+ *  covered the owner's plot exactly and the line said only that, while the roof's eaves and the foundation's slab reached
+ *  past it): a part that reaches past the plot fails the line, named with its measured reach. NEXA's own lines to the
+ *  mains, the sewer and the supply hang on the thing itself, not on a part the answer names, so they are not counted:
+ *  they leave the plot by design. Without the world, only the floors are held against the plot. */
+inline void siteCheck(const OutcomeInputs& in, OutcomeContract& c) {
+  if (in.brief_site_m.size() != 2 || !in.graph) return;
+  double fx = 0.0, fy = 0.0;
+  int floorsBuilt = 0;
+  for (const auto& p : in.graph->parts) {
+    if (p.role != nexa::knowledge::PartRole::Level) continue;
+    floorsBuilt += std::max(1, p.count);
+    const auto b = in.built_sizes.find(p.id);
+    if (b == in.built_sizes.end()) continue;
+    if (b->second.has("length")) fx = std::max(fx, b->second.m.at("length"));
+    if (b->second.has("width")) fy = std::max(fy, b->second.m.at("width"));
+  }
+  if (fx <= 0.0 || fy <= 0.0) return;
+  const double siteLong = std::max(in.brief_site_m[0], in.brief_site_m[1]), siteShort = std::min(in.brief_site_m[0], in.brief_site_m[1]);
+  const double houseLong = std::max(fx, fy), houseShort = std::min(fx, fy);
+  const double cm = 0.01;
+  // the thing by the answer's own word for it, never a building word typed here (check-plain-words.py)
+  const std::string thing = thingWord(*in.graph);
+  const std::string plot = metres2(siteLong) + " by " + metres2(siteShort), built = metres2(houseLong) + " by " + metres2(houseShort);
+  // what of it reaches past the plot: each part the answer names, on its own built pieces in the world
+  std::vector<std::string> reachingPast;
+  if (in.world && in.built)
+    for (const auto& p : in.graph->parts) {
+      const std::optional<double> alongX = measuredExtent(*in.world, *in.built, p.id, "length"), alongY = measuredExtent(*in.world, *in.built, p.id, "width");
+      if (!alongX || !alongY) continue;
+      const double partLong = std::max(*alongX, *alongY), partShort = std::min(*alongX, *alongY);
+      if (partLong > siteLong + cm || partShort > siteShort + cm) reachingPast.push_back("the " + p.name + " (" + metres2(partLong) + " by " + metres2(partShort) + ")");
+    }
+  const bool coversPlot = houseLong >= siteLong - cm && houseShort >= siteShort - cm;
+  // a proposal's plan, measured on its trial world, is said as what it would be (2026-10-30, checkpoint C)
+  const bool would = in.planned_only;
+  Check k; k.kind = CheckKind::Regulatory;
+  if (houseLong > siteLong + cm || houseShort > siteShort + cm) {
+    k.status = CheckStatus::Failed; k.what = "the " + thing + " (" + built + ") " + (would ? "would be" : "is") + " larger than the plot you gave (" + plot + ")";
+  } else if (!reachingPast.empty()) {
+    // the floors by the vocabulary's word for them, never a building word typed here (check-plain-words.py)
+    const bool manyFloors = floorsBuilt != 1;
+    k.status = CheckStatus::Failed;
+    k.what = "parts of the " + thing + (would ? " would reach" : " reach") + " past the plot you gave (" + plot + "): " + joinNames(reachingPast, 4)
+           + (coversPlot ? "; its " + nexa::planning::vocabulary::plainRoleNoun("level", manyFloors) + (would ? " would cover" : manyFloors ? " cover" : " covers") + " the whole plot, with no open space around "
+                           + (manyFloors ? "them" : "it")
+                         : std::string());
+  } else if (coversPlot) {
+    k.status = CheckStatus::Flagged;
+    k.what = "the " + thing + (would ? " would cover" : " covers") + " the whole plot you gave (" + plot + "), with no open space around it; how much your city's rules ask for is not known to NEXA, so this is not checked";
+  } else {
+    k.status = CheckStatus::NotChecked;
+    k.what = "the " + thing + " (" + built + ")" + (would ? " would stand" : " stands") + " inside the plot you gave (" + plot + "); the open space your city's rules ask for around it is not known to NEXA, so it is not checked";
+  }
+  c.verified.push_back(k);
+}
+/** What NEXA read the brief's words to mean (2026-10-30, the owner's second brief): each word once, with what it brought
+ *  and who gave the meaning - a document by its publisher, with its own sentence, or NEXA's model, marked so - and a
+ *  second meaning a source gives. Visible: the person reads them and can say otherwise. */
+inline std::vector<Assumed> briefMeanings(const nexa::knowledge::PhysicalGraph& g) {
+  namespace voc = nexa::planning::vocabulary;
+  std::vector<Assumed> out;
+  auto who = [](const std::string& source) { return source.substr(0, source.find(", \"")); };
+  auto byWhom = [&](const std::string& by, const std::string& source, const std::string& word) {
+    return by == "document" ? ", as " + who(source) + " defines \"" + word + "\"" : by == "model" ? ", as NEXA's model read \"" + word + "\" (not checked by a person)"
+         : by == "person" && !source.empty() ? ", as " + who(source) + " ruled \"" + word + "\" means" : std::string();
+  };
+  std::vector<std::string> words;
+  for (const auto& s : g.brief.spaces) if (!s.word.empty() && std::find(words.begin(), words.end(), s.word) == words.end()) words.push_back(s.word);
+  for (const auto& word : words) {
+    std::string brought, said, by, source, quote;
+    for (const auto& s : g.brief.spaces) {
+      if (s.word != word) continue;
+      // its other name and, when no number was said, why the count is what it is (checkpoint D), in one bracket
+      std::string notes = s.names.size() > 1 ? s.names[1] : std::string();
+      if (!s.count_basis.empty()) notes += (notes.empty() ? "" : "; ") + s.count_basis;
+      brought += (brought.empty() ? "" : ", ") + std::to_string(s.count) + " " + s.kind + (s.count != 1 && s.kind.back() != 's' ? "s" : "")
+               + (notes.empty() ? std::string() : " (" + notes + ")");
+      if (said.empty()) { said = s.said; by = s.meaning_by; source = s.source; quote = s.quote; }
+    }
+    Assumed a; a.level = nexa::application::AssumptionLevel::Visible;
+    a.what = "\"" + said + "\" read as " + brought + byWhom(by, source, word);
+    a.why = quote.empty() ? "what the word means, as given" : "\"" + quote + "\"";
+    out.push_back(a);
+  }
+  // how the kinds of space stand to each other (checkpoint D, 2026-10-30): the person's words, the relation they were read
+  // as, and whose meaning of the words that is
+  for (const auto& r : g.brief.relations) {
+    Assumed a; a.level = nexa::application::AssumptionLevel::Visible;
+    a.what = "\"" + r.said + "\" read as " + r.says;
+    a.why = r.basis.empty() ? std::string("what the words mean, as given") : r.basis + (r.source.empty() ? std::string() : " (" + r.source + ")");
+    out.push_back(a);
+  }
+  if (g.brief.level_count > 0 && !nexa::application::anchorFor(g).level_basis.empty()) {
+    Assumed a; a.level = nexa::application::AssumptionLevel::Visible;
+    a.what = "\"" + g.brief.level_word + "\" read as " + std::to_string(g.brief.level_count) + " " + voc::plainRoleNoun("level", g.brief.level_count != 1) + byWhom(g.brief.level_by, g.brief.level_source, g.brief.level_word);
+    a.why = (g.brief.level_quote.empty() ? std::string("what the word means, as given") : "\"" + g.brief.level_quote + "\"")
+          + (g.brief.level_other.empty() ? std::string() : "; it can also mean " + g.brief.level_other + " (" + who(g.brief.level_other_source) + "), which NEXA does not build yet");
+    out.push_back(a);
+  }
+  return out;
+}
+/** The rooms the person's brief asked for, counted on what stands (2026-10-30, the owner's second brief): for each kind,
+ *  the rooms laid out whose names hold one of its names, each standing in the built world; and the floors a word of the
+ *  brief meant, with the other meaning its source gives said beside them. */
+inline void briefRoomsCheck(const OutcomeInputs& in, OutcomeContract& c) {
+  if (!in.graph || !in.plan || in.graph->brief.empty()) return;
+  namespace voc = nexa::planning::vocabulary;
+  const std::string roomLayer = voc::plainRoleNoun("space", false);
+  auto stands = [&](const std::string& key) { if (!in.world || !in.built) return false; const auto it = in.built->ids.find(key); return it != in.built->ids.end() && in.world->hasEntity(it->second); };
+  for (const auto& ask : in.graph->brief.spaces) {
+    std::vector<std::string> standing;
+    for (const auto& e : in.plan->entities) {
+      if (!e.components.is_object() || !e.components.contains("detail") || !e.components.at("detail").is_object() || e.components.at("detail").value("layer", std::string()) != roomLayer) continue;
+      if (voc::holdsAny(e.name, ask.names) && stands(e.key)) standing.push_back(e.name);
+    }
+    Check k; k.kind = CheckKind::Intent;
+    const int got = static_cast<int>(standing.size());
+    // fewer than asked fails; more is flagged: a room the answer named as one of its own ("Dining Hall") is kept, and said
+    k.status = got == ask.count ? CheckStatus::Passed : got < ask.count ? CheckStatus::Failed : CheckStatus::Flagged;
+    k.what = std::to_string(ask.count) + " " + ask.kind + (ask.count != 1 && ask.kind.back() != 's' ? "s" : "") + " asked (\"" + ask.said + "\"), " + std::to_string(got) + (in.planned_only ? " planned" : " stand")
+           + (standing.empty() ? std::string() : ": " + joinNames(standing, 4))
+           + (got > ask.count ? "; the others have names of their own in the answer, so NEXA kept them" : std::string());
+    c.verified.push_back(k);
+  }
+  if (in.graph->brief.level_count > 0) {
+    int got = 0; for (const auto& p : in.graph->parts) if (p.role == nexa::knowledge::PartRole::Level && stands(p.id)) ++got;
+    const nexa::application::RequestAnchor a = nexa::application::anchorFor(*in.graph);
+    if (!a.level_basis.empty() && a.level_count) {
+      Check k; k.kind = CheckKind::Intent;
+      k.status = got == *a.level_count ? CheckStatus::Passed : CheckStatus::Failed;
+      k.what = std::to_string(*a.level_count) + " " + voc::plainRoleNoun("level", *a.level_count != 1) + " from " + a.level_basis + ", " + std::to_string(got) + (in.planned_only ? " planned" : " stand");
+      const auto& b = in.graph->brief;
+      if (!b.level_other.empty())
+        k.what += "; \"" + b.level_word + "\" can also mean " + b.level_other + " (" + b.level_other_source.substr(0, b.level_other_source.find(", \"")) + "), which NEXA does not build yet";
+      c.verified.push_back(k);
+    }
+  }
+  // How the rooms stand to each other, as the brief asked (checkpoint D, 2026-10-30), measured on the pieces. A room of its
+  // own is placed inside no other. A shared wall: two rooms at most the layout's own partition apart along one side, with
+  // more than a partition's length of that side in common (planning/band_layout.hpp). Inside: placed in it. Above: its
+  // floor at or over the other's top. Near ("beside"): a shared wall is near; otherwise the distance is said and the ask is
+  // not called met, because NEXA has no measure of near and does not yet place rooms by it.
+  if (in.graph->brief.relations.empty() || !in.world || !in.built) return;
+  const double wall = nexa::planning::LayoutOptions{}.partition_thickness_m, cm = 0.02;
+  const std::string onPieces = in.planned_only ? " (measured on the planned pieces, built apart from what is on screen)" : " (measured on the built pieces)";
+  auto namesOf = [&](const std::string& kind) { for (const auto& s : in.graph->brief.spaces) if (s.kind == kind) return s.names; return std::vector<std::string>{kind}; };
+  auto roomsOf = [&](const std::string& kind) {
+    std::vector<const nexa::planning::PlannedEntity*> out;
+    const std::vector<std::string> names = namesOf(kind);
+    for (const auto& e : in.plan->entities) {
+      if (!e.components.is_object() || !e.components.contains("detail") || !e.components.at("detail").is_object() || e.components.at("detail").value("layer", std::string()) != roomLayer) continue;
+      if (voc::holdsAny(e.name, names) && stands(e.key)) out.push_back(&e);
+    }
+    return out;
+  };
+  auto bounds = [&](const nexa::planning::PlannedEntity* e) { return nexa::world::ownBounds(*in.world, in.built->ids.at(e->key)); };
+  auto hostOf = [](const nexa::planning::PlannedEntity* e) {
+    return e->components.contains("state") && e->components.at("state").is_object() ? e->components.at("state").value("inside", std::string()) : std::string();
+  };
+  auto metres = [](double m) { char s[32]; std::snprintf(s, sizeof s, "%.2f m", m); return std::string(s); };
+  for (const auto& r : in.graph->brief.relations) {
+    Check k; k.kind = CheckKind::Geometric;
+    const std::string asked = r.says + " (\"" + r.said + "\")";
+    const auto to = roomsOf(r.to);
+    if (r.denied) {
+      std::vector<std::string> held, own;
+      for (const auto* e : to) (hostOf(e).empty() ? own : held).push_back(e->name);
+      k.status = to.empty() || !held.empty() ? CheckStatus::Failed : CheckStatus::Passed;
+      k.what = to.empty() ? asked + ": no " + r.to + (in.planned_only ? " is planned" : " stands")
+             : held.empty() ? asked + ": the " + joinNames(own, 4) + (in.planned_only ? " would be" : " is") + " placed inside no other " + roomLayer + onPieces
+             : asked + ": the " + joinNames(held, 4) + (in.planned_only ? " would stand" : " stands") + " inside another " + roomLayer + onPieces;
+      c.verified.push_back(k);
+      continue;
+    }
+    const auto from = roomsOf(r.from);
+    if (from.empty() || to.empty()) {
+      k.status = CheckStatus::Failed;
+      k.what = asked + ": no " + (from.empty() ? r.from : r.to) + (in.planned_only ? " is planned" : " stands");
+      c.verified.push_back(k);
+      continue;
+    }
+    // the nearest pair of the two kinds, and whether they share a wall
+    double nearest = -1.0; bool shared = false, inside = false, above = false, below = false; std::string a, b;
+    for (const auto* x : from) for (const auto* y : to) {
+      const nexa::foundation::Aabb p = bounds(x), q = bounds(y);
+      if (p.empty() || q.empty()) continue;
+      const double sepX = std::max(p.min.x - q.max.x, q.min.x - p.max.x), sepY = std::max(p.min.y - q.max.y, q.min.y - p.max.y);
+      const double overlapX = std::min(p.max.x, q.max.x) - std::max(p.min.x, q.min.x), overlapY = std::min(p.max.y, q.max.y) - std::max(p.min.y, q.min.y);
+      const bool share = (sepX <= wall + cm && sepX >= -cm && overlapY > wall) || (sepY <= wall + cm && sepY >= -cm && overlapX > wall);
+      const double gap = std::hypot(std::max(0.0, sepX), std::max(0.0, sepY));
+      if (hostOf(y) == x->key) inside = true;
+      if (p.min.z >= q.max.z - cm) above = true;
+      if (p.max.z <= q.min.z + cm) below = true;
+      if (nearest < 0.0 || gap < nearest || (share && !shared)) { nearest = gap; a = x->name; b = y->name; }
+      shared = shared || share;
+    }
+    const nexa::knowledge::RelationSpec* spec = nexa::knowledge::specNamed(r.predicate);
+    const bool met = spec == nullptr ? false
+                   : spec->type == nexa::knowledge::RelationType::Contains ? inside
+                   : spec->type == nexa::knowledge::RelationType::Above ? above
+                   : spec->type == nexa::knowledge::RelationType::Below ? below
+                   : shared;
+    const std::string measured = shared ? "the " + a + " and the " + b + " share a side, a partition apart" : "the " + a + " and the " + b + " are " + metres(nearest) + " apart";
+    if (met) { k.status = CheckStatus::Passed; k.what = asked + ": " + measured + onPieces; }
+    else if (spec && spec->type == nexa::knowledge::RelationType::AdjacentTo && !r.shares_wall) {
+      k.status = CheckStatus::NotChecked;
+      k.what = asked + ": " + measured + onPieces + "; NEXA has no measure of how near is near, and does not yet place " + voc::plainRoleNoun("space", true) + " by it, so this is not checked";
+    } else { k.status = CheckStatus::Failed; k.what = asked + ": " + measured + onPieces + ", so it is not met"; }
+    c.verified.push_back(k);
+  }
+}
+/** Each room asked to be inside another, measured on the built world (2026-10-30, the owner's run of 08:30: "add bathroom
+ *  in the bedroom" was said as done while the new room stood off the corridor like any other). Its floor lies within its
+ *  host's, and its way in stands on its own edge within the host: it is inside the host and entered from it. Read from
+ *  the plan's record of where it was placed (state "inside"). */
+inline void insideChecks(const OutcomeInputs& in, OutcomeContract& c, const std::string& onlyPart = {}) {
+  if (!in.plan || !in.world || !in.built) return;
+  const double cm = 0.02;
+  for (const auto& e : in.plan->entities) {
+    if (!onlyPart.empty() && e.key.rfind(onlyPart + "#", 0) != 0) continue;   // a change: the part it named, its copies
+    if (!e.components.is_object() || !e.components.contains("state") || !e.components.at("state").is_object()) continue;
+    const std::string host = e.components.at("state").value("inside", std::string());
+    if (host.empty()) continue;
+    std::string hostName = host; for (const auto& h : in.plan->entities) if (h.key == host) hostName = h.name;
+    Check k; k.kind = CheckKind::Geometric;
+    // its way in: the opening the plan hangs on the run the room is reached through
+    const std::string through = e.components.at("state").value("reached_through", std::string());
+    std::string wayIn; for (const auto& o : in.plan->entities) if (!through.empty() && o.parent_key == through && o.key.rfind(e.key + "/", 0) == 0) wayIn = o.key;
+    const auto mine = in.built->ids.find(e.key), theirs = in.built->ids.find(host), door = in.built->ids.find(wayIn);
+    // a proposal's trial world: what it would be, measured on the planned pieces (2026-10-30, checkpoint C)
+    const std::string onPieces = in.planned_only ? " (measured on the planned pieces, built apart from what is on screen)" : " (measured on the built pieces)";
+    if (mine == in.built->ids.end() || theirs == in.built->ids.end() || !in.world->hasEntity(mine->second) || !in.world->hasEntity(theirs->second)) {
+      k.status = CheckStatus::Failed; k.what = "the " + e.name + " was to be inside the " + hostName + ", but one of them " + (in.planned_only ? "is not in the plan" : "does not stand"); c.verified.push_back(k); continue;
+    }
+    const nexa::foundation::Aabb a = nexa::world::ownBounds(*in.world, mine->second), b = nexa::world::ownBounds(*in.world, theirs->second);
+    const bool inside = !a.empty() && !b.empty() && a.min.x >= b.min.x - cm && a.max.x <= b.max.x + cm && a.min.y >= b.min.y - cm && a.max.y <= b.max.y + cm;
+    // its way in: standing on one of its own edges, within the host's floor (a panel is thinner than a partition)
+    bool fromHost = false;
+    if (door != in.built->ids.end() && in.world->hasEntity(door->second)) {
+      const nexa::foundation::Aabb d = nexa::world::ownBounds(*in.world, door->second);
+      if (!d.empty()) {
+        // within a partition's half-thickness of the edge ("near" is a macro in the Windows headers: not a name here)
+        const double cx = (d.min.x + d.max.x) / 2.0, cy = (d.min.y + d.max.y) / 2.0, onLine = 0.1;
+        const bool inHost = cx >= b.min.x - cm && cx <= b.max.x + cm && cy >= b.min.y - cm && cy <= b.max.y + cm;
+        const bool onEdge = ((std::fabs(cy - a.min.y) < onLine || std::fabs(cy - a.max.y) < onLine) && cx >= a.min.x - cm && cx <= a.max.x + cm)
+                         || ((std::fabs(cx - a.min.x) < onLine || std::fabs(cx - a.max.x) < onLine) && cy >= a.min.y - cm && cy <= a.max.y + cm);
+        fromHost = inHost && onEdge;
+      }
+    }
+    k.status = inside && fromHost ? CheckStatus::Passed : CheckStatus::Failed;
+    k.what = inside && fromHost ? "the " + e.name + (in.planned_only ? " would be" : " is") + " inside the " + hostName + ", and its way in " + (in.planned_only ? "would be" : "is") + " from the " + hostName + onPieces
+           : "the " + e.name + " was to be inside the " + hostName + (inside ? ", but its way in is not from it" : in.planned_only ? ", but it would stand outside it" : ", but it stands outside it") + onPieces;
+    c.verified.push_back(k);
+  }
+}
 }  // namespace outcome_detail
 
 /** The contract for one sentence, from what its path produced. */
@@ -399,28 +739,77 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
   c.result = in.result; c.said = in.said; c.detail = in.old_reply; c.seconds = in.seconds; c.stamp = nexa::foundation::runStamp();
   c.hash_before = in.before.hash; c.hash_after = in.after.hash; c.pieces_before = in.before.pieces; c.pieces_after = in.after.pieces;
   c.open_questions = in.open_questions;
+  c.design_version = in.design_version;
+  if (in.proposal) { c.proposal_id = in.proposal->id; c.proposal_status = name(in.proposal->status); }
+  const bool approval = in.proposal && in.proposal->status == Proposal::Status::Approved && c.result == R::Changed;
+  // a whole design proposed (2026-10-30, checkpoint C): said and checked as a built one is, on its trial world, and not
+  // built; the first sentence of it is the request itself, later words change it. Approved, it is built and said as built.
+  const bool design = c.result == R::Proposed && in.proposal && in.proposal->new_design;
+  const bool firstDesign = design && in.proposal->said.size() == 1;
+  const bool designApproved = in.proposal && in.proposal->new_design && in.proposal->status == Proposal::Status::Approved && c.result == R::Built;
   const nexa::knowledge::PhysicalGraph* g = in.graph;
   if (!in.read_note.empty()) { c.read_as = in.read_note; c.requested.push_back(in.read_note); }
 
   // ---- Requested: the sentence as read, and what NEXA understood it to mean
-  if (c.result == R::Built || c.result == R::NotBuilt || c.result == R::Started) {
+  if (designApproved) c.requested.push_back("approve: the proposal \"" + in.proposal->sentence() + "\", priced on " + versionWords(in.proposal->base_version));
+  if (c.result == R::Built || c.result == R::NotBuilt || c.result == R::Started || firstDesign) {
     if (g && !g->source_prompt.empty()) {
       const nexa::application::RequestAnchor a = nexa::application::anchorFor(*g);
       c.requested.push_back(a.requested_subject.empty() ? g->source_prompt : a.requested_subject);
       for (const auto& p : a.requested_phrases) if (p.kind == nexa::application::RequestedPhrase::Kind::Component) c.requested.push_back("with " + (p.count_explicit ? std::to_string(p.count) + " " : std::string()) + p.text);
-      if (a.level_count) c.requested.push_back(std::to_string(*a.level_count) + " " + nexa::planning::vocabulary::plainRoleNoun("level", *a.level_count != 1));
+      if (a.level_count) c.requested.push_back(std::to_string(*a.level_count) + " " + nexa::planning::vocabulary::plainRoleNoun("level", *a.level_count != 1)
+                                               + (a.level_basis.empty() ? std::string() : " (" + a.level_basis + ")"));
       if (a.operates) c.requested.push_back("and to see it work");
     } else { c.requested.push_back(in.said); if (!in.old_reply.empty() && c.result != R::Started) c.requested.push_back(withoutEnd(in.old_reply)); }   // a thing with no understanding (a template): what was read of it
+    for (const auto& l : in.brief_lines) c.requested.push_back(l);   // G1: the land, the money, the people, the way it faces, as read
     if (c.result == R::Started) c.requested.push_back("nothing is built yet: " + withoutEnd(in.old_reply));
-  } else if (c.result == R::Changed || c.result == R::Rebuilt || c.result == R::Refused || c.result == R::NotApplied) {
+    if (firstDesign) c.requested.push_back("proposed, not built: " + withoutEnd(in.proposal->words));
+    if (designApproved) c.requested.push_back("approved and built: now " + versionWords(in.design_version));
+  } else if (c.result == R::Proposed) {
+    // a proposal (2026-10-30): the words, the proposal they changed when there was one, and what it would do - not done
     c.requested.push_back(in.said);
+    // where it is built, said to the proposal (checkpoint E): what the words were read as, and what that changes
+    if (in.proposal && !in.proposal->operations.empty() && in.proposal->operations.back().measure == "place" && g && !g->brief.place.empty())
+      c.requested.push_back("where it is built: " + g->brief.place.name + (g->brief.place.in.empty() ? std::string() : ", " + g->brief.place.in)
+                            + " - the proposal is planned and priced again for that place");
+    if (in.proposal && in.proposal->said.size() > 1) {
+      std::string earlier; for (std::size_t k = 0; k + 1 < in.proposal->said.size(); ++k) earlier += (earlier.empty() ? "" : "; ") + in.proposal->said[k];
+      c.requested.push_back("changes the open proposal \"" + earlier + "\"");
+    }
+    // what the words did, as their reading says it (2026-11-04, the replay of the owner's words: "add 1floor more" on a draft
+    // was answered only "This would build the house (300 pieces)", so the floor it added - and "You said 2 floors in total;
+    // there are now 3" - were never on the screen); what NEXA chose stays under Assumed, said once
+    if (in.amendment && in.amendment->applied) {
+      const bool choseOpen = in.chose && in.chose->open();
+      for (const auto& l : in.amendment->explanation) { if (choseOpen && l.find("NEXA chose") != std::string::npos) continue; c.requested.push_back(l); }
+    }
+    if (in.proposal) c.requested.push_back("proposed, not built: " + withoutEnd(in.proposal->words));
+  } else if (c.result == R::Dropped) {
+    c.requested.push_back(in.said + (in.proposal ? " (the proposal \"" + in.proposal->sentence() + "\")" : std::string()));
+    if (!in.old_reply.empty()) c.requested.push_back(withoutEnd(in.old_reply));
+  } else if (c.result == R::Changed || c.result == R::Rebuilt || c.result == R::Refused || c.result == R::NotApplied) {
+    // an approved proposal is built by the words that approve it, for the sentence that made it (2026-10-30)
+    c.requested.push_back(approval ? in.said + ": the proposal \"" + in.proposal->sentence() + "\", priced on version " + std::to_string(in.proposal->base_version) : in.said);
     // the sentence that says what NEXA chose is the Assumed line (below), not a request: said once (the owner's run of 2026-10-28 18:36 had it under both)
     const bool choseOpen = in.chose && in.chose->open();
-    if (in.amendment) for (const auto& l : in.amendment->explanation) { if (choseOpen && l.find("NEXA chose") != std::string::npos) continue; c.requested.push_back(l); }
-    else if ((c.result == R::Changed || c.result == R::Rebuilt) && !in.old_reply.empty()) c.requested.push_back(withoutEnd(in.old_reply));   // a change read by the world-level conversation: its own words
+    // what the sentence did, as its reading says it - only when it was done: a refused change's reading is written as done
+    // ("Added 50 windows in the Exterior Wall. There are now 54 windows.", then "not done", 2026-10-30, the owner's budget
+    // journey). An approved proposal says what every sentence of it did, not only the last one's.
+    const bool done = c.result == R::Changed || c.result == R::Rebuilt;
+    const std::vector<std::string>* read = approval && !in.proposal->explanation.empty() ? &in.proposal->explanation : in.amendment ? &in.amendment->explanation : nullptr;
+    if (read) { if (done) for (const auto& l : *read) { if (choseOpen && l.find("NEXA chose") != std::string::npos) continue; c.requested.push_back(l); } }
+    else if (done && !in.old_reply.empty()) c.requested.push_back(withoutEnd(in.old_reply));   // a change read by the world-level conversation: its own words
     if (c.result == R::Refused || c.result == R::NotApplied) c.requested.push_back("not done: " + in.old_reply);
+    if (approval) c.requested.push_back("approved and built: version " + std::to_string(in.proposal->base_version) + " became version " + std::to_string(in.design_version));
   } else if (c.result == R::Answered) {
-    c.requested.push_back(in.said + " (a question)");
+    // where it is built, said as the answer to NEXA's question (checkpoint E): read as that, and priced again - not a question
+    // nothing standing or proposed (checkpoint I, 2026-10-31): the place is kept for the next design, and nothing is priced
+    const bool placeAnswered = g && !g->brief.place.empty() && g->brief.place.said == in.said && (in.estimate || in.design_version == 0);
+    c.requested.push_back(placeAnswered ? "where it is built: " + g->brief.place.name + (g->brief.place.in.empty() ? std::string() : ", " + g->brief.place.in)
+                                              + " (\"" + in.said + "\") - " + (in.estimate ? std::string("the price and the building rules are now for that place")
+                                                                                          : std::string("nothing stands or is proposed yet; the next design NEXA proposes is planned and priced for that place"))
+                                        : in.said + (in.old_reply.rfind("The draft already shows", 0) == 0 || in.old_reply.rfind("The ", 0) == 0 && in.old_reply.find(" shows NEXA's suggested finishes") != std::string::npos
+                                                     ? " (answered: what it is drawn with; nothing changed)" : " (a question)"));
   } else if (c.result == R::Pending) {
     c.requested.push_back(in.said + " (being read by the local model; its reading comes here, offered, never applied by itself)");
   } else if (c.result == R::View) {
@@ -454,37 +843,74 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
 
   // ---- Assumed, with levels
   std::size_t assumptionsStanding = 0;
-  if ((c.result == R::Built || c.result == R::NotBuilt) && g && in.plan) {
+  // what stands assumed, counted the same way whatever the sentence did: how the person's words were read, and what the design
+  // assumed (checkpoint J, 2026-10-31: a house built from a brief read "21 assumptions", and after a place that changed
+  // nothing, "14 assumptions" - the readings were counted only on a build)
+  auto assumedNow = [](const nexa::knowledge::PhysicalGraph& graph, const nexa::planning::CreationPlan& plan, const nexa::application::BuiltSizes& sizes) {
+    return briefMeanings(graph).size() + nexa::application::assumptionsOf(graph, plan.assumed, sizes).size();
+  };
+  // a whole design proposed is assumed as a built one is: the caller gives its graph, its plan and its plan's sizes
+  if ((c.result == R::Built || c.result == R::NotBuilt || design) && g && in.plan) {
+    // what the person's own words were read as comes first: the short reply shows eight of a level, and these are theirs
+    for (const auto& a : briefMeanings(*g)) c.assumed.push_back(a);
     for (const auto& p : nexa::application::assumptionsOf(*g, in.plan->assumed, in.built_sizes)) c.assumed.push_back(ofPoint(p));
     assumptionsStanding = c.assumed.size();
   } else if (c.result == R::Changed || c.result == R::Rebuilt) {
     if (in.chose && in.chose->open()) {
       Assumed a; a.level = AssumptionLevel::Visible;
-      std::string said; if (in.amendment) for (const auto& l : in.amendment->explanation) if (l.find("NEXA chose") != std::string::npos) said = withoutEnd(l);
+      // the sentence whole, its full stop kept: the frozen asking script holds it so (mistake 86, rule 58)
+      std::string said; if (in.amendment) for (const auto& l : in.amendment->explanation) if (l.find("NEXA chose") != std::string::npos) said = l;
       a.what = said.empty() ? "chose the " + in.chose->what() + " for \"" + in.chose->sentence + "\"" : said;
       a.why = "nobody said it"; a.change = in.chose->example;
       c.assumed.push_back(a);
     }
     for (const auto& name : in.added_parts) { Assumed a; a.level = AssumptionLevel::Visible; a.what = "added " + name; a.why = "the thing needs it and nobody named it"; a.change = "remove the " + name; c.assumed.push_back(a); }
     for (const auto& a : newLayers(in.plan_before, in.plan)) c.assumed.push_back(a);
-    if (g && in.plan) assumptionsStanding = nexa::application::assumptionsOf(*g, in.plan->assumed, in.built_sizes).size();
+    if (g && in.plan) assumptionsStanding = assumedNow(*g, *in.plan, in.built_sizes);
+  } else if (c.result == R::Proposed && in.proposal) {
+    // what NEXA chose in the proposal and what it would add that nobody named (2026-10-30), as for a change
+    if (in.chose && in.chose->open()) {
+      Assumed a; a.level = AssumptionLevel::Visible;
+      std::string said; if (in.amendment) for (const auto& l : in.amendment->explanation) if (l.find("NEXA chose") != std::string::npos) said = l;
+      a.what = said.empty() ? "chose the " + in.chose->what() + " for \"" + in.chose->sentence + "\"" : said;
+      a.why = "nobody said it"; a.change = in.chose->example;
+      c.assumed.push_back(a);
+    }
+    for (const auto& a : newLayers(in.plan, &in.proposal->plan)) c.assumed.push_back(a);
+    assumptionsStanding = assumedNow(in.proposal->proposed.validated.graph, in.proposal->plan, nexa::application::builtSizesOf(in.proposal->plan));
   } else if (c.result == R::Refused) {
     if (in.change && in.change->fits.found() && in.change->fits.fits > 0) {
       Assumed a; a.level = AssumptionLevel::AskFirst; a.what = "only " + std::to_string(in.change->fits.fits) + " more " + (in.change->fits.fits == 1 ? in.change->fits.noun_one : in.change->fits.noun) + " fit there, so nothing was added";
       a.why = "more were asked for than build"; a.change = in.change->fits.sentence; c.assumed.push_back(a);
     }
     if (in.asked && in.asked->open()) { Assumed a; a.level = AssumptionLevel::AskFirst; a.what = "which " + in.asked->what() + " for \"" + in.asked->sentence + "\""; a.why = "it must be known to build"; a.change = in.asked->example; c.assumed.push_back(a); }
-    if (g && in.plan) assumptionsStanding = nexa::application::assumptionsOf(*g, in.plan->assumed, in.built_sizes).size();
-  } else if (g && in.plan) assumptionsStanding = nexa::application::assumptionsOf(*g, in.plan->assumed, in.built_sizes).size();
+    if (g && in.plan) assumptionsStanding = assumedNow(*g, *in.plan, in.built_sizes);
+  } else if (g && in.plan) assumptionsStanding = assumedNow(*g, *in.plan, in.built_sizes);
 
   // ---- Verified: on the world, by kind
   if (c.result == R::Built || c.result == R::NotBuilt) {
     Check intent; intent.kind = CheckKind::Intent;
-    if (in.gate && in.gate->passed) { intent.status = CheckStatus::Passed; intent.what = "every part you named is in it, and what it needs to stand is there (" + in.gate->scope + ")"; c.intent_verified = true; }
+    // what the gate checks is which parts there are and what rests on what - never their strength (the review of
+    // 2026-10-29: "what it needs to stand is there" said more than that)
+    if (in.gate && in.gate->passed) { intent.status = CheckStatus::Passed; intent.what = "every part you named is in it, and the parts it needs are there (" + in.gate->scope + "); this checks what parts there are and what rests on what, not their strength"; c.intent_verified = true; }
     else if (in.gate) { intent.status = CheckStatus::Failed; intent.what = "not built: " + joinNames(in.gate->missing, 2); }
     else { intent.status = CheckStatus::NotChecked; intent.what = "no gate was run"; }
-    if (c.result == R::NotBuilt && !in.old_reply.empty()) intent.what = withoutEnd(in.old_reply) + (in.gate && !in.gate->passed ? "; " + joinNames(in.gate->missing, 2) : std::string());
+    // "...has 19 questions for you:" joined to its first two with "; " read ":;" (the live run of 2026-10-31 01:32)
+    // ("Not built yet. NEXA has 19 questions for you: What you see is a rough sketch of it." - the questions go after the colon)
+    if (c.result == R::NotBuilt && !in.old_reply.empty()) {
+      const std::string said = withoutEnd(in.old_reply);
+      const std::string missing = in.gate && !in.gate->passed ? joinNames(in.gate->missing, 2) : std::string();
+      const auto colon = said.rfind(':');
+      if (missing.empty()) intent.what = colon != std::string::npos && colon + 1 == said.size() ? said.substr(0, colon) : said;
+      else if (colon == std::string::npos) intent.what = said + "; " + missing;
+      else {
+        std::string rest = said.substr(colon + 1); while (!rest.empty() && rest.front() == ' ') rest.erase(0, 1);
+        intent.what = said.substr(0, colon) + ": " + missing + (rest.empty() ? std::string() : ". " + rest);
+      }
+    }
     c.verified.push_back(intent);
+    briefChecks(in, c);
+    if (c.result == R::Built) { siteCheck(in, c); briefRoomsCheck(in, c); insideChecks(in, c); }
     if (c.result == R::Built) {
       Check geo; geo.kind = CheckKind::Geometric;
       const std::size_t planned = in.plan ? in.plan->entities.size() : 0, standing = in.built ? in.built->ids.size() : 0;
@@ -497,12 +923,13 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
       c.verified.push_back(geo);
       c.verified.push_back(solverCheck(in.plan));
       c.verified.push_back(consistencyCheck(in.assessment));
-      c.verified.push_back(regulatoryCheck(in.plan));
+      c.verified.push_back(regulatoryCheck(in.plan, g));
       c.verified.push_back(constructionCheck());
       c.attempted = "the first build"; c.changed = std::to_string(standing) + " pieces built";
     } else { c.attempted = "the first build"; c.failed = in.gate ? joinNames(in.gate->missing, 3) : std::string("the build"); c.restored = "what stood before is kept"; }
   } else if (c.result == R::Started) {
     Check k; k.kind = CheckKind::Intent; k.status = CheckStatus::NotChecked; k.what = "nothing is built yet; the local model is working out what it is made of"; c.verified.push_back(k);
+    briefChecks(in, c);
     c.attempted = "an understanding of \"" + in.said + "\"";
   } else if (c.result == R::Changed || c.result == R::Rebuilt) {
     const nexa::creation::PlanDiff* d = in.change ? &in.change->regeneration.diff : nullptr;
@@ -535,16 +962,29 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
       }
     } else if (c.result == R::Rebuilt) { intent.status = CheckStatus::Flagged; intent.what = "built again in full; the pieces are being drawn, nothing measured yet"; }
     c.verified.push_back(intent);
+    // a room the sentence put inside another: where it stands, measured (2026-10-30)
+    if (in.amendment && in.amendment->applied && !in.amendment->part_id.empty()) insideChecks(in, c, in.amendment->part_id);
     // geometric: the plan's difference held against the world, piece by piece
     Check geo; geo.kind = CheckKind::Geometric;
     if (d && in.before.known && in.after.known) {
       // a changed piece must differ in its own content; a piece that only moved with its parent (the plan's `repositioned`,
       // which the difference lists among the unchanged too) keeps its place in the world and is checked by its pose; every
       // other untouched piece must be identical in its own content
-      std::size_t confirmed = 0, unconfirmed = 0, added = 0, removed = 0, movedWithParent = 0; std::vector<std::string> over;
+      std::size_t confirmed = 0, unconfirmed = 0, added = 0, removed = 0, movedWithParent = 0, retimed = 0; std::vector<std::string> over;
       const std::set<std::string> repositioned(d->repositioned.begin(), d->repositioned.end());
       auto nameOfKey = [&](const std::string& k) { const nexa::foundation::Id id = in.world && in.built ? entityOfPart(*in.world, *in.built, k) : nexa::foundation::kNoId; return id != nexa::foundation::kNoId ? in.world->entity(id).name : k; };
-      for (const auto& ch : d->changed) { const auto b = in.before.by_key.find(ch.key), a = in.after.by_key.find(ch.key); if (b != in.before.by_key.end() && a != in.after.by_key.end() && b->second != a->second) ++confirmed; else ++unconfirmed; }
+      for (const auto& ch : d->changed) {
+        // a piece whose only change is its moment in the build's story (its construction slot: a stage was added before
+        // it) keeps its own content; the change is in the world's timeline, and is checked there (2026-10-30: a room
+        // added inside another moved 32 pipes and cables to a later stage, and they were said "changed but identical")
+        if (ch.paths.size() == 1 && ch.paths.front() == "construction") {
+          const auto b = in.before.timeline_by_key.find(ch.key), a = in.after.timeline_by_key.find(ch.key);
+          if (b != in.before.timeline_by_key.end() && a != in.after.timeline_by_key.end() && b->second != a->second) ++retimed; else ++unconfirmed;
+          continue;
+        }
+        const auto b = in.before.by_key.find(ch.key), a = in.after.by_key.find(ch.key);
+        if (b != in.before.by_key.end() && a != in.after.by_key.end() && b->second != a->second) ++confirmed; else ++unconfirmed;
+      }
       for (const auto& k : d->added) if (in.after.by_key.count(k) && !in.before.by_key.count(k)) ++added;
       for (const auto& k : d->removed) if (!in.after.by_key.count(k)) ++removed;
       for (const auto& k : d->unchanged) {
@@ -564,6 +1004,7 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
       geo.what = (in.change ? withoutEnd(in.change->words) : std::string("changed")) + ". Checked piece by piece: " + std::to_string(confirmed) + " changed, " + std::to_string(added) + " added, " + std::to_string(removed) + " removed, "
                + std::to_string(c.preserved_pieces) + " untouched pieces identical";
       if (movedWithParent) geo.what += ", " + std::to_string(movedWithParent) + " moved with their parent and stand where they stood";
+      if (retimed) geo.what += ", " + std::to_string(retimed) + " now rise at another moment of the build (checked on its timeline)";
       if (unconfirmed) geo.what += "; " + std::to_string(unconfirmed) + " said changed but found identical";
       if (c.overreached_pieces) geo.what += "; " + std::to_string(c.overreached_pieces) + " changed that the plan did not name (" + joinNames(over) + ")";
       if (c.result == R::Changed && !c.preserved_all) c.failed = "the world differs from the plan's difference";
@@ -576,12 +1017,74 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
     {
       Check reg; reg.kind = CheckKind::Regulatory;
       const auto all = regulatoryItems(in.plan);
-      if (all.empty()) { reg.status = CheckStatus::NotChecked; reg.what = "no building rule was checked"; }
+      if (all.empty()) { reg.status = CheckStatus::NotChecked; reg.what = noRuleWords(g); }
       else { reg.status = CheckStatus::Flagged; reg.what = std::to_string(all.size()) + (all.size() == 1 ? " size" : " sizes") + " still held against the documents NEXA read; a check, not an approval"; }
       c.verified.push_back(reg);
     }
     c.verified.push_back(constructionCheck());
     c.attempted = "\"" + in.said + "\""; c.changed = in.change ? withoutEnd(in.change->words) : std::string("built again in full");
+  } else if (design) {
+    // a whole design proposed (2026-10-30, checkpoint C): what a built one is checked for, measured on its trial world -
+    // its plan built apart from what is on screen - and said as planned; and what is on screen, checked unchanged
+    const ProposalValidation& v = in.proposal->validation;
+    Check intent; intent.kind = CheckKind::Intent;
+    intent.status = v.admitted ? CheckStatus::Passed : CheckStatus::Failed;
+    intent.what = v.admitted ? "every part you named is in its plan, and the parts it needs are there (" + v.scope + "); this checks what parts there are and what rests on what, not their strength; planned, not built"
+                             : "its plan was not admitted for building";
+    c.intent_verified = v.admitted;
+    c.verified.push_back(intent);
+    briefChecks(in, c);
+    siteCheck(in, c); briefRoomsCheck(in, c); insideChecks(in, c);
+    Check geo; geo.kind = CheckKind::Geometric;
+    if (in.world && in.world->entities().size() > 0) {
+      const nexa::foundation::Aabb all = extentOfAll(*in.world);
+      geo.status = CheckStatus::Passed;
+      geo.what = std::to_string(in.world->entities().size()) + " pieces planned, built apart from what is on screen to check them"
+               + (all.empty() ? std::string() : "; it would reach " + metres2(all.sizeX()) + " by " + metres2(all.sizeY()) + " by " + metres2(all.sizeZ()));
+    } else { geo.status = CheckStatus::NotChecked; geo.what = "its plan was not built apart from the screen, so nothing of it was measured"; }
+    c.verified.push_back(geo);
+    Check s; s.kind = CheckKind::Geometric;
+    const bool same = in.before.known && in.after.known && in.before.hash == in.after.hash;
+    s.status = same ? CheckStatus::Passed : in.before.known && in.after.known ? CheckStatus::Failed : CheckStatus::NotChecked;
+    s.what = same ? (in.design_version == 0 ? std::string("nothing on screen was built: it is as it was before the request (checked)") : std::string("nothing on screen was built or changed: the design that stands has the same content it had (checked)"))
+                  : "what is on screen differs from before although nothing was approved";
+    c.verified.push_back(s);
+    c.verified.push_back(solverCheck(&in.proposal->plan));
+    c.verified.push_back(constructionCheck());
+    c.attempted = "a proposal for \"" + in.said + "\""; c.changed = "nothing: proposed, not built";
+  } else if (c.result == R::Proposed && in.proposal) {
+    // a proposal (2026-10-30): planned and admitted as a build is, and nothing built - the design that stands, checked
+    const nexa::creation::PlanDiff& d = in.proposal->diff;
+    Check k; k.kind = CheckKind::Intent; k.status = CheckStatus::Passed;
+    k.what = "planned and checked as a build would be - what it needs is there, the arrangement's hard rules hold - and not built: it would add "
+           + std::to_string(d.added.size()) + ", change " + std::to_string(d.changed.size()) + " and take away " + std::to_string(d.removed.size()) + " pieces";
+    c.verified.push_back(k);
+    // a size the last sentence asked for, held against the proposal's own plan ("make the first floor 3 m tall", said while
+    // a floor was proposed, showed no sign of the 3 m in the reply - 2026-10-30, the owner's budget journey)
+    if (const nexa::application::Amendment& r = in.proposal->reading; r.applied && !r.part_id.empty() && isSizeMeasure(r.measure)) {
+      const nexa::application::BuiltSizes sizes = nexa::application::builtSizesOf(in.proposal->plan);
+      double planned = -1.0; if (const auto it = sizes.find(r.part_id); it != sizes.end() && it->second.has(r.measure)) planned = it->second.m.at(r.measure);
+      Check m; m.kind = CheckKind::Intent;
+      m.status = planned >= 0.0 && std::fabs(planned - r.value_m) < 0.011 ? CheckStatus::Passed : CheckStatus::Failed;
+      m.what = "the " + nameOf(in.proposal->proposed.validated.graph, r.part_id) + ": asked " + metres2(r.value_m) + " " + nexa::application::amendment_detail::measureAdjective(r.measure)
+             + (planned >= 0.0 ? ", planned " + metres2(planned) : ", no planned size recorded") + " in the proposal; not built";
+      c.verified.push_back(m);
+    }
+    Check s; s.kind = CheckKind::Geometric;
+    const bool same = in.before.known && in.after.known && in.before.hash == in.after.hash;
+    s.status = same ? CheckStatus::Passed : in.before.known && in.after.known ? CheckStatus::Failed : CheckStatus::NotChecked;
+    s.what = same ? "nothing on screen was built or changed: the design that stands has the same content it had (checked)" : "the design that stands differs from before although nothing was approved";
+    c.verified.push_back(s);
+    c.verified.push_back(solverCheck(&in.proposal->plan));
+    c.verified.push_back(constructionCheck());
+    c.attempted = "a proposal for \"" + in.said + "\""; c.changed = "nothing: proposed, not built";
+  } else if (c.result == R::Dropped) {
+    Check k; k.kind = CheckKind::Geometric;
+    const bool same = in.before.known && in.after.known && in.before.hash == in.after.hash;
+    k.status = same ? CheckStatus::Passed : in.before.known && in.after.known ? CheckStatus::Failed : CheckStatus::NotChecked;
+    k.what = same ? "nothing was built: the design that stands has the same content it had (checked)" : "the design that stands differs from before although nothing was built";
+    c.verified.push_back(k);
+    c.attempted = "\"" + in.said + "\""; c.restored = "nothing to restore: nothing was built";
   } else if (c.result == R::Refused || c.result == R::NotApplied) {
     Check k; k.kind = CheckKind::Geometric;
     const bool same = in.before.known && in.after.known && in.before.hash == in.after.hash;
@@ -603,6 +1106,7 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
   } else if (c.result == R::TakenBack || c.result == R::PutBack) {
     Check k; k.kind = CheckKind::Geometric;
     if (in.hash_expected && in.after.known) { const bool same = in.after.hash == in.hash_expected; k.status = same ? CheckStatus::Passed : CheckStatus::Failed; k.what = same ? "the thing is exactly as it was then: the same content, piece for piece (checked)" : "the thing's content differs from what it was then"; c.preservation_checked = true; c.preserved_all = same; }
+    else if (in.draft_open && !in.after.known) { k.status = CheckStatus::Passed; k.what = "nothing is built, so nothing on screen could change; the draft moved through its own log (checked: no built pieces)"; }
     else { k.status = CheckStatus::NotChecked; k.what = "the thing moved through its own log; its content was not compared"; }
     c.verified.push_back(k);
     c.attempted = c.result == R::TakenBack ? "take back" : "put back"; c.restored = c.result == R::TakenBack ? "the thing as it was before that sentence" : "the change, as it was made";
@@ -611,9 +1115,73 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
     c.attempted = "nothing";
   }
 
+  // ---- Cost (2026-10-30, the owner's budget-aware design): what was built costs, what a proposal adds and its revised
+  // total, what an approval made the total; each against the person's budget; the whole of it only on "explain"
+  if (c.result == R::Built && in.estimate) {
+    c.cost = estimateLines(*in.estimate);
+    if (const std::string b = budgetWords(*in.estimate, in.estimate_context); !b.empty()) c.cost.insert(c.cost.begin() + 1, b);
+    c.cost_full = estimateDetail(*in.estimate);
+  } else if (c.result == R::Proposed && in.proposal) {
+    c.cost = proposalCostLines(*in.proposal, in.estimate_context);
+    c.cost_full = estimateDetail(in.proposal->after);
+  } else if (approval && in.proposal->after.available) {
+    c.cost.push_back("now " + moneyWords(in.proposal->after.total, in.proposal->after.currency) + " (was " + moneyWords(in.proposal->before.total, in.proposal->after.currency) + ")");
+    if (const std::string b = budgetWords(in.proposal->after, in.estimate_context); !b.empty()) c.cost.push_back(b);
+    c.cost_full = estimateDetail(in.proposal->after);
+  } else if (c.result == R::Answered && in.estimate && in.estimate->available) {
+    // an answer that prices the design again (checkpoint E: where it is built was said): the price for that place
+    c.cost = estimateLines(*in.estimate);
+    if (const std::string b = budgetWords(*in.estimate, in.estimate_context); !b.empty()) c.cost.insert(c.cost.begin() + 1, b);
+    c.cost_full = estimateDetail(*in.estimate);
+  } else if (c.result == R::Dropped && in.proposal && in.proposal->after.available) {
+    // a first design dropped: nothing stands, so nothing is spent (checkpoint C); otherwise the design that stands now,
+    // priced - a stale proposal's "before" is a version that no longer stands (2026-10-30)
+    if (in.proposal->new_design && in.design_version == 0)
+      c.cost.push_back("nothing is built, so nothing is spent; the proposal's " + moneyWords(in.proposal->after.total, in.proposal->after.currency) + " was not built");
+    else {
+      const double standing = in.estimate && in.estimate->available ? in.estimate->total : in.proposal->before.total;
+      c.cost.push_back("unchanged: " + moneyWords(standing, in.proposal->after.currency) + "; the proposal's " + moneyWords(in.proposal->after.total, in.proposal->after.currency) + " was not built");
+    }
+  }
+
   // ---- Now
   const std::size_t pieces = in.after.known ? in.after.pieces : (in.world ? in.world->entities().size() : 0);
+  if (c.result == R::Proposed) {
+    const std::string waits = "the proposal waits: say \"approve\", change it in words, or say \"reject\"";
+    // where it is built, asked once - with the first proposal of a design, while nobody has said (checkpoint E, the owner's
+    // answer 2: "Add a simple location field or ask for the city once"); the price and the rules say it until it is answered
+    const std::string where = firstDesign && g && g->brief.place.empty()
+        ? ". Where will it be built? Say the town and the state: the price and the building rules depend on it, and until then the price is a draft and no local rule is checked"
+        : std::string();
+    if (!where.empty()) c.open_questions.push_back(where.substr(2));
+    // a whole design with nothing approved yet: nothing stands, and nothing is built until it is approved (checkpoint C)
+    if (design && in.design_version == 0) { c.now = "nothing is built yet; " + waits + where; return c; }
+    // the design that stands, by its own plan's name: a whole design's own plan is not it
+    const nexa::planning::CreationPlan* standingPlan = design ? in.plan_before : in.plan;
+    std::string standing; if (standingPlan) for (const auto& e : standingPlan->entities) if (e.key == "root") standing = e.name;
+    c.now = "the " + (standing.empty() ? std::string("design") : standing) + " stands as it was (version " + std::to_string(in.design_version) + ", " + std::to_string(pieces)
+          + " pieces); " + waits;
+    return c;
+  }
+  // nothing approved and nothing on screen - a first design still proposed, or dropped: said so, never a plan's parts
+  // counted as if they stood (checkpoint C; mistake 85)
+  if (in.proposal && in.proposal->new_design && in.design_version == 0 && pieces == 0) {
+    c.now = in.proposal->open() ? "nothing is built yet; the proposal waits: say \"approve\", change it in words, or say \"reject\"" : "nothing is built";
+    return c;
+  }
+  if (c.result == R::NotBuilt || c.result == R::Started) {
+    // the new request built nothing, or has built nothing yet: what stands is the earlier thing, named as that, never
+    // counted as the new one (2026-10-30, checkpoint 6 of the owner's review; mistake 85: "Now: 248 pieces stand" was read
+    // as the new request)
+    std::string earlier; if (in.plan_before) for (const auto& e : in.plan_before->entities) if (e.key == "root") earlier = e.name;
+    const std::string state = c.result == R::Started ? "this request is being worked on" : "this request was not built";
+    c.now = pieces == 0 ? "nothing stands yet; " + state
+                        : state + "; what stands is the earlier " + (earlier.empty() ? std::string("thing") : earlier) + ", as it was (" + std::to_string(pieces) + " pieces)";
+    return c;
+  }
   c.now = nowLine(g, in.plan, pieces, in.drawing, in.limitations.size(), assumptionsStanding);
+  // the version that stands, where a proposal was approved or dropped (2026-10-30); every other reply keeps its words
+  if (in.proposal && in.design_version > 0) c.now += "; version " + std::to_string(in.design_version);
   return c;
 }
 

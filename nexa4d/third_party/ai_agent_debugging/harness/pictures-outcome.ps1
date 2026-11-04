@@ -8,7 +8,14 @@
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File third_party\ai_agent_debugging\harness\pictures-outcome.ps1
 param([int]$WatchdogSeconds = 600, [string]$Prompt = 'Create a small two-storey family home with a ground floor and a first floor.',
-      [string]$Sentences = '')   # '|'-joined sentences said after the build; empty: the journey's three below (the owner's run of 18:36 is replayed with 'make roof flat|add two windows|explain')
+      [string]$Sentences = '',   # '|'-joined sentences said after the build; empty: the journey's three below (the owner's run of 18:36 is replayed with 'make roof flat|add two windows|explain')
+      [switch]$AllowModel,       # G1 (2026-10-29): a new brief needs the local model; without this switch the run uses kept answers only (-NexaNoModel)
+      [switch]$SmallFirst,       # 2026-10-30: the owner's 1200x572 first, after a short warm-up at that size with nothing said (a 1200x572 window opened right after a 1920x1080 one comes out 1120x560; the next one is exact), then 1920x1080
+      [string]$Label = 'outcome',
+      [string]$Understanding = '',   # 2026-10-31: a saved answer to start from (-NexaUnderstanding=) instead of a sentence said, with no model
+      [int]$WaitShots = 0,           # 2026-11-04: a picture every N seconds while the model works (0: none), as a person watches the wait
+      [string]$WaitSay = '',         # 2026-11-04: one sentence said while the model works, as the owner asked "why it is taking much time?"
+      [int]$WaitSayAfter = 90)
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
 $UE   = 'E:\dekstop application\software\UE_5.8'
@@ -29,17 +36,23 @@ if (Test-Path -LiteralPath $env:NEXA_TAUGHT_WORDS) { Remove-Item -LiteralPath $e
 $prompt = $Prompt
 $sentences = if ($Sentences) { $Sentences } else { @('make the first floor 50 cm taller', 'explain', 'take that back') -join '|' }
 $taken = @()
+$runs = @(@("$Label-1920x1080", 1920, 1080, $prompt, $sentences), @("$Label-1200x572", 1200, 572, $prompt, $sentences))
+if ($SmallFirst) { $runs = @(@("$Label-warmup-1200x572", 1200, 572, '', ''), @("$Label-1200x572", 1200, 572, $prompt, $sentences), @("$Label-1920x1080", 1920, 1080, $prompt, $sentences)) }
 try {
-  foreach ($run in @(@('outcome-1920x1080', 1920, 1080, $prompt, $sentences), @('outcome-1200x572', 1200, 572, $prompt, $sentences))) {
+  foreach ($run in $runs) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $label = $run[0]
     $shots = "$Root\third_party\ai_agent_debugging\pictures\live-verify\$label-$stamp"
     $gameLog = "$Root\third_party\ai_agent_debugging\logs\app\$label-$stamp.log"
     New-Item -ItemType Directory -Force -Path $shots | Out-Null
     $argv = @("`"$Proj`"", '-game', '-windowed', "-resx=$($run[1])", "-resy=$($run[2])", '-ForceRes', '-RenderOffScreen', '-nosplash', '-unattended',
-              "-NexaUiShot=`"$shots`"", "-abslog=`"$gameLog`"", '-NexaNoModel')
-    if ($run[3]) { $argv += "-NexaSay=`"$($run[3])`"" }
+              "-NexaUiShot=`"$shots`"", "-abslog=`"$gameLog`"")
+    if (-not $AllowModel) { $argv += '-NexaNoModel' }
+    if ($Understanding -and $run[4]) { $argv += "-NexaUnderstanding=`"$Understanding`"" }
+    elseif ($run[3]) { $argv += "-NexaSay=`"$($run[3])`"" }
     if ($run[4]) { $argv += "-NexaConversation=`"$($run[4])`"" }
+    if ($WaitShots -gt 0 -and $run[3]) { $argv += "-NexaWaitShots=$WaitShots" }
+    if ($WaitSay -and $run[3]) { $argv += "-NexaWaitSay=`"$WaitSay`""; $argv += "-NexaWaitSayAfter=$WaitSayAfter" }
     $p = Start-Process -FilePath "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -ArgumentList $argv -PassThru -WindowStyle Minimized
     $deadline = (Get-Date).AddSeconds($WatchdogSeconds)
     while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }

@@ -105,8 +105,19 @@ private:
 	int32 ConversationStep = 0;            // sentences said so far
 	float ConversationWait = 0.f;          // seconds the screen has been settled
 	bool bConversationShotTaken = false;   // the picture of the current step is taken
+	// while the model works (2026-11-04, the owner's run of 2026-10-31: seventeen minutes of the screen no run of mine had
+	// ever photographed): -NexaWaitShots=<seconds> takes a picture that often, -NexaWaitSay=<sentence> says one sentence
+	// part-way, as the owner asked "why it is taking much time?"
+	float WaitShotEvery = 0.f, WaitClock = 0.f, LastWaitShotAt = 0.f, WaitSayAfter = 90.f;
+	int32 WaitShotIndex = 0;
+	FString WaitSay;
+	bool bWaitSaid = false;
+	void StepWaiting(float DeltaSeconds, class UNexaProjectionSubsystem* P);
 	bool bConversationDone = true;
 	void StepConversation(float DeltaSeconds);
+	/** A conversation line that starts with "@" is a control pressed, not words said (2026-10-31): a mode button is clicked
+	 *  through Slate where the panel can say where it stands, the rest through the panel's own handler. Returns the state. */
+	FString PressControl(const FString& Name);
 	bool bRecovered = false;
 	// N9: -NexaStagePictures photographs the built thing at the start of every construction stage and at the end, once
 	// the conversation is over and the resting picture is taken; the times and names come from the world's own named

@@ -155,6 +155,74 @@ struct PhysicalBehaviour {
  *  gate is judged again with it put back, so a requirement it met is met by the person's word, not refilled by NEXA. */
 struct TakenAway { PhysicalPart part; std::vector<PhysicalRelation> relations; std::string source; };
 
+/**
+ * What the person's brief asks the design to hold that the sentence's own reader does not (2026-10-30, the owner's second
+ * brief and direction of 12:10: gather, keep it as relations, decide). One kind of occupied space and how many of it ("3
+ * BHK": three of one kind, one each of two more); the other names the meaning gives the kind, so a space the answer calls
+ * by one of them counts as it; the words it was read from and who gave their meaning - a document by its publisher, title
+ * and link, with its own sentence, or NEXA's model, marked so. Read from the first sentence (application/brief_programme.hpp).
+ */
+struct BriefSpace {
+  std::string kind;
+  int count = 0;
+  std::vector<std::string> names;            // the kind first, then the other names its meaning gives it
+  std::string said, word;                    // the words of the sentence, and the word whose meaning brought it
+  std::string meaning_by, source, quote;     // document | model | person; who, and their own sentence
+  std::string count_basis;                   // why the count is what it is when no number was said ("separate toilet": one, named once)
+};
+/** How the brief says kinds of space stand to each other (2026-10-30, checkpoint D of the owner's ruling of 20:30): one of
+ *  the stored relations of relations.hpp, in its stored direction, so the plan and the checks read the same predicate.
+ *  "store beside kitchen": adjacent_to(store, kitchen), near, a shared wall not asked; "separate toilet": `denied`, no
+ *  space contains the toilet - a room of its own. `from` is empty for a relation said of one kind. */
+struct BriefRelation {
+  std::string predicate, from, to;
+  bool denied = false, shares_wall = false;
+  std::string said, words;                   // the person's words, and the relation words among them
+  std::string source, basis;                 // who gave the relation words' meaning, and their own words
+  std::string says;                          // the line that says it, in the vocabulary's words
+};
+/** Something else the brief says that bounds the design (2026-10-30, checkpoint D): who it is for, the money, the land, a
+ *  road beside it, which way it faces - typed, with the person's own words and who gave each word's meaning. `role` is the
+ *  brief vocabulary's role id (data); the fields a role does not use stay empty. */
+struct BriefFact {
+  std::string role, said, word;              // the vocabulary's role; the words of the sentence; the word whose meaning placed it
+  std::string meaning_by, source, quote;     // document | model | person | vocabulary; who, and their own sentence
+  std::string kind;                          // a kind of part, for a role that has kinds and is not the design's spaces
+  int count = 0;
+  double amount = 0.0;                       // a sum of money, in `currency`
+  std::string currency, currency_basis, bound;   // why a currency nobody said was taken; at most, about, at least
+  bool currency_said = false;
+  std::string measure;                       // extent, area, length, count, amount, direction, side
+  std::vector<double> values_said, values_si;    // a size as said, and in metres (square metres for an area)
+  std::string unit_said;
+  bool unit_missing = false;
+  std::string side, direction;               // a road's side (empty: not said); the compass direction faced
+  double bearing = 0.0;
+  std::string read_as, written_out_of;       // a word read as one it is one letter off; the word whose written-out words it came from
+};
+/** Where the thing is built (2026-10-30, checkpoint E): a listed place the person named - in the brief, or answering
+ *  NEXA's question - with the country it is in, the list that names it, and the person's own words. Empty when nobody
+ *  said: then nothing local (rates, rules) applies, and the account says so. */
+struct BriefPlace {
+  std::string name, in, source, said;
+  bool empty() const { return name.empty(); }
+};
+struct BriefRead {
+  std::vector<BriefSpace> spaces;
+  std::vector<BriefRelation> relations;      // checkpoint D
+  std::vector<BriefFact> facts;              // checkpoint D: what else the brief says, not designed from yet (said to the person)
+  BriefPlace place;                          // checkpoint E
+  std::vector<double> site_m;                // the plot's two plan sizes in metres, when the brief gives them (checkpoint G: the house fits it)
+  // how many storeys a word of the brief means, and from whom ("duplex": 2, a document's definition), with a second
+  // meaning a source gives (said to the person, never built); 0 when no word of the brief says a number of storeys
+  int level_count = 0;
+  std::string level_word, level_said, level_by, level_source, level_quote, level_other, level_other_source;
+  /** Nothing the design is asked to hold: no spaces, no relations between them, no number of storeys (the facts alone
+   *  ask nothing of the design yet, so a brief of only those plans as it did). */
+  bool empty() const { return spaces.empty() && relations.empty() && level_count == 0; }
+  bool anything() const { return !empty() || !facts.empty() || !place.empty(); }
+};
+
 struct CycleStage { std::string name, describes; double at_fraction = 0.0; };
 struct Cycle { std::string name; double duration_s = 0.0; std::vector<CycleStage> stages; };
 
@@ -179,6 +247,10 @@ struct PhysicalGraph {
   // first floor"): their newer word wins over the number the first sentence gave, wherever that number is read. 0 when
   // the person has said nothing of it since (written only then).
   int level_count_said = 0;
+  // What the person's brief asks the design to hold (2026-10-30), read once from the first sentence by the planning
+  // service's brief reader and kept here, so the plan, admission and the account read the same facts (written only when
+  // something was read)
+  BriefRead brief;
 
   bool has(Pass p) const { return completed.count(p) != 0; }
   /** The structure is known once both how the parts nest and how they connect have landed. */
@@ -637,6 +709,45 @@ inline Json toJson(const PhysicalGraph& g) {
     }
   }
   if (g.level_count_said > 0) j["level_count_said"] = g.level_count_said;
+  if (g.brief.anything()) {
+    Json spaces = Json::array();
+    for (const auto& s : g.brief.spaces) {
+      Json x{{"kind", s.kind}, {"count", s.count}, {"names", s.names}, {"said", s.said}, {"word", s.word}, {"meaning_by", s.meaning_by}, {"source", s.source}, {"quote", s.quote}};
+      if (!s.count_basis.empty()) x["count_basis"] = s.count_basis;
+      spaces.push_back(x);
+    }
+    j["brief"] = {{"spaces", spaces}, {"level_count", g.brief.level_count}, {"level_word", g.brief.level_word}, {"level_said", g.brief.level_said},
+                  {"level_by", g.brief.level_by}, {"level_source", g.brief.level_source}, {"level_quote", g.brief.level_quote},
+                  {"level_other", g.brief.level_other}, {"level_other_source", g.brief.level_other_source}};
+    // checkpoint D (2026-10-30): how the kinds stand to each other, and what else the brief says (written only when there are some)
+    if (!g.brief.relations.empty()) {
+      Json rel = Json::array();
+      for (const auto& r : g.brief.relations)
+        rel.push_back({{"predicate", r.predicate}, {"from", r.from}, {"to", r.to}, {"denied", r.denied}, {"shares_wall", r.shares_wall},
+                       {"said", r.said}, {"words", r.words}, {"source", r.source}, {"basis", r.basis}, {"says", r.says}});
+      j["brief"]["relations"] = rel;
+    }
+    if (!g.brief.facts.empty()) {
+      Json facts = Json::array();
+      for (const auto& f : g.brief.facts) {
+        Json x{{"role", f.role}, {"said", f.said}, {"word", f.word}, {"meaning_by", f.meaning_by}, {"source", f.source}, {"quote", f.quote}, {"measure", f.measure}};
+        if (!f.kind.empty()) x["kind"] = f.kind;
+        if (f.count) x["count"] = f.count;
+        if (!f.currency.empty()) { x["amount"] = f.amount; x["currency"] = f.currency; x["currency_said"] = f.currency_said; x["currency_basis"] = f.currency_basis; }
+        if (!f.bound.empty()) x["bound"] = f.bound;
+        if (!f.values_said.empty()) { x["values_said"] = f.values_said; x["values_si"] = f.values_si; x["unit_said"] = f.unit_said; x["unit_missing"] = f.unit_missing; }
+        if (!f.side.empty()) x["side"] = f.side;
+        if (!f.direction.empty()) { x["direction"] = f.direction; x["bearing"] = f.bearing; }
+        if (!f.read_as.empty()) x["read_as"] = f.read_as;
+        if (!f.written_out_of.empty()) x["written_out_of"] = f.written_out_of;
+        facts.push_back(x);
+      }
+      j["brief"]["facts"] = facts;
+    }
+    if (!g.brief.place.empty())   // checkpoint E: where it is built
+      j["brief"]["place"] = {{"name", g.brief.place.name}, {"in", g.brief.place.in}, {"source", g.brief.place.source}, {"said", g.brief.place.said}};
+    if (g.brief.site_m.size() == 2) j["brief"]["site_m"] = g.brief.site_m;   // checkpoint G: the plot it stands in
+  }
   j["dimensions"] = Json::array();
   for (const auto& d : g.dimensions)
     j["dimensions"].push_back({{"part", d.part}, {"measure", name(d.measure)}, {"value", d.value}, {"unit", name(d.unit)},
@@ -717,6 +828,53 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
       g.taken_away.push_back(ta);
     }
   if (j.contains("level_count_said") && j.at("level_count_said").is_number_integer()) g.level_count_said = j.at("level_count_said").get<int>();
+  if (j.contains("brief") && j.at("brief").is_object()) {
+    const Json& b = j.at("brief");
+    if (b.contains("spaces") && b.at("spaces").is_array())
+      for (const Json& s : b.at("spaces")) {
+        if (!s.is_object()) continue;
+        BriefSpace x; x.kind = detail::str(s, "kind"); x.said = detail::str(s, "said"); x.word = detail::str(s, "word");
+        x.meaning_by = detail::str(s, "meaning_by"); x.source = detail::str(s, "source"); x.quote = detail::str(s, "quote");
+        x.count_basis = detail::str(s, "count_basis");
+        x.count = s.contains("count") && s.at("count").is_number_integer() ? s.at("count").get<int>() : 0;
+        detail::strings(s, "names", x.names);
+        if (!x.kind.empty() && x.count > 0) g.brief.spaces.push_back(x);
+      }
+    auto flag = [](const Json& o, const char* key) { return o.contains(key) && o.at(key).is_boolean() && o.at(key).get<bool>(); };
+    auto number = [](const Json& o, const char* key) { return o.contains(key) && o.at(key).is_number() ? o.at(key).get<double>() : 0.0; };
+    auto numbers = [](const Json& o, const char* key, std::vector<double>& out) { if (o.contains(key) && o.at(key).is_array()) for (const auto& x : o.at(key)) if (x.is_number()) out.push_back(x.get<double>()); };
+    if (b.contains("relations") && b.at("relations").is_array())
+      for (const Json& item : b.at("relations")) {
+        if (!item.is_object()) continue;
+        BriefRelation x; x.predicate = detail::str(item, "predicate"); x.from = detail::str(item, "from"); x.to = detail::str(item, "to");
+        x.denied = flag(item, "denied"); x.shares_wall = flag(item, "shares_wall");
+        x.said = detail::str(item, "said"); x.words = detail::str(item, "words"); x.source = detail::str(item, "source"); x.basis = detail::str(item, "basis"); x.says = detail::str(item, "says");
+        if (!x.predicate.empty() && !x.to.empty()) g.brief.relations.push_back(x);
+      }
+    if (b.contains("facts") && b.at("facts").is_array())
+      for (const Json& f : b.at("facts")) {
+        if (!f.is_object()) continue;
+        BriefFact x; x.role = detail::str(f, "role"); x.said = detail::str(f, "said"); x.word = detail::str(f, "word");
+        x.meaning_by = detail::str(f, "meaning_by"); x.source = detail::str(f, "source"); x.quote = detail::str(f, "quote"); x.measure = detail::str(f, "measure");
+        x.kind = detail::str(f, "kind"); x.count = f.contains("count") && f.at("count").is_number_integer() ? f.at("count").get<int>() : 0;
+        x.amount = number(f, "amount"); x.currency = detail::str(f, "currency"); x.currency_said = flag(f, "currency_said"); x.currency_basis = detail::str(f, "currency_basis");
+        x.bound = detail::str(f, "bound"); numbers(f, "values_said", x.values_said); numbers(f, "values_si", x.values_si);
+        x.unit_said = detail::str(f, "unit_said"); x.unit_missing = flag(f, "unit_missing");
+        x.side = detail::str(f, "side"); x.direction = detail::str(f, "direction"); x.bearing = number(f, "bearing");
+        x.read_as = detail::str(f, "read_as"); x.written_out_of = detail::str(f, "written_out_of");
+        if (!x.role.empty()) g.brief.facts.push_back(x);
+      }
+    if (b.contains("place") && b.at("place").is_object()) {
+      const Json& where = b.at("place");
+      g.brief.place.name = detail::str(where, "name"); g.brief.place.in = detail::str(where, "in");
+      g.brief.place.source = detail::str(where, "source"); g.brief.place.said = detail::str(where, "said");
+    }
+    numbers(b, "site_m", g.brief.site_m);
+    g.brief.level_count = b.contains("level_count") && b.at("level_count").is_number_integer() ? b.at("level_count").get<int>() : 0;
+    g.brief.level_word = detail::str(b, "level_word"); g.brief.level_said = detail::str(b, "level_said"); g.brief.level_by = detail::str(b, "level_by");
+    g.brief.level_source = detail::str(b, "level_source"); g.brief.level_quote = detail::str(b, "level_quote");
+    g.brief.level_other = detail::str(b, "level_other"); g.brief.level_other_source = detail::str(b, "level_other_source");
+  }
   if (j.contains("dimensions") && j.at("dimensions").is_array())
     for (const Json& d : j.at("dimensions")) {
       PhysicalDimension dim;

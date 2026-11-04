@@ -93,7 +93,11 @@ struct CompletionSlot {
   // the lowest level down to the ground), or "" (2026-10-23, the owner's run of 14:19: the foundation NEXA added stood
   // unrelated beside the ground floor it was added for, and the gate asked "What carries the ground floor?")
   std::string carries;
-  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}, {"entailed", entailed}, {"carries", carries}}; }
+  // the role of what the part filling this slot stands OVER ("level": a roof over the topmost storey), or "" (2026-10-31,
+  // the live run of 12:45: the roof NEXA added for an answer that named none stood related to nothing, the understanding
+  // failed its own check for an isolated part, and the house was refused with "Where is the roof?")
+  std::string above;
+  Json toJson() const { return Json{{"id", id}, {"need", need}, {"basis", basis}, {"fills_with", fills_with}, {"role", role}, {"hosted_by", hosted_by}, {"entailed", entailed}, {"carries", carries}, {"above", above}}; }
 };
 
 /**
@@ -117,12 +121,18 @@ struct CompletionDemand {
   // that number into the understanding - still marked unstated - so what the person reads and asks about is what is
   // built. Empty for a demand of instances (the levels).
   std::string part_id;
+  // The number is the provider's own, worked out from the understanding because nobody stated one (2026-10-29: rooms and
+  // no floor, so one floor). What completion adds for it is said as NEXA's, never as derived from a count the person gave.
+  bool assumed = false;
   int missing() const { return required > represented ? required - represented : 0; }
   bool changesACount() const { return !part_id.empty() && required != represented; }
+  /** Occupied spaces of a kind the person asked for (2026-10-30): a number the answer misses either way is settled -
+   *  too few are added, too many the model alone named are taken out. */
+  bool reconcilesSpaces() const { return role == "space" && part_id.empty() && required != represented; }
   Json toJson() const {
     return Json{{"slot", slot_id}, {"need", need}, {"basis", basis}, {"required", required}, {"represented", represented},
                 {"missing", missing()}, {"role", role}, {"fills_with", fills_with}, {"names", names},
-                {"source_constraint_id", source_constraint_id}, {"part_id", part_id}};
+                {"source_constraint_id", source_constraint_id}, {"part_id", part_id}, {"assumed", assumed}};
   }
 };
 

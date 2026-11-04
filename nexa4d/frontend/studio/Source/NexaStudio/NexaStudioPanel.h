@@ -77,6 +77,11 @@ public:
 	/** A sentence typed into the command bar and sent, exactly as a person does it (the conversation harness, C1-W5-QA),
 	 *  so the reply line shows NEXA's answer to that sentence. False when NEXA refused it. */
 	bool SendAsTyped(const FString& Words, FString& OutReply);
+	/** A control pressed by name through its own handler ("realview", "inside", "timeline", "play", "pause", "scrub:0.5",
+	 *  "takeback", "putback"), for the picture harness; returns the state after it, for the log (2026-10-31). */
+	FString PressControl(const FString& Name);
+	/** The name the card shows at the top right ("House - sketch, still working"), for the harness's log beside a picture. */
+	FString CardLabel() const { return WorldLabel().ToString(); }
 	/** The share of the view's width the left column takes, so the camera frames the thing in the rest of it. */
 	float LeftColumnFraction() const;
 	/** The share a card open on the right takes. Every card is a tab of the one card on the left now, so it is 0. */
@@ -131,6 +136,9 @@ private:
 	void FrameEverything();   // the camera steps back (or in) to show every piece, from the angle the person chose
 
 	// ---- what the interface reads back
+	/** The mode button lit: the view on screen, which a sentence ("show inside", "real view") or an open proposal changes
+	 *  without a click (2026-10-30: "Real View" stayed lit while the inside was shown); the timeline while it is chosen. */
+	ENexaMode ShownMode() const;
 	int32 CurrentStepIndex() const;
 	mutable int32 LastPassStep = -1;   // the pass a repair belongs to
 	mutable int32 StructuringPassesSeen = 0;   // 1 while the parts nest, 2 once they connect (see CurrentStepIndex)

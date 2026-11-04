@@ -38,22 +38,38 @@ class RevisionHistory {
     // the world log's newest transaction when this revision became current: while the log's newest is still this one,
     // nothing else has been changed since, and "take that back" means this revision (else it means the newer change)
     std::uint64_t log_top = 0;
+    // the design's version (2026-10-30, the owner's budget-aware design): given when the revision is kept, from a count
+    // that never goes back, so no two revisions of a session ever share one - a proposal names the version it was priced
+    // on, and an approval is refused when another version stands. Taking back and putting back return to a revision with
+    // the version it had.
+    std::uint64_t version = 0;
   };
 
   /** `keep`: how many revisions are kept; the oldest go first, and then cannot be returned to. Bounded memory: a
    *  revision holds an understanding and a plan (tens of kilobytes for a home). */
   explicit RevisionHistory(std::size_t keep = 32) : keep_(keep < 2 ? 2 : keep) {}
 
-  /** A thing built anew: the history starts again from it (nothing before it can be returned to through the world). */
-  void start(Revision first) { revisions_.clear(); revisions_.push_back(std::move(first)); cursor_ = 0; }
+  /** A thing built anew: the history starts again from it (nothing before it can be returned to through the world).
+   *  `keepItsVersion`: the same design started again (its first build finished in two steps: the rest of the answer refined
+   *  what stood), so it keeps the version it had (2026-10-30: the owner's first house was "version 3"). */
+  void start(Revision first, bool keepItsVersion = false) {
+    if (!keepItsVersion || first.version == 0) first.version = next_version_++;
+    revisions_.clear(); revisions_.push_back(std::move(first)); cursor_ = 0;
+  }
   /** A sentence applied: what was taken back and not put back is dropped, and this becomes the current revision. */
   void push(Revision next) {
     if (revisions_.empty()) { start(std::move(next)); return; }
+    next.version = next_version_++;
     revisions_.resize(cursor_ + 1);
     revisions_.push_back(std::move(next)); cursor_ = revisions_.size() - 1;
     while (revisions_.size() > keep_) { revisions_.erase(revisions_.begin()); --cursor_; }
   }
+  /** Nothing kept any more; the count of versions goes on, so a version is never given twice in a session. */
   void forget() { revisions_.clear(); cursor_ = 0; }
+  /** A fact about the thing itself, said after it was made, that changes nothing in any version of it (2026-10-30,
+   *  checkpoint E: where it is built, when its rules size nothing differently): written into every kept version's
+   *  understanding, so taking a change back never loses it. No version, plan or world changes. */
+  template <class Note> void noteOnEvery(Note&& note) { for (auto& r : revisions_) note(r.understanding); }
 
   bool empty() const { return revisions_.empty(); }
   std::size_t size() const { return revisions_.size(); }
@@ -72,6 +88,7 @@ class RevisionHistory {
   std::vector<Revision> revisions_;
   std::size_t cursor_ = 0;
   std::size_t keep_;
+  std::uint64_t next_version_ = 1;   // the next version given; never reset
 };
 
 // ---- moving the world with the revisions (N8 step 3; one function for the Studio and the CLI, 2026-10-14)

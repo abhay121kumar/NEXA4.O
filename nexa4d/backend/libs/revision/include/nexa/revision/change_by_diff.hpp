@@ -53,9 +53,10 @@ inline void revalidateAmended(nexa::knowledge::ValidatedPhysicalGraph& v) {
  * by the person's word (they took away what met it) that the standing plan still met. Empty when nothing was lost.
  * 2026-10-23, the owner's run of 22:55: "remove fornt door" took away the only door and the reply said only which
  * pieces changed; the owner asked "how user can enter into the house?". The reason is the provider's completion slot's
- * ("people go in and out of it, so it needs a way in"), so no part is named here.
+ * ("people go in and out of it, so it needs a way in"), so no part is named here. `would`: said of a change not yet
+ * made, a proposal (2026-10-30): "Then nothing in the house would be ...".
  */
-inline std::string lostNeedsWords(const nexa::planning::CreationPlan& before, const nexa::planning::CreationPlan& after, const std::string& thing) {
+inline std::string lostNeedsWords(const nexa::planning::CreationPlan& before, const nexa::planning::CreationPlan& after, const std::string& thing, bool would = false) {
   auto key = [](const nexa::foundation::Json& w) { return w.value("slot", std::string()) + "|" + w.value("what", std::string()); };
   std::vector<std::string> had;
   if (before.unmet.is_array()) for (const auto& w : before.unmet) if (w.is_object()) had.push_back(key(w));
@@ -64,7 +65,7 @@ inline std::string lostNeedsWords(const nexa::planning::CreationPlan& before, co
   for (const auto& w : after.unmet) {
     if (!w.is_object() || std::find(had.begin(), had.end(), key(w)) != had.end()) continue;
     const std::string need = w.value("need", std::string()), basis = w.value("basis", std::string()), what = w.value("what", std::string());
-    out += std::string(out.empty() ? "" : " ") + "Now nothing in the " + thing + " is " + (need.empty() ? "a " + what : need)
+    out += std::string(out.empty() ? "" : " ") + (would ? "Then nothing in the " + thing + " would be " : "Now nothing in the " + thing + " is ") + (need.empty() ? "a " + what : need)
          + (basis.empty() ? std::string(".") : ": " + basis + ".");
   }
   return out;

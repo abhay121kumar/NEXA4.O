@@ -7,6 +7,7 @@
 // level 3). None of this names a category: "ground floor" is construction vocabulary, not "home".
 #pragma once
 
+#include <algorithm>
 #include <cctype>
 #include <initializer_list>
 #include <optional>
@@ -39,6 +40,27 @@ inline bool hasWord(const std::string& text, std::initializer_list<const char*> 
   const auto have = wordsOf(text);
   for (const char* w : words) for (const auto& h : have) if (sameWord(w, h)) return true;
   return false;
+}
+
+/** Whether `text` holds every word of `phrase`, plurals either way ("Master Bedroom" holds "bedroom"; "Store Room" does
+ *  not hold "living room"): how a name answers to a kind of space a person asked for (2026-10-30). */
+inline bool holdsAll(const std::string& text, const std::string& phrase) {
+  auto have = wordsOf(text);
+  const auto want = wordsOf(phrase);
+  if (want.empty()) return false;
+  // a name with its number run on holds the word before the number (2026-10-31, the live answer of 04:59 named its rooms
+  // "Bedroom1", "Bedroom2", "Bedroom3": none answered to "bedroom", and a fourth bedroom was added for the three asked)
+  for (std::size_t i = 0, n = have.size(); i < n; ++i) {
+    std::size_t k = have[i].size();
+    while (k > 0 && std::isdigit(static_cast<unsigned char>(have[i][k - 1]))) --k;
+    if (k > 0 && k < have[i].size()) have.push_back(have[i].substr(0, k));
+  }
+  for (const auto& w : want) if (std::none_of(have.begin(), have.end(), [&](const std::string& h) { return sameWord(w, h); })) return false;
+  return true;
+}
+/** Whether `text` holds every word of any one of `phrases`. */
+inline bool holdsAny(const std::string& text, const std::vector<std::string>& phrases) {
+  return std::any_of(phrases.begin(), phrases.end(), [&](const std::string& p) { return holdsAll(text, p); });
 }
 
 /** "Connecting Rod" -> connecting_rod: the same slug the knowledge module makes, so ids agree across modules. */
@@ -95,6 +117,13 @@ inline const std::vector<std::pair<std::string, std::string>>& partWords() {
     add("circulation", {"stair", "stairs", "staircase", "staircases", "stairway", "stairways", "ramp", "ramps", "ladder", "ladders", "lift", "lifts", "elevator", "elevators"});
     add("level", {"floor", "floors", "storey", "storeys", "story", "stories", "level", "levels"});
     add("space", {"room", "rooms", "space", "spaces", "kitchen", "kitchens", "hall", "halls", "hallway", "hallways"});
+    // the rooms roomPurposeOf (below) already reads by what people do in them (2026-11-04, the owner's run of 2026-10-31:
+    // a word this table did not hold was added as a solid block on the roof - "add a toilet" would have been one); only the
+    // nouns that name a room alone, never "bed" or "bath", which name furniture as often
+    add("space", {"toilet", "toilets", "washroom", "washrooms", "lavatory", "lavatories", "store", "stores", "storeroom", "storerooms",
+                  "pantry", "pantries", "kitchenette", "kitchenettes", "study", "studies", "office", "offices", "garage", "garages",
+                  "lounge", "lounges", "porch", "porches", "verandah", "verandahs", "veranda", "verandas", "lobby", "lobbies",
+                  "corridor", "corridors", "passage", "passages", "nursery", "nurseries"});
     add("structural_element", {"wall", "walls", "roof", "roofs", "foundation", "foundations", "column", "columns", "beam", "beams", "slab", "slabs", "chimney", "chimneys"});
     return t;
   }();
@@ -167,6 +196,14 @@ inline std::string roomPurposeOf(const std::string& name) {
   if (ends("room") || ends("rooms")) return "live";   // "room 2", "guest room": a room people are in
   return "";
 }
+/**
+ * Whether a washing room's name says people BATHE in it (2026-10-31, the owner's ruling of 2026-10-30, answer 6: "Do not
+ * assume whether bathing is included unless the prompt or selected option says so"): bathroom, bath, shower, ensuite. A
+ * toilet, a WC, a lavatory, a restroom or a washroom says washing and the WC only; a shower in it is the person's to say.
+ */
+inline bool roomSaysBathing(const std::string& name) {
+  return hasWord(lower(name), {"bathroom", "bathrooms", "bath", "baths", "shower", "showers", "ensuite"});
+}
 
 /**
  * Whether the words say this is a place people LIVE in (inside the home, 2026-10-27): home, house, dwelling,
@@ -184,7 +221,9 @@ inline bool meansTheLevels(const std::string& phrase);
 /** A name for walls: "Walls", "Exterior Walls". */
 inline bool namesWalls(const std::string& name) { return hasWord(name, {"wall", "walls"}); }
 /** A name for what covers the top of a building: "Roof", "Pitched Roof". */
-inline bool namesTheTopCovering(const std::string& name) { return hasWord(name, {"roof", "roofs"}); }
+// "roofing" too, as the builder reads it (storey_planner: a covering named roofing is the roof) - 2026-11-04, the live run of the
+// owner's words at 04:46: the model named the roof "Roofing", and "add a balcony" asked where instead of putting it on top
+inline bool namesTheTopCovering(const std::string& name) { return hasWord(name, {"roof", "roofs", "roofing"}); }
 /** A name for what a building stands on: "Foundation", "Concrete Footings", "Plinth". */
 inline bool namesTheGround(const std::string& name) { return hasWord(name, {"foundation", "foundations", "footing", "footings", "plinth"}); }
 
@@ -198,6 +237,12 @@ inline std::string headWord(const std::string& name) {
     if (!numberOnly) return *it;
   }
   return {};
+}
+/** Whether a name says only what kind of part it is, by the role's own word: its head word is the role's name or its
+ *  plain noun ("Interior Spaces", "Rooms" for a space), so it names no kind of its own (2026-10-30). */
+inline bool namesOnlyItsRole(const std::string& name, const std::string& role) {
+  const std::string head = headWord(name);
+  return !head.empty() && (sameWord(role, head) || sameWord(plainRoleNoun(role, false), head));
 }
 
 /**

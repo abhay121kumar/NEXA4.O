@@ -1,0 +1,149 @@
+{
+  "schema": "nexa.brief-vocabulary.v1",
+  "version": 1,
+  "written_utc": "2026-10-29T13:00:00Z",
+  "purpose": "What NEXA reads a brief with, kept as data with a source, never in code (rule 3 of docs/roadmap/NEXA-DESIGN-FROM-ANY-BRIEF-PLAN-2026-10-29.md). Units, number words and grammar words are definitions. The roles are the Building Topology Ontology's classes and NEXA's own requirement kinds. What a word of a brief means (\"plot\", \"bhk\", \"facing\") is not here: NEXA learns it with its model and keeps it in the learned words file, with its source.",
+  "sources": [
+    {"id": "si", "title": "BIPM, The International System of Units (SI Brochure), 9th edition, 2019", "kind": "definition", "fetched": false},
+    {"id": "yard-pound-1959", "title": "International yard and pound agreement, 1959: 1 yard = 0.9144 m exactly, so 1 foot = 0.3048 m and 1 inch = 0.0254 m; square units by squaring (NIST Special Publication 811, 2008, Appendix B)", "kind": "definition", "fetched": false},
+    {"id": "indian-numbering", "title": "The Indian numbering system: 1 lakh = 1,00,000 and 1 crore = 1,00,00,000 (the units the Reserve Bank of India states rupee amounts in); in everyday writing lakh is also spelled lac and shortened to L, and crore is shortened to cr (Indian English usage, as in property and loan advertisements)", "kind": "definition", "fetched": false},
+    {"id": "iso-4217", "title": "ISO 4217 currency codes and their symbols", "kind": "definition", "fetched": false},
+    {"id": "english", "title": "English cardinal number words and function words (articles, pronouns, prepositions, conjunctions, auxiliaries)", "kind": "definition", "fetched": false},
+    {"id": "compass", "title": "Compass directions and their bearings from north, clockwise", "kind": "definition", "fetched": false},
+    {"id": "bot-0.3.2", "title": "W3C Linked Building Data Community Group, The Building Topology Ontology (BOT) 0.3.2, https://w3id.org/bot-0.3.2, CC BY 1.0; the class definitions quoted here are the ontology's own rdfs:comment text, as NEXA ships it in backend/assets/knowledge/dwelling-candidates-20260913/bot-vocabulary.json", "kind": "ontology", "fetched": true},
+    {"id": "nexa", "title": "NEXA's own definitions of what a brief can ask, written for the model's closed question; said as NEXA's wherever used", "kind": "provider_policy", "fetched": false},
+    {"id": "owner-2026-10-30", "title": "The owner's ruling of 2026-10-30, about 20:30, word for word in docs/baseline/OWNER-RULING-2026-10-30-2030-WORD-FOR-WORD.md (answers 6, 7 and 12 on the words of a brief)", "kind": "owner_ruling", "fetched": false},
+    {"id": "wiktionary-20261030", "title": "Wiktionary, the English definitions through its REST interface, https://en.wiktionary.org/api/rest_v1/page/definition/<word>, fetched 2026-10-30 into third_party/ai_agent_debugging/scratch/active-design/fetched-wiktionary-20261030/ (each file's SHA-256 beside the sense quoted); a dictionary supports the owner's ruling, it does not replace it", "kind": "dictionary", "fetched": true},
+    {"id": "nexa-relations", "title": "The knowledge layer's stored relations, backend/libs/knowledge/include/nexa/knowledge/relations.hpp (relationSpecs): what each relation means and which way it points, the one table the plan and the checks read", "kind": "definition", "fetched": false}
+  ],
+  "relations": {
+    "purpose": "Words of a brief that say how two kinds of space stand to each other (\"store beside kitchen\"), or how one kind stands to all the others (\"separate toilet\"). Each means one of the knowledge layer's stored relations (source nexa-relations), so the brief, the plan and the checks read the same predicate; the reader refuses the vocabulary when a name is not in that table. A word between two kinds of space that is none of these is said as not understood, never guessed, and so is a relation word with no two kinds to join (the owner's ruling of 2026-10-30, answer 12). The words are the owner's own where the ruling gives them; a dictionary sense is quoted beside them as support. 'says' is the reply's line ({from}, {to}, {kind}: the kinds of space); 'swap': the person's order is the other way round from the stored one (\"toilet inside bedroom\" is contains(bedroom, toilet)); 'shares_wall': a shared wall is asked, not only nearness; 'denies': said of one kind (the list of_a_kind), no other space stands in that relation to it; an entry with 'means' is said between two kinds (the list between).",
+    "between": [
+      {"words": ["beside", "next to", "adjacent to", "adjacent", "near"], "means": "adjacent_to", "shares_wall": false,
+       "says": "the {from} beside the {to} (near it; a shared wall not asked)",
+       "source": "owner-2026-10-30", "basis": "answer 7: \"Interpret “beside” as near/adjacent by default. Require a shared wall only when I say “shares a wall,” “attached” or equivalent.\"",
+       "dictionary": [{"word": "beside", "sense": "Preposition: Next to; at the side of.", "file": "beside.json", "sha256": "7cd1ef2bc624d03ddbf1ab8a4cb6358a98bd019fd31ccb1da5a2100931587a3a"},
+                      {"word": "adjacent", "sense": "Adjective: Lying next to, close, or contiguous; neighboring; bordering on.", "file": "adjacent.json", "sha256": "1f76ae4fb01d961f169807e7f1baad1155eb4b8721501e0c12d2322a8b0d6899"}]},
+      {"words": ["shares a wall with", "sharing a wall with", "attached to", "attached"], "means": "attached_to", "shares_wall": true,
+       "says": "the {from} sharing a wall with the {to}",
+       "source": "owner-2026-10-30", "basis": "answer 7: \"Require a shared wall only when I say “shares a wall,” “attached” or equivalent.\"",
+       "dictionary": [{"word": "attached", "sense": "Adjective: Connected; joined.", "file": "attached.json", "sha256": "92a3aab785c6801358d02b849248ee3ab51eff129cac5fa89d31e6d8be16ebe8"}]},
+      {"words": ["inside", "within"], "means": "contains", "swap": true,
+       "says": "the {to} inside the {from}",
+       "source": "owner-2026-10-30", "basis": "answer 12: \"Support typed relations such as inside, attached, adjacent, above and accessible through using shared data and constraints.\" Inside is the stored contains, the room that holds the other first"},
+      {"words": ["above", "on top of"], "means": "above", "says": "the {from} above the {to}",
+       "source": "owner-2026-10-30", "basis": "answer 12: \"typed relations such as inside, attached, adjacent, above\""},
+      {"words": ["below", "beneath", "underneath"], "means": "below", "says": "the {from} below the {to}",
+       "source": "owner-2026-10-30", "basis": "answer 12: above, the other way round"}
+    ],
+    "of_a_kind": [
+      {"words": ["separate"], "denies": "contains", "says": "the {kind} as a room of its own, which no other room holds",
+       "source": "owner-2026-10-30", "basis": "answer 6: \"Interpret as a toilet room separate from the other rooms. Do not assume whether bathing is included unless the prompt or selected option says so\" - said of any kind of room, the same: a room of its own"}
+    ],
+    "not_yet": "accessible through (answer 12): no stored relation says that one room is the way into another, so the words are not listed and a brief that uses them is told they are not understood yet"
+  },
+  "roles": [
+    {"id": "site", "means": "the piece of earth the thing is placed on, inside its edges", "source_text": "bot:Site, \"a part of the physical world or a virtual world that is inherently both located in this world and having a 3D spatial extent. It is intended to contain or contains one or more buildings.\"", "accepts": ["length", "area"], "holds_the_thing": true, "says": "a site {values}", "source": "bot-0.3.2"},
+    {"id": "thing", "means": "the whole thing that is asked for", "source_text": "bot:Building, \"an independent unit of the built environment with a characteristic spatial structure, intended to serve at least one function or user activity\"", "accepts": ["length", "area"], "is_the_thing": true, "says": "the {about} {values}", "source": "bot-0.3.2"},
+    {"id": "storeys", "means": "a level stacked in the thing, or how many levels there are", "source_text": "bot:Storey, \"contained in one or more buildings, and is intended to contain one or more spaces that are horizontally connected\"", "accepts": ["count"], "says": "{count} storeys", "request_reads_it_as": "level_count", "source": "bot-0.3.2"},
+    {"id": "space", "means": "a kind of room or space inside or around the thing, or how many of that kind", "source_text": "bot:Space, \"a part of the physical world or a virtual world whose 3D spatial extent is bounded actually or theoretically, and provides for certain functions within the zone it is contained in\"", "accepts": ["count", "area"], "has_kinds": true, "says": "{count} {kind}", "design_reads_it_as": "occupied_regions", "source": "bot-0.3.2"},
+    {"id": "element", "means": "a kind of physical part or fitting of the thing, or how many of that kind", "source_text": "bot:Element, \"constituent of a construction entity with a characteristic technical function, form or position\"", "accepts": ["count", "length"], "has_kinds": true, "says": "{count} {kind}", "source": "bot-0.3.2"},
+    {"id": "people", "means": "the humans the thing is for, who will use it or live in it, or how many of them", "accepts": ["count"], "says": "for {count} people", "source": "nexa"},
+    {"id": "money", "means": "an amount of money that may be spent on the thing", "accepts": ["money"], "says": "money to spend: {amount}", "source": "nexa"},
+    {"id": "facing", "means": "the compass direction the thing's entrance looks out to", "accepts": [], "takes": "direction", "says": "facing {direction}", "source": "nexa"},
+    {"id": "access", "means": "a way from outside that reaches the thing's piece of earth, along one of its edges", "accepts": [], "takes": "side", "says": "a {about}, {side}", "source": "nexa"},
+    {"id": "size", "means": "a word that names how big something is in one direction or in area, not a thing itself", "accepts": ["length", "area", "count"], "names_a_size": true, "says": "{about} {values}", "source": "nexa"},
+    {"id": "unit", "means": "another way to write one of the units or number words listed", "accepts": [], "alias_of_unit": true, "source": "nexa"},
+    {"id": "none", "means": "not about the thing: an action, a wish, a courtesy, a quality, or a word that only joins other words", "accepts": [], "ignored": true, "source": "nexa"}
+  ],
+  "said": {"side_not_said": "side not said", "unit_not_said": "unit not said", "of_what_not_said": "of what not said", "currency_assumed": "currency not said, taken as", "currency_not_said": "currency not said", "by": "by", "and": "and", "to": "to",
+           "no_direction": "which way is not said", "not_learned": "NEXA has not learned what this word means yet", "nothing_about": "a number with nothing said that it is about", "not_that": "NEXA knows this word, but not as something with this kind of number", "read_as": "read as", "no_count": "a number is written in this word, and NEXA has not learned how many it means",
+           "no_count_meant": "NEXA has not learned how many this word means",
+           "not_whole": "a count is a whole number, and NEXA does not round what you said",
+           "money_or_count": "NEXA cannot tell if this is an amount of money or how many of them; say rupees for money",
+           "named_once": "one: named once, with no number",
+           "how_many_not_said": "how many is not said, and NEXA does not guess it",
+           "no_pair": "NEXA cannot tell which two rooms this is said of",
+           "not_a_relation": "NEXA does not know what these words say of the two rooms",
+           "no_kind": "NEXA cannot tell which room this is said of",
+           "built_in": "where it is built:"},
+  "dimensions": {"length": {"si": "m"}, "area": {"si": "m²"}, "money": {}, "count": {}},
+  "measures": ["length", "width", "depth", "height", "area"],
+  "closed_question": {
+    "max_tokens": 120,
+    "kind_max_length": 24,
+    "also_max_items": 4,
+    "count_max": 50,
+    "instruction": "A person wrote a request for a thing to be made. Say what ONE word of that request means there, choosing only from the lists given. role: the one role from the list that the word itself names; a word that only asks, wishes, joins or describes is none. sort: when the role is space or element, the plain singular word for the sort of room, space or part it names (an everyday word names itself); otherwise empty. together: other sorts the word itself brings with it, one of each; otherwise empty. unit: when the word is another way to write one of the units or number words listed, which one; otherwise none. value: when the word itself says how many of its role there are in all, that number; otherwise 0. which_size: when the role is size, which size; otherwise none. Reply with the JSON object and nothing else.",
+    "user": "The roles: {roles}\nThe units and number words: {units}\nExamples, from another kind of thing:\n{examples}\nNow the request: \"{sentence}\"\nThe word: \"{word}\"{written}",
+    "written_out": "written out:",
+    "spell_out": {
+      "max_length": 60,
+      "instruction": "A person wrote a request for a thing to be made. Write out in plain words what ONE word of it says there: an abbreviation or a code spelled out in full, a slip of typing corrected, a joined word split into its words; an everyday word is written as itself. At most six words. Reply with the JSON object and nothing else.",
+      "user": "Examples, from another kind of thing:\n{examples}\nNow the request: \"{sentence}\"\nThe word: \"{word}\"",
+      "examples": [
+        {"request": "i want a 4wd pickup with a winch", "word": "4wd", "answer": {"means": "four wheel drive"}},
+        {"request": "pls make a ferry with 3 cabns", "word": "cabns", "answer": {"means": "cabins"}},
+        {"request": "pls make a ferry with 3 cabns", "word": "pls", "answer": {"means": "please"}},
+        {"request": "a seaworthy ferry", "word": "seaworthy", "answer": {"means": "fit to go to sea"}},
+        {"request": "a ferry with a mast", "word": "mast", "answer": {"means": "mast"}}
+      ]
+    },
+    "examples": [
+      {"request": "please build a ferry for 40 passengers with 3 cabins, priced at 500 thousand dollars", "word": "passengers", "answer": {"role": "people", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "please build a ferry for 40 passengers with 3 cabins, priced at 500 thousand dollars", "word": "cabins", "answer": {"role": "space", "sort": "cabin", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "please build a ferry for 40 passengers with 3 cabins, priced at 500 thousand dollars", "word": "priced", "answer": {"role": "money", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "please build a ferry for 40 passengers with 3 cabins, priced at 500 thousand dollars", "word": "please", "answer": {"role": "none", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "i would like a 2-deck trimaran with a tall mast", "word": "deck", "answer": {"role": "storeys", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "i would like a 2-deck trimaran with a tall mast", "word": "trimaran", "answer": {"role": "thing", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "i would like a 2-deck trimaran with a tall mast", "word": "mast", "answer": {"role": "element", "sort": "mast", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "a mooring berth 20 by 6 metres, the hull 12 metres long, reached by a jetty to the west", "word": "berth", "answer": {"role": "site", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}},
+      {"request": "a mooring berth 20 by 6 metres, the hull 12 metres long, reached by a jetty to the west", "word": "long", "answer": {"role": "size", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "length"}},
+      {"request": "a mooring berth 20 by 6 metres, the hull 12 metres long, reached by a jetty to the west", "word": "jetty", "answer": {"role": "access", "sort": "", "together": [], "unit": "none", "value": 0, "which_size": "none"}}
+    ]
+  },
+  "units": [
+    {"id": "metre", "dimension": "length", "factor": 1, "words": ["m", "metre", "metres", "meter", "meters"], "source": "si"},
+    {"id": "centimetre", "dimension": "length", "factor": 0.01, "words": ["cm", "centimetre", "centimetres", "centimeter", "centimeters"], "source": "si"},
+    {"id": "millimetre", "dimension": "length", "factor": 0.001, "words": ["mm", "millimetre", "millimetres", "millimeter", "millimeters"], "source": "si"},
+    {"id": "foot", "dimension": "length", "factor": 0.3048, "words": ["ft", "foot", "feet", "'", "′"], "source": "yard-pound-1959", "symbols_source": "the prime for feet and the double prime for inches: NIST Special Publication 811, 2008, section 7.7"},
+    {"id": "inch", "dimension": "length", "factor": 0.0254, "words": ["inch", "inches", "\"", "″"], "source": "yard-pound-1959"},
+    {"id": "yard", "dimension": "length", "factor": 0.9144, "words": ["yd", "yard", "yards"], "source": "yard-pound-1959"},
+    {"id": "square metre", "dimension": "area", "factor": 1, "words": ["m2", "m²", "sq m", "sqm", "square metre", "square metres", "square meter", "square meters"], "source": "si"},
+    {"id": "square foot", "dimension": "area", "factor": 0.09290304, "words": ["ft2", "ft²", "sq ft", "sqft", "square foot", "square feet"], "source": "yard-pound-1959"},
+    {"id": "square yard", "dimension": "area", "factor": 0.83612736, "words": ["sq yd", "square yard", "square yards"], "source": "yard-pound-1959"},
+    {"id": "rupee", "dimension": "money", "factor": 1, "currency": "INR", "words": ["inr", "rs", "rupee", "rupees", "₹"], "source": "iso-4217"},
+    {"id": "dollar", "dimension": "money", "factor": 1, "currency": "USD", "words": ["usd", "dollar", "dollars", "$"], "source": "iso-4217"},
+    {"id": "euro", "dimension": "money", "factor": 1, "currency": "EUR", "words": ["eur", "euro", "euros", "€"], "source": "iso-4217"},
+    {"id": "pound sterling", "dimension": "money", "factor": 1, "currency": "GBP", "words": ["gbp", "£"], "source": "iso-4217"}
+  ],
+  "scales": [
+    {"id": "hundred", "factor": 100, "words": ["hundred", "hundreds"], "source": "english"},
+    {"id": "thousand", "factor": 1000, "words": ["thousand", "thousands", "k"], "source": "si"},
+    {"id": "lakh", "factor": 100000, "words": ["lakh", "lakhs", "lac", "lacs", "l"], "source": "indian-numbering", "alone_means": {"dimension": "money", "currency": "INR", "basis": "NEXA's convention: a sum in lakh or crore with no unit and nothing it counts is money, in rupees, the currency the Indian numbering system states amounts in; said as an assumption"}},
+    {"id": "crore", "factor": 10000000, "words": ["crore", "crores", "cr"], "source": "indian-numbering", "alone_means": {"dimension": "money", "currency": "INR", "basis": "NEXA's convention: a sum in lakh or crore with no unit and nothing it counts is money, in rupees, the currency the Indian numbering system states amounts in; said as an assumption"}},
+    {"id": "million", "factor": 1000000, "words": ["million", "millions"], "source": "english"},
+    {"id": "billion", "factor": 1000000000, "words": ["billion", "billions"], "source": "english"}
+  ],
+  "number_words": {
+    "source": "english",
+    "ones": {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "single": 1, "double": 2, "triple": 3},
+    "tens": {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90},
+    "ordinal_suffixes": ["st", "nd", "rd", "th"]
+  },
+  "grammar": {
+    "source": "english",
+    "extent_joins": ["x", "by", "*", "×"],
+    "range_joins": ["-", "–", "to"],
+    "of": ["of"],
+    "and": ["and", "&"],
+    "bounds": {"within": "at most", "under": "at most", "below": "at most", "upto": "at most", "max": "at most", "maximum": "at most", "around": "about", "about": "about", "approximately": "about", "approx": "about", "nearly": "about", "minimum": "at least", "min": "at least", "above": "at least", "over": "at least", "exactly": "exactly"},
+    "function_words": ["a", "an", "the", "this", "that", "these", "those", "my", "our", "your", "his", "her", "its", "their", "i", "we", "you", "he", "she", "it", "they", "me", "us", "them",
+                       "of", "for", "with", "without", "on", "in", "at", "to", "from", "by", "into", "onto", "near", "beside", "besides", "next", "along", "towards", "toward", "between", "inside", "outside", "behind", "before", "after", "up", "down", "per", "each", "every",
+                       "and", "or", "but", "so", "as", "than", "also", "plus", "both", "either", "all", "any", "some", "no", "not",
+                       "is", "are", "am", "be", "been", "being", "was", "were", "will", "would", "shall", "should", "can", "could", "may", "might", "must", "do", "does", "did", "have", "has", "had",
+                       "please", "kindly", "only", "just", "about", "around", "within", "under", "below", "upto", "max", "maximum", "approximately", "approx", "nearly", "minimum", "min", "above", "over", "exactly"]
+  },
+  "sides": {"source": "english", "words": {"front": "front", "back": "back", "rear": "back", "left": "left", "right": "right"}, "entrance": "front", "entrance_basis": "the side a thing's entrance is on: the side it is said to face"},
+  "directions": {"source": "compass", "words": {"north": 0, "northeast": 45, "north-east": 45, "east": 90, "southeast": 135, "south-east": 135, "south": 180, "southwest": 225, "south-west": 225, "west": 270, "northwest": 315, "north-west": 315}}
+}

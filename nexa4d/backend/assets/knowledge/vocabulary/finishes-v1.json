@@ -1,0 +1,56 @@
+{
+  "schema": "nexa.finishes.v1",
+  "written": "2026-10-31",
+  "what_this_is": "The finish and colour NEXA draws each material with, and where the words behind each choice come from. A colour value here is NEXA's own rendering of the words a source uses ('terracotta', 'cream', 'white'); no source gives numbers, and none of these is a rule. The owner's ruling of 2026-10-30 (answers 9 and 15): a default is labelled as NEXA's suggestion, never as a choice the person made.",
+  "sources": {
+    "asian-paints-guide-2026": {
+      "title": "The Ultimate Guide to Picking Wall Colours for Your House - Asian Paints (Wall Colour Selection Guide), section Exterior Painting, 2. Exterior House Color Combinations",
+      "publisher": "Asian Paints Ltd",
+      "url": "https://www.asianpaints.com/content/ap/en/home/guides/colour-selection-guide.html",
+      "fetched": "2026-10-31T04:00Z",
+      "kind": "a paint maker's guide: inspiration, not a standard",
+      "words": [
+        "Mediterranean Terracotta and Cream: Perfect for the outer colour of house with stucco exteriors or those seeking a warm and inviting look, pairing terracotta with cream brings a Mediterranean touch.",
+        "Classic White and Navy Blue: Timeless and elegant, this house colour combination for the outer colour of the house, with white as the primary color and navy blue accents, exudes sophistication and curb appeal.",
+        "Trim and Accent Colours: Plan trim and accent colours that complement the primary exterior colour."
+      ],
+      "says_nothing_of": "the roof, the doors, the windows; it names no shade for the exterior"
+    },
+    "is-654-2023": {
+      "title": "IS 654 : 2023 Clay Roofing Tiles, Mangalore Pattern - Specification (fourth revision)",
+      "publisher": "Bureau of Indian Standards",
+      "url": "https://services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/Mjk5NzU=",
+      "fetched": "2026-10-31 (the listing; the text of the standard was not read)",
+      "kind": "a standard for the tile; its text was not read, and nothing read of it names a colour",
+      "says_nothing_of": "colour, as far as NEXA has read"
+    },
+    "nexa-convention": {
+      "title": "NEXA's own rendering of a material's usual look",
+      "publisher": "NEXA (this file)",
+      "kind": "a convention with no document behind it",
+      "words": []
+    }
+  },
+  "layer_finishes_what_this_is": "The finish a piece gets by what it is FOR, whatever it is built of: an outer wall is plastered and painted; an inner wall is painted; a pitched roof is covered. The model names what a part is made of (concrete, brick, metal); the finish is the surface a person sees. 'over_materials' lists the materials the finish covers (a wall's plaster goes over masonry, concrete or a metal frame, never over a window's glass or a door's panel, which sit in the wall's layer); 'unless_material' lists materials that are their own finish.",
+  "layer_finishes": {
+    "wall": { "finish": "painted plaster", "shade": "cream", "colour": [0.93, 0.90, 0.85], "source": "asian-paints-guide-2026", "basis": "the guide's 'terracotta and cream' for a plastered exterior; cream is NEXA's rendering of the word", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "plain", ""] },
+    "partition": { "finish": "painted plaster", "shade": "white", "colour": [0.95, 0.95, 0.95], "source": "nexa-convention", "basis": "an inner wall painted white, NEXA's usual choice", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "gypsum", "plasterboard", "plain", ""] },
+    "roof": { "finish": "clay roofing tile", "shade": "terracotta", "colour": [0.62, 0.32, 0.26], "source": "is-654-2023", "basis": "a roof covered with Mangalore-pattern clay tiles; the colour is NEXA's rendering of burnt clay", "unless_material": ["tile", "shingle", "asphalt", "metal", "steel", "slate", "concrete", "copper", "aluminium", "glass"] }
+  },
+  "finishes": [
+    { "material": "plaster", "shade": "cream", "colour": [0.93, 0.90, 0.85], "source": "asian-paints-guide-2026", "basis": "the guide's 'terracotta and cream' for a plastered (stucco) exterior; cream is NEXA's rendering of the word" },
+    { "material": "render", "shade": "cream", "colour": [0.90, 0.88, 0.82], "source": "asian-paints-guide-2026", "basis": "as plaster" },
+    { "material": "white", "shade": "white", "colour": [0.95, 0.95, 0.95], "source": "asian-paints-guide-2026", "basis": "the guide's 'classic white' as a primary exterior colour" },
+    { "material": "tile", "shade": "terracotta", "colour": [0.62, 0.32, 0.26], "source": "is-654-2023", "basis": "a burnt-clay Mangalore-pattern roofing tile; the colour is NEXA's rendering of burnt clay, since the standard's text was not read and names no colour as far as NEXA knows" },
+    { "material": "concrete", "shade": "grey", "colour": [0.62, 0.62, 0.60], "source": "nexa-convention", "basis": "the usual look of unpainted concrete" },
+    { "material": "brick", "shade": "red brick", "colour": [0.62, 0.32, 0.24], "source": "nexa-convention", "basis": "the usual look of a burnt clay brick" },
+    { "material": "stone", "shade": "grey stone", "colour": [0.55, 0.54, 0.50], "source": "nexa-convention", "basis": "" },
+    { "material": "timber", "shade": "natural timber", "colour": [0.70, 0.52, 0.32], "source": "nexa-convention", "basis": "a door or frame of unpainted wood" },
+    { "material": "wood", "shade": "natural wood", "colour": [0.72, 0.53, 0.32], "source": "nexa-convention", "basis": "" },
+    { "material": "oak", "shade": "oak", "colour": [0.76, 0.60, 0.42], "source": "nexa-convention", "basis": "a floor of oak, as the services planner assumes where people live, sleep or work" },
+    { "material": "glass", "shade": "clear glass, blue-grey", "colour": [0.36, 0.50, 0.62], "source": "nexa-convention", "basis": "window glass seen against the sky" },
+    { "material": "steel", "shade": "steel grey", "colour": [0.62, 0.64, 0.66], "source": "nexa-convention", "basis": "" },
+    { "material": "ceramic", "shade": "pale ceramic", "colour": [0.80, 0.82, 0.80], "source": "nexa-convention", "basis": "a floor tile where people cook or wash" },
+    { "material": "marble", "shade": "white marble", "colour": [0.92, 0.92, 0.90], "source": "nexa-convention", "basis": "" }
+  ]
+}

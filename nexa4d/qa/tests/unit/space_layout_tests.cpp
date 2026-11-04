@@ -7,6 +7,9 @@
 // These checks are held against the finished layout, not against the algorithm that made it: containment,
 // non-overlap, exact requested quantities, a way into every space, and an honest refusal when the footprint cannot
 // hold what was asked for. Nothing here is specific to dwellings; the same checks hold for wards or workshops.
+#include <cmath>
+#include <set>
+
 #include "../support/harness.hpp"
 #include "nexa/creation/procedural/space_layout.hpp"
 
@@ -161,6 +164,78 @@ int main(int argc, char** argv) {
       for (const auto& r : layout.regions) if (!r.adjacent.empty()) return true;
       return false;
     }());
+  }
+
+  // ---- a space inside another (2026-10-30, the owner's direction of 12:10 and the run of 08:30: "add bathroom in the
+  //      bedroom" was said as done while the room stood off the corridor). Any kind of space: the ids here are a test's.
+  auto inside = [](RequestedSpace s, const std::string& host) { s.inside_of = host; s.inside_name = host; s.inside_by = "user_stated"; return s; };
+  auto regionOf = [](const nexa::planning::LayoutPlan& l, const std::string& id) -> const nexa::planning::SpaceRegion* {
+    for (const auto& r : l.regions) if (r.id == id) return &r;
+    return nullptr;
+  };
+  {
+    const std::vector<RequestedSpace> programme{Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber")};
+    const auto layout = layoutSpaces(programme, Storeys(1), plot, 0.25);
+    const auto* host = regionOf(layout, "chamber#1");
+    const auto* in = regionOf(layout, "closet#1");
+    h.check("C1_a_space_inside_another_is_laid_out", layout.complete(), layout.unresolved.empty() ? "" : layout.unresolved.front());
+    h.check("C1_it_is_carved_from_its_host", in && in->inside == "chamber#1" && nexa::planning::checkContained(layout, programme).empty());
+    h.check("C1_it_lies_within_its_host", host && in && in->within(host->x0, host->y0, host->x1, host->y1));
+    h.check("C1_it_is_as_big_as_a_room_needs_not_as_long_as_its_host", in && host && in->area_m2() <= 1.8 * 1.8 + 1e-9 && layout.netArea(*host) + in->area_m2() <= host->area_m2() + 1e-9,
+            in ? std::to_string(in->width_m()) + " by " + std::to_string(in->depth_m()) : std::string("missing"));
+    h.check("C1_its_way_in_is_a_partition_on_that_edge_and_not_the_corridor", [&] {
+      if (!in || !host) return false;
+      for (const auto& w : layout.partitions) if (w.id == in->access_wall_id) return w.id != host->access_wall_id && w.part_id == in->id;
+      return false;
+    }());
+    h.check("C1_it_reaches_the_outer_side_of_the_level", [&] {
+      if (!in) return false;
+      const double hx = plot.x_m / 2 - 0.25, hy = plot.y_m / 2 - 0.25, e = 1e-9;
+      return std::fabs(in->x0 + hx) < e || std::fabs(in->x1 - hx) < e || std::fabs(in->y0 + hy) < e || std::fabs(in->y1 - hy) < e;
+    }());
+    h.check("C1_the_host_keeps_its_way_in_from_the_corridor", host && !host->access_wall_id.empty() && host->inside.empty());
+    h.check("C1_both_have_exactly_one_way_in", layout.doors.size() == 2);
+  }
+  {
+    const std::vector<RequestedSpace> programme{Space("chamber", 3, 0.0, 0), inside(Space("closet", 3), "chamber")};
+    const auto layout = layoutSpaces(programme, Storeys(1), Footprint{20.0, 26.0}, 0.25);
+    std::set<std::string> hosts;
+    for (const auto& r : layout.regions) if (r.part_id == "closet") hosts.insert(r.inside);
+    h.check("C2_three_inside_three_go_one_in_each", layout.complete() && hosts.size() == 3 && hosts.count("chamber#1") && hosts.count("chamber#2") && hosts.count("chamber#3"));
+  }
+  {
+    const std::vector<RequestedSpace> programme{Space("chamber", 1, 9.5, 0), inside(Space("closet", 1, 2.8), "chamber")};
+    const auto layout = layoutSpaces(programme, Storeys(1), plot, 0.25);
+    const auto* host = regionOf(layout, "chamber#1");
+    const auto* in = regionOf(layout, "closet#1");
+    h.check("C3_the_host_keeps_its_own_area_and_the_inner_space_gets_its_own", layout.complete() && host && in && layout.netArea(*host) + 1e-9 >= 9.5 && in->area_m2() + 1e-9 >= 2.8,
+            host && in ? std::to_string(layout.netArea(*host)) + " / " + std::to_string(in->area_m2()) : std::string("missing"));
+  }
+  {
+    // a level too shallow to hold a space inside another: refused in words, nothing drawn smaller
+    const std::vector<RequestedSpace> programme{Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber")};
+    const auto layout = layoutSpaces(programme, Storeys(1), Footprint{6.0, 6.0}, 0.25);
+    h.check("C4_a_space_that_cannot_fit_inside_is_refused_in_words", !layout.complete() && [&] {
+      for (const auto& u : layout.unresolved) if (u.find("chamber") != std::string::npos && u.find("closet") != std::string::npos) return true;
+      return false;
+    }(), layout.unresolved.empty() ? "" : layout.unresolved.front());
+  }
+  {
+    // control: the same two spaces, nobody said one is inside the other - both off the corridor, as before
+    const std::vector<RequestedSpace> programme{Space("chamber", 1, 0.0, 0), Space("closet", 1, 0.0, 0)};
+    const auto layout = layoutSpaces(programme, Storeys(1), plot, 0.25);
+    const auto* in = regionOf(layout, "closet#1");
+    h.check("C5_without_inside_a_space_stands_off_the_corridor", layout.complete() && in && in->inside.empty());
+  }
+  {
+    const std::vector<RequestedSpace> programme{Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber"), inside(Space("shelf", 1), "closet")};
+    const auto layout = layoutSpaces(programme, Storeys(1), plot, 0.25);
+    h.check("C6_a_space_inside_a_space_inside_another_is_refused_in_words", !layout.complete() && [&] {
+      for (const auto& u : layout.unresolved) if (u.find("shelf") != std::string::npos) return true;
+      return false;
+    }());
+    const auto again = layoutSpaces({Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber")}, Storeys(1), plot, 0.25);
+    h.check("C7_carving_is_deterministic", again.toJson() == layoutSpaces({Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber")}, Storeys(1), plot, 0.25).toJson());
   }
 
   return h.finish(argc > 1 ? argv[1] : "space-layout-result.json");

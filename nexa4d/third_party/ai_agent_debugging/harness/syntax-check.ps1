@@ -20,7 +20,10 @@ $failed = 0
 $procs = @()
 foreach ($f in ($Files -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
   $out = "$Log.$([IO.Path]::GetFileNameWithoutExtension($f)).txt"
-  $gccArgs = @('-std=c++20', '-fsyntax-only', '-Wall', '-Wextra') + $inc + @("`"$N4/$f`"")
+  # -Wshadow (2026-10-30, mistakes 27, 111 and 113): a name hiding another - in the same function (C4456), a parameter
+  # (C4457) or a class member (C4458) - is an error in the Studio's compiler and passed this check silently three times;
+  # the lines it finds are listed in the log below
+  $gccArgs = @('-std=c++20', '-fsyntax-only', '-Wall', '-Wextra', '-Wshadow') + $inc + @("`"$N4/$f`"")
   $p = Start-Process "$DK\g++.exe" -ArgumentList $gccArgs -PassThru -NoNewWindow -RedirectStandardOutput "$out.out" -RedirectStandardError $out
   $null = $p.Handle   # opened at once, so the exit code is still readable after the process ends
   $procs += [pscustomobject]@{ File = $f; Out = $out; P = $p }
@@ -28,9 +31,11 @@ foreach ($f in ($Files -split ',' | ForEach-Object { $_.Trim() } | Where-Object 
 foreach ($x in $procs) {
   $x.P.WaitForExit()
   $errs = @(Get-Content -LiteralPath $x.Out -ErrorAction SilentlyContinue | Where-Object { $_ -match 'error:' })
+  $shadows = @(Get-Content -LiteralPath $x.Out -ErrorAction SilentlyContinue | Where-Object { $_ -match 'Wshadow' } | Select-Object -Unique)
   if ($x.P.ExitCode -ne 0) { $failed++ }
-  Add-Content -LiteralPath $Log -Value "$($x.File) exit=$($x.P.ExitCode) errors=$($errs.Count)" -Encoding utf8
+  Add-Content -LiteralPath $Log -Value "$($x.File) exit=$($x.P.ExitCode) errors=$($errs.Count) shadowing=$($shadows.Count)" -Encoding utf8
   $errs | Select-Object -First 5 | ForEach-Object { Add-Content -LiteralPath $Log -Value "  $_" -Encoding utf8 }
+  $shadows | Select-Object -First 20 | ForEach-Object { Add-Content -LiteralPath $Log -Value "  SHADOW $_" -Encoding utf8 }
 }
 Add-Content -LiteralPath $Log -Value "SYNTAX $(if ($failed -eq 0) { 'PASSED' } else { "FAILED $failed" })" -Encoding utf8
 Write-Output $Log

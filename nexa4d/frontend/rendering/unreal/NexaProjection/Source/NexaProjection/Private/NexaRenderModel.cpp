@@ -3,6 +3,24 @@
 #include <cstring>
 #include <string>
 
+#include "nexa/creation/templates.hpp"   // the finish catalogue (2026-10-31): the surface a piece shows by what it is for
+
+namespace
+{
+	// The finish by layer (2026-10-31, the owner's run of 09:15): an outer wall is plastered and painted whatever the model
+	// says it is built of (this duplex's walls were "metal"), an inner wall painted, a pitched roof covered - unless the
+	// material is its own finish, or the person painted the piece (colour_name). The material's name stays what it is; the
+	// colour shown is the finish's, and the account says both.
+	void ApplyLayerFinish(NexaRender::FRenderItem& Item, bool bPainted)
+	{
+		if (bPainted || Item.Layer.IsEmpty()) return;
+		const nexa::creation::LayerFinish* F = nexa::creation::layerFinishOf(std::string(TCHAR_TO_UTF8(*Item.Layer)), std::string(TCHAR_TO_UTF8(*Item.MadeOf.ToLower())));
+		if (!F || F->colour.size() != 3) return;
+		Item.Color = FLinearColor(static_cast<float>(F->colour[0]), static_cast<float>(F->colour[1]), static_cast<float>(F->colour[2]), 1.0f);
+		Item.MadeOf = UTF8_TO_TCHAR(F->finish.c_str());   // "painted plaster", "clay roofing tile": how the surface behaves
+	}
+}
+
 namespace NexaRender
 {
 	// The world composes rotations as a quaternion (x, then y, then z, about world axes). Unreal's rotator uses its own
@@ -75,6 +93,7 @@ namespace NexaRender
 			if (const auto* P = D.props.get<nexa::foundation::Vec3>("spin_pivot")) Item.SpinPivotCm = FVector(P->x * kMetresToCm, P->y * kMetresToCm, P->z * kMetresToCm);
 			if (const auto* O = D.props.get<nexa::foundation::Vec3>("outward")) Item.Outward = FVector(O->x, O->y, O->z);   // a direction: no unit change
 		}
+		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
 		return Item;
 	}
 
@@ -147,5 +166,47 @@ namespace NexaRender
 		}
 		if (!Box.IsValid) Box = FBox(FVector(-100), FVector(100));
 		return Box;
+	}
+
+	FRenderItem BuildPlanItem(const nexa::planning::PlannedEntity& E, const nexa::foundation::Transform& WorldT)
+	{
+		FRenderItem Item;
+		Item.Name = UTF8_TO_TCHAR(E.name.c_str());
+		if (!E.components.is_object() || !E.components.contains("geometry") || !E.components.at("geometry").is_object()) return Item;
+		const nexa::foundation::Json& G = E.components.at("geometry");
+		auto Size = [&G](const char* Key, double Default) { return G.contains(Key) && G.at(Key).is_number() ? G.at(Key).get<double>() : Default; };
+		const FString Prim = FString(UTF8_TO_TCHAR(G.value("primitive", std::string()).c_str())).ToLower();
+		Item.bHasGeometry = true;
+		Item.Transform = ToUnreal(WorldT);
+		if (Prim == TEXT("box")) { Item.Primitive = EPrimitive::Box; Item.Scale = FVector(Size("x", 0.1), Size("y", 0.1), Size("z", 0.1)); }
+		else if (Prim == TEXT("cylinder")) { const double R = Size("radius", 0.05), H = Size("height", 0.1); Item.Primitive = EPrimitive::Cylinder; Item.Scale = FVector(2 * R, 2 * R, H); }
+		else if (Prim == TEXT("capsule")) { const double R = Size("radius", 0.05), H = Size("height", 0.1); Item.Primitive = EPrimitive::Capsule; Item.Scale = FVector(2 * R, 2 * R, H); }
+		else if (Prim == TEXT("sphere")) { const double R = Size("radius", 0.05); Item.Primitive = EPrimitive::Sphere; Item.Scale = FVector(2 * R); }
+		else if (Prim == TEXT("plane")) { Item.Primitive = EPrimitive::Plane; Item.Scale = FVector(Size("x", 1.0), Size("y", 1.0), 1.0); }
+		else { Item.Primitive = EPrimitive::Proxy; Item.Scale = FVector(Size("x", 0.1), Size("y", 0.1), Size("z", 0.1)); }
+		// the piece's own material and its place in the view (2026-10-31, the owner's run of 09:15: a draft drawn from the plan
+		// had no colour, no layer and no outward side, so it could only ever be glass, and Inside had nothing to lift away) -
+		// read as BaseItem reads them off a built entity, so a draft looks as the house it would become
+		if (E.components.contains("material") && E.components.at("material").is_object())
+		{
+			const nexa::foundation::Json& M = E.components.at("material");
+			if (M.contains("color") && M.at("color").is_array() && M.at("color").size() == 3)
+				Item.Color = FLinearColor(M.at("color")[0].get<float>(), M.at("color")[1].get<float>(), M.at("color")[2].get<float>(), 1.0f);
+			if (M.contains("name") && M.at("name").is_string()) Item.MadeOf = UTF8_TO_TCHAR(M.at("name").get<std::string>().c_str());
+			if (M.contains("colour_name")) Item.MadeOf = TEXT("paint");
+		}
+		if (E.components.contains("detail") && E.components.at("detail").is_object())
+		{
+			const nexa::foundation::Json& D = E.components.at("detail");
+			Item.Layer = UTF8_TO_TCHAR(D.value("layer", std::string()).c_str());
+			Item.System = UTF8_TO_TCHAR(D.value("system", std::string()).c_str());
+			Item.FlowStepM = D.value("flow_step", 0.0); Item.FlowLengthM = D.value("flow_length", 0.0); Item.SpinDegPerS = D.value("spin_deg_per_s", 0.0);
+			if (D.contains("spin_pivot") && D.at("spin_pivot").is_array() && D.at("spin_pivot").size() == 3)
+				Item.SpinPivotCm = FVector(D.at("spin_pivot")[0].get<float>() * kMetresToCm, D.at("spin_pivot")[1].get<float>() * kMetresToCm, D.at("spin_pivot")[2].get<float>() * kMetresToCm);
+			if (D.contains("outward") && D.at("outward").is_array() && D.at("outward").size() == 3)
+				Item.Outward = FVector(D.at("outward")[0].get<float>(), D.at("outward")[1].get<float>(), D.at("outward")[2].get<float>());
+		}
+		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
+		return Item;
 	}
 }

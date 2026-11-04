@@ -5,6 +5,9 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <cstdlib>
+
+#include "nexa/foundation/logger.hpp"
 
 namespace nexa::test {
 
@@ -12,6 +15,9 @@ struct Row { std::string name; bool pass; std::string detail; };
 struct Harness {
   std::vector<Row> checks, controls;
   std::vector<std::pair<std::string, double>> timings_ms;
+  // NEXA's own log lines for a suite, when a folder is named (2026-10-31: a planning check that failed in the suite and
+  // passed on the command line could not be read without them): set NEXA_TEST_LOG_DIR to a folder on D:
+  Harness() { if (const char* dir = std::getenv("NEXA_TEST_LOG_DIR")) if (*dir) nexa::foundation::Logger::instance().openDaily(dir, "test-"); }
 
   void check(const std::string& name, bool ok, const std::string& detail = "") {
     checks.push_back({name, ok, ok ? "" : detail});

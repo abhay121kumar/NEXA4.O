@@ -15,6 +15,7 @@
 param([string]$Out = '')
 $ErrorActionPreference = 'Continue'
 $env:NEXA_LEARNING_RECORD = 'off'      # a script is not a person: no default record is written
+$env:NEXA_APPROVE_EVERY_PROPOSAL = '1'  # 2026-10-30: its conversation builds rooms as before; each proposal is approved as made
 $env:NEXA_LAYOUT_MODEL = 'off'         # the conversation that adds the rooms plans with no model; the model is asked below
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
 $Nexa = Join-Path $N4 'builds\windows-x64\release\bin\nexa.exe'

@@ -36,6 +36,7 @@ struct BandSpaceCase {
   std::string id, part_id, name;
   double min_area_m2 = 0.0;
   bool area_said = false;
+  std::string beside;   // the part id of the space it stands beside (checkpoint G), or empty
 };
 
 /** One band of one level, in the planner's own frame (metres, footprint frame, origin centred). */
@@ -168,12 +169,31 @@ inline LevelBands levelBands(int level, const std::string& level_name, double he
   }
   std::vector<BandSpaceCase> band[2];
   double band_area[2] = {0.0, 0.0};
-  std::vector<BandSpaceCase> ordered = here;
-  std::stable_sort(ordered.begin(), ordered.end(), [](const BandSpaceCase& a, const BandSpaceCase& b) { return a.min_area_m2 > b.min_area_m2; });
-  for (const auto& inst : ordered) {
+  // Spaces asked to stand beside each other (2026-10-31, checkpoint G of the owner's ruling, answer 7) go as one unit: into
+  // the same band, one after the other, so the cut between them is the wall they share. Every other space is a unit of its
+  // own, so a level with no such ask is laid out exactly as before: the units largest first, each to the emptier band.
+  std::vector<std::vector<BandSpaceCase>> units;
+  {
+    std::vector<bool> taken(here.size(), false);
+    for (std::size_t i = 0; i < here.size(); ++i) {
+      if (taken[i]) continue;
+      taken[i] = true;
+      std::vector<BandSpaceCase> unit{here[i]};
+      for (std::size_t k = 0; k < here.size(); ++k) {
+        if (taken[k]) continue;
+        const bool pair = (!here[i].beside.empty() && here[k].part_id == here[i].beside) || (!here[k].beside.empty() && here[k].beside == here[i].part_id);
+        if (pair) { unit.push_back(here[k]); taken[k] = true; break; }
+      }
+      units.push_back(unit);
+    }
+  }
+  auto unitArea = [](const std::vector<BandSpaceCase>& u) { double a = 0.0; for (const auto& s : u) a += s.min_area_m2 > 0.0 ? s.min_area_m2 : 1.0; return a; };
+  auto unitLargest = [](const std::vector<BandSpaceCase>& u) { double a = 0.0; for (const auto& s : u) a = std::max(a, s.min_area_m2); return a; };
+  std::stable_sort(units.begin(), units.end(), [&](const std::vector<BandSpaceCase>& a, const std::vector<BandSpaceCase>& b) { return unitLargest(a) > unitLargest(b); });
+  for (const auto& unit : units) {
     const int which = band_area[0] <= band_area[1] ? 0 : 1;
-    band[which].push_back(inst);
-    band_area[which] += inst.min_area_m2 > 0.0 ? inst.min_area_m2 : 1.0;
+    for (const auto& inst : unit) band[which].push_back(inst);
+    band_area[which] += unitArea(unit);
   }
   for (int b = 0; b < 2; ++b) {
     if (band[b].empty()) continue;

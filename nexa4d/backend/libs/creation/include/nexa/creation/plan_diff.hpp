@@ -57,24 +57,9 @@ struct PlanDiff {
 };
 
 namespace plan_diff_detail {
-/** A planned placement as a transform: {x, y, z, rotation: [rx, ry, rz]} in the parent's frame (as the synthesiser reads it). */
-inline nexa::foundation::Transform localOf(const nexa::planning::PlannedEntity& e) {
-  nexa::foundation::Transform t;
-  if (!e.components.is_object() || !e.components.contains("placement") || !e.components.at("placement").is_object()) return t;
-  const Json& p = e.components.at("placement");
-  t.position.x = p.value("x", 0.0); t.position.y = p.value("y", 0.0); t.position.z = p.value("z", 0.0);
-  if (p.contains("rotation") && p.at("rotation").is_array() && p.at("rotation").size() == 3)
-    t.rotation_deg = {p.at("rotation")[0].get<double>(), p.at("rotation")[1].get<double>(), p.at("rotation")[2].get<double>()};
-  return t;
-}
-/** Where a planned entity stands in the world: its placement composed up its parents' (the plan's own frame tree). */
-inline nexa::foundation::Transform worldOf(const std::map<std::string, const nexa::planning::PlannedEntity*>& byKey, const std::string& key, int guard = 0) {
-  const auto it = byKey.find(key);
-  if (it == byKey.end() || guard > 64) return {};
-  const nexa::foundation::Transform mine = localOf(*it->second);
-  if (it->second->parent_key.empty()) return mine;
-  return worldOf(byKey, it->second->parent_key, guard + 1).compose(mine);
-}
+// a planned placement, and where an entity stands in the world: the planning module's (one implementation, 2026-10-31)
+using nexa::planning::plan_frames::localOf;
+using nexa::planning::plan_frames::worldOf;
 inline bool samePose(const nexa::foundation::Transform& a, const nexa::foundation::Transform& b) {
   return nexa::foundation::approx(a.position, b.position, 1e-9) && nexa::foundation::approx(a.rotation_deg, b.rotation_deg, 1e-9) && nexa::foundation::approx(a.scale, b.scale, 1e-9);
 }
@@ -88,6 +73,16 @@ inline bool sameComponent(const nexa::planning::PlannedEntity& a, const nexa::pl
   if (!x && !y) return true;
   if (!x || !y) return false;
   return *x == *y;
+}
+/** The same slot in the build: the construction components equal apart from the stage's name. */
+inline bool sameSlot(const nexa::planning::PlannedEntity& a, const nexa::planning::PlannedEntity& b) {
+  const Json* x = componentOf(a, "construction"); const Json* y = componentOf(b, "construction");
+  if (!x && !y) return true;
+  if (!x || !y) return false;
+  Json p = *x, q = *y;
+  if (p.is_object()) p.erase("stage_name");
+  if (q.is_object()) q.erase("stage_name");
+  return p == q;
 }
 inline std::set<std::string> relationTags(const nexa::planning::CreationPlan& p) {
   std::set<std::string> out;
@@ -113,8 +108,13 @@ inline PlanDiff diffPlans(const nexa::planning::CreationPlan& before, const nexa
     if (o.name != e.name) c.paths.push_back("name");
     if (o.parent_key != e.parent_key) c.paths.push_back("parent");
     if (o.semantic_type != e.semantic_type) c.paths.push_back("type");
-    for (const char* type : {"geometry", "material", "state", "detail", "construction"})
+    for (const char* type : {"geometry", "material", "state", "detail"})
       if (!sameComponent(o, e, type)) c.paths.push_back(type);
+    // a piece's slot in the build: its stage and when it rises. The stage's name is the stage's, kept once in the plan's
+    // timeline and written again whole when it differs (behaviours_or_time_changed below), so a stage renamed is not a
+    // change of its pieces (2026-10-30: the services stage is named after its first pieces' systems, and a room added
+    // inside another reordered them - 32 pipes and cables were said changed while nothing of them was)
+    if (!sameSlot(o, e)) c.paths.push_back("construction");
     // a placement counts as changed when the piece stands somewhere else in the WORLD; one written differently only
     // because a parent moved is "repositioned": nothing the person sees, still written
     bool repositionedOnly = false;

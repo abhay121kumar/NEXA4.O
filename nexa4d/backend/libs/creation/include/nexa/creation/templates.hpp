@@ -69,8 +69,67 @@ class IObjectTemplate {
   virtual void build(const ResolvedParameters& p, const IntentDocument& intent, CreationPlan& plan) const = 0;
 };
 
+// The finish catalogue (2026-10-31, the owner's run of 09:15: the piece colours were constants here with no source). A
+// finish is the colour NEXA draws a material with, the shade word it renders, and where that word comes from
+// (backend/assets/knowledge/vocabulary/finishes-v1.json); loaded once by the composition root and the CLI, it stands in
+// front of the table below, which stays as the fallback for a material the catalogue does not name. Every colour is
+// NEXA's own rendering of a source's words, labelled so in the account; none is a choice the person made.
+struct Finish {
+  std::string material, shade, source_id, source_title, source_kind, basis;
+  std::vector<double> colour;
+};
+inline std::map<std::string, Finish>& finishCatalogue() { static std::map<std::string, Finish> c; return c; }
+inline const Finish* finishOf(const std::string& material) {
+  const auto it = finishCatalogue().find(material);
+  return it == finishCatalogue().end() ? nullptr : &it->second;
+}
+/** The finish a piece gets by what it is FOR (its layer: an outer wall is plastered and painted whatever it is built of),
+ *  unless its material is its own finish (`unless`); the surface a person sees, drawn over the material the model named. */
+struct LayerFinish {
+  std::string layer, finish, shade, source_id, source_title, source_kind, basis;
+  std::vector<double> colour;
+  std::vector<std::string> unless;   // materials that are their own finish
+  std::vector<std::string> over;     // the materials the finish covers (empty: any); a window's glass and a door's panel sit in
+                                     // the wall's layer and take no plaster (2026-10-31: the duplex's windows drew cream)
+};
+inline std::map<std::string, LayerFinish>& layerFinishCatalogue() { static std::map<std::string, LayerFinish> c; return c; }
+inline const LayerFinish* layerFinishOf(const std::string& layer, const std::string& material) {
+  const auto it = layerFinishCatalogue().find(layer);
+  if (it == layerFinishCatalogue().end()) return nullptr;
+  for (const auto& m : it->second.unless) if (m == material) return nullptr;
+  if (!it->second.over.empty() && std::find(it->second.over.begin(), it->second.over.end(), material) == it->second.over.end()) return nullptr;
+  return &it->second;
+}
+/** Reads the catalogue; returns what went wrong, or empty. Replaces entries by material name; the table below stays. */
+inline std::string loadFinishes(const Json& doc) {
+  if (!doc.is_object() || !doc.contains("finishes") || !doc.at("finishes").is_array()) return "the finishes file has no 'finishes' list";
+  const Json sources = doc.value("sources", Json::object());
+  if (doc.contains("layer_finishes") && doc.at("layer_finishes").is_object())
+    for (const auto& [layer, f] : doc.at("layer_finishes").items()) {
+      if (!f.is_object() || !f.contains("colour") || !f.at("colour").is_array() || f.at("colour").size() != 3) continue;
+      LayerFinish x; x.layer = layer; x.finish = f.value("finish", std::string()); x.shade = f.value("shade", std::string()); x.source_id = f.value("source", std::string()); x.basis = f.value("basis", std::string());
+      for (const auto& c : f.at("colour")) x.colour.push_back(c.is_number() ? c.get<double>() : 0.5);
+      if (f.contains("unless_material") && f.at("unless_material").is_array()) for (const auto& m : f.at("unless_material")) if (m.is_string()) x.unless.push_back(m.get<std::string>());
+      if (f.contains("over_materials") && f.at("over_materials").is_array()) for (const auto& m : f.at("over_materials")) if (m.is_string()) x.over.push_back(m.get<std::string>());
+      if (sources.contains(x.source_id) && sources.at(x.source_id).is_object()) { x.source_title = sources.at(x.source_id).value("title", std::string()); x.source_kind = sources.at(x.source_id).value("kind", std::string()); }
+      layerFinishCatalogue()[layer] = x;
+    }
+  for (const auto& f : doc.at("finishes")) {
+    if (!f.is_object() || !f.contains("material") || !f.contains("colour") || !f.at("colour").is_array() || f.at("colour").size() != 3) continue;
+    Finish x; x.material = f.value("material", std::string()); x.shade = f.value("shade", std::string()); x.source_id = f.value("source", std::string()); x.basis = f.value("basis", std::string());
+    for (const auto& c : f.at("colour")) x.colour.push_back(c.is_number() ? c.get<double>() : 0.5);
+    if (sources.contains(x.source_id) && sources.at(x.source_id).is_object()) {
+      x.source_title = sources.at(x.source_id).value("title", std::string());
+      x.source_kind = sources.at(x.source_id).value("kind", std::string());
+    }
+    finishCatalogue()[x.material] = x;
+  }
+  return finishCatalogue().empty() ? "the finishes file names no finish" : std::string();
+}
+
 // Ordinary material names to a colour the renderer can show. Colour is presentation; the name is what is stored.
 inline Json colourFor(const std::string& material) {
+  if (const Finish* f = finishOf(material)) return Json::array({f->colour[0], f->colour[1], f->colour[2]});
   static const std::map<std::string, std::vector<double>> table = {
     {"wood", {0.72, 0.53, 0.32}}, {"oak", {0.76, 0.60, 0.42}}, {"pine", {0.85, 0.72, 0.50}}, {"teak", {0.60, 0.42, 0.26}},
     {"walnut", {0.42, 0.30, 0.20}}, {"steel", {0.62, 0.64, 0.66}}, {"iron", {0.35, 0.36, 0.38}}, {"metal", {0.66, 0.67, 0.70}},
