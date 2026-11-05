@@ -93,8 +93,20 @@ public:
 	/** Where a mode button is on the screen now (absolute, pixels), for the run report's control click (the game mode
 	 *  presses Inside and reads the view back); false before the button is laid out. */
 	bool ModeButtonCentre(ENexaMode Mode, FVector2D& OutCentre) const;
+	/** The rooms named on screen in the last frame drawn, and their names (2026-11-04), for the harness's log beside a picture. */
+	int32 RoomTagsShown() const;
+	FString RoomTagNames() const;
 
 private:
+	// ---- the look of a building (2026-11-04, the owner's request: NEXA-3's room tags, its times of day, a floor at a time)
+	TSharedRef<SWidget> BuildTimeChips();     // in the top bar, outdoors: Morning, Afternoon, Evening, Night, Day passing
+	TSharedRef<SWidget> BuildFloorChooser();  // beside the tool rail, while looking inside a building of two storeys or more
+	void RefreshTimeChips();                  // the chips, built again when the times of day change (read from the look file)
+	void RefreshFloorChooser();               // the floors, built again when the storeys drawn change
+	TSharedPtr<SHorizontalBox> TimeChipsBox;
+	TSharedPtr<SVerticalBox> FloorBox;
+	FString TimeChipsFor, FloorsFor;          // what the buttons were last built for
+	TSharedPtr<class SNexaRoomTags> RoomTagsLayer;
 	// ---- the regions
 	TSharedRef<SWidget> BuildTopBar();
 	TSharedRef<SWidget> BuildCreationCard();

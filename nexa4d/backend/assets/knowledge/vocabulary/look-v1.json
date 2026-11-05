@@ -1,0 +1,59 @@
+{
+  "schema": "nexa.look.v1",
+  "written": "2026-11-04",
+  "what_this_is": "How NEXA draws the world around a building and the light it stands in (the owner's request of 2026-11-04: the look of the owner's NEXA-3 web viewer, copied into NEXA-4). Every number below is NEXA-3's own, read from its files (read only; nothing in the NEXA-3 folder was changed), unless the entry says it is NEXA-4's and why. All of it is the view: nothing here reaches the world, no revision is recorded, the content hash never moves. A thing that is not a building (a stool, an engine) keeps NEXA's white studio room.",
+  "sources": {
+    "nexa3-visual-bible": "D:/personal project/NEXA-3/web/assets/visual-bible.json - time_of_day.presets (sun colour, strength, height, sky tint, lamps, the sky picture's strength), time_of_day.cycle (the order the day passes in), grade.exposure 1.05",
+    "nexa3-gl-scene": "D:/personal project/NEXA-3/web/gl/scene.js - line 92 the hemisphere light (sky #dfe9f0, ground #8a9468, 0.55); lines 655-680 the haze 55 to 260 m in the sky's colour, the hemisphere 0.55 by day and 0.12 at night, exposure x0.75 when the sky picture is dim; lines 663-741 a change of light takes 2 s, the passing day 7 s per change and 2.5 s held; the easing 2k^2 / 1-(-2k+2)^2/2",
+    "nexa3-gl-architecture": "D:/personal project/NEXA-3/web/gl/architecture.js - lines 415-450 the lawn, the road 4.8 m wide 0.45 m off the plot, its curb 0.22 m wide and 0.1 m high, three trees outside the plot; lines 452-494 a tree: trunk 2.7 m, nine leaf clusters in four greens",
+    "nexa3-canvas": "D:/personal project/NEXA-3/web/renderer.js - lines 218-247 the ground's greens, the plot's green, the distant tree line; the flat colours of the road and the curb"
+  },
+  "compass_note": "NEXA-3 measures the sun round from the house's front; NEXA-4 says where the sun is by the compass, with the house's front to the south (the planner's own rule: the front is the run with the door, the south run - backend/libs/planning/include/nexa/planning/opening_copies.hpp sideOfWord). So the morning sun is east-south-east, the afternoon sun high in the south, the evening sun west-south-west: NEXA-3's height, colour and strength for each, put where the sun stands 30 degrees up at that time of day in India (the sun rises and sets south of east and west for most of the year there). NEXA-4's choice, said here. First drawn due east and due west (2026-11-04): seen from the front corner, where the view opens, the evening sun then only grazed the front and the front stood in shade.",
+  "times_of_day": [
+    { "id": "morning",   "word": "Morning",   "sun_compass_deg": 115, "sun_elevation_deg": 30, "sun_colour": "#ffd9a8", "sun_strength": 3.2,  "sky_tint": "#e8d9bd", "fill": 0.55, "exposure": 1.0,  "lamps": false, "source": "nexa3-visual-bible golden_hour; the sun put east-south-east (compass_note)" },
+    { "id": "afternoon", "word": "Afternoon", "sun_compass_deg": 180, "sun_elevation_deg": 62, "sun_colour": "#fff4e0", "sun_strength": 4.2,  "sky_tint": "#eef2f4", "fill": 0.55, "exposure": 1.0,  "lamps": false, "source": "nexa3-visual-bible noon; the sun high in the south (compass_note)" },
+    { "id": "evening",   "word": "Evening",   "sun_compass_deg": 245, "sun_elevation_deg": 30, "sun_colour": "#ffd9a8", "sun_strength": 3.2,  "sky_tint": "#e8d9bd", "fill": 0.55, "exposure": 1.0,  "lamps": false, "source": "nexa3-visual-bible golden_hour, NEXA-3's default light; the sun put west-south-west (compass_note)" },
+    { "id": "night",     "word": "Night",     "sun_compass_deg": 300, "sun_elevation_deg": 35, "sun_colour": "#8fa3c0", "sun_strength": 1.6,  "sky_tint": "#34465f", "fill": 0.30, "fill_tint": "#a9bcdc", "exposure": 1.0,  "lamps": true,  "source": "the moon's colour and height as before (nexa3-visual-bible night); its strength, the fill, its tint, the sky and the exposure are NEXA-4's own (night_note)" }
+  ],
+  "night_note": "2026-11-05, the owner's review of NEXA-4's own pictures: 'Correct the excessive darkness in Night mode'. Until then the night was NEXA-3's numbers - the moon 0.35, the fill 0.12, the exposure x0.75 - and a wall in shade drew at about a sixth of the evening's light, the sky near black. Now NEXA-4's own: night is drawn as people see it and as night pictures are made, not as a light meter reads it. The eye adapts in the dark and its sensitivity moves towards blue (the Purkinje shift), so a night scene reads blue - filmmakers put a blue filter on for night scenes (premiumbeat.com/blog/why-color-grade-moonlight-blue; artistsnetwork.com 'Ever Hear of the Purkinje Effect?'); a night picture is exposed for the dark, not darker than day, and a black sky looks dead - a night sky has a deep blue (archgyan.com/exterior-rendering-tips-create-stunning-daytime-nighttime-renders). So: the exposure stays the day's (1.0, where it was x0.75); the fill from the sky is 0.30 in a moonlit blue (fill_tint: the fills' colours are multiplied by it; the other times have none); the moon 1.6 in its own blue; the sky a deep blue (#34465f, where #26303c drew near black). Aimed at a wall in shade drawn at about a quarter of the evening's light and a moonlit one at about a fifth, the lamps and the window panes the brightest things in the picture; checked on NEXA-4's own pictures.",
+  "lamps": {
+    "lumens": 2000.0,
+    "colour": "#ffa957",
+    "reach_m": 4.0,
+    "below_m": 0.15,
+    "when": "at night, while looking inside (Inside, or a floor at a time): the rooms' lights shine into their rooms",
+    "source": "NEXA-4's, 2026-11-05 (the owner's review asked for interior illumination at night): a room is lit at about 100 to 150 lux, which takes about 2,000 lumens for a room of 15 to 20 square metres, in warm white of 2700 to 3000 K (room-by-room lighting guides, e.g. ledsone.nl 'How Many Lumens Do I Need?'); #ffa957 is a 2700 K white. One light at each room's lamp, 0.15 m under its plate, reaching 4 m, casting no shadow (a shadow from every room's light costs more than this machine's graphics can give, so a light can reach a little past its room's wall); the plates and the window panes glow as before."
+  },
+  "default_time": "evening",
+  "default_time_source": "NEXA-3 opens in golden_hour (nexa3-visual-bible time_of_day.default); NEXA-4's evening is that light",
+  "change_seconds": 2.0,
+  "day_passing": { "change_seconds": 7.0, "hold_seconds": 2.5, "order": ["afternoon", "evening", "night", "morning"], "source": "nexa3-gl-scene startDayCycle; the order is NEXA-3's cycle noon, golden hour, night, golden hour" },
+  "light": {
+    "fill_sky_colour": "#dfe9f0",
+    "fill_ground_colour": "#8a9468",
+    "fill_source": "nexa3-gl-scene line 92: the hemisphere light's sky and ground colours, drawn in NEXA-4 as five lights without shadows - from above in the sky's colour, from below in the ground's, and three from the sides, mostly the sky's colour (fill_side_ground_share of the ground's)",
+    "lux_per_strength": 26.0,
+    "fill_top_scale": 1.0,
+    "fill_side_scale": 1.8,
+    "fill_side_ground_share": 0.25,
+    "exposure_bias_ev": -4.5,
+    "calibration": "NEXA-4's, measured on its own pictures of 2026-11-04 (png-sample.py): NEXA-3's strengths are in three.js units; 40 lux a unit, worked out from its tone mapping (exposure 1.05 / 0.6) and NEXA-4's exposure (-4.5 EV), drew the lawn at (197, 206, 139) where NEXA-3's is (147, 164, 104), and the walls washed out - 26 lux a unit. The sky light from above is NEXA-3's hemisphere as it is (fill_top_scale 1); from the sides it is stronger (fill_side_scale 1.8) and mostly the sky's colour (fill_side_ground_share 0.25), standing in for NEXA-3's sky picture (an HDRI NEXA-4 does not have), which lights the walls from the bright horizon: with the hemisphere's half-and-half the walls in shade drew grey-green.",
+    "shadow_distance_factor": 4.0,
+    "shadow_min_m": 100.0,
+    "shadow_note": "NEXA-4's: the sun's shadow is drawn out to four times the building's size from the eye, and never less than 100 m, so the house, its plot and the trees beside it have their shadows from wherever the person looks"
+  },
+  "haze": { "start_m": 55.0, "full_m": 260.0, "density": 0.21, "brightness": 25.0, "source": "nexa3-gl-scene line 655: haze from 55 m, whole at 260 m, in the sky's colour. density and brightness are NEXA-4's: Unreal's haze thickens by a thousandth of its density per centimetre past its start, so 0.21 makes it 95 percent whole by 260 m (NEXA-3's haze is linear, Unreal's is not); brightness 25 at the -4.5 EV exposure draws the far haze as the sky's tint. Both checked on NEXA-4's own pictures" },
+  "ground": { "colour": "#93a468", "below_m": 0.2, "reach_m": 600.0, "source": "nexa3-visual-bible materials.lawn tint; 0.2 m below the plot's lawn, as nexa3-gl-architecture line 420 (-220 to -200 mm against the plot's -60 to -20 mm)" },
+  "plot": { "colour": "#a0b270", "below_m": 0.02, "thickness_m": 0.04, "no_plot_margin_m": 3.0, "source": "nexa3-canvas, the plot's green rgba(160,178,112); its height from nexa3-gl-architecture line 422. Drawn in that green only when the brief gives the plot's size, long side along the building's long side (as NEXA checks that the building fits: planning_service.hpp fitThePlot), centred on the building - NEXA does not yet place a building within its plot, said here. With no plot given, the lawn the building stands on is the ground's own green, its footprint and 3 m around it, as the services planner takes a plot it was not given (service_planner.hpp)" },
+  "road": { "width_m": 4.8, "gap_m": 0.45, "top_below_m": 0.06, "thickness_m": 0.06, "colour": "#6f6b64", "curb_gap_m": 0.30, "curb_width_m": 0.22, "curb_top_m": 0.04, "curb_bottom_below_m": 0.06, "curb_colour": "#cdc7bb", "reach_m": 260.0, "source": "nexa3-gl-architecture lines 423-425 (the road from -5250 to -450 mm, -120 to -60 mm; the curb from -520 to -300 mm, -60 to +40 mm); colours from nexa3-canvas. Drawn only when the brief says a road; on the side it says, else along the front, where the door is" },
+  "trees": {
+    "trunk_colour": "#5e412a",
+    "greens": ["#3d4f31", "#4a5f39", "#5a7245", "#687f4e"],
+    "trunk_height_m": 2.7, "trunk_radius_m": 0.14,
+    "clusters": 9, "cluster_spread_m": 2.4, "cluster_depth_m": 2.0, "cluster_base_m": 2.6, "cluster_rise_m": 1.8, "cluster_radius_m": 0.55, "cluster_radius_extra_m": 0.65,
+    "near": [ { "off_side_m": -4.6, "along": 0.16, "scale": 1.0 }, { "off_side_m": 4.6, "along": 0.84, "scale": 1.15 }, { "off_side_m": -5.4, "along": 0.62, "scale": 0.8 } ],
+    "near_note": "off_side_m: metres beyond the plot's left side (negative) or right side (positive), seen from the road; along: how far from the front to the back of the plot",
+    "distant_count": 14, "distant_radius_m": 150.0, "distant_scale": 3.0,
+    "source": "nexa3-gl-architecture lines 444-494 (the three trees and the tree itself; the trunk's taper drawn as its mean radius, the two small branch stubs left out); the distant ring of 14 from nexa3-canvas line 233, drawn as trees inside the haze. Without a plot, the plot is taken as the building's footprint and 3 m around it, as the services planner takes it (service_planner.hpp)"
+  }
+}

@@ -115,6 +115,7 @@ public:
 			std::error_code Ec;
 			const nexa::knowledge::PackChoice VocabChoice = nexa::knowledge::chooseVocabularyPack(std::getenv("NEXA_VOCABULARY_PACK"),
 				{ std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) });
+			VocabularyFolder = VocabChoice.path;   // the view reads the look of a building from the same folder (2026-11-04)
 			if (!VocabChoice.path.empty()) BriefVocab = nexa::application::brief::Vocabulary::load(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kBriefVocabularyFile);
 			// where a thing can be built, India's official list and the places NEXA's documents are for (checkpoint E, 2026-10-30)
 			if (!VocabChoice.path.empty()) BriefVocab.loadPlaces(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kPlacesFile);
@@ -280,6 +281,8 @@ public:
 	const nexa::application::brief::Vocabulary& GetBriefVocabulary() const { return BriefVocab; }
 	const nexa::application::brief::LearnedWords& GetBriefWords() const { return BriefLearned; }
 	const nexa::revision::RateBook& GetRates() const { return Rates; }
+	/** The vocabulary folder this run reads its data files from (the brief's words, the finishes, the look); empty when none was found. */
+	const std::string& VocabularyPath() const { return VocabularyFolder; }
 
 	// ---- the world kernel and its projector
 	nexa::runtime::WorldKernel* Kernel() { return WorldKernel.get(); }
@@ -346,6 +349,7 @@ private:
 	std::vector<nexa::knowledge::NormalizedClaim> SizeRules;   // the requirements pack's size rules (2026-10-22, plan step S4)
 	nexa::application::brief::Vocabulary BriefVocab;          // G1: units, number words, grammar words, roles (data with sources)
 	nexa::revision::RateBook Rates;                           // what a design is priced with: one official, dated document's rates (2026-10-30)
+	std::string VocabularyFolder;                             // see VocabularyPath()
 	nexa::application::brief::LearnedWords BriefLearned;      // G1: what NEXA's model learned a brief's words mean, on this machine
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;
 	std::unique_ptr<nexa::models::LlamaCppProcess> Runtime;

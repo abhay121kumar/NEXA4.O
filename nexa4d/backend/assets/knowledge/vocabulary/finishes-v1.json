@@ -29,19 +29,26 @@
       "publisher": "NEXA (this file)",
       "kind": "a convention with no document behind it",
       "words": []
+    },
+    "nexa3-web-viewer": {
+      "title": "The owner's NEXA-3 web viewer: its flat wall colour (web/renderer.js, the canvas palette, wall #f3ecdd) and its inner wall tint (web/assets/visual-bible.json, materials.int_wall #f2ece0)",
+      "publisher": "the owner (NEXA-3, D:/personal project/NEXA-3, read only)",
+      "read": "2026-11-04",
+      "kind": "the look the owner asked NEXA-4 to copy (2026-11-04: 'colour of the environment and house it look real'); a rendering choice, not a rule",
+      "words": []
     }
   },
   "layer_finishes_what_this_is": "The finish a piece gets by what it is FOR, whatever it is built of: an outer wall is plastered and painted; an inner wall is painted; a pitched roof is covered. The model names what a part is made of (concrete, brick, metal); the finish is the surface a person sees. 'over_materials' lists the materials the finish covers (a wall's plaster goes over masonry, concrete or a metal frame, never over a window's glass or a door's panel, which sit in the wall's layer); 'unless_material' lists materials that are their own finish.",
   "layer_finishes": {
-    "wall": { "finish": "painted plaster", "shade": "cream", "colour": [0.93, 0.90, 0.85], "source": "asian-paints-guide-2026", "basis": "the guide's 'terracotta and cream' for a plastered exterior; cream is NEXA's rendering of the word", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "plain", ""] },
-    "partition": { "finish": "painted plaster", "shade": "white", "colour": [0.95, 0.95, 0.95], "source": "nexa-convention", "basis": "an inner wall painted white, NEXA's usual choice", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "gypsum", "plasterboard", "plain", ""] },
-    "roof": { "finish": "clay roofing tile", "shade": "terracotta", "colour": [0.62, 0.32, 0.26], "source": "is-654-2023", "basis": "a roof covered with Mangalore-pattern clay tiles; the colour is NEXA's rendering of burnt clay", "unless_material": ["tile", "shingle", "asphalt", "metal", "steel", "slate", "concrete", "copper", "aluminium", "glass"] }
+    "wall": { "finish": "painted plaster", "shade": "cream", "colour": [0.896, 0.839, 0.723], "source": "asian-paints-guide-2026", "basis": "the guide's 'terracotta and cream' for a plastered exterior; the shade of cream is NEXA-3's wall colour #f3ecdd (source nexa3-web-viewer, 2026-11-04: until then [0.93, 0.90, 0.85], which drew as near white)", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "plain", ""] },
+    "partition": { "finish": "painted plaster", "shade": "warm white", "colour": [0.888, 0.839, 0.746], "source": "nexa3-web-viewer", "basis": "an inner wall painted warm white: NEXA-3's inner wall tint #f2ece0 (2026-11-04; until then NEXA's own [0.95, 0.95, 0.95])", "over_materials": ["concrete", "brick", "bricks", "block", "blocks", "blockwork", "masonry", "stone", "plaster", "render", "cement", "mortar", "clay", "aac", "rcc", "metal", "steel", "composite", "gypsum", "plasterboard", "plain", ""] },
+    "roof": { "finish": "clay roofing tile", "shade": "terracotta", "colour": [0.45, 0.13, 0.07], "source": "is-654-2023", "basis": "a roof covered with Mangalore-pattern clay tiles; the colour is NEXA's rendering of burnt clay (2026-11-04: until then [0.62, 0.32, 0.26], which the outdoor light drew salmon pink)", "unless_material": ["tile", "shingle", "asphalt", "metal", "steel", "slate", "concrete", "copper", "aluminium", "glass"] }
   },
   "finishes": [
     { "material": "plaster", "shade": "cream", "colour": [0.93, 0.90, 0.85], "source": "asian-paints-guide-2026", "basis": "the guide's 'terracotta and cream' for a plastered (stucco) exterior; cream is NEXA's rendering of the word" },
     { "material": "render", "shade": "cream", "colour": [0.90, 0.88, 0.82], "source": "asian-paints-guide-2026", "basis": "as plaster" },
     { "material": "white", "shade": "white", "colour": [0.95, 0.95, 0.95], "source": "asian-paints-guide-2026", "basis": "the guide's 'classic white' as a primary exterior colour" },
-    { "material": "tile", "shade": "terracotta", "colour": [0.62, 0.32, 0.26], "source": "is-654-2023", "basis": "a burnt-clay Mangalore-pattern roofing tile; the colour is NEXA's rendering of burnt clay, since the standard's text was not read and names no colour as far as NEXA knows" },
+    { "material": "tile", "shade": "terracotta", "colour": [0.45, 0.13, 0.07], "source": "is-654-2023", "basis": "a burnt-clay Mangalore-pattern roofing tile; the colour is NEXA's rendering of burnt clay, since the standard's text was not read and names no colour as far as NEXA knows (2026-11-04: until then [0.62, 0.32, 0.26], which the outdoor light drew salmon pink)" },
     { "material": "concrete", "shade": "grey", "colour": [0.62, 0.62, 0.60], "source": "nexa-convention", "basis": "the usual look of unpainted concrete" },
     { "material": "brick", "shade": "red brick", "colour": [0.62, 0.32, 0.24], "source": "nexa-convention", "basis": "the usual look of a burnt clay brick" },
     { "material": "stone", "shade": "grey stone", "colour": [0.55, 0.54, 0.50], "source": "nexa-convention", "basis": "" },

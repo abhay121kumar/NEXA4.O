@@ -196,6 +196,8 @@ public:
 	void SetApproveEveryProposal(bool bOn) { bApproveEveryProposal = bOn; }
 	bool ApprovesEveryProposal() const { return bApproveEveryProposal; }
 	int32 ProposalGhostCount() const { return ProposalGhosts.Num(); }
+	// the draft's own pieces, read only (2026-11-05: the rooms' lights at night shine in a draft as in a built house)
+	const TArray<TWeakObjectPtr<ANexaEntityActor>>& DraftPieces() const { return ProposalGhosts; }
 	int32 ProposalMarkedCount() const { return ProposalMarked.Num(); }
 	int32 ProposalGreenCount() const { return LastProposalGreen; }   // new pieces of the last change drawn green: nothing of the house stood where they would
 	int32 SketchGhostCount() const { return SketchGhosts.Num(); }   // a sketch drawn while the model works (checkpoint C)
@@ -247,6 +249,35 @@ public:
 	// without a camera. View only, like everything else here.
 	void SetViewPoint(const FVector& PointCm, bool bPin = true);
 	const FVector& ViewPoint() const { return LastViewPointCm; }
+	// ---- The look of a building (2026-11-04, the owner's request, copied from the owner's NEXA-3 web viewer). All view
+	// only: nothing here reaches the world, no revision is recorded, the content hash never moves.
+	//   room tags         every room drawn now - standing or in the draft - with its own name (said back as a sentence, as
+	//                     NEXA-3's labels are), its size in feet, the storey it is on and how much it matters to the reader
+	//   a floor at a time NEXA-3's dollhouse: one storey alone, its walls cut low, the storeys above and the roof lifted away
+	//   the time of day   which light the person chose; the game mode, which owns the lights, lights the world by it
+	struct FRoomTag { uint64 Entity = 0; FString Name, Purpose; int32 WidthFeet = 0, DepthFeet = 0; FVector CentreCm = FVector::ZeroVector; FVector2D ExtentCm = FVector2D::ZeroVector; int32 Storey = -1; int32 Tier = 3; bool bSelected = false; };
+	TArray<FRoomTag> RoomTags() const;
+	TArray<FString> StoreyNames() const;          // the storeys drawn now, from the ground up, in their own names
+	void SetShownStorey(int32 Index);              // -1: the whole house; N: storey N alone (and looking inside)
+	int32 ShownStorey() const { return ShownStoreyIndex; }
+	int32 StoreyIndexOf(const ANexaEntityActor* Piece) const { const int32* S = StoreyOfPiece.Find(Piece); return S ? *S : -1; }   // -1: on no storey
+	bool IsABuilding() const { return !Storeys.IsEmpty(); }   // what is drawn has storeys
+	float GroundLevelCm() const;                   // the bottom of the lowest slab drawn (the foundation): where the ground is
+	FBox BuildingFootprintCm() const;              // the storeys' pieces, in plan
+	bool BriefPlotCm(FVector2D& OutSizeCm) const;  // the plot the brief gave, when it gave one
+	bool BriefRoadSide(FString& OutSide) const;    // a road the brief said (the side in the person's word; empty when not said)
+	void SetTimesOfDay(const TArray<FString>& Ids, const TArray<FString>& Words, const FString& Default);
+	const TArray<FString>& TimesOfDay() const { return TodIds; }
+	const TArray<FString>& TimesOfDayWords() const { return TodWords; }
+	void SetTimeOfDay(const FString& Id, bool bByThePassingDay = false);   // a time chosen stops the day passing; the passing day keeps it going
+	const FString& TimeOfDay() const { return TodNow; }
+	void SetDayPassing(bool bOn);
+	bool DayPassing() const { return bDayPassing; }
+	void SetNight(bool bOn);                       // the lamps lit in every view; the game mode says when the light is night
+	bool IsNight() const { return bNight; }
+	void SetSunShadows(bool bOn);                  // the house's envelope casts the sun's shadow (the outdoor look)
+	void SetLookOutdoors(bool bOn) { bLookOutdoors = bOn; }   // the game mode says which look the world is drawn in
+	bool LookOutdoors() const { return bLookOutdoors; }
 	struct FFound { uint64 Entity = 0; FString Name, Kind; double Score = 0.0; };
 	TArray<FFound> Search(const FString& Query, int32 Limit = 20) const;
 	FString Inspect(uint64 Entity, bool bTechnical) const;
@@ -450,6 +481,20 @@ private:
 	FVector LastViewPointCm = FVector::ZeroVector;   // the second pass (2026-10-28): the viewer's place last pushed to the pieces
 	bool bViewPointPinned = false, bViewPointKnown = false;
 	void UpdateViewPoint(bool bForce);   // from the camera (or the fixed point of a world without one); pushed when it moved
+	// the look of a building (2026-11-04): the storeys drawn now and which piece stands on which, kept until what is drawn
+	// changes; the floor shown; the time of day; the night; the sun's shadows
+	struct FStorey { FString Id, Name; float BaseCm = 0.f; };
+	TArray<FStorey> Storeys;
+	TMap<const ANexaEntityActor*, int32> StoreyOfPiece;
+	uint32 StoreySignature = 0;
+	double StoreysReadAt = 0.0;
+	void RefreshStoreys();               // read again when what is drawn changed (cheap otherwise)
+	void ApplyFloorView();               // the shown storey's cut, to every piece drawn
+	int32 ShownStoreyIndex = -1;
+	TArray<FString> ProposalGhostKeys;   // each draft piece's key in its plan (beside ProposalGhosts)
+	TArray<FString> TodIds, TodWords;
+	FString TodNow;
+	bool bDayPassing = false, bNight = false, bSunShadows = false, bLookOutdoors = false;
 	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted
 	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
 	FString LastPreviewRefusal;

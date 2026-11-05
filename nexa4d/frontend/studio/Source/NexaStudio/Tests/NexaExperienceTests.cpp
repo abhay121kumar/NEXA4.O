@@ -1959,4 +1959,147 @@ bool FNexaInsideAfterAFlatRoof::RunTest(const FString&)
 	return true;
 }
 
+// The owner's request of 2026-11-04 (the look of the owner's NEXA-3 viewer): every room is named with its size in feet; a floor
+// can be seen alone, its walls cut low and the floors above lifted away; the lamps are lit at night and the house casts the
+// sun's shadow. All of it is the view: the world's content never moves.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaLookOfABuilding, "NexaStudio.Experience.P10_42_RoomsAreNamedAFloorIsSeenAloneAndTheLightIsAView", NexaXFlags)
+bool FNexaLookOfABuilding::RunTest(const FString&)
+{
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	// a sentence's pieces are queued on the frame after it (ApplyDeltas runs in Tick): that frame first, then until nothing is
+	// left to draw (the first run of this test checked two frames after "approve", before the house's pieces had landed)
+	auto Settle = [P]() { P->Tick(0.016f); SettleProjection(P); P->Tick(0.016f); };
+	P->LoadUnderstanding(FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-briefs-20261030/owner-brief-25-lakh-live-answer-20261104-0214.json"), Reply);
+	Settle();
+	TestTrue(TEXT("1. the draft is a building: it has storeys"), P->HasOpenProposal() && P->IsABuilding() && P->StoreyNames().Num() >= 1);
+	TArray<UNexaProjectionSubsystem::FRoomTag> Tags = P->RoomTags();
+	FString Names; int32 Anchors = 0;
+	for (const UNexaProjectionSubsystem::FRoomTag& T : Tags) { Names += T.Name + FString::Printf(TEXT(" %d'x%d' (storey %d, tier %d); "), T.WidthFeet, T.DepthFeet, T.Storey, T.Tier); if (T.Tier == 1) ++Anchors; }
+	AddInfo(Names.Left(600));
+	TestTrue(FString::Printf(TEXT("2. every room of the draft is named with its size in feet (%d rooms)"), Tags.Num()), Tags.Num() > 0 && Tags.FindByPredicate([](const UNexaProjectionSubsystem::FRoomTag& T) { return T.Name.IsEmpty() || T.WidthFeet <= 0 || T.DepthFeet <= 0 || T.Storey < 0; }) == nullptr);
+	TestTrue(FString::Printf(TEXT("   where people live or cook, and the biggest room they sleep in, always speak (%d)"), Anchors), Anchors > 0);
+	TestTrue(TEXT("3. \"add 1floor more\" changes the draft"), P->Say(TEXT("add 1floor more"), Reply) && P->HasOpenProposal());
+	Settle();
+	TestTrue(FString::Printf(TEXT("   the draft has two storeys (%s)"), *FString::Join(P->StoreyNames(), TEXT(", "))), P->StoreyNames().Num() >= 2);
+	TestTrue(TEXT("4. \"approve over budget\" builds it"), P->Say(TEXT("approve over budget"), Reply) && P->DesignVersion() > 0);
+	Settle();
+	const uint64 Built = P->ContentHash();
+	TestTrue(FString::Printf(TEXT("   the built house has storeys (%s) and named rooms (%d)"), *FString::Join(P->StoreyNames(), TEXT(", ")), P->RoomTags().Num()), P->StoreyNames().Num() >= 2 && P->RoomTags().Num() > 0);
+	// a floor at a time
+	auto Count = [P](TFunction<bool(const ANexaEntityActor&)> Is) { int32 N = 0; for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (Is(*A)) ++N; return N; };
+	P->SetShownStorey(0);
+	TestTrue(TEXT("5. the ground floor alone: looking inside"), P->ShownStorey() == 0 && P->SeeInside());
+	const int32 UpperShown = Count([P](const ANexaEntityActor& A) { return A.IsEnvelope() && P->StoreyIndexOf(&A) >= 1 && !A.IsHidden(); });
+	const int32 UpperAway = Count([P](const ANexaEntityActor& A) { return A.IsEnvelope() && P->StoreyIndexOf(&A) >= 1 && A.CutAwayByFloor(); });
+	TestTrue(FString::Printf(TEXT("   the floors above are lifted away (%d pieces away, %d still drawn)"), UpperAway, UpperShown), UpperAway > 0 && UpperShown == 0);
+	const int32 CutLow = Count([P](const ANexaEntityActor& A) { return P->StoreyIndexOf(&A) == 0 && (A.LayerName() == TEXT("wall") || A.LayerName() == TEXT("partition")) && !A.IsHidden() && A.GetComponentsBoundingBox(true).Max.Z < A.BaseBoundsCm().Max.Z - 50.0; });
+	TestTrue(FString::Printf(TEXT("   its walls are cut low (%d pieces)"), CutLow), CutLow > 0);
+	const int32 GroundRooms = P->RoomTags().FilterByPredicate([](const UNexaProjectionSubsystem::FRoomTag& T) { return T.Storey == 0; }).Num();
+	const int32 UpperRooms = P->RoomTags().FilterByPredicate([](const UNexaProjectionSubsystem::FRoomTag& T) { return T.Storey >= 1; }).Num();
+	TestTrue(FString::Printf(TEXT("   its rooms are named, the rooms above are not (%d and %d)"), GroundRooms, UpperRooms), GroundRooms > 0 && UpperRooms == 0);
+	TestEqual(TEXT("   nothing is built"), P->ContentHash(), Built);
+	P->SetShownStorey(1);
+	const int32 GroundAway = Count([P](const ANexaEntityActor& A) { return A.IsEnvelope() && P->StoreyIndexOf(&A) == 0 && A.CutAwayByFloor(); });
+	TestTrue(FString::Printf(TEXT("6. the first floor alone: the floor below stands (%d of its pieces away)"), GroundAway), P->ShownStorey() == 1 && GroundAway == 0);
+	P->SetSeeInside(false);
+	TestTrue(TEXT("7. Real View ends it: the whole house, nothing lifted away"), P->ShownStorey() == -1 && Count([](const ANexaEntityActor& A) { return A.CutAwayByFloor() || A.InFloorView(); }) == 0);
+	TestEqual(TEXT("   nothing is built"), P->ContentHash(), Built);
+	// the light: the lamps at night, the house's shadow in the sun
+	const int32 Lamps = Count([](const ANexaEntityActor& A) { return A.IsLamp(); });
+	P->SetNight(true);
+	const int32 Lit = Count([](const ANexaEntityActor& A) { return A.IsLamp() && A.IsLit(); });
+	TestTrue(FString::Printf(TEXT("8. at night every lamp is lit in the real view (%d of %d)"), Lit, Lamps), Lit == Lamps);
+	P->SetNight(false);
+	TestTrue(TEXT("   and dark again by day"), Count([](const ANexaEntityActor& A) { return A.IsLamp() && A.IsLit(); }) == 0);
+	P->SetSunShadows(true);
+	const int32 Casting = Count([](const ANexaEntityActor& A) { return A.CastsSunShadow(); });
+	const int32 SmallCasting = Count([](const ANexaEntityActor& A) { return A.CastsSunShadow() && (A.IsService() || A.LayerName() == TEXT("fitting")); });
+	TestTrue(FString::Printf(TEXT("9. the house's envelope casts the sun's shadow (%d pieces), its pipes and fittings never do (%d)"), Casting, SmallCasting), Casting > 0 && SmallCasting == 0);
+	P->SetSunShadows(false);
+	TestEqual(TEXT("   nothing is built"), P->ContentHash(), Built);
+	// the times of day the look file gives, as the panel's chips set them
+	P->SetTimesOfDay({TEXT("morning"), TEXT("night")}, {TEXT("Morning"), TEXT("Night")}, TEXT("night"));
+	TestTrue(TEXT("10. the first time of day is the file's default"), P->TimeOfDay() == TEXT("night"));
+	P->SetDayPassing(true); P->SetTimeOfDay(TEXT("morning"), true);
+	TestTrue(TEXT("    the day passing moves on and keeps passing"), P->TimeOfDay() == TEXT("morning") && P->DayPassing());
+	P->SetTimeOfDay(TEXT("night"));
+	TestTrue(TEXT("    a time chosen stops the day passing"), P->TimeOfDay() == TEXT("night") && !P->DayPassing());
+	P->SetTimeOfDay(TEXT("noon"));
+	TestTrue(TEXT("    a time the file does not have changes nothing"), P->TimeOfDay() == TEXT("night"));
+	// the brief's plot and its road, read for the ground around the house
+	P->LoadUnderstanding(FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-briefs-20261030/owner-brief-25-lakh-live-answer-20261104-0157.json"), Reply);
+	Settle();
+	FVector2D Plot; FString Side;
+	TestTrue(FString::Printf(TEXT("11. the brief's plot is read: %.0f by %.0f cm"), P->BriefPlotCm(Plot) ? Plot.X : 0.0, P->BriefPlotCm(Plot) ? Plot.Y : 0.0), P->BriefPlotCm(Plot) && FMath::IsNearlyEqual(Plot.X, 1828.8, 1.0) && FMath::IsNearlyEqual(Plot.Y, 914.4, 1.0));
+	TestTrue(TEXT("    and the road beside it, its side not said"), P->BriefRoadSide(Side) && Side.IsEmpty());
+	return true;
+}
+
+// The owner's visual-quality review of 2026-11-05: the underside of the building was never to be the view, and a floor seen
+// alone showed pipes and the stair standing up through its cut. Outdoors, with a building on the ground, the eye stays above
+// the ground however far the person tilts, and the turn of the same drag still turns; with no ground the camera goes under
+// and over as it always has. A floor at a time cuts the services and the stair at its plane as it cuts the walls.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaGroundAndTheCut, "NexaStudio.Experience.P10_43_TheEyeStaysAboveTheGroundAndAFloorCutsItsPipesAndStair", NexaXFlags)
+bool FNexaGroundAndTheCut::RunTest(const FString&)
+{
+	{
+		FXWorld TW;
+		ANexaCameraPawn* Cam = TW.World->SpawnActor<ANexaCameraPawn>();
+		if (!TestNotNull(TEXT("camera pawn"), Cam)) return false;
+		Cam->SetSmoothing(false);
+		Cam->FitTo(FBox(FVector(-500.f, -400.f, 0.f), FVector(500.f, 400.f, 700.f)));   // a house 10 by 8 m and 7 m tall, on the ground
+		Cam->PresetHome();
+		Cam->SetGround(true, 0.f);
+		float Lowest = TNumericLimits<float>::Max();
+		const float Yaw0 = Cam->TotalYawDeg;
+		for (int32 Sign = -1; Sign <= 1; Sign += 2)
+			for (int32 i = 0; i < 72; ++i) { Cam->Orbit(2.f, Sign * 5.f); Lowest = FMath::Min(Lowest, static_cast<float>(Cam->GetActorLocation().Z)); }
+		TestTrue(FString::Printf(TEXT("1. tilted round both ways, the eye never went under the ground (lowest %.0f cm, kept %.0f above)"), Lowest, Cam->GroundMarginCm),
+			Lowest >= Cam->GroundMarginCm - 1.f);
+		TestTrue(TEXT("   and every drag still turned it"), FMath::IsNearlyEqual(Cam->TotalYawDeg - Yaw0, 288.f, 0.5f));
+		Cam->Zoom(3.f);
+		Cam->Pan(FVector(0.f, 0.f, -3000.f));
+		TestTrue(FString::Printf(TEXT("2. a zoom out and a pan down stop at the ground too (eye %.0f cm)"), Cam->GetActorLocation().Z), Cam->GetActorLocation().Z >= Cam->GroundMarginCm - 1.f);
+		Cam->SetGround(false, 0.f);
+		Cam->FitTo(FBox(FVector(-500.f, -400.f, 0.f), FVector(500.f, 400.f, 700.f)));   // the pan above moved the pivot down
+		Cam->PresetHome();
+		float Under = TNumericLimits<float>::Max();
+		for (int32 i = 0; i < 72; ++i) { Cam->Orbit(0.f, -5.f); Under = FMath::Min(Under, static_cast<float>(Cam->GetActorLocation().Z)); }
+		for (int32 i = 0; i < 72; ++i) { Cam->Orbit(0.f, 5.f); Under = FMath::Min(Under, static_cast<float>(Cam->GetActorLocation().Z)); }
+		TestTrue(FString::Printf(TEXT("3. with no ground the camera goes underneath, as it always has (lowest %.0f cm)"), Under), Under < 0.f);
+	}
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FString Reply;
+	// the frozen two-storey home of 2026-10-01: a staircase between its floors, rooms assumed, water, drains and wiring
+	TestTrue(TEXT("4. the frozen two-storey home is built"), P->LoadUnderstanding(FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json"), Reply));
+	P->Tick(0.016f); SettleProjection(P); P->Tick(0.016f); SettleProjection(P);
+	TestTrue(FString::Printf(TEXT("   %d storeys"), P->StoreyNames().Num()), P->StoreyNames().Num() >= 2);
+	P->SetShownStorey(0);
+	const FBox Ground = [P]() { FBox B(ForceInit); for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (P->StoreyIndexOf(A) == 0 && A->LayerName() == TEXT("room")) B += A->BaseBoundsCm(); return B; }();
+	const float Cut = Ground.IsValid ? static_cast<float>(Ground.Min.Z) + 140.f : 140.f;
+	int32 Services = 0, ServicesThrough = 0, Stair = 0, StairThrough = 0;
+	FString Through;
+	for (uint64 E : P->ProjectedEntities())
+		if (const ANexaEntityActor* A = P->ActorFor(E))
+		{
+			if (A->IsHidden() || (A->LayerName() != TEXT("service") && A->LayerName() != TEXT("structure"))) continue;
+			const FBox Drawn = A->GetComponentsBoundingBox(true);
+			const bool bThrough = Drawn.IsValid && Drawn.Max.Z > Cut + 2.0;
+			if (A->IsService()) { ++Services; if (bThrough) { ++ServicesThrough; Through += A->EntityName + TEXT("; "); } }
+			else { ++Stair; if (bThrough) { ++StairThrough; Through += A->EntityName + TEXT("; "); } }
+		}
+	AddInfo(Through.Left(600));
+	TestTrue(FString::Printf(TEXT("5. the ground floor alone: no pipe or cable stands up through its cut (%d of %d drawn)"), ServicesThrough, Services), Services > 0 && ServicesThrough == 0);
+	TestTrue(FString::Printf(TEXT("   and nothing of the stair does (%d of %d drawn)"), StairThrough, Stair), Stair > 0 && StairThrough == 0);
+	P->SetShownStorey(-1); P->SetSeeInside(false);
+	int32 Restored = 0;
+	for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->LayerName() == TEXT("structure") && !A->IsHidden() && A->GetComponentsBoundingBox(true).Max.Z > Cut + 2.0) ++Restored;
+	TestTrue(FString::Printf(TEXT("6. the whole house again: the stair stands whole (%d of its pieces above the cut)"), Restored), Restored > 0);
+	return true;
+}
+
 #endif

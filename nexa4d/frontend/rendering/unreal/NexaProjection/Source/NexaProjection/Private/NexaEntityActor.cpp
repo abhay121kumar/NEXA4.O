@@ -157,6 +157,8 @@ void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCo
 	UpdateFacing();   // the piece may stand elsewhere now
 	ApplyMaterialChoice();
 	ApplyLamp();
+	ApplyFloorCut();   // a refined piece knows its layer only now: the floor view and the shadow are decided again
+	ApplyShadow();
 }
 
 // Whether the viewer is on a piece's outward side: outward · (viewpoint − piece) > 0. A small band either side of zero
@@ -181,6 +183,9 @@ ENexaViewDraw ANexaEntityActor::ViewDraw() const
 	// material with a tint of the same colour (ApplyColor), so the view the person chose is never overridden by a mark
 	// (2026-10-31, the owner's run of 09:15: the whole house was green glass with Real View selected)
 	if (Mark == ENexaProposalMark::Replaced) return ENexaViewDraw::Lifted;   // its new form is drawn in its place
+	// a floor at a time (2026-11-04, NEXA-3's dollhouse): the walls are cut low instead of turned to glass, so what stands is
+	// drawn solid; a proposal's mark shows as its tint, as in the real view
+	if (bFloorView) return ENexaViewDraw::Solid;
 	if (Mark != ENexaProposalMark::None) return bSeeInside ? ENexaViewDraw::Glass : ENexaViewDraw::Solid;
 	if (!bSeeInside || bHighlighted || bCoarse) return ENexaViewDraw::Solid;
 	if (Layer == TEXT("slab")) return ENexaViewDraw::Lifted;
@@ -272,11 +277,19 @@ void ANexaEntityActor::SetSeeInside(bool bOn)
 // glow (below) uses the same input and is never a lamp.
 void ANexaEntityActor::ApplyLamp()
 {
-	if (!Material || !IsLamp() || bCoarse) return;
-	const bool On = bSeeInside && !bHighlighted;
-	if (On == bLit) return;
-	bLit = On;
-	Material->SetVectorParameterValue(TEXT("Emissive"), On ? FLinearColor(1.6f, 1.35f, 0.95f, 1.f) : FLinearColor::Black);
+	// a window's pane at night (2026-11-04): NEXA-3's lit bulbs are seen through its glass from outside; NEXA's panes are solid,
+	// so at night a pane in a wall glows with the warm light of the room behind it, and the house reads as lived in
+	const bool bWindow = Layer == TEXT("wall") && MaterialName.Contains(TEXT("glass"));
+	if (!Material || bCoarse || (!IsLamp() && !bWindow)) return;
+	const bool On = IsLamp() ? (bSeeInside || bNight) && !bHighlighted   // at night the lamps are lit in every view (2026-11-04)
+	                         : bNight && !bHighlighted;
+	if (On == bLit && bNight == bLitForNight) return;
+	bLit = On; bLitForNight = bNight;
+	// by day the warm glow of the inside view; at night a lamp shines as one does in the dark: fifty times that, so a plate
+	// reads as a lit lamp under the night's exposure, as NEXA-3's lit bulbs do (2026-11-04: at the daytime glow, the night's
+	// pictures showed no lamp at all); a pane glows a quarter as bright as the lamp behind it
+	const float Glow = IsLamp() ? (bNight ? 50.f : 1.f) : 12.f;
+	Material->SetVectorParameterValue(TEXT("Emissive"), On ? FLinearColor(1.6f * Glow, 1.35f * Glow, 0.95f * Glow, 1.f) : FLinearColor::Black);
 }
 
 // A bead of light travels from the source along the route at about a metre a second, one every few metres; a piece
@@ -386,6 +399,41 @@ void ANexaEntityActor::ApplyDynamic(const FTransform& Offset)
 		T.SetScale3D(FVector(S.X, S.Y, S.Z * F));
 		T.SetTranslation(T.GetTranslation() - T.GetRotation().RotateVector(FVector(0.f, 0.f, S.Z * 100.f * (1.f - F) * 0.5f)));
 	}
+	// a floor at a time (2026-11-04): an upright wall of the shown storey stands on its base up to the cut and no higher, as
+	// a piece being built stands up to its fraction (only upright pieces are cut: ApplyFloorCut sets the height for no other)
+	if (CutTopCm < TNumericLimits<float>::Max())
+	{
+		const FVector Sc = T.GetScale3D();
+		const FQuat Rq = T.GetRotation();
+		if (Rq.GetUpVector().Z > 0.999f)
+		{
+			const float Half = static_cast<float>(Sc.Z) * 50.f, Mid = static_cast<float>(T.GetTranslation().Z);
+			const float Top = Mid + Half, Bottom = Mid - Half;
+			if (Top > CutTopCm && CutTopCm > Bottom + 0.5f)
+			{
+				const float Kept = CutTopCm - Bottom;
+				T.SetScale3D(FVector(Sc.X, Sc.Y, Sc.Z * Kept / (Top - Bottom)));
+				FVector Pos = T.GetTranslation(); Pos.Z = Bottom + Kept * 0.5f; T.SetTranslation(Pos);
+			}
+		}
+		else
+		{
+			// sloping along its own length (ApplyFloorCut, 2026-11-05): what stands above the cut is taken off its upper end and
+			// its lower end stays where it is - the box's height is its length's rise plus its thickness across
+			const FVector Ax = Rq.GetAxisX(), Ay = Rq.GetAxisY(), Az = Rq.GetAxisZ();
+			const float HalfL = static_cast<float>(Sc.X) * 50.f;
+			const float Across = static_cast<float>(FMath::Abs(Ay.Z) * Sc.Y * 50.0 + FMath::Abs(Az.Z) * Sc.Z * 50.0);   // half its height across its length
+			const float Rise = static_cast<float>(FMath::Abs(Ax.Z));
+			const float Mid = static_cast<float>(T.GetTranslation().Z), Bottom = Mid - Rise * HalfL - Across, Top = Mid + Rise * HalfL + Across;
+			if (Rise > 0.01f && Top > CutTopCm && CutTopCm > Bottom + 0.5f)
+			{
+				const float Length = 2.f * HalfL, Kept = FMath::Clamp((CutTopCm - Bottom - 2.f * Across) / Rise, 1.f, Length);
+				const FVector Downhill = Ax.Z > 0.0 ? -Ax : Ax;
+				T.SetScale3D(FVector(Sc.X * Kept / Length, Sc.Y, Sc.Z));
+				T.SetTranslation(T.GetTranslation() + Downhill * static_cast<double>((Length - Kept) * 0.5f));
+			}
+		}
+	}
 	// inside the home (2026-10-27): a piece that turns is swung about its pivot by the view's own angle (a fan's blade
 	// about the hub); the pivot follows the explode offset so an exploded fan still turns about its own hub
 	if (Turns() && AmbientYawDeg != 0.0)
@@ -442,6 +490,81 @@ void ANexaEntityActor::SetBuilt(double Fraction)
 // not, so its collision goes with it and comes back with it; isolation keeps its own way, as before.
 void ANexaEntityActor::RefreshVisibility()
 {
-	SetActorHiddenInGame(!(bIsolationVisible && BuiltFraction > 0.001) || bLifted);
-	if (Mesh) Mesh->SetCollisionEnabled(bLifted ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryOnly);
+	SetActorHiddenInGame(!(bIsolationVisible && BuiltFraction > 0.001) || bLifted || bCutAway);
+	if (Mesh) Mesh->SetCollisionEnabled(bLifted || bCutAway ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryOnly);
+}
+
+// ---- the look of a building (2026-11-04, the owner's request, copied from NEXA-3's web viewer)
+
+FBox ANexaEntityActor::BaseBoundsCm() const
+{
+	// the engine's basic shapes are 100 cm about their middle; the base transform carries the piece's size as scale
+	if (Proc && Proc->IsVisible()) return GetComponentsBoundingBox(true);
+	FBox Box(ForceInit);
+	for (int32 i = 0; i < 8; ++i)
+		Box += BaseTransform.TransformPosition(FVector(i & 1 ? 50.f : -50.f, i & 2 ? 50.f : -50.f, i & 4 ? 50.f : -50.f));
+	return Box;
+}
+
+void ANexaEntityActor::SetFloorCut(bool bOn, float OuterCm, float InnerCm)
+{
+	if (bFloorView == bOn && FloorCutOuterCm == OuterCm && FloorCutInnerCm == InnerCm) return;
+	const bool bWas = bFloorView;
+	bFloorView = bOn; FloorCutOuterCm = OuterCm; FloorCutInnerCm = InnerCm;
+	ApplyFloorCut();
+	if (bWas != bFloorView) { ApplyMaterialChoice(); ApplyColor(); }
+}
+
+void ANexaEntityActor::ApplyFloorCut()
+{
+	const bool bWasCut = bCutAway;
+	const float WasTop = CutTopCm;
+	bCutAway = false; CutTopCm = TNumericLimits<float>::Max();
+	if (bFloorView)
+	{
+		const FBox B = BaseBoundsCm();
+		const float CutPlane = Layer == TEXT("partition") ? FloorCutInnerCm : FloorCutOuterCm;
+		// what is cut where it crosses the plane: the walls, and (2026-11-05, the owner's review: a pipe or a cable riser stood
+		// up through the cut from the floor below, and a stair rose through it) the services and the structure - a stair's
+		// steps, its waist and its rails. Upright pieces stand up to the cut; a piece sloping along its own length and level
+		// across it (a stair's waist, a handrail) is shortened from its upper end (ApplyDynamic)
+		const bool bCuttable = !bCoarse && (Layer == TEXT("wall") || Layer == TEXT("partition") || Layer == TEXT("shell") || Layer == TEXT("service") || Layer == TEXT("structure"));
+		const FQuat R = BaseTransform.GetRotation();
+		const bool bUpright = R.GetUpVector().Z > 0.999f;
+		const bool bSloping = FMath::Abs(R.GetAxisX().Z) > 0.05 && FMath::Abs(R.GetAxisY().Z) < 0.01;
+		if (B.IsValid && static_cast<float>(B.Min.Z) >= CutPlane - 1.f) bCutAway = true;   // wholly above the cut: the storeys above, the roof
+		else if (B.IsValid && static_cast<float>(B.Max.Z) > CutPlane && bCuttable && (bUpright || bSloping))
+			CutTopCm = CutPlane;
+	}
+	if (bWasCut != bCutAway) RefreshVisibility();
+	if (WasTop != CutTopCm) ApplyDynamic(LastDynamic);
+}
+
+void ANexaEntityActor::SetNight(bool bOn)
+{
+	if (bNight == bOn) return;
+	bNight = bOn;
+	ApplyLamp();
+}
+
+bool ANexaEntityActor::CastsSunShadow() const
+{
+	// what a person reads as the house's shadow: its envelope and its structure; the many small pieces inside (fittings,
+	// pipes, people) never cast one - the shadow pass is the dominant cost on this machine (the constructor's note)
+	return bSunShadows && !bCoarse && (Layer == TEXT("wall") || Layer == TEXT("roof") || Layer == TEXT("slab") || Layer == TEXT("partition")
+	                                   || Layer == TEXT("structure") || Layer == TEXT("shell"));
+}
+
+void ANexaEntityActor::SetSunShadows(bool bOn)
+{
+	if (bSunShadows == bOn) return;
+	bSunShadows = bOn;
+	ApplyShadow();
+}
+
+void ANexaEntityActor::ApplyShadow()
+{
+	const bool bCast = CastsSunShadow();
+	if (Mesh && Mesh->CastShadow != bCast) Mesh->SetCastShadow(bCast);
+	if (Proc && Proc->CastShadow != bCast) Proc->SetCastShadow(bCast);
 }

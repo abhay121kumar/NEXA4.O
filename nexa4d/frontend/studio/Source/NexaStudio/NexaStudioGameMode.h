@@ -47,6 +47,57 @@ private:
 	void WriteCameraTest();
 	void EnsureEnvironment();
 	void PlaceGround(const FBox& BoundsCm);
+	FBox LastGroundBounds = FBox(ForceInit);   // what the room was last sized around, so a change of look sizes it again
+	// ---- The look of a building (2026-11-04, the owner's request: the look of the owner's NEXA-3 viewer, from
+	// backend/assets/knowledge/vocabulary/look-v1.json). A building, a house being sketched, or an empty world stands outdoors:
+	// grass to the horizon in the sky's haze, the plot and the road the brief gave, NEXA-3's trees, a sun that casts the house's
+	// shadow, and the light of the time of day the person chose (morning, afternoon, evening, night, or the day passing). Anything
+	// else keeps the white room and the studio lights. View only: nothing here reaches the world.
+	// FillTint (2026-11-05, the owner's review of the night): the fills' colours are multiplied by it - a moonlit blue at night, none by day
+	struct FTimeOfDay { FString Id, Word; float CompassDeg = 0.f, ElevationDeg = 0.f, SunStrength = 0.f, Fill = 0.f, Exposure = 1.f; FLinearColor SunColour = FLinearColor::White, SkyTint = FLinearColor::White, FillTint = FLinearColor::White; bool bLamps = false; };
+	struct FLightState { float CompassDeg = 0.f, ElevationDeg = 0.f, Sun = 0.f, Fill = 0.f, Exposure = 1.f, Lamps = 0.f; FLinearColor SunColour = FLinearColor::White, Sky = FLinearColor::White, FillTint = FLinearColor::White; };
+	struct FLook
+	{
+		bool bLoaded = false;
+		TArray<FTimeOfDay> Times; FString DefaultTime; float ChangeSeconds = 2.f, PassChangeSeconds = 7.f, PassHoldSeconds = 2.5f; TArray<FString> PassOrder;
+		FLinearColor FillSky = FLinearColor::White, FillGround = FLinearColor::Gray; float LuxPerStrength = 26.f, FillTopScale = 1.f, FillSideScale = 1.f, FillSideGroundShare = 0.5f, ExposureBias = -4.5f, ShadowDistanceFactor = 4.f, ShadowMinM = 100.f;
+		float HazeStartM = 55.f, HazeFullM = 260.f, HazeDensity = 0.02f, HazeBrightness = 25.f;
+		FLinearColor Ground = FLinearColor::Green; float GroundBelowM = 0.2f, GroundReachM = 600.f;
+		FLinearColor Plot = FLinearColor::Green; float PlotBelowM = 0.02f, PlotThicknessM = 0.04f, NoPlotMarginM = 3.f;
+		FLinearColor Road = FLinearColor::Gray, Curb = FLinearColor::Gray; float RoadWidthM = 4.8f, RoadGapM = 0.45f, RoadTopBelowM = 0.06f, RoadThicknessM = 0.06f, CurbGapM = 0.3f, CurbWidthM = 0.22f, CurbTopM = 0.04f, CurbBottomBelowM = 0.06f, RoadReachM = 260.f;
+		FLinearColor Trunk = FLinearColor::Gray; TArray<FLinearColor> Greens; float TrunkHeightM = 2.7f, TrunkRadiusM = 0.14f, SpreadM = 2.4f, DepthM = 2.f, BaseM = 2.6f, RiseM = 1.8f, RadiusM = 0.55f, RadiusExtraM = 0.65f;
+		int32 Clusters = 9, DistantCount = 14; float DistantRadiusM = 150.f, DistantScale = 3.f;
+		struct FNearTree { float OffSideM = 0.f, Along = 0.f, Scale = 1.f; }; TArray<FNearTree> Near;
+		float LampLumens = 0.f, LampReachM = 4.f, LampBelowM = 0.15f; FLinearColor LampColour = FLinearColor::White;   // the rooms' lights at night
+	};
+	FLook Look;
+	void LoadLook(class UNexaProjectionSubsystem* P);   // the look file, and the times of day handed to the subsystem for its buttons
+	void StepLook(float DeltaSeconds, class UNexaProjectionSubsystem* P);   // which look, where the outdoor pieces stand, the light now
+	void SetOutdoors(bool bOn);
+	void PlaceOutdoors(class UNexaProjectionSubsystem* P);
+	void ApplyLight(const FLightState& S, class UNexaProjectionSubsystem* P);
+	FLightState LightOf(const FString& TimeId) const;
+	class AStaticMeshActor* OutdoorPiece(class UStaticMesh* Mesh, const FLinearColor& Colour, bool bCastShadow);
+	void SetExposureBias(float Bias);
+	bool bOutdoors = false, bLookDecided = false;
+	float NotABuildingFor = 0.f;   // how long what is drawn has not been a building (seconds)
+	UPROPERTY() TArray<TObjectPtr<class ADirectionalLight>> StudioLights;
+	UPROPERTY() TArray<TObjectPtr<class ADirectionalLight>> FillLights;   // the hemisphere: above, below, three from the sides
+	UPROPERTY() TObjectPtr<class ADirectionalLight> Sun;
+	UPROPERTY() TArray<TObjectPtr<class AStaticMeshActor>> OutdoorPieces;
+	uint32 OutdoorSignature = 0, OutdoorQuick = 0;
+	// the rooms' lights at night (2026-11-05, the owner's review: interior illumination): one warm light under each lamp drawn,
+	// shining while looking inside; placed again when what is drawn changes (StepLampLights)
+	UPROPERTY() TArray<TObjectPtr<class APointLight>> LampLights;
+	TArray<TWeakObjectPtr<class ANexaEntityActor>> LampOf;
+	uint32 LampQuick = 0;
+	void StepLampLights(class UNexaProjectionSubsystem* P);
+	void SetCameraGround(bool bHas, float GroundAtCm);   // outdoors the eye stays above the ground a building stands on
+	bool bDayWasPassing = false;
+	FLightState LightFrom, LightTo, LightNow;
+	FString LightTarget;                 // the time of day the light is going to (or stands at)
+	float LightClock = 0.f, LightSeconds = 0.f, LightHold = 0.f;
+	bool bLightSet = false;
 	// The camera frames a NEW thing from the home angle; the same thing built again after a change keeps the person's
 	// view, and is fitted again only when it has outgrown what the camera was last fitted to (2026-10-02).
 	FString LastFramedRoot;

@@ -122,6 +122,9 @@ inline constexpr const char* kPlinthAreaRatesFile = "plinth-area-rates-v1.json";
 inline constexpr const char* kPlacesFile = "places-v1.json";
 /** The finishes and colours NEXA draws materials with, each with its source (2026-10-31). */
 inline constexpr const char* kFinishesFile = "finishes-v1.json";
+/** The world around a building and the light it stands in - the times of day, the ground, a road, the trees - each with its
+ *  source (2026-11-04, the owner's request: the look of the owner's NEXA-3 viewer). Read by the Studio's view only. */
+inline constexpr const char* kLookFile = "look-v1.json";
 
 /** The same rule as choosePack: NEXA_VOCABULARY_PACK names a folder, "none" switches it off, else the shipped folder is
  *  looked for above the anchors. */

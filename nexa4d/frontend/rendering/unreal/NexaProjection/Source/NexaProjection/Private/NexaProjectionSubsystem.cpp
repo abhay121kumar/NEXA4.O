@@ -335,6 +335,9 @@ void UNexaProjectionSubsystem::Tick(float DeltaTime)
 			ApplyDraftState();
 		}
 	}
+	// the storeys drawn now and the floor shown (2026-11-04): before the kernel's turn, since a draft before any build may
+	// stand with no kernel at all (P10_39, mistake 132)
+	RefreshStoreys();
 	if (!Kernel) return;
 	const double T0 = FPlatformTime::Seconds();
 	Kernel->tick(TickBudgetMs);
@@ -375,6 +378,7 @@ ANexaEntityActor* UNexaProjectionSubsystem::Spawn(uint64 Entity)
 	A->Configure(Coarse, true);
 	if (bViewPointKnown) A->SetViewPoint(LastViewPointCm);   // where the viewer is, before the view decides what is glass
 	A->SetSeeInside(bSeeInside);   // the view the person chose is applied to a piece as it arrives (as the explode is)
+	A->SetNight(bNight); A->SetSunShadows(bSunShadows);   // and the time of day's light (2026-11-04); the floor view follows in Tick
 	Actors.Add(Entity, A);
 	RefineQueue.Add(Entity);
 	SpawnedTotalCount++;
@@ -1379,6 +1383,8 @@ void UNexaProjectionSubsystem::Hide(uint64 Entity) { Hidden.Add(Entity); Refresh
 
 void UNexaProjectionSubsystem::SetSeeInside(bool bOn)
 {
+	// a floor at a time is a way of looking inside: it ends with it (2026-11-04)
+	if (!bOn && ShownStoreyIndex >= 0) { ShownStoreyIndex = -1; ApplyFloorView(); }
 	bSeeInside = bOn;
 	if (bOn) UpdateViewPoint(true);   // the pieces know where the viewer is before they decide what is glass
 	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetSeeInside(bOn);
@@ -2503,7 +2509,9 @@ void UNexaProjectionSubsystem::ShowProposalOverlay()
 		G->Configure(Item, false);
 		G->SetSeeInside(bSeeInside);
 		if (bViewPointKnown) G->SetViewPoint(LastViewPointCm);
+		G->SetNight(bNight); G->SetSunShadows(bSunShadows);   // the time of day's light (2026-11-04)
 		ProposalGhosts.Add(G);
+		ProposalGhostKeys.Add(UTF8_TO_TCHAR(Key.c_str()));   // which storey it stands on is read from its plan by this key
 		uint64 TrialId = 0;
 		if (P.trial) { const auto T = P.trial->state.ids.find(Key); if (T != P.trial->state.ids.end()) TrialId = static_cast<uint64>(T->second); }
 		ProposalGhostTrialIds.Add(TrialId);
@@ -2580,15 +2588,18 @@ void UNexaProjectionSubsystem::ShowProposalOverlay()
 			if (!bMarked) continue;
 			New[k].Actor->SetProposalMark(ENexaProposalMark::Added);
 			++Green;
-			if (StandsOutside(New[k].Key)) ++SeenOutside;
-			else if (SeenFromInside(New[k].Actor)) ++SeenInside;
+			// what is new on the outer walls, the roof or a floor counts as seen from outside too (2026-11-05: "add 2 windows"
+			// moved the front door, the furniture kept clear of its new swing, and those few pieces inside outweighed the new
+			// windows, which counted as nothing, so the view turned inside - P10_40)
+			if (StandsOutside(New[k].Key) || !SeenFromInside(New[k].Actor)) ++SeenOutside;
+			else ++SeenInside;
 		}
 		// the view goes where most of what is new stands (the live run of 2026-11-04 03:53: "make another bedroom" said on the
 		// open "add a balcony" draft held 75 new pieces of a bedroom inside and the one block on the roof; the block kept the
 		// outside view, and the bedroom could not be seen)
 		bInsideMatters = SeenInside > SeenOutside;
 		if (SeenInside > 0 && !bInsideMatters)
-			NEXA_UE_LOG(Display, TEXT("NexaProposalDrawn: #%llu - %d new pieces stand on no storey that stands (a new floor, the roof, what is on it), %d within the house, so it is seen from outside; the view is kept"), (unsigned long long)P.id, SeenOutside, SeenInside);
+			NEXA_UE_LOG(Display, TEXT("NexaProposalDrawn: #%llu - %d new pieces are seen from outside (the outer walls and their openings, the roof, a new floor, what stands on it), %d within the house, so it is seen from outside; the view is kept"), (unsigned long long)P.id, SeenOutside, SeenInside);
 		// A change within the walls cannot be seen from outside (the owner's journey of 2026-10-30: "add a bedroom" drew nothing
 		// a person could see): while such a proposal is drawn the view looks inside, and the view the person had comes back
 		// with it; Real View afterwards shows it solid, tinted
@@ -2759,7 +2770,7 @@ FBox UNexaProjectionSubsystem::OverlayBounds() const
 void UNexaProjectionSubsystem::ClearProposalOverlay()
 {
 	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) G->Destroy();
-	ProposalGhosts.Reset(); ProposalGhostTrialIds.Reset(); bDraftPlaying = false;
+	ProposalGhosts.Reset(); ProposalGhostTrialIds.Reset(); ProposalGhostKeys.Reset(); bDraftPlaying = false;
 	for (const uint64 E : ProposalMarked) if (ANexaEntityActor* Standing = ActorFor(E)) Standing->SetProposalMark(ENexaProposalMark::None);
 	ProposalMarked.Reset();
 	if (bProposalTurnedInsideOn) { bProposalTurnedInsideOn = false; SetSeeInside(false); }
@@ -2835,6 +2846,7 @@ void UNexaProjectionSubsystem::ShowSketchOverlay(const nexa::planning::CreationP
 		if (!G) continue;
 		G->Configure(Item, false);
 		if (!bAsHouse) G->SetProposalMark(ENexaProposalMark::Added);
+		G->SetNight(bNight); G->SetSunShadows(bSunShadows);   // the light of the time of day, as on every piece (2026-11-04)
 		SketchGhosts.Add(G);
 	}
 	bSketchIsAHouse = bAsHouse && SketchGhosts.Num() > 0;
@@ -3534,4 +3546,266 @@ bool UNexaProjectionSubsystem::LoadUnderstanding(const FString& Path, FString& O
 	NEXA_UE_LOG(Display, TEXT("NexaUnderstandingLoaded: %s"), *OutReply);
 	BuildFromUnderstanding();
 	return true;
+}
+
+// ---------------- the look of a building (2026-11-04, the owner's request, copied from the owner's NEXA-3 web viewer)
+//
+// Room tags, a floor at a time, and the light of the time of day. The storeys are the plan's own: every piece the storey
+// envelope builds carries the storey it stands on (`on_storey`, its level's part id); the standing house's pieces are found
+// by the keys it was built from, a draft's by the keys of its own plan. A storey's floor is where its rooms' floors lie (else
+// where its walls stand). Nothing here reaches the world.
+
+void UNexaProjectionSubsystem::RefreshStoreys()
+{
+	uint32 Sig = HashCombine(GetTypeHash(Shown), GetTypeHash(Actors.Num()));
+	Sig = HashCombine(Sig, GetTypeHash(ProposalGhosts.Num()));
+	Sig = HashCombine(Sig, GetTypeHash(OpenProposal.IsValid() ? OpenProposal->id : 0ull));
+	Sig = HashCombine(Sig, GetTypeHash(PendingRefinements()));
+	// the plan the standing world was built from, and its key-to-entity map, are kept when a build has landed - after its last
+	// piece is drawn (P10_42, 2026-11-04: read before them, the approved house had no storeys until something else moved)
+	Sig = HashCombine(Sig, HashCombine(GetTypeHash(static_cast<int32>(LastState.ids.size())), GetTypeHash(static_cast<int32>(LastPlanApplied.entities.size()))));
+	Sig = HashCombine(Sig, GetTypeHash(DesignVersion()));
+	// a draft drawn again holds new pieces (new actors), even when as many as before
+	if (ProposalGhosts.Num()) Sig = HashCombine(Sig, HashCombine(GetTypeHash(ProposalGhosts[0].Get()), GetTypeHash(ProposalGhosts.Last().Get())));
+	if (Sig == StoreySignature) return;
+	// while pieces are still landing every frame, read four times a second, not every frame (thousands of pieces)
+	const double Now = FPlatformTime::Seconds();
+	if (HasPendingProjectionWork() && StoreySignature != 0 && Now - StoreysReadAt < 0.25) return;
+	StoreysReadAt = Now;
+	StoreySignature = Sig;
+	Storeys.Reset(); StoreyOfPiece.Reset();
+	std::map<std::string, std::string> StoreyOfKey, NameOfKey;
+	auto ReadPlan = [&StoreyOfKey, &NameOfKey](const nexa::planning::CreationPlan& Plan)
+	{
+		for (const auto& E : Plan.entities)
+		{
+			const std::string On = nexa::creation::impact_detail::storeyOf(E);
+			if (!On.empty()) StoreyOfKey[E.key] = On;
+			NameOfKey[E.key] = E.name;
+		}
+	};
+	ReadPlan(LastPlanApplied);
+	if (OpenProposal.IsValid()) ReadPlan(OpenProposal->plan);
+	const float Big = TNumericLimits<float>::Max();
+	struct FSeen { float RoomMin, WallMin, AnyMin; };
+	TMap<FString, FSeen> Seen;
+	TArray<TPair<const ANexaEntityActor*, FString>> Pieces;
+	const FString RoomLayer = UTF8_TO_TCHAR(nexa::planning::vocabulary::plainRoleNoun("space", false).c_str());
+	auto Note = [&](const ANexaEntityActor* A, const std::string& Key)
+	{
+		if (!A) return;
+		const auto It = StoreyOfKey.find(Key);
+		if (It == StoreyOfKey.end()) return;
+		const FString On = UTF8_TO_TCHAR(It->second.c_str());
+		const FBox B = A->BaseBoundsCm();
+		if (!B.IsValid) return;
+		FSeen& Got = Seen.FindOrAdd(On, FSeen{Big, Big, Big});
+		const float Bottom = static_cast<float>(B.Min.Z);
+		if (A->LayerName() == RoomLayer) Got.RoomMin = FMath::Min(Got.RoomMin, Bottom);
+		else if (A->LayerName() == TEXT("wall") || A->LayerName() == TEXT("partition")) Got.WallMin = FMath::Min(Got.WallMin, Bottom);
+		Got.AnyMin = FMath::Min(Got.AnyMin, Bottom);
+		Pieces.Add(TPair<const ANexaEntityActor*, FString>(A, On));
+	};
+	for (const auto& Built : LastState.ids) Note(ActorFor(static_cast<uint64>(Built.second)), Built.first);
+	for (int32 i = 0; i < ProposalGhosts.Num() && i < ProposalGhostKeys.Num(); ++i)
+		if (ProposalGhosts[i].IsValid()) Note(ProposalGhosts[i].Get(), std::string(TCHAR_TO_UTF8(*ProposalGhostKeys[i])));
+	for (const auto& Each : Seen)
+	{
+		FStorey St; St.Id = Each.Key;
+		St.BaseCm = Each.Value.RoomMin < Big ? Each.Value.RoomMin : Each.Value.WallMin < Big ? Each.Value.WallMin : Each.Value.AnyMin;
+		const auto Named = NameOfKey.find(std::string(TCHAR_TO_UTF8(*Each.Key)));
+		St.Name = Named != NameOfKey.end() && !Named->second.empty() ? FString(UTF8_TO_TCHAR(Named->second.c_str())) : Each.Key;
+		Storeys.Add(St);
+	}
+	Storeys.Sort([](const FStorey& L, const FStorey& R) { return L.BaseCm < R.BaseCm; });
+	TMap<FString, int32> IndexOf;
+	for (int32 i = 0; i < Storeys.Num(); ++i) IndexOf.Add(Storeys[i].Id, i);
+	for (const auto& Piece : Pieces) StoreyOfPiece.Add(Piece.Key, IndexOf.FindRef(Piece.Value));
+	if (ShownStoreyIndex >= Storeys.Num()) ShownStoreyIndex = Storeys.Num() - 1;
+	ApplyFloorView();   // pieces that arrived or were drawn again take the floor shown
+}
+
+// NEXA-3's dollhouse cuts: web/renderer.js, `DOLL_EXT = 1400, DOLL_INT = 1150` (mm above the storey's floor): the outer walls
+// cut higher than the walls between rooms, so every room reads from above
+static constexpr float GNexaFloorCutOuterCm = 140.f, GNexaFloorCutInnerCm = 115.f;
+
+void UNexaProjectionSubsystem::ApplyFloorView()
+{
+	const bool bOn = ShownStoreyIndex >= 0 && Storeys.IsValidIndex(ShownStoreyIndex);
+	const float FloorCm = bOn ? Storeys[ShownStoreyIndex].BaseCm : 0.f;
+	auto Cut = [bOn, FloorCm](ANexaEntityActor* A) { if (A) A->SetFloorCut(bOn, FloorCm + GNexaFloorCutOuterCm, FloorCm + GNexaFloorCutInnerCm); };
+	for (auto& Pair : Actors) Cut(Pair.Value);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) Cut(G.Get());
+}
+
+void UNexaProjectionSubsystem::SetShownStorey(int32 Index)
+{
+	StoreySignature = 0; RefreshStoreys();   // read now, not on the next tick
+	const int32 Want = Storeys.IsValidIndex(Index) ? Index : -1;
+	if (Want >= 0 && !bSeeInside) SetSeeInside(true);   // a floor at a time is a way of looking inside
+	ShownStoreyIndex = Want;
+	ApplyFloorView();
+	int32 Away = 0;
+	for (const auto& Pair : Actors) if (Pair.Value && Pair.Value->CutAwayByFloor()) ++Away;
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid() && G->CutAwayByFloor()) ++Away;
+	if (Want < 0) NEXA_UE_LOG(Display, TEXT("NexaView: the whole house (%d storeys drawn)"), Storeys.Num());
+	else NEXA_UE_LOG(Display, TEXT("NexaView: a floor at a time - %s alone, its outer walls cut at %.0f cm above its floor and the walls between rooms at %.0f cm; %d pieces above it lifted away; %d storeys drawn"),
+		*Storeys[Want].Name, GNexaFloorCutOuterCm, GNexaFloorCutInnerCm, Away, Storeys.Num());
+}
+
+TArray<FString> UNexaProjectionSubsystem::StoreyNames() const
+{
+	TArray<FString> Out;
+	for (const FStorey& St : Storeys) Out.Add(St.Name);
+	return Out;
+}
+
+TArray<UNexaProjectionSubsystem::FRoomTag> UNexaProjectionSubsystem::RoomTags() const
+{
+	TArray<FRoomTag> Out;
+	const FString RoomLayer = UTF8_TO_TCHAR(nexa::planning::vocabulary::plainRoleNoun("space", false).c_str());
+	auto Take = [&](const ANexaEntityActor* A, uint64 Entity)
+	{
+		if (!A || A->LayerName() != RoomLayer) return;
+		if (A->IsHidden() || A->LiftedByView() || A->CutAwayByFloor() || A->ProposalMark() == ENexaProposalMark::Replaced) return;
+		const FBox B = A->BaseBoundsCm();
+		if (!B.IsValid) return;
+		FRoomTag T; T.Entity = Entity; T.Name = A->EntityName;
+		// the name a person says back: NEXA's note in brackets ("Kitchen (assumed)") stays in the reply's Assumed block, not on the tag
+		int32 Note = INDEX_NONE;
+		if (T.Name.EndsWith(TEXT(")")) && T.Name.FindLastChar(TEXT('('), Note) && Note > 0) T.Name = T.Name.Left(Note).TrimEnd();
+		T.CentreCm = FVector(B.GetCenter().X, B.GetCenter().Y, B.Max.Z);
+		T.ExtentCm = FVector2D(B.GetSize().X, B.GetSize().Y);
+		// in feet, as NEXA-3 names a room ("hall 18'x13'"): the plot of the brief is in feet, and so is a person's room
+		T.WidthFeet = FMath::RoundToInt(static_cast<float>(B.GetSize().X) / 30.48f);
+		T.DepthFeet = FMath::RoundToInt(static_cast<float>(B.GetSize().Y) / 30.48f);
+		const int32* On = StoreyOfPiece.Find(A);
+		T.Storey = On ? *On : -1;
+		T.Purpose = UTF8_TO_TCHAR(nexa::planning::vocabulary::roomPurposeOf(std::string(TCHAR_TO_UTF8(*A->EntityName))).c_str());
+		T.bSelected = Entity != 0 && Entity == SelectedId;
+		Out.Add(T);
+	};
+	for (const auto& Pair : Actors) Take(Pair.Value, Pair.Key);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) Take(G.Get(), 0);
+	// how much a tag matters to the reader, as NEXA-3's labelTier: where people live and cook, and the biggest room they
+	// sleep in on each storey, always speak; the other rooms they sleep or work in when there is room; the rest (washing,
+	// storing, passing) when the view gives them room
+	TMap<int32, int32> Biggest;
+	for (int32 i = 0; i < Out.Num(); ++i)
+		if (Out[i].Purpose == TEXT("sleep"))
+		{
+			const int32* Was = Biggest.Find(Out[i].Storey);
+			if (!Was || Out[*Was].ExtentCm.X * Out[*Was].ExtentCm.Y < Out[i].ExtentCm.X * Out[i].ExtentCm.Y) Biggest.Add(Out[i].Storey, i);
+		}
+	for (int32 i = 0; i < Out.Num(); ++i)
+	{
+		const FString& Pu = Out[i].Purpose;
+		const int32* Big = Biggest.Find(Out[i].Storey);
+		Out[i].Tier = Pu == TEXT("live") || Pu == TEXT("cook") || (Pu == TEXT("sleep") && Big && *Big == i) ? 1 : Pu == TEXT("sleep") || Pu == TEXT("work") ? 2 : 3;
+	}
+	return Out;
+}
+
+float UNexaProjectionSubsystem::GroundLevelCm() const
+{
+	// the backend's own rule (construction_schedule.hpp): a piece below the first storey's elevation lies in the ground - so
+	// the ground is at the lowest storey's elevation, and the foundation under it is buried (2026-11-04: the ground first
+	// stood at the foot of the foundation, and the house stood on a block 1.5 m tall)
+	{
+		double Elevation = TNumericLimits<double>::Max();
+		auto Levels = [&Elevation](const nexa::planning::CreationPlan& Plan)
+		{
+			for (const auto& E : Plan.entities)
+				if (E.components.is_object() && E.components.contains("state") && E.components.at("state").is_object() && E.components.at("state").contains("storey_height_m"))
+				{
+					const auto& St = E.components.at("state");
+					Elevation = FMath::Min(Elevation, St.contains("elevation_m") && St.at("elevation_m").is_number() ? St.at("elevation_m").get<double>() : 0.0);
+				}
+		};
+		Levels(LastPlanApplied);
+		if (OpenProposal.IsValid()) Levels(OpenProposal->plan);
+		if (Elevation < TNumericLimits<double>::Max() && !Storeys.IsEmpty()) return static_cast<float>(Elevation * NexaRender::kMetresToCm);
+	}
+	// no storeys (a sketch, a thing that is not a building): the bottom of the lowest slab drawn, so nothing of it is buried
+	const float Big = TNumericLimits<float>::Max();
+	float Lowest = Big, AnyLowest = Big;
+	auto Look = [&](const ANexaEntityActor* A)
+	{
+		if (!A) return;
+		const FBox B = A->BaseBoundsCm();
+		if (!B.IsValid) return;
+		const float Bottom = static_cast<float>(B.Min.Z);
+		if (A->LayerName() == TEXT("slab")) Lowest = FMath::Min(Lowest, Bottom);
+		else if (A->LayerName() != TEXT("service")) AnyLowest = FMath::Min(AnyLowest, Bottom);
+	};
+	for (const auto& Pair : Actors) Look(Pair.Value);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) Look(G.Get());
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : SketchGhosts) if (G.IsValid()) Look(G.Get());
+	return Lowest < Big ? Lowest : AnyLowest < Big ? AnyLowest : 0.f;
+}
+
+FBox UNexaProjectionSubsystem::BuildingFootprintCm() const
+{
+	FBox Out(ForceInit);
+	for (const auto& Pair : StoreyOfPiece) if (Pair.Key) Out += Pair.Key->BaseBoundsCm();
+	if (!Out.IsValid) for (const TWeakObjectPtr<ANexaEntityActor>& G : SketchGhosts) if (G.IsValid() && G->LayerName() != TEXT("service")) Out += G->BaseBoundsCm();
+	return Out;
+}
+
+bool UNexaProjectionSubsystem::BriefPlotCm(FVector2D& OutSizeCm) const
+{
+	const nexa::knowledge::BriefRead* Brief = Understanding.IsValid() && Understanding->ok ? &Understanding->validated.graph.brief
+	                                         : !Revisions.empty() ? &Revisions.current().understanding.validated.graph.brief : nullptr;
+	if (!Brief || Brief->site_m.size() != 2 || Brief->site_m[0] <= 0.0 || Brief->site_m[1] <= 0.0) return false;
+	OutSizeCm = FVector2D(Brief->site_m[0] * 100.0, Brief->site_m[1] * 100.0);
+	return true;
+}
+
+bool UNexaProjectionSubsystem::BriefRoadSide(FString& OutSide) const
+{
+	const nexa::knowledge::BriefRead* Brief = Understanding.IsValid() && Understanding->ok ? &Understanding->validated.graph.brief
+	                                         : !Revisions.empty() ? &Revisions.current().understanding.validated.graph.brief : nullptr;
+	if (!Brief) return false;
+	// a fact that places the thing by a side is the brief's road beside it (the brief's facts: "side", a road's side)
+	for (const auto& F : Brief->facts)
+		if (F.measure == "side") { OutSide = UTF8_TO_TCHAR(F.side.c_str()); return true; }
+	return false;
+}
+
+void UNexaProjectionSubsystem::SetTimesOfDay(const TArray<FString>& Ids, const TArray<FString>& Words, const FString& Default)
+{
+	TodIds = Ids; TodWords = Words;
+	if (TodNow.IsEmpty() || !TodIds.Contains(TodNow)) TodNow = TodIds.Contains(Default) ? Default : (TodIds.Num() ? TodIds[0] : FString());
+}
+
+void UNexaProjectionSubsystem::SetTimeOfDay(const FString& Id, bool bByThePassingDay)
+{
+	if (!TodIds.Contains(Id)) return;
+	TodNow = Id;
+	if (!bByThePassingDay) bDayPassing = false;   // a time chosen stops the day passing, as NEXA-3's buttons do
+	NEXA_UE_LOG(Display, TEXT("NexaLight: the time of day is %s%s"), *Id, bByThePassingDay ? TEXT(" (the day passing)") : TEXT(""));
+}
+
+void UNexaProjectionSubsystem::SetDayPassing(bool bOn)
+{
+	bDayPassing = bOn;
+	NEXA_UE_LOG(Display, TEXT("NexaLight: the day %s"), bOn ? TEXT("passes on its own") : TEXT("stands still"));
+}
+
+void UNexaProjectionSubsystem::SetNight(bool bOn)
+{
+	if (bNight == bOn) return;
+	bNight = bOn;
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetNight(bOn);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) G->SetNight(bOn);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : SketchGhosts) if (G.IsValid()) G->SetNight(bOn);
+}
+
+void UNexaProjectionSubsystem::SetSunShadows(bool bOn)
+{
+	if (bSunShadows == bOn) return;
+	bSunShadows = bOn;
+	for (auto& Pair : Actors) if (Pair.Value) Pair.Value->SetSunShadows(bOn);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : ProposalGhosts) if (G.IsValid()) G->SetSunShadows(bOn);
+	for (const TWeakObjectPtr<ANexaEntityActor>& G : SketchGhosts) if (G.IsValid()) G->SetSunShadows(bOn);
 }

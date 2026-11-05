@@ -48,7 +48,15 @@ struct SpatialDefaults {
   // a counted part beyond this is a runaway answer, not a home: four sides, a few storeys, a few windows to a side
   int max_opening_copies = 24;
   int max_stair_copies = 4;
+  // A flight's steps: a riser of at most 190 mm and a tread of at least 250 mm, the limits NBC 2016 sets for a residence as
+  // the guides that quote it report them (studiomatrx.org, infralens.in; the code's own text was not read). The run a stair
+  // is given when nobody says how long is the one these steps need between the floors it joins (2026-11-05: a flat 3 m gave
+  // a 2.5 m storey treads of 231 mm).
+  double stair_max_riser_m = 0.19, stair_min_tread_m = 0.25;
 };
+
+/** How many risers a flight needs to climb `rise` metres with none taller than `maxRiser`: never fewer than two. */
+inline int stairRisers(double rise, double maxRiser) { return std::max(2, static_cast<int>(std::ceil(rise / std::max(0.05, maxRiser) - 1e-9))); }
 
 namespace storey_detail {
 using nexa::planning::PhysicalSystemPlan;
@@ -392,9 +400,13 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
     // a stated width or length (the run along the floor) is honoured; how high it climbs is the floors' to say
     const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);
     const double hx = W.x_m / 2.0, hy = W.y_m / 2.0;
-    s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(3.0, W.x_m - 2.5), 1.0, std::max(1.0, W.x_m - 1.0));
+    // the run its steps need between the two floors (see SpatialDefaults), within the plan as before
+    double rise = 0.0;
+    for (const auto& L : cp.levels) { if (L.index == s.from_level) rise -= L.elevation_m; if (L.index == s.to_level) rise += L.elevation_m; }
+    const double needed = rise > 0.0 ? (stairRisers(rise, d.stair_max_riser_m) - 1) * d.stair_min_tread_m : 3.0;
+    s.y_m = hy - 1.5; s.width_m = statedOr(g, p.id, "width", 1.0, 0.5, 4.0); s.run_m = statedOr(g, p.id, "length", std::min(needed, W.x_m - 2.5), 1.0, std::max(1.0, W.x_m - 1.0));
     if (!(g.largestOf(p.id, "width") >= 0.5 && g.largestOf(p.id, "width") <= 4.0) || !(g.largestOf(p.id, "length") >= 1.0))
-      cp.assume(p.id, "size", num(s.width_m) + " m wide, running " + num(s.run_m) + " m along the floor", "nobody said how big; NEXA's usual stair when none is said",
+      cp.assume(p.id, "size", num(s.width_m) + " m wide, running " + num(s.run_m) + " m along the floor", "nobody said how big; NEXA's usual stair when none is said: as long as its steps need, risers of at most 190 mm and treads of at least 250 mm (NBC 2016's limits for a residence)",
                 "convention", "make the " + p.name + " 1.2 m wide");
     const int copies = std::clamp(p.count, 1, d.max_stair_copies);
     for (int c = 0; c < copies; ++c) {

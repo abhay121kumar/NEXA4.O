@@ -888,28 +888,118 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
           range(p.components, "width", 0.3, std::min(6.0, len - 0.2)); range(p.components, "height", 0.3, std::min(5.0, w.height_m - o->sill_m - 0.1));
         }
         plan.entities.push_back(std::move(p));
+        // its frame (2026-11-05, the owner's review: a leaf or a pane standing bare in a hole read as unfinished): a member
+        // 60 mm wide up each side and across the top, and across the bottom of a window; a mullion between the two
+        // shutters of a window wider than 0.9 m. As deep as the wall up to 100 mm (a door frame is usually about 100 by
+        // 60 mm). Teak round a door and white round a window, unless a material was said for the opening. It stands in the
+        // gap, deeper than the leaf or pane, so it covers their edges.
+        if (x1 - x0 > 0.15 && z1 - z0 > 0.15) {
+          const double fw = 0.06, fd = std::min(w.thickness_m, 0.10);
+          const bool isDoor = o->kind != "window";
+          std::string frameMaterial = cp.materialOf(o->part_id, isDoor ? "teak" : "white");
+          if (frameMaterial.find("glass") != std::string::npos) frameMaterial = isDoor ? "teak" : "white";   // the pane is the glass, never its frame
+          auto member = [&](const std::string& side, double ax0, double ax1, double az0, double az1) {
+            if (ax1 - ax0 <= 0.01 || az1 - az0 <= 0.01) return;
+            // a piece of its wall, built with it and named as the wall's other pieces are ("frame 1, left, of the south wall"):
+            // the opening itself is the leaf or the pane, built last
+            PlannedEntity e; e.key = w.id + "/frame " + std::to_string(k) + ", " + side; e.semantic_type = "understood.piece"; e.parent_key = w.id;
+            e.name = "frame " + std::to_string(k) + ", " + side + ", of the " + w.side + " wall";
+            e.components = Json{{"geometry", box(ax1 - ax0, fd, az1 - az0)}, {"material", material(frameMaterial)}, {"state", Json::object()},
+                                {"placement", placement((ax0 + ax1) / 2.0 - len / 2.0, 0.0, (az0 + az1) / 2.0 - w.height_m / 2.0)}};
+            plan.entities.push_back(std::move(e));
+          };
+          member("left", x0, x0 + fw, z0, z1);
+          member("right", x1 - fw, x1, z0, z1);
+          member("top", x0 + fw, x1 - fw, z1 - fw, z1);
+          if (!isDoor) member("bottom", x0 + fw, x1 - fw, z0, z0 + fw);
+          if (!isDoor && x1 - x0 > 0.9) member("middle", (x0 + x1) / 2.0 - 0.025, (x0 + x1) / 2.0 + 0.025, z0 + fw, z1 - fw);
+        }
         cursor = x1;
       }
       piece("segment " + std::to_string(++k), cursor, len, 0.0, w.height_m);
     }
 
-    // ---- stairs: a sloped flight from one floor to the next
+    // ---- stairs: a flight from one floor to the next, as it is climbed (2026-11-05, the owner's review: one sloped plank
+    //      from floor to floor read as a ramp, and it rose through the floor above). The part is the flight's waist - the
+    //      sloped slab every step stands on, along the line through the steps' inner corners - and its pieces are the steps
+    //      and a handrail on each side that no wall stands beside. Risers of at most 190 mm (NBC 2016's limit for a
+    //      residence, as reported); the treads share the run (the planner gives it the 250 mm treads need when it can). The
+    //      floor above is not opened over it yet: its slab is one part of the plan (said in the limitations).
     for (const auto& s : cp.stairs) {
       const auto lower = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& L) { return L.index == s.from_level; });
       const auto upper = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& L) { return L.index == s.to_level; });
       if (lower == cp.levels.end() || upper == cp.levels.end()) continue;
       const double rise = upper->elevation_m - lower->elevation_m, run = std::max(0.5, s.run_m);
-      const double length = std::hypot(run, rise), pitchDeg = -std::atan2(rise, run) * 180.0 / kPi;
+      const int risers = stairRisers(rise, defaults_.stair_max_riser_m);
+      const double riser = rise / risers, tread = run / (risers - 1);
+      // the waist: from the foot of the first riser to the foot of the last, one riser below the floor above, 0.15 m thick
+      const double waistRise = rise - riser, waistT = 0.15;
+      const double slope = std::atan2(waistRise, run), length = std::hypot(run, waistRise), pitchDeg = -slope * 180.0 / kPi;
       // a copy of a counted staircase ("staircase#2") is that part too, named as the window copies are
       const std::string base = s.part_id.substr(0, s.part_id.find('#'));
       const std::string stairName = cp.nameOf(base) + (s.part_id.find('#') == std::string::npos ? std::string() : " " + s.part_id.substr(s.part_id.find('#') + 1));
-      Json c{{"geometry", box(length, s.width_m, 0.2)}, {"material", material(cp.materialOf(base, "wood"))}, {"state", Json{{"rise_m", rise}, {"run_m", run}}},
+      const std::string stairMaterial = cp.materialOf(base, "wood");
+      Json c{{"geometry", box(length, s.width_m, waistT)}, {"material", material(stairMaterial)},
+             {"state", Json{{"rise_m", rise}, {"run_m", run}, {"risers", risers}, {"riser_m", riser}, {"tread_m", tread}}},
              {"placement", placement(0, 0, 0, 0, pitchDeg, 0)}};
       builtSize(c, run, s.width_m, rise);   // how far it runs along the floor, how wide; how high it climbs is the floors'
       setBy(c, "height", "the floors it joins", lower->part_id);
       { const nexa::planning::Footprint W = cp.footprintWithin(s.from_level, s.to_level);   // the planner's own bounds for a stated run and width
         range(c, "length", 1.0, std::max(1.0, W.x_m - 1.0)); range(c, "width", 0.5, 4.0); }
-      add(s.part_id, stairName, "understood.part", "root", c, Vec{s.x_m + run / 2.0, s.y_m, lower->elevation_m + rise / 2.0});
+      // the waist's centre: its top surface runs through the steps' inner corners, (0, 0) to (run, rise - riser) from the foot
+      const double cx = s.x_m + run / 2.0, cz = lower->elevation_m + waistRise / 2.0 - (waistT / 2.0) / std::cos(slope);
+      add(s.part_id, stairName, "understood.part", "root", c, Vec{cx, s.y_m, cz});
+      // its pieces are placed in its own tilted frame; turned back by its slope so each stands upright
+      auto upright = [&](const std::string& suffix, const std::string& name, Json geom, const std::string& mat, double worldX, double worldY, double worldZ) {
+        const double dx = worldX - cx, dz = worldZ - cz;
+        const double lx = dx * std::cos(slope) + dz * std::sin(slope), lz = -dx * std::sin(slope) + dz * std::cos(slope);
+        PlannedEntity e; e.key = s.part_id + "/" + suffix; e.name = stairName + ", " + name; e.semantic_type = "understood.piece"; e.parent_key = s.part_id;
+        e.components = Json{{"geometry", std::move(geom)}, {"material", material(mat)}, {"state", Json::object()},
+                            {"placement", placement(lx, worldY - s.y_m, lz, 0.0, -pitchDeg, 0.0)}};
+        plan.entities.push_back(std::move(e));
+      };
+      // step k (1 .. risers - 1): its riser at (k - 1) treads from the foot, its tread k risers up; one riser tall, so its
+      // lower corner rests in the waist
+      for (int k = 1; k < risers; ++k)
+        upright("step " + std::to_string(k), "step " + std::to_string(k), box(tread, s.width_m, riser), stairMaterial,
+                s.x_m + (k - 0.5) * tread, s.y_m, lower->elevation_m + (k - 0.5) * riser);
+      // a handrail 0.9 m above the line of the nosings (NBC 2016 as reported: 900 mm from the nosing), on posts at the
+      // first and last step and about every metre between, on each side no wall stands beside. It ends 5 cm under the slab
+      // of the floor above (2026-11-05, measured on the owner's house: its upper posts stood 0.7 m up through the floor of
+      // the room above, which has no opening over the stair yet)
+      const double railH = 0.9, nose0z = lower->elevation_m + riser, nose1xFull = s.x_m + (risers - 2) * tread, nose1zFull = lower->elevation_m + (risers - 1) * riser;
+      const double railTop = upper->elevation_m - slabT - 0.05;
+      const double reach = nose1zFull > nose0z ? std::clamp((railTop - railH - nose0z) / (nose1zFull - nose0z), 0.0, 1.0) : 1.0;
+      const double nose1x = s.x_m + reach * (nose1xFull - s.x_m), nose1z = nose0z + reach * (nose1zFull - nose0z);
+      const double railRun = nose1x - s.x_m, railRise = nose1z - nose0z;
+      for (int side = -1; side <= 1; side += 2) {
+        const double y = s.y_m + side * (s.width_m / 2.0 - 0.03);
+        const bool walled = std::any_of(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) {
+          return w.level == s.from_level && std::fabs(w.y1 - w.y0) < 1e-6 && std::fabs(w.y0 - y) < w.thickness_m / 2.0 + 0.15 &&
+                 std::max(std::min(w.x0, w.x1), s.x_m) < std::min(std::max(w.x0, w.x1), s.x_m + run);
+        }) || std::any_of(layout.partitions.begin(), layout.partitions.end(), [&](const nexa::planning::WallRun& w) {
+          return w.level == s.from_level && std::fabs(w.y1 - w.y0) < 1e-6 && std::fabs(w.y0 - y) < w.thickness_m / 2.0 + 0.15 &&
+                 std::max(std::min(w.x0, w.x1), s.x_m) < std::min(std::max(w.x0, w.x1), s.x_m + run);
+        });
+        if (walled || railRun <= 0.1) continue;
+        const std::string which = side < 0 ? "south" : "north";
+        const double railLen = std::hypot(railRun, railRise), railPitch = -std::atan2(railRise, railRun) * 180.0 / kPi;
+        {
+          const double wx = s.x_m + railRun / 2.0, wz = nose0z + railRise / 2.0 + railH;
+          const double dx = wx - cx, dz = wz - cz;
+          PlannedEntity e; e.key = s.part_id + "/handrail, " + which; e.name = stairName + ", handrail on the " + which; e.semantic_type = "understood.piece"; e.parent_key = s.part_id;
+          // the rail keeps its own slope: turned back by the waist's, then on by the line of the nosings
+          e.components = Json{{"geometry", box(railLen, 0.05, 0.05)}, {"material", material("wood")}, {"state", Json::object()},
+                              {"placement", placement(dx * std::cos(slope) + dz * std::sin(slope), y - s.y_m, -dx * std::sin(slope) + dz * std::cos(slope), 0.0, -pitchDeg + railPitch, 0.0)}};
+          plan.entities.push_back(std::move(e));
+        }
+        const int posts = std::max(2, static_cast<int>(std::ceil(railRun / 1.0)) + 1);
+        for (int i = 0; i < posts; ++i) {
+          const double t = static_cast<double>(i) / (posts - 1);
+          const double px = s.x_m + t * railRun, foot = nose0z + t * railRise;
+          upright("post " + std::to_string(i + 1) + ", " + which, "post on the " + which, box(0.04, 0.04, railH), "wood", px, y, foot + railH / 2.0);
+        }
+      }
     }
 
     // ---- the roof over the top storey: the understanding's roof part, or an assumed one (a storeyed envelope has a roof)
@@ -1149,16 +1239,13 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     for (const auto& p : cp.placed) {
       const auto L = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& l) { return l.index == p.level; });
       const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
-      const nexa::planning::Footprint F = cp.footprintOf(level.index);
-      const double PX = F.x_m, PY = F.y_m;
-      const int n = slot[level.index]++;
-      const double x = -PX / 2.0 + 1.0 + (n % std::max(1, static_cast<int>(PX - 1.5))) * 1.0, y = -PY / 2.0 + 1.0 + (n / std::max(1, static_cast<int>(PX - 1.5))) * 1.0;
-      Json c{{"geometry", box(0.3, 0.3, 0.3)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}};
+      // where it stands is one rule with the services planner's, which keeps the fittings clear of it (placedMarkerAt)
+      const nexa::planning::PlanPoint at = placedMarkerAt(cp.footprintOf(level.index), slot[level.index]++, level.elevation_m);
+      Json c{{"geometry", box(kPlacedMarkerM, kPlacedMarkerM, kPlacedMarkerM)}, {"material", material(cp.materialOf(p.part_id, "plain"))}, {"state", Json{{"placed_inside", true}}}};
       // a marker, not the part's size: nothing here lays it out, so no size said for it would change what is drawn
-      builtSize(c, 0.3, 0.3, 0.3);
+      builtSize(c, kPlacedMarkerM, kPlacedMarkerM, kPlacedMarkerM);
       for (const char* m : {"length", "width", "height"}) setBy(c, m, "a marker NEXA draws for a part it has no layout for yet", "");
-      add(p.part_id, cp.nameOf(p.part_id), "understood.part", level.part_id, c,
-          Vec{std::min(x, PX / 2.0 - 0.5), std::min(y, PY / 2.0 - 0.5), level.elevation_m + 0.2});
+      add(p.part_id, cp.nameOf(p.part_id), "understood.part", level.part_id, c, Vec{at.x, at.y, at.z});
     }
 
     // ---- a part that is the answer's own name for a group of its rooms (2026-10-30): an entity, so the part is there and
@@ -1527,9 +1614,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const Vec at{f.at.x, f.at.y, f.at.z};
       // the way to the nearest wall of its room, for what stands against a wall (a sofa's back, a cistern, a pillow)
       double wx = 0.0, wy = -1.0;
+      bool inRoom = false; double rx0 = 0.0, ry0 = 0.0, rx1 = 0.0, ry1 = 0.0;
       if (!f.room_id.empty())
         for (const auto& region : layout.regions) {
           if (region.id != f.room_id) continue;
+          inRoom = true; rx0 = region.x0; ry0 = region.y0; rx1 = region.x1; ry1 = region.y1;
           const double left = f.at.x - region.x0, right = region.x1 - f.at.x, front = f.at.y - region.y0, back = region.y1 - f.at.y;
           const double least = std::min({left, right, front, back});
           if (least == left) { wx = -1.0; wy = 0.0; } else if (least == right) { wx = 1.0; wy = 0.0; } else if (least == front) { wx = 0.0; wy = -1.0; } else { wx = 0.0; wy = 1.0; }
@@ -1538,6 +1627,16 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       const bool turned = std::fabs(f.yaw_deg) > 1e-6;
       const double ex = (turned ? f.width_m : f.length_m) / 2.0, ey = (turned ? f.length_m : f.width_m) / 2.0;   // half extents on the plan's axes
       const double toWall = std::fabs(wx) > 0.0 ? ex : ey;
+      // the way from its middle to the wall a piece of furniture stands against, on one of its OWN axes: `ofLength` for an
+      // end of its longer side (a bed's head, a WC's cistern), otherwise for a longer side (a sofa's back, a counter's
+      // back) - of the two, the one nearer a wall of its room (2026-11-05: once a piece has moved clear of a door, the
+      // nearest wall of its room need not be the one it stands against, and a back on the nearest wall then stood at an end)
+      auto againstWall = [&](bool ofLength, double& ax, double& ay) {
+        const bool onX = ofLength ? ex >= ey : ex < ey;
+        ax = 0.0; ay = 0.0;
+        if (onX) ax = inRoom && f.at.x - rx0 > rx1 - f.at.x ? 1.0 : -1.0;
+        else ay = inRoom && f.at.y - ry0 > ry1 - f.at.y ? 1.0 : -1.0;
+      };
       Json c{{"bounding", {{"x", f.length_m}, {"y", f.width_m}, {"z", f.height_m}}},
              {"state", Json{{"kind", f.kind}, {"mount", f.mount}, {"basis", f.basis}, {"source", f.source_note}, {"served_by", f.systems}}}};
       add(f.id, f.name + " (assumed)", "understood.piece", parent, c, at);
@@ -1561,26 +1660,65 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
                 Json{{"spin_deg_per_s", 200.0}, {"spin_pivot", Json::array({f.at.x, f.at.y, f.at.z})}});
         }
       } else if (f.kind == "sink") {
-        piece("counter", box(l, w, h), "wood", 0, 0, 0, yaw);
-        piece("bowl", box(0.50, 0.40, 0.18), "steel", 0, 0, h / 2.0 + 0.09, yaw);
-        piece("tap", cylinder(0.012, 0.25), "steel", wx * 0.22, wy * 0.22, h / 2.0 + 0.125);
+        // a counter as it is built (2026-11-05, the owner's review: one block read as a box): a plinth set 5 cm back from the
+        // front for the feet, the cupboards on it, a 4 cm stone worktop reaching 2 cm past their front, and the sink's bowl
+        // set into the worktop (a box standing on it read as a crate)
+        double bx = 0.0, by = 0.0; againstWall(false, bx, by);
+        const bool backOnX = std::fabs(bx) > 0.0;   // its back faces along x: its length runs along y
+        const double depth = 2.0 * (backOnX ? ex : ey), length = 2.0 * (backOnX ? ey : ex);
+        const double plinth = 0.10, top = 0.04;
+        piece("plinth", box(backOnX ? depth - 0.05 : length, backOnX ? length : depth - 0.05, plinth), "wood", bx * 0.025, by * 0.025, -h / 2.0 + plinth / 2.0);
+        piece("counter", box(backOnX ? depth : length, backOnX ? length : depth, h - plinth - top), "wood", 0, 0, (plinth - top) / 2.0);
+        piece("worktop", box(backOnX ? depth + 0.02 : length, backOnX ? length : depth + 0.02, top), "stone", -bx * 0.01, -by * 0.01, h / 2.0 - top / 2.0);
+        piece("bowl", box(backOnX ? 0.40 : 0.50, backOnX ? 0.50 : 0.40, 0.02), "steel", 0, 0, h / 2.0);
+        piece("tap", cylinder(0.012, 0.25), "steel", bx * 0.22, by * 0.22, h / 2.0 + 0.125);
       } else if (f.kind == "basin") {
         piece("bowl", box(l, w, 0.15), "white", 0, 0, h / 2.0 - 0.075, yaw);
         piece("pedestal", box(0.20, 0.20, h - 0.15), "white", 0, 0, -0.075, yaw);
         piece("tap", cylinder(0.012, 0.20), "steel", wx * 0.18, wy * 0.18, h / 2.0 + 0.10);
       } else if (f.kind == "wc") {
         piece("pan", box(l, w, h), "white", 0, 0, 0, yaw);
-        piece("cistern", box(turned ? 0.18 : l, turned ? l : 0.18, 0.40), "white", wx * (toWall - 0.09), wy * (toWall - 0.09), h);
+        // the cistern at the end of the pan against its wall (2026-11-05: on its own axis, as the bed's head)
+        double cx = 0.0, cy = 0.0; againstWall(true, cx, cy);
+        const double half = std::fabs(cx) > 0.0 ? ex : ey, across = 2.0 * (std::fabs(cx) > 0.0 ? ey : ex);
+        piece("cistern", box(std::fabs(cx) > 0.0 ? 0.18 : across, std::fabs(cx) > 0.0 ? across : 0.18, 0.40), "white", cx * (half - 0.09), cy * (half - 0.09), h);
       } else if (f.kind == "shower") {
         piece("tray", box(l, w, h), "white", 0, 0, 0, yaw);
         piece("head", box(0.12, 0.12, 0.06), "steel", wx * (toWall - 0.06), wy * (toWall - 0.06), 1.90);
       } else if (f.kind == "bed") {
         piece("base", box(l, w, 0.35), "wood", 0, 0, -0.075, yaw);
         piece("mattress", box(l - 0.1, w - 0.1, 0.20), "linen", 0, 0, 0.20, yaw);
-        piece("pillow", box(0.50, 0.30, 0.10), "white", wx * (toWall - 0.30), wy * (toWall - 0.30), 0.35, std::fabs(wx) > 0.0 ? 90.0 : 0.0);
+        // its head against a wall, at an end of its length: a headboard from the floor to 1.0 m, and a pillow for each
+        // sleeper - two side by side on a bed 1.2 m or wider (2026-11-05, the owner's review: one small pillow on a double
+        // bed). The furniture guides give a headboard 1.0 to 1.2 m from the floor and a pillow about 650 by 420 mm.
+        double hx = 0.0, hy = 0.0; againstWall(true, hx, hy);
+        const bool headOnX = std::fabs(hx) > 0.0;
+        const double half = headOnX ? ex : ey, across = 2.0 * (headOnX ? ey : ex);   // half its length; its width
+        const double foot = -0.25;   // the base's underside, on the floor (the base is 0.35 m tall, 0.075 m below the middle)
+        piece("headboard", box(headOnX ? 0.06 : across, headOnX ? across : 0.06, 1.0), "wood", hx * (half - 0.03), hy * (half - 0.03), foot + 0.5);
+        const double mattressHalf = across / 2.0 - 0.05;
+        const int sleepers = across >= 1.2 ? 2 : 1;
+        const double pillowW = sleepers == 2 ? std::min(0.65, mattressHalf - 0.02) : std::min(0.65, 2.0 * mattressHalf - 0.04);
+        for (int k = 0; k < sleepers; ++k) {
+          const double side = sleepers == 1 ? 0.0 : (k == 0 ? -0.5 : 0.5) * mattressHalf;   // across the bed
+          piece(sleepers == 1 ? std::string("pillow") : "pillow " + std::to_string(k + 1), box(headOnX ? 0.42 : pillowW, headOnX ? pillowW : 0.42, 0.12), "white",
+                hx * (half - 0.30) + (headOnX ? 0.0 : side), hy * (half - 0.30) + (headOnX ? side : 0.0), 0.36);
+        }
       } else if (f.kind == "sofa") {
-        piece("seat", box(l, w, 0.45), "cloth", 0, 0, -0.20, yaw);
-        piece("back", box(turned ? 0.25 : l, turned ? l : 0.25, h), "cloth", wx * (toWall - 0.125), wy * (toWall - 0.125), 0.0);
+        // its back against a wall along its length, and an arm at each end (2026-11-05, the owner's review: a seat and a back
+        // read as a bench): arms 15 cm wide and 0.62 m from the floor - the low end of the 0.61 to 0.81 m the furniture
+        // guides give - and the seat, 0.45 m high, between them
+        double bx = 0.0, by = 0.0; againstWall(false, bx, by);
+        const bool backOnX = std::fabs(bx) > 0.0;   // its back faces along x: its length runs along y
+        const double depth = 2.0 * (backOnX ? ex : ey), length = 2.0 * (backOnX ? ey : ex);
+        const double armW = 0.15, armH = 0.62, backT = 0.25, foot = -h / 2.0;
+        const double inner = std::max(0.3, length - 2.0 * armW);
+        piece("seat", box(backOnX ? depth : inner, backOnX ? inner : depth, 0.45), "cloth", 0, 0, foot + 0.225);
+        piece("back", box(backOnX ? backT : length, backOnX ? length : backT, h), "cloth", bx * (depth / 2.0 - backT / 2.0), by * (depth / 2.0 - backT / 2.0), 0.0);
+        for (int end = -1; end <= 1; end += 2) {
+          const double along = end * (length / 2.0 - armW / 2.0);
+          piece(end < 0 ? "arm 1" : "arm 2", box(backOnX ? depth : armW, backOnX ? armW : depth, armH), "cloth", backOnX ? 0.0 : along, backOnX ? along : 0.0, foot + armH / 2.0);
+        }
       } else if (f.kind == "table" || f.kind == "desk") {
         piece("top", box(l, w, 0.05), "wood", 0, 0, h / 2.0 - 0.025, yaw);
         int leg = 0;

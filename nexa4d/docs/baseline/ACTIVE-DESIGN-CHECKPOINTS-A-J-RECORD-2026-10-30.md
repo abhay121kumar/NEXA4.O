@@ -1474,3 +1474,164 @@ so "add a toilet" is a room on a floor, not a block on the roof.
 - Tally of the live runs of the owner's brief this night: 8 (01:57, 02:14, 03:37, 03:54, 04:29, 04:46, 05:54, 06:09);
   admitted 6, refused 2 (01:57 - fixed, F13; 06:09 - open, above). Each live answer is a new shape; the model's own
   answer time was 13 to 23 minutes against the "5 to 13 minutes" NEXA says, at 1.6 to 1.9 tokens a second.
+
+## M. The look of a building: NEXA-3's look in NEXA-4 (the owner's request of 2026-11-04 evening; built 22:45 to 00:45)
+
+**Asked.** With six pictures of the owner's NEXA-3 web viewer: "this time only ui improvement ... you need to add in this ui
+name tag ... for each room ... also add the sunlight, night ... we have seprate way to see gorund floor and 1st floor ...
+1) tag name is must 2) night, afternoon, morning 3) and you can see colour of the envineomot and house it look real ...
+make sure don't edit any file folder from the nexa 3 folder". A plan was written in the conversation, the owner approved it
+("yes start working now"): room tags with the size in feet, Morning / Afternoon / Evening (first) / Night and the day
+passing, a real outdoor scene and house colours, a floor at a time inside; nothing NEXA-3 has that is not asked (no car,
+water tank, dish, lamp posts, wires, compass, demo, tile grout or photo textures). NEXA-3 was read only; nothing in it changed.
+
+**Built.** All of it is the view: nothing reaches the world, no revision is recorded, the content hash never moves (P10_42).
+- The data, `backend/assets/knowledge/vocabulary/look-v1.json`: every number with the NEXA-3 file and line it came from
+  (visual-bible.json presets, gl/scene.js light and haze, gl/architecture.js lawn, road, curb and trees, renderer.js
+  colours); where NEXA-4 chose (the sun by the compass, the calibration), the file says so and why.
+- Outdoors (`NexaStudioGameMode`): a building, a house being sketched or an empty world stands on grass to the horizon in
+  NEXA-3's haze, with the plot the brief gave (60 by 30 feet here, long side along the house), the road the brief said
+  (on the front when no side is said), NEXA-3's three trees and its distant tree line; the sun casts the house's shadow;
+  NEXA-3's hemisphere light is five shadowless fills. Anything else keeps the white room. The ground is the lowest
+  storey's elevation - the planner's own rule (`construction_schedule.hpp`).
+- The times of day: chips in the top bar (Morning, Afternoon, Evening, Night, Day passing); a change eases in 2 s, the
+  passing day 7 s and holds 2.5 s, in NEXA-3's order; at night the lamps glow and window panes glow warm.
+- Room tags (`SNexaRoomTags` in the panel): each room's own name and its size in feet in NEXA-3's pill; NEXA-3's laws -
+  the real view names the chosen room only, Inside names every room, a floor at a time names its own; the rooms where people
+  live and cook, and the biggest bedroom of each storey, always speak; the others when the view gives them room; a room a
+  solid wall of another storey hides is not named; a tag that would lie on another moves by its own height.
+- A floor at a time: a chooser beside the tool rail while looking inside (Whole house, then each storey, top first); the
+  storey's walls cut at NEXA-3's 1.4 m (outer) and 1.15 m (between rooms), the storeys above and the roof lifted away.
+- House colours (`finishes-v1.json`): walls NEXA-3's cream #f3ecdd, inner walls its #f2ece0, the tiled roof a burnt-clay
+  terracotta (the old value drew salmon pink outdoors).
+- The tool rail, the timeline and the footer stand on glass, so their words read on grass and at night.
+
+**Checked.**
+- In-engine tests: 55 of 55 on the builds of 23:35 (54 + P10_42 failing - the test read one frame early; fixed), 23:58,
+  00:17 and 00:28 (the last on the final source). P10_42: every room of the draft named with its size and storey; two
+  storeys after "add 1floor more"; the ground floor alone lifts the floors above away and cuts its walls low; Real View ends
+  it; the lamps lit at night and dark by day; only the envelope casts the sun's shadow; the times of day; the brief's plot
+  (1828.8 by 914.4 cm) and road; the content hash never moves.
+- Three picture runs of the owner's brief (the live answer of 01:57, started from the saved answer; every control pressed
+  through its own handler), each at 1200x572 and 1920x1080, 21 steps: `third_party/ai_agent_debugging/pictures/live-verify/look-*`.
+  Measured (`scratch/active-design/png-sample.py`): the first run's lawn (197, 206, 139) against NEXA-3's (147, 164, 104),
+  the house on its 1.5 m foundation, the front in shade, a salmon roof, walls grey-green, the grey words on grass; the last
+  run's lawn (167, 178, 103), the house on the ground, the front lit by the evening sun, a terracotta roof, cream walls,
+  shadows of the house and the trees, the four rooms named on the ground floor, lamps and windows lit at night, 75 to 78
+  frames a second at 1200x572.
+- `check-plain-words.py` and `check-no-domain-literals.py`: 0 violations; `pack_location.hpp` compiled with the native g++.
+- The owner's way of starting (mistakes 150 and 151): `run-nexa.cmd` at 00:32 and again at 00:33, each closed by its
+  button, each pictured with the window itself (`pictures/owner-launch-look-1-003309.png`, `-2-003346.png`): the panel
+  laid out in 1200x572 after 30 s and 23 s, the time of day chips, the tool rail on glass clear of the view buttons, the
+  empty world outdoors.
+
+**The mistakes of this work** are 154 to 156 of the mistakes file (light numbers from a half-remembered model of the
+engines; the ground put at the foot of the foundation; a test that read one frame early).
+
+**Open for the owner's ruling.** Not committed. Night is dark, as NEXA-3's is (its exposure x0.75 kept). The rooms' sizes
+on the tags are what the planner laid out (here four rooms of 28 by 9 feet).
+
+## N. The owner's visual-quality brief of 2026-11-05 ("Incremental 4D Visual Quality Improvement", strict preservation)
+
+**Asked.** The owner's own run of 00:39 to 00:55 (`logs/app/run-nexa-app-20261105-003944.log`: "Create a small two-storey
+family home with a ground floor and a first floor.", then "make roof flat", then the times of day, Inside and the floors -
+on the draft, never approved) and 13 screenshots, with the brief: preserve the architecture, the conversation and proposal
+workflow, the times of day, the camera, Real View and Inside, the floors, the timeline, selection and the separation of a
+proposal from what is built; fix in order A layout and geometry, B walls and floors, C room labels, D furniture and
+fixtures, E materials (subtly), F lighting ("Correct the excessive darkness in Night mode"), G camera ("Avoid showing the
+underside of the building as the default view"); generic, never for this house; no requested size changed; no hard-coded
+visual fix. Part way: NEXA-3 is not the source - fix in NEXA-4, from published sources.
+
+**Baseline**, measured on the owner's own house (the answer of 00:43, `third_party/ai_agent_debugging/scratch/visual-quality/
+owner-0043-understanding.json`, built by `nexa build`, measured by `scratch/visual-quality/measure-world.py` into
+`owner-0043-measure.txt`):
+- the stair one sloped plank 3.9 m long at 40 degrees, its top inside the first floor's slab;
+- the sofa in the front door's swing, the table in the living room door's;
+- every room's switch 6 cm inside its partition;
+- the furniture as blocks: a sofa a seat and a back, a double bed with one small pillow, the kitchen counter one box with a
+  box standing on it for the sink; every door leaf and window pane standing bare in its hole;
+- night at about a sixth of the evening's light under a near-black sky (NEXA-3's numbers); the camera free to go under the
+  ground (by design, for any thing); a floor seen alone with risers and the stair standing up through its cut; Inside on the
+  whole house naming the ground floor's rooms through the first floor's floors.
+- Not a defect: "the kitchen's light inside the stair", which my script read off the sloped plank's world-axis box
+  (mistake 158).
+
+**Built** (generic: rules over the plan, the layout and what is drawn; no house, room or size of this run in the code).
+- A, the stair (`storey_planner.hpp`, `storey_envelope.hpp`): steps as built - risers of at most 190 mm and treads of at
+  least 250 mm (NBC 2016's limits for a residence as the guides quote them; the code's own text was not read), the stair's
+  run worked out from them; a waist under the steps; a handrail 0.9 m above the nosings on each side no wall stands beside,
+  on posts about a metre apart, ending 5 cm under the slab above. The owner's house: 13 steps of 179 by 250 mm at 36 degrees.
+- A, clear of the doors and the stairs (`service_planner.hpp`): a door keeps its leaf's sweep clear on both sides of its
+  wall (as deep as the leaf is wide and 5 cm past each side; interior guides give 750 to 900 mm, no code sets a number); a
+  stair its foot landing, its flight, its head landing and the ceiling over its flight; and the blocks drawn for parts with
+  no layout (one rule for where they stand, `placedMarkerAt`, shared with the envelope). A piece against a wall moves along
+  it to the nearest clear place, else to another wall of its room, turned to face out from it; a piece standing free moves
+  any way; furniture with no place left is left out and anything else stays; every move is said in the assumptions. The
+  owner's house: the table and Bedroom 2's bed moved along their rooms, the kitchen's light from over the stair, the sofa
+  to the living room's east wall; all eight doors clear.
+- A, a switch stands on its partition's face (`service_planner.hpp`).
+- D, furniture as it is built (`storey_envelope.hpp`): a sofa's arms (0.62 m, the low end of the 0.61 to 0.81 m the
+  furniture guides give); a bed's headboard to 1.0 m and a pillow for each sleeper (two on a bed 1.2 m or wider, 650 by
+  420 mm); a counter's plinth 5 cm back, its cupboards, a 4 cm stone worktop and the sink's bowl set into it; a WC's
+  cistern at its end against the wall - each on the side it stands against, read from its own axes, not the room's nearest
+  wall.
+- D, a frame in every door and window (60 mm members, as deep as the wall up to 100 mm, teak round a door and white round a
+  window unless a material was said; a mullion in a window wider than 0.9 m), pieces of their wall, built with it.
+- F, night (`look-v1.json` with its `night_note` and sources, the game mode): NEXA-4's own numbers - the exposure the
+  day's, the fill 0.30 in a moonlit blue (a new `fill_tint`; the other times have none), the moon 1.6, a deep-blue sky -
+  and a warm light (2,000 lm, 2700 K, reaching 4 m, no shadow) under each lamp while looking inside at night, in a draft as
+  in a built house.
+- G, the camera (`NexaCameraPawn`): outdoors, with a building on the ground, the eye stays 0.5 m above it - a tilt that
+  would carry it lower is not taken (the turn of the same drag is), a zoom or a pan stops there. In the white room and with
+  nothing built it goes anywhere, as before.
+- C, the tags (`NexaStudioPanel.cpp`): a room's floor on another storey hides a tag as a wall of another storey does; a tag
+  moved off another stays over its own room.
+- The floor view (`NexaEntityActor.cpp`): the services and the structure are cut at its plane as the walls are - upright
+  pieces up to it, a stair's waist and rails shortened from their upper end.
+- The proposal's view (`NexaProjectionSubsystem.cpp`): what is new on the outer walls, the roof or a floor counts as seen
+  from outside (the new frames and the furniture kept clear of a moved door had turned "add 2 windows" Inside; mistake 160).
+- Tests: P10_43 (the eye above the ground tilted round both ways, a zoom and a pan; the white room still goes under; a floor
+  alone cuts its pipes and its stair); D6 of the 11:28 run follows the words' own rule for a part named by its storey.
+
+**Checked.**
+- Native: the full build of 01:28 to 02:04, 78 of 80 suites (D6, the test's phrase; V9, my frames named "window"); fixed;
+  the eight suites these headers touch 8 of 8 at 02:20 and at 02:31 after the last backend change; the full build again
+  from 03:09 on the final source: 80 of 80 (`logs/build/native-20261105-030940.log`; plain words and no domain literals
+  among them).
+- The owner's way of starting: `run-nexa.cmd` at 03:31, the window itself pictured
+  (`pictures/owner-launch-visual-quality-033212.png`): the panel laid out in 1200x572 after 66 s, the empty world outdoors,
+  closed by its button; the log's only errors are the engine's own, the same four as in the owner's run of 00:39.
+- The owner's house measured after (`owner-0043-measure-after3.txt`): no fitting meets a wall, a piece of structure or
+  another fitting (seven did - every room's switch - and an eighth was my script's misreading, mistake 158); all eight
+  door swings clear (two were blocked); the stair as above; the 70 slab-and-partition
+  overlaps the same as before (walls standing up to the slab above).
+- Studio: 56 of 56 in-engine tests on the build of 02:42 (P10_40 failed on 02:38's - the view rule, fixed) and again on
+  02:54's (the harness's zoom control).
+- Pictures, the owner's own sentences ("Create a small two-storey family home with a ground floor and a first floor.",
+  "make roof flat", the times of day, Inside, the floors, then "approve"), each at 1200x572 and 1840x980:
+  `third_party/ai_agent_debugging/pictures/live-verify/visual-*-20261105-0246*/0249*` and, close and with the camera
+  tilted down, `visual2-*-20261105-0303*/0305*`; crops in `pictures/visual-quality/`. Seen: night readable - the sky deep
+  blue (47, 69, 100), a moonlit wall (101, 117, 130) against the evening's (217, 206, 176), a wall in shade (37, 49, 45)
+  against (171, 178, 109) (`scratch/active-design/png-sample.py`), the window panes lit in their frames; Inside at night
+  every room in its own warm light; the ground floor alone with the stair's steps, posts and rails and the risers cut at
+  its plane; the sofa with its arms, the bed with its headboard and two pillows, the WC's cistern at the wall, the counter
+  with its worktop; doors and windows in their frames; two tilts downward stopped the eye at 3.5 m, looking level at the
+  house on the ground ("eye=347 cm (kept above the ground)" in the run's log), where they would have gone under; in
+  whole-house Inside from above, the ground floor's kitchen and bedroom, under the first floor's rooms, are not named (five
+  rooms are, the ones the eye sees through the glass; which rule hid each of the two, the floor or a wall of the storey
+  above, the run does not say).
+
+**Not done, and why.**
+- The opening in the floor above a stair: a slab is one piece per storey (Option A), and the realisation tests G2 and G3
+  hold that the upper slab covers its storey whole. The stair's top steps stand inside that slab, out of sight from above,
+  and its rails end under it. An opening needs that rule changed: the owner's ruling.
+- The tags' sizes are the planner's (to the middle of a partition), as the room's card and NEXA's replies give them; wall
+  face to wall face a room is 6 cm less for each partition.
+- The gables' steps, a camera inside a wall, and materials beyond the frames, the worktop and the bowl: not changed.
+- Found in the pictures, not changed: the stair stands where the planner always puts it (1 m from the west wall, 1.5 m in
+  from the north), whatever room that is - here the kitchen, its flight 13 cm from the front of the counter, where a
+  person stands to use the sink. The layout gives a stair no space of its own; giving it one changes the floor plan, which
+  the brief rules out: the owner's ruling. Whole-house Inside names the rooms of both floors that the eye sees through the
+  glass walls; at 1200x572 five pills crowd a small house.
+
+**Open for the owner's ruling.** Not committed.

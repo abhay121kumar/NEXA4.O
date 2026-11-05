@@ -15,6 +15,7 @@
 //
 //   argv[1] result json      argv[2] the fixture folder qa/tests/fixtures/owner-20261021-chimney-windows
 #include <algorithm>
+#include <cstdio>
 #include <filesystem>
 #include <string>
 
@@ -141,10 +142,24 @@ int main(int argc, char** argv) {
     const auto a = nexa::application::amendUnderstanding(v.validated.graph, "add 2 windows on the ground floor at the front", &built);
     v.validated = WorldPlanningService::revalidate(v.validated);
     CompletionReport r1; const PlanOutcome after = service.planWithCompletion(v.validated, {}, {}, r1, 2);
-    const auto impact = nexa::creation::impactOf(nexa::creation::diffPlans(first.plan, after.plan), first.plan, after.plan);
+    const auto diff6 = nexa::creation::diffPlans(first.plan, after.plan);
+    const auto impact = nexa::creation::impactOf(diff6, first.plan, after.plan);
     const std::string said = impact.words();
+    std::string changedKeys; for (const auto& c : diff6.changed) changedKeys += c.key + "; ";
+    std::printf("D6 CHANGED %s\n", changedKeys.c_str());
     bool once = !impact.groups.empty();
-    for (const auto& grp : impact.groups) if (occurrences(said, "the " + grp.part + (grp.storeys.empty() ? std::string(" (") : " on the " + grp.storeys.front())) != 1) once = false;
+    // the words leave out a storey the part's own name already says ("the Ground Floor (1 piece)", change_impact.hpp phrase,
+    // 2026-10-30); the phrase looked for follows the same rule (2026-11-05: a piece of the Ground Floor itself - furniture
+    // keeping clear of the door the new windows moved - was named once and the test looked for "the Ground Floor on the
+    // Ground Floor")
+    // ("the Ground Floor (" also stands inside "the door on the Ground Floor (1 piece)", so a part said with no storey is
+    // counted where it is not the storey another part is on)
+    for (const auto& grp : impact.groups) {
+      const bool onAStorey = !grp.storeys.empty() && grp.part.find(grp.storeys.front()) == std::string::npos;
+      const std::size_t n = onAStorey ? occurrences(said, "the " + grp.part + " on the " + grp.storeys.front())
+                                      : occurrences(said, "the " + grp.part + " (") - occurrences(said, "on the " + grp.part + " (");
+      if (n != 1) once = false;
+    }
     h.check("D6_the_owners_add_of_windows_names_each_part_once", a.applied && after.ok && once && has(said, "Nothing else."), said);
   }
   return h.finish(result);

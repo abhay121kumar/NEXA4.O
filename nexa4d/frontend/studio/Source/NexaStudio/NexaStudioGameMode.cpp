@@ -14,6 +14,8 @@
 #include "Widgets/SWindow.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/DirectionalLight.h"
+#include "Engine/PointLight.h"
+#include "Components/PointLightComponent.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "GameFramework/GameUserSettings.h"
@@ -32,12 +34,15 @@
 #include "NexaPlayerController.h"
 #include "NexaProjectionSubsystem.h"
 #include "nexa/behaviour/evaluate.hpp"
+#include "nexa/knowledge/pack_location.hpp"
+#include "nexa/planning/opening_copies.hpp"
 #include "UnrealClient.h"
 #include "NexaRenderModel.h"
 #include "ShaderCompiler.h"
 #include "UnrealClient.h"
 
 #include <algorithm>
+#include <filesystem>
 
 // The evidence renderer uses a deterministic, non-physical exposure. AutoExposureBias is exposure compensation,
 // not an EV100 command-line value; treating it as EV100 produced clipped white evidence frames.
@@ -444,6 +449,21 @@ void ANexaStudioGameMode::StepUnderstandTest(float DeltaSeconds)
 //
 // Every piece is an engine primitive, so nothing new is loaded by path at run time and nothing can be quietly left
 // out of a cook.
+static void NexaWhiteRoomAir(UExponentialHeightFogComponent* F)
+{
+	// Thick enough that everything past a couple of metres is pure air. The walls are then never seen as
+	// walls - no corner, no seam, no horizon - only an even white that the thing stands in.
+	F->SetFogDensity(NexaEnvFloat(TEXT("NEXA_FOG_DENSITY"), 2.0f));
+	// Exponential height fog thins as it rises, which left the ceiling of the room unfogged and its corner
+	// visible as a hard seam across the top of the picture. A near-zero falloff makes the air the same
+	// everywhere, which is what a white room needs.
+	F->SetFogHeightFalloff(0.f);
+	// The exposure is fixed at -4.5 EV, which divides everything by about 22. A fog colour of 3 lands at 0.14
+	// - mid grey - which is what a white room looked like the first two times. Twenty gets it to white.
+	F->SetFogInscatteringColor(FLinearColor(20.0f, 20.3f, 20.8f));
+	F->SetFogMaxOpacity(1.0f);
+}
+
 void ANexaStudioGameMode::EnsureEnvironment()
 {
 	UWorld* W = GetWorld();
@@ -454,18 +474,8 @@ void ANexaStudioGameMode::EnsureEnvironment()
 		Air = Fog;
 		if (UExponentialHeightFogComponent* F = Fog->GetComponent())
 		{
-			// Thick enough that everything past a couple of metres is pure air. The walls are then never seen as
-			// walls - no corner, no seam, no horizon - only an even white that the thing stands in.
-			F->SetFogDensity(NexaEnvFloat(TEXT("NEXA_FOG_DENSITY"), 2.0f));
-			// Exponential height fog thins as it rises, which left the ceiling of the room unfogged and its corner
-			// visible as a hard seam across the top of the picture. A near-zero falloff makes the air the same
-			// everywhere, which is what a white room needs.
-			F->SetFogHeightFalloff(0.f);
-			// The exposure is fixed at -4.5 EV, which divides everything by about 22. A fog colour of 3 lands at 0.14
-			// - mid grey - which is what a white room looked like the first two times. Twenty gets it to white.
-			F->SetFogInscatteringColor(FLinearColor(20.0f, 20.3f, 20.8f));
+			NexaWhiteRoomAir(F);
 			F->SetStartDistance(90.f);
-			F->SetFogMaxOpacity(1.0f);
 			F->MarkRenderStateDirty();
 		}
 	}
@@ -509,15 +519,19 @@ void ANexaStudioGameMode::EnsureEnvironment()
 void ANexaStudioGameMode::PlaceGround(const FBox& BoundsCm)
 {
 	if (Walls.Num() == 0 || !BoundsCm.IsValid) return;
+	LastGroundBounds = BoundsCm;
 	const FVector Centre = BoundsCm.GetCenter();
 	const float Reach = FMath::Max(BoundsCm.GetExtent().Size(), 25.f);
-	const float Half = FMath::Max(Reach * 60.f, 3000.f);
+	float Half = FMath::Max(Reach * 60.f, 3000.f);
+	// outdoors (2026-11-04) the room is the sky: it stands beyond the whole of the haze, which covers it in the sky's tint,
+	// as NEXA-3's background is its sky colour behind its haze
+	if (bOutdoors) Half = FMath::Max(Half, Look.HazeFullM * 300.f);   // three times the haze's reach: at 1.5 times its corners still showed
 	// The air begins just beyond the thing and is opaque almost at once. That is what makes the room white: the
 	// walls are never seen at all, only the light they put into the air, so there is no corner, no seam and no
 	// horizon anywhere - just an even white the thing stands in. Six lit planes always shade differently from one
 	// another, and any two of them meeting is a visible edge; the fix is not to light them better but not to see
-	// them.
-	if (Air)
+	// them. Outdoors the air is the haze of the time of day, from SetOutdoors.
+	if (Air && !bOutdoors)
 	{
 		if (UExponentialHeightFogComponent* F = Air->GetComponent())
 		{
@@ -537,6 +551,523 @@ void ANexaStudioGameMode::PlaceGround(const FBox& BoundsCm)
 		Walls[i]->SetActorScale3D(FVector(Half * 0.03f));      // the engine plane is 100 cm across at scale 1
 	}
 	GroundPlaced = true;
+}
+
+// ---------------- the look of a building (2026-11-04, the owner's request: the look of the owner's NEXA-3 viewer)
+//
+// Everything is read from look-v1.json, where each number names the NEXA-3 file and line it came from. View only.
+
+static FLinearColor NexaLookColour(const nexa::foundation::Json& J, const char* Key, const FLinearColor& Fallback)
+{
+	if (!J.is_object() || !J.contains(Key) || !J.at(Key).is_string()) return Fallback;
+	return FLinearColor(FColor::FromHex(UTF8_TO_TCHAR(J.at(Key).get<std::string>().c_str())));   // written as sRGB, drawn linear
+}
+
+static float NexaLookNumber(const nexa::foundation::Json& J, const char* Key, float Fallback)
+{
+	return J.is_object() && J.contains(Key) && J.at(Key).is_number() ? J.at(Key).get<float>() : Fallback;
+}
+
+// NEXA-3's own hash (web/gl/architecture.js _tree): the same tree every time, never a random one
+static float NexaLookHash(float A, float B)
+{
+	const double N = FMath::Sin(static_cast<double>(A) * 127.1 + static_cast<double>(B) * 311.7) * 43758.5453;
+	return static_cast<float>(N - FMath::FloorToDouble(N));
+}
+
+void ANexaStudioGameMode::LoadLook(UNexaProjectionSubsystem* P)
+{
+	if (!P) return;
+	const std::string Folder = P->GetComposition().VocabularyPath();
+	const FString File = Folder.empty() ? FString() : FString(UTF8_TO_TCHAR((std::filesystem::path(Folder) / nexa::knowledge::kLookFile).string().c_str()));
+	FString Text;
+	if (File.IsEmpty() || !FFileHelper::LoadFileToString(Text, *File))
+	{
+		NEXA_UE_LOG(Warning, TEXT("NexaLook: no look file (%s); everything stands in the white room"), File.IsEmpty() ? TEXT("no vocabulary folder was found") : *File);
+		return;
+	}
+	using nexa::foundation::Json;
+	try
+	{
+		const Json J = Json::parse(std::string(TCHAR_TO_UTF8(*Text)));
+		for (const Json& T : J.value("times_of_day", Json::array()))
+		{
+			FTimeOfDay D;
+			D.Id = UTF8_TO_TCHAR(T.value("id", std::string()).c_str());
+			D.Word = UTF8_TO_TCHAR(T.value("word", std::string()).c_str());
+			D.CompassDeg = NexaLookNumber(T, "sun_compass_deg", 0.f);
+			D.ElevationDeg = NexaLookNumber(T, "sun_elevation_deg", 30.f);
+			D.SunStrength = NexaLookNumber(T, "sun_strength", 1.f);
+			D.Fill = NexaLookNumber(T, "fill", 0.5f);
+			D.Exposure = NexaLookNumber(T, "exposure", 1.f);
+			D.SunColour = NexaLookColour(T, "sun_colour", FLinearColor::White);
+			D.SkyTint = NexaLookColour(T, "sky_tint", FLinearColor::White);
+			D.FillTint = NexaLookColour(T, "fill_tint", FLinearColor::White);   // the night's moonlit blue (2026-11-05); none by day
+			D.bLamps = T.value("lamps", false);
+			if (!D.Id.IsEmpty()) Look.Times.Add(D);
+		}
+		Look.DefaultTime = UTF8_TO_TCHAR(J.value("default_time", std::string()).c_str());
+		Look.ChangeSeconds = NexaLookNumber(J, "change_seconds", 2.f);
+		const Json Pass = J.value("day_passing", Json::object());
+		Look.PassChangeSeconds = NexaLookNumber(Pass, "change_seconds", 7.f);
+		Look.PassHoldSeconds = NexaLookNumber(Pass, "hold_seconds", 2.5f);
+		for (const Json& O : Pass.value("order", Json::array())) if (O.is_string()) Look.PassOrder.Add(UTF8_TO_TCHAR(O.get<std::string>().c_str()));
+		const Json L = J.value("light", Json::object());
+		Look.FillSky = NexaLookColour(L, "fill_sky_colour", Look.FillSky);
+		Look.FillGround = NexaLookColour(L, "fill_ground_colour", Look.FillGround);
+		Look.LuxPerStrength = NexaLookNumber(L, "lux_per_strength", Look.LuxPerStrength);
+		Look.FillTopScale = NexaLookNumber(L, "fill_top_scale", Look.FillTopScale);
+		Look.FillSideScale = NexaLookNumber(L, "fill_side_scale", Look.FillSideScale);
+		Look.FillSideGroundShare = FMath::Clamp(NexaLookNumber(L, "fill_side_ground_share", Look.FillSideGroundShare), 0.f, 1.f);
+		Look.ExposureBias = NexaLookNumber(L, "exposure_bias_ev", Look.ExposureBias);
+		Look.ShadowDistanceFactor = NexaLookNumber(L, "shadow_distance_factor", Look.ShadowDistanceFactor);
+		Look.ShadowMinM = NexaLookNumber(L, "shadow_min_m", Look.ShadowMinM);
+		const Json H = J.value("haze", Json::object());
+		Look.HazeStartM = NexaLookNumber(H, "start_m", Look.HazeStartM);
+		Look.HazeFullM = NexaLookNumber(H, "full_m", Look.HazeFullM);
+		Look.HazeDensity = NexaLookNumber(H, "density", Look.HazeDensity);
+		Look.HazeBrightness = NexaLookNumber(H, "brightness", Look.HazeBrightness);
+		const Json G = J.value("ground", Json::object());
+		Look.Ground = NexaLookColour(G, "colour", Look.Ground);
+		Look.GroundBelowM = NexaLookNumber(G, "below_m", Look.GroundBelowM);
+		Look.GroundReachM = NexaLookNumber(G, "reach_m", Look.GroundReachM);
+		const Json Pl = J.value("plot", Json::object());
+		Look.Plot = NexaLookColour(Pl, "colour", Look.Plot);
+		Look.PlotBelowM = NexaLookNumber(Pl, "below_m", Look.PlotBelowM);
+		Look.PlotThicknessM = NexaLookNumber(Pl, "thickness_m", Look.PlotThicknessM);
+		Look.NoPlotMarginM = NexaLookNumber(Pl, "no_plot_margin_m", Look.NoPlotMarginM);
+		const Json R = J.value("road", Json::object());
+		Look.Road = NexaLookColour(R, "colour", Look.Road);
+		Look.Curb = NexaLookColour(R, "curb_colour", Look.Curb);
+		Look.RoadWidthM = NexaLookNumber(R, "width_m", Look.RoadWidthM);
+		Look.RoadGapM = NexaLookNumber(R, "gap_m", Look.RoadGapM);
+		Look.RoadTopBelowM = NexaLookNumber(R, "top_below_m", Look.RoadTopBelowM);
+		Look.RoadThicknessM = NexaLookNumber(R, "thickness_m", Look.RoadThicknessM);
+		Look.CurbGapM = NexaLookNumber(R, "curb_gap_m", Look.CurbGapM);
+		Look.CurbWidthM = NexaLookNumber(R, "curb_width_m", Look.CurbWidthM);
+		Look.CurbTopM = NexaLookNumber(R, "curb_top_m", Look.CurbTopM);
+		Look.CurbBottomBelowM = NexaLookNumber(R, "curb_bottom_below_m", Look.CurbBottomBelowM);
+		Look.RoadReachM = NexaLookNumber(R, "reach_m", Look.RoadReachM);
+		const Json Tr = J.value("trees", Json::object());
+		Look.Trunk = NexaLookColour(Tr, "trunk_colour", Look.Trunk);
+		for (const Json& Hex : Tr.value("greens", Json::array())) if (Hex.is_string()) Look.Greens.Add(FLinearColor(FColor::FromHex(UTF8_TO_TCHAR(Hex.get<std::string>().c_str()))));
+		Look.TrunkHeightM = NexaLookNumber(Tr, "trunk_height_m", Look.TrunkHeightM);
+		Look.TrunkRadiusM = NexaLookNumber(Tr, "trunk_radius_m", Look.TrunkRadiusM);
+		Look.Clusters = Tr.value("clusters", Look.Clusters);
+		Look.SpreadM = NexaLookNumber(Tr, "cluster_spread_m", Look.SpreadM);
+		Look.DepthM = NexaLookNumber(Tr, "cluster_depth_m", Look.DepthM);
+		Look.BaseM = NexaLookNumber(Tr, "cluster_base_m", Look.BaseM);
+		Look.RiseM = NexaLookNumber(Tr, "cluster_rise_m", Look.RiseM);
+		Look.RadiusM = NexaLookNumber(Tr, "cluster_radius_m", Look.RadiusM);
+		Look.RadiusExtraM = NexaLookNumber(Tr, "cluster_radius_extra_m", Look.RadiusExtraM);
+		for (const Json& N : Tr.value("near", Json::array()))
+		{
+			FLook::FNearTree T; T.OffSideM = NexaLookNumber(N, "off_side_m", 0.f); T.Along = NexaLookNumber(N, "along", 0.5f); T.Scale = NexaLookNumber(N, "scale", 1.f);
+			Look.Near.Add(T);
+		}
+		Look.DistantCount = Tr.value("distant_count", Look.DistantCount);
+		Look.DistantRadiusM = NexaLookNumber(Tr, "distant_radius_m", Look.DistantRadiusM);
+		Look.DistantScale = NexaLookNumber(Tr, "distant_scale", Look.DistantScale);
+		const Json Lp = J.value("lamps", Json::object());
+		Look.LampLumens = NexaLookNumber(Lp, "lumens", Look.LampLumens);
+		Look.LampReachM = NexaLookNumber(Lp, "reach_m", Look.LampReachM);
+		Look.LampBelowM = NexaLookNumber(Lp, "below_m", Look.LampBelowM);
+		Look.LampColour = NexaLookColour(Lp, "colour", Look.LampColour);
+	}
+	catch (const std::exception& E)
+	{
+		NEXA_UE_LOG(Warning, TEXT("NexaLook: %s could not be read (%s); everything stands in the white room"), *File, UTF8_TO_TCHAR(E.what()));
+		Look = FLook();
+		return;
+	}
+	if (Look.Greens.IsEmpty()) Look.Greens.Add(Look.Ground);
+	Look.bLoaded = Look.Times.Num() > 0;
+	TArray<FString> Ids, Words;
+	for (const FTimeOfDay& T : Look.Times) { Ids.Add(T.Id); Words.Add(T.Word); }
+	P->SetTimesOfDay(Ids, Words, Look.DefaultTime);
+	NEXA_UE_LOG(Display, TEXT("NexaLook: read %s - %d times of day (%s first), the day passing in %d steps"), *File, Look.Times.Num(), *P->TimeOfDay(), Look.PassOrder.Num());
+}
+
+ANexaStudioGameMode::FLightState ANexaStudioGameMode::LightOf(const FString& TimeId) const
+{
+	FLightState S;
+	for (const FTimeOfDay& T : Look.Times)
+		if (T.Id == TimeId)
+		{
+			S.CompassDeg = T.CompassDeg; S.ElevationDeg = T.ElevationDeg; S.Sun = T.SunStrength; S.Fill = T.Fill; S.Exposure = T.Exposure;
+			S.Lamps = T.bLamps ? 1.f : 0.f; S.SunColour = T.SunColour; S.Sky = T.SkyTint; S.FillTint = T.FillTint;
+			break;
+		}
+	return S;
+}
+
+void ANexaStudioGameMode::SetExposureBias(float Bias)
+{
+	if (APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr)
+		if (AActor* VT = PC->GetViewTarget())
+			if (UCameraComponent* Cam = VT->FindComponentByClass<UCameraComponent>()) Cam->PostProcessSettings.AutoExposureBias = Bias;
+}
+
+// One moment of the light: the sun where the time of day puts it (towards the sun: east +X, north +Y, up +Z - the planner's
+// frame, where the front is the south side), NEXA-3's hemisphere through the five fills, the haze in the sky's tint, the
+// exposure of the time of day, and the lamps lit at night.
+void ANexaStudioGameMode::ApplyLight(const FLightState& S, UNexaProjectionSubsystem* P)
+{
+	LightNow = S;
+	if (!bOutdoors || !Sun) return;
+	const float C = FMath::DegreesToRadians(S.CompassDeg), E = FMath::DegreesToRadians(S.ElevationDeg);
+	const FVector ToSun(FMath::Sin(C) * FMath::Cos(E), FMath::Cos(C) * FMath::Cos(E), FMath::Sin(E));
+	Sun->SetActorRotation(FRotationMatrix::MakeFromX(-ToSun).Rotator());   // a directional light shines along its forward
+	if (ULightComponent* L = Sun->GetLightComponent()) { L->SetIntensity(S.Sun * Look.LuxPerStrength); L->SetLightColor(S.SunColour); }
+	// from above and below NEXA-3's hemisphere as it is; from the sides stronger and mostly the sky's colour (the look file says why)
+	const float Fill = S.Fill * Look.LuxPerStrength;
+	const FLinearColor Side = FMath::Lerp(Look.FillSky, Look.FillGround, Look.FillSideGroundShare);
+	for (int32 i = 0; i < FillLights.Num(); ++i)
+		if (ULightComponent* L = FillLights[i] ? FillLights[i]->GetLightComponent() : nullptr)
+		{
+			// a wall lit by the three side lights at 120 degrees gets 0.87 to 1.0 of one of them: 1.07 brings the mean to one
+			L->SetIntensity(i < 2 ? Fill * Look.FillTopScale : Fill * Look.FillSideScale * 1.07f);
+			// in the time of day's tint: the night's moonlit blue (the look file's night_note), white by day
+			L->SetLightColor((i == 0 ? Look.FillSky : i == 1 ? Look.FillGround : Side) * S.FillTint);
+		}
+	if (UExponentialHeightFogComponent* F = Air ? Air->GetComponent() : nullptr) F->SetFogInscatteringColor(S.Sky * Look.HazeBrightness);
+	SetExposureBias(Look.ExposureBias + FMath::Log2(FMath::Max(S.Exposure, 0.01f)));
+	if (P) P->SetNight(S.Lamps >= 0.5f);
+}
+
+void ANexaStudioGameMode::SetOutdoors(bool bOn)
+{
+	bOutdoors = bOn;
+	for (ADirectionalLight* L : StudioLights) if (L && L->GetLightComponent()) L->GetLightComponent()->SetVisibility(!bOn);
+	for (ADirectionalLight* L : FillLights) if (L && L->GetLightComponent()) L->GetLightComponent()->SetVisibility(bOn);
+	if (Sun && Sun->GetLightComponent()) Sun->GetLightComponent()->SetVisibility(bOn);
+	for (AStaticMeshActor* A : OutdoorPieces) if (A) A->SetActorHiddenInGame(!bOn);
+	if (UExponentialHeightFogComponent* F = Air ? Air->GetComponent() : nullptr)
+	{
+		if (bOn)
+		{
+			// NEXA-3's haze: from 55 m, whole by 260 m, the same at every height, in the sky's tint (ApplyLight)
+			F->SetFogDensity(Look.HazeDensity);
+			F->SetFogHeightFalloff(0.f);
+			F->SetStartDistance(Look.HazeStartM * 100.f);
+			F->SetFogMaxOpacity(1.f);
+		}
+		else NexaWhiteRoomAir(F);
+		F->MarkRenderStateDirty();
+	}
+	if (LastGroundBounds.IsValid) PlaceGround(LastGroundBounds);   // the room's reach, and the white room's air
+	UNexaProjectionSubsystem* P = GetWorld() ? GetWorld()->GetSubsystem<UNexaProjectionSubsystem>() : nullptr;
+	if (bOn) ApplyLight(LightNow, P);
+	else
+	{
+		SetExposureBias(NexaEnvFloat(TEXT("NEXA_EXPOSURE_BIAS"), -4.5f));
+		if (P) { P->SetNight(false); P->SetSunShadows(false); }
+		// the white room: no room lights, and the camera goes anywhere again
+		for (APointLight* L : LampLights) if (L && L->GetLightComponent()) L->GetLightComponent()->SetVisibility(false);
+		SetCameraGround(false, 0.f);
+	}
+	OutdoorQuick = 0; OutdoorSignature = 0;   // placed again
+	NEXA_UE_LOG(Display, TEXT("NexaLook: %s"), bOn ? TEXT("outdoors - the ground, the sky's haze and the sun of the time of day") : TEXT("the white room and the studio lights - what is drawn is not a building"));
+}
+
+AStaticMeshActor* ANexaStudioGameMode::OutdoorPiece(UStaticMesh* Mesh, const FLinearColor& Colour, bool bCastShadow)
+{
+	AStaticMeshActor* A = Mesh && GetWorld() ? GetWorld()->SpawnActor<AStaticMeshActor>() : nullptr;
+	if (!A) return nullptr;
+	A->SetMobility(EComponentMobility::Movable);
+	UStaticMeshComponent* C = A->GetStaticMeshComponent();
+	C->SetStaticMesh(Mesh);
+	C->SetCastShadow(bCastShadow);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);   // never chosen by a click, never hides a room's name
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaSurface.M_NexaSurface"));
+	if (!Base) Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	if (Base)
+		if (UMaterialInstanceDynamic* M = C->CreateDynamicMaterialInstance(0, Base))
+		{
+			M->SetVectorParameterValue(TEXT("Color"), Colour);
+			M->SetScalarParameterValue(TEXT("Roughness"), 1.0f);
+			M->SetScalarParameterValue(TEXT("Metallic"), 0.0f);
+			M->SetScalarParameterValue(TEXT("Specular"), 0.0f);
+		}
+	A->SetActorHiddenInGame(!bOutdoors);
+	OutdoorPieces.Add(A);
+	return A;
+}
+
+// Where the outdoor pieces stand, from what is drawn: the ground under everything, the plot the brief gave (else the lawn the
+// building stands on), the road the brief said, NEXA-3's three trees beside the plot and its distant ring of trees.
+void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
+{
+	uint32 Quick = HashCombine(GetTypeHash(P->ShownStamp()), GetTypeHash(P->ActorCount()));
+	Quick = HashCombine(Quick, HashCombine(GetTypeHash(P->ProposalGhostCount()), GetTypeHash(P->SketchGhostCount())));
+	Quick = HashCombine(Quick, GetTypeHash(P->PendingRefinements()));
+	if (Quick == OutdoorQuick && OutdoorPieces.Num() > 0) return;   // nothing drawn changed
+	// while a build is landing, piece by piece, what stands outdoors stays as it is and is placed again once the build has
+	// landed (the first pictures of 2026-11-04: placed on every frame of the approval, the ground went from the old draft's to
+	// none and back, and every tree was made again each time)
+	if (OutdoorPieces.Num() > 0 && (P->IsCreating() || P->HasPendingProjectionWork())) return;
+	OutdoorQuick = Quick;
+	const FBox Foot = P->BuildingFootprintCm();
+	// a design stands or is drafted but its pieces are not read yet (the frame after an approval): what stands outdoors stays
+	if (!Foot.IsValid && OutdoorPieces.Num() > 0 && (P->DesignVersion() > 0 || P->HasOpenProposal() || P->SketchGhostCount() > 0)) { OutdoorQuick = 0; return; }
+	const float GroundZ = Foot.IsValid ? P->GroundLevelCm() : 0.f;
+	// a building stands on this ground: the eye stays above it, so its underside is never the view (2026-11-05, the owner's
+	// review); with nothing standing, the camera goes anywhere, as it always has
+	SetCameraGround(Foot.IsValid != 0, GroundZ);
+	FVector2D PlotCm; const bool bPlot = Foot.IsValid && P->BriefPlotCm(PlotCm);
+	FString RoadWord; const bool bRoad = Foot.IsValid && P->BriefRoadSide(RoadWord);
+	uint32 Sig = HashCombine(GetTypeHash(Foot.IsValid ? Foot.Min : FVector::ZeroVector), GetTypeHash(Foot.IsValid ? Foot.Max : FVector::ZeroVector));
+	Sig = HashCombine(Sig, HashCombine(GetTypeHash(GroundZ), GetTypeHash(bPlot ? PlotCm : FVector2D::ZeroVector)));
+	Sig = HashCombine(Sig, HashCombine(GetTypeHash(bRoad), GetTypeHash(RoadWord)));
+	if (Sig == OutdoorSignature && OutdoorPieces.Num() > 0) return;
+	OutdoorSignature = Sig;
+	for (AStaticMeshActor* A : OutdoorPieces) if (A) A->Destroy();
+	OutdoorPieces.Reset();
+	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
+	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	UStaticMesh* Cylinder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	// the engine's basic shapes are 100 cm across about their middle (the plane 100 cm square at its own height): a scale of
+	// one is a metre
+	auto Box = [this, Cube](const FVector& MinCm, const FVector& MaxCm, const FLinearColor& Colour, bool bShadow)
+	{
+		if (AStaticMeshActor* A = OutdoorPiece(Cube, Colour, bShadow)) { A->SetActorLocation((MinCm + MaxCm) * 0.5f); A->SetActorScale3D((MaxCm - MinCm) / 100.f); }
+	};
+	const FVector Centre = Foot.IsValid ? Foot.GetCenter() : FVector::ZeroVector;
+	const float Cm = 100.f;
+	// the ground, to beyond the whole haze, NEXA-3's 0.2 m below the lawn the building stands on
+	const float GroundTop = GroundZ - Look.GroundBelowM * Cm;
+	if (AStaticMeshActor* A = OutdoorPiece(Plane, Look.Ground, false))
+	{
+		A->SetActorLocation(FVector(Centre.X, Centre.Y, GroundTop));
+		A->SetActorScale3D(FVector(Look.GroundReachM * 2.f, Look.GroundReachM * 2.f, 1.f));
+	}
+	if (!Foot.IsValid) { NEXA_UE_LOG(Display, TEXT("NexaLook: the ground alone - nothing stands yet")); return; }
+	// the plot: the brief's, long side along the building's long side, centred on it; else the building's footprint and the
+	// services planner's margin, in the ground's own green, so no plot is drawn that nobody gave
+	const FVector Size = Foot.GetSize();
+	FVector2D Half(Size.X * 0.5f + Look.NoPlotMarginM * Cm, Size.Y * 0.5f + Look.NoPlotMarginM * Cm);
+	if (bPlot)
+	{
+		const bool bXLong = Size.X >= Size.Y;
+		const float Long = static_cast<float>(FMath::Max(PlotCm.X, PlotCm.Y)), Short = static_cast<float>(FMath::Min(PlotCm.X, PlotCm.Y));
+		Half = FVector2D((bXLong ? Long : Short) * 0.5f, (bXLong ? Short : Long) * 0.5f);
+	}
+	const float LawnTop = GroundZ - Look.PlotBelowM * Cm;
+	Box(FVector(Centre.X - Half.X, Centre.Y - Half.Y, LawnTop - FMath::Max(Look.PlotThicknessM * Cm, LawnTop - GroundTop)),
+	    FVector(Centre.X + Half.X, Centre.Y + Half.Y, LawnTop), bPlot ? Look.Plot : Look.Ground, false);
+	// the road on the side the brief says (front, back, left, right, or a compass point), else along the front, where the door
+	// is (the planner's rule: the front is the south side)
+	FString RoadSide = bRoad ? FString(UTF8_TO_TCHAR(nexa::planning::sideOfWord(std::string(TCHAR_TO_UTF8(*RoadWord.ToLower()))).c_str())) : FString();
+	if (bRoad && RoadSide.IsEmpty()) RoadSide = UTF8_TO_TCHAR(nexa::planning::sideOfWord("front").c_str());
+	if (bRoad)
+	{
+		const FVector2D Out = RoadSide == TEXT("north") ? FVector2D(0.f, 1.f) : RoadSide == TEXT("east") ? FVector2D(1.f, 0.f) : RoadSide == TEXT("west") ? FVector2D(-1.f, 0.f) : FVector2D(0.f, -1.f);
+		const FVector2D Along(FMath::Abs(Out.Y), FMath::Abs(Out.X));
+		const float Edge = static_cast<float>(FMath::Abs(Out.X) > 0.5f ? Half.X : Half.Y);
+		auto Strip = [&](float From, float To, float Bottom, float Top, const FLinearColor& Colour)
+		{
+			const FVector2D A = FVector2D(Centre.X, Centre.Y) + Out * (Edge + From) - Along * Look.RoadReachM * Cm;
+			const FVector2D B = FVector2D(Centre.X, Centre.Y) + Out * (Edge + To) + Along * Look.RoadReachM * Cm;
+			Box(FVector(FMath::Min(A.X, B.X), FMath::Min(A.Y, B.Y), Bottom), FVector(FMath::Max(A.X, B.X), FMath::Max(A.Y, B.Y), Top), Colour, false);
+		};
+		const float RoadTop = GroundZ - Look.RoadTopBelowM * Cm;
+		Strip(Look.RoadGapM * Cm, (Look.RoadGapM + Look.RoadWidthM) * Cm, FMath::Min(RoadTop - Look.RoadThicknessM * Cm, GroundTop), RoadTop, Look.Road);
+		Strip(Look.CurbGapM * Cm, (Look.CurbGapM + Look.CurbWidthM) * Cm, FMath::Min(GroundZ - Look.CurbBottomBelowM * Cm, GroundTop), GroundZ + Look.CurbTopM * Cm, Look.Curb);
+	}
+	// NEXA-3's tree: a trunk and leaf clusters in four greens, placed by its own hash so it is the same tree every time
+	auto Tree = [&](const FVector& At, float S, int32 Seed, int32 Clusters, bool bShadow)
+	{
+		if (AStaticMeshActor* T = OutdoorPiece(Cylinder, Look.Trunk, bShadow))
+		{
+			T->SetActorLocation(At + FVector(0.f, 0.f, Look.TrunkHeightM * S * Cm * 0.5f));
+			T->SetActorScale3D(FVector(Look.TrunkRadiusM * 2.f * S, Look.TrunkRadiusM * 2.f * S, Look.TrunkHeightM * S));
+		}
+		for (int32 i = 0; i < Clusters; ++i)
+		{
+			const float Fi = static_cast<float>(i), Fs = static_cast<float>(Seed);
+			const float Ox = (NexaLookHash(Fs + Fi, 1.f) - 0.5f) * Look.SpreadM * S;
+			const float Oz = Look.BaseM * S + NexaLookHash(Fi, Fs) * Look.RiseM * S;
+			const float Oy = (NexaLookHash(Fi * 7.f, Fs) - 0.5f) * Look.DepthM * S;
+			const float R = (Look.RadiusM + NexaLookHash(Fi, 13.f) * Look.RadiusExtraM) * S;
+			if (AStaticMeshActor* L = OutdoorPiece(Sphere, Look.Greens[i % Look.Greens.Num()], bShadow))
+			{
+				L->SetActorLocation(At + FVector(Ox, Oy, Oz) * Cm);
+				L->SetActorScale3D(FVector(R * 2.f));
+			}
+		}
+	};
+	// the three beside the plot, seen from the road: beyond its left or right side, part way from its front to its back
+	const FVector2D Front = RoadSide == TEXT("north") ? FVector2D(0.f, 1.f) : RoadSide == TEXT("east") ? FVector2D(1.f, 0.f) : RoadSide == TEXT("west") ? FVector2D(-1.f, 0.f) : FVector2D(0.f, -1.f);
+	const FVector2D Right(-Front.Y, Front.X);   // seen from the road, looking at the front, to the right
+	const float SideHalf = static_cast<float>(FMath::Abs(Right.X) > 0.5f ? Half.X : Half.Y), DepthHalf = static_cast<float>(FMath::Abs(Front.X) > 0.5f ? Half.X : Half.Y);
+	for (int32 i = 0; i < Look.Near.Num(); ++i)
+	{
+		const FLook::FNearTree& N = Look.Near[i];
+		const float Across = (N.OffSideM < 0.f ? -SideHalf : SideHalf) + N.OffSideM * Cm;
+		const float Back = DepthHalf - 2.f * DepthHalf * N.Along;   // along 0: the front edge; 1: the back edge
+		const FVector2D P2 = FVector2D(Centre.X, Centre.Y) + Right * Across + Front * Back;
+		Tree(FVector(P2.X, P2.Y, GroundTop), N.Scale, 1000 * (i + 1), Look.Clusters, true);
+	}
+	// the distant ring, inside the haze (NEXA-3's colony tree line at the horizon)
+	for (int32 i = 0; i < Look.DistantCount; ++i)
+	{
+		const float Fi = static_cast<float>(i);
+		const float Angle = (Fi + NexaLookHash(Fi, 17.f)) * 2.f * UE_PI / static_cast<float>(FMath::Max(1, Look.DistantCount));
+		const float Radius = Look.DistantRadiusM * Cm * (0.85f + 0.3f * NexaLookHash(Fi, 23.f));
+		Tree(FVector(Centre.X + Radius * FMath::Cos(Angle), Centre.Y + Radius * FMath::Sin(Angle), GroundTop), Look.DistantScale * (0.8f + 0.4f * NexaLookHash(Fi, 31.f)), 5000 + 37 * i, 4, false);
+	}
+	// the sun's shadow reaches the house, its plot and the trees beside it from wherever the person looks
+	if (UDirectionalLightComponent* D = Sun ? Cast<UDirectionalLightComponent>(Sun->GetLightComponent()) : nullptr)
+		D->SetDynamicShadowDistanceMovableLight(FMath::Max(Look.ShadowMinM * Cm, Look.ShadowDistanceFactor * static_cast<float>(FMath::Max(Size.X, Size.Y))));
+	P->SetSunShadows(true);
+	NEXA_UE_LOG(Display, TEXT("NexaLook: the ground at %.0f cm; %s %.1f m by %.1f m; %s; %d trees; %d outdoor pieces"), GroundTop,
+		bPlot ? TEXT("the brief's plot") : TEXT("a lawn round the building (no plot given)"), Half.X * 2.f / Cm, Half.Y * 2.f / Cm,
+		bRoad ? *FString::Printf(TEXT("the road on the %s side%s"), *RoadSide, RoadWord.IsEmpty() ? TEXT(" (no side said: the front)") : TEXT("")) : TEXT("no road said"),
+		Look.Near.Num() + Look.DistantCount, OutdoorPieces.Num());
+}
+
+// Each frame: which look; the outdoor pieces where what is drawn says; the light easing to the time of day the person chose
+// (NEXA-3's 2 s), or the day passing (7 s a change, 2.5 s held, in NEXA-3's order).
+void ANexaStudioGameMode::StepLook(float DeltaSeconds, UNexaProjectionSubsystem* P)
+{
+	if (!P || !Look.bLoaded) return;
+	const bool bNothingDrawn = P->ActorCount() == 0 && P->ProposalGhostCount() == 0 && P->SketchGhostCount() == 0;
+	// a look holds while something is still being understood, built or drawn: a house's storeys are read once its build has
+	// landed, and the ground must not turn into the white room and back in between
+	const bool bBusy = P->IsUnderstanding() || P->IsCreating() || P->HasPendingProjectionWork();
+	const bool bBuilding = P->IsABuilding() || P->SketchIsAHouse() || bNothingDrawn || (bOutdoors && bBusy);
+	// and outdoors gives way to the white room only once what is drawn has stayed not a building for half a second: the
+	// storeys of a house just built are read on the frame after its pieces land (the pictures of 2026-11-05 00:07: one frame
+	// of the white room in the middle of the approval)
+	NotABuildingFor = bBuilding ? 0.f : NotABuildingFor + DeltaSeconds;
+	const bool bWant = bBuilding || (bOutdoors && bLookDecided && NotABuildingFor < 0.5f);
+	if (!bLookDecided || bWant != bOutdoors) { bLookDecided = true; SetOutdoors(bWant); }
+	P->SetLookOutdoors(bOutdoors);
+	if (!bOutdoors)
+	{
+		if (P->DayPassing()) P->SetDayPassing(false);
+		P->SetSunShadows(false);
+		return;
+	}
+	PlaceOutdoors(P);
+	const FString Want = P->TimeOfDay();
+	if (!bLightSet)
+	{
+		LightTarget = Want; bLightSet = true; LightSeconds = 0.f; LightHold = 0.f;
+		ApplyLight(LightOf(Want), P);
+	}
+	else if (Want != LightTarget)
+	{
+		LightFrom = LightNow; LightTo = LightOf(Want); LightTarget = Want;
+		LightSeconds = FMath::Max(P->DayPassing() ? Look.PassChangeSeconds : Look.ChangeSeconds, 0.01f); LightClock = 0.f; LightHold = 0.f;
+		// the sun swings the short way round, never jumps (NEXA-3: the shortest arc)
+		LightFrom.CompassDeg = FMath::Fmod(LightFrom.CompassDeg + 3600.f, 360.f);
+		LightTo.CompassDeg = LightFrom.CompassDeg + FMath::Fmod(LightTo.CompassDeg - LightFrom.CompassDeg + 540.f, 360.f) - 180.f;
+		NEXA_UE_LOG(Display, TEXT("NexaLight: easing to %s over %.1f s"), *Want, LightSeconds);
+	}
+	const bool bPassing = P->DayPassing();
+	if (bPassing && !bDayWasPassing) LightHold = Look.PassHoldSeconds;   // the day starts passing at once, as NEXA-3's button does
+	bDayWasPassing = bPassing;
+	if (LightSeconds > 0.f)
+	{
+		LightClock += DeltaSeconds;
+		const float K = FMath::Clamp(LightClock / LightSeconds, 0.f, 1.f);
+		const float Ease = K < 0.5f ? 2.f * K * K : 1.f - FMath::Square(-2.f * K + 2.f) / 2.f;   // NEXA-3's easing
+		FLightState S;
+		S.CompassDeg = FMath::Lerp(LightFrom.CompassDeg, LightTo.CompassDeg, Ease);
+		S.ElevationDeg = FMath::Lerp(LightFrom.ElevationDeg, LightTo.ElevationDeg, Ease);
+		S.Sun = FMath::Lerp(LightFrom.Sun, LightTo.Sun, Ease);
+		S.Fill = FMath::Lerp(LightFrom.Fill, LightTo.Fill, Ease);
+		S.Exposure = FMath::Lerp(LightFrom.Exposure, LightTo.Exposure, Ease);
+		S.Lamps = FMath::Lerp(LightFrom.Lamps, LightTo.Lamps, Ease);
+		S.SunColour = FMath::Lerp(LightFrom.SunColour, LightTo.SunColour, Ease);
+		S.Sky = FMath::Lerp(LightFrom.Sky, LightTo.Sky, Ease);
+		S.FillTint = FMath::Lerp(LightFrom.FillTint, LightTo.FillTint, Ease);
+		ApplyLight(S, P);
+		if (K >= 1.f) { LightSeconds = 0.f; LightHold = 0.f; }
+	}
+	else if (bPassing && Look.PassOrder.Num() > 0)
+	{
+		LightHold += DeltaSeconds;
+		if (LightHold >= Look.PassHoldSeconds)
+		{
+			const int32 At = Look.PassOrder.Find(LightTarget);
+			P->SetTimeOfDay(Look.PassOrder[(At + 1) % Look.PassOrder.Num()], true);   // the next frame eases there
+			LightHold = 0.f;
+		}
+	}
+	StepLampLights(P);
+}
+
+// The rooms' lights at night (2026-11-05, the owner's review asked for the rooms lit at night; the look file's "lamps" says
+// how bright, what colour and why): a warm light under each lamp drawn, shining into its room while looking inside - Inside,
+// or a floor at a time, where a storey's own lights and those below it shine and the lights of the storeys lifted away do not.
+// In the real view the window panes glow as before and no light is added (a light inside casts no shadow, so from outside it
+// would light the ground through the walls). Placed again only when what is drawn changes; switched each frame, eased with
+// the night. View only: nothing reaches the world.
+void ANexaStudioGameMode::StepLampLights(UNexaProjectionSubsystem* P)
+{
+	if (!P || !GetWorld()) return;
+	if (Look.LampLumens <= 0.f) return;
+	uint32 Quick = HashCombine(GetTypeHash(P->ShownStamp()), GetTypeHash(P->ActorCount()));
+	Quick = HashCombine(Quick, HashCombine(GetTypeHash(P->ProposalGhostCount()), GetTypeHash(P->PendingRefinements())));
+	// a draft drawn again holds new pieces, even when as many as before (as RefreshStoreys reads it)
+	if (P->DraftPieces().Num()) Quick = HashCombine(Quick, HashCombine(GetTypeHash(P->DraftPieces()[0].Get()), GetTypeHash(P->DraftPieces().Last().Get())));
+	if (Quick != LampQuick && !P->IsCreating() && !P->HasPendingProjectionWork())
+	{
+		LampQuick = Quick;
+		TArray<ANexaEntityActor*> Lamps;
+		for (uint64 E : P->ProjectedEntities()) if (ANexaEntityActor* A = P->ActorFor(E)) if (A->IsLamp()) Lamps.Add(A);
+		// and a draft's (the owner's run of 00:39 looked at a draft, never approved, at night and inside)
+		for (const TWeakObjectPtr<ANexaEntityActor>& G : P->DraftPieces()) if (G.IsValid() && G->IsLamp()) Lamps.Add(G.Get());
+		while (LampLights.Num() > Lamps.Num()) { if (APointLight* L = LampLights.Pop()) L->Destroy(); }
+		while (LampLights.Num() < Lamps.Num())
+		{
+			APointLight* L = GetWorld()->SpawnActor<APointLight>();
+			if (!L) break;
+			if (UPointLightComponent* C = Cast<UPointLightComponent>(L->GetLightComponent()))
+			{
+				C->SetMobility(EComponentMobility::Movable);
+				C->SetIntensityUnits(ELightUnits::Lumens);
+				C->SetCastShadows(false);
+				C->SetSourceRadius(5.f);
+				C->SetVisibility(false);
+			}
+			LampLights.Add(L);
+		}
+		LampOf.Reset();
+		for (int32 i = 0; i < LampLights.Num() && i < Lamps.Num(); ++i)
+		{
+			LampOf.Add(Lamps[i]);
+			const FBox B = Lamps[i]->BaseBoundsCm();
+			if (LampLights[i] && B.IsValid) LampLights[i]->SetActorLocation(FVector(B.GetCenter().X, B.GetCenter().Y, B.Min.Z - Look.LampBelowM * 100.f));
+		}
+		NEXA_UE_LOG(Display, TEXT("NexaLight: %d room lights placed under the lamps drawn (%.0f lm each, reaching %.1f m)"), LampOf.Num(), Look.LampLumens, Look.LampReachM);
+	}
+	const bool bLooking = P->SeeInside() || P->ShownStorey() >= 0;
+	const float Night = bOutdoors ? FMath::Clamp(LightNow.Lamps, 0.f, 1.f) : 0.f;
+	for (int32 i = 0; i < LampLights.Num(); ++i)
+	{
+		UPointLightComponent* C = LampLights[i] ? Cast<UPointLightComponent>(LampLights[i]->GetLightComponent()) : nullptr;
+		if (!C) continue;
+		const ANexaEntityActor* A = LampOf.IsValidIndex(i) ? LampOf[i].Get() : nullptr;
+		const int32 Shown = P->ShownStorey();
+		const bool bOn = A && bLooking && Night > 0.01f && (Shown < 0 || P->StoreyIndexOf(A) <= Shown);
+		if (C->IsVisible() != bOn) C->SetVisibility(bOn);
+		if (bOn)
+		{
+			C->SetIntensity(Look.LampLumens * Night);
+			C->SetLightColor(Look.LampColour);
+			C->SetAttenuationRadius(Look.LampReachM * 100.f);
+		}
+	}
+}
+
+void ANexaStudioGameMode::SetCameraGround(bool bHas, float GroundAtCm)
+{
+	if (APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr)
+		if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(PC->GetPawn())) Cam->SetGround(bHas, GroundAtCm);
 }
 
 void ANexaStudioGameMode::BeginPlay()
@@ -666,6 +1197,7 @@ void ANexaStudioGameMode::BeginPlay()
 	{
 		if (ADirectionalLight* L = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, Rot))
 		{
+			StudioLights.Add(L);   // kept, so a building's outdoor light can stand in for them (2026-11-04)
 			L->SetMobility(EComponentMobility::Movable);
 			ULightComponent* C = L->GetLightComponent();
 			C->SetIntensity(Lux);
@@ -707,6 +1239,35 @@ void ANexaStudioGameMode::BeginPlay()
 	AddLight(FRotator(60.f, 20.f, 0.f), KeyLux * NexaEnvFloat(TEXT("NEXA_BOUNCE_SHARE"), 0.30f),
 	         FLinearColor(0.62f, 0.70f, 0.90f), false);
 	EnsureEnvironment();
+	// The look of a building (2026-11-04, the owner's request: NEXA-3's look): the sun, casting the house's shadow, and
+	// NEXA-3's hemisphere light as five lights without shadows - from above in the sky's colour, from below in the ground's,
+	// and from three sides between them (three at 120 degrees light every wall within 7 percent of the same). All hidden until
+	// a building stands, an empty world waits for one, or a house is sketched; StepLook decides each frame.
+	LoadLook(P);
+	if (Look.bLoaded)
+	{
+		auto Outdoor = [this, SpecularScale](FRotator Rot, bool bShadow) -> ADirectionalLight*
+		{
+			ADirectionalLight* L = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, Rot);
+			if (!L) return nullptr;
+			L->SetMobility(EComponentMobility::Movable);
+			ULightComponent* C = L->GetLightComponent();
+			C->SetCastShadows(bShadow);
+			C->SpecularScale = SpecularScale;   // diffuse only, as the studio rig (see AddLight)
+			if (UDirectionalLightComponent* D = Cast<UDirectionalLightComponent>(C))
+			{
+				D->ForwardShadingPriority = bShadow ? 3 : 0;   // the sun is the one the renderer picks
+				if (bShadow) D->SetDynamicShadowCascades(2);
+			}
+			C->SetVisibility(false);
+			C->MarkRenderStateDirty();
+			return L;
+		};
+		Sun = Outdoor(FRotator(-30.f, 0.f, 0.f), true);
+		FillLights.Add(Outdoor(FRotator(-90.f, 0.f, 0.f), false));   // from above, pointing down: the sky
+		FillLights.Add(Outdoor(FRotator(90.f, 0.f, 0.f), false));    // from below, pointing up: the ground
+		for (int32 i = 0; i < 3; ++i) FillLights.Add(Outdoor(FRotator(0.f, 120.f * i, 0.f), false));   // three sides
+	}
 	if (P) HashAtLoad = P->ContentHash();
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
@@ -1090,6 +1651,7 @@ void ANexaStudioGameMode::Tick(float DeltaSeconds)
 			if (ANexaCameraPawn* Cam = Cast<ANexaCameraPawn>(NPC->GetPawn())) Cam->SetViewInsets(Panel->LeftColumnFraction(), Panel->RightCardFraction());
 	if (UNexaProjectionSubsystem* P = GetWorld()->GetSubsystem<UNexaProjectionSubsystem>())
 	{
+		StepLook(DeltaSeconds, P);   // the look of a building (2026-11-04): which look, the outdoor pieces, the light now
 		// when a spoken creation completes, bring the camera to it
 		// Deliberately not re-framed while it is being made. The first stage is one coarse block the size of the
 		// finished thing, and fitting the camera to that fills the screen with a slab and puts the eye on the floor.

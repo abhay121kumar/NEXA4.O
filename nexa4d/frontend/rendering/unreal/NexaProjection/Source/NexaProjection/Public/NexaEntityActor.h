@@ -71,6 +71,19 @@ public:
 	ENexaProposalMark ProposalMark() const { return Mark; }
 	const FString& LayerName() const { return Layer; }
 	static bool GlassMaterialAvailable();   // the plugin's own translucent material is there (a package missing it cannot see inside)
+	// The look of a building (2026-11-04, the owner's request, copied from NEXA-3's web viewer), all view only:
+	//   a floor at a time  while on, the piece is drawn solid; a wall of the shown storey is cut at the plane above its floor
+	//                      (outer walls at OuterCm, partitions at InnerCm - NEXA-3's dollhouse cuts, 1400 and 1150 mm), and a
+	//                      piece standing wholly above that plane is lifted away (the storeys above, the roof)
+	//   night              a lamp is lit in every view, as it is while looking inside
+	//   sun shadows        the envelope of a house (walls, roof, slabs, the structure) casts the sun's shadow; small pieces never do
+	void SetFloorCut(bool bOn, float OuterCm, float InnerCm);
+	bool CutAwayByFloor() const { return bCutAway; }
+	bool InFloorView() const { return bFloorView; }
+	void SetNight(bool bOn);
+	void SetSunShadows(bool bOn);
+	bool CastsSunShadow() const;
+	FBox BaseBoundsCm() const;   // the piece where it was placed, before any view clips, lifts or explodes it
 
 	uint64 EntityId = 0;
 	bool bCoarse = true;
@@ -109,8 +122,15 @@ private:
 	bool bHasViewPoint = false;
 	bool bFacing = true;                      // the viewer is on this piece's outward side (so until a viewpoint says otherwise)
 	bool bLit = false;                        // a lamp's glow is on
+	bool bLitForNight = false;                // the glow is the night's (much brighter than the inside view's by day)
 	bool bLifted = false;                     // lifted away by the view: not drawn
 	ENexaProposalMark Mark = ENexaProposalMark::None;   // a proposed change drawn over the design that stands (2026-10-30)
+	// the look of a building (2026-11-04): see SetFloorCut, SetNight, SetSunShadows
+	bool bFloorView = false, bCutAway = false, bNight = false, bSunShadows = false;
+	float FloorCutOuterCm = 0.f, FloorCutInnerCm = 0.f;
+	float CutTopCm = TNumericLimits<float>::Max();   // the height this piece is cut at in the floor view; none when Max
+	void ApplyFloorCut();                     // the cut and the lift for this piece, from its own layer and where it stands
+	void ApplyShadow();                       // whether this piece casts the sun's shadow, from its layer
 	void UpdateFacing();                      // bFacing from the outward and the viewpoint, with a band against flicker
 	ENexaViewDraw ViewDraw() const;           // the rule above IsEnvelope
 	void ApplyLamp();                         // a lamp glows while inside, black in the real view

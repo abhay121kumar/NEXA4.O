@@ -3,8 +3,13 @@
 
 #include "Brushes/SlateColorBrush.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
+#include "Camera/PlayerCameraManager.h"
+#include "CollisionQueryParams.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "Fonts/FontMeasure.h"
+#include "GameFramework/PlayerController.h"
 #include "Framework/Application/SlateApplication.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformApplicationMisc.h"
@@ -299,6 +304,191 @@ private:
 };
 
 // ---------------------------------------------------------------------------------------------------------------
+// The rooms' names (2026-11-04, the owner's request: "tag name is must" - NEXA-3's labels, web/gl/labels.js, copied).
+// Every room drawn now - standing or in a draft - carries a pill with its own name, the name it is said back by, and its
+// size in feet ("18'x13'", NEXA-3's). NEXA-3's laws carry over: where people live and cook, and the biggest room they sleep
+// in on each storey, always speak; the others speak when the view gives them room (the fit rule: the name against the
+// room's width on the screen, never a zoom number); every tag is quieter while the view moves and the others dim while one
+// room is chosen; a tag never leaves its room; and a room that a solid wall of another storey hides from the eye is not
+// named (a trace four times a second, through glass and past whatever the view lifted away). Which rooms speak: the real
+// view names only the chosen room, as NEXA-3's building view does; Inside names every room; a floor at a time names its
+// own. Drawn over the world, never in the way of a click; nothing here reaches the world.
+// ---------------------------------------------------------------------------------------------------------------
+class SNexaRoomTags : public SLeafWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SNexaRoomTags) {}
+		SLATE_ARGUMENT(TWeakObjectPtr<UNexaProjectionSubsystem>, Subsystem)
+		SLATE_ARGUMENT(TWeakObjectPtr<ANexaCameraPawn>, Camera)
+	SLATE_END_ARGS()
+
+	void Construct(const FArguments& InArgs) { Subsystem = InArgs._Subsystem; Camera = InArgs._Camera; }
+	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1.f, 1.f); }
+	int32 ShownCount() const { return LastShown; }
+	const FString& ShownNames() const { return LastNames; }
+
+	virtual void Tick(const FGeometry& Geometry, const double Now, const float Delta) override
+	{
+		SLeafWidget::Tick(Geometry, Now, Delta);
+		APlayerController* PC = Controller();
+		if (!PC || !PC->PlayerCameraManager || !Subsystem.IsValid()) return;
+		const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
+		const FRotator Facing = PC->PlayerCameraManager->GetCameraRotation();
+		bQuiet = !Eye.Equals(LastEye, 0.5) || !Facing.Equals(LastFacing, 0.05f);   // the hand is moving the view
+		LastEye = Eye; LastFacing = Facing;
+		if (Now - LastRead < 0.25) return;   // NEXA-3 reads what hides a room every 250 ms
+		LastRead = Now;
+		Tags = Subsystem->RoomTags();
+		Covered.Init(false, Tags.Num());
+		if (!Subsystem->SeeInside() && Subsystem->ShownStorey() < 0) return;   // the real view names the chosen room alone
+		UWorld* World = PC->GetWorld();
+		if (!World) return;
+		// a room's floor is in the way too (2026-11-05, the owner's review: from above the whole house, inside, the rooms of the
+		// floor below were named through the floor above - names floating over rooms they were not on)
+		static const FString RoomLayer = UTF8_TO_TCHAR(nexa::planning::vocabulary::plainRoleNoun("space", false).c_str());
+		for (int32 i = 0; i < Tags.Num(); ++i)
+		{
+			const FVector At = Anchor(Tags[i]);
+			FVector Dir = At - Eye;
+			const double Dist = Dir.Size();
+			if (Dist < 50.0) continue;
+			Dir /= Dist;
+			FCollisionQueryParams Params(SCENE_QUERY_STAT(NexaRoomTag), false);
+			for (int32 Try = 0; Try < 12; ++Try)
+			{
+				FHitResult Hit;
+				if (!World->LineTraceSingleByChannel(Hit, Eye, At - Dir * 40.0, ECC_Visibility, Params) || !Hit.GetActor()) break;
+				const ANexaEntityActor* A = Cast<ANexaEntityActor>(Hit.GetActor());
+				// NEXA-3: only a wall of another storey hides a room's name; glass, and what the view lifted away, never does. And
+				// the floor of a room on another storey (2026-11-05): it is drawn solid while looking inside
+				if (A && !A->IsHidden() && !A->UsingGlass() && (A->IsEnvelope() || A->LayerName() == RoomLayer) && Subsystem->StoreyIndexOf(A) != Tags[i].Storey) { Covered[i] = true; break; }
+				Params.AddIgnoredActor(Hit.GetActor());
+			}
+		}
+	}
+
+	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const FSlateRect& Culling, FSlateWindowElementList& Out,
+	                      int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override
+	{
+		LastShown = 0; LastNames.Reset();
+		APlayerController* PC = Controller();
+		if (!PC || !Subsystem.IsValid() || Tags.IsEmpty() || !FSlateApplication::IsInitialized()) return Layer;
+		int32 ViewW = 0, ViewH = 0;
+		PC->GetViewportSize(ViewW, ViewH);
+		if (ViewW <= 0 || ViewH <= 0) return Layer;
+		const FVector2D Local = Geometry.GetLocalSize();
+		const FVector2D ToLocal(Local.X / ViewW, Local.Y / ViewH);   // the viewport's pixels in this panel's own units
+		auto Project = [PC, ToLocal](const FVector& WorldCm, FVector2D& OutAt)
+		{
+			FVector2D Pixels;
+			if (!PC->ProjectWorldLocationToScreen(WorldCm, Pixels, false)) return false;
+			OutAt = Pixels * ToLocal;
+			return true;
+		};
+		const bool bInside = Subsystem->SeeInside();
+		const int32 Floor = Subsystem->ShownStorey();
+		bool bAnyChosen = false;
+		for (const UNexaProjectionSubsystem::FRoomTag& T : Tags) bAnyChosen |= T.bSelected;
+		const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+		// NEXA-3's pill (web/gl/index.html .lbl): rgba(255,254,250,.66), radius 9, a soft shadow rgba(74,60,45,.2); the name
+		// #4a3f33, the size #8a7f70; the chosen room rgba(255,251,244,.94) with a 1.6 px #c75b2a outline
+		static const FLinearColor PillFill(FColor(255, 254, 250, 168)), ChosenFill(FColor(255, 251, 244, 240)), Shadow(FColor(74, 60, 45, 36));
+		static const FLinearColor NameInk(FColor(74, 63, 51)), SizeInk(FColor(138, 127, 112)), ChosenEdge(FColor(199, 91, 42));
+		// the chosen room first, then by how much a tag matters (tier), so where two would lie on each other the one that matters
+		// more is read and the other waits until the view gives it room (2026-11-04: two pills drawn half over each other)
+		TArray<int32> Order;
+		for (int32 i = 0; i < Tags.Num(); ++i) Order.Add(i);
+		Order.StableSort([this](int32 A, int32 B) { return Tags[A].bSelected != Tags[B].bSelected ? Tags[A].bSelected : Tags[A].Tier < Tags[B].Tier; });
+		TArray<FSlateRect> Drawn;
+		for (const int32 i : Order)
+		{
+			const UNexaProjectionSubsystem::FRoomTag& T = Tags[i];
+			const bool bChosen = T.bSelected;
+			if (!bChosen && !(Floor >= 0 ? T.Storey == Floor : bInside)) continue;
+			if (!bChosen && Covered.IsValidIndex(i) && Covered[i]) continue;
+			FVector2D Centre;
+			if (!Project(Anchor(T), Centre)) continue;
+			// the fit rule (NEXA-3): the room's width on the screen, at its floor through its middle - the larger of its two
+			// sides, so a room seen end-on still has its width
+			const double Z = T.CentreCm.Z;
+			double Room = 0.0;
+			FVector2D A0, A1;
+			if (Project(FVector(T.CentreCm.X - T.ExtentCm.X * 0.5, T.CentreCm.Y, Z), A0) && Project(FVector(T.CentreCm.X + T.ExtentCm.X * 0.5, T.CentreCm.Y, Z), A1)) Room = FMath::Max(Room, FMath::Abs(A1.X - A0.X));
+			if (Project(FVector(T.CentreCm.X, T.CentreCm.Y - T.ExtentCm.Y * 0.5, Z), A0) && Project(FVector(T.CentreCm.X, T.CentreCm.Y + T.ExtentCm.Y * 0.5, Z), A1)) Room = FMath::Max(Room, FMath::Abs(A1.X - A0.X));
+			const FSlateFontInfo NameFont = Font(T.Tier == 3 ? 9 : 10), SizeFont = Font(8);
+			const FString SizeWords = FString::Printf(TEXT("%d'×%d'"), T.WidthFeet, T.DepthFeet);
+			const FVector2D NameSize = Measure->Measure(T.Name, NameFont), SizeSize = Measure->Measure(SizeWords, SizeFont);
+			const double Need = NameSize.X + 14.0;
+			if (!bChosen && T.Tier >= 2 && Need > FMath::Max(Room, 30.0) * 1.55) continue;
+			if (!bChosen && T.Tier == 3 && Room < Need * 0.9) continue;
+			const FVector2D Pill(FMath::Max(NameSize.X, SizeSize.X) + 16.0, NameSize.Y + SizeSize.Y + 4.0);
+			// where the pill would lie on one already drawn it moves up or down by its own height, staying by its room; one
+			// of the rooms that always speak (NEXA-3's law: where people live and cook never vanish) is drawn even with no room
+			// near it, the others wait until the view gives them room
+			auto RectAt = [&Pill](const FVector2D& At) { return FSlateRect(static_cast<float>(At.X - 2.0), static_cast<float>(At.Y - 2.0), static_cast<float>(At.X + Pill.X + 2.0), static_cast<float>(At.Y + Pill.Y + 2.0)); };
+			auto Free = [&Drawn](const FSlateRect& Here) { return !Drawn.ContainsByPredicate([&Here](const FSlateRect& R) { return FSlateRect::DoRectanglesIntersect(R, Here); }); };
+			const double Step = Pill.Y + 3.0;
+			// how far up and down the room itself reaches on the screen, at the name's height: a pill moved off another stays
+			// over its own room (2026-11-05, the owner's review: "not outside their room")
+			double RoomTop = Centre.Y, RoomBottom = Centre.Y;
+			for (int32 Corner = 0; Corner < 4; ++Corner)
+			{
+				FVector2D C;
+				const FVector At(T.CentreCm.X + ((Corner & 1) ? 0.5 : -0.5) * T.ExtentCm.X, T.CentreCm.Y + ((Corner & 2) ? 0.5 : -0.5) * T.ExtentCm.Y, Anchor(T).Z);
+				if (Project(At, C)) { RoomTop = FMath::Min(RoomTop, C.Y); RoomBottom = FMath::Max(RoomBottom, C.Y); }
+			}
+			FVector2D TopLeft = Centre - Pill * 0.5;
+			bool bPlaced = bChosen;
+			if (!bPlaced)
+				for (const double Shift : {0.0, -Step, Step, -2.0 * Step, 2.0 * Step})
+				{
+					const FVector2D At = Centre - Pill * 0.5 + FVector2D(0.0, Shift);
+					if (Shift != 0.0 && (At.Y + Pill.Y * 0.5 < RoomTop || At.Y + Pill.Y * 0.5 > RoomBottom)) continue;   // off its room
+					if (Free(RectAt(At))) { TopLeft = At; bPlaced = true; break; }
+				}
+			if (!bPlaced && T.Tier != 1) continue;
+			Drawn.Add(RectAt(TopLeft));
+			const float Alpha = (bQuiet ? 0.5f : 1.f) * (bAnyChosen && !bChosen ? 0.4f : 1.f) * (T.Tier == 3 ? 0.85f : 1.f);
+			auto Box = [&](const FVector2D& At, const FVector2D& Size, const FSlateBrush* Brush, int32 OnLayer)
+			{
+				FSlateDrawElement::MakeBox(Out, OnLayer, Geometry.ToPaintGeometry(Size, FSlateLayoutTransform(At)), Brush, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, Alpha));
+			};
+			auto Words = [&](const FString& Text, const FSlateFontInfo& WithFont, const FVector2D& At, const FVector2D& Size, const FLinearColor& Ink)
+			{
+				FSlateDrawElement::MakeText(Out, Layer + 2, Geometry.ToPaintGeometry(Size, FSlateLayoutTransform(At)), Text, WithFont, ESlateDrawEffect::None, FLinearColor(Ink.R, Ink.G, Ink.B, Ink.A * Alpha));
+			};
+			Box(TopLeft + FVector2D(-1.0, 1.0), Pill + FVector2D(2.0, 2.0), Round(Shadow, 10.f), Layer);
+			Box(TopLeft, Pill, bChosen ? Round(ChosenFill, 9.f, ChosenEdge, 1.6f) : Round(PillFill, 9.f), Layer + 1);
+			Words(T.Name, NameFont, FVector2D(Centre.X - NameSize.X * 0.5, TopLeft.Y + 2.0), NameSize, NameInk);
+			Words(SizeWords, SizeFont, FVector2D(Centre.X - SizeSize.X * 0.5, TopLeft.Y + 2.0 + NameSize.Y), SizeSize, SizeInk);
+			++LastShown;
+			LastNames += (LastNames.IsEmpty() ? TEXT("") : TEXT(", ")) + T.Name + TEXT(" ") + SizeWords;
+		}
+		return Layer + 3;
+	}
+
+private:
+	APlayerController* Controller() const
+	{
+		UWorld* World = Camera.IsValid() ? Camera->GetWorld() : nullptr;
+		return World ? World->GetFirstPlayerController() : nullptr;
+	}
+	// NEXA-3 anchors a name 0.9 m above the room's floor, in the room's middle
+	static FVector Anchor(const UNexaProjectionSubsystem::FRoomTag& T) { return FVector(T.CentreCm.X, T.CentreCm.Y, T.CentreCm.Z + 90.0); }
+
+	TWeakObjectPtr<UNexaProjectionSubsystem> Subsystem;
+	TWeakObjectPtr<ANexaCameraPawn> Camera;
+	TArray<UNexaProjectionSubsystem::FRoomTag> Tags;
+	TArray<bool> Covered;
+	double LastRead = -1.0;
+	FVector LastEye = FVector::ZeroVector;
+	FRotator LastFacing = FRotator::ZeroRotator;
+	bool bQuiet = false;
+	mutable int32 LastShown = 0;
+	mutable FString LastNames;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
 // Composition
 //
 // Everything floats over the world in one overlay, pinned to an edge and given generous room. Nothing is docked,
@@ -332,6 +522,10 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 				.OnPick(InArgs._OnPick)
 		]
 
+		// the rooms' names (2026-11-04, NEXA-3's labels): over the world and under every card, never in the way of a click
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Fill)
+		[ SAssignNew(RoomTagsLayer, SNexaRoomTags).Subsystem(InArgs._Subsystem).Camera(InArgs._Camera).Visibility(EVisibility::HitTestInvisible) ]
+
 		// who this is, and the window
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top)
 		[ BuildTopBar() ]
@@ -346,13 +540,18 @@ void SNexaStudioPanel::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 84, 16, 0)
 		[ BuildToolRail() ]
 
+		// a floor at a time (2026-11-04, NEXA-3's floors): beside the tool rail, while looking inside a building of two
+		// storeys or more
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 84, 90, 0)
+		[ BuildFloorChooser() ]
+
 		// time, in the room between the conversation and the view buttons (centred there, never under either; at the
 		// owner's window size a centred timeline ran under both, 2026-10-02)
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
 			.Padding(TAttribute<FMargin>::CreateLambda([this]()
 			{
 				const float Room = TimelineRoom();
-				const float Total = 168.f + TimelineSliderWidth();
+				const float Total = 190.f + TimelineSliderWidth();   // 168 for the button and the times, 22 for its glass (2026-11-04)
 				return FMargin(LeftColumnRight() + FMath::Max(0.f, (Room - Total) * 0.5f), 0, 0, 36);
 			}))
 		[ BuildTimeline() ]
@@ -494,6 +693,7 @@ void SNexaStudioPanel::Tick(const FGeometry& AllottedGeometry, const double InCu
 		bWasUnderstanding = U;
 	}
 	RefreshQuestions();   // cheap when nothing changed: it compares the list it shows with the subsystem's
+	RefreshTimeChips(); RefreshFloorChooser();   // the same: built again only when the times of day or the storeys change
 	if (ScrollToEndTicks > 0 && ThreadScroll.IsValid()) { ThreadScroll->ScrollToEnd(); --ScrollToEndTicks; }
 	// a tooltip left standing while the camera is dragged covers the thing it was about (the owner's screenshots,
 	// 2026-10-02): none while a mouse button is down
@@ -548,6 +748,10 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTopBar()
 
 		+ SHorizontalBox::Slot().FillWidth(1.f) [ SNew(SSpacer) ]
 
+		// the times of day (2026-11-04, NEXA-3's light), while the world stands outdoors
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 14, 0)
+		[ BuildTimeChips() ]
+
 		// live, and which world is loaded. The window's own title bar carries minimise, maximise and close, so this
 		// row does not draw a second set of them.
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 24, 0)
@@ -569,6 +773,92 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTopBar()
 	];
 }
 
+
+// ---- the look of a building (2026-11-04, the owner's request: NEXA-3's times of day and its floors) -----------------
+//
+// Both are views: the light the world is drawn in, and a storey alone with its walls cut low. Neither changes the world.
+TSharedRef<SWidget> SNexaStudioPanel::BuildTimeChips()
+{
+	return SNew(SBorder).BorderImage(Round(Glass, 15.f, Edge, 1.f)).Padding(FMargin(5, 4))
+		.Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->LookOutdoors() && Subsystem->TimesOfDay().Num() > 0 ? EVisibility::Visible : EVisibility::Collapsed; })
+	[ SAssignNew(TimeChipsBox, SHorizontalBox) ];
+}
+
+TSharedRef<SWidget> SNexaStudioPanel::BuildFloorChooser()
+{
+	return SNew(SBorder).BorderImage(Round(Glass, 12.f, Edge, 1.f)).Padding(FMargin(6))
+		.Visibility_Lambda([this]() { return Subsystem.IsValid() && Subsystem->SeeInside() && Subsystem->StoreyNames().Num() >= 2 ? EVisibility::Visible : EVisibility::Collapsed; })
+	[ SAssignNew(FloorBox, SVerticalBox) ];
+}
+
+// one chip of the top bar or one row of the floors: lit while it is what the view shows
+static TSharedRef<SWidget> NexaChoice(const FString& Word, const FString& Tip, TFunction<bool()> Lit, TFunction<void()> Fn, float Radius)
+{
+	return SNew(SButton).ButtonStyle(Button(Clear, Raised, Radius)).ContentPadding(FMargin(0))
+		.ToolTipText(FText::FromString(Tip))
+		.OnClicked_Lambda([Fn]() { Fn(); return FReply::Handled(); })
+	[
+		SNew(SBorder).BorderImage_Lambda([Lit, Radius]() { return Lit() ? Round(AccentWash, Radius, AccentEdge, 1.1f) : Round(Clear, Radius); }).Padding(FMargin(10, 3))
+		[ SNew(STextBlock).Text(FText::FromString(Word)).Font(Font(10)).ColorAndOpacity_Lambda([Lit]() { return Lit() ? FSlateColor(Bright) : FSlateColor(Plain); }) ]
+	];
+}
+
+void SNexaStudioPanel::RefreshTimeChips()
+{
+	if (!TimeChipsBox.IsValid() || !Subsystem.IsValid()) return;
+	const TArray<FString>& Ids = Subsystem->TimesOfDay();
+	const FString For = FString::Join(Ids, TEXT("|"));
+	if (For == TimeChipsFor) return;
+	TimeChipsFor = For;
+	TimeChipsBox->ClearChildren();
+	const TArray<FString>& Words = Subsystem->TimesOfDayWords();
+	for (int32 i = 0; i < Ids.Num(); ++i)
+	{
+		const FString Id = Ids[i];
+		const FString Word = Words.IsValidIndex(i) ? Words[i] : Id;
+		TimeChipsBox->AddSlot().AutoWidth().Padding(i ? 3.f : 0.f, 0.f, 0.f, 0.f)
+		[
+			NexaChoice(Word, Word + TEXT(" light: the sun, the sky and the shadows as they are then."),
+				[this, Id]() { return Subsystem.IsValid() && !Subsystem->DayPassing() && Subsystem->TimeOfDay() == Id; },
+				[this, Id]() { if (Subsystem.IsValid()) Subsystem->SetTimeOfDay(Id); }, 11.f)
+		];
+	}
+	TimeChipsBox->AddSlot().AutoWidth().Padding(3.f, 0.f, 0.f, 0.f)
+	[
+		NexaChoice(TEXT("Day passing"), TEXT("Let the day pass on its own, one time of day after another, until you choose one."),
+			[this]() { return Subsystem.IsValid() && Subsystem->DayPassing(); },
+			[this]() { if (Subsystem.IsValid()) Subsystem->SetDayPassing(!Subsystem->DayPassing()); }, 11.f)
+	];
+}
+
+void SNexaStudioPanel::RefreshFloorChooser()
+{
+	if (!FloorBox.IsValid() || !Subsystem.IsValid()) return;
+	const TArray<FString> Names = Subsystem->StoreyNames();
+	const FString For = FString::Join(Names, TEXT("|"));
+	if (For == FloorsFor) return;
+	FloorsFor = For;
+	FloorBox->ClearChildren();
+	FloorBox->AddSlot().AutoHeight()
+	[
+		NexaChoice(TEXT("Whole house"), TEXT("Every floor at once, looking inside."),
+			[this]() { return Subsystem.IsValid() && Subsystem->ShownStorey() < 0; },
+			[this]() { if (Subsystem.IsValid()) Subsystem->SetShownStorey(-1); }, 9.f)
+	];
+	for (int32 i = Names.Num() - 1; i >= 0; --i)   // the top floor first, as the floors stand
+	{
+		const FString Name = Names[i];
+		FloorBox->AddSlot().AutoHeight().Padding(0.f, 3.f, 0.f, 0.f)
+		[
+			NexaChoice(Name, TEXT("The ") + Name + TEXT(" alone: its walls cut low, the floors above and the roof lifted away."),
+				[this, i]() { return Subsystem.IsValid() && Subsystem->ShownStorey() == i; },
+				[this, i]() { if (Subsystem.IsValid()) Subsystem->SetShownStorey(i); }, 9.f)
+		];
+	}
+}
+
+int32 SNexaStudioPanel::RoomTagsShown() const { return RoomTagsLayer.IsValid() ? RoomTagsLayer->ShownCount() : 0; }
+FString SNexaStudioPanel::RoomTagNames() const { return RoomTagsLayer.IsValid() ? RoomTagsLayer->ShownNames() : FString(); }
 
 // ---- what NEXA is doing ------------------------------------------------------------------------------------------
 //
@@ -806,12 +1096,16 @@ TSharedRef<SWidget> SNexaStudioPanel::CardAction(const FString& Glyph, const FSt
 // is a control that looks alive and does nothing, which is worse than an honest absence.
 TSharedRef<SWidget> SNexaStudioPanel::BuildToolRail()
 {
-	return SNew(SVerticalBox)
+	// on glass of its own (2026-11-04): over the white room its words read on white, outdoors they lay on grass, sky and night
+	return SNew(SBorder).BorderImage(Round(Glass, 18.f, Edge, 1.f)).Padding(FMargin(6, 6, 6, 0))
+	[
+		SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Select,    TEXT("cursor"),    TEXT("Select"),  true) ]
 		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Pan,       TEXT("hand"),      TEXT("Pan"),     true) ]
 		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Orbit,     TEXT("orbit"),     TEXT("Orbit"),   true) ]
 		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Zoom,      TEXT("magnifier"), TEXT("Zoom"),    true) ]
-		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Measure,   TEXT("ruler"),     TEXT("Measure"), false) ];
+		+ SVerticalBox::Slot().AutoHeight() [ ToolButton(ENexaTool::Measure,   TEXT("ruler"),     TEXT("Measure"), false) ]
+	];
 }
 
 TSharedRef<SWidget> SNexaStudioPanel::ToolButton(ENexaTool Which, const FString& Glyph, const FString& Label, bool bAvailable)
@@ -856,7 +1150,9 @@ TSharedRef<SWidget> SNexaStudioPanel::ToolButton(ENexaTool Which, const FString&
 				]
 			]
 		]
-		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 16)
+		// 10 below each word (16 until the rail stood on glass, 2026-11-05): at the owner's 1200x572 the glass then ran into the
+		// view buttons
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 10)
 		[ SNew(STextBlock).Text(FText::FromString(Label)).Font(Font(10)).ColorAndOpacity_Lambda(Word) ];
 }
 
@@ -1150,7 +1446,7 @@ float SNexaStudioPanel::TimelineRoom() const
 }
 float SNexaStudioPanel::TimelineSliderWidth() const
 {
-	return FMath::Clamp(TimelineRoom() - 168.f, 40.f, 430.f);
+	return FMath::Clamp(TimelineRoom() - 190.f, 40.f, 430.f);   // the button, the times and the glass round them (2026-11-04: 168 before the glass)
 }
 
 // The newest offered sentence keeps its button while the home is as it was when it was offered: a later reply that
@@ -1231,6 +1527,9 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
 {
 	return SNew(SBox).Visibility(this, &SNexaStudioPanel::TimelineVisibility)
 	[
+		// on glass of its own, as the tool rail (2026-11-04): outdoors its times lay on grass and sky
+		SNew(SBorder).BorderImage(Round(Glass, 16.f, Edge, 1.f)).Padding(FMargin(8, 4, 14, 4))
+		[
 		SNew(SVerticalBox)
 		// N9: the stage of the build the time is in, over the whole strip (its own row and the strip's full width, so it
 		// takes no width from the slider and is not cut at the owner's 1200x572: pictures of 2026-10-19 00:24 and 00:31)
@@ -1280,6 +1579,7 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildTimeline()
 
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14, 0, 0, 0)
 		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::DurationLabel).Font(Font(11)).ColorAndOpacity(Quiet) ]
+		]
 		]
 	];
 }
@@ -1345,20 +1645,31 @@ bool SNexaStudioPanel::ModeButtonCentre(ENexaMode Which, FVector2D& OutCentre) c
 // ---- the footer: quiet confidence, never a dashboard ----------------------------------------------------------
 TSharedRef<SWidget> SNexaStudioPanel::BuildFooter()
 {
+	// each side on a strip of glass (2026-11-04): outdoors the words lay on grass, and at night on the dark
 	return SNew(SBox).HeightOverride(28.f).Visibility(EVisibility::HitTestInvisible)
 	[
 		SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 0, 0)
-		[ SNew(STextBlock).Text(FText::FromString(TEXT("NEXA"))).Font(Font(9, true)).ColorAndOpacity(Quiet) ]
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
-		[ SNew(STextBlock).Text(FText::FromString(TEXT("|"))).Font(Font(9)).ColorAndOpacity(FLinearColor(Quiet.R, Quiet.G, Quiet.B, 0.5f)) ]
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
-		[ SNew(STextBlock).Text(FText::FromString(TEXT("A more human way to create the physical world."))).Font(Font(9)).ColorAndOpacity(Quiet) ]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(18, 0, 0, 0)
+		[
+			SNew(SBorder).BorderImage(Round(Glass, 9.f)).Padding(FMargin(8, 2))
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[ SNew(STextBlock).Text(FText::FromString(TEXT("NEXA"))).Font(Font(9, true)).ColorAndOpacity(Quiet) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+				[ SNew(STextBlock).Text(FText::FromString(TEXT("|"))).Font(Font(9)).ColorAndOpacity(FLinearColor(Quiet.R, Quiet.G, Quiet.B, 0.5f)) ]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+				[ SNew(STextBlock).Text(FText::FromString(TEXT("A more human way to create the physical world."))).Font(Font(9)).ColorAndOpacity(Quiet) ]
+			]
+		]
 
 		+ SHorizontalBox::Slot().FillWidth(1.f) [ SNew(SSpacer) ]
 
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 26, 0)
-		[ SNew(STextBlock).Text(this, &SNexaStudioPanel::StatusLabel).Font(Font(9)).ColorAndOpacity(Quiet) ]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 18, 0)
+		[
+			SNew(SBorder).BorderImage(Round(Glass, 9.f)).Padding(FMargin(8, 2))
+			[ SNew(STextBlock).Text(this, &SNexaStudioPanel::StatusLabel).Font(Font(9)).ColorAndOpacity(Quiet) ]
+		]
 	];
 }
 
@@ -1973,11 +2284,34 @@ FString SNexaStudioPanel::PressControl(const FString& Name)
 	else if (N.StartsWith(TEXT("scrub:"))) OnTimelineChanged(FMath::Clamp(FCString::Atof(*N.Mid(6)), 0.f, 1.f));
 	else if (N == TEXT("takeback")) { bReplyIsARefusal = !Subsystem->UndoInstruction(Reply); RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); }
 	else if (N == TEXT("putback")) { bReplyIsARefusal = !Subsystem->RedoInstruction(Reply); RefreshHierarchy(); RefreshDetails(); RefreshInventory(); RefreshHistory(); }
+	// the look of a building (2026-11-04): a time of day chip, the day passing, a floor at a time - the same handlers the
+	// chips and the floor buttons run
+	else if (N.StartsWith(TEXT("tod:"))) Subsystem->SetTimeOfDay(N.Mid(4));
+	else if (N == TEXT("daypassing")) Subsystem->SetDayPassing(!Subsystem->DayPassing());
+	else if (N == TEXT("floor:whole")) Subsystem->SetShownStorey(-1);
+	else if (N.StartsWith(TEXT("floor:"))) Subsystem->SetShownStorey(FCString::Atoi(*N.Mid(6)));
+	// a drag of the camera, as the orbit tool turns it (2026-11-05, for the pictures of the ground the eye stays above):
+	// "orbit:<turn degrees>,<tilt degrees>", in steps of at most 5 degrees, as a hand drags
+	else if (N.StartsWith(TEXT("orbit:")))
+	{
+		FString Yaw, Pitch;
+		if (!N.Mid(6).Split(TEXT(","), &Yaw, &Pitch)) { Yaw = N.Mid(6); Pitch = TEXT("0"); }
+		const float TurnDeg = FCString::Atof(*Yaw), TiltDeg = FCString::Atof(*Pitch);
+		const int32 Steps = FMath::Max(1, FMath::CeilToInt(FMath::Max(FMath::Abs(TurnDeg), FMath::Abs(TiltDeg)) / 5.f));
+		if (Camera.IsValid()) for (int32 i = 0; i < Steps; ++i) Camera->Orbit(TurnDeg / Steps, TiltDeg / Steps);
+	}
+	// the wheel, as a factor of the distance (2026-11-05, for close pictures): "zoom:0.5" goes half the way in
+	else if (N.StartsWith(TEXT("zoom:"))) { if (Camera.IsValid()) Camera->Zoom(FMath::Clamp(FCString::Atof(*N.Mid(5)), 0.05f, 20.f)); }
 	else if (N == TEXT("state")) {}   // read the state only
 	else return TEXT("unknown control ") + Name;
-	return FString::Printf(TEXT("mode=%s inside=%s time=%.2f/%.2f playing=%s reply=\"%s\""),
+	const TArray<FString> Floors = Subsystem->StoreyNames();
+	const int32 FloorShown = Subsystem->ShownStorey();
+	return FString::Printf(TEXT("eye=%.0f cm%s mode=%s inside=%s time=%.2f/%.2f playing=%s look=%s light=%s%s floor=%s (%d storeys) tags=%d [%s] reply=\"%s\""),
+		Camera.IsValid() ? Camera->GetActorLocation().Z : 0.0, Camera.IsValid() && Camera->HasGround() ? TEXT(" (kept above the ground)") : TEXT(""),
 		ShownMode() == ENexaMode::RealView ? TEXT("real") : ShownMode() == ENexaMode::Inside ? TEXT("inside") : TEXT("timeline"),
-		Subsystem->SeeInside() ? TEXT("on") : TEXT("off"), Subsystem->GetTime(), Subsystem->GetDuration(), Subsystem->IsPlaying() ? TEXT("yes") : TEXT("no"), *Reply.Left(160));
+		Subsystem->SeeInside() ? TEXT("on") : TEXT("off"), Subsystem->GetTime(), Subsystem->GetDuration(), Subsystem->IsPlaying() ? TEXT("yes") : TEXT("no"),
+		Subsystem->LookOutdoors() ? TEXT("outdoors") : TEXT("white room"), *Subsystem->TimeOfDay(), Subsystem->DayPassing() ? TEXT(" (the day passing)") : TEXT(""),
+		Floors.IsValidIndex(FloorShown) ? *Floors[FloorShown] : TEXT("whole"), Floors.Num(), RoomTagsShown(), *RoomTagNames().Left(300), *Reply.Left(160));
 }
 
 void SNexaStudioPanel::ChooseMode(ENexaMode Which)

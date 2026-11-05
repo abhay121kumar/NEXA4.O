@@ -41,6 +41,17 @@ public:
 	 */
 	void SetViewInsets(float LeftFraction, float RightFraction);
 
+	/**
+	 * The ground a building stands on (2026-11-05, the owner's review: "avoid showing the underside of the building"). While
+	 * one is set the eye stays at least GroundMarginCm above it: a tilt that would carry it lower is not taken (the turn of the
+	 * same drag still is), and a pose that would put it lower - a zoom, a pan, the ease, a preset - stands at that height
+	 * instead. The game mode sets it outdoors while a building stands; with none (the white room, nothing built) the camera
+	 * goes anywhere, over the top and underneath, as the note above says.
+	 */
+	void SetGround(bool bHas, float InGroundZCm);
+	bool HasGround() const { return bHasGround; }
+	float GroundMarginCm = 50.f;
+
 	void SetSmoothing(bool bOn) { bSmooth = bOn; if (!bOn) SnapToWanted(); }
 	bool IsSmoothing() const { return bSmooth; }
 	bool IsMoving() const;                            // true while the eased move is still travelling
@@ -64,6 +75,9 @@ private:
 	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	bool bSmooth = true;
+	bool bHasGround = false;                          // see SetGround
+	float GroundZCm = 0.f;
+	FVector EyeFor(const FQuat& R, const FVector& T, float Dist, float InLeft, float InRight) const;   // where a pose puts the eye
 	float InsetLeft = 0.f, InsetRight = 0.f;          // see SetViewInsets: where the view is now...
 	float WantedInsetLeft = 0.f, WantedInsetRight = 0.f;   // ...and where it eases to, as a card opens or a column is dragged
 	// What was last fitted, and whether the distance still follows that fit: it does until the person zooms, pans or

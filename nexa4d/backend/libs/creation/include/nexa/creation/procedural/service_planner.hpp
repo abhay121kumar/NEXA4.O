@@ -107,7 +107,8 @@ struct RoomFrame {
   int level = 0;
   double x0 = 0, y0 = 0, x1 = 0, y1 = 0;
   bool spine_along_x = true;     // the corridor runs along x: the room's outer wall is a y edge
-  double corridor_edge = 0.0;    // the across coordinate of the corridor wall
+  double corridor_edge = 0.0;    // the across coordinate of the corridor wall (the middle of its partition)
+  double corridor_half_m = 0.0;  // half that partition's thickness: what stands on its face stands this far off its middle
   double outer_edge = 0.0;       // the across coordinate of the outer wall
   double along0() const { return spine_along_x ? x0 : y0; }
   double along1() const { return spine_along_x ? x1 : y1; }
@@ -160,6 +161,20 @@ inline std::vector<Along> sortedFrom(const std::vector<Along>& items, double sta
   return out;
 }
 }  // namespace service_detail
+
+/**
+ * Where the envelope draws the marker of a part placed inside a storey with no layout of its own: a block 0.3 m across, the
+ * n-th of its storey, in rows a metre apart from 1 m in from the storey's south-west corner, its middle 0.2 m above the
+ * floor. One rule for both (2026-11-05: the sofa, moved clear of the front door, stood on such a block; the fittings keep
+ * clear of it now, from this same place).
+ */
+inline nexa::planning::PlanPoint placedMarkerAt(const nexa::planning::Footprint& F, int n, double elevation) {
+  const double PX = F.x_m, PY = F.y_m;
+  const int perRow = std::max(1, static_cast<int>(PX - 1.5));
+  const double x = -PX / 2.0 + 1.0 + (n % perRow) * 1.0, y = -PY / 2.0 + 1.0 + (n / perRow) * 1.0;
+  return {std::min(x, PX / 2.0 - 0.5), std::min(y, PY / 2.0 - 0.5), elevation + 0.2};
+}
+inline constexpr double kPlacedMarkerM = 0.3;
 
 /**
  * The rooms NEXA assumes for `levels` storeys when the understanding names none. `attempt` 0: on the lowest storey a
@@ -239,6 +254,7 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
       if (p.id != region.access_wall_id) continue;
       f.spine_along_x = std::fabs(p.y1 - p.y0) < 1e-9;
       f.corridor_edge = f.spine_along_x ? p.y0 : p.x0;
+      f.corridor_half_m = p.thickness_m / 2.0;
       found = true; break;
     }
     if (!found) { f.spine_along_x = (region.x1 - region.x0) >= (region.y1 - region.y0); f.corridor_edge = f.spine_along_x ? (std::fabs(region.y0) < std::fabs(region.y1) ? region.y0 : region.y1) : (std::fabs(region.x0) < std::fabs(region.x1) ? region.x0 : region.x1); }
@@ -274,7 +290,8 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     fitting(key + "light", "light", "light", &r, r.level, r.at(r.mid(), fanHere ? across / 4.0 : across / 2.0, ceiling - 0.04), 0.30, 0.30, 0.06, 0.0, "ceiling", "plastic", {"electricity"}, "one light per room, after IS 732"); ++lights;
     {
       const double a = r.mid() + 0.45 + 0.25 <= r.along1() - 0.1 ? r.mid() + 0.70 : r.mid() - 0.70;   // beside the door, which is centred on the corridor wall
-      fitting(key + "switch", "switch", "switch", &r, r.level, r.atCorridor(std::clamp(a, r.along0() + 0.15, r.along1() - 0.15), 0.04, E + d.switch_height_m), 0.08, 0.08, 0.12, r.yawAlong(), "wall", "plastic", {"electricity"}, "switch 1.2 m above the floor, after NBC 2016 Part 8");
+      // on the corridor partition's face, not half inside it (2026-11-05: measured 6 cm into the partition)
+      fitting(key + "switch", "switch", "switch", &r, r.level, r.atCorridor(std::clamp(a, r.along0() + 0.15, r.along1() - 0.15), r.corridor_half_m + 0.04, E + d.switch_height_m), 0.08, 0.08, 0.12, r.yawAlong(), "wall", "plastic", {"electricity"}, "switch 1.2 m above the floor, after NBC 2016 Part 8");
     }
     fitting(key + "socket", "socket", "socket", &r, r.level, r.at(std::clamp(r.along0() + 0.6, r.along0() + 0.15, r.along1() - 0.15), 0.04, E + d.socket_height_m), 0.08, 0.08, 0.08, r.yawAlong(), "wall", "plastic", {"electricity"}, "socket 0.3 m above the floor, after NBC 2016 Part 8");
     if (fanHere) {
@@ -315,6 +332,147 @@ inline void planServices(nexa::planning::ConstructionPlan& cp, const nexa::plann
     fitting(key + "switch", "switch", "switch", nullptr, L.index, PlanPoint{-F.x_m / 2.0 + wt + 0.8, -F.y_m / 2.0 + wt + 0.04, E + d.switch_height_m}, 0.08, 0.08, 0.12, 0.0, "wall", "plastic", {"electricity"}, "switch 1.2 m above the floor, after NBC 2016 Part 8");
     fitting(key + "socket", "socket", "socket", nullptr, L.index, PlanPoint{F.x_m / 2.0 - wt - 0.8, -F.y_m / 2.0 + wt + 0.04, E + d.socket_height_m}, 0.08, 0.08, 0.08, 0.0, "wall", "plastic", {"electricity"}, "socket 0.3 m above the floor, after NBC 2016 Part 8");
     if (livedIn && L.index == 0 && F.x_m >= 3.0 && F.y_m >= 3.0) { fitting(key + "person", "person", "a person", nullptr, L.index, PlanPoint{-1.0, -0.8, E}, 0.45, 0.30, d.person_height_m, 0.0, "floor", "fabric", {}, "adult stature 1.70 m, after anthropometric tables (Neufert)"); ++people; }
+  }
+
+  // ---- clear of the doors and the stairs (2026-11-05, the owner's review of the visuals: the sofa stood in the swing of the
+  //      front door, the table in the living room's door). A door keeps clear what its leaf sweeps, on both sides of its
+  //      wall: as deep as the leaf is wide and 5 cm past each side - the usual planning rule (interior guides give 750 to
+  //      900 mm; no code sets a number). A stair keeps clear, on the storey it leaves, a landing as deep as it is wide at its
+  //      foot and the floor under its flight, and the ceiling over the flight (where the floor above opens for it); on the
+  //      storey it reaches, that opening and a landing at its head. A fitting on the floor or the ceiling that stands in
+  //      such a place, or on another fitting there, moves to the nearest place in its room that is clear: along the wall it
+  //      stands against (within 0.1 m of it, as a sofa's back or a bed's head does), any way when it stands free (a table,
+  //      a light). Where no place is clear, a piece of furniture is left out, and anything else stays where it was; either
+  //      is said. Before any route is drawn, so every pipe and cable reaches a fitting where it stands.
+  {
+    struct Zone { int level; double x0, y0, x1, y1; bool floor; };   // kept clear on the floor, or else at the ceiling
+    std::vector<Zone> zones;
+    // the doors: the envelope's own and the rooms' (the layout's doors and partitions joined cp.openings and cp.walls
+    // before this step)
+    for (const auto& o : cp.openings) {
+      if (o.kind != "door") continue;
+      for (const auto& w : cp.walls) {
+        if (w.id != o.wall_id) continue;
+        const double dx = w.x1 - w.x0, dy = w.y1 - w.y0, run = std::hypot(dx, dy);
+        if (run < 1e-6) break;
+        const double ux = dx / run, uy = dy / run, deep = o.width_m + 0.05;
+        const double ax = w.x0 + ux * (o.offset_m - 0.05), ay = w.y0 + uy * (o.offset_m - 0.05);
+        const double bx = w.x0 + ux * (o.offset_m + o.width_m + 0.05), by = w.y0 + uy * (o.offset_m + o.width_m + 0.05);
+        zones.push_back({w.level, std::min(ax, bx) - std::fabs(uy) * deep, std::min(ay, by) - std::fabs(ux) * deep,
+                         std::max(ax, bx) + std::fabs(uy) * deep, std::max(ay, by) + std::fabs(ux) * deep, true});
+        break;
+      }
+    }
+    // the stairs: each climbs along +x from x_m (storey_planner), as wide as it is about y_m
+    for (const auto& s : cp.stairs) {
+      const double y0 = s.y_m - s.width_m / 2.0, y1 = s.y_m + s.width_m / 2.0;
+      zones.push_back({s.from_level, s.x_m - s.width_m, y0, s.x_m + s.run_m, y1, true});
+      zones.push_back({s.from_level, s.x_m, y0, s.x_m + s.run_m, y1, false});
+      zones.push_back({s.to_level, s.x_m, y0, s.x_m + s.run_m + s.width_m, y1, true});
+    }
+    // the blocks drawn for the parts with no layout of their own, where the envelope draws them (placedMarkerAt), 5 cm round
+    {
+      std::map<int, int> slot;
+      for (const auto& p : cp.placed) {
+        const auto L = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& l) { return l.index == p.level; });
+        const nexa::planning::Level& level = L == cp.levels.end() ? cp.levels.front() : *L;
+        const PlanPoint m = placedMarkerAt(cp.footprintOf(level.index), slot[level.index]++, level.elevation_m);
+        const double r = kPlacedMarkerM / 2.0 + 0.05;
+        zones.push_back({level.index, m.x - r, m.y - r, m.x + r, m.y + r, true});
+      }
+    }
+    auto turnedBy = [](double yaw) { return std::fabs(std::fmod(std::fabs(yaw), 180.0) - 90.0) < 1.0; };
+    auto footprintAt = [&turnedBy](const Fitting& f, double cx, double cy, double yaw, double out[4]) {
+      const bool turned = turnedBy(yaw);
+      const double ex = (turned ? f.width_m : f.length_m) / 2.0, ey = (turned ? f.length_m : f.width_m) / 2.0;
+      out[0] = cx - ex; out[1] = cy - ey; out[2] = cx + ex; out[3] = cy + ey;
+    };
+    auto overlapping = [](const double a[4], double b0, double b1, double b2, double b3) { return a[0] < b2 - 1e-6 && b0 < a[2] - 1e-6 && a[1] < b3 - 1e-6 && b1 < a[3] - 1e-6; };
+    auto onFloor = [](const Fitting& f) { return f.mount == "floor" && f.kind != "chamber"; };
+    auto onCeiling = [](const Fitting& f) { return f.mount == "ceiling"; };
+    // in the way at (cx, cy), turned by yaw: of a zone kept clear on its surface. Clear there: of those, and of every other
+    // fitting on its storey and its surface (a light and a fan share a ceiling as the planner placed them; not a clash)
+    auto inAZone = [&](const Fitting& f, double cx, double cy, double yaw) {
+      double r[4]; footprintAt(f, cx, cy, yaw, r);
+      for (const auto& z : zones) if (z.level == f.level && z.floor == onFloor(f) && overlapping(r, z.x0, z.y0, z.x1, z.y1)) return true;
+      return false;
+    };
+    auto clearAt = [&](std::size_t i, double cx, double cy, double yaw) {
+      const Fitting& f = cp.fittings[i];
+      if (inAZone(f, cx, cy, yaw)) return false;
+      double r[4]; footprintAt(f, cx, cy, yaw, r);
+      for (std::size_t j = 0; j < cp.fittings.size(); ++j) {
+        const Fitting& g = cp.fittings[j];
+        if (j == i || g.level != f.level || g.mount != f.mount) continue;
+        double o[4]; footprintAt(g, g.at.x, g.at.y, g.yaw_deg, o);
+        if (overlapping(r, o[0], o[1], o[2], o[3])) return false;
+      }
+      return true;
+    };
+    std::vector<std::size_t> dropped;
+    std::vector<std::string> slid, turnedTo, stuck, gone;
+    for (std::size_t i = 0; i < cp.fittings.size(); ++i) {
+      Fitting& f = cp.fittings[i];
+      if ((!onFloor(f) && !onCeiling(f)) || !inAZone(f, f.at.x, f.at.y, f.yaw_deg)) continue;
+      const RoomFrame* room = nullptr;
+      for (const auto& r : rooms) if (r.id == f.room_id) room = &r;
+      if (!room) continue;   // a storey without rooms has no room to move in
+      double r0[4]; footprintAt(f, f.at.x, f.at.y, f.yaw_deg, r0);
+      // the wall it stands against, if any: then it keeps to that wall and moves along it only
+      const double gapX = std::min(r0[0] - room->x0, room->x1 - r0[2]), gapY = std::min(r0[1] - room->y0, room->y1 - r0[3]);
+      const bool alongX = gapY <= 0.1 && (gapX > 0.1 || room->spine_along_x), alongY = gapX <= 0.1 && !alongX;
+      double bestD = 1e18, bestX = f.at.x, bestY = f.at.y, bestYaw = f.yaw_deg;
+      // every place on a 5 cm grid it may take, turned by yaw, inside its room and 8 cm clear of the room's edges (a
+      // partition's half sits inside them): one line of them along a wall (`slideX`: along x at `fixedY`; `slideY`: along y
+      // at `fixedX`), or every place when it stands free; the nearest clear one to where it stood is kept
+      auto search = [&](double yaw, bool slideX, bool slideY, double fixedX, double fixedY) {
+        double r[4]; footprintAt(f, 0.0, 0.0, yaw, r);
+        const double hx = (r[2] - r[0]) / 2.0, hy = (r[3] - r[1]) / 2.0;
+        const double minX = room->x0 + hx + 0.08, maxX = room->x1 - hx - 0.08, minY = room->y0 + hy + 0.08, maxY = room->y1 - hy - 0.08;
+        const int nx = static_cast<int>(std::floor((maxX - minX) / 0.05 + 1e-9)), ny = static_cast<int>(std::floor((maxY - minY) / 0.05 + 1e-9));
+        for (int ix = 0; ix <= std::max(0, nx); ++ix)
+          for (int iy = 0; iy <= std::max(0, ny); ++iy) {
+            if ((slideY && ix > 0) || (slideX && iy > 0)) continue;
+            const double cx = slideY ? fixedX : minX + ix * 0.05, cy = slideX ? fixedY : minY + iy * 0.05;
+            if ((!slideY && cx > maxX + 1e-9) || (!slideX && cy > maxY + 1e-9)) continue;
+            const double d2 = (cx - f.at.x) * (cx - f.at.x) + (cy - f.at.y) * (cy - f.at.y);
+            if (d2 < bestD && clearAt(i, cx, cy, yaw)) { bestD = d2; bestX = cx; bestY = cy; bestYaw = yaw; }
+          }
+      };
+      bool otherWall = false;
+      if (!alongX && !alongY) search(f.yaw_deg, false, false, f.at.x, f.at.y);
+      else {
+        search(f.yaw_deg, alongX, alongY, f.at.x, f.at.y);
+        // no place along its own wall (2026-11-05, the owner's house: the sofa, between the front door's swing and a marker,
+        // was left out of the living room): against another wall of its room, turned so the same side faces that wall and
+        // as far off it as it stood, or 8 cm where that is less (a partition's half)
+        if (bestD >= 1e17) {
+          const double depth = alongX ? r0[3] - r0[1] : r0[2] - r0[0], gap = std::max(alongX ? gapY : gapX, 0.08);
+          const double across = turnedBy(f.yaw_deg) ? 0.0 : 90.0;
+          search(alongX ? f.yaw_deg : across, true, false, 0.0, room->y0 + gap + depth / 2.0);
+          search(alongX ? f.yaw_deg : across, true, false, 0.0, room->y1 - gap - depth / 2.0);
+          search(alongY ? f.yaw_deg : across, false, true, room->x0 + gap + depth / 2.0, 0.0);
+          search(alongY ? f.yaw_deg : across, false, true, room->x1 - gap - depth / 2.0, 0.0);
+          otherWall = bestD < 1e17;
+        }
+      }
+      if (bestD < 1e17) {
+        f.at.x = bestX; f.at.y = bestY; f.yaw_deg = bestYaw;
+        (otherWall ? turnedTo : slid).push_back("the " + f.name + " in the " + room->name);
+      }
+      else if (onFloor(f) && f.systems.empty()) { dropped.push_back(i); gone.push_back("the " + f.name + " in the " + room->name); }
+      else stuck.push_back("the " + f.name + " in the " + room->name);
+    }
+    for (auto it = dropped.rbegin(); it != dropped.rend(); ++it) {
+      const std::string kind = cp.fittings[*it].kind;
+      if (kind == "person") --people; else if (kind != "light" && kind != "fan") --furniture;
+      cp.fittings.erase(cp.fittings.begin() + static_cast<std::ptrdiff_t>(*it));
+    }
+    auto list = [](const std::vector<std::string>& v) { std::string s; for (std::size_t i = 0; i < v.size(); ++i) s += (i == 0 ? "" : i + 1 == v.size() ? " and " : ", ") + v[i]; return s; };
+    if (!slid.empty()) cp.assumptions.push_back("moved along its room to stand clear of a door's swing or a stair: " + list(slid));
+    if (!turnedTo.empty()) cp.assumptions.push_back("moved to another wall of its room, as no place along its own stands clear of a door's swing or a stair: " + list(turnedTo));
+    if (!gone.empty()) cp.assumptions.push_back("left out, as no place along its room stands clear of a door's swing or a stair: " + list(gone));
+    if (!stuck.empty()) cp.limitations.push_back("stands where a door swings or a stair runs, as no place along its room is clear: " + list(stuck));
   }
 
   // ---- the systems. `served` gives INDICES into cp.fittings, which stay valid while the vector grows.
