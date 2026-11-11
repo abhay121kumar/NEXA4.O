@@ -60,6 +60,27 @@ struct Opening {
   // (2026-10-21: two of four front windows went to the back and the left while NEXA said "at the front"). Not written
   // to the plan's JSON: where it stands is.
   bool placed_by_person = false;
+  // The facade section (2026-11-05, reference 3): the frame's material when the section says one (else the usual teak or
+  // white), and whether the pane is seen through in every view (the section's glass shows the lit room behind it).
+  std::string frame_material;
+  bool see_through = false;
+  // placed by the style's facade section (2026-11-06): side by side, or one above another, by design; the solver neither
+  // spreads nor moves an opening that keeps its place, and a run holding one is left as the section laid it out
+  bool keeps_place = false;
+  // the frame's width when the section says one (0: the usual 60 mm), how far the glass and its frame stand back from the
+  // face, and a transom bar's height above the sill (0: none) - 2026-11-06, the owner's review
+  double frame_width_m = 0.0, recess_m = 0.0, transom_m = 0.0;
+};
+
+/** A zone of a wall run (2026-11-05, the style's facade section): the run's pieces whose middle lies in it wear this material
+ *  and stand this far proud of the face - the stone bay, the dark rail between the two rows of glass. */
+struct FacadeZone { std::string wall_id, material; double from_m = 0.0, to_m = 0.0, z0_m = 0.0, z1_m = 1e9, proud_m = 0.0; };
+/** A piece of the facade section of its own - the stone bay's top above the roof, the band between the floors, one cladding
+ *  board - a box in plan coordinates (its centre, its size along the run, out of the face and up, turned with the run), keyed
+ *  under the wall part so a person finds it with the walls. */
+struct FacadePiece {
+  std::string key, name, parent, material;
+  double x_m = 0.0, y_m = 0.0, z_m = 0.0, sx_m = 0.1, sy_m = 0.1, sz_m = 0.1, yaw_deg = 0.0, outward_x = 0.0, outward_y = 0.0;
 };
 
 struct Stair {
@@ -73,6 +94,7 @@ struct Roof {
   std::string part_id;
   std::string kind = "pitched";    // "pitched" | "flat"
   double pitch_deg = 30.0, overhang_m = 0.3, thickness_m = 0.2;
+  std::string material = "tile";   // the deck's or the slopes' material when nothing names one (a style may say "concrete", 2026-11-06)
 };
 
 /** A part the plan could not lay out: it is placed inside its level so it exists and can be found, and the plan says so. */
@@ -165,6 +187,15 @@ struct ConstructionPlan {
   std::vector<std::string> groups;
   // What the person took away (2026-10-19): the envelope then builds without it and invents no assumed one in its place
   bool roof_taken_away = false, openings_taken_away = false;
+  // The architectural language the thing is built in (2026-11-05): a style id of the catalogue (nexa/planning/styles.hpp),
+  // "usual" when the brief names none. It decides only what nobody sized or named; the envelope reads its numbers.
+  std::string style_id = "usual";
+  // why that style, in words the assumptions use (2026-11-08): "the brief says modern", or the catalogue's own words for its
+  // default when the brief names none; empty keeps the older wording. Not written to the plan's JSON.
+  std::string style_why;
+  // the style's facade section as planned on this thing (2026-11-05): empty for the usual style
+  std::vector<FacadeZone> facade_zones;
+  std::vector<FacadePiece> facade_pieces;
   std::vector<Attached> layers, members;
   // Inside the home (2026-10-27): the systems that run through it, their straight pieces, and what is fixed or placed
   // in its rooms. Filled by the services planner after the rooms are laid out; empty for a plan that has no storey.
@@ -237,7 +268,7 @@ struct ConstructionPlan {
   std::string materialOf(const std::string& part_id, const std::string& fallback) const { auto it = materials.find(part_id); return it == materials.end() || it->second.empty() ? fallback : it->second; }
 
   Json toJson() const {
-    Json j{{"subject", subject}, {"subject_type", subject_type}, {"footprint", {{"x_m", footprint.x_m}, {"y_m", footprint.y_m}}},
+    Json j{{"subject", subject}, {"subject_type", subject_type}, {"style", style_id}, {"footprint", {{"x_m", footprint.x_m}, {"y_m", footprint.y_m}}},
            {"foundation_part_id", foundation_part_id}, {"assumptions", assumptions}, {"limitations", limitations}, {"names", names},
            {"levels", Json::array()}, {"walls", Json::array()}, {"openings", Json::array()}, {"stairs", Json::array()}, {"placed", Json::array()}, {"on_roof", on_roof}};
     for (const auto& l : levels) j["levels"].push_back({{"part_id", l.part_id}, {"name", l.name}, {"index", l.index}, {"elevation_m", l.elevation_m}, {"height_m", l.height_m}, {"footprint", {{"x_m", l.footprint.x_m}, {"y_m", l.footprint.y_m}}}});
@@ -246,6 +277,7 @@ struct ConstructionPlan {
     for (const auto& s : stairs) j["stairs"].push_back({{"part_id", s.part_id}, {"from_level", s.from_level}, {"to_level", s.to_level}, {"x_m", s.x_m}, {"y_m", s.y_m}, {"width_m", s.width_m}, {"run_m", s.run_m}});
     for (const auto& p : placed) j["placed"].push_back({{"part_id", p.part_id}, {"level", p.level}, {"reason", p.reason}});
     if (roof) j["roof"] = {{"part_id", roof->part_id}, {"kind", roof->kind}, {"pitch_deg", roof->pitch_deg}, {"overhang_m", roof->overhang_m}, {"thickness_m", roof->thickness_m}};
+    if (!facade_pieces.empty() || !facade_zones.empty()) j["facade"] = {{"zones", static_cast<int>(facade_zones.size())}, {"pieces", static_cast<int>(facade_pieces.size())}};
     auto pt = [](const PlanPoint& p) { return Json{{"x", p.x}, {"y", p.y}, {"z", p.z}}; };
     if (!services.empty()) { j["services"] = Json::array(); for (const auto& s : services) j["services"].push_back({{"id", s.id}, {"name", s.name}, {"medium", s.medium}, {"carrier", s.carrier}, {"material", s.material}, {"source", s.source}, {"source_side", s.source_side}, {"source_at", pt(s.source_at)}, {"main_bore_m", s.main_bore_m}, {"branch_bore_m", s.branch_bore_m}, {"basis", s.basis}, {"source_note", s.source_note}}); }
     if (!runs.empty()) { j["runs"] = Json::array(); for (const auto& r : runs) j["runs"].push_back({{"id", r.id}, {"system_id", r.system_id}, {"from", pt(r.from)}, {"to", pt(r.to)}, {"bore_m", r.bore_m}, {"step_m", r.step_m}, {"feeds", r.feeds}, {"where", r.where}, {"level", r.level}}); }

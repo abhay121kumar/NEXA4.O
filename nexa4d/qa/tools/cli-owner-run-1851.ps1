@@ -41,7 +41,10 @@ $turns = @(
   @{ say = 'remove the window'; applied = $true; asked = ''; has = @('Took away a window on', 'NEXA chose which: ') },
   @{ say = 'first floor, back'; applied = $true; asked = ''; has = @('Took away a window on the First Floor at the back') },
   @{ say = 'remove the walls'; applied = $true; asked = ''; has = @('Took away the', 'so they went too') },
-  @{ say = 'yes'; applied = $false; asked = ''; has = @('nothing to change') },
+  # 2026-11-07, one brain: the CLI and the app answer "yes" with nothing offered in the shared dialogue's words (the app's,
+  # pinned by the in-engine P10_24); until then this pinned the removed CLI copy's "nothing to change" (mistake 197). What it
+  # stands for is checked too: the world does not change (same_hash: the hash of the turn before)
+  @{ say = 'yes'; applied = $false; asked = ''; has = @('nothing to say yes to'); same_hash = $true },
   @{ say = 'take back'; applied = $true; asked = ''; has = @('Taken back') },
   # 2026-10-23 (the owner's runs of 18:51 and 22:55 asked for it): a floor is taken away with what stood only on it, and said
   @{ say = 'remove the first floor'; applied = $true; asked = ''; has = @('Took away the', 'take that back') },
@@ -87,6 +90,7 @@ foreach ($answer in $answers) {
     $needs = if ($turn.PSObject.Properties['asked']) { [string]$turn.asked.needs } else { '' }
     $ok = $ok -and ($needs -eq [string]$exp.asked); $detail += " | asked '$needs' (expected '$($exp.asked)')"
     foreach ($s in @($exp.has)) { if ($s) { $hasIt = $turn.reply.Contains($s); $ok = $ok -and $hasIt; $detail += " | says '$s': $(if ($hasIt) { 'yes' } else { 'NO' })" } }
+    if ($exp.same_hash) { $same = $turn.hash -eq $t[$i].hash; $ok = $ok -and $same; $detail += " | the world unchanged: $(if ($same) { 'yes' } else { "NO ($($t[$i].hash) -> $($turn.hash))" })" }
     Row $run $what $ok $detail
   }
   # what "take back" gives back is the world as it was: the hash after the last take back equals the hash before "remove the walls"

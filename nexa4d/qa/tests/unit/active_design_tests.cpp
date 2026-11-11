@@ -206,6 +206,17 @@ int main(int argc, char** argv) {
             aw.applied && pd2.result == nexa::revision::ProposeOutcome::Result::Proposed && dd2.new_design && dd2.operations.size() == 2 && dd2.operations[1].measure == "height"
             && dd2.base_version == 0 && e.world.entities().empty(),
             (aw.applied ? std::string() : "not applied: " + aw.problem + " | ") + pd2.reply.substr(0, 300));
+    // what the words cost on the draft is said too: a storey made taller keeps the plinth area, so these rates cannot see it,
+    // and it is said not priced - never a zero, never only the draft's total again (the owner's review of 2026-11-07,
+    // checkpoint 3: "an unpriced change is not zero"; the owner's run of 17:15 said only the total after "make roof flat")
+    {
+      std::string costLines; for (const auto& l : nexa::revision::proposalCostLines(dd2, ctx)) costLines += l + " | ";
+      const std::string summary = nexa::revision::proposalSummary(dd2, ctx);
+      h.check("C3b_a_change_to_the_draft_says_what_it_costs_and_an_unpriced_one_is_never_zero",
+              dd2.revises_draft && dd2.after.available && has(costLines, "this change to the draft (\"make the first floor 50 cm taller\"): not priced - ")
+                  && has(summary, "\"make the first floor 50 cm taller\" is not priced by these rates") && !has(summary, "INR 0") && !has(costLines, "INR 0 "),
+              summary.substr(0, 400) + " || " + costLines.substr(0, 400));
+    }
     // approved: the plan its checks were made on is built for real, and becomes the active design; what is built is
     // exactly the house that was checked apart from the world
     const std::string ok = made ? nexa::revision::approvalBlocked(dd2, none0, e.world.contentHash(), ctx, true) : std::string("not made");

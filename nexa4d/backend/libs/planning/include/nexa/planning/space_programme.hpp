@@ -29,7 +29,7 @@ struct RequestedSpace {
   std::string part_id, name;
   int quantity = 1;                  // exactly this many regions must exist, or the programme is unresolved
   int level = -1;                    // -1: the layout may choose; otherwise the level index it was assigned to
-  double min_area_m2 = 0.0;          // 0 when nothing said; the layout then shares the level out evenly
+  double min_area_m2 = 0.0;          // 0 when nothing said; the layout then shares its band by use (roomShareOf, 2026-11-07)
   bool needs_exterior_access = false;  // a space reached from outside rather than from the circulation spine
   std::string provenance = "model_inferred";
   // Inside another space (2026-10-30): the host's part id and name, and who said so. Such a space is carved from its

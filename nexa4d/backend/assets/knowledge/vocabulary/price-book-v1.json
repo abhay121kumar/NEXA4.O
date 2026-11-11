@@ -1,0 +1,3800 @@
+{
+ "schema": "nexa.price-book.v1",
+ "currency": "INR",
+ "collected_on": "2026-11-08",
+ "what_this_is": "The price book of a finished house's list (the owner, 2026-11-07/08: every item bought where the deal is best; 'Everything from stores'): Indian stores' offers per item, read on 2026-11-08 (most on the store's own page; B2B asking prices may leave out GST, freight and minimum orders), the official norms of materials and labour per unit of work (CPWD Delhi Analysis of Rates 2023, the edition in force), and Odisha's minimum wages from 2026-10-01. Built by third_party/ai_agent_debugging/scratch/prices/build-price-book.py from the research files beside it.",
+ "place": "stores across India online; wages of Odisha (where the rates NEXA has are for)",
+ "conventions": {
+  "sand_tonnes_per_m3": 1.6,
+  "aggregate_tonnes_per_m3": 1.5,
+  "wires_per_run": 3,
+  "why": "the stores sell sand and aggregate by the tonne and the norms give m3: the stores' own cft-to-tonne conversions; a wiring run carries phase, neutral and earth. Conventions, not a document's numbers."
+ },
+ "choose": {
+  "min_rating": 4.0,
+  "min_ratings": 20,
+  "marks": [
+   "ISI",
+   "BIS",
+   "IS ",
+   "IS:",
+   "ISO"
+  ],
+  "says": "the cheapest offer that shows decent quality - rated 4 or more by 20 or more buyers, or carrying a certification mark (ISI, BIS, an IS code, ISO); a description alone is not a mark; with none, the cheapest, said so"
+ },
+ "works": [
+  {
+   "id": "concrete",
+   "name": "RCC M20 slabs and foundation",
+   "unit": "m3",
+   "from": [
+    "drawn.slab|concrete.volume_m3",
+    "drawn.roof|concrete.volume_m3"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India; published under the authority of DG, CPWD, Analysis of Rates for Delhi 2023, Vol. 1 (Civil), Sub-head 5 RCC, item 5.3 (1:1.5:3), page printed page 220 (PDF page 229)",
+   "materials": [
+    {
+     "item": "cement_opc_53",
+     "per_unit": 8.0
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.68
+    },
+    {
+     "item": "aggregate_20mm",
+     "per_unit": 1.275
+    },
+    {
+     "item": "tmt_fe500d",
+     "unknown_why": "how much steel depends on a structural design, which NEXA does not make"
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.24
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 4.25
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "roof_waterproofing",
+   "name": "waterproofing of a flat roof",
+   "unit": "m2",
+   "from": [
+    "drawn.roof|concrete.face_m2"
+   ],
+   "source": "CPWD Delhi Analysis of Rates 2023, item 22.6 (the coating in kg a m2)",
+   "materials": [
+    {
+     "item": "roof_waterproofing_coating",
+     "unknown_why": "the official norm gives the coating in kg a m2 and the stores sell it by the litre"
+    }
+   ]
+  },
+  {
+   "id": "masonry",
+   "name": "230 mm brick walls in cement mortar 1:6",
+   "unit": "m3",
+   "from": [
+    "drawn.wall|plaster.volume_m3",
+    "drawn.wall|concrete.volume_m3",
+    "drawn.wall|warm white.volume_m3",
+    "drawn.partition|plaster.volume_m3"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India; published under the authority of DG, CPWD, Analysis of Rates for Delhi 2023, Vol. 1 (Civil), Sub-head 6 Masonry Work, item 6.4.2; mortar from item 3.11, page printed page 327 (PDF page 336)",
+   "materials": [
+    {
+     "item": "brick_red_clay",
+     "per_unit": 0.494
+    },
+    {
+     "item": "cement_opc_53",
+     "per_unit": 1.25
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.428
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.94
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 3.1175
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.2175
+    }
+   ]
+  },
+  {
+   "id": "plaster_inside",
+   "name": "12 mm plaster 1:6 inside",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2",
+    "drawn.partition|plaster.face_m2",
+    "drawn.partition|plaster.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.1.2; mortar from item 3.6 (Vol. 1), page printed page 985 (PDF page 12)",
+   "materials": [
+    {
+     "item": "cement_opc_53",
+     "per_unit": 0.072
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.02465
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.067
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.0858
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.093008
+    }
+   ]
+  },
+  {
+   "id": "plaster_outside",
+   "name": "20 mm plaster 1:4 outside",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.6.1; mortar from item 3.9 (Vol. 1), page printed page 990 (PDF page 17)",
+   "materials": [
+    {
+     "item": "cement_opc_53",
+     "per_unit": 0.17024
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.03835
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.094
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.1188
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.111568
+    }
+   ]
+  },
+  {
+   "id": "putty",
+   "name": "wall putty inside",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2",
+    "drawn.partition|plaster.face_m2",
+    "drawn.partition|plaster.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.80, page printed pages 1042-1043 (PDF pages 69-70)",
+   "materials": [
+    {
+     "item": "wall_putty",
+     "per_unit": 1.458
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.045
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.045
+    }
+   ]
+  },
+  {
+   "id": "primer",
+   "name": "primer inside",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2",
+    "drawn.partition|plaster.face_m2",
+    "drawn.partition|plaster.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.85 / 13.85.3, page printed page 1046 (PDF page 73)",
+   "materials": [
+    {
+     "item": "primer_wall",
+     "per_unit": 0.07
+    }
+   ],
+   "labour": [
+    {
+     "trade": "painter",
+     "days_per_unit": 0.04
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.02
+    }
+   ]
+  },
+  {
+   "id": "paint_inside",
+   "name": "emulsion paint, two coats, inside",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2",
+    "drawn.partition|plaster.face_m2",
+    "drawn.partition|plaster.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.82.2, page printed page 1044 (PDF page 71)",
+   "materials": [
+    {
+     "item": "paint_interior_emulsion",
+     "per_unit": 0.084
+    }
+   ],
+   "labour": [
+    {
+     "trade": "painter",
+     "days_per_unit": 0.054
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.054
+    }
+   ]
+  },
+  {
+   "id": "paint_outside",
+   "name": "exterior paint with its primer",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|plaster.face_m2",
+    "drawn.wall|concrete.face_m2",
+    "drawn.wall|warm white.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India, Analysis of Rates for Delhi 2023, Vol. 2 (Civil), Sub-head 13 Finishing, item 13.46 / 13.46.1, page printed page 1019 (PDF page 46)",
+   "materials": [
+    {
+     "item": "paint_exterior_emulsion",
+     "per_unit": 0.167
+    },
+    {
+     "item": "primer_wall",
+     "per_unit": 0.09
+    }
+   ],
+   "labour": [
+    {
+     "trade": "painter",
+     "days_per_unit": 0.06
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.03
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.005
+    }
+   ]
+  },
+  {
+   "id": "floor_tile",
+   "name": "tiles on cement mortar where people cook or wash",
+   "unit": "m2",
+   "from": [
+    "drawn.room|ceramic.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India; published under the authority of DG, CPWD, Analysis of Rates for Delhi 2023, Vol. 1 (Civil), Sub-head 11 Flooring, item 11.41 / 11.41.2 (600x600), page printed pages 844-845 (PDF pages 853-854) (the vitrified-tile norm, used for the anti-skid ceramic tile too)",
+   "materials": [
+    {
+     "item": "ceramic_antiskid_bathroom_floor_tile",
+     "per_unit": 11.033
+    },
+    {
+     "item": "cement_opc_53",
+     "per_unit": 0.2484
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.04109
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.2
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.218
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.00168
+    }
+   ]
+  },
+  {
+   "id": "floor_stone",
+   "name": "granite where people pass",
+   "unit": "m2",
+   "from": [
+    "drawn.room|stone.face_m2"
+   ],
+   "source": "Central Public Works Department (CPWD), Government of India; published under the authority of DG, CPWD, Analysis of Rates for Delhi 2023, Vol. 1 (Civil), Sub-head 11 Flooring, item 11.56.1; bed mortar from item 3.9, page printed pages 878-879 (PDF pages 887-888)",
+   "materials": [
+    {
+     "item": "granite_flooring",
+     "per_unit": 12.3785
+    },
+    {
+     "item": "cement_opc_53",
+     "per_unit": 0.27024
+    },
+    {
+     "item": "sand_river",
+     "per_unit": 0.03835
+    }
+   ],
+   "labour": [
+    {
+     "trade": "mason",
+     "days_per_unit": 0.12
+    },
+    {
+     "trade": "helper",
+     "days_per_unit": 0.2168
+    },
+    {
+     "trade": "floor polisher",
+     "days_per_unit": 0.2
+    },
+    {
+     "trade": "water carrier",
+     "days_per_unit": 0.001568
+    }
+   ]
+  },
+  {
+   "id": "floor_oak",
+   "name": "engineered oak where people live and sleep",
+   "unit": "m2",
+   "from": [
+    "drawn.room|oak.face_m2"
+   ],
+   "source": "the floor as drawn; no official norm found for laying it (no wastage, no labour)",
+   "materials": [
+    {
+     "item": "engineered_oak_flooring",
+     "per_unit": 10.7639
+    }
+   ]
+  },
+  {
+   "id": "glazing",
+   "name": "glazed aluminium windows and glass walls, by the glass drawn",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|glass.face_m2"
+   ],
+   "source": "the glass as drawn",
+   "materials": [
+    {
+     "item": "aluminium_sliding_window_glazed",
+     "per_unit": 10.7639
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "name": "doors",
+   "unit": "piece",
+   "from": [
+    "openings.door.count"
+   ],
+   "source": "the doors planned",
+   "materials": [
+    {
+     "item": "internal_flush_door_30_32mm",
+     "per_unit": 1
+    },
+    {
+     "item": "door_frame_wood_or_wpc",
+     "per_unit": 1
+    },
+    {
+     "item": "door_hardware_set",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "stone_cladding",
+   "name": "stone cladding",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|ledge stone.face_m2"
+   ],
+   "source": "the stone drawn",
+   "materials": [
+    {
+     "item": "ledge_stone_wall_cladding",
+     "per_unit": 10.7639
+    }
+   ]
+  },
+  {
+   "id": "wood_cladding",
+   "name": "wood cladding",
+   "unit": "m2",
+   "from": [
+    "drawn.wall|wood siding.face_m2"
+   ],
+   "source": "the boards drawn",
+   "materials": [
+    {
+     "item": "exterior_wpc_cladding_louvers",
+     "per_unit": 10.7639
+    }
+   ]
+  },
+  {
+   "id": "water_pipes",
+   "name": "water pipes",
+   "unit": "m",
+   "from": [
+    "runs.water_supply.length_m"
+   ],
+   "source": "the runs planned",
+   "materials": [
+    {
+     "item": "cpvc_pipe_3_4_inch",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "drain_pipes",
+   "name": "drain pipes",
+   "unit": "m",
+   "from": [
+    "runs.drainage.length_m"
+   ],
+   "source": "the runs planned",
+   "materials": [
+    {
+     "item": "swr_drainage_pipe_110mm",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "wiring",
+   "name": "wiring in conduit",
+   "unit": "m",
+   "from": [
+    "runs.electricity.length_m"
+   ],
+   "source": "the runs planned; 3 wires a run (phase, neutral, earth), a convention",
+   "materials": [
+    {
+     "item": "copper_wire_1_5_sqmm_fr_90m",
+     "per_unit": 0.033333
+    },
+    {
+     "item": "pvc_conduit_pipe_20_25mm",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_sofa",
+   "name": "sofa",
+   "unit": "piece",
+   "from": [
+    "fittings.sofa"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "sofa_3_seater",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_bed",
+   "name": "bed",
+   "unit": "piece",
+   "from": [
+    "fittings.bed"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "double_bed_queen",
+     "per_unit": 1
+    },
+    {
+     "item": "mattress_queen",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_table",
+   "name": "table",
+   "unit": "piece",
+   "from": [
+    "fittings.table"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "dining_table_4_seater_set",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_fan",
+   "name": "fan",
+   "unit": "piece",
+   "from": [
+    "fittings.fan"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "ceiling_fan_1200mm",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_light",
+   "name": "light",
+   "unit": "piece",
+   "from": [
+    "fittings.light"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "led_bulb_9w",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_switch",
+   "name": "switch",
+   "unit": "piece",
+   "from": [
+    "fittings.switch"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "modular_switch_6a",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_socket",
+   "name": "socket",
+   "unit": "piece",
+   "from": [
+    "fittings.socket"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "modular_socket_6_16a",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_sink",
+   "name": "sink",
+   "unit": "piece",
+   "from": [
+    "fittings.sink"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "kitchen_sink_ss_single_bowl",
+     "per_unit": 1
+    },
+    {
+     "item": "pillar_tap",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_basin",
+   "name": "basin",
+   "unit": "piece",
+   "from": [
+    "fittings.basin"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "wash_basin_wall_mounted",
+     "per_unit": 1
+    },
+    {
+     "item": "pillar_tap",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_wc",
+   "name": "wc",
+   "unit": "piece",
+   "from": [
+    "fittings.wc"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "western_wc_with_seat",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_shower",
+   "name": "shower",
+   "unit": "piece",
+   "from": [
+    "fittings.shower"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "shower_set_overhead_arm_mixer",
+     "per_unit": 1
+    }
+   ]
+  },
+  {
+   "id": "fitting_board",
+   "name": "board",
+   "unit": "piece",
+   "from": [
+    "fittings.board"
+   ],
+   "source": "the fittings planned",
+   "materials": [
+    {
+     "item": "mcb_distribution_board_8way_with_mcbs",
+     "per_unit": 1
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "cement_opc_53",
+   "one": "bag of cement",
+   "many": "bags of cement",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART",
+     "product": "CCI OPC 53 Grade Cement",
+     "brand": "CCI",
+     "price_inr": 280,
+     "listed_price": "₹ 280/Bag (50 kg)",
+     "rating": 3.8,
+     "ratings_count": 1907,
+     "quality_marks": "OPC 53",
+     "url": "https://m.indiamart.com/impcat/opc-cement.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "50 Kg Maha OPC 53 Grade Cement",
+     "brand": "Maha",
+     "price_inr": 285,
+     "listed_price": "₹ 285/Bag (50 kg)",
+     "rating": 4.3,
+     "ratings_count": 27,
+     "quality_marks": "OPC 53",
+     "url": "https://m.indiamart.com/impcat/opc-cement.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Bangur Cement 50 Kg, 53 Grade",
+     "brand": "Bangur",
+     "price_inr": 310,
+     "listed_price": "₹ 310/Bag (50 kg)",
+     "rating": 3.5,
+     "ratings_count": 127,
+     "quality_marks": "53 grade",
+     "url": "https://m.indiamart.com/impcat/opc-cement.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "OPC 53 Coromandel Cement",
+     "brand": "Coromandel King",
+     "price_inr": 340,
+     "listed_price": "₹ 340/Bag (50 kg)",
+     "rating": 4.1,
+     "ratings_count": 135,
+     "quality_marks": "OPC 53",
+     "url": "https://m.indiamart.com/impcat/opc-cement.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "50Kg JSW OPC Cement, 53 Grade",
+     "brand": "JSW",
+     "price_inr": 360,
+     "listed_price": "₹ 360/Bag (50 kg)",
+     "rating": 3.9,
+     "ratings_count": 14,
+     "quality_marks": "OPC 53",
+     "url": "https://m.indiamart.com/impcat/opc-cement.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "BuildingNeeds.in",
+     "product": "Maha OPC 53",
+     "brand": "Maha",
+     "price_inr": 320,
+     "listed_price": "₹320 per 50 kg bag (incl. 18% GST and Chennai delivery)",
+     "quality_marks": "OPC 53, IS 269",
+     "url": "https://v219-4at.pages.dev/today-cement-price-chennai/",
+     "how_read": "store page"
+    },
+    {
+     "store": "BuildingNeeds.in",
+     "product": "Priya OPC 53",
+     "brand": "Priya",
+     "price_inr": 325,
+     "listed_price": "₹325 per 50 kg bag (incl. 18% GST and Chennai delivery)",
+     "quality_marks": "OPC 53, IS 269",
+     "url": "https://v219-4at.pages.dev/today-cement-price-chennai/",
+     "how_read": "store page"
+    },
+    {
+     "store": "BuildingNeeds.in",
+     "product": "Chettinad OPC 53",
+     "brand": "Chettinad",
+     "price_inr": 340,
+     "listed_price": "₹340 per 50 kg bag (incl. 18% GST and Chennai delivery)",
+     "quality_marks": "OPC 53, IS 269",
+     "url": "https://v219-4at.pages.dev/today-cement-price-chennai/",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "OPC 53 Grade Maha Cement",
+     "brand": "Maha",
+     "price_inr": 350,
+     "listed_price": "350 INR/Bag, MOQ 50 bags",
+     "quality_marks": "OPC 53",
+     "url": "https://www.tradeindia.com/products/opc-53-grade-maha-cement-c13522127.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Opc 53 Grade Maha Cement",
+     "brand": "Maha",
+     "price_inr": 360,
+     "listed_price": "360.00 INR (Approx.), 0% GST shown, MOQ 10,000 bags",
+     "quality_marks": "OPC 53 (in title)",
+     "url": "https://www.tradeindia.com/products/opc-53-grade-maha-cement-c7924723.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Acc 53 Grade Cement (OPC, 50 kg)",
+     "brand": "ACC",
+     "price_inr": 380,
+     "listed_price": "380 INR/Bag, MOQ 120 bags",
+     "quality_marks": "OPC 53",
+     "url": "https://www.tradeindia.com/products/acc-53-grade-cement-10478981.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Ramco Opc Infra 53 Grade Cement (50 kg)",
+     "brand": "Ramco",
+     "price_inr": 400,
+     "listed_price": "400 INR/Bag, MOQ 100 bags",
+     "quality_marks": "OPC 53",
+     "url": "https://www.tradeindia.com/products/ramco-opc-infra-53-grade-cements-10390368.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Maha Cement OPC 53 Grade Cement, 50 Kg Bag",
+     "brand": "Maha",
+     "price_inr": 390,
+     "listed_price": "₹390 per bag; ₹385 (min 10); ₹375 (min 40)",
+     "quality_marks": "OPC 53",
+     "url": "https://home-run.co/pages/price-list/grey-cement",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Priya OPC 53 Grade Cement, 50 Kg Bag",
+     "brand": "Priya",
+     "price_inr": 390,
+     "listed_price": "₹390 per bag; ₹385 (min 10); ₹375 (min 40)",
+     "quality_marks": "OPC 53",
+     "url": "https://home-run.co/pages/price-list/grey-cement",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Ramco Cement OPC 53 Grade, 50 Kg Bag",
+     "brand": "Ramco",
+     "price_inr": 430,
+     "listed_price": "₹430 per bag; ₹420 (min 10); ₹410 (min 40)",
+     "quality_marks": "OPC 53",
+     "url": "https://home-run.co/pages/price-list/grey-cement",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Birla Super OPC 53 Grade Cement, 50 Kg Bag",
+     "brand": "Birla Super",
+     "price_inr": 460,
+     "listed_price": "₹460 per bag; ₹450 (min 15); ₹435 (min 40)",
+     "quality_marks": "OPC 53",
+     "url": "https://home-run.co/pages/price-list/grey-cement",
+     "how_read": "store page"
+    },
+    {
+     "store": "Aajjo",
+     "product": "Ramco OPC 53 Cement, 50 KG",
+     "brand": "Ramco",
+     "price_inr": 400,
+     "listed_price": "₹ 400 (50 kg)",
+     "quality_marks": "Grade 53",
+     "url": "https://www.aajjo.com/product/ramco-opc-53-cement-50-kg-in-kolkata-ananda-enterprise",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "sand_river",
+   "one": "tonne of sand",
+   "many": "tonnes of sand",
+   "whole": false,
+   "offers": [
+    {
+     "store": "IndiaMART",
+     "product": "Loose Narmada River Sand",
+     "brand": "Goodluck Minerals",
+     "price_inr": 700,
+     "listed_price": "₹ 700/Tonne",
+     "rating": 5,
+     "ratings_count": 1,
+     "quality_marks": "concreting",
+     "url": "https://m.indiamart.com/impcat/river-sand.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Brown River Sand",
+     "brand": "AP Enterprises",
+     "price_inr": 1315,
+     "listed_price": "₹ 1,315/Tonne",
+     "rating": 3.9,
+     "ratings_count": 27,
+     "quality_marks": "Grade A",
+     "url": "https://m.indiamart.com/impcat/river-sand.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Grey Banas River Sand",
+     "price_inr": 1380,
+     "listed_price": "₹ 1,380/Tonne (page dated 15 Jul 2026)",
+     "url": "https://m.indiamart.com/city/jaipur/river-sand.html",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Loose Kaleshwaram River Sand",
+     "brand": "Nawanirman Materials And Builders",
+     "price_inr": 1650,
+     "listed_price": "₹ 1,650/Tonne",
+     "rating": 4.0,
+     "ratings_count": 83,
+     "quality_marks": "A Grade",
+     "url": "https://m.indiamart.com/impcat/river-sand.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Loose (Bulk) River Sand",
+     "brand": "Mathi Enterprises",
+     "price_inr": 1876,
+     "listed_price": "₹ 85/Cubic Feet (x 22.07 cft per tonne)",
+     "rating": 4.6,
+     "ratings_count": 32,
+     "quality_marks": "concreting",
+     "url": "https://m.indiamart.com/impcat/river-sand.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "River Sand (Natural Silica Sand, Brown)",
+     "price_inr": 700,
+     "listed_price": "700.0 INR/Ton, MOQ 40 t",
+     "url": "https://www.tradeindia.com/products/river-sand-10139398.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Construction River Sand",
+     "price_inr": 750,
+     "listed_price": "1200 INR/Cubic Meter, MOQ 10 m3 (/ 1.6 t per m3)",
+     "url": "https://www.tradeindia.com/products/construction-river-sand-c2768136.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Natural River Sand (Application: Concreting)",
+     "price_inr": 1104,
+     "listed_price": "50 INR/Cubic Foot, MOQ 1000 cft (x 22.07 cft per tonne)",
+     "url": "https://www.tradeindia.com/products/natural-river-sand-c12210004.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "River Sand (Natural Fine Grains, Brown Color)",
+     "price_inr": 1350,
+     "listed_price": "1350 INR/Ton, MOQ 40 t",
+     "url": "https://www.tradeindia.com/products/river-sand-10057830.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "02_Brown Construction River Sand",
+     "price_inr": 1800,
+     "listed_price": "1800 INR/Ton, MOQ 40 t",
+     "url": "https://www.tradeindia.com/products/02-brown-construction-river-sand-c10214685.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "ExportersIndia",
+     "product": "River Sand for Construction - Standard Grade Material",
+     "price_inr": 1050,
+     "listed_price": "₹ 1,050/ Metric Ton, MOQ 30 MT",
+     "url": "https://www.exportersindia.com/hyderabad/river-sand.htm",
+     "how_read": "store page"
+    },
+    {
+     "store": "ExportersIndia",
+     "product": "A Grade Gujarat River Sand For Construction",
+     "price_inr": 2100,
+     "listed_price": "₹ 2,100/ Metric Ton, MOQ 25 MT",
+     "quality_marks": "A Grade",
+     "url": "https://www.exportersindia.com/hyderabad/river-sand.htm",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "aggregate_20mm",
+   "one": "tonne of stone aggregate",
+   "many": "tonnes of stone aggregate",
+   "whole": false,
+   "offers": [
+    {
+     "store": "IndiaMART",
+     "product": "20mm Construction Aggregate",
+     "brand": "Sri Venkateshwara Building Materials",
+     "price_inr": 550,
+     "listed_price": "₹ 550/Tonne",
+     "url": "https://m.indiamart.com/city/rangareddy/construction-aggregates.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "20mm Construction Aggregate",
+     "brand": "Nawanirman Materials And Builders",
+     "price_inr": 750,
+     "listed_price": "₹ 750/Ton",
+     "url": "https://m.indiamart.com/city/rangareddy/construction-aggregates.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "20 Mm Construction Crushed Stone Aggregate",
+     "brand": "MA TRADERS.co",
+     "price_inr": 860,
+     "listed_price": "₹ 860/Tonne",
+     "rating": 5,
+     "ratings_count": 1,
+     "url": "https://m.indiamart.com/city/rangareddy/construction-aggregates.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "20mm Construction Stone Aggregate",
+     "brand": "Tumkur Sands",
+     "price_inr": 459,
+     "listed_price": "₹ 459/Tonne",
+     "url": "https://m.indiamart.com/tumkursands/",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "20mm Aggregate",
+     "price_inr": 740,
+     "listed_price": "₹ 740/Tonne (as of 29 Mar 2026)",
+     "url": "https://m.indiamart.com/city/chitradurga/construction-aggregates.html",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "20 Mm Black Crushed Stone",
+     "brand": "Samaleswari Stone Crusher",
+     "price_inr": 910,
+     "listed_price": "910.00 INR / Ton, MOQ 5 t",
+     "url": "https://www.tradeindia.com/products/20-mm-black-crushed-stone-c10981149.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "20mm Construction Aggregate",
+     "brand": "DRM Building Solutions",
+     "price_inr": 353,
+     "listed_price": "15 INR/Cubic Foot, MOQ 100 cft (x 23.54 cft per tonne)",
+     "url": "https://www.tradeindia.com/products/20mm-construction-aggregate-c13537190.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "BuildingNeeds.in",
+     "product": "20mm Aggregate (20mm Jelly, '3/4 Jalli')",
+     "price_inr": 1224,
+     "listed_price": "₹5200 per unit of 100 CFT incl. GST (₹52/cft; x 23.54 cft per tonne)",
+     "url": "https://v219-4at.pages.dev/jelly-price-chennai/",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "tmt_fe500d",
+   "one": "kg of steel bars",
+   "many": "steel bars",
+   "whole": true,
+   "offers": []
+  },
+  {
+   "id": "brick_red_clay",
+   "one": "thousand bricks",
+   "many": "thousand bricks",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART",
+     "product": "8inch Red Clay Brick",
+     "brand": "J. D. Bricks Industry",
+     "price_inr": 5000,
+     "listed_price": "₹ 5/Piece (8x4x3 in)",
+     "rating": 5,
+     "ratings_count": 7,
+     "url": "https://m.indiamart.com/impcat/red-brick.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Red Bricks Size 9 Inch By 4 Inch By 3 Inch",
+     "brand": "Balana Bricks Company",
+     "price_inr": 5900,
+     "listed_price": "₹ 5.90/Piece (9x4x3 in)",
+     "rating": 4.5,
+     "ratings_count": 12,
+     "url": "https://m.indiamart.com/impcat/red-brick.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "230x110x75 Mm Red Clay Brick",
+     "brand": "Vikas Enterprises",
+     "price_inr": 7000,
+     "listed_price": "₹ 7/Piece (230x110x75 mm)",
+     "rating": 4.0,
+     "ratings_count": 21,
+     "url": "https://m.indiamart.com/impcat/red-brick.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Clay RAHI Red Bricks",
+     "brand": "RAHI",
+     "price_inr": 10000,
+     "listed_price": "₹ 10/Piece (9x4x3 in)",
+     "rating": 4.1,
+     "ratings_count": 22,
+     "url": "https://m.indiamart.com/impcat/red-brick.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Red Brick For Home, Clay Burnt",
+     "brand": "Shree Lakshmi Enterprises",
+     "price_inr": 11500,
+     "listed_price": "₹ 11.50/Piece (190x90x90 mm)",
+     "rating": 4.3,
+     "ratings_count": 27,
+     "url": "https://m.indiamart.com/impcat/red-brick.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Burning Red Bricks (clay)",
+     "price_inr": 7000,
+     "listed_price": "7 INR/Unit (190x90x90 mm), MOQ 3000",
+     "url": "https://www.tradeindia.com/products/building-red-bricks-c11470643.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "VBM Red Brick (clay)",
+     "brand": "VBM",
+     "price_inr": 9500,
+     "listed_price": "9.5 INR/Piece (9x3x2 in), MOQ 1000",
+     "url": "https://www.tradeindia.com/products/vbm-red-brick-c10304152.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Rectangular Red Bricks (clay)",
+     "price_inr": 10000,
+     "listed_price": "10 INR/Piece (9x4x3 in), MOQ 5000",
+     "url": "https://www.tradeindia.com/products/rectangular-red-bricks-c11336150.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia",
+     "product": "Construction Red Clay Bricks",
+     "price_inr": 11000,
+     "listed_price": "11 INR/Piece (9x4x3 in), MOQ 10",
+     "url": "https://www.tradeindia.com/products/construction-red-clay-bricks-c11057458.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "GlobalLinker",
+     "product": "Red Bricks - 9x4x3 Inch High-Quality Clay Fire Resistant",
+     "brand": "M/S Bhoora Mal Kedar Nath Int Bhatta Udyog",
+     "price_inr": 8000,
+     "listed_price": "₹ 8.00 /Piece (was ₹ 12.00), MOQ 1 piece",
+     "url": "https://www.globallinker.com/products/red-bricks-8599975",
+     "how_read": "store page"
+    },
+    {
+     "store": "Aajjo",
+     "product": "Red clay Bricks",
+     "brand": "Sri Vinayaga Traders",
+     "price_inr": 7000,
+     "listed_price": "₹ 7 / 7 (9x4x3; unit not labelled, taken as per piece)",
+     "url": "https://aajjo.com/cat/building-panels-cladding-materials/red-brick",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "wall_putty",
+   "one": "kg of wall putty",
+   "many": "kg of wall putty",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART",
+     "product": "40 Kg Birla White Wall Care Putty",
+     "brand": "Birla White",
+     "price_inr": 18.25,
+     "listed_price": "₹ 730/Bag (40 kg)",
+     "rating": 4.2,
+     "ratings_count": 25,
+     "quality_marks": "branded",
+     "url": "https://m.indiamart.com/impcat/birla-wall-putty.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "Birla White Pre-coate Putty 30 Kg (Non Trade)",
+     "brand": "Birla White",
+     "price_inr": 20,
+     "listed_price": "₹ 600/Bag (30 kg)",
+     "rating": 4.3,
+     "ratings_count": 128,
+     "quality_marks": "branded",
+     "url": "https://m.indiamart.com/impcat/birla-wall-putty.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART",
+     "product": "30Kg Birla White Wall Care Putty",
+     "brand": "Birla White",
+     "price_inr": 20.33,
+     "listed_price": "₹ 610/Bag (30 kg)",
+     "rating": 4.4,
+     "ratings_count": 10,
+     "quality_marks": "branded",
+     "url": "https://m.indiamart.com/impcat/birla-wall-putty.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints TruCare Wall Putty, 40 Kg Bag",
+     "brand": "Asian Paints",
+     "price_inr": 19.5,
+     "listed_price": "Sale ₹780 (regular ₹850) per 40 kg bag",
+     "quality_marks": "branded",
+     "url": "https://home-run.co/products/asian-paints-white-trucare-putty-40-kg-bag",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Birla White WallCare Putty, 30 Kg Bag",
+     "brand": "Birla White",
+     "price_inr": 23.33,
+     "listed_price": "₹700 per 30 kg bag; ₹680 (min 20)",
+     "quality_marks": "branded",
+     "url": "https://home-run.co/pages/price-list/birla-white-putty",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Nerolac 50kg White Cement Wall Putty with Crack Resistant, Non Toxic & Stain Resistant",
+     "brand": "Nerolac",
+     "price_inr": 25.06,
+     "listed_price": "₹1,253 (MRP ₹1,279) per 50 kg",
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/nerolac-50kg-white-cement-wall-putty-with-crack-resistant-non-toxic-stain-resistant/mp/msn2km6g3xxx5v",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "J.K. Plastic Wall Putty, 40 kg, White",
+     "brand": "J.K.",
+     "price_inr": 37.48,
+     "listed_price": "₹1,499 per 40 kg (1 new offer)",
+     "quality_marks": "branded",
+     "url": "https://www.amazon.in/J-K-Wall-Putty-40KG/dp/B075VZRB5W",
+     "how_read": "search snippet"
+    }
+   ]
+  },
+  {
+   "id": "primer_wall",
+   "one": "litre of primer",
+   "many": "litres of primer",
+   "whole": true,
+   "offers": [
+    {
+     "store": "HomeRun",
+     "product": "Birla White Activcoat Interior Primer, 20 L",
+     "brand": "Birla White",
+     "price_inr": 65,
+     "listed_price": "₹1,300 per 20 L",
+     "quality_marks": "branded, interior",
+     "url": "https://home-run.co/pages/price-list/construction-materials",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints SmartCare Damp Sheath Interior Advanced Waterproofing Primer, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 159.5,
+     "listed_price": "₹3,190 per 20 L",
+     "quality_marks": "branded, waterproofing primer",
+     "url": "https://home-run.co/pages/price-list/asian-paints-waterproofing",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "WinnerOne HomeCoat 20 Litre White Comfort Acrylic Primer for Interior & Exterior Walls",
+     "brand": "WinnerOne",
+     "price_inr": 102.5,
+     "listed_price": "₹2,050 (MRP ₹2,500) per 20 L",
+     "rating": 4.5,
+     "ratings_count": 2,
+     "url": "https://www.moglix.com/winnerone-homecoat-20-litre-white-comfort-acrylic-primer-for-interior-exterior-walls/mp/msn8580p1mo492",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "SD Paints 20 Litre White Premium Exterior Primer, JSD-0012",
+     "brand": "SD Paints",
+     "price_inr": 118.35,
+     "listed_price": "₹2,367 (MRP ₹4,822) per 20 L",
+     "quality_marks": "exterior",
+     "url": "https://www.moglix.com/sd-paints-20-litre-white-premium-exterior-primer-jsd-0012/mp/msne5n8yyjnykl",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Birla Opus 20 Litre White Style Perfect Start Primer",
+     "brand": "Birla Opus",
+     "price_inr": 154.45,
+     "listed_price": "₹3,089 (MRP ₹3,415) per 20 L",
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/birla-opus-20-litre-white-style-perfect-start-primer/mp/msno5wnv7p2r51",
+     "how_read": "store page"
+    },
+    {
+     "store": "Asian Paints (brand site)",
+     "product": "Decoprime (Trucare) Interior Wall Primer Advanced - Water Thinnable, 20 L",
+     "brand": "Asian Paints",
+     "price_inr": 198.45,
+     "listed_price": "MRP ₹3,969.00 per 20 L incl. all taxes (1 L ₹247; 4 L ₹912; 10 L ₹2,099)",
+     "quality_marks": "branded; MRP",
+     "url": "https://www.asianpaints.com/products/paints-and-textures/interior-walls/plain-finishes/trucare-interior-wall-primer-advanced.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "paint_interior_emulsion",
+   "one": "litre of inside paint",
+   "many": "litres of inside paint",
+   "whole": true,
+   "offers": [
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints Tractor Sparc Emulsion, Base White, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 115,
+     "listed_price": "₹2,300 per 20 L (1 L ₹145; 4 L ₹480; 10 L ₹1,200)",
+     "quality_marks": "branded, economy",
+     "url": "https://home-run.co/pages/price-list/emulsion-paint",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints Tractor Emulsion, Base White, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 152.5,
+     "listed_price": "₹3,050 per 20 L (1 L ₹187; 4 L ₹724; 10 L ₹1,718)",
+     "quality_marks": "branded",
+     "url": "https://home-run.co/pages/price-list/emulsion-paint",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints Premium Emulsion Paints, Base White, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 320,
+     "listed_price": "₹6,400 per 20 L",
+     "quality_marks": "branded, premium",
+     "url": "https://home-run.co/pages/price-list/emulsion-paint",
+     "how_read": "store page"
+    },
+    {
+     "store": "Asian Paints (brand site)",
+     "product": "Tractor Emulsion, 20 L",
+     "brand": "Asian Paints",
+     "price_inr": 209,
+     "listed_price": "MRP ₹4,180.00 per 20 L incl. all taxes (1 L ₹258; 4 L ₹953; 10 L ₹2,230)",
+     "quality_marks": "branded; MRP, shade may change price",
+     "url": "https://www.asianpaints.com/content/ap/en/home/paint-products/interior-wall-paints/plain-finishes/tractor-emulsion.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Indigo 20L White Base Bronze Series Interior Emulsion",
+     "brand": "Indigo",
+     "price_inr": 127,
+     "listed_price": "₹2,540 (MRP ₹3,722) per 20 L",
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/indigo-20l-white-base-bronze-series-interior-emulsion/mp/msnv5oorvod056",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "WinnerOne HomeCoat 20 Litre White Comfort Interior Emulsion Paint",
+     "brand": "WinnerOne",
+     "price_inr": 157.45,
+     "listed_price": "₹3,149 (MRP ₹4,000) per 20 L",
+     "url": "https://www.moglix.com/winnerone-homecoat-20-litre-white-comfort-interior-emulsion-paint/mp/msn8580p1mm492",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Indigo 20L Silver Series Interior Sheen Emulsions",
+     "brand": "Indigo",
+     "price_inr": 243.55,
+     "listed_price": "₹4,871 (MRP ₹5,866) per 20 L",
+     "rating": 4.6,
+     "ratings_count": 5,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/indigo-20l-silver-series-interior-sheen-emulsions/mp/msnz526r06lm9x",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "paint_exterior_emulsion",
+   "one": "litre of outside paint",
+   "many": "litres of outside paint",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Moglix",
+     "product": "Birla Opus Style Power Bright Shine 20 Litre White Economy Exterior Emulsion",
+     "brand": "Birla Opus",
+     "price_inr": 229.95,
+     "listed_price": "₹4,599 (MRP ₹7,813) per 20 L",
+     "quality_marks": "branded, economy",
+     "url": "https://www.moglix.com/birla-opus-style-power-bright-shine-20-litre-white-economy-exterior-emulsion/mp/msnl5gl23w0pk4",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Indigo 20L White Base Gold Series Exterior Emulsions",
+     "brand": "Indigo",
+     "price_inr": 234.35,
+     "listed_price": "₹4,687 (MRP ₹5,725) per 20 L",
+     "rating": 5.0,
+     "ratings_count": 1,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/indigo-20l-white-base-gold-series-exterior-emulsions/mp/msnekpqr4q7y52",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Asian Paints 20 L Classic White Apex Advanced Exterior Emulsion",
+     "brand": "Asian Paints",
+     "price_inr": 363.4,
+     "listed_price": "₹7,268 (MRP ₹8,510) per 20 L",
+     "rating": 4.8,
+     "ratings_count": 5,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/asian-paints-20-l-classic-white-apex-advanced-exterior-emulsion/mp/msno5wn4omjr51",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Asian Paints Apex 20 Litre W106 Exterior Emulsion, AB 6",
+     "brand": "Asian Paints",
+     "price_inr": 465.5,
+     "listed_price": "₹9,310 incl. all taxes (MRP ₹12,624) per 20 L",
+     "ratings_count": 0,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/asian-paints-apex-20-litre-w106-exterior-emulsion-ab-6/mp/msn19z2rp7j353",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints Apex Dust Proof Exterior Emulsion, Base White, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 312.5,
+     "listed_price": "₹6,250 per 20 L (1 L ₹350; 4 L ₹1,385; 10 L ₹3,345)",
+     "quality_marks": "branded",
+     "url": "https://home-run.co/pages/price-list/asian-paints-apex",
+     "how_read": "store page"
+    },
+    {
+     "store": "HomeRun",
+     "product": "Asian Paints Apex Ultima Weatherproof Exterior Emulsion, Base White, 20L",
+     "brand": "Asian Paints",
+     "price_inr": 492.5,
+     "listed_price": "₹9,850 per 20 L",
+     "quality_marks": "branded, premium",
+     "url": "https://home-run.co/pages/price-list/asian-paints-apex",
+     "how_read": "store page"
+    },
+    {
+     "store": "Asian Paints (brand site)",
+     "product": "Ace Exterior Emulsion, 20 L",
+     "brand": "Asian Paints",
+     "price_inr": 251.5,
+     "listed_price": "MRP ₹5030.00 per 20 L incl. all taxes (1 L ₹310; 4 L ₹1,133; 10 L ₹2,690)",
+     "quality_marks": "branded; MRP",
+     "url": "https://www.asianpaints.com/content/ap/en/home/paint-products/exterior-wall-paints/ace-exterior-emulsion.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "Asian Paints (brand site)",
+     "product": "Apex Dust Proof Emulsion, 20 L",
+     "brand": "Asian Paints",
+     "price_inr": 470,
+     "listed_price": "MRP ₹9400.00 per 20 L incl. all taxes",
+     "quality_marks": "branded; MRP",
+     "url": "https://www.asianpaints.com/paint-products/exterior-wall-paints/apex-dustproof-emulsion.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "roof_waterproofing_coating",
+   "one": "litre of roof waterproofing",
+   "many": "roof waterproofing",
+   "whole": true,
+   "offers": [
+    {
+     "store": "HomeRun",
+     "product": "Dr. Fixit Roofseal Classic Waterproof White, 20L",
+     "brand": "Dr. Fixit",
+     "price_inr": 275,
+     "listed_price": "₹5,500 per 20 L (10 L ₹2,900)",
+     "quality_marks": "branded",
+     "url": "https://home-run.co/pages/price-list/dr-fixit",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Asian Paints Smartcare 20L White Damp Proof Waterproofing Coating",
+     "brand": "Asian Paints",
+     "price_inr": 319.4,
+     "listed_price": "₹6,388 incl. taxes (₹5,422 + ₹966 GST; MRP ₹7,840) per 20 L",
+     "ratings_count": 0,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/asian-paints-smartcare-20l-white-damp-proof-waterproofing-coating/mp/msnrkrez0yp39n",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Dr. Fixit 20L White Roofseal Classic Waterproofing Additive, 652",
+     "brand": "Dr. Fixit",
+     "price_inr": 329.95,
+     "listed_price": "₹6,599 per 20 L",
+     "rating": 4.5,
+     "ratings_count": 8,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/dr-fixit-20l-white-roofseal-classic-waterproofing-additive-652/mp/msnm9xy7g0ldkj",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Dr. Fixit 20 Litre Roofseal, 148",
+     "brand": "Dr. Fixit",
+     "price_inr": 338.45,
+     "listed_price": "₹6,769 per 20 L",
+     "rating": 4.5,
+     "ratings_count": 13,
+     "quality_marks": "branded",
+     "url": "https://www.moglix.com/dr-fixit-20-litre-roofseal-148/mp/msnie85m8m0s",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Asian Paints Damp Proof For Terrace Waterproofing WHITE Emulsion Wall Paint (20 L)",
+     "brand": "Asian Paints",
+     "price_inr": 283.8,
+     "listed_price": "₹5,676 per 20 L (₹5,108 with bank offer)",
+     "quality_marks": "branded",
+     "url": "https://www.flipkart.com/asian-paints-smartcare-damp-proof-white-emulsion-wall-paint/p/itmd8734ae9c63a9",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "DR. FIXIT Roofseal Classic New, 20 Liter, Waterproofing Solution for Homes, Terraces, Roofs",
+     "brand": "Dr. Fixit",
+     "price_inr": 389.95,
+     "listed_price": "₹7,799.00 (M.R.P. ₹8,400.00) per 20 L",
+     "quality_marks": "branded",
+     "url": "https://www.amazon.in/Dr-Fixit-Roofseal-Waterproofing-Solution/dp/B0DSKML279",
+     "how_read": "search snippet"
+    }
+   ]
+  },
+  {
+   "id": "ceramic_antiskid_bathroom_floor_tile",
+   "one": "sq ft of anti-skid floor tiles",
+   "many": "sq ft of anti-skid floor tiles",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Material Depot",
+     "product": "Marble Fior di Bosco Floor Tile TL 01625 D Slate Grey 1 ft x 1 ft Matte Finish Anti Skid Ceramic Tile - 6 mm",
+     "brand": "not stated (Material Depot code)",
+     "price_inr": 49.0,
+     "listed_price": "Rs 379.75 per box of 8 pieces, coverage 7.75 sq ft",
+     "quality_marks": "6 mm ceramic, matte, anti-skid; kitchen/bathroom/balcony",
+     "url": "https://materialdepot.com/tl-01625-d-slate-grey-12-x-12-inch-matte-finish-anti-skid-ceramic-floor-tile-6-mm/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "Orientbell (brand store)",
+     "product": "BFM Anti-Skid EC Pista 300x300 mm, matte",
+     "brand": "Orientbell",
+     "price_inr": 64.0,
+     "listed_price": "MRP Rs 64.00/sq.ft (incl. of all taxes)",
+     "quality_marks": "anti-skid ceramic, matte; page markup rating 5.00/5 (5) appears on every Orientbell page, not used",
+     "url": "https://www.orientbell.com/bfm-anti-skid-ec-pista",
+     "how_read": "store page"
+    },
+    {
+     "store": "Chabsons (Chhabria & Sons, Bengaluru)",
+     "product": "FLORA SKID 309 - SIMPOLO TILES - FLORA SKID MATT - 300x300 mm",
+     "brand": "Simpolo",
+     "price_inr": 52.78,
+     "listed_price": "Rs 512 per box (was Rs 656), 10 pieces, 0.97 sq ft per piece = 9.7 sq ft",
+     "quality_marks": "Simpolo anti-skid matt, tax included",
+     "url": "https://www.chabsons.com/products/flora-skid-309-simpolo-tiles-flora-skid-matt-300x300-mm-12inchx12inch",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "IndiaMART - Shree Hari Export House (Morbi)",
+     "product": "Ceramic Anti-Skid Floor Tile, 300x300 mm, Plain",
+     "brand": "Shree Hari Export House",
+     "price_inr": 25.0,
+     "listed_price": "Rs 25/sq ft",
+     "rating": 4.2,
+     "ratings_count": 238,
+     "quality_marks": "ceramic, anti-skid surface",
+     "url": "https://www.indiamart.com/proddetail/ceramic-anti-skid-floor-tile-300x300-mm-plain-2858162276312.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "granite_flooring",
+   "one": "sq ft of granite",
+   "many": "sq ft of granite",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Stone Galleria",
+     "product": "Apple Green Granite, 16 mm, polished, vertical size, standard grade",
+     "brand": "not stated",
+     "price_inr": 71.0,
+     "listed_price": "Rs 71.00 / sq. ft. Ex-works factory floor, GST included; packing, loading & freight extra",
+     "quality_marks": "16 mm polished",
+     "url": "https://www.stonegalleria.in/apple-green-granite",
+     "how_read": "store page"
+    },
+    {
+     "store": "Stone Galleria",
+     "product": "Absolute Black Granite, 18 mm, polished",
+     "brand": "not stated",
+     "price_inr": 250.0,
+     "listed_price": "Rs 250.00 / sq. ft. Ex-works factory floor, GST included; freight extra",
+     "quality_marks": "18 mm polished, black",
+     "url": "https://www.stonegalleria.in/absolute-black-granite",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Vardhman Sagar Marbles (Kishangarh)",
+     "product": "Granite Flooring, polished, 16 mm",
+     "brand": "not stated",
+     "price_inr": 45.0,
+     "listed_price": "Rs 45/sq ft",
+     "rating": 4.4,
+     "ratings_count": 161,
+     "quality_marks": "16 mm polished",
+     "url": "https://www.indiamart.com/proddetail/granite-flooring-2856824520897.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Bhutra Marble & Granites (Kishangarh)",
+     "product": "Royal Brown / Absolute Black / Fantasy Gold Granites, 10-15 and 15-20 mm",
+     "brand": "not stated",
+     "price_inr": 56.0,
+     "listed_price": "Rs 56/sq ft",
+     "rating": 3.9,
+     "ratings_count": 285,
+     "quality_marks": "10-20 mm; polished/honed/flamed",
+     "url": "https://www.indiamart.com/proddetail/fantasy-gold-granites-15403392155.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Ceramics India (Chennai)",
+     "product": "Grey Polished Flooring Granite, 2000x800 mm, 18 mm",
+     "brand": "not stated",
+     "price_inr": 75.0,
+     "listed_price": "Rs 75/Square Feet",
+     "rating": 4.2,
+     "ratings_count": 58,
+     "quality_marks": "18 mm polished big slab",
+     "url": "https://www.indiamart.com/proddetail/flooring-granite-22363550791.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "METCI Black Granite Tile 12 x 12 Inch",
+     "brand": "METCI",
+     "price_inr": 773.9,
+     "listed_price": "Rs 780 (M.R.P. Rs 1,499) for 1 tile of 30.6 x 30.6 cm (1.01 sq ft)",
+     "quality_marks": "single tile; thickness not stated",
+     "url": "https://www.amazon.in/METCI-Granite-Flooring-Bathroom-Applications/dp/B0HHY1BR9P",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "engineered_oak_flooring",
+   "one": "sq ft of oak flooring",
+   "many": "sq ft of oak flooring",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Material Depot",
+     "product": "European Oak Engineered Wood Floor EF 00063 B Willow Everly 1200x127 mm - 12 mm, 2 mm top layer",
+     "brand": "Lamiwood",
+     "price_inr": 531.01,
+     "listed_price": "Rs 13,939 per box of 16 planks, coverage 26.25 sq ft",
+     "quality_marks": "12 mm multilayer, 2 mm oak top layer, UV lacquer, 25 years warranty",
+     "url": "https://materialdepot.com/ef-00063-b-european-oak-engineered-wood-floor-willow-everly-47-x-5-inch-1200x127-mm-12-mm/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Discern Designs (Chennai)",
+     "product": "Engineered Wooden Flooring (oak top layer, 10 mm, HDF core)",
+     "brand": "not stated",
+     "price_inr": 350.0,
+     "listed_price": "Rs 350/sq ft",
+     "rating": 4.1,
+     "ratings_count": 53,
+     "quality_marks": "10 mm, 1 mm oak top layer, HDF core, click lock",
+     "url": "https://www.indiamart.com/proddetail/engineered-wooden-flooring-2854954620548.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Surfaces (India) Flooring (Mumbai)",
+     "product": "FLOORWALK ENGINEERED WOOD FLOORING - OAK STONE GREY, 1092 x 130 x 14 mm",
+     "brand": "Floorwalk",
+     "price_inr": 419.0,
+     "listed_price": "Rs 419/sq ft",
+     "rating": 4.3,
+     "ratings_count": 31,
+     "quality_marks": "14 mm, 3 mm oak top layer, pine core, brushed matt lacquer, click lock",
+     "url": "https://www.indiamart.com/proddetail/floorwalk-engineered-wood-flooring-oak-stone-grey-2859560353133.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Luxe Layers (New Delhi)",
+     "product": "Manor Herringbone Engineered Wood Flooring (oak)",
+     "brand": "not stated",
+     "price_inr": 480.0,
+     "listed_price": "Rs 480/sq ft",
+     "rating": 4.6,
+     "ratings_count": 13,
+     "quality_marks": "15 mm, 3 mm oak top layer, HDF core",
+     "url": "https://www.indiamart.com/proddetail/manor-herringbone-engineered-wood-flooring-2856766654373.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Parket Interiors (Mumbai)",
+     "product": "Engineered Flooring _ Oak Hazelnut",
+     "brand": "not stated",
+     "price_inr": 495.0,
+     "listed_price": "Rs 495/sq ft",
+     "rating": 4.9,
+     "ratings_count": 10,
+     "quality_marks": "12 mm, 2 mm oak top layer, HDF core, 120 mm wide",
+     "url": "https://www.indiamart.com/proddetail/engineered-flooring-oak-hazelnut-2858739332988.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "aluminium_sliding_window_glazed",
+   "one": "sq ft of glazed aluminium windows",
+   "many": "sq ft of glazed aluminium windows",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART - Satya Associates (Vadodara)",
+     "product": "Aluminium Sliding Window, Single Glazing, 2 Track, 5 mm clear glass",
+     "brand": "not stated",
+     "price_inr": 250.0,
+     "listed_price": "Rs 250/sq ft",
+     "rating": 4.4,
+     "ratings_count": 19,
+     "quality_marks": "2 track, 5 mm clear glass, no mesh",
+     "url": "https://www.indiamart.com/proddetail/aluminium-sliding-window-single-glazing-2-track-2858809006497.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - H Line Industries (Surat)",
+     "product": "Domal 27 X 65mm Sliding Window (glass window)",
+     "brand": "not stated",
+     "price_inr": 315.0,
+     "listed_price": "Rs 315/sq ft",
+     "rating": 4.6,
+     "ratings_count": 18,
+     "quality_marks": "Domal 27x65 mm section",
+     "url": "https://www.indiamart.com/proddetail/domal-27-x-65mm-sliding-window-2853733220191.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - RSD Global (Mumbai)",
+     "product": "5Feet Powder Coated Sliding Window, toughened glass 10 mm",
+     "brand": "RSD Global",
+     "price_inr": 400.0,
+     "listed_price": "Rs 400/Sq Ft",
+     "rating": 4.2,
+     "ratings_count": 69,
+     "quality_marks": "powder coated, toughened glass",
+     "url": "https://www.indiamart.com/proddetail/5feet-powder-coated-sliding-window-21822158930.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Aacess Tough Doors (Hyderabad)",
+     "product": "Aluminum Sliding Glass Window, 27 mm, 2 Track, 5 mm clear glass",
+     "brand": "Aacess Tough Doors",
+     "price_inr": 465.0,
+     "listed_price": "Rs 465/sq ft",
+     "rating": 4.6,
+     "ratings_count": 25,
+     "quality_marks": "27 mm profile series, powder coated",
+     "url": "https://www.indiamart.com/proddetail/aluminum-sliding-glass-window-2853669868130.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Alu Empire Metal Finishers (Faridabad)",
+     "product": "Aluminium Glass Sliding Window, toughened glass 8 mm, 2 track",
+     "brand": "Alu Empire",
+     "price_inr": 700.0,
+     "listed_price": "Rs 700/sq ft",
+     "rating": 4.5,
+     "ratings_count": 53,
+     "quality_marks": "8 mm toughened, powder coated",
+     "url": "https://www.indiamart.com/proddetail/aluminium-glass-sliding-window-2855596407155.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "internal_flush_door_30_32mm",
+   "one": "flush door",
+   "many": "flush doors",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Material Depot",
+     "product": "Century Saink BWP 81 inch x 32 inch Flush Door - 30 mm",
+     "brand": "Century (Sainik)",
+     "price_inr": 3217.0,
+     "listed_price": "Rs 3,217 per sheet (one door, 6.75 x 2.67 ft)",
+     "quality_marks": "BWP grade, 30 mm",
+     "url": "https://materialdepot.com/dr-00020-century-saink-bwp-81-inch-x-32-inch-flush-door-30-mm/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "Material Depot",
+     "product": "Green 6.75 ft x 2.75 ft BWP Grade Flush Door - 32 mm",
+     "brand": "Green (Greenply)",
+     "price_inr": 3727.78,
+     "listed_price": "Rs 3,727.78 per sheet (one door, 6.75 x 2.75 ft)",
+     "quality_marks": "BWP grade, 32 mm",
+     "url": "https://materialdepot.com/dr-00010-green-6-75-ft-x-2-75-ft-bwp-grade-flush-door-32-mm/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Flush Door Full Pine 30mm (ATOX PREMIUM)",
+     "brand": "ATOX PREMIUM",
+     "price_inr": 2999.0,
+     "listed_price": "Rs 2,999 (M.R.P. Rs 3,499) per door",
+     "quality_marks": "100% pine core, 30 mm, 25 kg; size not stated",
+     "url": "https://www.amazon.in/ATOX-Premium-Flush-Pinewood-Certified/dp/B0HFJHM76G",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Paan Door And Company (Rajkot)",
+     "product": "30mm Double Core 100 Pine Wood BG Flush Door",
+     "brand": "PAANDOOR",
+     "price_inr": 1403.46,
+     "listed_price": "Rs 69/sq ft x 20.34 sq ft (2100 x 900 mm)",
+     "rating": 4.0,
+     "ratings_count": 158,
+     "quality_marks": "30 mm, pine core",
+     "url": "https://www.indiamart.com/proddetail/30mm-double-core-100-pine-wood-bg-flush-door-27490783355.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Infiniti Woodkrafts (Yamuna Nagar)",
+     "product": "Flush Door, 2100 mm (7 ft), 30 mm, MR grade hardwood core",
+     "brand": "not stated",
+     "price_inr": 1830.6,
+     "listed_price": "Rs 90/sq ft x 20.34 sq ft (2100 x 900 mm)",
+     "rating": 3.8,
+     "ratings_count": 4,
+     "quality_marks": "30 mm, MR grade, hardwood core",
+     "url": "https://www.indiamart.com/proddetail/flush-door-2859666510048.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Ehsan Agro Wood Products (Gorakhpur)",
+     "product": "Splice 5 Star Calibrated Flush Door, 32 mm hardwood",
+     "brand": "Splice",
+     "price_inr": 3823.92,
+     "listed_price": "Rs 188/sq ft x 20.34 sq ft (2100 x 900 mm)",
+     "rating": 3.9,
+     "ratings_count": 100,
+     "quality_marks": "32 mm, hardwood, calibrated, branded",
+     "url": "https://www.indiamart.com/proddetail/splice-5-star-calibrated-flush-door-2854155029373.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "door_frame_wood_or_wpc",
+   "one": "door frame",
+   "many": "door frames",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Door Frame 4X2.5X7 (INDOWUD NFCF)",
+     "brand": "INDOWUD",
+     "price_inr": 3800.0,
+     "listed_price": "Rs 3,800 (M.R.P. Rs 5,268) per frame",
+     "quality_marks": "natural-fibre composite (engineered), termite and water proof, fire class 1/A",
+     "url": "https://www.amazon.in/INDOWUD-NFCF-Indowud-Frame-4X2-5X7/dp/B0G52KMBNM",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Door Frame Kit with Architrave Moulding, Beige Finish WPC Door Frame | 850 Density | 75x50 mm | 7ft & 3ft",
+     "brand": "F3 INTERIORS",
+     "price_inr": 7000.0,
+     "listed_price": "Rs 7,000 (M.R.P. Rs 9,000) per set",
+     "quality_marks": "WPC 850 density, includes architrave",
+     "url": "https://www.amazon.in/Architrave-Moulding-Paintable-Bathroom-Thickness/dp/B0HL1YB2NF",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - SNG Eco India (Ahmedabad)",
+     "product": "4 X 2.5 Inch Wpc Solid Door Frame (Green Plastwood)",
+     "brand": "Green Plastwood",
+     "price_inr": 2642.5,
+     "listed_price": "Rs 151/Feet x 17.5 running ft (2 x 7 ft + 3.5 ft)",
+     "rating": 4.3,
+     "ratings_count": 49,
+     "quality_marks": "high-density WPC, 0.9 g/cc",
+     "url": "https://www.indiamart.com/proddetail/4-x-2-5-inch-wpc-solid-door-frame-2853526218433.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - KD Timber LLP (Jaipur)",
+     "product": "Lalgarhia Golden Sal Wood Door Frame",
+     "brand": "Lalgarhia",
+     "price_inr": 1800.0,
+     "listed_price": "Rs 1,800/Piece",
+     "rating": 3.9,
+     "ratings_count": 42,
+     "quality_marks": "sal wood; section size not stated",
+     "url": "https://www.indiamart.com/proddetail/sal-wood-door-frame-23642108697.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Rajasthan Timber (Anjar)",
+     "product": "Teak Wood Frame, CP teak, 75x100 mm, for 2100x900 mm door",
+     "brand": "not stated",
+     "price_inr": 3500.0,
+     "listed_price": "Rs 3,500/Piece",
+     "ratings_count": 0,
+     "quality_marks": "CP teak, 8% moisture, vacuum pressure treated, polished; seller has no ratings",
+     "url": "https://www.indiamart.com/proddetail/teak-wood-frame-2858473821297.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "door_hardware_set",
+   "one": "door lock and hinges set",
+   "many": "door lock and hinges sets",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Godrej Mortise Door Lock Handle Set 175mm ELC 06, 6-lever (Rs 1,384) + MEDBUDDY SS 4 inch x 14 gauge butt hinges, pack of 6 (Rs 499; 3 used)",
+     "brand": "Godrej + MEDBUDDY",
+     "price_inr": 1633.5,
+     "listed_price": "Rs 1,384 (M.R.P. Rs 1,720) lock set + Rs 499 per 6 hinges -> 3 hinges Rs 249.50",
+     "rating": 4.0,
+     "ratings_count": 1426,
+     "quality_marks": "Godrej 6-lever, 1 year warranty, 4.0 from 1,426 ratings; hinges 4.0 from 5 ratings",
+     "url": "https://www.amazon.in/Godrej-Locking-Solutions-Systems-Levers/dp/B078JLN9LB",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Harrison Ferrari 934597 200mm Stainless Steel CP Matt Mortise Lock Set with Handle (Rs 1,305) + Plantex 4 inch 14 gauge SS door hinges APS-6002, pack of 3 (Rs 499)",
+     "brand": "Harrison + Plantex",
+     "price_inr": 1804.0,
+     "listed_price": "Rs 1,305 lock set + Rs 499 (M.R.P. Rs 1,833) for 3 hinges",
+     "quality_marks": "stainless steel lock set, 200 mm; 14 gauge SS hinges",
+     "url": "https://www.moglix.com/harrison-ferrari-934597-200mm-stainless-steel-cp-matt-finish-mortise-lock-set-with-handle/mp/msnrkrevvjq89n",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Godrej Locks Mortise Handle Lock Set for Main & Internal Doors of Homes & Offices - 4 Keys Lock",
+     "brand": "Godrej",
+     "price_inr": 4001.0,
+     "listed_price": "Rs 4,001 per set",
+     "quality_marks": "Godrej; hinges NOT included in this price",
+     "url": "https://www.flipkart.com/godrej-locks-mortise-handle-lock-set-main-internal-doors-homes-offices-4-keys/p/itm7150ac83ac91b",
+     "how_read": "store page"
+    },
+    {
+     "store": "Material Depot",
+     "product": "Ottr Zinc Mortise Handle HA 00306 (IZ 1015) Stainless Steel Matte Finish Rose Mount",
+     "brand": "Ottr",
+     "price_inr": 3349.0,
+     "listed_price": "Rs 3,349 per set",
+     "quality_marks": "zinc, 2 years warranty; lock body and hinges not stated as included",
+     "url": "https://materialdepot.com/ha-00306-ottr-mortise-handle-stainless-steel-matte-finish-rose-mount-bzlxu8a/product",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "ledge_stone_wall_cladding",
+   "one": "sq ft of stone cladding",
+   "many": "sq ft of stone cladding",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Material Depot",
+     "product": "WL 00088 Charcoal Black 600 x 150 mm Natural Stone Wall Cladding",
+     "brand": "not stated",
+     "price_inr": 129.0,
+     "listed_price": "Rs 129.00 per Sq. Ft.",
+     "quality_marks": "natural stone; shade variation expected",
+     "url": "https://materialdepot.com/wl-00088-charcoal-black-600-x-150-mm-natural-stone-wall-cladding/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "Material Depot",
+     "product": "Stacked Stone Elevation Wall Tile TL 00073 A Grey Ledgestone 600x300 mm Punch Finish Vitrified Tile - 9 mm (Rey Estoril)",
+     "brand": "not stated",
+     "price_inr": 119.0,
+     "listed_price": "Rs 1,383.97 per box of 6 pieces, coverage 11.63 sq ft",
+     "quality_marks": "ledge-stone LOOK vitrified tile (not natural stone), 9 mm, for facades and pillars",
+     "url": "https://materialdepot.com/tl-00073-a-grey-2-ft-x-1-ft-stacked-stone-punch-finish-vitrified-wall-cladding-elevation-tile-9-mm-1/product",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Natural Sandstone Wall Panel for Interior and Exterior (61 x 15.2 cm, 7 pieces)",
+     "brand": "Generic",
+     "price_inr": 220.43,
+     "listed_price": "Rs 1,540 (M.R.P. Rs 1,680) for 7 pieces; shown as Rs 220 / Per Square feet",
+     "rating": 4.8,
+     "ratings_count": 6,
+     "quality_marks": "natural stone, 8 mm",
+     "url": "https://www.amazon.in/Sandstone-Interior-Exterior-Installation-Highlighter/dp/B0HG1RPJRN",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Jagson India (Rewari)",
+     "product": "Matte Mocha Cream Split Face Ledge Stone Panel, for cladding",
+     "brand": "not stated",
+     "price_inr": 110.0,
+     "listed_price": "Rs 110/sq ft",
+     "rating": 4.3,
+     "ratings_count": 88,
+     "quality_marks": "10-20 mm, natural ledge, split face",
+     "url": "https://www.indiamart.com/proddetail/mocha-cream-split-face-ledge-stone-panel-22335801848.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Bagayat Enterprises (Jaipur)",
+     "product": "Natural Silver Grey Slate Ledge Stone Panels, 60x15 cm",
+     "brand": "not stated",
+     "price_inr": 75.0,
+     "listed_price": "Rs 75/Square Feet",
+     "rating": 4.4,
+     "ratings_count": 56,
+     "quality_marks": "natural slate panel",
+     "url": "https://www.indiamart.com/proddetail/silver-grey-slate-ledge-stone-panels-5673844555.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Arun Stone (Rewari)",
+     "product": "Kund Multi Waterfall Ledge Stone, 25 mm",
+     "brand": "not stated",
+     "price_inr": 65.0,
+     "listed_price": "Rs 65/sq ft",
+     "rating": 5.0,
+     "ratings_count": 3,
+     "quality_marks": "slate, 25 mm",
+     "url": "https://www.indiamart.com/proddetail/kund-multi-waterfall-ledge-stone-2852700673662.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "exterior_wpc_cladding_louvers",
+   "one": "sq ft of wood cladding",
+   "many": "sq ft of wood cladding",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART - S. S. Enterprises (New Delhi)",
+     "product": "WPC Wall Cladding Panel, 26 mm, 219 x 2900 mm (balcony, facade, exterior wall)",
+     "brand": "not stated",
+     "price_inr": 190.0,
+     "listed_price": "Rs 190/sq ft",
+     "rating": 4.2,
+     "ratings_count": 51,
+     "quality_marks": "26 mm exterior-rated",
+     "url": "https://www.indiamart.com/proddetail/wpc-wall-cladding-panel-2859216239133.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Nanak Furnishers (New Delhi)",
+     "product": "Exterior WPC Louver Cladding, thickness >25 mm",
+     "brand": "not stated",
+     "price_inr": 210.0,
+     "listed_price": "Rs 210/Sq ft",
+     "rating": 4.2,
+     "ratings_count": 67,
+     "quality_marks": ">25 mm, matt external finish",
+     "url": "https://www.indiamart.com/proddetail/exterior-wpc-louver-cladding-23824486612.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Oaklam Exterior Solutions (Hyderabad)",
+     "product": "Exterior WPC Wall Cladding, 26 mm, 220 x 2900 mm, semi hollow",
+     "brand": "Oaklam",
+     "price_inr": 235.0,
+     "listed_price": "Rs 235/sq ft",
+     "rating": 4.3,
+     "ratings_count": 27,
+     "quality_marks": "26 mm, external matt",
+     "url": "https://www.indiamart.com/proddetail/exterior-wpc-wall-cladding-24376965712.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Euro Architrade (Chennai)",
+     "product": "WPC Louvered Cladding 2900 x 150 mm",
+     "brand": "Straton Composites",
+     "price_inr": 299.0,
+     "listed_price": "Rs 299/sq ft",
+     "rating": 3.8,
+     "ratings_count": 64,
+     "quality_marks": "branded WPC louver",
+     "url": "https://www.indiamart.com/proddetail/wpc-louvered-cladding-2854227421762.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Aavana Greens (New Delhi)",
+     "product": "HDPE WPC Wall Cladding, 9.5 x 0.85 ft, outdoor and indoor",
+     "brand": "not stated",
+     "price_inr": 330.0,
+     "listed_price": "Rs 330/sq ft",
+     "rating": 4.7,
+     "ratings_count": 117,
+     "quality_marks": ">25 mm, wood fibre + PE",
+     "url": "https://www.indiamart.com/proddetail/hdpe-wpc-wall-cladding-24181578597.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "Material Depot",
+     "product": "Grey Stone Louver PN 00417 9.5 ft x 6.5 inch WPC Panel - 23 mm (RW35)",
+     "brand": "not stated",
+     "price_inr": 214.42,
+     "listed_price": "Rs 1,100 per piece, coverage 5.13 sq ft",
+     "quality_marks": "23 mm WPC louver; listed in MD's 'outdoor WPC louvers' category but the name says feature wall / TV unit",
+     "url": "https://materialdepot.com/pn-00417-9-5-ft-x-6-5-inch-grey-wpc-panel-23-mm-rw35/product",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "cpvc_pipe_3_4_inch",
+   "one": "metre of water pipe",
+   "many": "metres of water pipe",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART - Sagar Polytechnik Ltd. (Rajkot)",
+     "product": "0.75 Inch CPVC SDR 11 Pipe, Length 5 m",
+     "brand": "Sagar",
+     "price_inr": 28.2,
+     "listed_price": "Rs 141 /Piece of 5 m",
+     "rating": 4.0,
+     "ratings_count": 71,
+     "quality_marks": "SDR 11",
+     "url": "https://www.indiamart.com/proddetail/sagar-cpvc-sdr-11-pipe-26442448948.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Hazari Lal Prem Chand (New Delhi)",
+     "product": "Astral Cpvc Pipe, Pressure class: SDR 11, 3/4 inch, Length 3 m",
+     "brand": "Astral",
+     "price_inr": 43.33,
+     "listed_price": "Rs 130 /Piece of 3 m",
+     "rating": 3.9,
+     "ratings_count": 15,
+     "quality_marks": "SDR 11",
+     "url": "https://www.indiamart.com/proddetail/astral-cpvc-pipe-2859357321591.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Purvith Pipes & Ducts (Mangalore)",
+     "product": "Astral 20 Mm Cpvc Pipe (3/4 inch) SDR 13.5, Length 5 m",
+     "brand": "Astral",
+     "price_inr": 53.4,
+     "listed_price": "Rs 267 /Piece of 5 m",
+     "rating": 4.7,
+     "ratings_count": 9,
+     "quality_marks": "SDR 13.5 (lighter class than SDR 11)",
+     "url": "https://www.indiamart.com/proddetail/astral-20-mm-cpvc-pipe-3-4-inch-sdr-13-5-2859808027897.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Goyal Brothers (New Delhi)",
+     "product": "Astral Cpvc Pipe, Pressure class: SDR 11, 3/4 inch, Length 10 ft",
+     "brand": "Astral",
+     "price_inr": 65.62,
+     "listed_price": "Rs 200 /Piece of 10 ft (3.048 m)",
+     "rating": 4.0,
+     "ratings_count": 63,
+     "quality_marks": "SDR 11",
+     "url": "https://www.indiamart.com/proddetail/astral-cpvc-pipe-2859187792812.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Arihant Pipes And Fitting Stores (Thane)",
+     "product": "0.75 inch Astral CPVC Pipe, 3 m, SDR 11",
+     "brand": "Astral",
+     "price_inr": 73.33,
+     "listed_price": "Rs 220 /Piece of 3 m",
+     "rating": 3.8,
+     "ratings_count": 26,
+     "quality_marks": "SDR 11",
+     "url": "https://www.indiamart.com/proddetail/astral-cpvc-pipe-2852914606597.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Prins Polytech Pvt. Ltd. (Jodhpur)",
+     "product": "3/4 inch Astral CPVC Pipe, 3 m, SDR 11",
+     "brand": "Astral",
+     "price_inr": 116.67,
+     "listed_price": "Rs 350 /Piece of 3 m",
+     "rating": 4.0,
+     "ratings_count": 104,
+     "quality_marks": "SDR 11",
+     "url": "https://www.indiamart.com/proddetail/astral-cpvc-pipe-2856815814391.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "swr_drainage_pipe_110mm",
+   "one": "metre of drain pipe",
+   "many": "metres of drain pipe",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART - M. Saif Hardware, Sanitary & Paints (Indore)",
+     "product": "Astral Pvc Swr Pipe 110 Mm, UPVC, 22.2 kg/cm2",
+     "brand": "Astral",
+     "price_inr": 162.33,
+     "listed_price": "Rs 487 /Piece (length not stated; 3 m assumed)",
+     "rating": 4.1,
+     "ratings_count": 9,
+     "url": "https://www.indiamart.com/proddetail/astral-pvc-swr-pipe-110-mm-2857860478933.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Vardhaman Sanitary (Pune)",
+     "product": "Prince Ultrafit Swr Pipe, 110 mm, 3 m, Ring Fit, Type A",
+     "brand": "Prince",
+     "price_inr": 166.67,
+     "listed_price": "Rs 500 /Piece of 3 m",
+     "rating": 3.4,
+     "ratings_count": 5,
+     "quality_marks": "Type A",
+     "url": "https://www.indiamart.com/proddetail/prince-ultrafit-swr-pipe-2858165821197.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Pipe Centre (Mumbai)",
+     "product": "Prince Swr Pipe 110Mm",
+     "brand": "Prince",
+     "price_inr": 170.0,
+     "listed_price": "Rs 510 /Piece (length not stated; 3 m assumed)",
+     "rating": 4.2,
+     "ratings_count": 35,
+     "url": "https://www.indiamart.com/proddetail/prince-swr-pipe-110mm-2850476831533.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Edifice Trading And Contracting (Hyderabad)",
+     "product": "SWR 4 inch Prince Ultrafit Single Socket Ring Fit Pipe, Type A, 2 mm",
+     "brand": "Prince",
+     "price_inr": 187.33,
+     "listed_price": "Rs 562 /Piece (length not stated; 3 m assumed)",
+     "rating": 4.5,
+     "ratings_count": 34,
+     "quality_marks": "Type A",
+     "url": "https://www.indiamart.com/proddetail/prince-ultrafit-single-socket-ring-fit-pipe-2849672715412.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - AR Industries (Noida)",
+     "product": "4 inch Astral Drain Master Pipe, Type A, 3 m",
+     "brand": "Astral",
+     "price_inr": 333.33,
+     "listed_price": "Rs 1,000 /Piece of 3 m",
+     "rating": 3.8,
+     "ratings_count": 575,
+     "quality_marks": "Type A",
+     "url": "https://www.indiamart.com/proddetail/astral-drain-master-pipe-2856599918112.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "copper_wire_1_5_sqmm_fr_90m",
+   "one": "coil of wire (90 m)",
+   "many": "coils of wire (90 m)",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Anchor by Panasonic 1.5 mm COPAPro FR Electrical Wire, 90 Meter",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 2959,
+     "listed_price": "Rs 2,959 per 90 m coil (M.R.P. Rs 5,575)",
+     "rating": 4.0,
+     "ratings_count": 270,
+     "quality_marks": "FR, anti-rodent (per title)",
+     "url": "https://www.amazon.in/dp/B0DPFZTKG8",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "REO PVC With FR Property 1.5 mm White 90 m Wire",
+     "brand": "Havells REO",
+     "price_inr": 3055,
+     "listed_price": "Rs 3,055 per 90 m (MRP Rs 4,550, 32% off)",
+     "rating": 4.4,
+     "ratings_count": 1395,
+     "quality_marks": "FR",
+     "url": "https://www.flipkart.com/reo-pvc-fr-property-1-5-mm-white-90-m-wire/p/itm10c271a5f4c86",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "HAVELLS HRFR PVC 1.5 sq/mm Red 90 m Wire",
+     "brand": "Havells",
+     "price_inr": 3073,
+     "listed_price": "Rs 3,073 per 90 m (MRP Rs 5,015, 38% off)",
+     "rating": 4.3,
+     "ratings_count": 6658,
+     "quality_marks": "HRFR",
+     "url": "https://www.flipkart.com/havells-hrfr-pvc-1-5-sq-mm-red-90-m-wire/p/itmfhws5hzytghze",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Finolex FR PVC Silver 1.5 SQ.MM Insulated Wire, Blue, 90 Meter",
+     "brand": "Finolex",
+     "price_inr": 3117,
+     "listed_price": "Rs 3,117 per 90 m coil (M.R.P. Rs 3,790)",
+     "rating": 4.1,
+     "ratings_count": 56,
+     "quality_marks": "FR (per title)",
+     "url": "https://www.amazon.in/dp/B08LDLYMG5",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Polycab Etira 1.5 Sqmm 90m Black Single Core FR Multistrand PVC Copper Insulated Unsheathed Industrial Cable",
+     "brand": "Polycab",
+     "price_inr": 3399,
+     "listed_price": "Rs 3,399 per 90 m (MRP Rs 3,690)",
+     "quality_marks": "FR",
+     "url": "https://www.moglix.com/polycab-etira-15-sqmm-90m-black-single-core-fr-multistrand-pvc-insulated-unsheathed-industrial-cable/mp/msnrkrex4qy39n",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Polycab OPTIMA+ 1.5sqmm 90M coil | Flame Retardant | Lead free | PVC insulated housewire [Black]",
+     "brand": "Polycab",
+     "price_inr": 3425,
+     "listed_price": "Rs 3,425 per 90 m coil (M.R.P. Rs 4,430)",
+     "rating": 4.1,
+     "ratings_count": 213,
+     "quality_marks": "FR, lead free (per title)",
+     "url": "https://www.amazon.in/dp/B0C9468461",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Polycab Optima Plus 1.5 sq/mm Yellow 90 m Wire",
+     "brand": "Polycab",
+     "price_inr": 3589,
+     "listed_price": "Rs 3,589 per 90 m (MRP Rs 6,300, 43% off)",
+     "rating": 4.4,
+     "ratings_count": 19740,
+     "url": "https://www.flipkart.com/polycab-optima-plus-1-5-sq-mm-yellow-90-m-wire/p/itm2093c58ee8140",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Havells LifeLine+ S3 1.5 sq.mm Copper Wire (90m-Black), HRFR",
+     "brand": "Havells",
+     "price_inr": 3870,
+     "listed_price": "Rs 3,870 per 90 m coil (M.R.P. Rs 5,345)",
+     "rating": 3.9,
+     "ratings_count": 129,
+     "quality_marks": "Heat resistant & flame retardant (per title)",
+     "url": "https://www.amazon.in/dp/B00NLBJRGS",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Orbit 1.5 Sqmm PVC Insulated Copper FRLS House Wire, Length: 90 m",
+     "brand": "Orbit",
+     "price_inr": 3879,
+     "listed_price": "Rs 3,879 per 90 m (MRP Rs 4,509)",
+     "quality_marks": "FRLS",
+     "url": "https://www.moglix.com/orbit-15-sqmm-pvc-insulated-copper-frls-house-wire-length-90-m/mp/msnl5g1qz8myk4",
+     "how_read": "store page"
+    },
+    {
+     "store": "Polycab (brand site)",
+     "product": "POLYCABPRIMMA | LF-FR | 1.5 Sq. MM | 90 Meters, Copper | Red",
+     "brand": "Polycab",
+     "price_inr": 6600,
+     "listed_price": "Rs. 6600 MRP (Inclusive of all taxes) per 90 m",
+     "quality_marks": "LF-FR",
+     "url": "https://polycab.com/polycabprimma-lf-fr-15-sq-mm-90-meters-copper-red/c-39349/p-54689",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "pvc_conduit_pipe_20_25mm",
+   "one": "metre of conduit",
+   "many": "metres of conduit",
+   "whole": true,
+   "offers": [
+    {
+     "store": "IndiaMART - Prins Polytech Pvt. Ltd. (Jodhpur)",
+     "product": "PRINS PVC Conduit Pipe 20 Mm Medium For Electrical Fittings, Length 3 Meter",
+     "brand": "Prins",
+     "price_inr": 13.33,
+     "listed_price": "Rs 40 /Piece of 3 m",
+     "rating": 4.0,
+     "ratings_count": 104,
+     "quality_marks": "MMS (medium)",
+     "url": "https://www.indiamart.com/proddetail/prins-pvc-conduit-pipe-20-mm-medium-for-electrical-fittings-2855572776491.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Bansal Pipe Industries (Maksi)",
+     "product": "Bansal Pvc Conduit Pipes, Size: 25 mm, Medium (MMS)",
+     "brand": "Bansal",
+     "price_inr": 16.0,
+     "listed_price": "Rs 48 /Piece (length not stated; standard 3 m assumed)",
+     "rating": 3.5,
+     "ratings_count": 37,
+     "quality_marks": "MMS (medium)",
+     "url": "https://www.indiamart.com/proddetail/pvc-conduit-pipes-2856808717912.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "TradeIndia - AR Industries (Noida)",
+     "product": "25mm Electrical Conduit Pipe - Application: Commercial, Type: Medium (MMS)",
+     "brand": "AR Industries",
+     "price_inr": 16.91,
+     "listed_price": "50.74 INR / Unit (43.00 INR + 18% GST); length not stated, 3 m assumed; MOQ 20",
+     "quality_marks": "MMS (medium); no ISI shown",
+     "url": "https://www.tradeindia.com/products/25mm-electrical-conduit-pipe-9853596.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Topson Plast (New Delhi)",
+     "product": "Topson Plast Pvc Electrical Conduit Pipe, Size: 20 mm, Light (LMS), Length 3 M",
+     "brand": "Topson Plast",
+     "price_inr": 28.67,
+     "listed_price": "Rs 86 /Piece of 3 m",
+     "rating": 3.9,
+     "ratings_count": 52,
+     "quality_marks": "LMS (light)",
+     "url": "https://www.indiamart.com/proddetail/pvc-electrical-conduit-pipe-2855404277597.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - Rajasthan Electric Industries (Jaipur)",
+     "product": "Polycab PVC Conduit Pipes, Size: 20 mm",
+     "brand": "Polycab",
+     "price_inr": 30,
+     "listed_price": "Rs 30 /meter",
+     "rating": 4.1,
+     "ratings_count": 77,
+     "url": "https://www.indiamart.com/proddetail/pvc-conduit-pipes-2850450621130.html",
+     "how_read": "store page"
+    },
+    {
+     "store": "IndiaMART - R.N. Industries (Jaipur)",
+     "product": "RNI PVC Conduit Pipes 25mm, Heavy (HMS), Length 3 meters",
+     "brand": "RNI",
+     "price_inr": 50,
+     "listed_price": "Rs 50 /Meter (3 m length = Rs 150)",
+     "rating": 4.1,
+     "ratings_count": 96,
+     "quality_marks": "HMS (heavy)",
+     "url": "https://www.indiamart.com/proddetail/rni-pvc-conduit-pipes-25mm-2855558680262.html",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "sofa_3_seater",
+   "one": "sofa",
+   "many": "sofas",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "3 Seater Fabric Sofa Set for Living Room, Home & Office | Grey & Black",
+     "brand": "brand not shown in listing",
+     "price_inr": 9146,
+     "listed_price": "Rs 9,146 (M.R.P. Rs 20,000)",
+     "rating": 3.8,
+     "ratings_count": 187,
+     "url": "https://www.amazon.in/dp/B0D2N2B41F",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "RM HOME Luna Fabric 3 Seater Sofa (Beige, DIY)",
+     "brand": "RM Home",
+     "price_inr": 9934,
+     "listed_price": "Rs 9,934 (MRP Rs 22,000)",
+     "rating": 3.9,
+     "ratings_count": 271,
+     "url": "https://www.flipkart.com/rm-home-luna-fabric-3-seater-sofa/p/itm7af410b1cd97f",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "WAKESURE Premium Quality Velvet Fabric 3 Seater Sofa (Bottle Green)",
+     "brand": "Wakesure",
+     "price_inr": 9999,
+     "listed_price": "Rs 9,999 (MRP Rs 55,999)",
+     "rating": 3.7,
+     "ratings_count": 1023,
+     "url": "https://www.flipkart.com/wakesure-premium-quality-velvet-fabric-3-seater-sofa/p/itm7b341b5ad5657",
+     "how_read": "store page"
+    },
+    {
+     "store": "Wakefit",
+     "product": "Solatio 3 Seater Sofa (fabric)",
+     "brand": "Wakefit",
+     "price_inr": 15739,
+     "listed_price": "Rs 15,739 (snippet; other colours Rs 18,289-19,265, MRP about Rs 32,859)",
+     "url": "https://www.wakefit.co/sofa-set/solatio-sofa/WSFASLTN3FJTA",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "IKEA India",
+     "product": "GLOSTAD 3-seat sofa, Knisa dark grey",
+     "brand": "IKEA",
+     "price_inr": 16990,
+     "listed_price": "Rs. 16,990, price incl. of all taxes",
+     "rating": 4.0,
+     "ratings_count": 86,
+     "url": "https://www.ikea.com/in/en/p/glostad-3-seat-sofa-knisa-dark-grey-40595937/",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Home Centre | Helios Emily 3-Seater Fabric Sofa | Solid Wood | Beige | 1 Year Warranty",
+     "brand": "Home Centre (Helios)",
+     "price_inr": 16999,
+     "listed_price": "Rs 16,999 (M.R.P. Rs 33,998)",
+     "rating": 4.0,
+     "ratings_count": 1296,
+     "quality_marks": "1-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B07THTWXX2",
+     "how_read": "store page"
+    },
+    {
+     "store": "Pepperfry",
+     "product": "Baley Fabric 3 Seater Sofa In Lama Black Colour by Mintwud",
+     "brand": "Mintwud",
+     "price_inr": 20999,
+     "listed_price": "Rs 20,999 (snippet)",
+     "url": "https://www.pepperfry.com/product/baley-3-seater-sofa-in-lama-black-colour-2149863.html",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "Urban Ladder",
+     "product": "Raynor 3 Seater Wooden Sofa in Macadamia Brown Colour",
+     "brand": "Urban Ladder",
+     "price_inr": 33999,
+     "listed_price": "Deal Price Rs 33,999 (MRP Rs 47,999)",
+     "url": "https://www.urbanladder.com/product/raynor-3-seater-wooden-sofa-finish-amber-walnut-fabric-macadamia-brown-8115797",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "double_bed_queen",
+   "one": "queen bed",
+   "many": "queen beds",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Flipkart",
+     "product": "Flipkart Perfect Homes Opus Engineered Wood Queen Box Bed, 213 cm x 162.3 cm",
+     "brand": "Flipkart Perfect Homes",
+     "price_inr": 11299,
+     "listed_price": "Rs 11,299 (MRP Rs 27,999, 59% off)",
+     "rating": 3.9,
+     "ratings_count": 32559,
+     "quality_marks": "box storage",
+     "url": "https://www.flipkart.com/flipkart-perfect-homes-opus-engineered-wood-queen-box-bed-213-cm-x-162-3-6-99-ft-5-32-ft/p/itm46cd8b82f6452",
+     "how_read": "store page"
+    },
+    {
+     "store": "IKEA India",
+     "product": "KLEPPSTAD Bed frame, white/Vissle beige, 160x200 cm",
+     "brand": "IKEA",
+     "price_inr": 12990,
+     "listed_price": "Price Rs. 12990",
+     "rating": 4.4,
+     "ratings_count": 333,
+     "url": "https://www.ikea.com/in/en/p/kleppstad-bed-frame-white-vissle-beige-30504631/",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Wakefit Bed | 1 Yr Warranty | Bed Queen Size, Comes with Storage Box, Termite & Borer Resistant",
+     "brand": "Wakefit",
+     "price_inr": 13468,
+     "listed_price": "Rs 13,468 (M.R.P. Rs 21,699)",
+     "rating": 4.3,
+     "ratings_count": 20303,
+     "quality_marks": "1-year warranty (per title); box storage",
+     "url": "https://www.amazon.in/dp/B0DSJD5VPC",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Wakefit Taurus Engineered Wood Queen Box Bed, 156.9 cm x 209.7 cm (Columbian Walnut)",
+     "brand": "Wakefit",
+     "price_inr": 13469,
+     "listed_price": "Rs 13,469 (MRP Rs 21,699, 37% off)",
+     "rating": 4.5,
+     "ratings_count": 12102,
+     "quality_marks": "box storage",
+     "url": "https://www.flipkart.com/wakefit-taurus-engineered-wood-queen-box-bed-156-9-cm-x-209-7-5-15-ft-6-88-ft/p/itm6e9bcea861f7b",
+     "how_read": "store page"
+    },
+    {
+     "store": "Wakefit",
+     "product": "Taurus Engineered Wood Queen Storage Bed (Wenge)",
+     "brand": "Wakefit",
+     "price_inr": 13469,
+     "listed_price": "Rs 13,469, MRP Rs 21,699 (snippet; other variants Rs 11,616-16,609)",
+     "url": "https://www.wakefit.co/bed/engineered-wood-upholstered-beds-with-storage-taurus/WEWB7860STAURUSWE",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "Urban Ladder",
+     "product": "Amy Engineered Wood Queen Size Bed With Box Storage (Classic Walnut Finish, Brown Colour)",
+     "brand": "Urban Ladder",
+     "price_inr": 16999,
+     "listed_price": "Deal Price Rs 16,999 (MRP Rs 30,699)",
+     "quality_marks": "box storage",
+     "url": "https://www.urbanladder.com/product/amy-engineered-wood-queen-size-box-storage-bed-in-classic-walnut-finish-7520709-9420534",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Interio by Godrej EWA Queen Size Engineered Wood Bed with Box Storage",
+     "brand": "Godrej Interio",
+     "price_inr": 20890,
+     "listed_price": "Rs 20,890 (M.R.P. Rs 63,554)",
+     "rating": 4.0,
+     "ratings_count": 272,
+     "quality_marks": "box storage",
+     "url": "https://www.amazon.in/dp/B0D8L554XD",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "mattress_queen",
+   "one": "mattress",
+   "many": "mattresses",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Urban Ladder",
+     "product": "Classic Foam Queen Size Mattress (4 Inches, 78 x 60 in)",
+     "brand": "Urban Ladder (SimplyWud)",
+     "price_inr": 4499,
+     "listed_price": "Deal Price Rs 4,499 (MRP Rs 11,399)",
+     "quality_marks": "4 in foam",
+     "url": "https://www.urbanladder.com/product/simplywud-classic-foam-mattress-queen-8115873-9420566",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "SleepyHug Ortho SpineX AirCell Series Orthopedic 4 inch Queen HR Foam Mattress",
+     "brand": "SleepyHug",
+     "price_inr": 5344,
+     "listed_price": "Rs 5,344 (MRP Rs 10,832)",
+     "rating": 4.0,
+     "ratings_count": 11891,
+     "quality_marks": "4 in HR foam",
+     "url": "https://www.flipkart.com/sleepyhug-ortho-spinex-aircell-series-orthopedic-4-inch-queen-high-resilience-hr-foam-mattress/p/itma4090caff01ef",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Sleepyhead Flip by Duroflex - Dual Sided High Density Foam Queen Mattress |7 Years Warranty |4 Inch",
+     "brand": "Sleepyhead (Duroflex)",
+     "price_inr": 7769,
+     "listed_price": "Rs 7,769 (M.R.P. Rs 9,499)",
+     "rating": 4.3,
+     "ratings_count": 17353,
+     "quality_marks": "7-year warranty (per title); 4 in foam",
+     "url": "https://www.amazon.in/dp/B0DFQCHXGY",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Wakefit Dual Comfort - Reversible Hard & Soft 4 inch Queen HR Foam Mattress (78 x 60 in)",
+     "brand": "Wakefit",
+     "price_inr": 7879,
+     "listed_price": "Rs 7,879 (MRP Rs 11,256)",
+     "rating": 4.4,
+     "ratings_count": 43826,
+     "quality_marks": "4 in HR foam",
+     "url": "https://www.flipkart.com/wakefit-dual-comfort-reversible-hard-soft-4-inch-queen-high-resilience-hr-foam-mattress/p/itm7da092dd3b127",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "KURLON Dual Comfort Reversible 4 inch Queen HR Foam Mattress (78 x 60 in)",
+     "brand": "Kurlon",
+     "price_inr": 8449,
+     "listed_price": "Rs 8,449 (MRP Rs 11,338)",
+     "rating": 4.1,
+     "ratings_count": 22070,
+     "quality_marks": "4 in HR foam",
+     "url": "https://www.flipkart.com/kurlon-dual-comfort-reversible-soft-firm-sides-spine-support-anti-microbial-4-inch-queen-high-resilience-hr-foam-mattress/p/itmbbf3e303380c9",
+     "how_read": "store page"
+    },
+    {
+     "store": "Wakefit",
+     "product": "Dual Comfort Foam Mattress, Queen 78x60x6 in (WDCM78606)",
+     "brand": "Wakefit",
+     "price_inr": 8782,
+     "listed_price": "Rs 8,782 (snippet; other snapshots Rs 9,655-10,423)",
+     "quality_marks": "7-year warranty, 100-night trial (snippet)",
+     "url": "https://www.wakefit.co/mattress/dual-comfort-mattress/WDCM78606",
+     "how_read": "search snippet"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Wakefit Dual Comfort Hard & Soft Foam Mattress | 7 Years Warranty | Queen 78x60x6 in",
+     "brand": "Wakefit",
+     "price_inr": 10938,
+     "listed_price": "Rs 10,938 (no MRP shown)",
+     "rating": 4.4,
+     "ratings_count": 43699,
+     "quality_marks": "7-year warranty (per title); 6 in foam",
+     "url": "https://www.amazon.in/dp/B00RACAUJM",
+     "how_read": "store page"
+    },
+    {
+     "store": "Urban Ladder",
+     "product": "Orthopedic Memory Foam Mattress (6 Inches, 78 x 60 in)",
+     "brand": "Urban Ladder",
+     "price_inr": 12999,
+     "listed_price": "Deal Price Rs 12,999 (MRP Rs 26,799)",
+     "quality_marks": "6 in memory foam",
+     "url": "https://www.urbanladder.com/product/essential-memory-foam-queen-size-mattress-7554598",
+     "how_read": "store page"
+    },
+    {
+     "store": "IKEA India",
+     "product": "ÅBYGDA Foam mattress, firm/white, 160x200 cm",
+     "brand": "IKEA",
+     "price_inr": 14990,
+     "listed_price": "Price Rs. 14990",
+     "rating": 4.1,
+     "ratings_count": 1078,
+     "url": "https://www.ikea.com/in/en/p/abygda-foam-mattress-firm-white-30481470/",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "dining_table_4_seater_set",
+   "one": "dining set",
+   "many": "dining sets",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Callas 4 Seater Dining Table Set for Home | Compact Modern Dining Table with 4 Chairs | Walnut Finish",
+     "brand": "Callas",
+     "price_inr": 7999,
+     "listed_price": "Rs 7,999 (M.R.P. Rs 12,999)",
+     "rating": 3.9,
+     "ratings_count": 85,
+     "url": "https://www.amazon.in/dp/B0FJRX78KB",
+     "how_read": "store page"
+    },
+    {
+     "store": "IKEA India",
+     "product": "SANDSBERG Table and 4 chairs, black black/black, 110x67 cm",
+     "brand": "IKEA",
+     "price_inr": 8390,
+     "listed_price": "Rs. 8,390, price incl. of all taxes",
+     "rating": 4.3,
+     "ratings_count": 29,
+     "url": "https://www.ikea.com/in/en/p/sandsberg-table-and-4-chairs-black-black-black-s49608799/",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Deuba Sheesham Solid Wood 4 Seater Dining Set",
+     "brand": "Deuba",
+     "price_inr": 14997,
+     "listed_price": "Rs 14,997 (MRP Rs 27,999)",
+     "rating": 4.4,
+     "ratings_count": 1152,
+     "quality_marks": "solid sheesham",
+     "url": "https://www.flipkart.com/deuba-sheesham-solid-wood-4-seater-dining-set/p/itm346a893cd5c33",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "SONA ART & CRAFTS Luxe Solid Sheesham Wood Dining Table Set of 4 Seater with 4 Chair",
+     "brand": "Sona Art & Crafts",
+     "price_inr": 15648,
+     "listed_price": "Rs 15,648 (M.R.P. Rs 45,000)",
+     "rating": 4.2,
+     "ratings_count": 375,
+     "quality_marks": "solid sheesham",
+     "url": "https://www.amazon.in/dp/B0C1TGPL9M",
+     "how_read": "store page"
+    },
+    {
+     "store": "Urban Ladder",
+     "product": "Ava 4 Seater Dining Table With 4 Chairs (Finish : Umber Walnut)",
+     "brand": "Urban Ladder",
+     "price_inr": 16997,
+     "listed_price": "Deal Price Rs 16,997 (MRP Rs 30,597)",
+     "url": "https://www.urbanladder.com/product/ava-4-seater-dining-table-set-in-umber-walnut-finish-9278471",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Nilkamal Sutlej Solid Wood 4 Seater Dining Set (Brown)",
+     "brand": "Nilkamal",
+     "price_inr": 17690,
+     "listed_price": "Rs 17,690 (MRP Rs 32,200)",
+     "rating": 3.8,
+     "ratings_count": 532,
+     "quality_marks": "solid wood",
+     "url": "https://www.flipkart.com/nilkamal-sutlej-solid-wood-4-seater-dining-set/p/itm8e526466df4e7",
+     "how_read": "store page"
+    },
+    {
+     "store": "IKEA India",
+     "product": "HÄGERNÄS Table and 4 chairs, black stained pine",
+     "brand": "IKEA",
+     "price_inr": 19990,
+     "listed_price": "Rs 19,990 (category page)",
+     "rating": 4.6,
+     "ratings_count": 521,
+     "quality_marks": "solid pine",
+     "url": "https://www.ikea.com/in/en/p/haegernaes-table-and-4-chairs-black-stained-pine-30576034/",
+     "how_read": "store page"
+    },
+    {
+     "store": "Wakefit",
+     "product": "Yacon Solid Wood Rectangle 4 Seater Dining Set",
+     "brand": "Wakefit",
+     "price_inr": 23199,
+     "listed_price": "Rs 23,199 (snippet)",
+     "quality_marks": "solid wood (per title)",
+     "url": "https://www.wakefit.co/dining-furniture/yacon-rectangle-4-seater-dinning-set/WDINEYACNS4COPIWRT",
+     "how_read": "search snippet"
+    }
+   ]
+  },
+  {
+   "id": "ceiling_fan_1200mm",
+   "one": "ceiling fan",
+   "many": "ceiling fans",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Moglix",
+     "product": "Longway Wave 50W Blue & Silver Ultra High Speed 3 Blade Ceiling Fan, Sweep: 1200 mm",
+     "brand": "Longway",
+     "price_inr": 1369,
+     "listed_price": "Rs 1,369 (MRP Rs 3,281)",
+     "url": "https://www.moglix.com/longway-wave-50w-blue-silver-ultra-high-speed-3-blade-ceiling-fan-sweep-1200-mm/mp/msn75dq4oerv92",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Crompton Surebreeze Sea Sapphira | BEE Energy Rated with 2 Year Warranty, 1200 mm Ceiling Fan",
+     "brand": "Crompton",
+     "price_inr": 1425,
+     "listed_price": "Rs 1,425",
+     "rating": 4.2,
+     "ratings_count": 51231,
+     "quality_marks": "BEE rated; 2-year warranty",
+     "url": "https://www.flipkart.com/crompton-surebreeze-sea-sapphira-superior-air-delivery-bee-energy-rated-2-year-warranty-ultra-high-speed-1200-mm-ceiling-fan/p/itm5e9c20b00d6db",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "BAJAJ Crest Turbo 1200mm Brown CF with 1 Year Warranty, 1200 mm Ceiling Fan",
+     "brand": "Bajaj",
+     "price_inr": 1425,
+     "listed_price": "Rs 1,425",
+     "rating": 4.1,
+     "ratings_count": 201939,
+     "quality_marks": "1-year warranty",
+     "url": "https://www.flipkart.com/bajaj-crest-turbo-1200mm-brown-cf-1-year-warranty-ultra-high-speed-1200-mm-ceiling-fan/p/itmefde47ca0c69e",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Orient Electric Apex-FX 1200mm Ceiling Fan | BEE 1 Star Rated | 2 Years Warranty",
+     "brand": "Orient Electric",
+     "price_inr": 1449,
+     "listed_price": "Rs 1,449 (M.R.P. Rs 2,800)",
+     "rating": 3.9,
+     "ratings_count": 10450,
+     "quality_marks": "BEE 1 star; 2-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0BMVLP6B1",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Crompton Surebreeze Sea Sapphira 1200 mm Ceiling Fan | BEE Star Rated",
+     "brand": "Crompton",
+     "price_inr": 1539,
+     "listed_price": "Rs 1,539 (M.R.P. Rs 2,599)",
+     "rating": 4.0,
+     "ratings_count": 9045,
+     "quality_marks": "BEE star rated (per title)",
+     "url": "https://www.amazon.in/dp/B0GC54GBWJ",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Bajaj Frore 1200 MM (48\") Ceiling Fan | BEE 1 star Rated",
+     "brand": "Bajaj",
+     "price_inr": 1549,
+     "listed_price": "Rs 1,549 (M.R.P. Rs 3,005)",
+     "rating": 3.9,
+     "ratings_count": 9131,
+     "quality_marks": "BEE 1 star (per title)",
+     "url": "https://www.amazon.in/dp/B0BW4HWBHY",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Havells Reo Tejas Ivory Ceiling Fan, FRCTJSTBNC48, Sweep: 1200 mm",
+     "brand": "Havells",
+     "price_inr": 2149,
+     "listed_price": "Rs 2,149 (MRP Rs 3,270)",
+     "url": "https://www.moglix.com/havells-reo-tejas-1200mm-ivoryceiling-fan-frctjstbnc48-sweep-1200-mm/mp/msnr50nqd2d451",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "atomberg Renesa Enzel 1200mm BLDC Ceiling Fan with Remote | 5 star",
+     "brand": "atomberg",
+     "price_inr": 3749,
+     "listed_price": "Rs 3,749 (M.R.P. Rs 5,110)",
+     "rating": 4.1,
+     "ratings_count": 49824,
+     "quality_marks": "BLDC, BEE 5 star (per title)",
+     "url": "https://www.amazon.in/dp/B0CHJNJJDP",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "led_bulb_9w",
+   "one": "LED bulb",
+   "many": "LED bulbs",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Panasonic Dura Saver 9W Bulb, B22, 1 Year Warranty, 6500K (Pack of 4)",
+     "brand": "Panasonic",
+     "price_inr": 40.5,
+     "listed_price": "Rs 162 per pack of 4 (M.R.P. Rs 680)",
+     "rating": 4.1,
+     "ratings_count": 10529,
+     "quality_marks": "1-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0CCL77Y1M",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Syska 9 W Basic Standard B22 LED Bulb (White, Pack of 6)",
+     "brand": "Syska",
+     "price_inr": 42.33,
+     "listed_price": "Rs 254 per pack of 6 (MRP Rs 1,899)",
+     "rating": 4.2,
+     "ratings_count": 175845,
+     "url": "https://www.flipkart.com/syska-9-w-basic-standard-b22-led-bulb/p/itme6465044bdf19",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Crompton Dyna Ray 9 Watt LED Bulb Cool Day Light, Pack of 1, B22",
+     "brand": "Crompton",
+     "price_inr": 43,
+     "listed_price": "Rs 43 per bulb (M.R.P. Rs 150)",
+     "rating": 4.0,
+     "ratings_count": 5569,
+     "url": "https://www.amazon.in/dp/B0B6FJNH97",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Orient Electric 9 W Basic Round B22 LED Bulb (White, Pack of 4)",
+     "brand": "Orient Electric",
+     "price_inr": 51.5,
+     "listed_price": "Rs 206 per pack of 4 (MRP Rs 720)",
+     "rating": 4.2,
+     "ratings_count": 31211,
+     "url": "https://www.flipkart.com/orient-electric-9-w-basic-round-b22-led-bulb/p/itm2dc5ca8293355",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Crompton 9 W Basic Standard B22 LED Bulb (White, Pack of 6)",
+     "brand": "Crompton",
+     "price_inr": 55.83,
+     "listed_price": "Rs 335 per pack of 6 (MRP Rs 878)",
+     "rating": 4.2,
+     "ratings_count": 27610,
+     "url": "https://www.flipkart.com/crompton-9-w-basic-standard-b22-led-bulb/p/itm8bd9f1be10713",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "PHILIPS 9-Watts B22 LED Cool Day White LED Bulb, Pack of 10 (Ace Saver)",
+     "brand": "Philips",
+     "price_inr": 61,
+     "listed_price": "Rs 610 per pack of 10 (M.R.P. Rs 1,550)",
+     "rating": 4.1,
+     "ratings_count": 32973,
+     "url": "https://www.amazon.in/dp/B01F0WCN20",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Orient 9W B-22 LED Bulbs (Pack of 4)",
+     "brand": "Orient",
+     "price_inr": 122.25,
+     "listed_price": "Rs 489 per pack of 4 (MRP Rs 720)",
+     "url": "https://www.moglix.com/orient-9w-b-22-led-bulbs-pack-of-4/mp/msn2vhnt4cqv5v",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "RSCT 9W B22 Standard White LED Bulb",
+     "brand": "RSCT",
+     "price_inr": 147,
+     "listed_price": "Rs 147 per bulb (MRP Rs 229)",
+     "url": "https://www.moglix.com/rsct-9w-b22-standard-white-led-bulb/mp/msng9vnzdpxdkp",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "modular_switch_6a",
+   "one": "switch",
+   "many": "switches",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Flipkart",
+     "product": "Sauran Pack of 6 Pieces 6amp ISI Marked Modular Switch White (ESP13.3) 6 A One Way",
+     "brand": "Sauran",
+     "price_inr": 32.0,
+     "listed_price": "Rs 192 per pack of 6 (MRP Rs 649)",
+     "quality_marks": "ISI marked (per title)",
+     "url": "https://www.flipkart.com/sauran-pack-6-pieces-6amp-isi-marked-modular-switch-white-esp13-3-one-way-electrical/p/itm5c04876ddfa75",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic Roma Classic 10AX 1 Way Switch for Electric Board (White, 21011-20)",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 41.75,
+     "listed_price": "Rs 835 per pack of 20 (M.R.P. Rs 1,200)",
+     "rating": 4.2,
+     "ratings_count": 426,
+     "quality_marks": "10AX",
+     "url": "https://www.amazon.in/dp/B0DZ6T92TR",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic 6 A Polycarbonate Roma One Way Switch (White, Pack of 20)",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 47.45,
+     "listed_price": "Rs 949 per pack of 20 (M.R.P. Rs 1,460)",
+     "rating": 4.0,
+     "ratings_count": 17,
+     "url": "https://www.amazon.in/dp/B09FJR4NG6",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic Roma Classic 10AX One Way Switch, 1 Module, 10 Years on Site Warranty (21011)",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 64,
+     "listed_price": "Rs 64 per piece (M.R.P. Rs 73)",
+     "rating": 4.5,
+     "ratings_count": 127,
+     "quality_marks": "10-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0FBMHTBS7",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Schneider Electric Livia 10A White 1 Way Switch, P1001_N (Pack of 20)",
+     "brand": "Schneider Electric",
+     "price_inr": 69.45,
+     "listed_price": "Rs 1,389 per pack of 20 (MRP Rs 2,900)",
+     "url": "https://www.moglix.com/schneider-electric-livia-10a-white-1-way-switch-p1001-n-pack-of-20/mp/msn4k6zq3pm8kq",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Anchor Roma Classic 10AX 1 Module 1 Way Black Switch, 21011MB",
+     "brand": "Anchor",
+     "price_inr": 78,
+     "listed_price": "Rs 78 per piece (MRP Rs 94)",
+     "quality_marks": "10AX",
+     "url": "https://www.moglix.com/anchor-roma-classic-10ax-1-way-black-switch-21011mb/mp/msno5wnlx27l51",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Schneider Electric Unica Pure 6A 1 Module 1 Way Volcanic Grey Switch, UNS61SW1M_GY",
+     "brand": "Schneider Electric",
+     "price_inr": 183,
+     "listed_price": "Rs 183 per piece (MRP Rs 273)",
+     "quality_marks": "6A",
+     "url": "https://www.moglix.com/schneider-electric-unica-pure-6a-1-module-1-way-volcanic-grey-switch-uns61sw1m-gy/mp/msnz5262pnzm9x",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "modular_socket_6_16a",
+   "one": "socket",
+   "many": "sockets",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Flipkart",
+     "product": "Sauran Pack of 2 16amp Modular 6 Pin Multi Socket White ESP64",
+     "brand": "Sauran",
+     "price_inr": 110.0,
+     "listed_price": "Rs 220 per pack of 2 (MRP Rs 520)",
+     "rating": 2.8,
+     "ratings_count": 9,
+     "url": "https://www.flipkart.com/sauran-pack-2-16amp-modular-6-pin-multi-socket-white-esp64-16-six/p/itme13f3f769a284",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic 65205 Penta Modular 2M 6/16 A Polycarbonate Twin Socket (White)",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 131,
+     "listed_price": "Rs 131 per piece (M.R.P. Rs 192)",
+     "rating": 4.3,
+     "ratings_count": 107,
+     "url": "https://www.amazon.in/dp/B07HJ21PSP",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Sauran Pack of 2 6 & 16A Multi Socket With Safety Shutter (EAP68.1)",
+     "brand": "Sauran",
+     "price_inr": 175.5,
+     "listed_price": "Rs 351 per pack of 2 (MRP Rs 780)",
+     "quality_marks": "shutter",
+     "url": "https://www.flipkart.com/sauran-pack-2-6-16a-multi-socket-safety-shutter-eap68-1-16-three-pin/p/itmde843fe484351",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic Roma Classic 6A/16A Twin Socket, White, 30828",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 198,
+     "listed_price": "Rs 198 per piece (M.R.P. Rs 319)",
+     "rating": 4.3,
+     "ratings_count": 489,
+     "url": "https://www.amazon.in/dp/B00V4VIIP8",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ANCHOR by Panasonic Roma Classic 6A/16A Twin Socket, ISI Marked Heavy Duty Socket (White, 30828)",
+     "brand": "Anchor by Panasonic",
+     "price_inr": 256,
+     "listed_price": "Rs 256 per piece (M.R.P. Rs 319)",
+     "rating": 4.1,
+     "ratings_count": 15,
+     "quality_marks": "ISI marked (per title)",
+     "url": "https://www.amazon.in/dp/B0FBMGVMX8",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Schneider Electric Opale 6/16A 2 Module White Socket with Shutter, X2106WH (Pack of 10)",
+     "brand": "Schneider Electric",
+     "price_inr": 272.9,
+     "listed_price": "Rs 2,729 per pack of 10 (MRP Rs 6,900)",
+     "quality_marks": "shutter",
+     "url": "https://www.moglix.com/schneider-opale-6-16a-2-module-white-socket-with-shutter-x2106wh-pack-of-10/mp/msn19z23236853",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Schneider Electric Opale 6/16A 2 Module White Socket with Shutter, X2106WH",
+     "brand": "Schneider Electric",
+     "price_inr": 295,
+     "listed_price": "Rs 295 per piece (MRP Rs 690)",
+     "quality_marks": "shutter",
+     "url": "https://www.moglix.com/schneider-electric-opale-6-16a-2-module-white-socket-with-shutter-x2106wh/mp/msne9j8mqzd09d",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Schneider Electric Livia 6-16A 3 Pin 2 Module Painted Grey Socket Outlet with Shutter, P2106_PG",
+     "brand": "Schneider Electric",
+     "price_inr": 319,
+     "listed_price": "Rs 319 per piece (MRP Rs 563)",
+     "quality_marks": "shutter",
+     "url": "https://www.moglix.com/schneider-electric-livia-6-16a-3-pin-2-module-painted-grey-socket-outlet-with-shutter-p2106-pg/mp/msnq946n3xde50",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "kitchen_sink_ss_single_bowl",
+   "one": "kitchen sink",
+   "many": "kitchen sinks",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Moglix",
+     "product": "Prestige Stainless Steel 304 Single Bowl Kitchen Sink 24x18x10 inch Chrome Handmade with Waste Pipe, Waste Coupling & Drain Basket",
+     "brand": "Prestige",
+     "price_inr": 2499,
+     "listed_price": "Rs 2,499 (MRP Rs 9,999)",
+     "quality_marks": "SS 304",
+     "url": "https://www.moglix.com/prestige-24x18x10-inch-stainless-steel-304-chrome-finish-silver-single-bowl-handmade-kitchen-sink/mp/msnrkren3yr39n",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "CROCODILE 304 Grade 24\"x18\" Stainless Steel Handmade Kitchen Sink | Single Bowl",
+     "brand": "Crocodile",
+     "price_inr": 2699,
+     "listed_price": "Rs 2,699 (M.R.P. Rs 8,999)",
+     "rating": 4.1,
+     "ratings_count": 6037,
+     "quality_marks": "SS 304 (per title)",
+     "url": "https://www.amazon.in/dp/B07BPY4LXW",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Franke Kitchen Sink Single Bowl Round | 304 S.S. | 21\" x 18\" x 8\"",
+     "brand": "Franke (as listed)",
+     "price_inr": 3042,
+     "listed_price": "Rs 3,042 (MRP Rs 7,999)",
+     "quality_marks": "SS 304",
+     "url": "https://www.flipkart.com/franke-kitchen-sink-single-bowl-round-304-s-s-rust-stain-resistant-proof-sound-glossy-21-x-18-8-vessel/p/itm16c6610af0c74",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "IEZEE 24x18x10 Kitchen Sink Black, Single Bowl, SS304, 16-Gauge",
+     "brand": "IEZEE",
+     "price_inr": 3262,
+     "listed_price": "Rs 3,262 (MRP Rs 11,500)",
+     "rating": 4.2,
+     "ratings_count": 60,
+     "quality_marks": "SS 304, 16 gauge",
+     "url": "https://www.flipkart.com/iezee-24x18x10-kitchen-sink-black-single-bowl-ss304-16-gauge-stainless-steel-iezb2418hm-premium-material-finish-dent-resistant-black-vessel/p/itm1676e52b107a1",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Zesta Stainless Steel 304 Single Bowl Kitchen Sink 24x18x10 inch Handmade with Waste Pipe & Coupling",
+     "brand": "Zesta",
+     "price_inr": 3287,
+     "listed_price": "Rs 3,287 (MRP Rs 10,000)",
+     "quality_marks": "SS 304",
+     "url": "https://www.moglix.com/zesta-garnet-24x18x10-inch-stainless-steel-304-satin-finish-single-bowl-handmade-kitchen-sink-with-coupling-fruit-basket/mp/msne9j8xplwr9d",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Hindware Kitchen Sink 24\"x20\"x8\" | 304 Grade Stainless Steel | Pressed Single Bowl Sink with Waste Coupling | 25 Yrs Warranty",
+     "brand": "Hindware",
+     "price_inr": 6999,
+     "listed_price": "Rs 6,999 (M.R.P. Rs 9,900)",
+     "rating": 4.1,
+     "ratings_count": 51,
+     "quality_marks": "SS 304; 25-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0CX94QJDN",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "pillar_tap",
+   "one": "tap",
+   "many": "taps",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Moglix",
+     "product": "IRIS Croma Brass Chrome Finish Pillar Cock",
+     "brand": "IRIS",
+     "price_inr": 624,
+     "listed_price": "Rs 624 (MRP Rs 1,300)",
+     "quality_marks": "brass",
+     "url": "https://www.moglix.com/iris-croma-brass-chrome-finish-pillar-cock/mp/msnq94p1yorek0",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Plantex Lab Chrome Pillar Cock for Wash Basin with Teflon Tap, AC05",
+     "brand": "Plantex",
+     "price_inr": 949,
+     "listed_price": "Rs 949 (MRP Rs 2,618)",
+     "url": "https://www.moglix.com/plantex-lab-chrome-pillar-cock-for-bathroom-pillar-cock-for-wash-basin-with-teflon-tap-ac05/mp/msnq946nj4ye50",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Benelave by Hindware Volga Pillar Tap for Bathroom | Cold Only Basin Faucet | Made of Brass",
+     "brand": "Benelave by Hindware",
+     "price_inr": 989,
+     "listed_price": "Rs 989 (M.R.P. Rs 1,799)",
+     "rating": 4.2,
+     "ratings_count": 998,
+     "quality_marks": "brass (per title)",
+     "url": "https://www.amazon.in/dp/B0C6TRK8V9",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Parryware Claret Brass Pillar Tap Cock Cold water Chrome Finish (1507)",
+     "brand": "Parryware",
+     "price_inr": 1400,
+     "listed_price": "Rs 1,400 (MRP Rs 8,000)",
+     "quality_marks": "brass",
+     "url": "https://www.flipkart.com/parryware-claret-brass-pillar-tap-cock-cold-water-chrome-finishset-1-pic-faucet-1507/p/itm3ccdc861c244a",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Prestige (12 inch) Tall Body Brass wash basin Pillar Tap Faucet",
+     "brand": "Prestige",
+     "price_inr": 1461,
+     "listed_price": "Rs 1,461 (MRP Rs 3,899)",
+     "rating": 4.0,
+     "ratings_count": 278,
+     "quality_marks": "brass; 7-year warranty (per listing)",
+     "url": "https://www.flipkart.com/prestige-12-inch-tall-body-brass-wash-basin-pillar-tap-faucet/p/itmdc40475cea14c",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Jaquar OPP-CHR-15001PM Brass Opal Prime | Chrome",
+     "brand": "Jaquar",
+     "price_inr": 2544,
+     "listed_price": "Rs 2,544 (M.R.P. Rs 3,051)",
+     "rating": 3.8,
+     "ratings_count": 59,
+     "quality_marks": "brass",
+     "url": "https://www.amazon.in/dp/B08FBD3VKX",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Jaquar ORP-CHR-10001PM Brass Ornamix Prime Pillar Cock - Chrome",
+     "brand": "Jaquar",
+     "price_inr": 2716,
+     "listed_price": "Rs 2,716 (M.R.P. Rs 2,800)",
+     "rating": 4.3,
+     "ratings_count": 14,
+     "quality_marks": "brass",
+     "url": "https://www.amazon.in/dp/B08FBFDM6G",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Hindware Brass Chrome Finish Element Tall Pillar Cock, F360002CP",
+     "brand": "Hindware",
+     "price_inr": 3497,
+     "listed_price": "Rs 3,497",
+     "quality_marks": "brass",
+     "url": "https://www.moglix.com/hindware-brass-chrome-finish-element-tall-pillar-cock-f360002cp/mp/msn8klp3ednr5v",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "wash_basin_wall_mounted",
+   "one": "wash basin",
+   "many": "wash basins",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Hindware Compact Wall Hung Basin (Starwhite)",
+     "brand": "Hindware",
+     "price_inr": 1600,
+     "listed_price": "Rs 1,600 (M.R.P. Rs 2,500)",
+     "url": "https://www.amazon.in/dp/B00TGZE8NK",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Plantex Ceramic Wall Hung Basin/Washbasin with 10 Years Glaze Warranty, Small Basin (White - 17X9X5 Inch)",
+     "brand": "Plantex",
+     "price_inr": 1649,
+     "listed_price": "Rs 1,649 (M.R.P. Rs 2,450)",
+     "rating": 4.2,
+     "ratings_count": 277,
+     "quality_marks": "10-year glaze warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0GLXWSX7H",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Plantex 17.5x11.5x5 inch Platinum Ceramic White & Cody Wash Basin Wall Mounted with 10 Years Warranty",
+     "brand": "Plantex",
+     "price_inr": 1749,
+     "listed_price": "Rs 1,749 (MRP Rs 2,100)",
+     "quality_marks": "10-year warranty (per title)",
+     "url": "https://www.moglix.com/plantex-175x115x5-inch-platinum-ceramic-white-cody-wash-basin-wall-mounted-wash-basin-for-bathroom-with-10-years-warranty/mp/msno5wlxyzzw91",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Plantex Ceramic Wall Hung Wash Basin with 10 Years Glaze Warranty (Orchid - White)",
+     "brand": "Plantex",
+     "price_inr": 1799,
+     "listed_price": "Rs 1,799 (M.R.P. Rs 1,925)",
+     "rating": 4.0,
+     "ratings_count": 554,
+     "quality_marks": "10-year glaze warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0FLQ8XXF3",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Plantex Ceramic Washbasin for Bathroom/Rectangle Wall Hung Wash Basin",
+     "brand": "Plantex",
+     "price_inr": 1929,
+     "listed_price": "Rs 1,929 (MRP Rs 2,590)",
+     "rating": 4.5,
+     "ratings_count": 93,
+     "url": "https://www.flipkart.com/plantex-ceramic-washbasin-bathroom-rectangle-wall-hung-wash-basin-home/p/itm2d2d876b0f54f",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Syon Premium Ceramic Wash Basin SYON006 Wall Hung Basin (White)",
+     "brand": "Syon",
+     "price_inr": 1987,
+     "listed_price": "Rs 1,987 (MRP Rs 2,600)",
+     "rating": 4.3,
+     "ratings_count": 921,
+     "url": "https://www.flipkart.com/syon-premium-ceramic-wash-basin-elegant-bathroom-sink-durable-easy-clean-syon006-wall-hung/p/itmdf7ca8ebaf2ca",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "western_wc_with_seat",
+   "one": "WC",
+   "many": "WCs",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Johnson Ruby EWC Floor Mounted Western Commode | S Trap Ceramic Toilet | Polypropylene Seat Cover",
+     "brand": "Johnson (H&R Johnson)",
+     "price_inr": 2926,
+     "listed_price": "Rs 2,926 (M.R.P. Rs 3,610)",
+     "rating": 3.0,
+     "ratings_count": 40,
+     "url": "https://www.amazon.in/dp/B0DDCVNBGT",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Flipkart SmartBuy Floor Mounted Western Toilet Commode With Flush Tank, S-Trap",
+     "brand": "Flipkart SmartBuy",
+     "price_inr": 4084,
+     "listed_price": "Rs 4,084 (MRP Rs 17,999)",
+     "rating": 4.3,
+     "ratings_count": 26,
+     "url": "https://www.flipkart.com/flipkart-smartbuy-floor-mounted-western-toilet-commode-flush-tank-ewc-councled-s-trap-councle-set-primiuam/p/itm1e8131696a843",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "CARA MARK S-TRAP One Piece Commode, Floor Mounted Western Toilet with soft close seat cover",
+     "brand": "Cara Mark",
+     "price_inr": 4800,
+     "listed_price": "Rs 4,800 (MRP Rs 38,500)",
+     "rating": 4.3,
+     "ratings_count": 188,
+     "url": "https://www.flipkart.com/cara-mark-s-trap-one-piece-commode-ceramic-toilet-seat-compact-water-closet-premium-grade-floor-mounted-western-soft-close-sheet-cover/p/itm4ddb5289a1c2e",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Hindware Italian Collection Ace for Bathroom S-220 Trap 9263861SW Western Commode",
+     "brand": "Hindware",
+     "price_inr": 6528,
+     "listed_price": "Rs 6,528 (MRP Rs 10,500)",
+     "rating": 4.2,
+     "ratings_count": 71,
+     "url": "https://www.flipkart.com/hindware-italian-collection-ace-bathroom-s-220-trap-9263861sw-western-commode/p/itmb49922e6d0a56",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Plantex Ceramic White Glossy S Trap Commode / Rim Washdown One Piece Western Toilet with Soft Closing Toilet Seat",
+     "brand": "Plantex",
+     "price_inr": 8499,
+     "listed_price": "Rs 8,499 (MRP Rs 21,000)",
+     "url": "https://www.moglix.com/plantex-ceramic-white-glossy-s-trap-commode-for-toilet-rim-washdown-one-piece-western-toilet-with-soft-closing-toilet-seat/mp/msn153nplmej53",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Hindware Italian Collection Fabio Rimless Commode, Soft Close Seat Cover | S-220 Trap | 10-Year Warranty",
+     "brand": "Hindware",
+     "price_inr": 9999,
+     "listed_price": "Rs 9,999 (M.R.P. Rs 16,550)",
+     "rating": 3.6,
+     "ratings_count": 72,
+     "quality_marks": "10-year warranty (per title)",
+     "url": "https://www.amazon.in/dp/B0C6MMTVPQ",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "shower_set_overhead_arm_mixer",
+   "one": "shower set",
+   "many": "shower sets",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Moglix",
+     "product": "ZAP Brezza Brass Wall Mixer with Overhead Shower System Set",
+     "brand": "ZAP",
+     "price_inr": 2739,
+     "listed_price": "Rs 2,739 per set (MRP Rs 5,500)",
+     "quality_marks": "brass",
+     "url": "https://www.moglix.com/zap-brezza-brass-wall-mixer-with-overhead-shower-system-set/mp/msnz526ylzjm9x",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "ZAP Brezza 2-in-1 Wall Mixer Set with Cartridge | 4 Inch ABS Overhead Shower & 9 Inch SS Shower Arm",
+     "brand": "ZAP",
+     "price_inr": 2812,
+     "listed_price": "Rs 2,812 per set (M.R.P. Rs 3,999)",
+     "rating": 3.9,
+     "ratings_count": 16,
+     "url": "https://www.amazon.in/dp/B0B1B1P5JT",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "IRIS GEO3 Brass Wall Mixer with Overhead Shower System Set & 125mm Long Bend Pipe",
+     "brand": "IRIS",
+     "price_inr": 2889,
+     "listed_price": "Rs 2,889 per set (MRP Rs 5,400)",
+     "quality_marks": "brass",
+     "url": "https://www.moglix.com/iris-geo3-brass-wall-mixer-with-overhead-shower-system-set-125mm-long-bend-pipe/mp/msnl5gl31nmpk4",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "wohomart Brass Wall Mixer 6x6 Overhead Shower Chrome Bathroom (Vitara Hector)",
+     "brand": "wohomart",
+     "price_inr": 3598,
+     "listed_price": "Rs 3,598 per set (MRP Rs 11,995)",
+     "quality_marks": "brass",
+     "url": "https://www.flipkart.com/wohomart-brass-wall-mixer-6x6-overhead-shower-chrome-bathroom-vitara-hector-faucet/p/itm8630a7b93d9b5",
+     "how_read": "store page"
+    },
+    {
+     "store": "Amazon.in",
+     "product": "Cube Series, Brass Wall Mixer 3 in 1 with Overhead Shower Set | Hand Shower with 1.5 m pipe",
+     "brand": "Cube Series (as listed)",
+     "price_inr": 3999,
+     "listed_price": "Rs 3,999 per set (M.R.P. Rs 9,199)",
+     "rating": 3.6,
+     "ratings_count": 66,
+     "quality_marks": "brass (per title)",
+     "url": "https://www.amazon.in/dp/B0D7MPYZVP",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "AeoFit Oxy (Fusion) 3-in-1 Wall Mixer with Hand Shower Set & Overhead Shower Set",
+     "brand": "AeoFit",
+     "price_inr": 5199,
+     "listed_price": "Rs 5,199 per set (MRP Rs 16,995)",
+     "url": "https://www.flipkart.com/aeofit-oxy-fusion-3-in-1-wall-mixer-hand-shower-set-overhead-faucet/p/itm0c42bcd8c4dab",
+     "how_read": "store page"
+    }
+   ]
+  },
+  {
+   "id": "mcb_distribution_board_8way_with_mcbs",
+   "one": "distribution board with MCBs",
+   "many": "distribution boards with MCBs",
+   "whole": true,
+   "offers": [
+    {
+     "store": "Amazon.in",
+     "product": "Set built from 3 Amazon listings: Sturlite Inspira Double Door 8 Way SPN DB + Havells 40A DP Switch Disconnector (DHMGIDPX040) + 7 x Havells 16A SP C-curve MCB (DHMGCSPF016)",
+     "brand": "Sturlite + Havells",
+     "price_inr": 2767,
+     "listed_price": "DB Rs 923 (B0F9YMC38N, MRP 2,120; 4.4/128) + isolator Rs 458 (B07BH468SW; 4.1/523) + 7 x MCB Rs 198 (B07BH3RKL4; 4.1/109) = Rs 2,767",
+     "rating": 4.4,
+     "ratings_count": 128,
+     "quality_marks": "Havells MCBs; DB with cable kit",
+     "url": "https://www.amazon.in/dp/B0F9YMC38N",
+     "how_read": "store page"
+    },
+    {
+     "store": "Flipkart",
+     "product": "Set built from 3 Flipkart listings: MME 8way double door MCB box + Selvo 40A DP isolator + 7 x HAVELLS DHMGCSPF040 40A SP C MCB",
+     "brand": "MME + Selvo + Havells",
+     "price_inr": 4391,
+     "listed_price": "DB Rs 740 (MRP 1,099; 4.3/157) + isolator Rs 403 (4.2/27) + 7 x MCB Rs 464 (3.3/4) = Rs 4,391",
+     "rating": 4.3,
+     "ratings_count": 157,
+     "url": "https://www.flipkart.com/mme-8way-double-door-mcb-box-mcb-distribution-box-board/p/itmb870b987a174a",
+     "how_read": "store page"
+    },
+    {
+     "store": "Moglix",
+     "product": "Set built from 3 Moglix listings: Havells QVE Series 8 Way SP&N Double Door DB (DHDPSHODRW08) + Havells X7 63A DP C MCB (DHMYCDPM063) + 7 x Havells Euro-II 32A SP C MCB (DHMGCSPF032)",
+     "brand": "Havells",
+     "price_inr": 5054,
+     "listed_price": "DB Rs 1,513 (MRP 2,777) + DP MCB Rs 1,224 + 7 x SP MCB Rs 331 = Rs 5,054",
+     "quality_marks": "all Havells",
+     "url": "https://www.moglix.com/havells-qve-series-8-way-grey-metal-sp-n-double-door-distribution-board-dhdpshodrw08/mp/msno5wnm6egw51",
+     "how_read": "store page"
+    }
+   ]
+  }
+ ],
+ "wages": [
+  {
+   "trade": "mason",
+   "name": "mason",
+   "inr_per_day": 578,
+   "skill": "skilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  },
+  {
+   "trade": "painter",
+   "name": "painter",
+   "inr_per_day": 578,
+   "skill": "skilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  },
+  {
+   "trade": "helper",
+   "name": "helper",
+   "inr_per_day": 478,
+   "skill": "unskilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  },
+  {
+   "trade": "water carrier",
+   "name": "water carrier",
+   "inr_per_day": 528,
+   "skill": "semi-skilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  },
+  {
+   "trade": "floor polisher",
+   "name": "floor polisher",
+   "inr_per_day": 528,
+   "skill": "semi-skilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  },
+  {
+   "trade": "mate",
+   "name": "mate",
+   "inr_per_day": 528,
+   "skill": "semi-skilled",
+   "source": "Office of the Labour Commissioner, Odisha, Bhubaneswar (under L&ESI Dept Notification No. 5308 dt 18.07.2024, Odisha Gazette No. 1367 dt 18.07.2024), Notification No. 8393/LC: Variable Dearness Allowance increased by Rs 6/day; minimum rate of wages with VDA from 01.10.2026, effective 2026-10-01 (Odisha (whole state, incl. 'Construction or maintenance of r)"
+  }
+ ],
+ "left_out": [
+  "exterior_wpc_cladding_louvers: Amazon.in DROVEN WPC Louvers Wall Panels Grey 9.5 ft x 6.5 i - an indoor product, for comparison only",
+  "pvc_conduit_pipe_20_25mm: Flipkart astral 20MM Astral Flexible Electrical Conduit Pip - flexible conduit, not the rigid conduit wiring is laid in",
+  "pvc_conduit_pipe_20_25mm: Amazon.in Sylix 25mm Flexible PVC Corrugated Conduit Pipe -  - flexible conduit, not the rigid conduit wiring is laid in",
+  "cpvc_pipe_3_4_inch: Amazon.in Birlanu CPVC Pipe 3/4 Inch (20mm) SDR 11, Hot & Co - not on sale",
+  "overhead_water_tank_1000l: Moglix Sintex Titus 1000 Litre White Triple Layer Water S - not on sale",
+  "overhead_water_tank_1000l: Moglix Sintex 1000 Litre White Virgin Plastic Triple Laye - not on sale"
+ ]
+}

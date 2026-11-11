@@ -40,6 +40,7 @@
 #include "nexa/knowledge/relations.hpp"
 #include "nexa/planning/plan.hpp"
 #include "nexa/planning/opening_copies.hpp"
+#include "nexa/planning/styles.hpp"
 #include "nexa/planning/vocabulary.hpp"
 
 namespace nexa::application {
@@ -581,12 +582,24 @@ inline std::string ordinalDigits(int n) { const int r = n % 100; return std::to_
  *  "top floor": that floor's id. A floor whose name carries the order said wins; else the storey counted from the
  *  ground, and `note` says so in plain words ("the 2nd floor counted from the ground is the First Floor"). Empty when
  *  the phrase names no floor, or "upstairs" with more than two floors (that is asked). */
+/** The word for a floor, or a slip of one letter in it ("fllor", "flor", "floot" for "floor"; the owner's run of 2026-11-07
+ *  17:47 typed "remove 1st fllor" and was told there was no such part). A slip is of a word of four letters or more. */
+inline bool isLevelWordOrSlip(const std::string& x) {
+  if (oneOf(x, {"level", "levels", "upstairs", "downstairs"}) || x == levelWord(false) || x == levelWord(true) || nexa::planning::vocabulary::meansTheLevels(x)) return true;
+  for (const std::string& lw : {levelWord(false), levelWord(true)}) if (x.size() >= 4 && lw.size() >= 4 && editDistance(x, lw) == 1) return true;
+  return false;
+}
+/** A word that can stand in a phrase naming a floor alone: its order ("1st", "first", "ground", "top"), the word for a floor
+ *  (or a slip of it), or "the". */
+inline bool floorPhraseWord(const std::string& x) {
+  return x == "the" || isLevelWordOrSlip(x) || nexa::planning::vocabulary::storeyOrdinal(x).has_value();
+}
 inline std::string levelForPhrase(const nexa::knowledge::PhysicalGraph& g, const std::string& phrase, std::string& note) {
   namespace voc = nexa::planning::vocabulary;
   const auto ordered = levelsFromTheGround(g);
   if (ordered.empty()) return {};
   const auto words = wordsIn(fold(phrase));
-  const bool floorWord = std::any_of(words.begin(), words.end(), [](const std::string& x) { return oneOf(x, {"level", "levels", "upstairs", "downstairs"}) || x == levelWord(false) || x == levelWord(true) || nexa::planning::vocabulary::meansTheLevels(x); });
+  const bool floorWord = std::any_of(words.begin(), words.end(), [](const std::string& x) { return isLevelWordOrSlip(x); });
   if (!floorWord) return {};
   const std::string said = fold(phrase);
   for (const auto& id : ordered) { const std::string nm = fold(g.part(id)->name); if (nm == said || nm + "s" == said || plural(nm) == said) return id; }
@@ -1143,7 +1156,18 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
       // front, and before that the question was asked first.
       const auto ordered = levelsFromTheGround(g);
       const std::vector<std::string> floors = !saidLevel.empty() || ordered.empty() ? std::vector<std::string>{saidLevel} : ordered;
-      const std::vector<std::string> sides = !saidSide.empty() ? std::vector<std::string>{saidSide} : std::vector<std::string>{"front", "right", "back", "left"};
+      // the side a style's facade section stands on is the last asked among equals (2026-11-08: in the owner's reference look
+      // the front past the corner section had room for one window, and "add 2 windows" went there and did not fit)
+      std::vector<std::string> sideOrder{"front", "right", "back", "left"};
+      {
+        const std::string styleId = !g.brief.style.empty() && nexa::planning::styleOf(g.brief.style).id == g.brief.style ? g.brief.style : nexa::planning::defaultStyleId();
+        const nexa::planning::Style& facadeStyle = nexa::planning::styleOf(styleId);
+        if (facadeStyle.facade.present) {
+          const auto facadeAt = std::find(sideOrder.begin(), sideOrder.end(), facadeStyle.facade.wall);
+          if (facadeAt != sideOrder.end()) { const std::string facadeSide = *facadeAt; sideOrder.erase(facadeAt); sideOrder.push_back(facadeSide); }
+        }
+      }
+      const std::vector<std::string> sides = !saidSide.empty() ? std::vector<std::string>{saidSide} : sideOrder;
       const std::vector<CopyWhere> standing = ex ? copiesOf(g, ex->id) : std::vector<CopyWhere>{};
       int fewest = -1, most = 0; std::string atFloor, atSide;
       for (const auto& f : floors)
@@ -1158,7 +1182,7 @@ inline Amendment amendAddImpl(nexa::knowledge::PhysicalGraph& g, const std::stri
       if (floorMissing) saidLevel = atFloor;
       if (sideMissing) saidSide = atSide;
       const std::string many = plural(voc::headWord(ex ? ex->name : thing)), them = count > 1 ? "them" : "it";
-      const std::string startedFrom = (floorMissing ? "the lowest " + levelWord(false) : std::string()) + (floorMissing && sideMissing ? " and " : "") + (sideMissing ? "the front" : "");
+      const std::string startedFrom = (floorMissing ? "the lowest " + levelWord(false) : std::string()) + (floorMissing && sideMissing ? " and " : "") + (sideMissing ? "the " + sides.front() : "");
       const std::string why = claimedWhereItStands ? "it stays where NEXA had put it"
                             : most == 0 ? "there are no " + many + " there yet, so NEXA started from " + startedFrom
                             : fewest < most ? "that side has the fewest " + many + " (" + std::to_string(fewest) + ")"
@@ -1614,7 +1638,7 @@ inline std::string partsInWords(const nexa::knowledge::PhysicalGraph& g, const s
  * What was taken is kept (`taken_away`) so the builder's gate counts it as the person's word, not as missing. The
  * sentence is about this thing, so the reply is final; a part that does not exist gets the near miss.
  */
-inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence) {
+inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::string& sentence, const BuiltSizes* built = nullptr) {
   using namespace nexa::knowledge;
   using namespace amendment_detail;
   Amendment a;
@@ -1635,7 +1659,7 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
     // what follows "off"/"out" says where it is taken from; "away" ends the sentence's thing
     std::vector<std::string> rest(w.begin(), w.end());
     if (w[end] == "away") rest.erase(rest.begin() + static_cast<std::ptrdiff_t>(end)); else rest[end] = "from";
-    return amendRemoveImpl(g, "remove " + joinWords(rest, from, rest.size()));
+    return amendRemoveImpl(g, "remove " + joinWords(rest, from, rest.size()), built);
   }
   else return a;
   a.understood = true; a.reply_is_final = true;
@@ -1654,6 +1678,18 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
   std::size_t at = to;
   for (std::size_t k = from + 1; k < to; ++k) if (isPlace(w[k])) { at = k; break; }
   std::vector<PhysicalPart*> hits; std::size_t thingEnd = at;
+  // a floor said alone by its order or its name ("1st floor", "the first floor", "ground floor", "upstairs", a slip such as
+  // "1st fllor") is that floor, never a part that happens to be called "Floor" (the owner's run of 2026-11-07 17:47: "remove
+  // 1st floor" took the model's part "Floor", which held every room, and "remove 1st fllor" was refused as no such part)
+  {
+    bool onlyFloorWords = from < at;
+    for (std::size_t k = from; k < at && onlyFloorWords; ++k) onlyFloorWords = floorPhraseWord(w[k]);
+    if (onlyFloorWords) {
+      std::string orderNote;
+      const std::string levelId = levelForPhrase(g, joinWords(w, from, at), orderNote);
+      for (auto& p : g.parts) if (!levelId.empty() && p.id == levelId) { hits = {&p}; thingEnd = at; }
+    }
+  }
   for (std::size_t end = to; end > from && hits.empty(); --end) { hits = partsCalled(g, phraseOf(joinWords(w, from, end)), false); if (!hits.empty()) thingEnd = end; }
   // "remove ground floor window": a floor named before a part is where that part is, never the thing taken away. The
   // words after the floor's name, up to a place word, name the part (the owner's run of 2026-10-24 17:44 led here: once
@@ -1752,6 +1788,40 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
       }
       if (joins.count(partId) && joins.size() < 3) gone.insert(p.id);
     }
+    // The rooms that stood on it are kept, on the floor beside it, with what is in them (the owner's review of 2026-11-07,
+    // checkpoint 5: "try to preserve required rooms and openings by replanning them on the remaining floors when feasible";
+    // until then they went with the floor): the planner lays them out there, or refuses - and then the refusal offers to take
+    // them away with it (a.suggestion). Words after the floor that ask for what stands on it too ("and everything on it",
+    // "with its rooms") take them, the rooms the planner laid out on it included.
+    std::vector<std::string> keptRooms;
+    {
+      namespace voc = nexa::planning::vocabulary;
+      bool takeWhatStands = false;
+      for (std::size_t k = thingEnd; k < to; ++k)
+        if (w[k] == "everything" || sameWord(w[k], voc::plainRoleNoun("space", true)) || sameWord(w[k], voc::plainRoleNoun("space", false))) takeWhatStands = true;
+      if (!takeWhatStands) {
+        std::set<std::string> keep;
+        for (const auto& p : g.parts) if (p.role == PartRole::Space && gone.count(p.id)) { keep.insert(p.id); keptRooms.push_back(p.id); }
+        for (bool grew = true; grew;) {
+          grew = false;
+          for (const auto& p : g.parts) if (gone.count(p.id) && !keep.count(p.id) && !p.parent.empty() && keep.count(p.parent)) { keep.insert(p.id); grew = true; }
+        }
+        for (const auto& id : keep) gone.erase(id);
+        // a room the planner laid out on it, with no word of the answer tying it there, stays too: it is said with the rest
+        if (built)
+          for (const auto& p : g.parts) {
+            if (p.role != PartRole::Space || keep.count(p.id)) continue;
+            const auto it = built->find(p.id);
+            if (it != built->end() && it->second.storey == partId) keptRooms.push_back(p.id);
+          }
+      } else if (built) {
+        for (const auto& p : g.parts) {
+          if (p.role != PartRole::Space || gone.count(p.id)) continue;
+          const auto it = built->find(p.id);
+          if (it != built->end() && it->second.storey == partId) gone.insert(p.id);
+        }
+      }
+    }
     // the copies on it: the part keeps the rest; a part with none left goes whole
     std::vector<std::string> fewerWords;
     for (const auto& h : copiesHere) {
@@ -1775,6 +1845,14 @@ inline Amendment amendRemoveImpl(nexa::knowledge::PhysicalGraph& g, const std::s
     a.explanation.push_back("Took away the " + floorName + (with.empty() ? std::string() : ", and " + with + " that stood on it") + ". There "
                             + (left == 1 ? "is" : "are") + " now " + std::to_string(left) + " " + levelWord(left != 1) + ": " + namesJoined(g, leftIds, " and ")
                             + ". Say \"take that back\" to have it again.");
+    if (!keptRooms.empty()) {
+      std::string keptWords = partsInWords(g, keptRooms);
+      if (!keptWords.empty()) keptWords[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(keptWords[0])));
+      a.explanation.push_back(keptWords + std::string(keptRooms.size() == 1 ? " that stood on it stays" : " that stood on it stay") + ", laid out again on the "
+                              + nameOf(g, neighbour) + ".");
+      // offered if they do not fit there: the floor taken away with them, said by the person
+      a.suggestion = "remove the " + floorName + " and everything on it";
+    }
     // what goes is kept as the person's word, with its relations; what stays and was part of it moves to the floor beside it
     for (const auto& p : g.parts) if (gone.count(p.id)) {
       TakenAway t; t.part = p; t.source = source;
@@ -2344,7 +2422,7 @@ inline Amendment amendUnderstandingImpl(nexa::knowledge::PhysicalGraph& g, const
       }
       added.intent = nexa::intent::ModificationInterpreter::read(sentence); return added;
     }
-    Amendment removed = amendRemoveImpl(g, sentence);
+    Amendment removed = amendRemoveImpl(g, sentence, built);
     if (removed.understood) { removed.intent = nexa::intent::ModificationInterpreter::read(sentence); return removed; }
   }
   Amendment a;

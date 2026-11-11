@@ -114,12 +114,23 @@ inline std::map<std::string, RunIssues> openingIssues(const ConstructionPlan& cp
     if (op.offset_m < -1e-6 || op.offset_m + op.width_m > len + 1e-6 || op.sill_m < -1e-6 || op.sill_m + op.height_m > it->height_m - 0.05 + 1e-6) out[op.wall_id].outside.push_back(&op);
     perRun[op.wall_id].push_back(&op);
   }
+  // two openings are in each other's way only when they share height as well as length along the run (2026-11-06: a
+  // facade section's small pane stands above its tall panel, one over the other by design); an opening that keeps its
+  // place (placed by the section) is never counted against another
+  auto sharesHeight = [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) {
+    return a->sill_m < b->sill_m + b->height_m - 1e-6 && b->sill_m < a->sill_m + a->height_m - 1e-6;
+  };
   for (auto& [run, list] : perRun) {
     std::sort(list.begin(), list.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->offset_m < b->offset_m; });
     for (std::size_t k = 1; k < list.size(); ++k) {
-      const double gap = list[k]->offset_m - (list[k - 1]->offset_m + list[k - 1]->width_m);
-      if (gap < -1e-6) out[run].overlapping.push_back({list[k - 1], list[k]});
-      else if (gap < o.min_opening_gap_m - 1e-6) out[run].close.push_back({{list[k - 1], list[k]}, gap});
+      if (list[k]->keeps_place) continue;
+      // the nearest earlier opening that shares this one's height decides the gap
+      const nexa::planning::Opening* before = nullptr;
+      for (std::size_t j = 0; j < k; ++j) if (!list[j]->keeps_place && sharesHeight(list[j], list[k]) && (!before || list[j]->offset_m + list[j]->width_m > before->offset_m + before->width_m)) before = list[j];
+      if (!before) continue;
+      const double gap = list[k]->offset_m - (before->offset_m + before->width_m);
+      if (gap < -1e-6) out[run].overlapping.push_back({before, list[k]});
+      else if (gap < o.min_opening_gap_m - 1e-6) out[run].close.push_back({{before, list[k]}, gap});
     }
   }
   return out;
@@ -281,6 +292,9 @@ inline SolveReport solveConstruction(nexa::planning::ConstructionPlan& cp, const
           const auto it = std::find_if(cp.walls.begin(), cp.walls.end(), [&](const nexa::planning::WallRun& w) { return w.id == runId; });
           if (it == cp.walls.end()) continue;
           if (const auto broken = issues.find(runId); broken == issues.end() || !broken->second.broken()) continue;
+          // a run the style's facade section laid out keeps that layout (2026-11-06): its openings stand side by side and one
+          // above another by design, and the others on it were placed beside the section by the same planner
+          if (std::any_of(list.begin(), list.end(), [](const nexa::planning::Opening* op) { return op->keeps_place; })) continue;
           const double len = runLength(*it);
           for (auto* op : list) {
             const double maxH = it->height_m - 0.05 - std::max(0.0, op->sill_m);

@@ -1,0 +1,17 @@
+# Queue 7 (2026-11-05, 17:56): E3 after the catalogue's shaders are compiled and cached. The textured runs of 17:12 to
+# 17:54 all showed the engine's grey grid material (the picture of a material whose shaders are still compiling), and a
+# 150 s run ends before the compile finishes, so nothing reaches the cache. A lighting build of the textured level
+# compiles every material and waits for it (the pilot's first bake compiled the engine's shaders for 27 min); the
+# game runs after it find the shaders in the cache.
+e1-bake.ps1 -Step bake -Base 64 -Quality Medium -Sun evening -LevelName E3_cat -Tag e3-bake-cat
+e1-bake.ps1 -Step shots -Base 64 -Sun evening -LevelName E3_cat -Tag e3-bake-cat
+fv-game-run.ps1 -Level /Game/Maps/E3_cat -Tag e3-fresh-cat-pool1000 -Exec 'r.Streaming.PoolSize 1000' -ShotDelayFrames 900
+fv-game-run.ps1 -Level /Game/Maps/E3_cat -Tag e3-fresh-cat-pool200 -Exec 'r.Streaming.PoolSize 200' -ShotDelayFrames 900
+fv-game-run.ps1 -Level /Game/Maps/E3_flat -Tag e3-fresh-flat -ShotDelayFrames 900
+fv-game-run.ps1 -Level /Game/Maps/E3_colours -Tag e3-fresh-colours -ShotDelayFrames 900
+fv-game-run.ps1 -Level /Game/Maps/TexProbe -Tag e3-probe-run -Seconds 150 -ShotDelayFrames 900
+# E4 again on a baked level (18:10: on the unbaked E4 levels the SSAO intensity changed nothing, 0.00 of 255, because
+# SSAO darkens only ambient and indirect light and those levels had none); the same arrangement as E7.1 with the
+# exposure volume's intensity at 0.5 and 1.0, compared with E7.1's pictures (intensity 0)
+e1-bake.ps1 -Step all -Base 64 -Quality Medium -Sun evening -BakeSunHidden -MovableSun evening -Ao 0.5 -Tag e4-baked-ao05
+e1-bake.ps1 -Step all -Base 64 -Quality Medium -Sun evening -BakeSunHidden -MovableSun evening -Ao 1.0 -Tag e4-baked-ao10

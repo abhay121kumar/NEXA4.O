@@ -42,18 +42,15 @@ FVector ANexaCameraPawn::EyeFor(const FQuat& R, const FVector& T, float Dist, fl
 
 void ANexaCameraPawn::UpdatePose()
 {
-	FVector Eye = EyeFor(Rot, Target, DistanceCm, InsetLeft, InsetRight);
-	// outdoors, never under the ground a building stands on (SetGround)
-	if (bHasGround && Eye.Z < GroundZCm + GroundMarginCm) Eye.Z = GroundZCm + GroundMarginCm;
+	// where the person turned it, over the top or underneath (the ground is for NEXA's own framing only: SetGround, FitTo)
+	const FVector Eye = EyeFor(Rot, Target, DistanceCm, InsetLeft, InsetRight);
 	SetActorLocation(Eye);
 	SetActorRotation(Rot);
 }
 
 void ANexaCameraPawn::SetGround(bool bHas, float InGroundZCm)
 {
-	if (bHasGround == bHas && FMath::IsNearlyEqual(GroundZCm, InGroundZCm, 0.5f)) return;
-	bHasGround = bHas; GroundZCm = InGroundZCm;
-	UpdatePose();
+	bHasGround = bHas; GroundZCm = InGroundZCm;   // read by FitTo only: the person's view is not moved by it
 }
 
 float ANexaCameraPawn::HorizontalHalfFov() const
@@ -135,15 +132,8 @@ void ANexaCameraPawn::Orbit(float DeltaYawDeg, float DeltaPitchDeg)
 	// Tilting: about the camera's own right axis, so up and down follow where the camera is now looking. Taken from
 	// the wanted orientation rather than the eased one, or a fast drag would fight the ease and curve.
 	const FVector RightAxis = WantedRot.GetRightVector();
-	FQuat Tilt(RightAxis, FMath::DegreesToRadians(-DeltaPitchDeg));
-	// outdoors (SetGround): a tilt that would carry the eye lower, below the ground's margin, is not taken; the turn is
-	if (bHasGround)
-	{
-		const float Floor = GroundZCm + GroundMarginCm;
-		const float Before = static_cast<float>(EyeFor(WantedRot, WantedTarget, WantedDistanceCm, WantedInsetLeft, WantedInsetRight).Z);
-		const float After = static_cast<float>(EyeFor((Turn * Tilt * WantedRot).GetNormalized(), WantedTarget, WantedDistanceCm, WantedInsetLeft, WantedInsetRight).Z);
-		if (After < Floor && After < Before - 0.01f) { Tilt = FQuat::Identity; DeltaPitchDeg = 0.f; }
-	}
+	const FQuat Tilt(RightAxis, FMath::DegreesToRadians(-DeltaPitchDeg));
+	// every turn and tilt the person drags is taken, under the ground too (the owner, 2026-11-07; mistake 195)
 	TotalYawDeg += DeltaYawDeg;
 	TotalPitchDeg += DeltaPitchDeg;
 
@@ -205,6 +195,10 @@ void ANexaCameraPawn::FitTo(const FBox& BoundsCm)
 	FitDistanceCm = FitDistanceFor(FitRadiusCm);
 	WantedDistanceCm = FittedDistance();
 	bFollowsFit = true;
+	// NEXA chooses this view: never its underside (the owner's review of 2026-11-05, item G: "Avoid showing the underside of
+	// the building as the default view") - from an angle that would put the eye under the ground, the home angle
+	if (bHasGround && EyeFor(WantedRot, WantedTarget, WantedDistanceCm, WantedInsetLeft, WantedInsetRight).Z < GroundZCm + GroundMarginCm)
+		WantedRot = FRotator(-25.f, 45.f, 0.f).Quaternion();
 	if (!bSmooth) SnapToWanted();
 }
 

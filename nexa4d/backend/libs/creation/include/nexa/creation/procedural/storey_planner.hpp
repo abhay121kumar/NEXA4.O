@@ -36,6 +36,7 @@
 #include "nexa/planning/opening_copies.hpp"
 #include "nexa/planning/construction_plan.hpp"
 #include "nexa/planning/physical_system_plan.hpp"
+#include "nexa/planning/styles.hpp"
 #include "nexa/planning/vocabulary.hpp"
 
 namespace nexa::creation::procedural {
@@ -113,6 +114,22 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   ConstructionPlan cp;
   cp.subject = g.subject;
   cp.subject_type = g.subject_type.empty() ? "understood." + voc::slugify(cp.subject.empty() ? "thing" : cp.subject) : g.subject_type;
+  // the architectural language the brief named (2026-11-05): a style id of the catalogue; "usual" when none, and when
+  // the word names a style the catalogue does not hold, which is said
+  // a brief that names no style, or one the catalogue does not hold, is built in the catalogue's default (2026-11-08, the
+  // owner: "the old ui don't make" - the house as the owner's reference, never the old one); "usual" only when the
+  // catalogue names no default
+  const std::string defaultStyle = nexa::planning::defaultStyleId();
+  const bool defaultHeld = defaultStyle != "usual" && nexa::planning::styleOf(defaultStyle).id == defaultStyle;
+  if (!g.request.style.empty() && nexa::planning::styleOf(g.request.style).id == g.request.style) { cp.style_id = g.request.style; cp.style_why = "the brief says " + g.request.style; }
+  else {
+    if (!g.request.style.empty())
+      cp.limitations.push_back("the brief names the style '" + g.request.style + "', which NEXA's style catalogue does not hold; built " + (defaultHeld ? "in NEXA's default look" : "as usual"));
+    if (defaultHeld) {
+      cp.style_id = defaultStyle;
+      cp.style_why = nexa::planning::defaultStyleWhy().empty() ? "NEXA builds the " + defaultStyle + " style when the brief names none" : nexa::planning::defaultStyleWhy();
+    }
+  }
   for (const auto& p : g.parts) {
     cp.names[p.id] = p.name; if (!p.material.empty()) cp.materials[p.id] = p.material; cp.provenance[p.id] = p.provenance; if (!p.claim_id.empty()) cp.claim_ids[p.id] = p.claim_id;
     if (p.count > 1) cp.counts[p.id] = p.count;
@@ -244,9 +261,25 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   else if (roof.empty()) cp.limitations.push_back("the understanding names no roof; the envelope is given an assumed one");
   else {
     nexa::planning::Roof R; R.part_id = roof;
-    // a roof whose shape is a plate is flat (a person saying "make the roof flat" states exactly that); any other
-    // shape, or none, keeps the pitched default - a default the assumptions already name
-    if (const auto* rp = g.part(roof); rp && rp->shape == "plate") { R.kind = "flat"; cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is built flat: its shape is a plate"); }
+    // a roof whose shape is a plate is flat (a person saying "make the roof flat" states exactly that); else the style the
+    // brief names decides (2026-11-05: "modern" builds a flat roof); any other shape, or none, keeps the pitched default -
+    // a default the assumptions already name
+    const nexa::planning::Style& style = nexa::planning::styleOf(cp.style_id);
+    if (const auto* rp = g.part(roof); rp && rp->shape == "plate") {
+      R.kind = "flat"; cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is built flat: its shape is a plate");
+      // in a flat-roofed style, the person's flat roof is the style's own (2026-11-08: "make roof flat" on a house in the
+      // reference look built a different flat roof and said it was "now flat")
+      if (!style.usual() && style.roof_kind == "flat") { R.pitch_deg = 0.0; R.overhang_m = style.roof_overhang_m; R.thickness_m = style.roof_thickness_m; if (!style.roof_material.empty()) R.material = style.roof_material; }
+    }
+    else if (!style.usual() && style.roof_kind == "flat") {
+      R.kind = "flat"; R.pitch_deg = 0.0; R.overhang_m = style.roof_overhang_m; R.thickness_m = style.roof_thickness_m;
+      if (!style.roof_material.empty()) R.material = style.roof_material;   // a flat deck in concrete, never tiled (2026-11-06)
+      const std::string roofWhy = cp.style_why.empty() ? "the brief says " + style.id : cp.style_why;
+      cp.assumptions.push_back("'" + cp.nameOf(roof) + "' is built flat: the " + style.id + " style (" + roofWhy + ")");
+      cp.assume(roof, "shape", "flat, " + num(R.thickness_m) + " m thick, because " + roofWhy,
+                "nobody said the roof's shape, and the " + style.id + " style builds a flat roof", style.by == "person" ? "owner's reference" : "convention",
+                std::string(), style.source_title);   // no sentence offered: "make the roof pitched" is not read yet (2026-11-08)
+    }
     else cp.assume(roof, "shape", "pitched at " + num(R.pitch_deg) + " degrees, reaching " + num(R.overhang_m) + " m past the walls",
                    "nobody said its shape; NEXA builds a pitched roof when none is said", "convention", "make the " + cp.nameOf(roof) + " flat");
     cp.roof = R;
@@ -382,6 +415,216 @@ inline nexa::planning::ConstructionPlan planConstruction(const nexa::planning::P
   // no opening stands because the person took them away (2026-10-19): the envelope invents none in their place
   if (cp.openings.empty())
     for (const auto& p : g.taken_parts) if (p.role == SemanticRole::Opening) cp.openings_taken_away = true;
+
+  // ---- the facade section the style builds (2026-11-05, the owner's reference 3, the corner inside the red frame): on the
+  //      front wall from its left end, a stacked-stone bay through both storeys with the tall window above and the door
+  //      below, the wood cladding of the upper wall beside it, the dark band between the floors, and the ground-floor glass
+  //      in two rows with dark frames. The openings already on the two front runs are moved to where the section puts them
+  //      (the door into the bay, the windows past it); nothing else of the house moves. Every number is the catalogue's,
+  //      read off the picture, and the assumption says so.
+  {
+    const nexa::planning::Style& style = nexa::planning::styleOf(cp.style_id);
+    const nexa::planning::FacadeSection& fa = style.facade;
+    if (fa.present && cp.levels.size() >= 2) {
+      const std::string frontSide = sideOfWord("front");   // where the door is: the south run
+      nexa::planning::WallRun* ground = nullptr; nexa::planning::WallRun* upper = nullptr;
+      for (auto& w : cp.walls) { if (w.side != frontSide) continue; if (w.level == cp.levels[0].index) ground = &w; else if (w.level == cp.levels[1].index) upper = &w; }
+      // each storey's front run measures from its own end: the two storeys' runs differ when one storey was made bigger
+      // (2026-11-08: "make the ground floor bigger" was refused on every home in the reference look - the upper openings
+      // were placed by the ground run's length and fell outside the shorter upper run)
+      const double lenG = ground ? std::hypot(ground->x1 - ground->x0, ground->y1 - ground->y0) : 0.0;
+      const double lenU = upper ? std::hypot(upper->x1 - upper->x0, upper->y1 - upper->y0) : 0.0;
+      const double bayW = fa.stone_left_m + fa.stone_window_m + fa.stone_pier_m, sectionLen = fa.width_m();
+      // where along the run: distances are measured from the section's outer end inward (the narrow stone strip at 0, then
+      // the tall window, the pier, the clad wall). "left" means the left of the Studio's own picture of the front, which is
+      // the run's END: the Studio's pictures show the plan mirrored (a left-handed engine), so facing the front the plan's
+      // east end, where the run ends, appears on the left (checked on the pictures of 2026-11-06 00:01); "right" is the start
+      const bool mirrored = fa.from != "right";
+      auto runFrom = [mirrored](double runLen, double dist) { return mirrored ? runLen - dist : dist; };
+      auto spanG = [&](double d0, double d1, double& s0, double& s1) { s0 = std::min(runFrom(lenG, d0), runFrom(lenG, d1)); s1 = std::max(runFrom(lenG, d0), runFrom(lenG, d1)); };
+      auto spanU = [&](double d0, double d1, double& s0, double& s1) { s0 = std::min(runFrom(lenU, d0), runFrom(lenU, d1)); s1 = std::max(runFrom(lenU, d0), runFrom(lenU, d1)); };
+      if (!ground || !upper) cp.limitations.push_back("the style's facade section needs a front wall on two storeys; built without it");
+      else if (sectionLen + 0.3 > std::min(lenG, lenU)) cp.limitations.push_back("the style's facade section is " + num(sectionLen) + " m wide and the front wall only " + num(std::min(lenG, lenU)) + " m; built without it");
+      else {
+        // the openings already on the front runs: the door into the bay's slot under the tall window; the ground-floor window
+        // past the section; the upper window at the clad wall's end (the boards leave room for it)
+        double upperWindowFrom = -1.0, upperWindowTo = -1.0;
+        std::vector<nexa::planning::Opening*> groundWindows, upperWindows;
+        for (auto& o : cp.openings) {
+          if (o.wall_id == ground->id) {
+            if (o.kind == "door") {
+              o.width_m = std::min(o.width_m, fa.stone_window_m);
+              const double d0 = fa.stone_left_m + (fa.stone_window_m - o.width_m) / 2.0;
+              double s0, s1; spanG(d0, d0 + o.width_m, s0, s1); o.offset_m = s0; o.frame_material = fa.frame_material; o.keeps_place = true;
+              o.frame_width_m = fa.frame_width_m; o.recess_m = fa.recess_m;
+            } else groundWindows.push_back(&o);
+          } else if (o.wall_id == upper->id) {
+            // past the section, like the ground-floor windows: the reference's clad wall is unbroken (2026-11-06; until then the
+            // window stood at the clad wall's end and the boards stopped at it)
+            o.frame_material = fa.frame_material; upperWindows.push_back(&o);
+          }
+        }
+        // every window of a run past the section, spread evenly along the free stretch in their order (2026-11-08: each was put
+        // at the same one place, so "add 2 windows" stacked two windows on the one already there and nothing showed)
+        auto placePast = [&](std::vector<nexa::planning::Opening*>& pastWindows, double runLen, bool onGround) {
+          double pastWidths = 0.0; for (const auto* pw : pastWindows) pastWidths += pw->width_m;
+          const double pastFrom = sectionLen + 0.3, pastTo = runLen - 0.1;
+          const double pastGap = std::max(0.1, (pastTo - pastFrom - pastWidths) / static_cast<double>(pastWindows.size() + 1));
+          double pastAt = pastFrom + pastGap;
+          for (auto* pw : pastWindows) {
+            double s0, s1;
+            if (onGround) spanG(pastAt, pastAt + pw->width_m, s0, s1); else spanU(pastAt, pastAt + pw->width_m, s0, s1);
+            pw->offset_m = std::clamp(s0, 0.1, std::max(0.1, runLen - pw->width_m - 0.1)); pw->keeps_place = true;
+            pastAt += pw->width_m + pastGap;
+          }
+        };
+        placePast(groundWindows, lenG, true);
+        placePast(upperWindows, lenU, false);
+        // the tall window in the stone bay, on the first floor
+        { nexa::planning::Opening t; t.part_id = upper->id + "/facade tall window"; t.kind = "window"; t.wall_id = upper->id;
+          double s0, s1; spanU(fa.stone_left_m, fa.stone_left_m + fa.tall_window_w_m, s0, s1); t.offset_m = s0;
+          t.width_m = fa.tall_window_w_m; t.sill_m = fa.tall_window_sill_m; t.height_m = std::min(fa.tall_window_h_m, upper->height_m - t.sill_m - 0.1);
+          t.frame_material = fa.frame_material; t.see_through = fa.see_through; t.keeps_place = true;
+          t.frame_width_m = fa.frame_width_m; t.recess_m = fa.recess_m; t.transom_m = fa.tall_window_transom_m; cp.openings.push_back(t); }
+        // the ground-floor glass: a lower row to the floor, a dark rail, a row of small panes above it
+        const int panels = std::max(1, static_cast<int>(std::floor(fa.glazing_length_m / fa.panel_m + 1e-6)));
+        const double panelW = fa.glazing_length_m / panels;
+        const double lowerH = std::min(fa.lower_m, ground->height_m - 0.6), railTop = lowerH + fa.rail_m;
+        const double upperH = std::min(fa.upper_m, ground->height_m - railTop - 0.1);
+        for (int k = 0; k < panels; ++k) {
+          nexa::planning::Opening lo; lo.part_id = ground->id + "/facade glass " + std::to_string(k + 1); lo.kind = "window"; lo.wall_id = ground->id;
+          { double s0, s1; spanG(bayW + k * panelW, bayW + (k + 1) * panelW, s0, s1); lo.offset_m = s0; }
+          lo.width_m = panelW; lo.height_m = lowerH; lo.sill_m = 0.0; lo.frame_material = fa.frame_material; lo.see_through = fa.see_through; lo.keeps_place = true;
+          lo.frame_width_m = fa.frame_width_m; lo.recess_m = fa.recess_m;
+          cp.openings.push_back(lo);
+          if (upperH > 0.2) { nexa::planning::Opening hi = lo; hi.part_id = ground->id + "/facade clerestory " + std::to_string(k + 1); hi.sill_m = railTop; hi.height_m = upperH; cp.openings.push_back(hi); }
+        }
+        // the zones: the stone bay on both storeys, proud of the face; the dark rail between the two rows of glass
+        { double b0, b1, u0, u1, g0, g1; spanG(0.0, bayW, b0, b1); spanU(0.0, bayW, u0, u1); spanG(bayW, bayW + fa.glazing_length_m, g0, g1);
+          cp.facade_zones.push_back({ground->id, fa.stone_material, b0, b1, 0.0, 1e9, fa.stone_proud_m});
+          cp.facade_zones.push_back({upper->id, fa.stone_material, u0, u1, 0.0, 1e9, fa.stone_proud_m});
+          cp.facade_zones.push_back({ground->id, fa.rail_material, g0, g1, lowerH - 0.01, railTop + 0.01, fa.band_proud_m}); }
+        // the pieces of its own, in plan coordinates along the upper storey's front run (each of them stands on or above the
+        // upper storey: the stone bay's top above the roof, the band under the upper floor, the roof's edge, the boards)
+        const double dx = (upper->x1 - upper->x0) / lenU, dy = (upper->y1 - upper->y0) / lenU, nx = dy, ny = -dx;   // along the run; outward
+        const double yawDeg = std::atan2(dy, dx) * 180.0 / 3.14159265358979323846;
+        const nexa::planning::Level& L1 = cp.levels[1];
+        double topZ = 0.0; for (const auto& L : cp.levels) topZ = std::max(topZ, L.elevation_m + L.height_m);
+        const double roofT = cp.roof ? (cp.roof->kind == "flat" ? cp.roof->thickness_m : 0.0) : (style.roof_kind == "flat" ? style.roof_thickness_m : 0.0);
+        const double face = upper->thickness_m / 2.0;   // the outer face, out from the run's line
+        auto piece = [&](const std::string& key, const std::string& name, const std::string& mat, double s0, double s1, double out0, double out1, double z0, double z1) {
+          nexa::planning::FacadePiece p; p.key = ground->part_id + "/facade/" + key; p.name = name; p.parent = ground->part_id; p.material = mat;
+          const double s = (s0 + s1) / 2.0, out = (out0 + out1) / 2.0;
+          p.x_m = upper->x0 + dx * s + nx * out; p.y_m = upper->y0 + dy * s + ny * out; p.z_m = (z0 + z1) / 2.0;
+          p.sx_m = s1 - s0; p.sy_m = out1 - out0; p.sz_m = z1 - z0; p.yaw_deg = yawDeg; p.outward_x = nx; p.outward_y = ny;
+          cp.facade_pieces.push_back(p);
+        };
+        { double s0, s1; spanU(0.0, bayW, s0, s1);
+          if (fa.stone_above_roof_m > 0.0) piece("stone top", "stone bay, above the roof", fa.stone_material, s0, s1, -face, face + fa.stone_proud_m, topZ, topZ + roofT + fa.stone_above_roof_m); }
+        const double bandZ0 = L1.elevation_m - fa.band_below_floor_m, bandZ1 = bandZ0 + fa.band_height_m;
+        // the band: from the bay to the clad wall's end, or to the wall's far end when the section says so (2026-11-06, the
+        // owner's review: a short strip read as a separate piece; the picture's band runs on under the whole upper floor)
+        { double s0, s1; spanU(bayW, fa.band_to_wall_end ? lenU : sectionLen, s0, s1); piece("band", "dark band between the floors", fa.band_material, s0, s1, face, face + fa.band_proud_m, bandZ0, bandZ1); }
+        // the roof's edge along the front, a dark band like the picture's fascia, over the whole wall (2026-11-06)
+        if (!fa.roof_edge_material.empty() && fa.roof_edge_height_m > 0.0)
+          piece("roof edge", "dark band at the roof's edge", fa.roof_edge_material, 0.0, lenU, face, face + fa.roof_edge_proud_m, topZ + roofT - fa.roof_edge_height_m, topZ + roofT + 0.01);
+        const double boardZ0 = bandZ1 + fa.cladding_above_band_m, boardZ1 = topZ - 0.02, pitch = fa.board_m + fa.gap_m;
+        // a dark backing behind the boards, so the gaps between them read as shadow, not as the wall's own colour (2026-11-06)
+        { double s0, s1; spanU(bayW, bayW + fa.cladding_length_m, s0, s1); piece("backing", "dark backing behind the cladding", fa.band_material, s0, s1, face + 0.002, face + 0.006, boardZ0, boardZ1); }
+        const int boards = std::max(1, static_cast<int>(std::floor((fa.cladding_length_m + fa.gap_m) / pitch + 1e-6)));
+        int placedBoards = 0;
+        for (int k = 0; k < boards; ++k) {
+          double s0, s1; spanU(bayW + k * pitch, bayW + k * pitch + fa.board_m, s0, s1);
+          if (upperWindowFrom >= 0.0 && s1 > upperWindowFrom - 0.03 && s0 < upperWindowTo + 0.03) continue;   // the upper window keeps its place in the clad wall
+          piece("board " + std::to_string(++placedBoards), "cladding board " + std::to_string(placedBoards), fa.cladding_material, s0, s1, face + 0.005, face + 0.005 + fa.board_thickness_m, boardZ0, boardZ1);
+        }
+        cp.assume("", "front-left corner", "reference 3's corner section: a " + num(bayW) + " m stacked-stone bay through both floors with the tall window above and the door below, " + std::to_string(placedBoards) + " vertical wood boards on the upper wall, a " + num(fa.band_height_m) + " m dark band between the floors, and " + std::to_string(panels) + " glass panels in two rows on the ground floor, all with dark frames",
+                  (cp.style_why.empty() ? "the brief says " + style.id : cp.style_why) + ", and the owner chose this corner of reference 3 to be built as it is; every size is read off the picture by eye", "owner's reference", "", style.source_title);
+      }
+    }
+  }
+
+  // ---- the style's cladding all round (2026-11-08, the owner's ruling: "the whole house not only part ... each and every
+  //      part same" - reference 3's upper floor is clad all round in vertical dark wood boards over a dark backing, with a dark
+  //      band at the floor line): on every exterior run of every upper storey, past the facade section's own stretch, the
+  //      boards stopping at every opening and going on below its sill and above its head. The material is the style's
+  //      upper-wall surface (data); nothing here names a house.
+  {
+    const nexa::planning::Style& cladStyle = nexa::planning::styleOf(cp.style_id);
+    const nexa::planning::FacadeSection& cladFa = cladStyle.facade;
+    const bool cladded = !cladStyle.upper_walls.empty() && cladStyle.upper_walls != "plaster" && cp.levels.size() >= 2;
+    if (cladded) {
+      static const char* const compassSides[] = {"south", "east", "north", "west"};
+      const std::string cladFront = sideOfWord("front");
+      const bool sectionBuilt = !cp.facade_pieces.empty();
+      const double cladSection = cladFa.present ? cladFa.width_m() : 0.0;
+      const double boardT = cladFa.present ? cladFa.board_thickness_m : 0.02;   // how far the cladding stands off the wall
+      const std::string backingMat = cladFa.present ? cladFa.band_material : (cladStyle.trim_material.empty() ? "charcoal" : cladStyle.trim_material);
+      const nexa::planning::Level& firstUpper = cp.levels[1];
+      const double bandBelow = cladFa.present ? cladFa.band_below_floor_m : 0.25, bandH = cladFa.present ? cladFa.band_height_m : 0.35, bandProud = cladFa.present ? cladFa.band_proud_m : 0.1;
+      int cladBoards = 0, cladRuns = 0;
+      for (const auto& run : cp.walls) {
+        if (std::find(std::begin(compassSides), std::end(compassSides), run.side) == std::end(compassSides)) continue;   // exterior runs only
+        const auto lvl = std::find_if(cp.levels.begin(), cp.levels.end(), [&](const nexa::planning::Level& L) { return L.index == run.level; });
+        if (lvl == cp.levels.end() || lvl->index == cp.levels.front().index) continue;   // the upper storeys
+        const double runLen = std::hypot(run.x1 - run.x0, run.y1 - run.y0);
+        if (runLen < 0.3) continue;
+        const double ux = (run.x1 - run.x0) / runLen, uy = (run.y1 - run.y0) / runLen, ox = uy, oy = -ux;   // along; outward
+        const double runYaw = std::atan2(uy, ux) * 180.0 / 3.14159265358979323846, cladFace = run.thickness_m / 2.0;
+        // the stretch the facade section already dresses (front run, measured from the run's end when mirrored)
+        double skip0 = -1.0, skip1 = -1.0;
+        if (sectionBuilt && run.side == cladFront && lvl->index == firstUpper.index) {
+          if (cladFa.from != "right") { skip0 = runLen - cladSection; skip1 = runLen; } else { skip0 = 0.0; skip1 = cladSection; }
+        }
+        const double z0 = lvl->index == firstUpper.index ? firstUpper.elevation_m - bandBelow + bandH : lvl->elevation_m, z1 = lvl->elevation_m + lvl->height_m - 0.02;
+        auto cladPiece = [&](const std::string& key, const std::string& name, const std::string& mat, double s0, double s1, double out0, double out1, double pz0, double pz1) {
+          if (s1 - s0 <= 0.01 || pz1 - pz0 <= 0.01) return;
+          nexa::planning::FacadePiece p; p.key = run.id + "/cladding/" + key; p.name = name; p.parent = run.part_id; p.material = mat;
+          const double s = (s0 + s1) / 2.0, out = (out0 + out1) / 2.0;
+          p.x_m = run.x0 + ux * s + ox * out; p.y_m = run.y0 + uy * s + oy * out; p.z_m = (pz0 + pz1) / 2.0;
+          p.sx_m = s1 - s0; p.sy_m = out1 - out0; p.sz_m = pz1 - pz0; p.yaw_deg = runYaw; p.outward_x = ox; p.outward_y = oy;
+          cp.facade_pieces.push_back(p);
+        };
+        // the openings of this run, as spans along it with their heights above the storey's floor
+        struct CladGap { double s0, s1, zLo, zHi; };
+        std::vector<CladGap> cladGaps;
+        for (const auto& op : cp.openings) if (op.wall_id == run.id) cladGaps.push_back({op.offset_m - 0.03, op.offset_m + op.width_m + 0.03, lvl->elevation_m + op.sill_m - 0.03, lvl->elevation_m + op.sill_m + op.height_m + 0.03});
+        // the band at the floor line, on every upper run but the one the section dresses
+        if (lvl->index == firstUpper.index && !(sectionBuilt && run.side == cladFront))
+          cladPiece("band", "dark band between the floors", backingMat, 0.0, runLen, cladFace, cladFace + bandProud, firstUpper.elevation_m - bandBelow, firstUpper.elevation_m - bandBelow + bandH);
+        // the cladding as panels of the boards' textured material (its texture is laid by real size, so its boards read at
+        // their width): one panel per stretch between openings, the storey's height; over an opening's span, below its sill
+        // and above its head (2026-11-08: a piece per board and per backing doubled the house's pieces, 547 to 1161, and two
+        // in-engine timing tests failed; the reference-3 corner keeps its own boards)
+        std::vector<double> cuts{0.0, runLen};
+        if (skip0 >= 0.0) { cuts.push_back(std::clamp(skip0, 0.0, runLen)); cuts.push_back(std::clamp(skip1, 0.0, runLen)); }
+        for (const auto& gp : cladGaps) { cuts.push_back(std::clamp(gp.s0, 0.0, runLen)); cuts.push_back(std::clamp(gp.s1, 0.0, runLen)); }
+        std::sort(cuts.begin(), cuts.end());
+        cuts.erase(std::unique(cuts.begin(), cuts.end(), [](double x, double y) { return std::fabs(x - y) < 1e-6; }), cuts.end());
+        int k = 0;
+        for (std::size_t c = 0; c + 1 < cuts.size(); ++c) {
+          const double b0 = cuts[c], b1 = cuts[c + 1], mid = (b0 + b1) / 2.0;
+          if (b1 - b0 < 0.02 || (skip0 >= 0.0 && mid > skip0 && mid < skip1)) continue;
+          std::vector<std::pair<double, double>> spans{{z0, z1}};
+          for (const auto& gp : cladGaps) {
+            if (!(mid > gp.s0 && mid < gp.s1)) continue;
+            std::vector<std::pair<double, double>> cut;
+            for (const auto& [a, b] : spans) { if (gp.zLo > a) cut.push_back({a, std::min(b, gp.zLo)}); if (gp.zHi < b) cut.push_back({std::max(a, gp.zHi), b}); }
+            spans = cut;
+          }
+          for (const auto& [a, b] : spans) {
+            if (b - a < 0.05) continue;
+            cladPiece("panel " + std::to_string(++k), "wood cladding", cladStyle.upper_walls, b0, b1, cladFace + 0.002, cladFace + 0.002 + boardT, a, b);
+            ++cladBoards;
+          }
+        }
+        ++cladRuns;
+      }
+      if (cladBoards > 0)
+        cp.assume("", "upper walls", "vertical " + cladStyle.upper_walls + " boards on " + std::to_string(cladRuns) + " outer walls of the upper floors (" + std::to_string(cladBoards) + " stretches between the openings), with a dark band at the floor line",
+                  (cp.style_why.empty() ? "the brief says " + cladStyle.id : cp.style_why) + ": reference 3's upper floor is clad all round in vertical dark wood boards", "owner's reference", "", cladStyle.source_title);
+    }
+  }
 
   // ---- stairs: between the two levels a circulation part connects, else the two lowest. A part counted more than once
   //      ("add another staircase" makes the staircase's count 2) is one flight per copy, keyed "<part>#2" like openings.

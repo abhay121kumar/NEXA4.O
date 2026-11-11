@@ -707,9 +707,22 @@ int main(int argc, char** argv) {
       nexa::revision::CostEstimate whole = e0; whole.complete = true;
       h.check("Q3_the_budget_is_compared_within_it_or_over_it_and_by_how_much", has(nexa::revision::budgetWords(whole, rich), "within it, INR 100,000 (1.00 lakh) left")
               && has(nexa::revision::budgetWords(e0, poor), "over it by INR 100,000 (1.00 lakh)") && has(nexa::revision::budgetWords(e0, poor), "m2 of plinth area"), nexa::revision::budgetWords(e0, poor));
-      h.check("Q3b_a_price_that_leaves_work_out_is_never_within_the_budget",
-              !e0.complete && !has(nexa::revision::budgetWords(e0, rich), "within it") && has(nexa::revision::budgetWords(e0, rich), "preliminary") && has(nexa::revision::budgetWords(e0, rich), "under it"),
+      // and what is left of the money is unknown until everything is priced (the owner's review of 2026-11-07, checkpoint 3:
+      // "show the remaining budget as unknown, not as money available to spend"; until then this pinned "under it")
+      h.check("Q3b_a_price_that_leaves_work_out_is_never_within_the_budget_and_what_is_left_is_unknown",
+              !e0.complete && !has(nexa::revision::budgetWords(e0, rich), "within it") && has(nexa::revision::budgetWords(e0, rich), "preliminary")
+                  && has(nexa::revision::budgetWords(e0, rich), "remaining unknown") && !has(nexa::revision::budgetWords(e0, rich), "under it")
+                  && has(nexa::revision::budgetWords(e0, rich), "what is left to spend is not known") && !has(nexa::revision::budgetWords(e0, rich), "covers about"),
               nexa::revision::budgetWords(e0, rich));
+      // the table (checkpoint 3): each storey's measured area x its rate and row = its subtotal, the priced total said partial,
+      // what is not priced, the budget; every number the estimate's own
+      std::string table; for (const auto& l : nexa::revision::costTable(e0, rich)) table += l + " | ";
+      bool rowsRight = !e0.lines.empty();
+      for (const auto& c : e0.lines) rowsRight = rowsRight && has(table, c.storey + ": " + nexa::revision::cost_detail::num(c.area_m2) + " m2 of plinth area x " + nexa::revision::moneyWords(c.rate)
+                                                                        + " a m2 (row \"" + c.row + "\") = " + nexa::revision::moneyWords(c.amount));
+      h.check("Q3c_the_cost_is_a_table_of_measured_quantity_rate_source_and_subtotal_with_the_total_said_partial",
+              rowsRight && has(table, "a partial estimate, not the whole price") && has(table, "incomplete: not priced - ") && has(table, "remaining unknown") && has(table, "rates: "),
+              table.substr(0, 900));
     }
     // ---- E (checkpoint E of the owner's ruling of 2026-10-30, answer 2: "Do not assume Odisha, Delhi or another city for my
     //      house ... mark local price ... unresolved"): the rates are the place's own only where it is built; nowhere said, or

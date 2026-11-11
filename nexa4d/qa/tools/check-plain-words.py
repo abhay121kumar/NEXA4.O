@@ -25,6 +25,7 @@ PERSON_FACING = [
     ROOT / "backend/libs/application/include/nexa/application/understanding_amendment.hpp",
     ROOT / "backend/libs/revision/include/nexa/revision/outcome_contract.hpp",   # the reply itself (2026-10-28)
     ROOT / "backend/libs/revision/include/nexa/revision/proposal.hpp",           # a proposal's words (2026-10-30)
+    ROOT / "backend/libs/revision/include/nexa/revision/bill_of_materials.hpp",  # a finished house's price list (2026-11-08)
 ]
 BUILDING_WORDS = {
     "door", "doors", "window", "windows", "wall", "walls", "roof", "roofs", "floor", "floors", "stair", "stairs",

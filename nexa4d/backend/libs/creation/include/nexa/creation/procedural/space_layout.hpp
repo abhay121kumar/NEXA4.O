@@ -11,7 +11,8 @@
 //   - A straight circulation spine runs the length of the longer axis, through the middle. Everything opens onto it,
 //     so "every space is reachable" is true by construction AND checked afterwards over the finished result.
 //   - The bands either side of the spine are sliced across, one slice per space, in proportion to the area each space
-//     was asked to have (evenly when nothing said).
+//     was asked to have; when nothing said, in proportion to the least area of a room of its use (vocabulary
+//     roomShareOf, 2026-11-07 - until then evenly, a bathroom as big as a bedroom), a weight and never a requirement.
 //   - Every slice gets a partition wall on the spine side and a door through it.
 //
 // Nothing here is about dwellings. A level, a spine and enclosed regions off it describe a school corridor, a ward
@@ -37,6 +38,7 @@
 #include "nexa/planning/contained_spaces.hpp"
 #include "nexa/planning/layout_proposer.hpp"
 #include "nexa/planning/space_programme.hpp"
+#include "nexa/planning/vocabulary.hpp"
 
 namespace nexa::creation {
 
@@ -59,6 +61,7 @@ struct SpaceInstance {
   std::string id, part_id, name;
   int level = 0;
   double min_area_m2 = 0.0;
+  double share_m2 = 0.0;   // its weight by what it is for, when nobody gave its area (vocabulary roomShareOf, 2026-11-07)
 };
 
 inline std::string trimNumber(double v) {
@@ -104,6 +107,7 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
       inst.id = want.part_id + "#" + std::to_string(n);
       inst.name = want.quantity > 1 ? want.name + " " + std::to_string(n) : want.name;
       inst.min_area_m2 = want.min_area_m2;
+      inst.share_m2 = nexa::planning::vocabulary::roomShareOf(want.name + " " + want.part_id);
       inst.level = want.level;
       if (inst.level < 0 || inst.level >= static_cast<int>(levels.size())) inst.level = -1;
       instances.push_back(inst);
@@ -137,7 +141,7 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
         continue;
       }
       const std::string& host = hosts->second[static_cast<std::size_t>(placed[inst.part_id]++) % hosts->second.size()];
-      innerOf[host].push_back({{inst.id, inst.part_id, inst.name, inst.min_area_m2, inst.min_area_m2 > 0.0}, host});
+      innerOf[host].push_back({{inst.id, inst.part_id, inst.name, inst.min_area_m2, inst.min_area_m2 > 0.0, std::string(), inst.share_m2}, host});
     }
     instances.swap(outer);
     for (const auto& inst : instances) ownArea[inst.id] = inst.min_area_m2;
@@ -172,9 +176,10 @@ inline LayoutPlan layoutSpaces(const std::vector<RequestedSpace>& programme, con
     std::vector<nexa::planning::BandSpaceCase> spacesHere;
     for (const auto& inst : here) {
       // a host's share holds what goes inside it as well as itself (2026-10-30)
-      double area = inst.min_area_m2;
-      if (const auto in = innerOf.find(inst.id); in != innerOf.end()) for (const auto& s : in->second) area += s.space.min_area_m2;
-      spacesHere.push_back({inst.id, inst.part_id, inst.name, area, area > 0.0, besideOf.count(inst.part_id) ? besideOf.at(inst.part_id) : std::string()});
+      double area = inst.min_area_m2, share = inst.share_m2;
+      if (const auto in = innerOf.find(inst.id); in != innerOf.end())
+        for (const auto& s : in->second) { area += s.space.min_area_m2; share += s.space.share_m2; }
+      spacesHere.push_back({inst.id, inst.part_id, inst.name, area, area > 0.0, besideOf.count(inst.part_id) ? besideOf.at(inst.part_id) : std::string(), share});
     }
     // as tall as its storey, so a room's walls reach the floor above (N8 step 2: they stood 2.7 m in a 3.5 m storey)
     const double storeyHeight = levels[li].height_m > 0.0 ? levels[li].height_m : opt.wall_height_m;

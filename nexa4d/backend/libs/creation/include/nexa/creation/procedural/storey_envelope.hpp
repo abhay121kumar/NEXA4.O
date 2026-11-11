@@ -26,6 +26,7 @@
 #include <string>
 #include <vector>
 
+#include "nexa/creation/procedural/quantities.hpp"
 #include "nexa/creation/procedural/service_planner.hpp"
 #include "nexa/creation/procedural/space_layout.hpp"
 #include "nexa/creation/procedural/storey_planner.hpp"
@@ -168,6 +169,10 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     const bool livedIn = wordsSayLivedIn || personsRoomLivedIn;
     const std::vector<nexa::planning::RequestedSpace> named = programme;
     bool roomsAssumed = false;
+    // why the rooms nobody sized take the share of their floor they do (layoutSpaces, vocabulary roomShareOf; 2026-11-07)
+    const std::string shareWhy = "each takes its floor in proportion to the least area India's National Building Code 2016 (Part 4, clause 5.4) asks of its "
+                                 "use - a room to live in 9.5 m2, another habitable room 7.5 m2, a kitchen 5.0 m2, a bath with a WC 2.8 m2, a WC 1.1 m2 - as "
+                                 "weights, never as sizes it must have (NEXA-3's validation table, to be checked against the BIS text)";
     if (wordsSayLivedIn && !anyRoomLivedIn && services_.rooms_when_none_named) {
       for (int attempt = 0; attempt <= 2; ++attempt) {
         std::map<std::string, std::string> names; std::string words;
@@ -178,8 +183,11 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         if (!trial.complete()) continue;
         programme = both; layout = trial; roomsAssumed = true;
         for (const auto& [id, name] : names) cp.names[id] = name;
-        cp.assume("", "rooms", attempt == 0 ? std::string("the usual four below, two bedrooms and a bathroom per floor above") : words,
-                  named.empty() ? "nobody said what rooms it has" : "none of the rooms named is one to live, cook, wash or sleep in", "convention", "add a kitchen");
+        // the rooms NEXA assumed carry their sizing in this one point (a point of its own made the account's longest point 674
+        // characters, past the account's 600: mistake 201)
+        cp.assume("", "rooms", (attempt == 0 ? std::string("the usual four below, two bedrooms and a bathroom per floor above") : words) + ", each sized by what it is for",
+                  std::string(named.empty() ? "nobody said what rooms it has" : "none of the rooms named is one to live, cook, wash or sleep in") + "; " + shareWhy,
+                  "convention", "add a kitchen");
         if (attempt > 0) cp.assumptions.push_back("the footprint cannot hold the usual rooms, so fewer were assumed: " + words);
         break;
       }
@@ -225,6 +233,16 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       cp.walls.insert(cp.walls.end(), layout.partitions.begin(), layout.partitions.end());
       cp.openings.insert(cp.openings.end(), layout.doors.begin(), layout.doors.end());
       for (const auto& a : layout.assumptions) cp.assumptions.push_back(a);
+      // the rooms nobody sized share their floor by what each is for (layoutSpaces, vocabulary roomShareOf; 2026-11-07, the
+      // owner's run of 17:15: every room as big as every other), said as NEXA's assumption with its source. No words to change
+      // it are offered: a room's length alone does not size it yet (a size needs its length and its width), and saying a way
+      // that does nothing would be a promise NEXA does not keep. Rooms NEXA assumed say it in their own point (above).
+      std::size_t unsized = 0;
+      for (const auto& want : programme) if (want.min_area_m2 <= 0.0 && want.provenance != "provider_assumption") ++unsized;
+      if (unsized > 0)
+        cp.assume("", "room sizes", std::to_string(unsized) + (unsized == 1 ? " kind of room" : " kinds of room") + " nobody sized share their floor by what each is for",
+                  "nobody said how big they are; " + shareWhy,
+                  "convention", std::string(), "NBC 2016 Part 4 cl. 5.4 least areas, as NEXA-3's validation table carries them (to be checked against the BIS text)");
     }
     // Inside the home (2026-10-27): what is in the rooms and what runs through the construction - fittings by what each
     // room is for, and water, drains and wiring routed from a source to every fitting. Pieces, said as assumptions.
@@ -851,19 +869,47 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       std::vector<const nexa::planning::Opening*> list = runIt->second;
       std::sort(list.begin(), list.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->offset_m < b->offset_m; });
       double cursor = 0.0; int k = 0;
+      // the style's facade section (2026-11-05, reference 3): a piece of this run whose middle lies in one of its zones wears
+      // the zone's material and stands proud of the face (outward is the run's local -y)
+      auto zoneAt = [&](double x0, double x1, double z0, double z1) -> const nexa::planning::FacadeZone* {
+        const double xm = (x0 + x1) / 2.0, zm = (z0 + z1) / 2.0;
+        for (const auto& z : cp.facade_zones) if (z.wall_id == w.id && xm >= z.from_m - 1e-6 && xm <= z.to_m + 1e-6 && zm >= z.z0_m && zm <= z.z1_m) return &z;
+        return nullptr;
+      };
+      const Json runOutward = Json::array({std::sin(yawDeg * kPi / 180.0), -std::cos(yawDeg * kPi / 180.0), 0.0});
       auto piece = [&](const std::string& suffix, double x0, double x1, double z0, double z1) {
         if (x1 - x0 <= 0.01 || z1 - z0 <= 0.01) return;
+        const nexa::planning::FacadeZone* zone = zoneAt(x0, x1, z0, z1);
+        const double proud = zone ? zone->proud_m : 0.0;
         PlannedEntity e; e.key = w.id + "/" + suffix; e.name = suffix + " of the " + w.side + " wall"; e.semantic_type = "understood.piece"; e.parent_key = w.id;
-        e.components = Json{{"geometry", box(x1 - x0, w.thickness_m, z1 - z0)}, {"material", material(wallMaterial)}, {"state", Json::object()},
-                            {"placement", placement((x0 + x1) / 2.0 - len / 2.0, 0.0, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
+        e.components = Json{{"geometry", box(x1 - x0, w.thickness_m + proud, z1 - z0)}, {"material", material(zone ? zone->material : wallMaterial)}, {"state", Json::object()},
+                            {"placement", placement((x0 + x1) / 2.0 - len / 2.0, -proud / 2.0, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
         plan.entities.push_back(std::move(e));
       };
+      // openings that share a stretch of the run stand in one column (2026-11-06, the facade section's small pane above its
+      // tall panel): the sill lies under the lowest, a transom between stacked openings, the head above the highest, and
+      // a jamb beside a narrower one, so no opening's head or sill covers another (the first pictures showed plain wall
+      // where the two rows of glass stood)
+      struct Column { double x0, x1; std::vector<const nexa::planning::Opening*> ops; };
+      std::vector<Column> columns;
       for (const auto* o : list) {
+        const double ox0 = std::clamp(o->offset_m, 0.0, len), ox1 = std::clamp(o->offset_m + o->width_m, 0.0, len);
+        if (!columns.empty() && ox0 < columns.back().x1 - 1e-6) { columns.back().x0 = std::min(columns.back().x0, ox0); columns.back().x1 = std::max(columns.back().x1, ox1); columns.back().ops.push_back(o); }
+        else columns.push_back({ox0, ox1, {o}});
+      }
+      for (auto& column : columns) {
+       std::sort(column.ops.begin(), column.ops.end(), [](const nexa::planning::Opening* a, const nexa::planning::Opening* b) { return a->sill_m < b->sill_m; });
+       const int kc = k + 1;
+       piece("segment " + std::to_string(kc), cursor, column.x0, 0.0, w.height_m);
+       double zc = 0.0; bool firstInColumn = true;
+       for (const auto* o : column.ops) {
         const double x0 = std::clamp(o->offset_m, 0.0, len), x1 = std::clamp(o->offset_m + o->width_m, 0.0, len);
         const double z0 = std::clamp(o->sill_m, 0.0, w.height_m), z1 = std::clamp(o->sill_m + o->height_m, 0.0, w.height_m);
-        piece("segment " + std::to_string(++k), cursor, x0, 0.0, w.height_m);
-        piece("head " + std::to_string(k), x0, x1, z1, w.height_m);
-        piece("sill " + std::to_string(k), x0, x1, 0.0, z0);
+        ++k;
+        piece((firstInColumn ? "sill " : "transom ") + std::to_string(k), column.x0, column.x1, zc, z0);
+        piece("jamb " + std::to_string(k) + " left", column.x0, x0, z0, z1);
+        piece("jamb " + std::to_string(k) + " right", x1, column.x1, z0, z1);
+        firstInColumn = false; zc = std::max(zc, z1);
         // the opening's own panel stands in the gap: a door leaf or a window pane, keyed by the graph part
         const bool assumed = o->part_id.find("/assumed ") != std::string::npos;
         // the door the room layout made for a room ("kitchen#1/door") is a piece of that room, not a part of the
@@ -879,14 +925,19 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         if (!assumed && !roomDoor && o->part_id.find('#') != std::string::npos) p.name += " " + o->part_id.substr(o->part_id.find('#') + 1);
         // a door must read against its wall: walnut, never the wall's own wood; a window is glass
         const std::string panelMaterial = o->kind == "door" ? "walnut" : o->kind == "window" ? "glass" : "plain";
+        // the section's glass stands back from the face in its reveal (2026-11-06, the owner's review: flush glass read flat);
+        // outward is the run's local -y, so inward is +y
+        const double recess = std::clamp(o->recess_m, 0.0, w.thickness_m * 0.35);
         p.components = Json{{"geometry", box(std::max(0.05, x1 - x0 - 0.05), w.thickness_m * 0.3, std::max(0.05, z1 - z0 - 0.05))}, {"material", material(cp.materialOf(p.key, panelMaterial))},
-                            {"state", Json{{"kind", o->kind}, {"open_deg", 0.0}}}, {"placement", placement((x0 + x1) / 2.0 - len / 2.0, 0.0, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
+                            {"state", Json{{"kind", o->kind}, {"open_deg", 0.0}}}, {"placement", placement((x0 + x1) / 2.0 - len / 2.0, recess, (z0 + z1) / 2.0 - w.height_m / 2.0)}};
         // the size of the opening itself (the pane or leaf sits 5 cm inside it): how wide along its wall, how tall
         if (!assumed && !roomDoor) {
           builtSize(p.components, 0.0, x1 - x0, z1 - z0);
           // the planner takes 0.3-6 m wide and 0.3-5 m tall, and the run then keeps it inside its length and below its top
           range(p.components, "width", 0.3, std::min(6.0, len - 0.2)); range(p.components, "height", 0.3, std::min(5.0, w.height_m - o->sill_m - 0.1));
         }
+        // the facade section's glass (2026-11-05): seen through in every view, so the lit room shows behind it as in the picture
+        if (o->see_through) p.components["detail"] = Json{{"layer", "wall"}, {"outward", runOutward}, {"see_through", 1.0}};
         plan.entities.push_back(std::move(p));
         // its frame (2026-11-05, the owner's review: a leaf or a pane standing bare in a hole read as unfinished): a member
         // 60 mm wide up each side and across the top, and across the bottom of a window; a mullion between the two
@@ -894,9 +945,9 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
         // 60 mm). Teak round a door and white round a window, unless a material was said for the opening. It stands in the
         // gap, deeper than the leaf or pane, so it covers their edges.
         if (x1 - x0 > 0.15 && z1 - z0 > 0.15) {
-          const double fw = 0.06, fd = std::min(w.thickness_m, 0.10);
+          const double fw = o->frame_width_m > 0.0 ? o->frame_width_m : 0.06, fd = std::min(w.thickness_m, 0.10);
           const bool isDoor = o->kind != "window";
-          std::string frameMaterial = cp.materialOf(o->part_id, isDoor ? "teak" : "white");
+          std::string frameMaterial = o->frame_material.empty() ? cp.materialOf(o->part_id, isDoor ? "teak" : "white") : o->frame_material;   // the facade section's dark frames (2026-11-05)
           if (frameMaterial.find("glass") != std::string::npos) frameMaterial = isDoor ? "teak" : "white";   // the pane is the glass, never its frame
           auto member = [&](const std::string& side, double ax0, double ax1, double az0, double az1) {
             if (ax1 - ax0 <= 0.01 || az1 - az0 <= 0.01) return;
@@ -905,18 +956,31 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
             PlannedEntity e; e.key = w.id + "/frame " + std::to_string(k) + ", " + side; e.semantic_type = "understood.piece"; e.parent_key = w.id;
             e.name = "frame " + std::to_string(k) + ", " + side + ", of the " + w.side + " wall";
             e.components = Json{{"geometry", box(ax1 - ax0, fd, az1 - az0)}, {"material", material(frameMaterial)}, {"state", Json::object()},
-                                {"placement", placement((ax0 + ax1) / 2.0 - len / 2.0, 0.0, (az0 + az1) / 2.0 - w.height_m / 2.0)}};
+                                {"placement", placement((ax0 + ax1) / 2.0 - len / 2.0, recess, (az0 + az1) / 2.0 - w.height_m / 2.0)}};
             plan.entities.push_back(std::move(e));
           };
           member("left", x0, x0 + fw, z0, z1);
           member("right", x1 - fw, x1, z0, z1);
           member("top", x0 + fw, x1 - fw, z1 - fw, z1);
           if (!isDoor) member("bottom", x0 + fw, x1 - fw, z0, z0 + fw);
-          if (!isDoor && x1 - x0 > 0.9) member("middle", (x0 + x1) / 2.0 - 0.025, (x0 + x1) / 2.0 + 0.025, z0 + fw, z1 - fw);
+          // the section's openings are one pane each, with a transom bar where the section says (2026-11-06); the usual
+          // window wider than 0.9 m keeps its two shutters
+          if (!isDoor && x1 - x0 > 0.9 && !o->keeps_place) member("middle", (x0 + x1) / 2.0 - 0.025, (x0 + x1) / 2.0 + 0.025, z0 + fw, z1 - fw);
+          if (o->transom_m > fw && o->transom_m < z1 - z0 - fw) member("transom", x0 + fw, x1 - fw, z0 + o->transom_m - fw / 2.0, z0 + o->transom_m + fw / 2.0);
         }
-        cursor = x1;
+       }
+       piece("head " + std::to_string(kc), column.x0, column.x1, zc, w.height_m);
+       cursor = column.x1;
       }
       piece("segment " + std::to_string(++k), cursor, len, 0.0, w.height_m);
+    }
+    // ---- the facade section's own pieces (2026-11-05, reference 3): the stone bay's top above the roof, the band between the
+    //      floors, the cladding boards - boxes in plan coordinates, turned with their run, keyed under the wall part, each a
+    //      piece of the outside wall for the view (its outward is the run's)
+    for (const auto& fp : cp.facade_pieces) {
+      Json c{{"geometry", box(fp.sx_m, fp.sy_m, fp.sz_m)}, {"material", material(fp.material)}, {"state", Json::object()}, {"placement", placement(0.0, 0.0, 0.0, 0.0, 0.0, fp.yaw_deg)},
+             {"detail", Json{{"layer", "wall"}, {"outward", Json::array({fp.outward_x, fp.outward_y, 0.0})}}}};
+      add(fp.key, fp.name, "understood.piece", fp.parent, c, Vec{fp.x_m, fp.y_m, fp.z_m});
     }
 
     // ---- stairs: a flight from one floor to the next, as it is climbed (2026-11-05, the owner's review: one sloped plank
@@ -1008,9 +1072,14 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     else if (cp.roof_taken_away) {}   // the person took it away (2026-10-19): the top storey stands open
     else {
       roofToBuild.part_id = cp.levels.back().part_id + "/assumed roof"; roofKey = roofToBuild.part_id;
-      plan.assumptions.push_back("a pitched roof was added over the top storey because a building envelope has one; the understanding named no roof (marked 'assumed')");
+      // the style the brief names decides the assumed roof's form too (2026-11-05): the same rule as the storey planner's
+      // for a named roof, so a brief that says "modern" never gets a pitched roof by either path
+      const nexa::planning::Style& assumedStyle = nexa::planning::styleOf(cp.style_id);
+      if (!assumedStyle.usual() && assumedStyle.roof_kind == "flat") { roofToBuild.kind = "flat"; roofToBuild.pitch_deg = 0.0; roofToBuild.overhang_m = assumedStyle.roof_overhang_m; roofToBuild.thickness_m = assumedStyle.roof_thickness_m; if (!assumedStyle.roof_material.empty()) roofToBuild.material = assumedStyle.roof_material; }
+      const std::string assumedForm = roofToBuild.kind == "flat" ? "flat" : "pitched";
+      plan.assumptions.push_back("a " + assumedForm + " roof was added over the top storey because a building envelope has one; the understanding named no roof (marked 'assumed')");
       // the roof is a piece here, not a part: no sentence names it yet, so none is offered (2026-10-22)
-      plan.assumed.push_back(Json{{"about", ""}, {"about_name", cp.subject}, {"what", "roof"}, {"value", "pitched, over the " + cp.levels.back().name},
+      plan.assumed.push_back(Json{{"about", ""}, {"about_name", cp.subject}, {"what", "roof"}, {"value", assumedForm + ", over the " + cp.levels.back().name},
                                   {"why", "nothing in the answer is a roof, and a storey open to the sky is not built unless the person takes the roof away"},
                                   {"basis", "convention"}, {"source", ""}, {"change", ""}});
     }
@@ -1026,7 +1095,7 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
       }
       add(roofKey, haveRoof ? cp.nameOf(R.part_id) : "roof (assumed)", haveRoof ? "understood.part" : "understood.piece", haveRoof ? "root" : cp.levels.back().part_id,
           rc, Vec{0, 0, topZ});
-      const std::string tile = cp.materialOf(R.part_id, "tile");
+      const std::string tile = cp.materialOf(R.part_id, R.material);   // the roof's own material when the style names one (2026-11-06)
       if (R.kind == "flat") {
         PlannedEntity e; e.key = roofKey + "/deck"; e.name = "roof deck"; e.semantic_type = "understood.piece"; e.parent_key = roofKey;
         e.components = Json{{"geometry", box(RX + 2 * R.overhang_m, RY + 2 * R.overhang_m, R.thickness_m)}, {"material", material(tile)}, {"state", Json::object()}, {"placement", placement(0, 0, R.thickness_m / 2.0)}};
@@ -1354,6 +1423,8 @@ class StoreyEnvelopeProvider final : public nexa::planning::IConstructionProvide
     plan.assumptions.insert(plan.assumptions.begin(), "This is a coarse constructed envelope: slabs, wall runs with openings, stairs and a roof from the understanding's roles and relations. Nothing here was measured.");
     plan.timeline = Json{{"duration_s", 1.0}, {"states", Json::array({namedState("as understood", 0.0)})}};
     stampOrigins(plan, cp, layout);
+    // what the house is made of, measured on this plan, for the price list of everything bought (2026-11-08)
+    plan.quantities = quantitiesOf(cp, plan);
     r.ok = true; r.plan = std::move(plan);
     return r;
   }

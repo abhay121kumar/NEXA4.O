@@ -1,0 +1,17 @@
+{
+  "what_this_is": "The physical size of one repeat of each downloaded texture, in metres, for the catalogue (E3). ambientCG's API does not state a physical size, so each is an estimate from the colour map, by the count of bricks, tiles, planks or stones across it (2026-11-05); the basis is written beside each so a better number can replace it.",
+  "sizes": {
+    "brick":          { "metres": [2.0, 1.0], "basis": "8 bricks across the 2048 px width and 10 courses down the 1024 px height of Bricks104_2K-JPG_Color.jpg: a 0.25 m brick-and-joint, a 0.10 m course" },
+    "concrete":       { "metres": [1.0, 1.0], "basis": "featureless; guessed" },
+    "cement-plaster": { "metres": [1.0, 1.0], "basis": "featureless; guessed" },
+    "interior-paint": { "metres": [1.0, 1.0], "basis": "featureless; guessed" },
+    "floor-tile":     { "metres": [1.8, 1.8], "basis": "6 tiles across Tiles143_2K-JPG_Color.jpg; a 0.30 m tile" },
+    "wood":           { "metres": [2.0, 2.0], "basis": "about 13 planks across WoodFloor051_2K-JPG_Color.jpg; a 0.15 m plank" },
+    "metal":          { "metres": [1.0, 1.0], "basis": "featureless; guessed" },
+    "roof-tile":      { "metres": [2.0, 2.0], "basis": "about 13 tiles across RoofingTiles012A_2K-JPG_Color.jpg; a 0.16 m plain tile" },
+    "soil":           { "metres": [2.0, 2.0], "basis": "guessed" },
+    "grass":          { "metres": [2.0, 2.0], "basis": "guessed" },
+    "stone":          { "metres": [2.0, 2.0], "basis": "guessed from the preview; to be counted" },
+    "glass":          { "metres": [1.0, 1.0], "basis": "no texture: a property entry (roughness 0.05, opacity 0.22 as the Studio's glass, tint white)" }
+  }
+}

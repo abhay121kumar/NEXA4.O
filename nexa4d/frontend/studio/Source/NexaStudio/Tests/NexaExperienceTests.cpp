@@ -30,6 +30,17 @@ namespace
 	constexpr EAutomationTestFlags NexaXFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::CommandletContext | EAutomationTestFlags::ProductFilter;
 	const FString XFixture = FString(TEXT(NEXA4D_ROOT)) / TEXT("backend/assets/fixtures/v1/piston_assembly.json");
 
+	// a test of a mechanism that works the same in every look (a typo read, a roof flattened, adds that do not fit, Inside's
+	// glass), written with counts of NEXA's usual look before the owner's reference became the default (2026-11-08): the
+	// look is set for the test after its world loads the styles, and given back however the test leaves. Declared here, ahead
+	// of every test that uses it (the chain of 14:13 failed to compile when it stood below the first of them)
+	struct FLookForTest
+	{
+		UNexaProjectionSubsystem* P;
+		FLookForTest(UNexaProjectionSubsystem* InP, const TCHAR* Look) : P(InP) { if (P) P->SetDefaultLookForTests(Look); }
+		~FLookForTest() { if (P) P->SetDefaultLookForTests(FString()); }   // the catalogue's own default back
+	};
+
 	struct FXWorld
 	{
 		UWorld* World = nullptr;
@@ -354,6 +365,7 @@ bool FNexaNearMiss::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // "make the roop flat" needs a pitched roof to flatten
 	FString Reply;
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
 	TestTrue(TEXT("the frozen answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
@@ -484,6 +496,9 @@ bool FNexaChangeByDiff::RunTest(const FString&)
 namespace
 {
 	void SettleProjection(UNexaProjectionSubsystem* P) { int32 Guard = 0; while ((P->IsCreating() || P->HasPendingProjectionWork()) && Guard++ < 600) P->Tick(0.016f); P->Tick(0.016f); }
+	// the first reply of a finished house is the price list of everything bought (2026-11-08, the owner: "key value pair
+	// only ... sofa - Rs5000"): lines of "item - Rs amount", a total, and never the account's blocks
+	bool IsPriceList(const FString& Reply) { return Reply.Contains(TEXT(" - Rs ")) && Reply.Contains(TEXT("Total")) && !Reply.Contains(TEXT("Requested:")); }
 	int32 ScreenDiffersFromAFreshProjection(UNexaProjectionSubsystem* P, FString& Wrong, int32& Actors)
 	{
 		struct FSeen { FTransform T; bool bCoarse = false; };
@@ -767,6 +782,7 @@ bool FNexaYesTakesTheOffer::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // where two windows go, counted on the usual house's walls
 	P->AllowLocalModel(false);
 	FString Reply;
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
@@ -1020,6 +1036,7 @@ bool FNexaOwnerRun2228::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // how many windows fit, counted on the usual house's walls
 	// the two refused changes are refused builds of the thing, which the product logs as errors
 	AddExpectedError(TEXT("Admission refused because"), EAutomationExpectedErrorFlags::Contains, 0);
 	AddExpectedError(TEXT("Admission : refused"), EAutomationExpectedErrorFlags::Contains, 0);
@@ -1241,9 +1258,14 @@ bool FNexaSaysWhatItAssumed::RunTest(const FString&)
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261021-chimney-windows/understanding.json");
 	TestTrue(TEXT("the owner's answer is brought back"), P->LoadUnderstanding(Frozen, Reply));
 	SettleProjection(P);
-	const FString Said = P->BuildAcknowledgement();
+	const FString First = P->BuildAcknowledgement();
+	AddInfo(First);
+	// 2026-11-08 (the owner): the first reply of a finished house is the price list; the account below - the four blocks,
+	// composed as before - is what "explain" opens with
+	TestTrue(TEXT("the first reply is the price list of everything bought"), IsPriceList(First));
+	const FString Said = P->LastOutcomeAccount();
 	AddInfo(Said);
-	// the outcome contract (2026-10-28): the reply is the four blocks, point-wise; the assumptions carry their level; the
+	// the outcome contract (2026-10-28): the account is the four blocks, point-wise; the assumptions carry their level; the
 	// reasons, the documents' pages and the sentences that change each come on "explain"
 	const FString Whole = P->LastOutcomeDetail();
 	TestTrue(TEXT("the reply lists what NEXA assumed, point-wise, under Assumed"), Said.StartsWith(TEXT("Requested:")) && Said.Contains(TEXT("\nAssumed:\n- ")) && Said.Contains(TEXT("\nVerified:\n- ")) && Said.Contains(TEXT("\nNow: ")));
@@ -1273,6 +1295,7 @@ bool FNexaFlatRoofCarriesWhatLiesOnIt::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // "make roof flat" needs a pitched roof to flatten
 	P->AllowLocalModel(false);
 	FString Reply;
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261023-two-floor-house/understanding.json");
@@ -1371,7 +1394,7 @@ bool FNexaWarmRunSaysItIsBuilt::RunTest(const FString&)
 		FString Reply;
 		if (!TestTrue(TEXT("the frozen prompt is accepted"), P->Say(TEXT("Create a small two-storey family home with a ground floor and a first floor."), Reply))) return false;
 		// tick as the game does; the reply is written on the first tick the model's work is over
-		int32 Guard = 0; bool bParked = false; FString FirstReply;
+		int32 Guard = 0; bool bParked = false; FString FirstReply, FirstAccount;
 		while (P->IsUnderstanding() && Guard++ < 20000) { P->Tick(0.016f); FPlatformProcess::Sleep(0.001f); }
 		if (!P->IsUnderstanding() && P->HasUnderstanding())
 		{
@@ -1379,13 +1402,16 @@ bool FNexaWarmRunSaysItIsBuilt::RunTest(const FString&)
 			// the tick, which the same tick had already finished, and counted a parked answer as not parked)
 			bParked = P->FinalAnswerWaiting();
 			FirstReply = P->BuildAcknowledgement();
+			FirstAccount = P->LastOutcomeAccount();
 		}
 		SettleProjection(P);
-		const FString LaterReply = P->BuildAcknowledgement();
+		P->BuildAcknowledgement();
+		const FString LaterReply = P->LastOutcomeAccount();
 		AddInfo(FString::Printf(TEXT("delay %.2f s: milestone %d, final parked while drawing %d; first reply: %s"), Delay, P->BuiltFromMilestone() ? 1 : 0, bParked ? 1 : 0, *FirstReply.Left(160)));
 		if (bParked) ++Reproduced;
-		TestTrue(FString::Printf(TEXT("delay %.2f s: the first reply says the home is built and what NEXA assumed"), Delay),
-			FirstReply.StartsWith(TEXT("Requested:")) && FirstReply.Contains(TEXT("every part you named is in it")) && FirstReply.Contains(TEXT("\nAssumed:\n- ")) && !FirstReply.Contains(TEXT("could not build it yet")) && !FirstReply.Contains(TEXT("NOT: not built")));
+		// 2026-11-08: the first reply is the price list; its account (what "explain" opens with) says built and assumed
+		TestTrue(FString::Printf(TEXT("delay %.2f s: the first reply is the price list, and its account says the home is built and what NEXA assumed"), Delay),
+			IsPriceList(FirstReply) && FirstAccount.StartsWith(TEXT("Requested:")) && FirstAccount.Contains(TEXT("every part you named is in it")) && FirstAccount.Contains(TEXT("\nAssumed:\n- ")) && !FirstAccount.Contains(TEXT("could not build it yet")) && !FirstAccount.Contains(TEXT("NOT: not built")));
 		TestTrue(FString::Printf(TEXT("delay %.2f s: and the home stands, as the reply says"), Delay), P->EntityCount() >= 120 && P->RefusalText().IsEmpty() && LaterReply.Contains(TEXT("planned pieces stand")));
 	}
 	AddInfo(FString::Printf(TEXT("the timings above fell the owner's way %d time(s) of 5"), Reproduced));
@@ -1411,11 +1437,12 @@ bool FNexaWarmRunSaysItIsBuilt::RunTest(const FString&)
 		P->Tick(0.016f);
 		const bool bParked = P->FinalAnswerWaiting();
 		const FString FirstReply = P->BuildAcknowledgement();
+		const FString FirstAccount = P->LastOutcomeAccount();
 		SettleProjection(P);
 		AddInfo(FString::Printf(TEXT("certain: waited %.2f s for the last answer; parked %d; first reply: %s"), Waited, bParked ? 1 : 0, *FirstReply.Left(160)));
 		TestTrue(TEXT("the owner's case - the final answer parked while the first build was drawn - is reproduced"), bParked);
-		TestTrue(TEXT("and the first reply says the home is built and what NEXA assumed"),
-			FirstReply.StartsWith(TEXT("Requested:")) && FirstReply.Contains(TEXT("every part you named is in it")) && FirstReply.Contains(TEXT("\nAssumed:\n- ")) && !FirstReply.Contains(TEXT("could not build it yet")) && !FirstReply.Contains(TEXT("NOT: not built")));
+		TestTrue(TEXT("and the first reply is the price list, its account saying the home is built and what NEXA assumed"),
+			IsPriceList(FirstReply) && FirstAccount.StartsWith(TEXT("Requested:")) && FirstAccount.Contains(TEXT("every part you named is in it")) && FirstAccount.Contains(TEXT("\nAssumed:\n- ")) && !FirstAccount.Contains(TEXT("could not build it yet")) && !FirstAccount.Contains(TEXT("NOT: not built")));
 		TestTrue(TEXT("and the home stands"), P->EntityCount() >= 120 && P->RefusalText().IsEmpty());
 	}
 	return true;
@@ -1469,7 +1496,8 @@ bool FNexaOwnerRun1419::RunTest(const FString&)
 	  AddInfo(Reply);
 	  TestFalse(TEXT("a sentence with no kind word that asks for nothing still gets the plain answer"), P->Say(TEXT("i am checking how you respond"), Reply));
 	  TestTrue(TEXT("which says NEXA found nothing to change"), Reply.Contains(TEXT("NEXA found nothing to change")));
-	  TestTrue(TEXT("a kind word does not stop a request: the roof is made flat"), P->Say(TEXT("good, make the roof flat"), Reply) && Reply.Contains(TEXT("flat")));
+	  // a change that does something in the owner's reference look, the default since 2026-11-08 (its roof is already flat)
+	  TestTrue(TEXT("a kind word does not stop a request: two windows are added"), P->Say(TEXT("good, add 2 windows"), Reply) && Reply.Contains(TEXT("Added 2 windows")));
 	  AddInfo(Reply);
 	  SettleProjection(P);
 	  TestNotEqual(TEXT("and the home changed"), P->ContentHash(), H0); }
@@ -1491,12 +1519,13 @@ bool FNexaOwnerRun1419::RunTest(const FString&)
 	  int32 Guard = 0; FString FirstReply;
 	  while (P->IsUnderstanding() && Guard++ < 20000) { P->Tick(0.016f); FPlatformProcess::Sleep(0.001f); }
 	  FirstReply = P->BuildAcknowledgement();
+	  const FString FirstAccount = P->LastOutcomeAccount();   // the account the price list replaced as the first reply (2026-11-08)
 	  SettleProjection(P);
 	  AddInfo(FirstReply.Left(600));
 	  TestTrue(TEXT("no model was started"), !P->GetComposition().ModelRunning() && P->GetComposition().AnswersFromModel() == 0);
 	  TestTrue(TEXT("it is built, with nothing asked"), P->RefusalText().IsEmpty() && P->OpenQuestions().Num() == 0 && P->EntityCount() > 20);
-	  TestTrue(TEXT("the reply says it is built and what NEXA added, the foundation among it, and why on explain"),
-		FirstReply.Contains(TEXT("every part you named is in it")) && FirstReply.Contains(TEXT("assumed, check it: ")) && FirstReply.Contains(TEXT("added foundation"))
+	  TestTrue(TEXT("the first reply is the price list; its account says it is built and what NEXA added, the foundation among it, and why on explain"),
+		IsPriceList(FirstReply) && FirstAccount.Contains(TEXT("every part you named is in it")) && FirstAccount.Contains(TEXT("assumed, check it: ")) && FirstAccount.Contains(TEXT("added foundation"))
 		&& P->LastOutcomeDetail().Contains(TEXT("foundation (every storey rests on something"))); }
 	return true;
 }
@@ -1572,6 +1601,7 @@ bool FNexaInsideTheHome::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // "glass" here is a wall Inside made see-through; the reference's real panes are glass by design
 	P->AllowLocalModel(false);
 	FString Reply;
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-20261023-two-floor-house/understanding.json");
@@ -1717,9 +1747,14 @@ bool FNexaStrangersJourney::RunTest(const FString&)
 	while (P->IsUnderstanding() && Guard++ < 20000) { P->Tick(0.016f); FPlatformProcess::Sleep(0.001f); }
 	SettleProjection(P);
 	// 2. see it
-	const FString First = P->BuildAcknowledgement();
+	const FString FirstList = P->BuildAcknowledgement();
+	AddInfo(FirstList);
+	// 2026-11-08 (the owner): the first reply is the price list of everything bought; the account - what was asked, assumed,
+	// verified and what stands - is what "explain" opens with, composed as before
+	TestTrue(TEXT("2. the first reply is the price list of everything bought"), IsPriceList(FirstList));
+	const FString First = P->LastOutcomeAccount();
 	AddInfo(First);
-	TestTrue(TEXT("2. the home stands and the first reply says what was asked, what was assumed with its level, what is verified by kind, and what stands"),
+	TestTrue(TEXT("2. the home stands and its account says what was asked, what was assumed with its level, what is verified by kind, and what stands"),
 		P->EntityCount() >= 120 && P->RefusalText().IsEmpty() && First.StartsWith(TEXT("Requested:\n- ")) && First.Contains(TEXT("2 floors")) && First.Contains(TEXT("\nAssumed:\n- "))
 		&& First.Contains(TEXT("assumed, check it: ")) && First.Contains(TEXT("\nVerified:\n- every part you named is in it")) && First.Contains(TEXT("planned pieces stand, counted in the built world"))
 		&& First.Contains(TEXT("needs a professional: ")) && First.Contains(TEXT("\nNow: ")) && First.Contains(TEXT(" pieces")) && First.Contains(TEXT("say \"explain\"")));
@@ -1780,14 +1815,15 @@ bool FNexaApprovalIsThePersons::RunTest(const FString&)
 	SettleProjection(P);
 	const uint64 FirstVersion = P->DesignVersion(), FirstHash = P->ContentHash();
 	TestTrue(TEXT("   as the first version, with its pieces, and no proposal open"), FirstVersion > 0 && P->EntityCount() > 8 && !P->HasOpenProposal());
-	P->Say(TEXT("make the roof flat"), Reply);
+	// a change that does something in the owner's reference look, the default since 2026-11-08 (its roof is already flat)
+	P->Say(TEXT("add 2 windows"), Reply);
 	SettleProjection(P);
 	AddInfo(Reply.Left(400));
 	TestTrue(TEXT("3. a change is proposed and the house is not touched"), P->HasOpenProposal() && P->ContentHash() == FirstHash && P->DesignVersion() == FirstVersion);
 	P->Say(TEXT("reject"), Reply);
 	SettleProjection(P);
 	TestTrue(TEXT("4. rejected, the house stands as it was"), !P->HasOpenProposal() && P->ContentHash() == FirstHash && P->DesignVersion() == FirstVersion);
-	P->Say(TEXT("make the roof flat"), Reply);
+	P->Say(TEXT("add 2 windows"), Reply);
 	SettleProjection(P);
 	TestTrue(TEXT("5. proposed again and approved"), P->HasOpenProposal() && P->Say(TEXT("approve"), Reply));
 	SettleProjection(P);
@@ -1803,6 +1839,7 @@ bool FNexaDraftIsAThingOnScreen::RunTest(const FString&)
 {
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;
+	FLookForTest UsualLook(P, TEXT("usual"));   // "solid" counts no see-through piece; the reference's real panes are see-through by design
 	P->SetApproveEveryProposal(false);
 	FString Reply;
 	const FString Frozen = FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/baseline-v4-20261001/run1-20261001-0054.json");
@@ -2038,11 +2075,12 @@ bool FNexaLookOfABuilding::RunTest(const FString&)
 	return true;
 }
 
-// The owner's visual-quality review of 2026-11-05: the underside of the building was never to be the view, and a floor seen
-// alone showed pipes and the stair standing up through its cut. Outdoors, with a building on the ground, the eye stays above
-// the ground however far the person tilts, and the turn of the same drag still turns; with no ground the camera goes under
-// and over as it always has. A floor at a time cuts the services and the stair at its plane as it cuts the walls.
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaGroundAndTheCut, "NexaStudio.Experience.P10_43_TheEyeStaysAboveTheGroundAndAFloorCutsItsPipesAndStair", NexaXFlags)
+// The owner's visual-quality review of 2026-11-05, item G, word for word: "Avoid showing the underside of the building as the
+// default view"; and the owner on 2026-11-07: "earlier I was able to rotate ... I never said you to make changes here" (item
+// 12; mistake 195 - until then this test held the person's own tilt above the ground). The view NEXA chooses when it frames a
+// thing is never from underneath; the person turns and tilts freely, over the top and underneath, a full turn and more. A
+// floor seen alone showed pipes and the stair standing up through its cut: a floor at a time cuts them at its plane.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaGroundAndTheCut, "NexaStudio.Experience.P10_43_TheDefaultViewIsNeverTheUndersideThePersonTurnsFreelyAndAFloorCutsItsPipesAndStair", NexaXFlags)
 bool FNexaGroundAndTheCut::RunTest(const FString&)
 {
 	{
@@ -2050,26 +2088,35 @@ bool FNexaGroundAndTheCut::RunTest(const FString&)
 		ANexaCameraPawn* Cam = TW.World->SpawnActor<ANexaCameraPawn>();
 		if (!TestNotNull(TEXT("camera pawn"), Cam)) return false;
 		Cam->SetSmoothing(false);
-		Cam->FitTo(FBox(FVector(-500.f, -400.f, 0.f), FVector(500.f, 400.f, 700.f)));   // a house 10 by 8 m and 7 m tall, on the ground
+		const FBox House(FVector(-500.f, -400.f, 0.f), FVector(500.f, 400.f, 700.f));   // a house 10 by 8 m and 7 m tall, on the ground
+		Cam->FitTo(House);
 		Cam->PresetHome();
 		Cam->SetGround(true, 0.f);
 		float Lowest = TNumericLimits<float>::Max();
 		const float Yaw0 = Cam->TotalYawDeg;
 		for (int32 Sign = -1; Sign <= 1; Sign += 2)
 			for (int32 i = 0; i < 72; ++i) { Cam->Orbit(2.f, Sign * 5.f); Lowest = FMath::Min(Lowest, static_cast<float>(Cam->GetActorLocation().Z)); }
-		TestTrue(FString::Printf(TEXT("1. tilted round both ways, the eye never went under the ground (lowest %.0f cm, kept %.0f above)"), Lowest, Cam->GroundMarginCm),
-			Lowest >= Cam->GroundMarginCm - 1.f);
-		TestTrue(TEXT("   and every drag still turned it"), FMath::IsNearlyEqual(Cam->TotalYawDeg - Yaw0, 288.f, 0.5f));
+		TestTrue(FString::Printf(TEXT("1. the person tilts round both ways, under the ground too (lowest %.0f cm)"), Lowest), Lowest < 0.f);
+		TestTrue(TEXT("   and every drag turned it"), FMath::IsNearlyEqual(Cam->TotalYawDeg - Yaw0, 288.f, 0.5f));
+		Cam->PresetHome();
+		const float Yaw1 = Cam->TotalYawDeg;
+		for (int32 i = 0; i < 80; ++i) Cam->Orbit(5.f, 0.f);
+		TestTrue(TEXT("   a full turn and more round the house"), FMath::IsNearlyEqual(Cam->TotalYawDeg - Yaw1, 400.f, 0.5f));
+		for (int32 i = 0; i < 30; ++i) Cam->Orbit(0.f, 5.f);   // tilted until the eye is under the ground
+		TestTrue(FString::Printf(TEXT("2. the person's own view goes underneath (eye %.0f cm)"), Cam->GetActorLocation().Z), Cam->GetActorLocation().Z < 0.f);
+		Cam->FitTo(House);
+		TestTrue(FString::Printf(TEXT("3. a view NEXA chooses is never the underside: framing the house again stands above the ground (eye %.0f cm)"), Cam->GetActorLocation().Z),
+			Cam->GetActorLocation().Z >= Cam->GroundMarginCm - 1.f);
 		Cam->Zoom(3.f);
 		Cam->Pan(FVector(0.f, 0.f, -3000.f));
-		TestTrue(FString::Printf(TEXT("2. a zoom out and a pan down stop at the ground too (eye %.0f cm)"), Cam->GetActorLocation().Z), Cam->GetActorLocation().Z >= Cam->GroundMarginCm - 1.f);
+		TestTrue(FString::Printf(TEXT("4. a zoom out and a pan down are the person's too: not stopped at the ground (eye %.0f cm)"), Cam->GetActorLocation().Z), Cam->GetActorLocation().Z < 0.f);
 		Cam->SetGround(false, 0.f);
 		Cam->FitTo(FBox(FVector(-500.f, -400.f, 0.f), FVector(500.f, 400.f, 700.f)));   // the pan above moved the pivot down
 		Cam->PresetHome();
 		float Under = TNumericLimits<float>::Max();
 		for (int32 i = 0; i < 72; ++i) { Cam->Orbit(0.f, -5.f); Under = FMath::Min(Under, static_cast<float>(Cam->GetActorLocation().Z)); }
 		for (int32 i = 0; i < 72; ++i) { Cam->Orbit(0.f, 5.f); Under = FMath::Min(Under, static_cast<float>(Cam->GetActorLocation().Z)); }
-		TestTrue(FString::Printf(TEXT("3. with no ground the camera goes underneath, as it always has (lowest %.0f cm)"), Under), Under < 0.f);
+		TestTrue(FString::Printf(TEXT("5. with no ground the camera goes underneath, as it always has (lowest %.0f cm)"), Under), Under < 0.f);
 	}
 	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
 	if (!TestNotNull(TEXT("projection"), P)) return false;

@@ -3,6 +3,8 @@
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
+#include "ImageUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "ProceduralMeshComponent.h"
@@ -93,10 +95,103 @@ static UMaterialInterface* GlassMaterial()
 
 bool ANexaEntityActor::GlassMaterialAvailable() { return GlassMaterial() != nullptr; }
 
+// The material's own picture (2026-11-05, the owner's reference 3): the plugin's textured material (Content/M_NexaTextured,
+// written by the same tool) takes a colour, a normal and a roughness map, a tiling, a quarter turn and a tint. Rooted and
+// kept like the glass. Missing, every material word keeps its flat finish colour and the log says so once.
+static bool GTexturedLogged = false;
+static UMaterialInterface* TexturedMaterial()
+{
+	static TWeakObjectPtr<UMaterialInterface> Cache;
+	static bool Missing = false;
+	if (Cache.IsValid()) return Cache.Get();
+	if (Missing) return nullptr;
+	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/NexaProjection/M_NexaTextured.M_NexaTextured"));
+	if (!GTexturedLogged)
+	{
+		GTexturedLogged = true;
+		if (M) NEXA_UE_LOG(Display, TEXT("NexaTexture: using the plugin's textured material, so a material word with a picture on this machine shows it"));
+		else NEXA_UE_LOG(Warning, TEXT("NexaTexture: MISSING - /NexaProjection/M_NexaTextured is not there, so every material keeps its flat colour"));
+	}
+	if (!M) { Missing = true; return nullptr; }
+	M->AddToRoot();
+	Cache = M;
+	return M;
+}
+
+bool ANexaEntityActor::TexturedMaterialAvailable() { return TexturedMaterial() != nullptr; }
+
+// A picture file read from disk once and kept for the run (a CC0 set under the NEXA-4 folder, named by textures-v1.json). A
+// colour map is read as colour (sRGB); a normal or roughness map as plain numbers. A file that cannot be read is said once.
+static UTexture2D* TextureFromDisk(const FString& Path, bool bColour)
+{
+	static TMap<FString, TWeakObjectPtr<UTexture2D>> Cache;
+	static TSet<FString> Failed;
+	if (Path.IsEmpty()) return nullptr;
+	if (TWeakObjectPtr<UTexture2D>* Found = Cache.Find(Path)) if (Found->IsValid()) return Found->Get();
+	if (Failed.Contains(Path)) return nullptr;
+	UTexture2D* T = FImageUtils::ImportFileAsTexture2D(Path);
+	if (!T) { Failed.Add(Path); NEXA_UE_LOG(Warning, TEXT("NexaTexture: could not read %s"), *Path); return nullptr; }
+	// the format said outright, never left to the import's defaults (2026-11-06: the textured surfaces drew three to four
+	// times darker than the flat ones whatever the normal map did): a colour map is sRGB colour; a normal map is a normal
+	// map (linear, its own compression); a roughness map is plain numbers
+	T->SRGB = bColour;
+	T->CompressionSettings = bColour ? TC_Default : (Path.Contains(TEXT("Normal")) ? TC_Normalmap : TC_Masks);
+	T->MipGenSettings = TMGS_FromTextureGroup;
+	T->UpdateResource();
+	NEXA_UE_LOG(Display, TEXT("NexaTexture: %s as %s, sRGB %d, format %d"), *FPaths::GetCleanFilename(Path), bColour ? TEXT("colour") : (Path.Contains(TEXT("Normal")) ? TEXT("normal") : TEXT("mask")), T->SRGB ? 1 : 0, T->GetPixelFormat());
+	T->AddToRoot();
+	Cache.Add(Path, T);
+	NEXA_UE_LOG(Display, TEXT("NexaTexture: read %s (%d x %d)"), *Path, T->GetSizeX(), T->GetSizeY());
+	return T;
+}
+
+// The textured surface for this piece's material word, tiled by the piece's size: the engine cube maps 0..1 across each face,
+// so the repeat is the face's extent over the set's size; the largest horizontal extent and the height stand in for every face
+// (the thin edges of a board or a wall stretch a little, which is not seen). Made once per piece; nothing when no set matches.
+void ANexaEntityActor::ApplyTexture()
+{
+	if (bCoarse || !Mesh) return;
+	const NexaRender::FTextureSet* Set = NexaRender::TextureSetFor(MaterialName);
+	if (!Set) { Textured = nullptr; return; }
+	UMaterialInterface* Base = TexturedMaterial();
+	if (!Base) return;
+	UTexture2D* C = TextureFromDisk(Set->ColorPath, true);
+	if (!C) return;
+	UTexture2D* N = TextureFromDisk(Set->NormalPath, false);
+	UTexture2D* R = TextureFromDisk(Set->RoughnessPath, false);
+	if (!Textured) Textured = UMaterialInstanceDynamic::Create(Base, this);
+	if (!Textured) return;
+	Textured->SetTextureParameterValue(TEXT("ColorMap"), C);
+	if (N) Textured->SetTextureParameterValue(TEXT("NormalMap"), N);
+	if (R) Textured->SetTextureParameterValue(TEXT("RoughnessMap"), R);
+	const FVector S = BaseTransform.GetScale3D() * 100.0;   // the piece's size in centimetres (the unit mesh is 100 cm)
+	const float Size = FMath::Max(Set->SizeCm, 1.f);
+	const float U = static_cast<float>(FMath::Max(S.X, S.Y)) / Size, V = static_cast<float>(S.Z) / Size;
+	Textured->SetVectorParameterValue(TEXT("Tiling"), FLinearColor(FMath::Max(U, 0.01f), FMath::Max(V, 0.01f), 0.f, 0.f));
+	Textured->SetScalarParameterValue(TEXT("SwapUV"), Set->bTurnQuarter ? 1.f : 0.f);
+	// pieces side by side continue one picture: the offset, in repeats, is where this piece's left edge and its foot stand
+	// along its own right and up axes, so a board shows the strip of the picture that falls on it (2026-11-06)
+	FLinearColor Offset(0.f, 0.f, 0.f, 0.f);
+	if (Set->bContinuous)
+	{
+		const FVector Right = BaseTransform.GetRotation().RotateVector(FVector::ForwardVector);   // the cube's x, along the run
+		const FVector Left = BaseTransform.GetTranslation() - Right * static_cast<float>(S.X) * 0.5f;
+		const float AlongCm = static_cast<float>(FVector::DotProduct(Left, Right)), FootCm = static_cast<float>(BaseTransform.GetTranslation().Z - S.Z * 0.5);
+		const float OffU = FMath::Fmod(AlongCm / Size, 1.f), OffV = FMath::Fmod(FootCm / Size, 1.f);
+		Offset = Set->bTurnQuarter ? FLinearColor(OffV, OffU, 0.f, 0.f) : FLinearColor(OffU, OffV, 0.f, 0.f);
+	}
+	Textured->SetVectorParameterValue(TEXT("Offset"), Offset);
+	Textured->SetVectorParameterValue(TEXT("Color"), Set->Tint);
+	Textured->SetScalarParameterValue(TEXT("Desaturate"), Set->Desaturate);
+	Textured->SetScalarParameterValue(TEXT("Roughness"), R ? 1.f : 0.85f);
+	Textured->SetScalarParameterValue(TEXT("Specular"), 0.1f);
+}
+
 void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCoarse)
 {
 	EntityId = Item.Entity; EntityName = Item.Name; bCoarse = bAsCoarse; BaseColor = Item.Color; MaterialName = Item.MadeOf;
 	Layer = bAsCoarse ? FString() : Item.Layer; System = Item.System; FlowStepM = Item.FlowStepM; FlowLengthM = Item.FlowLengthM;
+	bSeeThrough = !bAsCoarse && Item.bSeeThrough;   // the facade section's glass (2026-11-05)
 	SpinDegPerS = bAsCoarse ? 0.0 : Item.SpinDegPerS; SpinPivotCm = Item.SpinPivotCm; Outward = Item.Outward;
 	const TCHAR* ShapeName = TEXT("Cube");
 	bool bTorus = false;
@@ -154,6 +249,7 @@ void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCo
 	}
 	else if (bTorus && Proc && Proc->GetMaterial(0) != Material) Proc->SetMaterial(0, Material);
 	ApplyColor();
+	ApplyTexture();   // the material's own picture, when it has one on this machine (2026-11-05)
 	UpdateFacing();   // the piece may stand elsewhere now
 	ApplyMaterialChoice();
 	ApplyLamp();
@@ -183,6 +279,9 @@ ENexaViewDraw ANexaEntityActor::ViewDraw() const
 	// material with a tint of the same colour (ApplyColor), so the view the person chose is never overridden by a mark
 	// (2026-10-31, the owner's run of 09:15: the whole house was green glass with Real View selected)
 	if (Mark == ENexaProposalMark::Replaced) return ENexaViewDraw::Lifted;   // its new form is drawn in its place
+	// the facade section's glass (2026-11-05, the owner's reference 3): seen through in every view, so the lit room shows
+	// behind it as in the picture; a highlighted or marked pane shows its highlight or its mark as any piece does
+	if (bSeeThrough && !bHighlighted && !bCoarse && Mark == ENexaProposalMark::None) return ENexaViewDraw::Glass;
 	// a floor at a time (2026-11-04, NEXA-3's dollhouse): the walls are cut low instead of turned to glass, so what stands is
 	// drawn solid; a proposal's mark shows as its tint, as in the real view
 	if (bFloorView) return ENexaViewDraw::Solid;
@@ -227,7 +326,10 @@ void ANexaEntityActor::ApplyMaterialChoice()
 		if (UMaterialInterface* Base = GlassMaterial()) Glass = UMaterialInstanceDynamic::Create(Base, this);
 	}
 	UMaterialInstanceDynamic* GlassPtr = Glass.Get();
-	UMaterialInstanceDynamic* Use = WantGlass && GlassPtr ? GlassPtr : Material.Get();
+	// the solid surface is the material's own picture when it has one (2026-11-05); a highlighted piece shows the highlight's
+	// plain colour as every piece does
+	UMaterialInstanceDynamic* Solid = (Textured && !bHighlighted && !bCoarse) ? Textured.Get() : Material.Get();
+	UMaterialInstanceDynamic* Use = WantGlass && GlassPtr ? GlassPtr : Solid;
 	if (!Use) return;
 	const bool AsGlass = (Use == GlassPtr);
 	if (AsGlass && Mark != ENexaProposalMark::None)
@@ -236,6 +338,17 @@ void ANexaEntityActor::ApplyMaterialChoice()
 		// enough to read against the solid house around it; the design that stands keeps its own surfaces
 		GlassPtr->SetVectorParameterValue(TEXT("Color"), Mark == ENexaProposalMark::Added ? FLinearColor(0.20f, 0.78f, 0.38f, 1.f) : FLinearColor(0.92f, 0.28f, 0.24f, 1.f));
 		GlassPtr->SetScalarParameterValue(TEXT("Opacity"), 0.45f);
+	}
+	else if (AsGlass && bSeeThrough && !bSeeInside)
+	{
+		// the facade section's glass seen from outside (2026-11-05): a pane of real glass, a cool tint at a third, so the room
+		// and its light show behind it and the pane still reads as a pane
+		// darker and clearer than the first try (2026-11-06, the owner's review: the glass read as almost opaque): a fifth of a
+		// cool grey, so the room and its light show and the pane still reads as a pane; the material's own screen reflections
+		// give the sky back where the picture has it
+		GlassPtr->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.40f, 0.47f, 0.55f, 1.f));
+		GlassPtr->SetScalarParameterValue(TEXT("Opacity"), 0.22f);
+		GlassPtr->SetScalarParameterValue(TEXT("Roughness"), 0.08f);
 	}
 	else if (AsGlass)
 	{
@@ -290,6 +403,11 @@ void ANexaEntityActor::ApplyLamp()
 	// pictures showed no lamp at all); a pane glows a quarter as bright as the lamp behind it
 	const float Glow = IsLamp() ? (bNight ? 50.f : 1.f) : 12.f;
 	Material->SetVectorParameterValue(TEXT("Emissive"), On ? FLinearColor(1.6f * Glow, 1.35f * Glow, 0.95f * Glow, 1.f) : FLinearColor::Black);
+	// a pane seen through (2026-11-05) is drawn with the glass, which carries the same glow at a third: the room's light is
+	// seen through it as well as on it
+	// three times the pane's glow, because the glass is a fifth opaque and the glow shows through it by that fifth (2026-11-06:
+	// at evening the first pictures showed no warmth behind the glass at all)
+	if (Glass && bSeeThrough) Glass->SetVectorParameterValue(TEXT("Emissive"), On ? FLinearColor(1.6f * Glow, 1.25f * Glow, 0.8f * Glow, 1.f) : FLinearColor::Black);
 }
 
 // A bead of light travels from the source along the route at about a metre a second, one every few metres; a piece

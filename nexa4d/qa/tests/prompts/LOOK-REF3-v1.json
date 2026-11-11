@@ -1,0 +1,21 @@
+{
+  "_what": "Pictures of the owner's own brief in the app, to hold beside reference 3 part by part (the owner, 2026-11-08: \"the whole house not only part ... each and every part same and exact matching\"). Run by qa/tools/acceptance-journeys.ps1 -Spec; judged only for being drawn and changing as pressed.",
+  "_how": "The understanding is the live model's answer to the owner's brief of 2026-11-08 16:20, kept as the run saved it.",
+  "journeys": [
+    {
+      "id": "look-ref3-owner-brief",
+      "what": "The owner's 3 BHK brief in the reference look: the whole house at evening, closer, at night, and from the other front corner.",
+      "understanding": "third_party/ai_agent_debugging/pictures/live-verify/accept-owner-brief-live-1200x572-20261108-162007/understanding-0.json",
+      "model": "kept",
+      "watchdog_seconds": 900,
+      "request": {"proposal": "whole", "version": 0, "draft_pieces": ">0"},
+      "steps": [
+        {"do": "@realview", "expect": {"state_has": ["inside=off"]}},
+        {"do": "@zoom:0.7"},
+        {"do": "@time:night"},
+        {"do": "@time:evening"},
+        {"do": "@orbit:-60,0"}
+      ]
+    }
+  ]
+}

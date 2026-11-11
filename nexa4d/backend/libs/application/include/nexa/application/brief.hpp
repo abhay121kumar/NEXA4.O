@@ -1064,6 +1064,19 @@ inline Brief read(const std::string& sentence, const Vocabulary& v, const Learne
   wordsPass(Pass::Side);
   wordsPass(Pass::Count);
 
+  // ---- the architectural language a word names (2026-11-05, the owner's references): a role that takes a style, read
+  //      from the word's learned meaning ("modern": the style id "modern"), once a sentence; its words are the clause
+  for (std::size_t k = 0; k < t.size(); ++k) {
+    if (!isContent(k) || heads.count(k)) continue;
+    std::string as; const WordMeaning* m = learned(t[k].text, &as); const Role* r = roleOf(m);
+    if (!m || !r || r->ignored || r->takes != "style") continue;
+    if (std::any_of(b.items.begin(), b.items.end(), [&](const Item& x) { return x.role == r->id; })) continue;
+    std::size_t from = 0, to = 0; clauseOf(k, from, to);
+    Item it; it.role = r->id; it.measure = "style"; it.kind = !m->kind.empty() ? m->kind : t[k].text; it.about = t[k].text;
+    it.meaning_by = m->by; it.read_as = as; it.said = spanText(from, to);
+    b.items.push_back(it);
+  }
+
   // ---- kinds of space named with no number, and how the brief says they stand to each other (checkpoint D of the owner's
   // ruling of 2026-10-30, 20:30: "separate toilet" and "store beside kitchen" were not read at all). A kind named in the
   // singular with no number is one of it, and the reply says why; in the plural with no number, how many is said as not

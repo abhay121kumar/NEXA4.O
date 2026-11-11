@@ -1360,7 +1360,11 @@ void ANexaStudioGameMode::StepConversation(float DeltaSeconds)
 		const FString Shown = FString::Printf(TEXT("version %llu, proposal %s, inside %s, time %.2f of %.2f s%s, %d draft pieces (%d glass, %d lifted)"),
 			(unsigned long long)P->DesignVersion(), Open ? *FString::Printf(TEXT("#%llu open (%s)"), (unsigned long long)Open->id, Open->new_design ? TEXT("a whole design") : TEXT("a change")) : TEXT("none"),
 			P->SeeInside() ? TEXT("on") : TEXT("off"), P->GetTime(), P->GetDuration(), P->IsPlaying() ? TEXT(" playing") : TEXT(""), P->ProposalGhostCount(), P->GlassPieces(), P->LiftedPieces());
-		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s; %s"), ConversationStep, *Name, *State, *Shown);
+		// the room tags as drawn in this picture (2026-11-07: a control's own line reads them before the next paint, so it
+		// carried the tags of the view before - 3 tags said where the picture shows none)
+		const TSharedPtr<SNexaStudioPanel> ShotPanel = UiPanel();
+		const FString TagsDrawn = ShotPanel.IsValid() ? FString::Printf(TEXT("; tags %d [%s]"), ShotPanel->RoomTagsShown(), *ShotPanel->RoomTagNames().Left(300)) : FString();
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: step %d settled (%s) - %s; %s%s"), ConversationStep, *Name, *State, *Shown, *TagsDrawn);
 		bConversationShotTaken = true;
 		return;
 	}
@@ -1408,8 +1412,9 @@ void ANexaStudioGameMode::StepWaiting(float DeltaSeconds, UNexaProjectionSubsyst
 		LastWaitShotAt = WaitClock;
 		const FString Name = FString::Printf(TEXT("waiting-%d-%02d"), ConversationStep, WaitShotIndex++);
 		FScreenshotRequest::RequestScreenshot(FPaths::Combine(UiShotDir, Name + TEXT(".png")), true, false);
-		NEXA_UE_LOG(Display, TEXT("NexaConversation: waiting (%s) %.0f s into the request - stage %d \"%s\"; %d sketch pieces (%s); card \"%s\""), *Name, WaitClock, Stage, *Note,
-			P->SketchGhostCount(), P->SketchIsAHouse() ? TEXT("a house") : TEXT("parts as glass"), Panel.IsValid() ? *Panel->CardLabel() : TEXT("no panel"));
+		NEXA_UE_LOG(Display, TEXT("NexaConversation: waiting (%s) %.0f s into the request - stage %d \"%s\"; %d sketch pieces (%s); card \"%s\"; timeline \"%s\""), *Name, WaitClock, Stage, *Note,
+			P->SketchGhostCount(), P->SketchIsAHouse() ? TEXT("a house") : TEXT("parts as glass"), Panel.IsValid() ? *Panel->CardLabel() : TEXT("no panel"),
+			Panel.IsValid() ? *Panel->TimelineWords() : TEXT("no panel"));
 	}
 	if (!WaitSay.IsEmpty() && !bWaitSaid && WaitClock >= WaitSayAfter)
 	{

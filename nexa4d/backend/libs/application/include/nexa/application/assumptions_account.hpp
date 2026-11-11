@@ -129,16 +129,19 @@ inline std::string assumptionsAccount(const nexa::knowledge::PhysicalGraph& g, c
   const auto points = assumptionsOf(g, assumed, built);
   if (points.empty()) return {};
   struct Group { std::string heading; std::vector<const AssumedPoint*> members; };
+  // "owner's reference" (2026-11-08): a value read off the reference pictures the owner chose - the owner's ruling, never a
+  // document's rule, so it has its own heading and is never said as held against the documents NEXA read
   std::vector<Group> groups{{"Added, because nobody named them: ", {}},
                             {"Sizes the model estimated, because nobody gave them: ", {}},
                             {"Set by the documents NEXA read: ", {}},
                             {"Checked against the documents NEXA read: ", {}},
+                            {"From the reference look you chose: ", {}},
                             {"Worked out: ", {}},
                             {"NEXA's usual choice, because nobody said: ", {}}};
-  enum { Added, Estimated, Sourced, Checked, Calculated, Usual };
+  enum { Added, Estimated, Sourced, Checked, Reference, Calculated, Usual };
   for (const auto& p : points) {
     const std::size_t at = p.what == "added" ? Added : p.basis == "the model's estimate" ? Estimated : p.basis == "sourced" ? Sourced
-                         : p.basis == "checked" ? Checked : p.basis == "calculated" ? Calculated : Usual;
+                         : p.basis == "checked" ? Checked : p.basis == "owner's reference" ? Reference : p.basis == "calculated" ? Calculated : Usual;
     groups[at].members.push_back(&p);
   }
   std::string s = "What NEXA assumed, because nobody said it. Say any of it otherwise and NEXA works it out again:";

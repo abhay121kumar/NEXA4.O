@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Throwaway project for the five-views experiments (2026-11-05): the exact NEXA world, as a saved level of Static pieces, for CPU Lightmass, SSAO, instancing and offline-still measurements. Content only; no module; nothing here is product code. Copied from third_party/ai_agent_debugging/harness/five-views by e1-bake.ps1.",
+	"Modules": [],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "GameplayDebugger", "Enabled": false },
+		{ "Name": "Niagara", "Enabled": false }
+	]
+}

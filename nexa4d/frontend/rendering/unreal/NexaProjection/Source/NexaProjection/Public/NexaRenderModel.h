@@ -35,6 +35,8 @@ namespace NexaRender
 		// the second pass (2026-10-28): which way an envelope piece looks out of the thing (a wall its run's outward, the
 		// roof up), so the view draws as glass only what stands between the viewer and the inside; zero when it has no outside
 		FVector Outward = FVector::ZeroVector;
+		// the facade section's glass (2026-11-05, reference 3): seen through in every view, so the lit room shows behind it
+		bool bSeeThrough = false;
 	};
 
 	constexpr double kMetresToCm = 100.0;
@@ -49,4 +51,20 @@ namespace NexaRender
 	// built): its shape from the plan's geometry, placed at `WorldT` (the plan's own placements composed up its parents).
 	// No entity: Entity is 0, and bHasGeometry is false when the plan gives it no shape.
 	NEXAPROJECTION_API FRenderItem BuildPlanItem(const nexa::planning::PlannedEntity& E, const nexa::foundation::Transform& WorldT);
+
+	/** A texture set a material word is drawn with (2026-11-05, the owner's reference 3; textures-v1.json): the picture files
+	 *  on this machine, the size one repeat covers, a tint the colour is multiplied by, and whether the picture is turned a
+	 *  quarter so its grain runs up. A word with no set keeps its flat finish colour. */
+	struct FTextureSet
+	{
+		FString Material, SetId, ColorPath, NormalPath, RoughnessPath;
+		float SizeCm = 100.f;
+		FLinearColor Tint = FLinearColor::White;
+		float Desaturate = 0.f;   // 0 the picture's own colour, 1 grey (a tan stone set standing in for a grey one)
+		bool bTurnQuarter = false;
+		bool bContinuous = false;  // pieces side by side continue one picture (the boards of a clad wall), by where each stands
+	};
+	NEXAPROJECTION_API FString LoadTextureCatalogue(const FString& JsonPath);   // reads the file once; returns what is wrong or missing, or empty
+	NEXAPROJECTION_API const FTextureSet* TextureSetFor(const FString& MaterialName);
+	NEXAPROJECTION_API int32 TextureSetCount();
 }

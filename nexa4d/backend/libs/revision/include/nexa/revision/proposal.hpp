@@ -117,6 +117,11 @@ struct Proposal {
   ProposalValidation validation;                     // the checks of a build, as they found the plan
   std::shared_ptr<const TrialWorld> trial;           // a whole design: its plan built apart from the screen, for its checks
   CostEstimate before, after;                        // the standing design and the proposed one, priced the same way
+  // a whole design changed in words before approval: the draft it changes, priced the same way, so the change itself is said
+  // priced or not (2026-11-07, checkpoint 3: "A change to a room, floor, roof or fitting must recalculate its affected
+  // quantities and cost; an unpriced change is not zero" - "make roof flat" on the draft said only the draft's total)
+  bool revises_draft = false;
+  CostEstimate draft_before;
   enum class Status { Open, Approved, Rejected, Stale, Failed } status = Status::Open;
 
   bool open() const { return status == Status::Open; }
@@ -171,6 +176,18 @@ inline std::string asHeading(std::string s) {
   return s;
 }
 
+/** What a change costs, as one line (`label`: "this change", or the draft's change named): the plinth area it adds or takes
+ *  away priced, or - when it keeps the plinth area - not priced and why, never a zero (checkpoint F, the owner's answer 1;
+ *  the review of 2026-11-07, checkpoint 3: "an unpriced change is not zero"). */
+inline std::string changeCostLine(const CostEstimate& before, const CostEstimate& after, const std::string& label) {
+  const double more = after.total - before.total;
+  if (std::fabs(more) < 1.0)
+    return label + ": not priced - the rates price a building by its plinth area, which this change keeps at " + cost_detail::num(after.area_m2)
+         + " m2, so they cannot see it; a bill of quantities would, and NEXA has no schedule of rates of the place to price one";
+  return label + ": estimated " + moneyWords(std::fabs(more), after.currency) + (more > 0.0 ? " more" : " less") + " (the plinth area " + cost_detail::num(before.area_m2)
+       + " m2 becomes " + cost_detail::num(after.area_m2) + " m2)";
+}
+
 /** The short summary a person reads first (the owner's own example: "Add fourth floor: estimated X; revised total Y"). */
 inline std::string proposalSummary(const Proposal& p, const EstimateContext& ctx) {
   std::string s = asHeading(p.sentence()) + ": ";
@@ -179,6 +196,12 @@ inline std::string proposalSummary(const Proposal& p, const EstimateContext& ctx
     // a whole design: its own estimate, beside what the design that stands costs when one does
     s += "estimated " + moneyWords(p.after.total, p.after.currency) + (p.before.available ? " (the one that stands: " + moneyWords(p.before.total, p.before.currency) + ")" : std::string());
     if (!p.after.complete) s += " (preliminary: " + std::to_string(p.after.not_priced.size()) + " kinds of work not priced)";
+    // the draft changed in words: what the change itself costs, or that these rates cannot see it (2026-11-07)
+    if (p.revises_draft && p.draft_before.available && !p.said.empty()) {
+      const double more = p.after.total - p.draft_before.total;
+      s += std::fabs(more) < 1.0 ? "; \"" + p.said.back() + "\" is not priced by these rates (the plinth area does not change)"
+                                 : "; \"" + p.said.back() + "\" " + moneyWords(std::fabs(more), p.after.currency) + (more > 0.0 ? " more" : " less");
+    }
   }
   else {
     const double more = p.increment();
@@ -200,21 +223,20 @@ inline std::vector<std::string> proposalCostLines(const Proposal& p, const Estim
   const CostEstimate& a = p.after;
   if (!a.available) { out.push_back("not priced: " + (a.not_priced.empty() ? std::string("no rates") : a.not_priced.front())); return out; }
   if (p.new_design) {
-    // a whole design: the estimate as a built one is said, and the budget; nothing is "more" or "less" of a house not built
-    std::vector<std::string> lines = estimateLines(a);
-    if (const std::string b = budgetWords(a, ctx); !b.empty()) lines.insert(lines.end() - 1, b);
+    // a whole design: the estimate as a built one is said, as the table (2026-11-07, checkpoint 3), and the budget in it;
+    // nothing is "more" or "less" of a house not built - but a draft changed in words says what that change costs
+    std::vector<std::string> lines = costTable(a, ctx);
+    if (p.revises_draft && p.draft_before.available && !p.said.empty())
+      lines.insert(lines.begin(), changeCostLine(p.draft_before, a, "this change to the draft (\"" + p.said.back() + "\")"));
     return lines;
   }
   const double more = p.increment();
   // a change the plinth-area rate cannot see is not priced, never "nothing more" (checkpoint F, the owner's answer 1: "Do not
   // say a room or roof change costs nothing just because a plinth-area rate does not change")
-  if (std::fabs(more) < 1.0)
-    out.push_back("this change: not priced - the rates price a building by its plinth area, which this change keeps at " + cost_detail::num(a.area_m2)
-                  + " m2, so they cannot see it; a bill of quantities would, and NEXA has no schedule of rates of the place to price one");
-  else
-    out.push_back("this change: estimated " + moneyWords(std::fabs(more), a.currency) + (more > 0.0 ? " more" : " less") + " (the plinth area " + cost_detail::num(p.before.area_m2) + " m2 becomes " + cost_detail::num(a.area_m2) + " m2)");
+  out.push_back(changeCostLine(p.before, a, "this change"));
   out.push_back(std::fabs(more) < 1.0 ? "the total stays " + moneyWords(a.total, a.currency) + ", without this change in it"
                                       : "revised total " + moneyWords(a.total, a.currency) + " (now " + moneyWords(p.before.total, a.currency) + ")");
+  for (const auto& c : a.lines) out.push_back(storeyLine(c, a.currency));   // the quantities after it, measured again (checkpoint 3)
   if (!a.not_priced.empty()) out.push_back("incomplete: not priced - " + notPricedNames(a));
   if (!a.local) out.push_back(a.local_words);   // checkpoint E: the rates are not the place's own, or nobody said where
   if (const std::string b = budgetWords(a, ctx); !b.empty()) out.push_back(b);
@@ -350,6 +372,7 @@ inline ProposeOutcome proposeDesign(const std::string& sentence, nexa::applicati
   if (!p.trial->ok) { out.reply = "NEXA could not build that plan even apart from the screen: " + p.trial->detail + ". Nothing is proposed."; return out; }
   if (!revisions.empty()) p.before = estimateCost(standing, book, ctx);
   p.after = estimateCost(planned.plan, book, ctx);
+  if (revising && revising->new_design) { p.revises_draft = true; p.draft_before = revising->after; }
   p.words = "This would build the " + thing + " (" + std::to_string(p.trial->state.ids.size()) + " pieces)"
           + (revisions.empty() ? std::string("; nothing is built yet.")
                                : " in place of the " + nexa::application::amendment_detail::thingWord(revisions.current().understanding.validated.graph) + " that stands ("

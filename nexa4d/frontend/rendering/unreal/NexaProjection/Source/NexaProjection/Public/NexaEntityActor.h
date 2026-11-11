@@ -71,6 +71,9 @@ public:
 	ENexaProposalMark ProposalMark() const { return Mark; }
 	const FString& LayerName() const { return Layer; }
 	static bool GlassMaterialAvailable();   // the plugin's own translucent material is there (a package missing it cannot see inside)
+	static bool TexturedMaterialAvailable();   // the plugin's textured material is there (2026-11-05): a material word with a set on disk shows its picture
+	bool UsingTexture() const { return Textured != nullptr; }
+	bool SeeThrough() const { return bSeeThrough; }   // the facade section's glass: seen through in every view (2026-11-05)
 	// The look of a building (2026-11-04, the owner's request, copied from NEXA-3's web viewer), all view only:
 	//   a floor at a time  while on, the piece is drawn solid; a wall of the shown storey is cut at the plane above its floor
 	//                      (outer walls at OuterCm, partitions at InnerCm - NEXA-3's dollhouse cuts, 1400 and 1150 mm), and a
@@ -114,6 +117,11 @@ private:
 	double AmbientYawDeg = 0.0;               // the turn applied now (view only)
 	bool bSeeInside = false, bGlassApplied = false;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Glass;   // made on first use, kept
+	// the material's own picture (2026-11-05, the owner's reference 3): the textured material with the set's colour, normal and
+	// roughness, made when the material word has a set on this machine; the flat surface stays for highlighting and as the fallback
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Textured;
+	bool bSeeThrough = false;
+	void ApplyTexture();                      // the picture for this piece's material word, if any, tiled by the piece's size
 	float LastGlow = -1.f;
 	void ApplyMaterialChoice();               // the surface or the glass, by the view, the layer and the viewpoint
 	// the second pass (2026-10-28)

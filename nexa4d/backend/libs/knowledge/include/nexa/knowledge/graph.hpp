@@ -217,9 +217,12 @@ struct BriefRead {
   // meaning a source gives (said to the person, never built); 0 when no word of the brief says a number of storeys
   int level_count = 0;
   std::string level_word, level_said, level_by, level_source, level_quote, level_other, level_other_source;
-  /** Nothing the design is asked to hold: no spaces, no relations between them, no number of storeys (the facts alone
-   *  ask nothing of the design yet, so a brief of only those plans as it did). */
-  bool empty() const { return spaces.empty() && relations.empty() && level_count == 0; }
+  // the architectural language a word of the brief names (2026-11-05: "modern", a style id of the style catalogue),
+  // the word, the words it was read from, and who gave the meaning; empty when no word names one
+  std::string style, style_word, style_said, style_by, style_source;
+  /** Nothing the design is asked to hold: no spaces, no relations between them, no number of storeys, no style (the
+   *  facts alone ask nothing of the design yet, so a brief of only those plans as it did). */
+  bool empty() const { return spaces.empty() && relations.empty() && level_count == 0 && style.empty(); }
   bool anything() const { return !empty() || !facts.empty() || !place.empty(); }
 };
 
@@ -719,6 +722,8 @@ inline Json toJson(const PhysicalGraph& g) {
     j["brief"] = {{"spaces", spaces}, {"level_count", g.brief.level_count}, {"level_word", g.brief.level_word}, {"level_said", g.brief.level_said},
                   {"level_by", g.brief.level_by}, {"level_source", g.brief.level_source}, {"level_quote", g.brief.level_quote},
                   {"level_other", g.brief.level_other}, {"level_other_source", g.brief.level_other_source}};
+    if (!g.brief.style.empty())   // 2026-11-05: the style a word of the brief names
+      j["brief"]["style"] = {{"id", g.brief.style}, {"word", g.brief.style_word}, {"said", g.brief.style_said}, {"by", g.brief.style_by}, {"source", g.brief.style_source}};
     // checkpoint D (2026-10-30): how the kinds stand to each other, and what else the brief says (written only when there are some)
     if (!g.brief.relations.empty()) {
       Json rel = Json::array();
@@ -874,6 +879,11 @@ inline ReadOutcome fromJson(const Json& j, PhysicalGraph& g) {
     g.brief.level_word = detail::str(b, "level_word"); g.brief.level_said = detail::str(b, "level_said"); g.brief.level_by = detail::str(b, "level_by");
     g.brief.level_source = detail::str(b, "level_source"); g.brief.level_quote = detail::str(b, "level_quote");
     g.brief.level_other = detail::str(b, "level_other"); g.brief.level_other_source = detail::str(b, "level_other_source");
+    if (b.contains("style") && b.at("style").is_object()) {
+      const Json& st = b.at("style");
+      g.brief.style = detail::str(st, "id"); g.brief.style_word = detail::str(st, "word"); g.brief.style_said = detail::str(st, "said");
+      g.brief.style_by = detail::str(st, "by"); g.brief.style_source = detail::str(st, "source");
+    }
   }
   if (j.contains("dimensions") && j.at("dimensions").is_array())
     for (const Json& d : j.at("dimensions")) {

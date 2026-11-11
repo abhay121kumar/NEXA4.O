@@ -63,6 +63,8 @@ Allowed `#include` edges (checked by `tools/validation/check-dependencies.ps1`):
 | interaction | foundation, world, transactions, runtime, intent, planning, creation, interaction |
 | knowledge | foundation, third_party, knowledge (what a local model says about a thing, typed and validated; it must never see world, plan or renderer types) |
 | application | foundation, intent, knowledge, planning, third_party, application (the understanding pipeline and the world planning service: `planning_service.hpp` converts a validated knowledge graph into a PhysicalSystemPlan and asks the capability registry which registered provider builds it; it never includes `creation` - no concrete provider header - and never an adapter. Providers and adapters are registered by the composition root of the running app: Studio `NexaComposition.h`, the CLI, a test. Checkpoint N1, 2026-09-13) |
+| revision | foundation, world, transactions, intent, knowledge, planning, creation, application, third_party, revision (a sentence applied to the standing thing as a plan difference, proposed, priced, approved, taken back and put back: one change path for the Studio and the CLI, N8, 2026-10-14) |
+| dialogue | foundation, world, transactions, intent, knowledge, planning, creation, learning, application, revision, third_party, dialogue (the one conversation NEXA holds about a thing: its state and what a sentence means in that state, once, for every front end - the owner's ruling of 2026-11-06, "brain should be one"; a front end includes it, shows what comes back and decides nothing) |
 | adapters/* | any libs; never another adapter; may include its external SDK |
 | apps/* | any libs and adapters |
 | tests/* | anything |

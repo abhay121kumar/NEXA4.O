@@ -11,7 +11,7 @@ $env:PATH = "$DK;" + $env:PATH
 $env:TMP = "$N4\builds\ue\tmp"; $env:TEMP = $env:TMP
 $Dir = Join-Path $N4 'third_party\ai_agent_debugging\logs\build'
 $Log = Join-Path $Dir "syntax-$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
-$libs = 'application','foundation','intent','knowledge','planning','world','learning','creation','transactions','constraints','behaviour','revision','models','runtime','interaction'
+$libs = 'application','foundation','intent','knowledge','planning','world','learning','creation','transactions','constraints','behaviour','revision','dialogue','models','runtime','interaction'
 $inc = @()
 foreach ($l in $libs) { $p = "$N4/backend/libs/$l/include"; if (Test-Path -LiteralPath $p) { $inc += "-I`"$p`"" } }
 $inc += "-I`"$N4/third_party`""

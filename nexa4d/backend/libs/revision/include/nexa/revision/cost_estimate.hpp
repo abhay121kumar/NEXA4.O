@@ -379,19 +379,42 @@ inline std::string notPricedNames(const CostEstimate& e) {
   return s;
 }
 
+/** The kinds of work not priced, by their short names only ("services, equipment, tax, fees and contingency"): the parts of
+ *  the price that are not priced, or, with no parts, the head of each line left out. */
+inline std::string notPricedShort(const CostEstimate& e, std::size_t* count = nullptr) {
+  std::vector<std::string> names;
+  for (const auto& p : e.parts) if (!p.priced) names.push_back(p.name);
+  if (e.parts.empty())
+    for (const auto& n : e.not_priced) names.push_back(n.substr(0, std::min(n.find(": "), n.find(" ("))));
+  if (count) *count = names.size();
+  std::string s;
+  for (std::size_t k = 0; k < names.size(); ++k) s += (k == 0 ? "" : k + 1 == names.size() ? " and " : ", ") + names[k];
+  return s;
+}
+
 /** Where the rates come from, in one line: the document, its date and place, and what that means for this estimate. */
 inline std::string ratesLine(const CostEstimate& e) {
   return "rates: " + e.source_short + "; rates of that date, not brought to today's prices";
+}
+
+/** One storey's row of the estimate (the owner's review of 2026-11-07, checkpoint 3: "measured quantity, rate and source,
+ *  subtotal"): its plinth area measured on the plan, the rate and the document's row it comes from, what it comes to. */
+inline std::string storeyLine(const CostLine& c, const std::string& currency) {
+  return c.storey + ": " + cost_detail::num(c.area_m2) + " m2 of plinth area"
+       + (c.priced ? " x " + moneyWords(c.rate, currency) + " a m2 (row \"" + c.row + "\") = " + moneyWords(c.amount, currency) : " - not priced")
+       + (c.why_not.empty() ? std::string() : " (" + c.why_not + ")");
 }
 
 /** The estimate in the few lines a person reads first: the total and what it is made of, what is left out, the rates. */
 inline std::vector<std::string> estimateLines(const CostEstimate& e) {
   std::vector<std::string> out;
   if (!e.available) { out.push_back("not priced: " + (e.not_priced.empty() ? std::string("no rates") : e.not_priced.front())); return out; }
+  // a complete total and a partial estimate are told apart in the line itself (2026-11-07, checkpoint 3)
+  const std::string whole = e.complete ? " - the whole price by these rates" : " - a partial estimate, not the whole price";
   out.push_back(e.tax_words.empty()
-      ? "estimated " + moneyWords(e.total, e.currency) + ", the base work alone, by the plinth area of " + cost_detail::num(e.area_m2) + " m2"
+      ? "estimated " + moneyWords(e.total, e.currency) + ", the base work alone, by the plinth area of " + cost_detail::num(e.area_m2) + " m2" + whole
       : "estimated " + moneyWords(e.total, e.currency) + ": " + moneyWords(e.civil, e.currency) + " by the plinth area of " + cost_detail::num(e.area_m2)
-            + " m2, and " + e.tax_words + " " + moneyWords(e.tax, e.currency));
+            + " m2, and " + e.tax_words + " " + moneyWords(e.tax, e.currency) + whole);
   if (!e.not_priced.empty()) out.push_back("incomplete: not priced - " + notPricedNames(e));
   if (!e.local) out.push_back(e.local_words);   // checkpoint E: whose rates these are, when not the place's own
   out.push_back(ratesLine(e));
@@ -401,8 +424,7 @@ inline std::vector<std::string> estimateLines(const CostEstimate& e) {
 /** The whole estimate, for "explain": every line priced or not, what is left out and why, every basis. */
 inline std::vector<std::string> estimateDetail(const CostEstimate& e) {
   std::vector<std::string> out;
-  for (const auto& c : e.lines)
-    out.push_back(c.storey + ": " + cost_detail::num(c.area_m2) + " m2" + (c.priced ? " x " + moneyWords(c.rate, e.currency) + " (\"" + c.row + "\") = " + moneyWords(c.amount, e.currency) : " - not priced") + (c.why_not.empty() ? std::string() : " (" + c.why_not + ")"));
+  for (const auto& c : e.lines) out.push_back(storeyLine(c, e.currency));
   for (const auto& n : e.not_priced) out.push_back("not priced: " + n);
   // checkpoint F: each part of the price, and the quantities a bill of quantities would price
   for (const auto& p : e.parts) if (p.priced) out.push_back(p.name + ": " + moneyWords(p.amount, e.currency) + " (" + p.what + ")");
@@ -425,19 +447,45 @@ inline std::string budgetWords(const CostEstimate& e, const EstimateContext& ctx
   const double b = *ctx.budget;
   std::string w = "your budget " + moneyWords(b, e.currency) + ": ";
   // a price that leaves kinds of work out is never "within" the budget (the owner's ruling of 2026-10-30, answer 2: "Never
-  // call a partial estimate 'within budget'"): the part priced is held against it, and the line says it shows no fit
+  // call a partial estimate 'within budget'"), and what is left of it is unknown until everything is priced (the owner's
+  // review of 2026-11-07, checkpoint 3: "show the remaining budget as unknown, not as money available to spend" - the
+  // line said "INR 14.62 lakh under it")
   if (!e.complete) {
-    if (e.total <= b) w += "the parts priced come to " + moneyWords(e.total, e.currency) + ", " + moneyWords(b - e.total, e.currency)
-                         + " under it; the estimate is preliminary (not everything is priced), so it does not show the design fits";
+    if (e.total <= b) {
+      std::size_t n = 0;
+      const std::string unpriced = notPricedShort(e, &n);
+      std::string why = unpriced.empty() ? std::string() : unpriced + (n == 1 ? " is" : " are") + " not priced yet";
+      if (!e.local) why += (why.empty() ? "" : ", and ") + std::string("the rates are not the place's own");
+      if (why.empty()) why = "not every part is within the rates";
+      w += "remaining unknown - the parts priced come to " + moneyWords(e.total, e.currency) + ", a preliminary estimate; " + why
+         + ", so what is left to spend is not known";
+    }
     else w += "the parts priced alone come to " + moneyWords(e.total, e.currency) + ", over it by " + moneyWords(e.total - b, e.currency) + ", and more is not priced yet";
   }
   else if (e.total <= b) w += "within it, " + moneyWords(b - e.total, e.currency) + " left";
   else w += "over it by " + moneyWords(e.total - b, e.currency);
-  if (e.area_m2 > 0.0 && e.total > 0.0) {
+  // the area the money would cover, at the price's own average rate: said of a whole price, or of one already over the money
+  // (a partial price under it would present the unpriced work as room to grow)
+  if (e.area_m2 > 0.0 && e.total > 0.0 && (e.complete || e.total > b)) {
     char area[48]; std::snprintf(area, sizeof area, "%.0f", b / (e.total / e.area_m2));
     w += std::string("; at this design's average rate it covers about ") + area + " m2 of plinth area";
   }
   return w;
+}
+
+/** The estimate as the short table a person reads (the owner's review of 2026-11-07, checkpoint 3: "a concise table with
+ *  item/category, measured quantity, rate and source, subtotal, priced total, unpriced items, and budget. Distinguish a
+ *  complete total from a partial estimate"): the priced total, whole or partial; each storey's measured plinth area x its
+ *  rate (the document's row) = its subtotal; what is not priced; whose rates when not the place's; the budget against it;
+ *  the document. Every row is the estimate's own data. */
+inline std::vector<std::string> costTable(const CostEstimate& e, const EstimateContext& ctx) {
+  std::vector<std::string> out = estimateLines(e);
+  if (!e.available) return out;
+  std::vector<std::string> rows;
+  for (const auto& c : e.lines) rows.push_back(storeyLine(c, e.currency));
+  out.insert(out.begin() + 1, rows.begin(), rows.end());
+  if (const std::string b = budgetWords(e, ctx); !b.empty()) out.insert(out.end() - 1, b);
+  return out;
 }
 
 }  // namespace nexa::revision

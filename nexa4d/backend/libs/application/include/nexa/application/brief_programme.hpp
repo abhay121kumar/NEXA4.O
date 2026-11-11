@@ -44,6 +44,14 @@ inline nexa::knowledge::BriefRead briefRead(const std::string& sentence, const V
     const bool levels = r->request_reads_it_as == "level_count";
     // the plot it stands in, its two plan sizes in metres (checkpoint G): the role that holds the thing, as the data says
     if (r->holds_the_thing && it.values_si.size() == 2 && out.site_m.empty()) out.site_m = it.values_si;
+    // the architectural language a word names (2026-11-05): the style the design is built in, with who gave the reading
+    if (r->request_reads_it_as == "style" && !it.kind.empty()) {
+      if (out.style.empty()) {
+        out.style = it.kind; out.style_word = it.about; out.style_said = it.said; out.style_by = it.meaning_by;
+        if (meaning) out.style_source = meaning->source;
+      }
+      continue;
+    }
     if (!space && !levels && !it.from_also) {
       // what else the brief says, kept as it was read: the role, the values, the person's words, who gave the meaning
       nexa::knowledge::BriefFact f;

@@ -238,5 +238,26 @@ int main(int argc, char** argv) {
     h.check("C7_carving_is_deterministic", again.toJson() == layoutSpaces({Space("chamber", 1, 0.0, 0), inside(Space("closet", 1), "chamber")}, Storeys(1), plot, 0.25).toJson());
   }
 
+  // ---- R (2026-11-07, the owner's run of 17:15: every room laid out as big as every other, a bathroom as big as a
+  //      bedroom): rooms nobody sized share their floor by what each is for - a weight from the least area of its use - and
+  //      a size someone gave still wins. The 30 by 40 feet plot of the owner's brief (9.14 m by 12.19 m), one floor
+  {
+    const Footprint owners{9.14, 12.19};
+    const std::vector<RequestedSpace> programme{Space("bedroom_1", 1, 0.0, 0), Space("bedroom_2", 1, 0.0, 0), Space("bedroom_3", 1, 0.0, 0), Space("bathroom_3", 1, 0.0, 0)};
+    const auto layout = layoutSpaces(programme, Storeys(1), owners, 0.25);
+    double smallestBedroom = 1e9, bathroom = 0.0;
+    for (const auto& r : layout.regions) { if (r.part_id == "bathroom_3") bathroom = r.area_m2(); else smallestBedroom = std::min(smallestBedroom, r.area_m2()); }
+    h.check("R1_a_bathroom_nobody_sized_is_smaller_than_every_bedroom_nobody_sized", layout.complete() && bathroom > 0.0 && bathroom < smallestBedroom,
+            std::to_string(bathroom) + " m2 against " + std::to_string(smallestBedroom) + " m2");
+    std::vector<RequestedSpace> sized = programme; sized[3].min_area_m2 = 12.0;
+    const auto withSize = layoutSpaces(sized, Storeys(1), owners, 0.25);
+    double sizedBath = 0.0; for (const auto& r : withSize.regions) if (r.part_id == "bathroom_3") sizedBath = r.area_m2();
+    h.check("R2_a_size_someone_gave_still_wins_over_the_share_by_use", withSize.complete() && sizedBath + 1e-6 >= 12.0, std::to_string(sizedBath) + " m2");
+    h.check("R3_the_shares_by_use_are_the_vocabularys_least_areas",
+            nexa::planning::vocabulary::roomShareOf("Living Room") == 9.5 && nexa::planning::vocabulary::roomShareOf("Bedroom 2") == 7.5 && nexa::planning::vocabulary::roomShareOf("Kitchen") == 5.0
+                && nexa::planning::vocabulary::roomShareOf("Bathroom 1") == 2.8 && nexa::planning::vocabulary::roomShareOf("Toilet") == 1.1 && nexa::planning::vocabulary::roomShareOf("Utility Room") == 7.5,
+            "");
+  }
+
   return h.finish(argc > 1 ? argv[1] : "space-layout-result.json");
 }

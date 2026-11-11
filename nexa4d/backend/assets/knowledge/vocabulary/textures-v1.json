@@ -1,0 +1,19 @@
+{
+  "schema": "nexa.textures.v1",
+  "written": "2026-11-05",
+  "what_this_is": "The texture sets the Studio draws a material word with, when the set is on this machine: a colour map, a normal map and a roughness map, each a picture file read at run time from the folder named here (relative to this file), the size one repeat of the picture covers on the wall, a tint the colour map is multiplied by (1,1,1 leaves it as it is), and whether the picture is turned a quarter so its grain runs up. A word with no set here keeps its flat finish colour (finishes-v1.json). Every set is CC0 from ambientCG, fetched with the owner's approval and recorded with its size, sha256 and licence page in the downloads record beside the sets.",
+  "folder": "../../../../third_party/ai_agent_debugging/scratch/five-views/materials",
+  "downloads_record": "downloads.json",
+  "sources": {
+    "ambientcg-cc0": { "title": "ambientCG, every asset published under CC0 1.0", "url": "https://ambientcg.com/license", "kind": "a public-domain texture library" },
+    "owner-2026-11-05-references": { "title": "the owner's reference 3 (the corner section chosen 2026-11-05 23:05); the owner approved these two downloads at 23:40", "kind": "the person's own ruling", "by": "person" }
+  },
+  "sets": [
+    { "material": "ledge stone", "set": "Bricks034", "folder": "Bricks034/maps", "color": "Bricks034_2K-JPG_Color.jpg", "normal": "Bricks034_2K-JPG_NormalGL.jpg", "roughness": "Bricks034_2K-JPG_Roughness.jpg",
+      "size_cm": 140, "tint": [1.40, 1.18, 1.00], "desaturate": 0.35, "turn_quarter": false, "continuous": true, "source": "owner-2026-11-05-references",
+      "basis": "reference 3's pier is dark grey stacked stone in thin courses, measured 68,42,29 of 255 in the sunset light (the picture, pixels 500-540 x 260-420). Bricks034 (dark grey, thin stacked courses, mean 103,103,106) is the catalogue's set for it; the tint takes it to about 80 and a touch warm; one repeat set to 1.4 m gives courses of about 7 cm; the courses run on across the bay's pieces by where each stands (2026-11-06, after the owner's review: Bricks109A, tan and irregular, had been my wrong pick and read as brick)" },
+    { "material": "wood siding", "set": "WoodSiding004", "folder": "WoodSiding004/maps", "color": "WoodSiding004_2K-JPG_Color.jpg", "normal": "WoodSiding004_2K-JPG_NormalGL.jpg", "roughness": "WoodSiding004_2K-JPG_Roughness.jpg",
+      "size_cm": 100, "tint": [3.30, 2.90, 2.85], "turn_quarter": true, "continuous": true, "source": "owner-2026-11-05-references",
+      "basis": "reference 3's cladding is warm dark-brown boards standing up with the grain showing. WoodSiding004 is dark planks lying across (mean colour 68,55,48 of 255): turned a quarter, one repeat set to 1.0 m so a plank is about as wide as a board, continued across the boards by where each stands so the grain runs on from board to board, and brightened and warmed towards the picture's brown (2026-11-06, after the owner's review: each board had shown a 6 percent strip of one plank, black and grainless)" }
+  ]
+}

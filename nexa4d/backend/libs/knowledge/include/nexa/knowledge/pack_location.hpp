@@ -117,11 +117,20 @@ inline constexpr const char* kBriefDefinitionsFile = "brief-word-definitions-v1.
 /** The rates a design is priced with (2026-10-30, the owner's budget-aware design), in the same folder: one official, dated
  *  document of a named place, each rate with its page (nexa/revision/cost_estimate.hpp reads it). */
 inline constexpr const char* kPlinthAreaRatesFile = "plinth-area-rates-v1.json";
+/** The price book of a finished house's list (2026-11-08, the owner: everything bought where the deal is best), in the same
+ *  folder: Indian stores' offers per item, the official norms of materials and labour per unit of work, and wages, each
+ *  with its source (nexa/revision/bill_of_materials.hpp reads it). */
+inline constexpr const char* kPriceBookFile = "price-book-v1.json";
 /** The places NEXA recognises in a person's words (2026-10-30, checkpoint E: India's official list of states and union
  *  territories, and the places its documents say they are for), in the same folder (nexa/application/place.hpp reads it). */
 inline constexpr const char* kPlacesFile = "places-v1.json";
 /** The finishes and colours NEXA draws materials with, each with its source (2026-10-31). */
 inline constexpr const char* kFinishesFile = "finishes-v1.json";
+/** The architectural languages a storeyed thing can be built in, each number with its source (2026-11-05, the owner's
+ *  references): read by the storey planner and the envelope through nexa/planning/styles.hpp. */
+inline constexpr const char* kStylesFile = "styles-v1.json";
+/** The texture sets the Studio draws a material word with, when the set is on this machine (2026-11-05, reference 3). */
+inline constexpr const char* kTexturesFile = "textures-v1.json";
 /** The world around a building and the light it stands in - the times of day, the ground, a road, the trees - each with its
  *  source (2026-11-04, the owner's request: the look of the owner's NEXA-3 viewer). Read by the Studio's view only. */
 inline constexpr const char* kLookFile = "look-v1.json";

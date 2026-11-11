@@ -42,11 +42,12 @@ public:
 	void SetViewInsets(float LeftFraction, float RightFraction);
 
 	/**
-	 * The ground a building stands on (2026-11-05, the owner's review: "avoid showing the underside of the building"). While
-	 * one is set the eye stays at least GroundMarginCm above it: a tilt that would carry it lower is not taken (the turn of the
-	 * same drag still is), and a pose that would put it lower - a zoom, a pan, the ease, a preset - stands at that height
-	 * instead. The game mode sets it outdoors while a building stands; with none (the white room, nothing built) the camera
-	 * goes anywhere, over the top and underneath, as the note above says.
+	 * The ground a building stands on. The owner's review of 2026-11-05, item G, word for word: "Avoid showing the underside of
+	 * the building as the default view". The default view is the one NEXA chooses: when it frames a thing (FitTo) and the
+	 * angle then would put the eye under this ground, the view goes back to the home angle, above it. The person's own turning,
+	 * tilting, zooming and panning are never limited by it (the owner, 2026-11-07: "earlier I was able to rotate ... I never
+	 * said you to make changes here"; mistake 195 - from 2026-11-05 to 2026-11-07 it held the eye 0.5 m above the ground).
+	 * The game mode sets it outdoors while a building stands.
 	 */
 	void SetGround(bool bHas, float InGroundZCm);
 	bool HasGround() const { return bHasGround; }

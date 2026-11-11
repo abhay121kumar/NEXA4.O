@@ -82,6 +82,8 @@ public:
 	FString PressControl(const FString& Name);
 	/** The name the card shows at the top right ("House - sketch, still working"), for the harness's log beside a picture. */
 	FString CardLabel() const { return WorldLabel().ToString(); }
+	/** What the timeline strip reads, "time | stage | duration", for the harness's log beside a picture (2026-11-07). */
+	FString TimelineWords() const;
 	/** The share of the view's width the left column takes, so the camera frames the thing in the rest of it. */
 	float LeftColumnFraction() const;
 	/** The share a card open on the right takes. Every card is a tab of the one card on the left now, so it is 0. */
@@ -181,6 +183,7 @@ private:
 	FText TimeLabel() const;
 	FText StageLabel() const;   // N9: the construction stage at the current time
 	FText DurationLabel() const;
+	bool ThinkingWithNothingToPlay() const;   // 2026-11-07: the strip says NEXA is thinking, not 0.00 s
 	FText PlayGlyph() const;
 	FText LiveLabel() const;
 	FText StatusLabel() const;

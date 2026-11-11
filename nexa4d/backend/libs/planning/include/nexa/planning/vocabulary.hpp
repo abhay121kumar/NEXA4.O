@@ -206,6 +206,24 @@ inline bool roomSaysBathing(const std::string& name) {
 }
 
 /**
+ * The share of its floor a room takes when nobody gave its size (2026-11-07, the owner's run of 17:15: every room was laid
+ * out as big as every other, a bathroom as big as a bedroom): the least floor area India's National Building Code 2016
+ * (Part 4, clause 5.4) asks of a room of that use, as NEXA-3's validation table carries it (NEXA-3's
+ * docs/architecture/validation-and-checks.md, section 1.1, from InfraLens' thumb rules, marked there to be checked against
+ * the BIS text; its mapping: the living room is the 9.5 m2 "first" room, bedrooms 7.5 m2): a room people live in 9.5 m2,
+ * every other habitable room 7.5 m2, a kitchen 5.0 m2, a bath with a WC 2.8 m2, a WC alone 1.1 m2. Only a weight when a
+ * floor is shared out - never a size the room must have - so a floor too small for these builds as before. A room whose
+ * use has no least area on this machine (a store, a passage, a name NEXA cannot read) shares as a habitable room.
+ */
+inline double roomShareOf(const std::string& name) {
+  const std::string p = roomPurposeOf(name);
+  if (p == "live") return 9.5;
+  if (p == "cook") return 5.0;
+  if (p == "wash") return roomSaysBathing(name) ? 2.8 : 1.1;
+  return 7.5;
+}
+
+/**
  * Whether the words say this is a place people LIVE in (inside the home, 2026-10-27): home, house, dwelling,
  * residence, family, flat, apartment, villa, bungalow, cottage, cabin, hostel, "live"/"living". A school, an office
  * or a workshop is not one, and gets no rooms to sleep or cook in assumed for it. What people do, not a category.

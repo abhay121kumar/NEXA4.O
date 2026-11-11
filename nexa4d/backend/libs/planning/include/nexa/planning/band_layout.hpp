@@ -31,13 +31,19 @@ struct LayoutOptions {
   double wall_height_m = 2.7;
 };
 
-/** One space in a band, in band order. `area_said`: its minimum area came from the request or the understanding. */
+/** One space in a band, in band order. `area_said`: its minimum area came from the request or the understanding.
+ *  `share_m2`: its weight when nobody gave its area, by what it is for (vocabulary roomShareOf, 2026-11-07); 0 when the
+ *  case carries none, and the space shares evenly as before. */
 struct BandSpaceCase {
   std::string id, part_id, name;
   double min_area_m2 = 0.0;
   bool area_said = false;
   std::string beside;   // the part id of the space it stands beside (checkpoint G), or empty
+  double share_m2 = 0.0;
 };
+
+/** A space's weight in its band: the area it must have, else its share by what it is for, else one. */
+inline double spaceWeight(const BandSpaceCase& s) { return s.min_area_m2 > 0.0 ? s.min_area_m2 : s.share_m2 > 0.0 ? s.share_m2 : 1.0; }
 
 /** One band of one level, in the planner's own frame (metres, footprint frame, origin centred). */
 struct BandCase {
@@ -55,7 +61,11 @@ struct BandCase {
 
   Json toJson() const {
     Json s = Json::array();
-    for (const auto& x : spaces) s.push_back({{"id", x.id}, {"part_id", x.part_id}, {"name", x.name}, {"min_area_m2", x.min_area_m2}, {"area_said", x.area_said}});
+    for (const auto& x : spaces) {
+      Json one{{"id", x.id}, {"part_id", x.part_id}, {"name", x.name}, {"min_area_m2", x.min_area_m2}, {"area_said", x.area_said}};
+      if (x.share_m2 > 0.0) one["share_m2"] = x.share_m2;   // only when it has one, so a case without is written as before
+      s.push_back(one);
+    }
     return Json{{"level", level}, {"band", band}, {"level_name", level_name}, {"spine_along_x", spine_along_x}, {"along_from", along_from}, {"along_to", along_to},
                 {"band_lo", band_lo}, {"band_hi", band_hi}, {"spine_edge", spine_edge}, {"height_m", height_m},
                 {"interior", {interior_x0, interior_y0, interior_x1, interior_y1}}, {"spaces", s}};
@@ -75,7 +85,7 @@ struct BandCase {
       b.interior_x0 = in[0]; b.interior_y0 = in[1]; b.interior_x1 = in[2]; b.interior_y1 = in[3];
       for (const auto& x : j.at("spaces")) {
         BandSpaceCase s; s.id = x.value("id", std::string()); s.part_id = x.value("part_id", std::string()); s.name = x.value("name", std::string());
-        s.min_area_m2 = x.value("min_area_m2", 0.0); s.area_said = x.value("area_said", false);
+        s.min_area_m2 = x.value("min_area_m2", 0.0); s.area_said = x.value("area_said", false); s.share_m2 = x.value("share_m2", 0.0);
         b.spaces.push_back(s);
       }
       for (double v : {b.along_from, b.along_to, b.band_lo, b.band_hi, b.spine_edge, b.height_m, b.interior_x0, b.interior_y0, b.interior_x1, b.interior_y1})
@@ -126,10 +136,10 @@ inline std::vector<double> sliceProportionally(double from, double to, const std
   return cuts;
 }
 
-/** The planner's weights for a band: each space's area, or one when nobody said one. */
+/** The planner's weights for a band: each space's area, else its share by what it is for, else one. */
 inline std::vector<double> baselineWeights(const BandCase& c) {
   std::vector<double> w; w.reserve(c.spaces.size());
-  for (const auto& s : c.spaces) w.push_back(s.min_area_m2 > 0.0 ? s.min_area_m2 : 1.0);
+  for (const auto& s : c.spaces) w.push_back(spaceWeight(s));
   return w;
 }
 /** The planner's cuts for a band (empty when the band cannot give every space its minimum side). */
@@ -187,6 +197,9 @@ inline LevelBands levelBands(int level, const std::string& level_name, double he
       units.push_back(unit);
     }
   }
+  // which band a space goes to, and in what order, by the areas people gave only - exactly as before 2026-11-07. The share
+  // by use (spaceWeight) only divides a band's length (baselineWeights): when it chose the bands too, the bedroom moved to
+  // the end of the band where the stair stands and lost its bed (mistake 200), so it does not.
   auto unitArea = [](const std::vector<BandSpaceCase>& u) { double a = 0.0; for (const auto& s : u) a += s.min_area_m2 > 0.0 ? s.min_area_m2 : 1.0; return a; };
   auto unitLargest = [](const std::vector<BandSpaceCase>& u) { double a = 0.0; for (const auto& s : u) a = std::max(a, s.min_area_m2); return a; };
   std::stable_sort(units.begin(), units.end(), [&](const std::vector<BandSpaceCase>& a, const std::vector<BandSpaceCase>& b) { return unitLargest(a) > unitLargest(b); });

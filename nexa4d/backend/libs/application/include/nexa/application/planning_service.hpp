@@ -67,6 +67,11 @@ class SemanticPlanner final : public IPhysicalPlanner {
       // said, else the subject they named - never what the model called it
       s.request.words = g.source_prompt.empty() ? g.requested_subject : g.source_prompt + " " + g.requested_subject;
       s.request.level_basis = anchor.level_basis;
+      // the architectural language a word of the brief names (2026-11-05): a style id, with who gave the reading
+      s.request.style = g.brief.style;
+      if (!g.brief.style.empty())
+        s.request.style_basis = "\"" + g.brief.style_word + "\"" + (g.brief.style_by == "document" ? ", as " + g.brief.style_source + " defines it"
+                              : g.brief.style_by == "person" && !g.brief.style_source.empty() ? ", as " + g.brief.style_source + " ruled" : std::string());
       // the occupied spaces the person's brief asks for, by kind and how many, with who gave each meaning (2026-10-30)
       for (const auto& b : g.brief.spaces) {
         const std::string who = b.source.substr(0, b.source.find(", \""));

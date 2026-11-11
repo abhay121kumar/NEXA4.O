@@ -176,6 +176,10 @@ struct RequestConstraints {
   // Where a level count no number of the sentence states came from, in words (2026-10-30: a word of the brief, as a
   // source defines it); empty when the sentence states it
   std::string level_basis;
+  /** The architectural language the brief names ("modern": a style id of the style catalogue, nexa/planning/styles.hpp)
+   *  and who gave that reading (2026-11-05, the owner's references); empty when no word of the brief names one, and the
+   *  providers then build as they always did. A style decides only what nobody sized or named. */
+  std::string style, style_basis;
   /** Occupied spaces of a kind the person's brief asks for, and how many (2026-10-30): the kind, the other names its
    *  meaning gives it, and why NEXA reads it so. A provider that lays spaces out turns each into a demand. */
   struct SpaceAsk { std::string kind; int count = 0; std::vector<std::string> names; std::string basis; };
@@ -191,6 +195,7 @@ struct RequestConstraints {
     Json j{{"named_level_ordinals", named_level_ordinals}, {"level_conflict", level_conflict}, {"words", words}};
     if (level_count) j["level_count"] = *level_count; else j["level_count"] = nullptr;
     if (!level_basis.empty()) j["level_basis"] = level_basis;
+    if (!style.empty()) { j["style"] = style; j["style_basis"] = style_basis; }
     if (!spaces.empty()) { j["spaces"] = Json::array(); for (const auto& s : spaces) j["spaces"].push_back({{"kind", s.kind}, {"count", s.count}, {"names", s.names}, {"basis", s.basis}}); }
     if (!together.empty()) { j["together"] = Json::array(); for (const auto& t : together) j["together"].push_back({{"a", t.a}, {"b", t.b}, {"shares_wall", t.shares_wall}, {"said", t.said}}); }
     return j;

@@ -1,0 +1,32 @@
+# Queue 4 (2026-11-05, 17:30): E3 again with the masters rebuilt (the normal connected by its real pin name; a flat
+# control material), then E4, E5, E6 and the base-256 bake.
+fv-editor-script.ps1 -Script catalogue_materials.py -Tag e3-catalogue -NullRhi -Vars @{ NEXA_REBUILD = '1'; NEXA_MATERIALS_LIST = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\harness\five-views\materials-list.txt'; NEXA_MATERIALS_DIR = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\materials'; NEXA_MATERIALS_SIZES = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\harness\five-views\materials-sizes.json'; NEXA_CATALOGUE_OUT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e3-catalogue\catalogue.json' }
+fv-editor-script.ps1 -Script textured_level.py -Tag e3-textured -NullRhi -Vars @{ NEXA_WORLD = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\house-495.world.json'; NEXA_SOURCE = '/Game/Maps/House495_r64_evening_163107'; NEXA_LEVEL = '/Game/Maps/House495_textured'; NEXA_REPORT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e3-textured\report.json' }
+fv-editor-script.ps1 -Script textured_level.py -Tag e3-textured-flat -NullRhi -Vars @{ NEXA_FLAT = '1'; NEXA_WORLD = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\house-495.world.json'; NEXA_SOURCE = '/Game/Maps/House495_r64_evening_163107'; NEXA_LEVEL = '/Game/Maps/House495_textured_flat'; NEXA_REPORT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e3-textured-flat\report.json' }
+fv-game-run.ps1 -Level /Game/Maps/House495_textured_flat -Tag e3-run-flat-uv -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/House495_textured -Tag e3-run-pool1000 -Exec 'r.Streaming.PoolSize 1000, ListStreamingTextures' -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/House495_textured -Tag e3-run-pool200 -Exec 'r.Streaming.PoolSize 200, ListStreamingTextures' -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/House495_r64_evening_163107 -Tag e3-run-flat-colours -ShotDelayFrames 600
+# E4 - SSAO at three intensities (unbaked levels, the dynamic light only), and two shadow settings
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Ao 0 -LevelName E4_ao0 -Tag e4-level-ao0
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Ao 0.5 -LevelName E4_ao05 -Tag e4-level-ao05
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Ao 1.0 -LevelName E4_ao10 -Tag e4-level-ao10
+fv-game-run.ps1 -Level /Game/Maps/E4_ao0 -Tag e4-ao0 -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E4_ao05 -Tag e4-ao05 -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E4_ao10 -Tag e4-ao10 -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E4_ao05 -Tag e4-ao05-shadows-high -Exec 'r.Shadow.MaxCSMResolution 4096, r.Shadow.CSM.MaxCascades 4, r.Shadow.DistanceScale 2' -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E4_ao05 -Tag e4-ao05-shadows-low -Exec 'r.Shadow.MaxCSMResolution 1024, r.Shadow.CSM.MaxCascades 2' -ShotDelayFrames 600
+# E5 - bricks as instances on an unbaked copy of the house: ISM and HISM, with and without shadows from the instances
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -LevelName E5_source -Tag e5-level-source
+fv-editor-script.ps1 -Script bricks_level.py -Tag e5-bricks-ism-shadows -NullRhi -Vars @{ NEXA_WORLD = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\house-495.world.json'; NEXA_SOURCE = '/Game/Maps/E5_source'; NEXA_LEVEL = '/Game/Maps/E5_ism_shadows'; NEXA_INSTANCING = 'ism'; NEXA_SHADOWS = '1'; NEXA_REPORT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e5-bricks-ism-shadows\report.json' }
+fv-editor-script.ps1 -Script bricks_level.py -Tag e5-bricks-hism-shadows -NullRhi -Vars @{ NEXA_WORLD = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\house-495.world.json'; NEXA_SOURCE = '/Game/Maps/E5_source'; NEXA_LEVEL = '/Game/Maps/E5_hism_shadows'; NEXA_INSTANCING = 'hism'; NEXA_SHADOWS = '1'; NEXA_REPORT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e5-bricks-hism-shadows\report.json' }
+fv-editor-script.ps1 -Script bricks_level.py -Tag e5-bricks-ism-noshadows -NullRhi -Vars @{ NEXA_WORLD = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\house-495.world.json'; NEXA_SOURCE = '/Game/Maps/E5_source'; NEXA_LEVEL = '/Game/Maps/E5_ism_noshadows'; NEXA_INSTANCING = 'ism'; NEXA_SHADOWS = '0'; NEXA_REPORT = 'D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\scratch\five-views\results\e5-bricks-ism-noshadows\report.json' }
+fv-game-run.ps1 -Level /Game/Maps/E5_source -Tag e5-run-no-bricks -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E5_ism_shadows -Tag e5-run-ism-shadows -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E5_hism_shadows -Tag e5-run-hism-shadows -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E5_ism_noshadows -Tag e5-run-ism-noshadows -ShotDelayFrames 600
+# E6 - stills at two and four times the window, on the E7.1 bake
+fv-game-run.ps1 -Level /Game/Maps/House495_r64_evening_163107 -Tag e6-still-2x -Shot 3840x2160 -Seconds 240 -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/House495_r64_evening_163107 -Tag e6-still-4x -Shot 7680x4320 -Seconds 300 -ShotDelayFrames 600
+# E1 - the base-256 bake, last
+e1-bake.ps1 -Step all -Base 256 -Quality Medium -Sun evening

@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "NexaRenderModel.h"   // the texture sets a material word is drawn with (2026-11-05)
 #include "nexa/foundation/log_paths.hpp"
 #include "nexa/application/layout_learning.hpp"
 #include "nexa/application/answer_cache.hpp"
@@ -46,6 +47,8 @@
 #include "nexa/knowledge/pack_location.hpp"
 #include "nexa/knowledge/validator.hpp"
 #include "nexa/planning/capability.hpp"
+#include "nexa/planning/styles.hpp"
+#include "nexa/revision/bill_of_materials.hpp"
 #include "nexa/revision/cost_estimate.hpp"
 #include "nexa/runtime/kernel.hpp"
 #include "nexa/runtime/projector.hpp"
@@ -127,6 +130,20 @@ public:
 				std::ifstream In(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kFinishesFile);
 				if (In) { try { const std::string Why = nexa::creation::loadFinishes(nexa::foundation::Json::parse(In)); if (!Why.empty()) NEXA_LOG_WARNING("Finishes : " + Why); } catch (const std::exception& E) { NEXA_LOG_WARNING(std::string("Finishes : not read - ") + E.what()); } }
 			}
+			// the architectural languages a thing can be built in, each number with its source (2026-11-05, the owner's references)
+			if (!VocabChoice.path.empty())
+			{
+				std::ifstream InStyles(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kStylesFile);
+				if (InStyles) { try { const std::string Why = nexa::planning::loadStyles(nexa::foundation::Json::parse(InStyles)); if (!Why.empty()) NEXA_LOG_WARNING("Styles : " + Why); } catch (const std::exception& E) { NEXA_LOG_WARNING(std::string("Styles : not read - ") + E.what()); } }
+			}
+			// the texture sets the Studio draws a material word with, when the set is on this machine (2026-11-05, the owner's reference 3)
+			if (!VocabChoice.path.empty())
+			{
+				const std::string TexFile = (std::filesystem::path(VocabChoice.path) / nexa::knowledge::kTexturesFile).string();
+				const FString Why = NexaRender::LoadTextureCatalogue(UTF8_TO_TCHAR(TexFile.c_str()));
+				if (!Why.IsEmpty()) NEXA_LOG_WARNING("Textures : " + std::string(TCHAR_TO_UTF8(*Why)));
+				NEXA_LOG_INFO("Textures : " + std::to_string(NexaRender::TextureSetCount()) + " material words have a picture on this machine (" + TexFile + ")");
+			}
 			BriefLearned.load(nexa::application::brief::LearnedWords::defaultFile(ProjectDir.empty() ? std::filesystem::path(ExecutableDir) : std::filesystem::path(ProjectDir)));
 			NEXA_LOG_INFO("Brief vocabulary : " + (BriefVocab.loaded() ? BriefVocab.file : std::string("not available")) + "; words defined by published sources: " + std::to_string(BriefLearned.defined.size())
 				+ "; words learned on this machine: " + std::to_string(BriefLearned.words.size()) + " (" + BriefLearned.file.string() + ")");
@@ -134,6 +151,9 @@ public:
 			// of a named place, read page by page; without it every estimate says it is not priced
 			if (!VocabChoice.path.empty()) Rates = nexa::revision::RateBook::load(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kPlinthAreaRatesFile);
 			NEXA_LOG_INFO("Rates : " + (Rates.loaded() ? Rates.publisher + ", " + Rates.dated + " (" + Rates.place + "), " + std::to_string(Rates.tables.size()) + " kinds of building" : std::string("not available: nothing can be priced")));
+			// the price book of a finished house's list (2026-11-08), in the same folder
+			if (!VocabChoice.path.empty()) Prices = nexa::revision::PriceBook::load(std::filesystem::path(VocabChoice.path) / nexa::knowledge::kPriceBookFile);
+			NEXA_LOG_INFO("Prices : " + (Prices.loaded() ? std::to_string(Prices.items.size()) + " items, collected " + Prices.collected_on : std::string("not available: the reply stays the account")));
 		}
 		// what a brief asks the design to hold - rooms by kind and how many, floors a word means - read with the same words
 		// (2026-10-30; the CLI's same reader)
@@ -281,6 +301,7 @@ public:
 	const nexa::application::brief::Vocabulary& GetBriefVocabulary() const { return BriefVocab; }
 	const nexa::application::brief::LearnedWords& GetBriefWords() const { return BriefLearned; }
 	const nexa::revision::RateBook& GetRates() const { return Rates; }
+	const nexa::revision::PriceBook& GetPrices() const { return Prices; }
 	/** The vocabulary folder this run reads its data files from (the brief's words, the finishes, the look); empty when none was found. */
 	const std::string& VocabularyPath() const { return VocabularyFolder; }
 
@@ -349,6 +370,7 @@ private:
 	std::vector<nexa::knowledge::NormalizedClaim> SizeRules;   // the requirements pack's size rules (2026-10-22, plan step S4)
 	nexa::application::brief::Vocabulary BriefVocab;          // G1: units, number words, grammar words, roles (data with sources)
 	nexa::revision::RateBook Rates;                           // what a design is priced with: one official, dated document's rates (2026-10-30)
+	nexa::revision::PriceBook Prices;                         // a finished house's price list: stores' offers, official norms, wages (2026-11-08)
 	std::string VocabularyFolder;                             // see VocabularyPath()
 	nexa::application::brief::LearnedWords BriefLearned;      // G1: what NEXA's model learned a brief's words mean, on this machine
 	std::shared_ptr<const nexa::knowledge::Validator> Validator;

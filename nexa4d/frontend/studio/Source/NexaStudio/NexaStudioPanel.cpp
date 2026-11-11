@@ -231,6 +231,12 @@ FString AsSentence(FString S)
 	if (End != TEXT('.') && End != TEXT('?') && End != TEXT('!') && End != TEXT(':')) S += TEXT(".");
 	return S;
 }
+
+// The seven steps a person reads while the model works, in ENexaStep's order: one list for the Steps tab and the
+// timeline strip (2026-11-07, the review of the owner's run of 17:15: the strip said 0.00 s while NEXA thought)
+const TCHAR* const StepNames[] = { TEXT("Naming the thing and its systems"), TEXT("Listing the parts"), TEXT("How the parts nest"),
+	TEXT("How the parts connect"), TEXT("Sizes, materials and what each part is"), TEXT("Motion, if it operates"), TEXT("Built as a first rough version") };
+const TCHAR* StepName(ENexaStep Step) { return StepNames[FMath::Clamp(static_cast<int32>(Step), 0, 6)]; }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -903,13 +909,13 @@ TSharedRef<SWidget> SNexaStudioPanel::BuildCreationCard()
 			SNew(SBox)
 			[
 				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, TEXT("Naming the thing and its systems")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      TEXT("Listing the parts")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    TEXT("How the parts nest")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    TEXT("How the parts connect")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     TEXT("Sizes, materials and what each part is")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     TEXT("Motion, if it operates")) ]
-				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    TEXT("Built as a first rough version")) ]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0) [ StepRow(ENexaStep::Understanding, StepName(ENexaStep::Understanding)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Planning,      StepName(ENexaStep::Planning)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Assemblies,    StepName(ENexaStep::Assemblies)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Components,    StepName(ENexaStep::Components)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Materials,     StepName(ENexaStep::Materials)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Behaviour,     StepName(ENexaStep::Behaviour)) ]
+				+ SVerticalBox::Slot().AutoHeight()                      [ StepRow(ENexaStep::Finalizing,    StepName(ENexaStep::Finalizing)) ]
 				+ SVerticalBox::Slot().AutoHeight() [ Rule(16.f, 10.f) ]
 				+ SVerticalBox::Slot().AutoHeight()
 				[ SNew(STextBlock).Text(this, &SNexaStudioPanel::WorkingLine).Font_Lambda([this]() { return ScaledFont(10); }).ColorAndOpacity(Quiet).AutoWrapText(true) ]
@@ -1461,6 +1467,15 @@ bool SNexaStudioPanel::IsLiveOffer(int32 Index) const
 
 void SNexaStudioPanel::AddLine(FNexaLine Line)
 {
+	// The request stands first in the conversation, as the person said it (the owner's review of 2026-11-07, checkpoint 1:
+	// the whole request shown). A request given before the panel had a line (the harness's -NexaSay, a resumed run) was
+	// written only when its outcome came (Acknowledge), so a question asked while NEXA worked came first and the request
+	// never appeared at all (the live journey of 2026-11-07 20:01). While it is still being worked on, it is written first.
+	if (Lines.Num() == 0 && Subsystem.IsValid() && Subsystem->IsUnderstanding())
+	{
+		const FString Asked = Subsystem->GetUnderstandingPrompt();
+		if (!Asked.IsEmpty() && !(Line.bYou && Line.Text == Asked)) AddLine({true, false, Asked});
+	}
 	if (!Line.bYou) Line.Text = AsSentence(Line.Text);
 	if (!Line.Example.IsEmpty() && Subsystem.IsValid()) Line.HomeHash = Subsystem->ContentHash();   // the home the offer was made for
 	Lines.Add(Line);
@@ -2169,8 +2184,21 @@ FText SNexaStudioPanel::StatusLabel() const
 	return FText::FromString(bBusy ? TEXT("Local  |  Private  |  Working") : TEXT("Local  |  Private  |  Ready"));
 }
 
+// While the model works and there is no build to play yet, the strip says NEXA is thinking - how long and at which of
+// the seven steps - and not a construction time of 0.00 s over a slider that moves nothing (2026-11-07, the review of
+// the owner's run of 17:15). A build already on screen keeps its real times while a new request is understood.
+bool SNexaStudioPanel::ThinkingWithNothingToPlay() const
+{
+	return Subsystem.IsValid() && Subsystem->IsUnderstanding() && Subsystem->GetDuration() <= 0.0;
+}
+
 FText SNexaStudioPanel::TimeLabel() const
 {
+	if (ThinkingWithNothingToPlay())
+	{
+		const int32 S = FMath::Max(0, FMath::RoundToInt(NowSeconds - RunStartedAt));
+		return FText::FromString(FString::Printf(TEXT("%d:%02d"), S / 60, S % 60));   // mm:ss fits the 48 px box
+	}
 	return FText::FromString(FString::Printf(TEXT("%.2fs"), Subsystem.IsValid() ? Subsystem->GetTime() : 0.0));
 }
 
@@ -2178,12 +2206,25 @@ FText SNexaStudioPanel::TimeLabel() const
 // no stages. Its own label, because the time's box is 48 px wide and clipped the name (pictures of 2026-10-19 00:14).
 FText SNexaStudioPanel::StageLabel() const
 {
+	if (ThinkingWithNothingToPlay())
+	{
+		const int32 Step = StepTimed >= 0 ? StepTimed : static_cast<int32>(ENexaStep::Understanding);
+		return FText::FromString(FString::Printf(TEXT("NEXA is thinking - step %d of 7: %s. The build to play comes with the design."),
+			Step + 1, StepName(static_cast<ENexaStep>(Step))));
+	}
 	return FText::FromString(Subsystem.IsValid() ? Subsystem->StageNameAt(Subsystem->GetTime()) : FString());
 }
 
 FText SNexaStudioPanel::DurationLabel() const
 {
+	if (ThinkingWithNothingToPlay()) return FText::FromString(TEXT("thinking"));
 	return FText::FromString(FString::Printf(TEXT("%.1fs"), Subsystem.IsValid() ? Subsystem->GetDuration() : 0.0));
+}
+
+// What the strip reads, for the picture harness's log (the judge checks it, as a person reads it)
+FString SNexaStudioPanel::TimelineWords() const
+{
+	return TimeLabel().ToString() + TEXT(" | ") + StageLabel().ToString() + TEXT(" | ") + DurationLabel().ToString();
 }
 
 FText SNexaStudioPanel::PlayGlyph() const { return FText::GetEmpty(); }
@@ -2288,6 +2329,8 @@ FString SNexaStudioPanel::PressControl(const FString& Name)
 	// chips and the floor buttons run
 	else if (N.StartsWith(TEXT("tod:"))) Subsystem->SetTimeOfDay(N.Mid(4));
 	else if (N == TEXT("daypassing")) Subsystem->SetDayPassing(!Subsystem->DayPassing());
+	// a time-of-day chip pressed through its handler (2026-11-06, for the pictures of a lit room at night): "time:night"
+	else if (N.StartsWith(TEXT("time:"))) Subsystem->SetTimeOfDay(N.Mid(5));
 	else if (N == TEXT("floor:whole")) Subsystem->SetShownStorey(-1);
 	else if (N.StartsWith(TEXT("floor:"))) Subsystem->SetShownStorey(FCString::Atoi(*N.Mid(6)));
 	// a drag of the camera, as the orbit tool turns it (2026-11-05, for the pictures of the ground the eye stays above):
@@ -2307,7 +2350,7 @@ FString SNexaStudioPanel::PressControl(const FString& Name)
 	const TArray<FString> Floors = Subsystem->StoreyNames();
 	const int32 FloorShown = Subsystem->ShownStorey();
 	return FString::Printf(TEXT("eye=%.0f cm%s mode=%s inside=%s time=%.2f/%.2f playing=%s look=%s light=%s%s floor=%s (%d storeys) tags=%d [%s] reply=\"%s\""),
-		Camera.IsValid() ? Camera->GetActorLocation().Z : 0.0, Camera.IsValid() && Camera->HasGround() ? TEXT(" (kept above the ground)") : TEXT(""),
+		Camera.IsValid() ? Camera->GetActorLocation().Z : 0.0, Camera.IsValid() && Camera->HasGround() ? TEXT(" (a building on the ground)") : TEXT(""),
 		ShownMode() == ENexaMode::RealView ? TEXT("real") : ShownMode() == ENexaMode::Inside ? TEXT("inside") : TEXT("timeline"),
 		Subsystem->SeeInside() ? TEXT("on") : TEXT("off"), Subsystem->GetTime(), Subsystem->GetDuration(), Subsystem->IsPlaying() ? TEXT("yes") : TEXT("no"),
 		Subsystem->LookOutdoors() ? TEXT("outdoors") : TEXT("white room"), *Subsystem->TimeOfDay(), Subsystem->DayPassing() ? TEXT(" (the day passing)") : TEXT(""),

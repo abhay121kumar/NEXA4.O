@@ -210,6 +210,18 @@ target_link_libraries(roof_shape_tests PRIVATE nexa_application nexa_creation ne
 add_test(NAME unit_roof_shape COMMAND roof_shape_tests ${CMAKE_BINARY_DIR}/results/unit-roof-shape.json
          ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-two-floor-house)
 
+# 2026-11-05: a brief's style word ("modern") read through the vocabulary and the definitions, carried to the plan, and
+# built as the style catalogue says (a flat roof); a brief with no style builds as usual (the control)
+add_executable(bill_of_materials_tests bill_of_materials_tests.cpp)
+target_link_libraries(bill_of_materials_tests PRIVATE nexa_application nexa_creation nexa_revision nexa_world nexa_transactions)
+add_test(NAME unit_bill_of_materials COMMAND bill_of_materials_tests ${CMAKE_BINARY_DIR}/results/unit-bill-of-materials.json
+         ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-two-floor-house)
+
+add_executable(style_tests style_tests.cpp)
+target_link_libraries(style_tests PRIVATE nexa_application nexa_creation nexa_world nexa_transactions)
+add_test(NAME unit_style COMMAND style_tests ${CMAKE_BINARY_DIR}/results/unit-style.json
+         ${CMAKE_SOURCE_DIR}/backend/assets/knowledge/vocabulary ${CMAKE_SOURCE_DIR}/qa/tests/fixtures/owner-20261023-two-floor-house)
+
 # 2026-10-23: the owner's learning plan, steps A1 to A6 (docs/roadmap/NEXA-LEARNING-AGENT-STEPS-A1-A6-2026-10-23.md) -
 # an environment, a planner, learning from experience, a model of the world learned from experience, planning and
 # learning combined (Dyna-Q), and values beyond a table (linear, a network, a Deep Q-Network). Header-only in

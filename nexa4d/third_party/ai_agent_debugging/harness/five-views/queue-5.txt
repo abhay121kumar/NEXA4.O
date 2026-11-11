@@ -1,0 +1,9 @@
+# Queue 5 (2026-11-05): E3 on fresh levels made with the catalogue's materials at placement (no duplicated level), the
+# Movable evening sun, no bake; the flat-colour control is the same level without textures.
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Textures none -LevelName E3_colours -Tag e3-level-colours
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Textures cat -LevelName E3_cat -Tag e3-level-cat
+e1-bake.ps1 -Step level -Base 64 -Sun evening -MovableSun evening -Textures flat -LevelName E3_flat -Tag e3-level-flat
+fv-game-run.ps1 -Level /Game/Maps/E3_colours -Tag e3-fresh-colours -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E3_flat -Tag e3-fresh-flat -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E3_cat -Tag e3-fresh-cat-pool1000 -Exec 'r.Streaming.PoolSize 1000, ListStreamingTextures' -ShotDelayFrames 600
+fv-game-run.ps1 -Level /Game/Maps/E3_cat -Tag e3-fresh-cat-pool200 -Exec 'r.Streaming.PoolSize 200, ListStreamingTextures' -ShotDelayFrames 600

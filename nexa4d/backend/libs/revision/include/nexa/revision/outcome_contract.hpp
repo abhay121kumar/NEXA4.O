@@ -52,6 +52,7 @@
 #include "nexa/application/understanding_amendment.hpp"
 #include "nexa/creation/synthesis.hpp"
 #include "nexa/foundation/geometry.hpp"
+#include "nexa/planning/styles.hpp"
 #include "nexa/foundation/log_paths.hpp"
 #include "nexa/foundation/logger.hpp"
 #include "nexa/foundation/serialization.hpp"
@@ -279,6 +280,9 @@ struct OutcomeInputs {
   const Proposal* proposal = nullptr;
   std::optional<CostEstimate> estimate;
   EstimateContext estimate_context;
+  // the store price list's lines for this result (2026-11-08: every amount in the conversation from the one price list once
+  // one is loaded, never two totals); when given, they are the Cost section wherever there is one, and on "explain" too
+  std::vector<std::string> price_list;
   std::uint64_t design_version = 0;
   // `world` and `built` are a proposal's trial world - its plan built apart from what is on screen (2026-10-30, checkpoint
   // C): the checks measured on them say "planned", never "stand"; what is on screen is judged by `before` and `after`
@@ -570,6 +574,15 @@ inline std::vector<Assumed> briefMeanings(const nexa::knowledge::PhysicalGraph& 
     a.what = "\"" + g.brief.level_word + "\" read as " + std::to_string(g.brief.level_count) + " " + voc::plainRoleNoun("level", g.brief.level_count != 1) + byWhom(g.brief.level_by, g.brief.level_source, g.brief.level_word);
     a.why = (g.brief.level_quote.empty() ? std::string("what the word means, as given") : "\"" + g.brief.level_quote + "\"")
           + (g.brief.level_other.empty() ? std::string() : "; it can also mean " + g.brief.level_other + " (" + who(g.brief.level_other_source) + "), which NEXA does not build yet");
+    out.push_back(a);
+  }
+  // the architectural language a word of the brief names (2026-11-05, the owner's references), and whose reading that is;
+  // what the style builds is the catalogue's own sentence, so the reply never types a style's content
+  if (!g.brief.style.empty()) {
+    const nexa::planning::Style& style = nexa::planning::styleOf(g.brief.style);
+    Assumed a; a.level = nexa::application::AssumptionLevel::Visible;
+    a.what = "\"" + g.brief.style_word + "\" read as the " + g.brief.style + " style" + byWhom(g.brief.style_by, g.brief.style_source, g.brief.style_word);
+    a.why = style.says.empty() ? std::string("what the word means, as given") : style.says;
     out.push_back(a);
   }
   return out;
@@ -1118,8 +1131,7 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
   // ---- Cost (2026-10-30, the owner's budget-aware design): what was built costs, what a proposal adds and its revised
   // total, what an approval made the total; each against the person's budget; the whole of it only on "explain"
   if (c.result == R::Built && in.estimate) {
-    c.cost = estimateLines(*in.estimate);
-    if (const std::string b = budgetWords(*in.estimate, in.estimate_context); !b.empty()) c.cost.insert(c.cost.begin() + 1, b);
+    c.cost = costTable(*in.estimate, in.estimate_context);   // 2026-11-07, checkpoint 3: the table, the budget in it
     c.cost_full = estimateDetail(*in.estimate);
   } else if (c.result == R::Proposed && in.proposal) {
     c.cost = proposalCostLines(*in.proposal, in.estimate_context);
@@ -1130,8 +1142,7 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
     c.cost_full = estimateDetail(in.proposal->after);
   } else if (c.result == R::Answered && in.estimate && in.estimate->available) {
     // an answer that prices the design again (checkpoint E: where it is built was said): the price for that place
-    c.cost = estimateLines(*in.estimate);
-    if (const std::string b = budgetWords(*in.estimate, in.estimate_context); !b.empty()) c.cost.insert(c.cost.begin() + 1, b);
+    c.cost = costTable(*in.estimate, in.estimate_context);
     c.cost_full = estimateDetail(*in.estimate);
   } else if (c.result == R::Dropped && in.proposal && in.proposal->after.available) {
     // a first design dropped: nothing stands, so nothing is spent (checkpoint C); otherwise the design that stands now,
@@ -1143,6 +1154,10 @@ inline OutcomeContract composeOutcome(const OutcomeInputs& in) {
       c.cost.push_back("unchanged: " + moneyWords(standing, in.proposal->after.currency) + "; the proposal's " + moneyWords(in.proposal->after.total, in.proposal->after.currency) + " was not built");
     }
   }
+  // the store price list, where one is loaded (2026-11-08): the same lines the finished house's reply is made of
+  // the whole account prints the lines and then their detail: the price list is both, so it stands once (2026-11-08: the
+  // account showed every price line twice)
+  if (!c.cost.empty() && !in.price_list.empty()) { c.cost = in.price_list; c.cost_full.clear(); }
 
   // ---- Now
   const std::size_t pieces = in.after.known ? in.after.pieces : (in.world ? in.world->entities().size() : 0);

@@ -32,6 +32,9 @@ $allowed = @{
   # revision: a sentence applied to the standing thing as a plan difference, taken back and put back (N8, 2026-10-14).
   # It stands above application and creation and joins them, so that the Studio and the CLI run one change path.
   'revision'     = @('foundation','world','transactions','intent','knowledge','planning','creation','application','third_party','revision')
+  # dialogue: the one conversation NEXA holds about a thing, its state and its flow once for every front end (2026-11-06,
+  # the owner's ruling "brain should be one"). It stands above revision; a front end includes it and shows what comes back.
+  'dialogue'     = @('foundation','world','transactions','intent','knowledge','planning','creation','learning','application','revision','third_party','dialogue')
 }
 # N1: concrete construction providers are creation's own; the application layer and every other module see them only
 # through the registry. Any libs/ module other than creation that includes one has broken the composition boundary.

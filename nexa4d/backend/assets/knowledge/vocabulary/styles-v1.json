@@ -1,0 +1,45 @@
+{
+  "schema": "nexa.styles.v1",
+  "written": "2026-11-05",
+  "what_this_is": "The architectural languages NEXA can build a storeyed thing in, as data with a source for every number (docs/roadmap/NEXA-FIVE-VIEWS-DESIGN-AND-EXPERIMENTS-2026-11-05.md section 6). A style changes only what nobody said: the roof's form, what stands on its edge, how far the upper storey projects, where a balcony is, how big the openings are and what the frames and surfaces are made of. A person's own numbers win over every entry here. 'usual' is what NEXA built before any style existed; a brief that names no style is built in the style named under 'default' (the owner's ruling of 2026-11-08). Nothing in code names a style; the brief's word does, through brief-word-definitions-v1.json, and 'default' here.",
+  "default": { "style": "modern", "says": "NEXA's default is the owner's reference", "source": "owner-2026-11-08-default" },
+  "sources": {
+    "nexa-usual": { "title": "NEXA's own choices before 2026-11-05: a pitched roof at 30 degrees reaching 0.3 m past the walls (construction_plan.hpp Roof), a 0.9 by 2.1 m door and 1.2 by 1.2 m windows with a 0.9 m sill (storey_envelope.hpp), teak and white frames 60 mm wide", "kind": "convention" },
+    "owner-2026-11-08-default": { "title": "The owner, 2026-11-07 and 2026-11-08: \"the old ui don't make\" and \"4 screenshot house you need to build as it is\" - every house is built in the reference look (reference 3, the selection folder), never the old pitched house", "kind": "owner_ruling", "by": "person" },
+    "owner-2026-11-05-references": { "title": "The owner's four reference images and instruction of 2026-11-05 (a white plaster house by day; a raw-concrete house in the afternoon; a wood-and-stone house at dusk; a white house at night): flat roofs with a dark fascia, cubic volumes with the upper one projecting, full-height dark-framed glazing on the ground floor, wood as an accent on one plane and under soffits, one stone pier at the entrance; the owner's ruling of 18:15 approved the numbers below as read off the references", "kind": "owner_ruling", "by": "person" }
+  },
+  "styles": [
+    {
+      "id": "usual",
+      "words": [],
+      "roof": { "kind": "pitched", "pitch_deg": 30.0, "overhang_m": 0.3, "thickness_m": 0.2, "parapet_m": 0.0, "fascia_m": 0.0, "source": "nexa-usual" },
+      "projection": { "depth_m": 0.0, "side": "", "source": "nexa-usual" },
+      "balcony": { "depth_m": 0.0, "rail": "", "rail_height_m": 0.0, "source": "nexa-usual" },
+      "openings": { "door": { "width_m": 0.9, "height_m": 2.1 }, "ground_window": { "width_m": 1.2, "height_m": 1.2, "sill_m": 0.9 }, "upper_window": { "width_m": 1.2, "height_m": 1.2, "sill_m": 0.9 }, "full_height_sides": [], "frame_material": "", "recess_m": 0.0, "source": "nexa-usual" },
+      "surfaces": { "upper_walls": "", "ground_walls": "", "cladding_planes": [], "cladding_material": "", "pier_material": "", "trim_material": "", "source": "nexa-usual" },
+      "says": "as NEXA usually builds"
+    },
+    {
+      "id": "modern",
+      "words": ["modern", "contemporary", "minimalist"],
+      "roof": { "kind": "flat", "material": "concrete", "pitch_deg": 0.0, "overhang_m": 0.0, "thickness_m": 0.15, "parapet_m": 0.6, "parapet_thickness_m": 0.2, "fascia_m": 0.35, "source": "owner-2026-11-05-references", "basis": "a flat roof with a parapet (references 1 and 4) and a dark fascia band under the slab edge (references 3 and 4); the parapet's 0.6 m and the fascia's 0.35 m are read off the references by eye" },
+      "projection": { "depth_m": 1.5, "side": "front", "source": "owner-2026-11-05-references", "basis": "the upper volume projects over a recessed ground floor (references 1, 2 and 4); 1.2 to 1.5 m by eye, 1.5 m approved" },
+      "balcony": { "depth_m": 1.5, "rail": "glass", "rail_height_m": 1.1, "floor_material": "wood", "source": "owner-2026-11-05-references", "basis": "a recessed balcony with a glass balustrade and a slim top rail (reference 1); 1.1 m is the usual balustrade height, a convention" },
+      "openings": { "door": { "width_m": 1.2, "height_m": 2.4, "glass": true, "sliding": true }, "ground_window": { "width_m": 1.8, "height_m": 1.5, "sill_m": 0.6 }, "upper_window": { "width_m": 1.8, "height_m": 1.5, "sill_m": 0.6 }, "full_height": { "height_m": 2.4, "panel_m": 1.2 }, "full_height_sides": ["front", "back"], "frame_material": "charcoal", "recess_m": 0.15, "source": "owner-2026-11-05-references", "basis": "full-height dark-framed glazing on the ground floor's entrance and garden sides (all four references); wide windows above; frames recessed into the wall" },
+      "surfaces": { "upper_walls": "wood siding", "upper_shade": "warm white", "ground_walls": "concrete", "cladding_planes": ["entrance", "balcony sides", "soffit"], "cladding_material": "wood", "pier_material": "stone", "pier_width_m": 0.6, "pier_proud_m": 0.1, "trim_material": "charcoal", "source": "owner-2026-11-05-references", "basis": "warm white plaster above (references 1 and 4), light grey concrete below (reference 2), vertical wood slats at the entrance, the balcony's inner walls and the soffit (references 1, 2 and 4), one stone pier beside the door (reference 3), charcoal frames and trim (all four)" },
+      "facade": {
+        "what_this_is": "The corner section of the owner's reference 3 (the red frame of 2026-11-05 23:05), built on the front wall from its left end: a stacked-stone bay through both floors holding the tall window above and the entrance door below, the vertical wood cladding of the upper wall beside it, the dark band between the floors, and the ground-floor glass in two rows with dark frames. Every number is read off the picture against the storey height (2.7 m = 138 pixels of the crop), so each is 'by eye' until the owner judges the result.",
+        "source": "owner-2026-11-05-references", "reference": 3, "wall": "front", "from": "left",
+        "stone": { "material": "ledge stone", "left_m": 0.55, "window_m": 1.0, "pier_m": 0.85, "proud_m": 0.15, "above_roof_m": 0.3 },
+        "tall_window": { "width_m": 1.0, "height_m": 1.4, "sill_m": 0.1, "transom_m": 1.05 },
+        "cladding": { "material": "wood siding", "length_m": 2.75, "board_m": 0.115, "gap_m": 0.01, "thickness_m": 0.02, "above_band_m": 0.0 },
+        "band": { "material": "charcoal", "height_m": 0.38, "below_floor_m": 0.25, "proud_m": 0.17, "to_wall_end": true },
+        "glazing": { "length_m": 2.75, "panel_m": 0.9, "lower_m": 1.85, "rail_m": 0.25, "rail_material": "charcoal", "upper_m": 0.5, "see_through": true },
+        "frame_material": "charcoal", "frame_width_m": 0.08, "recess_m": 0.08,
+        "roof_edge": { "material": "charcoal", "height_m": 0.35, "proud_m": 0.05 },
+        "basis": "reference 3, the corner inside the red frame: stone 0.55 + window 1.0 + stone 0.85 m wide by the crop's pixels; the band 17 px = 0.33 m; the lower glass 95 px = 1.85 m, the rail 13 px = 0.25 m, the clerestory 30 px = 0.6 m less the frame; the boards about 20 across 2.75 m"
+      },
+      "says": "a modern style; of it NEXA builds today the flat roof and reference 3's corner section (stone bay, tall window, wood cladding, dark band, two rows of glass) on the front-left corner"
+    }
+  ]
+}

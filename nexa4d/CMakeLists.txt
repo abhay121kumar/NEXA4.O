@@ -78,6 +78,12 @@ endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/revision/include)
   nexa_module(revision foundation world transactions intent knowledge planning creation application)
 endif()
+# dialogue: the one conversation NEXA holds about a thing - its state and its flow once, for the Studio and the CLI
+# alike (the owner's ruling of 2026-11-06, "brain should be one"). It stands above revision and is the only module a
+# front end needs for a sentence; the front end shows what comes back and decides nothing about the conversation.
+if(EXISTS ${CMAKE_SOURCE_DIR}/backend/libs/dialogue/include)
+  nexa_module(dialogue foundation world transactions intent knowledge planning creation learning application revision)
+endif()
 
 # ---- Phase 1 prototype (single header, pre-1A): historical evidence kept buildable under tests/history.
 add_library(nexa_phase1_world INTERFACE)

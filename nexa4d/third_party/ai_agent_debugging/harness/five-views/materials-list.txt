@@ -1,0 +1,14 @@
+# The material catalogue's downloads (E3), chosen on 2026-11-05 from ambientCG's API answers and preview sheets
+# (scratch/five-views/materials/candidates-sheet.png, candidates-sheet-2.png). One 2K JPG set each, CC0.
+# glass is a property entry (roughness, opacity, tint), not a texture: nothing to download for it.
+brick            Bricks104
+concrete         Concrete034
+cement-plaster   Plaster001
+interior-paint   PaintedPlaster017
+floor-tile       Tiles143
+wood             WoodFloor051
+metal            Metal049A
+roof-tile        RoofingTiles012A
+soil             Ground109
+grass            Grass005
+stone            PavingStones128

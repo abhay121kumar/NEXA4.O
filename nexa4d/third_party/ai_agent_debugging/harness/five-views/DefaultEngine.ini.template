@@ -1,0 +1,38 @@
+[/Script/EngineSettings.GameMapsSettings]
+GameDefaultMap=/Engine/Maps/Entry.Entry
+EditorStartupMap=/Engine/Maps/Entry.Entry
+
+[/Script/Engine.Engine]
+GameEngine=/Script/Engine.GameEngine
+
+[ConsoleVariables]
+GameplayDebugger.AutoCreateGameplayDebuggerManager=0
+
+[/Script/Engine.RendererSettings]
+; The Studio's own renderer settings (frontend/studio/Config/DefaultEngine.ini, read 2026-11-05), copied so that every
+; measurement is made under the product's settings. Static lighting is allowed (the engine's default) because the
+; experiments bake it.
+r.DefaultFeature.AutoExposure=False
+r.DynamicGlobalIlluminationMethod=0
+r.ReflectionMethod=1
+r.Shadow.Virtual.Enable=0
+r.AntiAliasingMethod=2
+r.Lumen.HardwareRayTracing=0
+r.DefaultFeature.MotionBlur=False
+r.DefaultFeature.Bloom=False
+r.BloomQuality=0
+r.DefaultFeature.AmbientOcclusion=True
+r.ScreenPercentage=100
+r.D3D12.PSO.DiskCache=1
+r.D3D12.PSO.DriverOptimizedDiskCache=1
+r.AllowStaticLighting=True
+
+; Drive boundary: every cache of this project under third_party/ai_agent_debugging/scratch/five-views/ue-cache, never on
+; C: (the Studio does the same with nexa4d/builds/ue). Relative to the project directory (scratch/five-views/FiveViews).
+[Zen.AutoLaunch]
+DataPath=../ue-cache/Zen/Data
+
+[/Script/Engine.UserInterfaceSettings]
+UIScaleRule=ShortestSide
+UIScaleCurve=(EditorCurveData=(Keys=((InterpMode=RCIM_Linear,Time=0.000000,Value=1.000000),(InterpMode=RCIM_Linear,Time=10000.000000,Value=1.000000))),ExternalCurve=None)
+ApplicationScale=1.000000

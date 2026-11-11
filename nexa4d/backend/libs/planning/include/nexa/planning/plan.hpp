@@ -55,6 +55,9 @@ struct CreationPlan {
   // The needs this plan meets only by the person's word - what they took away met them (CompletenessGate::waived, carried
   // here so the change that took it can say so; 2026-10-23). Written only when there are some.
   Json unmet = Json::array();
+  // What the planned thing is made of, measured on this plan by its provider (2026-11-08, the owner's price list of everything
+  // bought: nexa/creation/procedural/quantities.hpp): read by the bill of materials. Written only when there are some.
+  Json quantities = Json::object();
   std::vector<std::string> assumptions, limitations;
   std::vector<std::string> validate() const {
     std::vector<std::string> errors, keys;
@@ -86,6 +89,7 @@ struct CreationPlan {
              {"entities", e}, {"relations", r}, {"behaviours", behaviours}, {"constraints", constraints},
              {"dependencies", dependencies}, {"timeline", timeline}, {"assumptions", assumptions}, {"limitations", limitations}, {"solver_report", solver_report}};
     if (assumed.is_array() && !assumed.empty()) doc["assumed"] = assumed;
+    if (quantities.is_object() && !quantities.empty()) doc["quantities"] = quantities;
     return doc;
   }
   /** The document, with the layout proposals when there are any (kept apart so every plan written before L1 reads the same). */
@@ -115,6 +119,7 @@ struct CreationPlan {
     if (j.contains("solver_report")) p.solver_report = j.at("solver_report");
     if (j.contains("layout_proposals") && j.at("layout_proposals").is_array()) p.layout_proposals = j.at("layout_proposals");
     if (j.contains("assumed") && j.at("assumed").is_array()) p.assumed = j.at("assumed");
+    if (j.contains("quantities") && j.at("quantities").is_object()) p.quantities = j.at("quantities");
     if (j.contains("assumptions") && j.at("assumptions").is_array()) p.assumptions = j.at("assumptions").get<std::vector<std::string>>();
     if (j.contains("limitations") && j.at("limitations").is_array()) p.limitations = j.at("limitations").get<std::vector<std::string>>();
     return p;

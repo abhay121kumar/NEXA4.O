@@ -1,9 +1,12 @@
 #include "NexaRenderModel.h"
 
 #include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <string>
 
 #include "nexa/creation/templates.hpp"   // the finish catalogue (2026-10-31): the surface a piece shows by what it is for
+#include "nexa/foundation/serialization.hpp"   // the texture sets (2026-11-05): read from textures-v1.json
 
 namespace
 {
@@ -92,6 +95,7 @@ namespace NexaRender
 			Item.SpinDegPerS = Dim(D.props, "spin_deg_per_s", 0.0);
 			if (const auto* P = D.props.get<nexa::foundation::Vec3>("spin_pivot")) Item.SpinPivotCm = FVector(P->x * kMetresToCm, P->y * kMetresToCm, P->z * kMetresToCm);
 			if (const auto* O = D.props.get<nexa::foundation::Vec3>("outward")) Item.Outward = FVector(O->x, O->y, O->z);   // a direction: no unit change
+			Item.bSeeThrough = Dim(D.props, "see_through", 0.0) > 0.5;   // the facade section's glass (2026-11-05)
 		}
 		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
 		return Item;
@@ -205,8 +209,59 @@ namespace NexaRender
 				Item.SpinPivotCm = FVector(D.at("spin_pivot")[0].get<float>() * kMetresToCm, D.at("spin_pivot")[1].get<float>() * kMetresToCm, D.at("spin_pivot")[2].get<float>() * kMetresToCm);
 			if (D.contains("outward") && D.at("outward").is_array() && D.at("outward").size() == 3)
 				Item.Outward = FVector(D.at("outward")[0].get<float>(), D.at("outward")[1].get<float>(), D.at("outward")[2].get<float>());
+			Item.bSeeThrough = D.value("see_through", 0.0) > 0.5;   // the facade section's glass (2026-11-05)
 		}
 		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
 		return Item;
 	}
+
+	// ---- the texture sets (2026-11-05, the owner's reference 3): read once from textures-v1.json; each set's picture files are
+	//      named relative to the file's own folder, and a set whose files are not on this machine is left out and said so, so a
+	//      material word falls back to its flat finish colour and nothing is silently grey
+	static TArray<FTextureSet> GTextureSets;
+	static bool GTextureCatalogueLoaded = false;
+
+	FString LoadTextureCatalogue(const FString& JsonPath)
+	{
+		GTextureSets.Reset();
+		GTextureCatalogueLoaded = true;
+		const std::filesystem::path File(TCHAR_TO_UTF8(*JsonPath));
+		std::ifstream In(File);
+		if (!In) return FString::Printf(TEXT("the texture file is not there: %s"), *JsonPath);
+		nexa::foundation::Json Doc;
+		try { Doc = nexa::foundation::Json::parse(In); } catch (const std::exception& E) { return FString::Printf(TEXT("the texture file could not be read: %s"), UTF8_TO_TCHAR(E.what())); }
+		if (!Doc.is_object() || !Doc.contains("sets") || !Doc.at("sets").is_array()) return TEXT("the texture file has no 'sets' list");
+		const std::filesystem::path Root = (File.parent_path() / Doc.value("folder", std::string("."))).lexically_normal();
+		FString Missing;
+		for (const auto& S : Doc.at("sets"))
+		{
+			if (!S.is_object() || !S.contains("material")) continue;
+			FTextureSet T;
+			T.Material = UTF8_TO_TCHAR(S.value("material", std::string()).c_str());
+			T.SetId = UTF8_TO_TCHAR(S.value("set", std::string()).c_str());
+			const std::filesystem::path Folder = Root / S.value("folder", std::string());
+			auto PathOf = [&](const char* Key) { const std::string Name = S.value(Key, std::string()); return Name.empty() ? FString() : FString(UTF8_TO_TCHAR((Folder / Name).string().c_str())); };
+			T.ColorPath = PathOf("color"); T.NormalPath = PathOf("normal"); T.RoughnessPath = PathOf("roughness");
+			T.SizeCm = static_cast<float>(S.value("size_cm", 100.0));
+			if (S.contains("tint") && S.at("tint").is_array() && S.at("tint").size() == 3) T.Tint = FLinearColor(S.at("tint")[0].get<float>(), S.at("tint")[1].get<float>(), S.at("tint")[2].get<float>(), 1.f);
+			T.bTurnQuarter = S.value("turn_quarter", false);
+			T.Desaturate = FMath::Clamp(static_cast<float>(S.value("desaturate", 0.0)), 0.f, 1.f);
+			T.bContinuous = S.value("continuous", false);
+			if (T.ColorPath.IsEmpty() || !std::filesystem::exists(std::filesystem::path(TCHAR_TO_UTF8(*T.ColorPath)))) { Missing += (Missing.IsEmpty() ? TEXT("") : TEXT(", ")) + T.Material + TEXT(" (") + T.SetId + TEXT(")"); continue; }
+			if (!T.NormalPath.IsEmpty() && !std::filesystem::exists(std::filesystem::path(TCHAR_TO_UTF8(*T.NormalPath)))) T.NormalPath.Empty();
+			if (!T.RoughnessPath.IsEmpty() && !std::filesystem::exists(std::filesystem::path(TCHAR_TO_UTF8(*T.RoughnessPath)))) T.RoughnessPath.Empty();
+			GTextureSets.Add(T);
+		}
+		return Missing.IsEmpty() ? FString() : FString::Printf(TEXT("texture sets named but not on this machine, drawn in their flat colour instead: %s"), *Missing);
+	}
+
+	const FTextureSet* TextureSetFor(const FString& MaterialName)
+	{
+		if (!GTextureCatalogueLoaded) return nullptr;
+		const FString Lower = MaterialName.ToLower();
+		for (const FTextureSet& T : GTextureSets) if (T.Material.ToLower() == Lower) return &T;
+		return nullptr;
+	}
+
+	int32 TextureSetCount() { return GTextureSets.Num(); }
 }

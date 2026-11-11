@@ -1,5 +1,12 @@
 // Owns the world kernel for this Unreal world and projects it incrementally into actors.
 // Kernel = truth. Actors = disposable projection. Deltas, not rescans. Refinement is budgeted per tick.
+//
+// The conversation about the thing on screen is NOT here (the owner's ruling of 2026-11-06, "brain should be one"): it is
+// nexa::dialogue::Dialogue, the one class the CLI's `nexa converse` also uses. This subsystem is a consumer of it: it hands
+// each sentence over in two halves, reads its own words between them (a kind word, a request to play the build or to look
+// inside, the selected part's name for "it", a thing a template makes, a request to the local model), draws what the
+// dialogue did (the world, a draft as glass), keeps the mirrors the panel and the tests read, and decides nothing about
+// the conversation itself.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -9,21 +16,16 @@
 #include "NexaRenderModel.h"
 #include "Async/Future.h"
 #include "HAL/CriticalSection.h"
-#include "nexa/application/ask_decider.hpp"
-#include "nexa/application/pending_ask.hpp"
 #include "nexa/application/closed_reading.hpp"
 #include "nexa/application/nexa_application.hpp"
-#include "nexa/application/revision_history.hpp"
 #include "nexa/application/understanding_amendment.hpp"
-#include "nexa/application/sentence_reading.hpp"
 #include "nexa/creation/change_impact.hpp"
 #include "nexa/creation/synthesis.hpp"
+#include "nexa/dialogue/dialogue.hpp"
 #include "nexa/foundation/cancellation.hpp"
-#include "nexa/revision/change_by_diff.hpp"
 #include "nexa/revision/cost_estimate.hpp"
 #include "nexa/revision/outcome_contract.hpp"
 #include "nexa/revision/proposal.hpp"
-#include "nexa/revision/what_would_change.hpp"
 #include <map>
 #include <vector>
 #include "nexa/behaviour/states.hpp"
@@ -92,9 +94,8 @@ public:
 	bool PlayConstruction(FString& OutReply);    // N9: play the build from the start and say its stages
 	void RestAtTheEndOfTheBuild();               // N9: after a build or a change the whole thing stands - the clock rests at the end
 
-	// ---- Words make things and change them. One box: a sentence is tried as a change to what exists, then as a
-	// request to make something. Creation is progressive: one synthesis stage per tick, so the thing appears coarse
-	// first and refines while the person watches.
+	// ---- Words make things and change them. One box: a sentence goes to the dialogue in two halves, with this subsystem's
+	// own readings between them; a thing a template makes is created progressively, one synthesis stage per tick.
 	bool NewWorld(const FString& Name);                       // an empty world to make things in
 	bool Say(const FString& Words, FString& OutReply);          // ordinary words, or a structured instruction; "why?" answered from the last refusal
 	bool IsCreating() const { return Creation.IsValid(); }
@@ -115,11 +116,7 @@ public:
 	 */
 	void CancelUnderstanding(const FString& Reason);
 
-	/**
-	 * Why NEXA understood the request but did not build it, in the plan's own generated words. Empty when there is
-	 * nothing to explain. This existed and was written on every refusal, and until now nothing read it: the reasons
-	 * went to the log and the person was shown a generic line instead.
-	 */
+	/** Why NEXA understood the request but did not build it, in the plan's own generated words. Empty when there is nothing to explain. */
 	const FString& RefusalText() const { return LastRefusal; }
 	/** What stands in the world when it was not built from the current understanding (2026-10-30, checkpoint 6 of the owner's
 	 *  review): a new request was refused, and the earlier thing is kept as it was. Its name; empty when the world is this
@@ -131,8 +128,8 @@ public:
 	 * Cleared by every Say().
 	 */
 	const FString& Suggestion() const { return LastSuggestion; }
-	bool HasPendingQuestion() const { return PendingQuestion.open(); }   // ASK-NOT-GUESS: NEXA asked and waits
-	bool HasPendingAssumption() const { return PendingAssumed.open(); }   // 2026-10-22: what NEXA assumed in the last change, open to the next words
+	bool HasPendingQuestion() const { return Talk.IsValid() && Talk->pendingQuestion(); }   // ASK-NOT-GUESS: NEXA asked and waits
+	bool HasPendingAssumption() const { return Talk.IsValid() && Talk->pendingAssumption(); }   // 2026-10-22: what NEXA assumed in the last change, open to the next words
 	/**
 	 * How big each understood part was built on screen now (the last plan drawn, a sketch or a build): what a relative
 	 * change starts from when the understanding holds no size, and what the part card calls NEXA's guess (2026-10-02).
@@ -150,6 +147,8 @@ public:
 	struct FOpenQuestion { FString Ask; FString Example; bool bAnswerable = false; };
 	const TArray<FOpenQuestion>& OpenQuestions() const { return Questions; }
 	bool IsUnderstanding() const { return UnderstandingFuture.IsValid(); }
+	// the sentence being understood, as the person said it (the panel writes it first in the conversation: 2026-11-07)
+	const FString& GetUnderstandingPrompt() const { return UnderstandingPrompt; }
 	// the worker's answer has landed and waits for the next tick to take it (tests that time a warm run: P10_32)
 	bool UnderstandingAnswerReady() const { return UnderstandingFuture.IsValid() && UnderstandingFuture.IsReady(); }
 	// N10: for the tests and the harness - the composition root (its answer cache, its runtime) and whether the home stood at the sizes milestone
@@ -177,12 +176,19 @@ public:
 	void UnderstandingNoteAndStage(FString& OutNote, int32& OutStage) const;   // both at once, under one lock, so they always belong together
 	bool UnderstandingJustFinished();                           // true once, the tick after a result lands
 	// The outcome contract (2026-10-28): after the final build, and after every sentence, the reply is the four blocks -
-	// Requested, Assumed, Verified, Now - composed from what the path produced and what the world shows; "explain" gives
-	// the whole account (nexa/revision/outcome_contract.hpp). The older full wording stays inside the contract as its detail.
+	// Requested, Assumed, Verified, Now - composed by the dialogue from what the path produced and what the world shows;
+	// "explain" gives the whole account (nexa/revision/outcome_contract.hpp).
 	FString BuildAcknowledgement();                             // the first build's contract, as the reply
-	const nexa::revision::OutcomeContract& LastOutcome() const { return LastContract; }
-	bool HasOutcome() const { return bHasOutcome; }
-	FString LastOutcomeDetail() const { return bHasOutcome ? FString(UTF8_TO_TCHAR(LastContract.explain().c_str())) : FString(UTF8_TO_TCHAR(nexa::revision::nothingToExplain())); }
+	const nexa::revision::OutcomeContract& LastOutcome() const { static const nexa::revision::OutcomeContract None; return Talk.IsValid() ? Talk->last() : None; }
+	bool HasOutcome() const { return Talk.IsValid() && Talk->hasOutcome(); }
+	FString LastOutcomeDetail() const { return HasOutcome() ? FString(UTF8_TO_TCHAR(Talk->last().explain().c_str())) : FString(UTF8_TO_TCHAR(nexa::revision::nothingToExplain())); }
+	// the account (Requested / Assumed / Verified / Now) the first reply was until the price list replaced it (2026-11-08);
+	// composed as before, for the tests that check what it holds
+	FString LastOutcomeAccount() const { return HasOutcome() ? FString(UTF8_TO_TCHAR(Talk->last().reply().c_str())) : FString(); }
+	// the look a brief that names none is built in (2026-11-08: the owner's reference by default), set here for a test of a
+	// mechanism written for another look; in this module, because a header's static is one per Unreal DLL
+	void SetDefaultLookForTests(const FString& StyleId);
+	FString DefaultLook() const;
 	// ---- Proposals (2026-10-30, the owner's budget-aware design): a sentence that would change the design that stands is
 	// planned, checked and priced as a PROPOSAL on that design's version and drawn over it as glass (green what it would add,
 	// red what it would take away or change); nothing is built until the person approves it ("approve", or "approve over
@@ -190,10 +196,10 @@ public:
 	// keeps its version until an approved proposal is built; an approval on a version that no longer stands builds nothing.
 	// A test or a scripted run about the change path itself approves every proposal as it is made (the old immediate
 	// change): SetApproveEveryProposal, or NEXA_APPROVE_EVERY_PROPOSAL=1 for a scripted run - never the person's app.
-	bool HasOpenProposal() const { return OpenProposal.IsValid() && OpenProposal->open(); }
-	const nexa::revision::Proposal* GetOpenProposal() const { return OpenProposal.Get(); }
-	uint64 DesignVersion() const { return Revisions.empty() ? 0 : Revisions.current().version; }
-	void SetApproveEveryProposal(bool bOn) { bApproveEveryProposal = bOn; }
+	bool HasOpenProposal() const { return Talk.IsValid() && Talk->proposalOpen(); }
+	const nexa::revision::Proposal* GetOpenProposal() const { return Talk.IsValid() ? Talk->openProposal() : nullptr; }   // the last proposal made, open or not
+	uint64 DesignVersion() const { return Talk.IsValid() ? Talk->designVersion() : 0; }
+	void SetApproveEveryProposal(bool bOn) { bApproveEveryProposal = bOn; if (Talk.IsValid()) Talk->setApproveEvery(bOn); }
 	bool ApprovesEveryProposal() const { return bApproveEveryProposal; }
 	int32 ProposalGhostCount() const { return ProposalGhosts.Num(); }
 	// the draft's own pieces, read only (2026-11-05: the rooms' lights at night shine in a draft as in a built house)
@@ -212,11 +218,11 @@ public:
 	bool ProposalJustDrawn() { const bool bWas = bProposalJustDrawn; bProposalJustDrawn = false; return bWas; }
 	FBox OverlayBounds() const;   // what is drawn as glass, proposal and sketch
 	nexa::revision::CostEstimate EstimateOfStandingDesign();   // the design on screen, priced with the rates NEXA has
-	FString OutcomeLedgerFile() const { return Ledger ? FString(UTF8_TO_TCHAR(Ledger->file().string().c_str())) : FString(); }
+	FString OutcomeLedgerFile() const { return Talk.IsValid() ? FString(UTF8_TO_TCHAR(Talk->ledgerFile().c_str())) : FString(); }
 	static FString PlainDuration(double Seconds);               // "9 min 14 s", "45 s"
 	bool SaveUnderstanding(const FString& Path) const;
 	bool LoadUnderstanding(const FString& Path, FString& OutReply);
-	void ClearUnderstanding() { Understanding.Reset(); }
+	void ClearUnderstanding() { Understanding.Reset(); if (Talk.IsValid()) Talk->forgetDesign(); }
 	bool ModelConfigured() const;
 	FString ModelUnavailableReason() const;
 
@@ -322,7 +328,7 @@ private:
 
 	nexa::runtime::WorldKernel* Kernel = nullptr;   // owned by the composition root (FNexaComposition); this is the projector's view of it
 	nexa::planning::ProviderSelection LastSelection;
-	int32 BuildRevision = 0;   // N3: the plan revision of the last understanding build; previews count
+	int32 BuildRevision = 0;   // N3: the plan revision of a PREVIEW drawn while the model works (the dialogue counts the builds)
 	FString RecoveryPath;
 	float AutosaveEverySeconds = 3.f, SinceAutosave = 0.f;
 	uint64 HashAtAutosave = 0;
@@ -344,137 +350,68 @@ private:
 	nexa::interaction::EditHistory History;
 	struct FCreation;
 	TSharedPtr<FCreation> Creation;
-	int32 LastBuildEntities = 0; TArray<FString> LastBuildAssumptions, LastBuildLimitations; double LastBuildSeconds = 0.0;
-	// what the provider chose that nobody said, as layers with their reasons (CreationPlan::assumed; 2026-10-22)
-	nexa::foundation::Json LastBuildAssumed = nexa::foundation::Json::array();
-	TArray<FString> LastBuildNotes;        // what the admission says the person must hear although it accepted (what was left out)
-	TArray<FString> LastBuildAdded;        // the parts NEXA worked out and added for needs nobody named ("door", "window", "staircase")
-	// N8: the plan the standing world was built from and its key-to-entity map, kept when a build finishes, so the next
-	// sentence reaches the world as the DIFFERENCE between plans (unchanged pieces stay the same entities) and its
-	// transactions are known, so the change can be taken back as one (step 3)
-	nexa::planning::CreationPlan LastPlanApplied;
+	// ---- the one conversation (nexa::dialogue), built on first use with the world it writes and what this process provides
+	struct FDialogueWorld;
+	TSharedPtr<FDialogueWorld> TalkWorld;
+	TSharedPtr<nexa::dialogue::Dialogue> Talk;
+	nexa::dialogue::Dialogue& TalkRef();
+	// a design handed to the dialogue (the final answer of a request, a loaded understanding, the sizes milestone): proposed,
+	// or built when every proposal is approved as made; the mirrors below follow
+	bool OpenDesign();
+	// the mirrors the panel, the views and the tests read, set from the dialogue after every turn
+	void AdoptFromDialogue();
+	// what the front end does with a turn: the world moved (views, the clock, the saved understanding), the draft's drawing,
+	// the selection, the history, the clocks
+	void ApplyTurn(const nexa::dialogue::Turn& T, const FString& Said, double T0);
+	// the second half of a sentence: this subsystem's own readings, then the dialogue's change(), then the readers of a thing
+	// with no design (a template world) and the local model; composes the turn
+	bool SayImpl(const FString& Words, const std::string& ReadNote, FString& OutReply);
+	nexa::dialogue::Turn LastTurn;             // the turn Say() is composing: ApplyTurn reads it
+	bool bTurnComposed = false;                // SayImpl's path composed the turn itself (the dialogue did)
+	FString LastRefusal;                       // mirror of the dialogue's refusal (RefusalText returns a reference)
+	FString LastSuggestion;                    // mirror of the dialogue's offered sentence (Suggestion returns a reference)
+	TArray<FOpenQuestion> Questions;           // mirror of the dialogue's open questions
+	nexa::planning::CreationPlan LastPlanApplied;   // the plan the standing world was built from (a design's, or a template's)
 	nexa::creation::SynthesisState LastState;
 	nexa::creation::UserEdits LastEdits;
-	std::vector<std::uint64_t> LastChangeTransactions;
-	nexa::creation::PlanDiff LastChangeDiff;
-	bool ChangeByDiff(const FString& Sentence);   // the amended understanding, planned and applied to the standing world as a diff; false when a full build is needed instead
-	// N8 step 3: every sentence applied to the understood thing is a revision - what was said, what was understood, the
-	// plan, the world's key-to-entity map and the change's transactions - so "take that back" (and the Take back button)
-	// undoes that change as one and brings back what NEXA understood before it. Started by a finished final build,
-	// forgotten when the world is replaced; game thread only, like every other write to the world.
-	nexa::application::RevisionHistory<nexa::creation::SynthesisState> Revisions;
+	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
 	int32 Shown = 0;                       // see ShownStamp()
-	void AdoptCurrentRevision();           // what NEXA knows and keeps about the standing world, set from the current revision
-	// N8 step 4: what the last change applied as a difference did, in words ("This changed the Walls on the First Floor
-	// (19 pieces) and the Roof (12 pieces). Nothing else."); and "what would change if ..." answered from a copy
-	FString LastChangeWords;
-	// The outcome contract (2026-10-28). Say() fingerprints what stands, SayRead() reads and does the sentence as before
-	// and leaves what its path produced here (the kind of thing it did, the amendment, the change outcome), and
-	// ComposeOutcome() turns that and the world into the reply. One record per sentence goes to the ledger.
-	enum class ESaidKind : uint8 { Nothing, Started, Built, NotBuilt, Changed, Rebuilt, Refused, NotApplied, Answered, Pending, View, TakenBack, PutBack, Proposed, Dropped };
-	// proposals (2026-10-30): the open one, the next id, the pieces drawn for it, and what the last proposing produced
-	TSharedPtr<nexa::revision::Proposal> OpenProposal;
-	uint64 NextProposalId = 1;
+	// the kind of turn a reading of this subsystem's own produced (a view, a kind word, a request started, a thing made)
+	enum class ESaidKind : uint8 { Nothing, Started, Built, Changed, Refused, Answered, Pending, View };
+	ESaidKind SaidKind = ESaidKind::Nothing;
 	bool bApproveEveryProposal = false;
 	TArray<TWeakObjectPtr<ANexaEntityActor>> ProposalGhosts;   // what it would add: actors of their own, with no entity
 	TArray<uint64> ProposalGhostTrialIds;                  // each ghost's entity in the proposal's trial world (0: none), for its build time
 	TArray<uint64> ProposalMarked;                         // standing pieces it would take away or change
-	// the draft's own history (2026-10-31, the owner's run of 09:15: "take back" on a draft was refused as "not built yet"):
-	// the proposal each edit replaced, so "take back" undoes the edit and "put back" redoes it; with no edit, "take back"
-	// withdraws the draft. Forgotten when the proposal is approved, rejected or replaced by a new design.
-	TArray<TSharedPtr<nexa::revision::Proposal>> DraftHistory, DraftRedo;
-	void ForgetDraftHistory() { DraftHistory.Reset(); DraftRedo.Reset(); }
 	// the draft's own clock (2026-10-31): a whole design proposed while nothing stands has a build schedule in its trial world,
 	// and the Timeline plays it over the ghosts; the world's clock is empty until approval
 	double DraftTime = 0.0; bool bDraftPlaying = false;
 	bool DraftTimelineActive() const;
 	double DraftDuration() const;
 	void ApplyDraftState();
-	// an appearance said of the draft or the design that stands (2026-10-31): "make the house look real" names the finishes
-	// NEXA drew it with and their sources; "paint the walls white" colours the draft's pieces; true when the words were that
-	bool AnswerAppearance(const FString& Words, FString& OutReply, bool& bHandled);
 	bool bProposalTurnedInsideOn = false;                  // the proposal turned the inside view on; it goes off with the proposal
-	nexa::revision::Proposal LastProposalSeen; bool bHasProposalSeen = false;   // for the contract: the proposal this sentence made, changed, approved or dropped
-	nexa::revision::EstimateContext EstimateContextNow();
-	bool ProposeFromAmended(const FString& Sentence, const nexa::application::Amendment& Reading, const nexa::knowledge::PhysicalGraph& Amended, FString& OutReply);
-	bool AnswerProposal(nexa::revision::ProposalWord Word, FString& OutReply);
-	// where it is built (2026-10-30, checkpoint E): words that name a listed place and ask for no change. An open whole design
-	// is planned and priced again for the place; the design that stands takes it into every version when the place's rules
-	// size nothing differently, and is priced again (bPricedAnswer: this answer's reply carries the price)
-	bool AnswerPlace(const FString& Sentence, const nexa::application::place::PlaceRead& Where, FString& OutReply);
-	bool bPricedAnswer = false;
 	void ShowProposalOverlay();
 	void ClearProposalOverlay();
-	// a whole design proposed (2026-10-30, the owner's ruling of 20:30, checkpoint C): the first brief - and a design asked
-	// for anew - is a proposal too. While the model works its sketch is drawn as glass, never written into the world; its
-	// final answer is planned and admitted as a build is, built apart from the world for its checks, priced, and drawn as
-	// glass; nothing is built until the person approves it, and then it is built whole and becomes the active design
+	// a whole design proposed (2026-10-30, the owner's ruling of 20:30, checkpoint C): while the model works its sketch is
+	// drawn as glass, never written into the world
 	TArray<TWeakObjectPtr<ANexaEntityActor>> SketchGhosts;   // the sketch of what the model has given so far
-	nexa::revision::Fingerprints RequestStartPrint;          // what stood on screen when the request began (nothing, or the approved house)
-	bool bBuildingApprovedDesign = false;                    // an approved whole design is being built: the approval's reply records it
 	bool bProposalJustDrawn = false;                         // glass was just drawn: the game mode frames it when nothing stands
-	void ProposeNewDesign(const nexa::application::PlanOutcome& Outcome, const nexa::application::ConstructionAdmission& Admission);
-	bool ApproveNewDesign(nexa::revision::Proposal& P, FString& OutReply);
-	void FillDesignInputs(nexa::revision::OutcomeInputs& In, const nexa::revision::Proposal& P);
 	void ShowSketchOverlay(const nexa::planning::CreationPlan& Plan, bool bAsHouse);
 	void ClearSketchOverlay();
 	bool bSketchIsAHouse = false;
 	int32 LastProposalGreen = 0;
 	double UnderstandingStartedAt = 0.0;   // when the request now in flight began (FPlatformTime seconds)
 	int32 AnswersAskedAgain = 0;           // under ProgressLock: the model's answers this request had to be asked for again
-	ESaidKind SaidKind = ESaidKind::Nothing;
-	nexa::application::Amendment LastAmendment; bool bHasAmendment = false;
-	nexa::revision::ChangeOutcome LastChange; bool bHasChange = false;
-	FString LastCopiesNote;                    // "All 8 windows are one part, so they all change together." for the contract's Requested block
-	std::map<std::size_t, uint64> HashAtRevision;   // the world's content at each revision, so take back / put back are checked exact
-	nexa::revision::OutcomeContract LastContract; bool bHasOutcome = false;   // not "Outcome": four functions here hold a local of that name (C4458, mistake 57)
-	TUniquePtr<nexa::revision::OutcomeLedger> Ledger;
-	nexa::revision::OutcomeLedger& LedgerRef();
-	nexa::revision::Fingerprints FingerprintsNow() const;
-	bool SayRead(const FString& Words, FString& OutReply, FString& OutReadNote);   // everything Say() did until 2026-10-28; the read note comes back apart
-	void ComposeOutcome(const FString& Said, const FString& ReadNote, const FString& Old, bool bOk, const nexa::planning::CreationPlan& PlanBefore, const TArray<FString>& AddedBefore,
-	                    const nexa::revision::Fingerprints& Before, const std::vector<nexa::revision::StatedFact>& StatedBefore, double Seconds, FString& OutReply);
-	FString BuildAcknowledgementWords() const;   // the first build's account in its older words: the contract's detail
-	// N8 step 5: the closed question to the local model, on a worker thread; its reading is offered on the game thread
+	// N8 step 5: the closed question to the local model, on a worker thread; its reading is offered by the dialogue on the game thread
 	TFuture<nexa::application::ClosedReading> ClosedFuture;
 	FString ClosedAskedWords;
-	uint64 ClosedAskedOnHash = 0;   // the world when the model was asked: a reading of a home that has since changed is not offered
 	struct FLateReply { FString Text; bool bRefusal = false; FString Suggestion; };
 	TArray<FLateReply> LateReplies;
 	bool bLocalModelAllowed = true;   // see AllowLocalModel()
 	bool StartClosedReading(const FString& Words, FString& OutReply);
 	void PollClosedReading();
-	bool AnswerWhatWouldChange(const FString& Asked, FString& OutReply);
-	// Set when NEXA understood the request but cannot build it. Nothing is drawn in that case: showing shapes that
-	// are not what was asked reads as progress, and it is not. The words here are what the person is told instead.
-	FString LastRefusal;
-	FString LastSuggestion;            // see Suggestion()
-	// the question NEXA asked last (which floor, which side) and is waiting on; the next words are read as its answer first
-	nexa::application::PendingAsk PendingQuestion;
-	nexa::application::PendingAsk PendingAssumed;   // what NEXA assumed instead of asking (owner's process of 2026-10-22)
-	// ASK-NOT-GUESS 4b: every add this session, as numbers, with the decision taken; what follows (answered, dropped,
-	// taken back, stood) is written as an example to the running record the decider learns from
-	struct FAddSeen { FString Sentence; nexa::application::AddReading Reading; nexa::application::Decision Decided; bool bSettled = false; };
-	TArray<FAddSeen> AddsSeen;
-	void RecordAdd(FAddSeen& Seen, nexa::application::Decision Outcome, const TCHAR* Followed);
-	FString LearningRecordPath;
-	// Phrases the person taught ("take back means undo", 2026-10-19), kept on this machine; loaded on first use; a test run
-	// neither reads nor writes them
-	nexa::application::TaughtWords Taught;
-	bool bTaughtLoaded = false;
 	// the answer cache's counts when the understanding began: a build whose every answer was kept says so (2026-10-19)
 	int32 CacheMissesAtStart = -1, CacheHitsAtStart = 0;
-	bool bLastBuildFromKeptAnswers = false;
-	FString LastChangeRefusal;   // why the last change by difference was refused, in words (2026-10-19)
-	// 2026-10-21: the last change's PLAN was refused (it does not fit, it cannot stand): what the person hears, in plain
-	// words, and the sentence that would fit ("add 2 windows ..."), offered; the understanding then goes back as it was
-	bool bLastChangePlanRefused = false;
-	FString LastChangeRefusalWords, LastChangeOffer;
-	// 2026-10-21: why the last sentence the rules did not read was not handed to the model - it asks for nothing and names
-	// nothing of the home ("good i am checking that how you respond"); empty when it was worth asking
-	FString NotForTheModel;
-	FString TaughtFilePath;
-	nexa::application::BuiltSizes LastBuiltSizes;   // see LastBuilt()
 	int32 ActorsAtExplode = -1;        // how many actors the explode view was last applied to: a rebuild brings new ones
 	bool bSeeInside = false;           // inside the home (2026-10-27): the shell as glass, the flow shown
 	double ViewSeconds = 0.0;          // the view's own clock for the flow and the turning: never the world's time
@@ -495,21 +432,19 @@ private:
 	TArray<FString> TodIds, TodWords;
 	FString TodNow;
 	bool bDayPassing = false, bNight = false, bSunShadows = false, bLookOutdoors = false;
-	TArray<FOpenQuestion> Questions;   // the open questions for the last final build; empty when it was admitted
 	// The last reason a PREVIEW was refused, kept only so the same reason is not written on every pass.
 	FString LastPreviewRefusal;
 	bool bWorldIsPreview = false;   // the world on screen is a coarse preview of an understanding still in progress: never "built", replaceable by the next preview
 	bool bCreationFinished = false;
 	TSet<uint64> Hidden;
 	void StepCreation();
-	// The understanding becomes a coarse world of primitives through the same synthesiser the stool uses.
-	void BuildFromUnderstanding(bool bPreview = false);
+	// A PREVIEW of the understanding so far, while the model works: drawn as a sketch of glass (the person's app) or built as
+	// a coarse world (a test that approves every proposal). The final answer goes to the dialogue (OpenDesign).
+	void BuildPreview();
 	// runtime diagnostics into the log: cpu, memory, threads, frame rate, stage; a warning when nothing moves
 	void LogRuntimeDiagnostics(float DeltaTime);
 	// `bOutReplyStands`: the reply is the honest final answer (the model could not be asked); the caller keeps it
 	bool BeginCreation(const FString& Words, FString& OutReply, bool* bOutReplyStands = nullptr);
-	bool SayImpl(const FString& Words, FString& OutReply);    // everything Say reads, apart from "why?"
-	FString LastRefusalReply;                                  // the last reply that was a refusal, for "why?"
 	bool HomeIsASketch() const;                                // questions open, build refused, a preview, or nothing to change yet
 	FString WhyNoReading() const;                              // why a sentence the rules did not read was not handed to the model
 
@@ -534,7 +469,6 @@ private:
 	bool bPendingMilestoneBuild = false;    // worker -> game thread, under ProgressLock: the pending preview is that milestone
 	bool bMilestoneTried = false;           // game thread: the milestone build was attempted once
 	bool bBuiltFromMilestone = false;       // game thread: the standing home was built at the milestone; the final refines it
-	bool RefineByDiff(const TSharedPtr<nexa::application::UnderstandingResult>& Final);
 	void FinishWithTheFinalAnswer();        // the final answer applied (as a difference, else a full build) and saved
 	TSharedPtr<nexa::application::UnderstandingResult> PendingFinal;   // a final answer that landed while the milestone build was still being drawn
 	bool bRefinedFromMilestone = false;     // the final answer reached the standing home as a difference
