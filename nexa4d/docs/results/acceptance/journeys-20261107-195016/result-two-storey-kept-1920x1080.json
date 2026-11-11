@@ -1,0 +1,316 @@
+{
+ "journey": "two-storey-kept",
+ "log": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\logs\\app\\accept-two-storey-kept-1920x1080-20261107-195322.log",
+ "pictures": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\pictures\\live-verify\\accept-two-storey-kept-1920x1080-20261107-195322",
+ "passed": true,
+ "checks": 51,
+ "failed": 0,
+ "rows": [
+  {
+   "where": "request",
+   "what": "the whole request stands in the conversation as typed",
+   "pass": true,
+   "detail": "Create a small two-storey family home with a ground floor and a first floor."
+  },
+  {
+   "where": "request",
+   "what": "does not say \"under it\"",
+   "pass": true,
+   "detail": "Requested: / - small two-storey family home / - with ground floor / - with first floor / - 2 floors / - proposed, not built: This would build the home (486 pieces); nothing is built yet / Assumed: / - assumed, check it: added door; added window, 8 of the"
+  },
+  {
+   "where": "request",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "request",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "request",
+   "what": "draft_pieces >0",
+   "pass": true,
+   "detail": "draft_pieces 423"
+  },
+  {
+   "where": "request",
+   "what": "something is drawn in the 3D view",
+   "pass": true,
+   "detail": "spread 38.9"
+  },
+  {
+   "where": "step 1 \"approve\"",
+   "what": "version 1",
+   "pass": true,
+   "detail": "version 1"
+  },
+  {
+   "where": "step 1 \"approve\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 1 \"approve\"",
+   "what": "entities >0",
+   "pass": true,
+   "detail": "entities 486"
+  },
+  {
+   "where": "step 2 \"make the roop flat\"",
+   "what": "says \"Read as\"",
+   "pass": true,
+   "detail": "Requested: / - Read as \"make the Roof flat\". / - make the roop flat / - The Roof is now flat. / - proposed, not built: This would rebuild the Roof (66 pieces become 1). Nothing else / Assumed: nothing. / Verified: / - planned and checked as a build would"
+  },
+  {
+   "where": "step 2 \"make the roop flat\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 2 \"make the roop flat\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 3 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 3 \"reject\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 4 \"i want to create one more floor\"",
+   "what": "does not say \"do not know the word\"",
+   "pass": true,
+   "detail": "Requested: / - i want to create one more floor / - Added the Second Floor above the First Floor, with the Second Floor staircase from the floor below. There are now 3 floors: the Ground Floor, the First Floor and the Second Floor. / - The new flo"
+  },
+  {
+   "where": "step 4 \"i want to create one more floor\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 4 \"i want to create one more floor\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 5 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 6 \"add 1floor more\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 6 \"add 1floor more\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 7 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 8 \"there are six windows?\"",
+   "what": "says \"windows\"",
+   "pass": true,
+   "detail": "Requested: / - there are six windows? (a question) / Assumed: nothing. / Verified: / - No: there are 8 windows, in the Walls. To have six, say: there are six windows / - nothing changed (checked) / Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 open"
+  },
+  {
+   "where": "step 8 \"there are six windows?\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 9 \"what would change if I make the first floor 50 cm taller?\"",
+   "what": "says \"Nothing has changed yet\"",
+   "pass": true,
+   "detail": "Requested: / - what would change if I make the first floor 50 cm taller? (a question) / Assumed: nothing. / Verified: / - If you say \"make the first floor 50 cm taller\": This would change the First Floor (45 pieces), the Walls on the First Floor (1"
+  },
+  {
+   "where": "step 9 \"what would change if I make the first floor 50 cm taller?\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 10 \"Bhubaneswar, Odisha\"",
+   "what": "says \"Bhubaneswar\"",
+   "pass": true,
+   "detail": "Requested: / - where it is built: Odisha, India (\"Bhubaneswar, Odisha\") - the price and the building rules are now for that place / Assumed: nothing. / Verified: / - Where it is built: Odisha, India. Nothing in the design changes; it is priced agai"
+  },
+  {
+   "where": "step 10 \"Bhubaneswar, Odisha\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 11 \"good, thanks\"",
+   "what": "says \"Thank you\"",
+   "pass": true,
+   "detail": "Requested: / - good, thanks (nothing to make or change) / - Thank you. Tell me what to change next, or click any part. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 opening"
+  },
+  {
+   "where": "step 12 \"add windows 2\"",
+   "what": "says \"NEXA chose where\"",
+   "pass": true,
+   "detail": "Requested: / - add windows 2 / - Added 2 windows in the Walls. There are now 10 windows. / - proposed, not built: This would change the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), and rebuild the Walls on the Ground Floor ("
+  },
+  {
+   "where": "step 12 \"add windows 2\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 13 \"first floor, back\"",
+   "what": "says \"First Floor, at the back\"",
+   "pass": true,
+   "detail": "Requested: / - first floor, back / - Added 2 windows in the Walls. There are now 10 windows. / - They go on the First Floor, at the back. / - proposed, not built: This would rebuild the Walls on the First Floor (9 pieces become 25) and the window o"
+  },
+  {
+   "where": "step 13 \"first floor, back\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 14 \"approve\"",
+   "what": "version 2",
+   "pass": true,
+   "detail": "version 2"
+  },
+  {
+   "where": "step 14 \"approve\"",
+   "what": "hash changed:1",
+   "pass": true,
+   "detail": "hash 6216846001690147062 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 15 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"add windows 2 on the First Floor at the back\". The home is as it was. / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: Two-Storey Family Home: 2 fl"
+  },
+  {
+   "where": "step 15 \"take back\"",
+   "what": "hash same:1",
+   "pass": true,
+   "detail": "hash 10260277037842997159 (step 1: 10260277037842997159)"
+  },
+  {
+   "where": "step 16 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - Put back: \"add windows 2 on the First Floor at the back\". / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: Two-Storey Family Home: 2 floors, 7 rooms, 11 opening"
+  },
+  {
+   "where": "step 16 \"put back\"",
+   "what": "hash same:14",
+   "pass": true,
+   "detail": "hash 6216846001690147062 (step 14: 6216846001690147062)"
+  },
+  {
+   "where": "step 17 \"remove rood\"",
+   "what": "says \"Read as\"",
+   "pass": true,
+   "detail": "Requested: / - Read as \"remove Roof\". / - remove rood / - Took away the Roof. Say \"take that back\" to have it again. / - proposed, not built: This would remove the Roof (67 pieces). Nothing else. Then nothing in the home would be something over the"
+  },
+  {
+   "where": "step 17 \"remove rood\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 17 \"remove rood\"",
+   "what": "hash same:14",
+   "pass": true,
+   "detail": "hash 6216846001690147062 (step 14: 6216846001690147062)"
+  },
+  {
+   "where": "step 18 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 18 \"reject\"",
+   "what": "hash same:14",
+   "pass": true,
+   "detail": "hash 6216846001690147062 (step 14: 6216846001690147062)"
+  },
+  {
+   "where": "step 19 \"show inside\"",
+   "what": "says \"Looking inside\"",
+   "pass": true,
+   "detail": "Requested: / - show inside (a view, not a change) / Assumed: nothing. / Verified: / - the view changed; the thing did not (checked: the same content) / - Looking inside: the roof and the floors are lifted away (5 pieces), the walls nearest you are gl"
+  },
+  {
+   "where": "step 20 \"real view\"",
+   "what": "says \"real view\"",
+   "pass": true,
+   "detail": "Requested: / - real view (a view, not a change) / Assumed: nothing. / Verified: / - the view changed; the thing did not (checked: the same content) / - Back to the real view: the walls, floors and roof are solid again. / Now: Two-Storey Family Home: 2 "
+  },
+  {
+   "where": "step 21 \"yes\"",
+   "what": "refused True",
+   "pass": true,
+   "detail": "refused True"
+  },
+  {
+   "where": "step 21 \"yes\"",
+   "what": "hash same:14",
+   "pass": true,
+   "detail": "hash 6216846001690147062 (step 14: 6216846001690147062)"
+  },
+  {
+   "where": "step 22 \"why?\"",
+   "what": "says \"Because\"",
+   "pass": true,
+   "detail": "Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: Two-Storey Family Home: 2 floors, 7 room"
+  },
+  {
+   "where": "step 23 \"@orbit:0,50\"",
+   "what": "state does not show \"kept above the ground\"",
+   "pass": true,
+   "detail": "through its handler: eye=-823 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- why? (not"
+  },
+  {
+   "where": "step 24 \"@orbit:0,50\"",
+   "what": "eye below 0 cm",
+   "pass": true,
+   "detail": "eye -2308 cm"
+  },
+  {
+   "where": "step 25 \"@orbit:0,-100\"",
+   "what": "eye above 0 cm",
+   "pass": true,
+   "detail": "eye 1486 cm"
+  }
+ ]
+}

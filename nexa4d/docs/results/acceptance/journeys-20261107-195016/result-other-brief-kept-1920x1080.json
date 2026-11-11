@@ -1,0 +1,172 @@
+{
+ "journey": "other-brief-kept",
+ "log": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\logs\\app\\accept-other-brief-kept-1920x1080-20261107-195848.log",
+ "pictures": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\pictures\\live-verify\\accept-other-brief-kept-1920x1080-20261107-195848",
+ "passed": true,
+ "checks": 27,
+ "failed": 0,
+ "rows": [
+  {
+   "where": "request",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "request",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "request",
+   "what": "draft_pieces >0",
+   "pass": true,
+   "detail": "draft_pieces 303"
+  },
+  {
+   "where": "request",
+   "what": "something is drawn in the 3D view",
+   "pass": true,
+   "detail": "spread 46.5"
+  },
+  {
+   "where": "step 2 \"make roof flat\"",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "step 2 \"make roof flat\"",
+   "what": "the view is different from step 1's",
+   "pass": true,
+   "detail": "mean difference 8.7 of 255"
+  },
+  {
+   "where": "step 3 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"make roof flat\". The draft is as it was before it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.: estimated INR 2,281,796 (22.82 lakh) (preliminary: 5 kinds of work not pri"
+  },
+  {
+   "where": "step 3 \"take back\"",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "step 3 \"take back\"",
+   "what": "the view is the same as step 1's",
+   "pass": true,
+   "detail": "mean difference 0.2 of 255"
+  },
+  {
+   "where": "step 3 \"take back\"",
+   "what": "the view is different from step 2's",
+   "pass": true,
+   "detail": "mean difference 8.7 of 255"
+  },
+  {
+   "where": "step 4 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - Put back: \"make roof flat\". The draft is as it was with it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.; make roof flat: estimated INR 2,281,796 (22.82 lakh) (preliminary: 5 kinds of "
+  },
+  {
+   "where": "step 4 \"put back\"",
+   "what": "the view is the same as step 2's",
+   "pass": true,
+   "detail": "mean difference 0.2 of 255"
+  },
+  {
+   "where": "step 5 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"make roof flat\". The draft is as it was before it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.: estimated INR 2,281,796 (22.82 lakh) (preliminary: 5 kinds of work not pri"
+  },
+  {
+   "where": "step 5 \"take back\"",
+   "what": "the view is the same as step 1's",
+   "pass": true,
+   "detail": "mean difference 0.2 of 255"
+  },
+  {
+   "where": "step 6 \"add 1floor more\"",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "step 7 \"approve\"",
+   "what": "says \"approve over budget\"",
+   "pass": true,
+   "detail": "Requested: / - approve / - not done: This would bring the total to INR 4,615,510 (46.16 lakh), over your budget of INR 2,500,000 (25.00 lakh) by INR 2,115,510 (21.16 lakh). Say \"approve over budget\" to build it anyway, change it in words, or sa"
+  },
+  {
+   "where": "step 7 \"approve\"",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "step 8 \"approve over budget\"",
+   "what": "version 1",
+   "pass": true,
+   "detail": "version 1"
+  },
+  {
+   "where": "step 8 \"approve over budget\"",
+   "what": "entities >0",
+   "pass": true,
+   "detail": "entities 397"
+  },
+  {
+   "where": "step 9 \"remove the first floor\"",
+   "what": "says \"First Floor\"",
+   "pass": true,
+   "detail": "Requested: / - remove the first floor / - Took away the First Floor, and the staircase that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again. / - proposed, not built: This would change the Roof (1 piece),"
+  },
+  {
+   "where": "step 9 \"remove the first floor\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 9 \"remove the first floor\"",
+   "what": "hash same:8",
+   "pass": true,
+   "detail": "hash 6536582005670107238 (step 8: 6536582005670107238)"
+  },
+  {
+   "where": "step 10 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 10 \"reject\"",
+   "what": "hash same:8",
+   "pass": true,
+   "detail": "hash 6536582005670107238 (step 8: 6536582005670107238)"
+  },
+  {
+   "where": "step 11 \"@floor:0\"",
+   "what": "state does not show \"floor=whole\"",
+   "pass": true,
+   "detail": "through its handler: eye=2120 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=Ground Floor (2 storeys) tags=0 [] reply=\"Requested:\n- r"
+  },
+  {
+   "where": "step 14 \"@scrub:0\"",
+   "what": "time == 0.0",
+   "pass": true,
+   "detail": "time 0.0 of 12.5"
+  },
+  {
+   "where": "step 15 \"@scrub:1\"",
+   "what": "time > 1.0",
+   "pass": true,
+   "detail": "time 12.5 of 12.5"
+  }
+ ]
+}

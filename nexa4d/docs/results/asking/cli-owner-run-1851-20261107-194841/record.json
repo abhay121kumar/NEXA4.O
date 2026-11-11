@@ -1,0 +1,830 @@
+﻿[
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "484 pieces"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door in the Walls. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the door: 2 stand in the built world, 2 understood\n- This changed the window on the Ground Floor (1 piece) and the Ground Floor (12 pieces), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the door on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 19 changed, 9 added, 3 removed, 462 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 490 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the door: 3 stand in the built world, 3 understood\n- This changed the window on the First Floor (1 piece) and the First Floor (1 piece), rebuilt the Walls on the First Floor (9 pieces become 14), and added the door on the First Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 9 added, 3 removed, 479 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 496 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the window: 7 stand in the built world, 7 understood\n- This changed the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the window on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 0 added, 9 removed, 472 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 487 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (67 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 67 removed, 263 untouched pieces identical, 157 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 420 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 487 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (67 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 67 removed, 263 untouched pieces identical, 157 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 420 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 487 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (67 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 67 removed, 263 untouched pieces identical, 157 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 420 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 420 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 487 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 67 of its pieces changed in the built world\n- This rebuilt the Roof (66 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 66 removed, 421 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 422 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 487 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 476 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 477 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 465 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 477 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and the Roof, 3 doors and 6 windows with them. Say \"take that back\" to have them again.\n- The Walls held the Roof, 3 doors and 6 windows, so they went too.\nAssumed:\n- assumed, check it: Two-Storey Family Home inside: water from the mains at the front to 5 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 3 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\n- NEXA\u0027s usual rule, safe to change: Two-Storey Family Home floor plan: 8 m by 6 m; Floors thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Foundation (1 piece) and the staircase (11 pieces), rebuilt the Structural Frame on the Ground Floor and the First Floor (1 piece becomes 3), the Ground Floor (116 pieces become 108), the First Floor (84 pieces become 77) and the Floors on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the door on the Ground Floor and the First Floor (3 pieces), the window 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (67 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 198 changed, 10 added, 172 removed, 48 untouched pieces identical, 2 moved with their parent and stand where they stood, 56 now rise at another moment of the build (checked on its timeline); 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 315 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 315 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 477 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the staircase, 1 door and 3 windows that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 3 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (47 pieces become 49), and removed the First Floor (117 pieces), the Walls on the First Floor (36 pieces), the door on the First Floor (1 piece), the window 5 on the First Floor (3 pieces) and the staircase (26 pieces). Nothing else. Checked piece by piece: 45 changed, 6 added, 189 removed, 127 untouched pieces identical, 116 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: door count 3 -\u003e 2\n- NOT: a value you stated earlier changed without being named: window count 6 -\u003e 3\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 294 pieces; 2 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 477 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (139 pieces become 41) and the First Floor (123 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 32 changed, 37 added, 230 removed, 215 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 284 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (139 pieces become 41) and the First Floor (123 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 230 removed, 215 untouched pieces identical; 32 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 284 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 12845648816339295052, after \u0027take back\u0027 12845648816339295052"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "463 pieces"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door in the Walls. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the door: 2 stand in the built world, 2 understood\n- This changed the window on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the door on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 7 changed, 9 added, 3 removed, 453 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 469 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the door: 3 stand in the built world, 3 understood\n- This changed the window on the First Floor (1 piece) and the First Floor (4 pieces), rebuilt the Walls on the First Floor (9 pieces become 14), and added the door on the First Floor (1 piece). Nothing else. Checked piece by piece: 11 changed, 9 added, 3 removed, 455 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 475 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the window: 7 stand in the built world, 7 understood\n- This changed the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the window on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 0 added, 9 removed, 451 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 466 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 257 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 401 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 466 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 257 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 401 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 466 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 257 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 401 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 401 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 466 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 65 of its pieces changed in the built world\n- This rebuilt the Roof (64 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 64 removed, 402 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 403 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 466 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 455 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 456 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 444 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 456 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and the Roof, 3 doors and 6 windows with them. Say \"take that back\" to have them again.\n- The Walls held the Roof, 3 doors and 6 windows, so they went too.\nAssumed:\n- NEXA\u0027s usual rule, safe to change: Floors thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Ground Floor (1 piece) and the First Floor (4 pieces), rebuilt the Structural Frame on the Ground Floor and the First Floor (1 piece becomes 3) and the Floors on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the door on the Ground Floor and the First Floor (3 pieces), the window 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 6 changed, 10 added, 155 removed, 157 untouched pieces identical, 137 now rise at another moment of the build (checked on its timeline); 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 311 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 311 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 456 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the staircase, 1 door and 3 windows that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (42 pieces become 44), and removed the First Floor (108 pieces), the Walls on the First Floor (36 pieces), the door on the First Floor (1 piece), the window 5 on the First Floor (3 pieces) and the staircase (22 pieces). Nothing else. Checked piece by piece: 40 changed, 6 added, 176 removed, 128 untouched pieces identical, 112 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: door count 3 -\u003e 2\n- NOT: a value you stated earlier changed without being named: window count 6 -\u003e 3\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 286 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 456 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 2 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 27 changed, 34 added, 221 removed, 208 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 269 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 221 removed, 208 untouched pieces identical; 27 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 269 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 3220401404858281338, after \u0027take back\u0027 3220401404858281338"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "467 pieces"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door in the Walls. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the door: 2 stand in the built world, 2 understood\n- This changed the window on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the door on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 7 changed, 9 added, 3 removed, 457 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 473 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the door: 3 stand in the built world, 3 understood\n- This changed the window on the First Floor (1 piece) and the First Floor (4 pieces), rebuilt the Walls on the First Floor (9 pieces become 14), and added the door on the First Floor (1 piece). Nothing else. Checked piece by piece: 11 changed, 9 added, 3 removed, 459 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 479 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the window: 7 stand in the built world, 7 understood\n- This changed the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the window on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 0 added, 9 removed, 455 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 65 of its pieces changed in the built world\n- This rebuilt the Roof (64 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 64 removed, 406 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 407 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 459 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 448 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and 3 doors and 6 windows with them. Say \"take that back\" to have them again.\n- The Walls held 3 doors and 6 windows, so they went too.\nAssumed:\n- NEXA\u0027s usual rule, safe to change: Floors thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Ground Floor (1 piece) and the First Floor (4 pieces), rebuilt the Structural Frame on the Ground Floor and the First Floor (1 piece becomes 3) and the Floors on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the door on the Ground Floor and the First Floor (3 pieces) and the window 2 on the Ground Floor and the First Floor (6 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 6 changed, 10 added, 90 removed, 363 untouched pieces identical; 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Roof, Floors, staircase; 380 pieces; 3 things not done yet; 11 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Roof, Floors, staircase; 380 pieces; 3 things not done yet; 11 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the staircase, 1 door and 3 windows that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (42 pieces become 44), and removed the First Floor (108 pieces), the Walls on the First Floor (36 pieces), the door on the First Floor (1 piece), the window 5 on the First Floor (3 pieces) and the staircase (26 pieces). Nothing else. Checked piece by piece: 40 changed, 6 added, 180 removed, 128 untouched pieces identical, 112 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: door count 3 -\u003e 2\n- NOT: a value you stated earlier changed without being named: window count 6 -\u003e 3\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 286 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 2 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 27 changed, 34 added, 221 removed, 212 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 273 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 221 removed, 212 untouched pieces identical; 27 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 273 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 8173174381031146712, after \u0027take back\u0027 8173174381031146712"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "467 pieces"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door in the Walls. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the door: 2 stand in the built world, 2 understood\n- This changed the window on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the door on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 7 changed, 9 added, 3 removed, 457 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 473 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the door: 3 stand in the built world, 3 understood\n- This changed the window on the First Floor (1 piece) and the First Floor (4 pieces), rebuilt the Walls on the First Floor (9 pieces become 14), and added the door on the First Floor (1 piece). Nothing else. Checked piece by piece: 11 changed, 9 added, 3 removed, 459 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 479 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the window: 7 stand in the built world, 7 understood\n- This changed the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the window on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 0 added, 9 removed, 455 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 405 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 65 of its pieces changed in the built world\n- This rebuilt the Roof (64 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 64 removed, 406 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 407 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 459 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 448 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and the Roof, 3 doors and 6 windows with them. Say \"take that back\" to have them again.\n- The Walls held the Roof, 3 doors and 6 windows, so they went too.\nAssumed:\n- NEXA\u0027s usual rule, safe to change: Floors thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Ground Floor (1 piece) and the First Floor (4 pieces), rebuilt the Structural Frame on the Ground Floor and the First Floor (1 piece becomes 3) and the Floors on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the door on the Ground Floor and the First Floor (3 pieces), the window 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 6 changed, 10 added, 155 removed, 161 untouched pieces identical, 137 now rise at another moment of the build (checked on its timeline); 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 315 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 315 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the staircase, 1 door and 3 windows that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (42 pieces become 44), and removed the First Floor (108 pieces), the Walls on the First Floor (36 pieces), the door on the First Floor (1 piece), the window 5 on the First Floor (3 pieces) and the staircase (26 pieces). Nothing else. Checked piece by piece: 40 changed, 6 added, 180 removed, 128 untouched pieces identical, 112 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: door count 3 -\u003e 2\n- NOT: a value you stated earlier changed without being named: window count 6 -\u003e 3\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 286 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 460 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 2 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 27 changed, 34 added, 221 removed, 212 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 273 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 221 removed, 212 untouched pieces identical; 27 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 273 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 6147768449550468878, after \u0027take back\u0027 6147768449550468878"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "468 pieces"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the Doors: 2 stand in the built world, 2 understood\n- This changed the Windows on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the Doors on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 7 changed, 9 added, 3 removed, 458 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 474 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the Doors: 3 stand in the built world, 3 understood\n- This changed the Windows on the First Floor (1 piece) and the First Floor (4 pieces), rebuilt the Walls on the First Floor (9 pieces become 14), and added the Doors on the First Floor (1 piece). Nothing else. Checked piece by piece: 11 changed, 9 added, 3 removed, 460 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 480 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the Windows: 7 stand in the built world, 7 understood\n- This changed the Doors on the Ground Floor (1 piece) and the Ground Floor (2 pieces), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the Windows on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 9 changed, 0 added, 9 removed, 455 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 471 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 145 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, Ceiling, staircase; 406 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 471 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 145 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, Ceiling, staircase; 406 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 471 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 261 untouched pieces identical, 145 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, Ceiling, staircase; 406 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, Ceiling, staircase; 406 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 471 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 65 of its pieces changed in the built world\n- This rebuilt the Roof (64 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 64 removed, 407 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 408 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 471 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the Windows: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the Windows 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 460 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 461 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the Windows: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the Windows 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 449 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 461 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and the Roof, 6 windows and 3 doors with them. Say \"take that back\" to have them again.\n- The Walls held the Roof, 6 windows and 3 doors, so they went too.\nAssumed:\n- assumed, check it: Two-Storey Family Home inside: water from the mains at the front to 6 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 4 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\n- NEXA\u0027s usual rule, safe to change: Structural Frame thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Foundation (1 piece), the staircase (11 pieces) and the Ceiling on the Ground Floor (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (1 piece becomes 3), the Ground Floor (107 pieces become 115), the First Floor (79 pieces become 86) and the Structural Frame on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the Doors on the Ground Floor and the First Floor (3 pieces), the Windows 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 200 changed, 25 added, 155 removed, 48 untouched pieces identical, 2 moved with their parent and stand where they stood, 55 now rise at another moment of the build (checked on its timeline); 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, Ceiling, staircase; 331 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, Ceiling, staircase; 331 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 461 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the Ceiling and the staircase, 3 windows and 1 door that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Structural Frame on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (44 pieces become 46), and removed the First Floor (108 pieces), the Walls on the First Floor (36 pieces), the Doors on the First Floor (1 piece), the Windows 5 on the First Floor (3 pieces), the staircase (26 pieces) and the Ceiling on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 42 changed, 6 added, 181 removed, 127 untouched pieces identical, 111 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: Windows count 6 -\u003e 3\n- NOT: a value you stated earlier changed without being named: Doors count 3 -\u003e 2\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 286 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 461 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 2 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 27 changed, 34 added, 221 removed, 213 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 274 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 221 removed, 213 untouched pieces identical; 27 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 274 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 13984948371821696365, after \u0027take back\u0027 13984948371821696365"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "the home was built",
+        "Pass":  true,
+        "Detail":  "464 pieces"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027add door in back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add door in back\n- Added a door in the Walls. There are now 2 doors.\nAssumed:\n- assumed, check it: It goes on the Ground Floor, at the back. NEXA chose where: there are no doors there yet, so NEXA started from the lowest floor. Say another floor or side to move it.\nVerified:\n- the door: 2 stand in the built world, 2 understood\n- This changed the window on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (9 pieces become 14), and added the door on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 7 changed, 9 added, 3 removed, 454 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 470 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the Ground Floor, at the back.\u0027: yes | says \u0027NEXA chose where: \u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027add a door on the first floor at the front\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add a door on the first floor at the front\n- Added a door in the Walls. There are now 3 doors.\n- It goes on the First Floor, at the front.\n- this replaces what you said before (2)\nAssumed: nothing.\nVerified:\n- the door: 3 stand in the built world, 3 understood\n- This changed the window on the First Floor (1 piece) and the First Floor (4 pieces), rebuilt the Walls on the First Floor (9 pieces become 14), and added the door on the First Floor (1 piece). Nothing else. Checked piece by piece: 11 changed, 9 added, 3 removed, 456 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 11 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 476 pieces; 3 things not done yet; 14 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027It goes on the First Floor, at the front\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove 1 window in front of house ground floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove 1 window in front of house ground floor\n- Took away a window on the Ground Floor at the front. There are now 7 windows.\nAssumed: nothing.\nVerified:\n- the window: 7 stand in the built world, 7 understood\n- This changed the door on the Ground Floor (1 piece) and the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (14 pieces become 6), and removed the window on the Ground Floor (1 piece). Nothing else. Checked piece by piece: 8 changed, 0 added, 9 removed, 452 untouched pieces identical, 7 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the Ground Floor at the front\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove rood\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove Roof\".\n- remove rood\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 258 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 402 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove \u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove Roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove roof\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove roof\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 258 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 402 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027no i wanted do it, remove the roof i want to see how it look , after then i will take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Read as \"remove the roof\".\n- no i wanted do it, remove the roof i want to see how it look , after then i will take back\n- Took away the Roof. Say \"take that back\" to have it again.\nAssumed: nothing.\nVerified:\n- the roof_2 is gone from the built pieces\n- This removed the Roof (65 pieces). Nothing else. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Checked piece by piece: 0 changed, 0 added, 65 removed, 258 untouched pieces identical, 144 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 402 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Read as \"remove the roof\"\u0027: yes | says \u0027Took away the\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back means what ever previous recent pompt i have given you need to undo\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- take back means what ever previous recent pompt i have given you need to undo (nothing to make or change)\n- NEXA already reads \"take back\" as \"undo\": it takes back your last change.\nAssumed: nothing.\nVerified:\n- nothing to check: nothing was changed\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Walls, Floors, staircase; 402 pieces; 4 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027already reads \"take back\"\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the roof\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"remove the roof\"\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027make roof flat\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- make roof flat\n- The Roof is now flat.\nAssumed: nothing.\nVerified:\n- the Roof: 65 of its pieces changed in the built world\n- This rebuilt the Roof (64 pieces become 1). Nothing else. Checked piece by piece: 0 changed, 1 added, 64 removed, 403 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 404 pieces; 3 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027now flat\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"make roof flat\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 10 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back: \"make roof flat\"\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove the window\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the window\n- Took away a window on the First Floor on the left side. There are now 6 windows.\n- this replaces what you said before (7)\nAssumed:\n- assumed, check it: NEXA chose which: every place has as many, so NEXA took the last one placed. Say a floor or side to take away another instead.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 8 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 456 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 457 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on\u0027: yes | says \u0027NEXA chose which: \u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027first floor, back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- first floor, back\n- Took away a window on the First Floor at the back. There are now 6 windows.\nAssumed: nothing.\nVerified:\n- the window: 6 stand in the built world, 6 understood\n- NOT: This rebuilt the Walls on the First Floor (10 pieces become 1), and removed the window 7 on the First Floor (1 piece). Nothing else. Checked piece by piece: 1 changed, 0 added, 10 removed, 445 untouched pieces identical; 1 changed that the plan did not name (west wall, First Floor)\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 457 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away a window on the First Floor at the back\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove the walls\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the walls\n- Took away the Walls, and the Roof, 3 doors and 6 windows with them. Say \"take that back\" to have them again.\n- The Walls held the Roof, 3 doors and 6 windows, so they went too.\nAssumed:\n- NEXA\u0027s usual rule, safe to change: Floors thickness: 0.25 m\nVerified:\n- the walls_2 is gone from the built pieces\n- NOT: This changed the Ground Floor (1 piece) and the First Floor (4 pieces), rebuilt the Structural Frame on the Ground Floor and the First Floor (1 piece becomes 3) and the Floors on the Ground Floor and the First Floor (3 pieces become 9), and removed the Walls on the Ground Floor and the First Floor (79 pieces), the door on the Ground Floor and the First Floor (3 pieces), the window 2 on the Ground Floor and the First Floor (6 pieces) and the Roof (65 pieces). Nothing else. Now nothing in the home is an opening a person can pass through: people go in and out of it, so it needs a way in; a door is the usual way. Now nothing in the home is an opening in the enclosure that is not the way in: people live in it by daylight, so its walls need openings for light; windows are the usual way. Now nothing in the home is something over the topmost level: people live under it, so it is covered against the weather; a roof is the usual way. Now nothing in the home is a every opening hosted by a wall. Checked piece by piece: 6 changed, 10 added, 155 removed, 158 untouched pieces identical, 137 now rise at another moment of the build (checked on its timeline); 1 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 312 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027so they went too\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027yes\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; Requested:\n- yes\n- not done: There is nothing to say yes to right now. Say what to make or change.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms; Foundation, Structural Frame, Floors, staircase; 312 pieces; 4 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027nothing to say yes to\u0027: yes | the world unchanged: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the walls\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 457 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027remove the first floor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- remove the first floor\n- Took away the First Floor, and the staircase, 1 door and 3 windows that stood on it. There is now 1 floor: the Ground Floor. Say \"take that back\" to have it again.\nAssumed:\n- assumed, check it: Two-Storey Family Home room sizes: 4 kinds of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 3 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 4 lights, 2 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the first_floor is gone from the built pieces\n- This changed the Roof (1 piece), rebuilt the Floors on the Ground Floor and the First Floor (3 pieces become 1) and the Ground Floor (42 pieces become 44), and removed the First Floor (108 pieces), the Walls on the First Floor (36 pieces), the door on the First Floor (1 piece), the window 5 on the First Floor (3 pieces) and the staircase (23 pieces). Nothing else. Checked piece by piece: 40 changed, 6 added, 177 removed, 128 untouched pieces identical, 112 now rise at another moment of the build (checked on its timeline)\n- NOT: a value you stated earlier changed without being named: door count 3 -\u003e 2\n- NOT: a value you stated earlier changed without being named: window count 6 -\u003e 3\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 1 floor, 4 rooms, 5 openings; Foundation, Structural Frame, Roof, Walls, Floors; 286 pieces; 3 things not done yet; 10 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Took away the\u0027: yes | says \u0027take that back\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"remove the first floor\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 457 pieces; 3 things not done yet; 13 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Taken back\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027add bathroom\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- add bathroom\nAssumed:\n- assumed, check it: Added a bathroom on the Ground Floor - NEXA chose the Ground Floor: every floor has as many rooms, so NEXA took the lowest. Say another floor to move it.; Two-Storey Family Home room sizes: 1 kind of room nobody sized share their floor by what each is for; Two-Storey Family Home inside: water from the mains at the front to 2 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 27 changed, 34 added, 221 removed, 209 untouched pieces identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 270 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027NEXA chose the\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027ground flor\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- ground flor\n- Added a bathroom on the Ground Floor.\nAssumed: nothing.\nVerified:\n- the bathroom: 1 stand in the built world, 1 understood\n- NOT: This rebuilt the Ground Floor (132 pieces become 33) and the First Floor (116 pieces become 19), and added the bathroom on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 0 changed, 0 added, 221 removed, 209 untouched pieces identical; 27 said changed but found identical\n- fits: every hard rule of the arrangement holds (8 checked)\n- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document\u0027s rules only where they are the rules\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 270 pieces; 2 things not done yet; 12 assumptions (say \"explain\" for every detail) | asked \u0027\u0027 (expected \u0027\u0027) | says \u0027Added a bathroom\u0027: yes | says \u0027Ground Floor\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "take back after the walls gives the same world back",
+        "Pass":  true,
+        "Detail":  "hash before \u0027remove the walls\u0027 18352121920385606386, after \u0027take back\u0027 18352121920385606386"
+    }
+]

@@ -1,0 +1,290 @@
+﻿[
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=34, Ground Floor structure=102, First Floor structure=62, Roof=66, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=73, openings and finish=98"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 435 of 435 standing, 0 rising"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+34 2.5s=34+0 3.5s=34+102 4.5s=136+0 5.5s=136+62 6.5s=198+0 7.5s=198+66 8.5s=264+0 9.5s=264+73 10.5s=337+0 11.5s=337+98 12.5s=435+0 0s=0+0"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 13447879412912507095 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=29, Ground Floor structure=98, First Floor structure=62, Roof=64, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=66, openings and finish=75"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 394 of 394 standing, 0 rising"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+29 2.5s=29+0 3.5s=29+98 4.5s=127+0 5.5s=127+62 6.5s=189+0 7.5s=189+64 8.5s=253+0 9.5s=253+66 10.5s=319+0 11.5s=319+75 12.5s=394+0 0s=0+0"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 18150501259701119643 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=29, Ground Floor structure=102, First Floor structure=62, Roof=64, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=66, openings and finish=75"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 398 of 398 standing, 0 rising"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+29 2.5s=29+0 3.5s=29+102 4.5s=131+0 5.5s=131+62 6.5s=193+0 7.5s=193+64 8.5s=257+0 9.5s=257+66 10.5s=323+0 11.5s=323+75 12.5s=398+0 0s=0+0"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 7297449341336679010 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=29, Ground Floor structure=102, First Floor structure=62, Roof=64, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=66, openings and finish=75"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 398 of 398 standing, 0 rising"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+29 2.5s=29+0 3.5s=29+102 4.5s=131+0 5.5s=131+62 6.5s=193+0 7.5s=193+64 8.5s=257+0 9.5s=257+66 10.5s=323+0 11.5s=323+75 12.5s=398+0 0s=0+0"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 15251915104100462564 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=29, Ground Floor structure=102, First Floor structure=62, Roof=64, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=66, openings and finish=76"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 399 of 399 standing, 0 rising"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+29 2.5s=29+0 3.5s=29+102 4.5s=131+0 5.5s=131+62 6.5s=193+0 7.5s=193+64 8.5s=257+0 9.5s=257+66 10.5s=323+0 11.5s=323+76 12.5s=399+0 0s=0+0"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 10953506382637456299 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "has a story over time",
+        "Pass":  true,
+        "Detail":  "exit 0; 7 stages; 12.5 s; site \u003e Foundation \u003e Ground Floor structure \u003e First Floor structure \u003e Roof \u003e Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) \u003e openings and finish"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "the required states, in order",
+        "Pass":  true,
+        "Detail":  "site, foundation, ground floor, first floor, roof, openings and finish - each after the one before"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "every stage but the site has pieces",
+        "Pass":  true,
+        "Detail":  "site=0, Foundation=29, Ground Floor structure=99, First Floor structure=62, Roof=64, Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)=66, openings and finish=75"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "nothing stands at the start",
+        "Pass":  true,
+        "Detail":  "AT 0: 0 standing, 0 rising, stage \u0027site\u0027"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "everything stands at the end",
+        "Pass":  true,
+        "Detail":  "AT 12.5: 395 of 395 standing, 0 rising"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "standing never decreases, and 0 again gives 0",
+        "Pass":  true,
+        "Detail":  "0s=0+0 0s=0+0 0.25s=0+0 0.5s=0+0 1.5s=0+29 2.5s=29+0 3.5s=29+99 4.5s=128+0 5.5s=128+62 6.5s=190+0 7.5s=190+64 8.5s=254+0 9.5s=254+66 10.5s=320+0 11.5s=320+75 12.5s=395+0 0s=0+0"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "reading time changes nothing",
+        "Pass":  true,
+        "Detail":  "Hash 5453820278918698325 before and after reading every time: the same"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "deterministic",
+        "Pass":  true,
+        "Detail":  "the same RECORD line twice"
+    }
+]

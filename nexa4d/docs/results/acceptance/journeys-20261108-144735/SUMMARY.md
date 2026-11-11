@@ -1,0 +1,12 @@
+﻿# Live acceptance journeys 20261108-144735: FAILED
+
+Spec: `D:\personal project\NEXA-4\nexa4d\qa\tests\prompts\ACCEPTANCE-JOURNEYS-v1.json`
+
+| journey | asked size | drawn | model | verdict | app log | pictures |
+|---|---|---|---|---|---|---|
+| owner-brief-live | 1200x572 | 1120x560 | live | FAILED: owner-brief-live, 89 checks, 2 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-owner-brief-live-1200x572-20261108-144735.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-owner-brief-live-1200x572-20261108-144735` |
+| owner-brief-live | 1920x1080 | 1840x980 | kept | FAILED: owner-brief-live, 86 checks, 2 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-owner-brief-live-1920x1080-20261108-150635.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-owner-brief-live-1920x1080-20261108-150635` |
+| two-storey-kept | 1200x572 | 1120x560 | kept | PASSED: two-storey-kept, 52 checks, 0 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-two-storey-kept-1200x572-20261108-151155.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-two-storey-kept-1200x572-20261108-151155` |
+| two-storey-kept | 1920x1080 | 1840x980 | kept | PASSED: two-storey-kept, 52 checks, 0 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-two-storey-kept-1920x1080-20261108-151501.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-two-storey-kept-1920x1080-20261108-151501` |
+| other-brief-kept | 1200x572 | 1120x560 | kept | FAILED: other-brief-kept, 27 checks, 2 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-other-brief-kept-1200x572-20261108-151809.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-other-brief-kept-1200x572-20261108-151809` |
+| other-brief-kept | 1920x1080 | 1840x980 | kept | FAILED: other-brief-kept, 27 checks, 2 failed | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\logs\app\accept-other-brief-kept-1920x1080-20261108-152033.log` | `D:\personal project\NEXA-4\nexa4d\third_party\ai_agent_debugging\pictures\live-verify\accept-other-brief-kept-1920x1080-20261108-152033` |

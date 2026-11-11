@@ -1,0 +1,290 @@
+﻿[
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "313 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3.5 m tall (it was 3 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 221 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3.5 m tall (it was 3 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 4.5 m along the floor\nVerified:\n- the Ground Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (58 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (26 pieces become 29). Nothing else. Checked piece by piece: 112 changed, 3 added, 0 removed, 107 untouched pieces identical, 94 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run1-20261001-0054",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "309 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3 m tall (it was 2.5 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3 m tall, built 3 m, its pieces span 3 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 217 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 309 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 309 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 309 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3 m tall (it was 2.5 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 3.75 m along the floor\nVerified:\n- the Ground Floor: asked 3 m tall, built 3 m, its pieces span 3 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (70 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (22 pieces become 26). Nothing else. Checked piece by piece: 120 changed, 4 added, 0 removed, 107 untouched pieces identical, 82 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 52.5 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 309 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run2-20261001-0113",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 476 pieces; 3 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "313 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3.5 m tall (it was 3 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 221 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3.5 m tall (it was 3 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 4.5 m along the floor\nVerified:\n- the Ground Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (58 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (26 pieces become 29). Nothing else. Checked piece by piece: 112 changed, 3 added, 0 removed, 107 untouched pieces identical, 94 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "run3-20261001-0134",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 480 pieces; 3 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "313 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3.5 m tall (it was 3 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 221 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3.5 m tall (it was 3 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 4.5 m along the floor\nVerified:\n- the Ground Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (58 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (26 pieces become 29). Nothing else. Checked piece by piece: 112 changed, 3 added, 0 removed, 107 untouched pieces identical, 94 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 316 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 313 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "owner-20260930-2328",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 480 pieces; 3 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "314 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3.5 m tall (it was 3 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 222 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 314 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 314 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 314 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3.5 m tall (it was 3 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 4.5 m along the floor\nVerified:\n- the Ground Floor: asked 3.5 m tall, built 3.5 m, its pieces span 3.5 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (58 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (26 pieces become 29). Nothing else. Checked piece by piece: 112 changed, 3 added, 0 removed, 108 untouched pieces identical, 94 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 317 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 317 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 53 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 2 more; 314 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live1-20261002-0407",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, Ceiling and 1 more; 481 pieces; 3 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "the home and the N7 turns were built",
+        "Pass":  true,
+        "Detail":  "310 pieces after the N7 turns"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027Make the first floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the first floor 50 cm taller.\n- The First Floor is now 3.2 m tall (NEXA had built it 2.7 m).\nAssumed: nothing.\nVerified:\n- the First Floor: asked 3.2 m tall, built 3.2 m, its pieces span 3.2 m (measured)\n- This changed the First Floor (14 pieces), the Walls on the First Floor (43 pieces) and the Roof (1 piece). Nothing else. Checked piece by piece: 58 changed, 0 added, 0 removed, 218 untouched pieces identical, 34 moved with their parent and stand where they stood\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 310 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | names the first floor\u0027s walls and the roof: yes; says \u0027Nothing else\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027take that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Taken back: \"Make the first floor 50 cm taller\". The home is as it was.\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 310 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail) | hash equals the world before turn 1 | says \u0027as it was\u0027: yes"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027put that back\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Put back: \"Make the first floor 50 cm taller\".\nAssumed: nothing.\nVerified:\n- the thing is exactly as it was then: the same content, piece for piece (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 310 pieces; 2 things not done yet; 14 assumptions (say \"explain\" for every detail) | hash equals the world after turn 1"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027Make the ground floor 50 cm taller.\u0027",
+        "Pass":  true,
+        "Detail":  "applied=True; Requested:\n- Make the ground floor 50 cm taller.\n- The Ground Floor is now 3.2 m tall (NEXA had built it 2.7 m).\nAssumed:\n- NEXA\u0027s usual rule, safe to change: staircase size: 1 m wide, running 4 m along the floor\nVerified:\n- the Ground Floor: asked 3.2 m tall, built 3.2 m, its pieces span 3.2 m (measured)\n- This changed the Ground Floor (10 pieces), the First Floor (13 pieces), the Walls on the Ground Floor and the First Floor (58 pieces), the kitchen on the Ground Floor (4 pieces) and the Roof (1 piece), and rebuilt the staircase (23 pieces become 27). Nothing else. Checked piece by piece: 109 changed, 4 added, 0 removed, 107 untouched pieces identical, 91 moved with their parent and stand where they stood, 3 now rise at another moment of the build (checked on its timeline)\n- fits: every hard rule of the arrangement holds (8 checked)\n- flagged: 2 sizes still held against the documents NEXA read; a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 314 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "\u0027make the ground floor bigger\u0027",
+        "Pass":  false,
+        "Detail":  "applied=False; Requested:\n- make the ground floor bigger\n- not done: NEXA could not build that, so nothing has changed: door of the Walls does not fit on the front of the First Floor.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 314 pieces; 2 things not done yet; 13 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "control \u0027make the first floor 50 metres taller\u0027",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- make the first floor 50 metres taller\n- not done: The First Floor cannot be 52.7 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 310 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    },
+    {
+        "Answer":  "live2-20261002-0525",
+        "What":  "control \u0027take that back\u0027 (nothing has been changed yet)",
+        "Pass":  true,
+        "Detail":  "applied=False; hash unchanged; Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 477 pieces; 3 things not done yet; 15 assumptions (say \"explain\" for every detail)"
+    }
+]

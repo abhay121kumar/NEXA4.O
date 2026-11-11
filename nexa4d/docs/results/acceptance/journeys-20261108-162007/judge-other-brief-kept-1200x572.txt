@@ -1,0 +1,29 @@
+﻿PASS | request | version 0 | version 0
+PASS | request | proposal whole | proposal whole
+PASS | request | draft_pieces >0 | draft_pieces 218
+PASS | request | something is drawn in the 3D view | spread 35.6
+PASS | step 2 "add 2 windows" | proposal whole | proposal whole
+FAIL | step 2 "add 2 windows" | the view is different from step 1's | mean difference 0.3 of 255
+PASS | step 3 "take back" | says "Taken back" | Requested: / - Taken back: "add 2 windows". The draft is as it was before it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.: total of what is priced Rs 4.44 lakh. Nothing is built. / Assumed: nothing. / V
+PASS | step 3 "take back" | proposal whole | proposal whole
+PASS | step 3 "take back" | the view is the same as step 1's | mean difference 0.3 of 255
+FAIL | step 3 "take back" | the view is different from step 2's | mean difference 0.3 of 255
+PASS | step 4 "put back" | says "Put back" | Requested: / - Put back: "add 2 windows". The draft is as it was with it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.; add 2 windows: total of what is priced Rs 4.56 lakh. Nothing is built. / Assumed:
+PASS | step 4 "put back" | the view is the same as step 2's | mean difference 0.0 of 255
+PASS | step 5 "take back" | says "Taken back" | Requested: / - Taken back: "add 2 windows". The draft is as it was before it: Make a house for a family of 4 on a 60 by 30 feet plot beside the road, budget 25 lakh.: total of what is priced Rs 4.44 lakh. Nothing is built. / Assumed: nothing. / V
+PASS | step 5 "take back" | the view is the same as step 1's | mean difference 0.0 of 255
+PASS | step 6 "add 1floor more" | proposal whole | proposal whole
+PASS | step 7 "approve" | says "approve over budget" | Requested: / - approve / - not done: This would bring the total to INR 4,794,058 (47.94 lakh), over your budget of INR 2,500,000 (25.00 lakh) by INR 2,294,058 (22.94 lakh). Say "approve over budget" to build it anyway, change it in words, or sa
+PASS | step 7 "approve" | version 0 | version 0
+PASS | step 8 "approve over budget" | version 1 | version 1
+PASS | step 8 "approve over budget" | entities >0 | entities 384
+PASS | step 9 "remove the first floor" | says "First Floor" | Requested: / - remove the first floor / - Took away the First Floor, and the staircase that stood on it. There is now 1 floor: the Ground Floor. Say "take that back" to have it again. / - proposed, not built: This would change the Windows on the 
+PASS | step 9 "remove the first floor" | proposal change | proposal change
+PASS | step 9 "remove the first floor" | hash same:8 | hash 9002040843821636407 (step 8: 9002040843821636407)
+PASS | step 10 "reject" | proposal none | proposal none
+PASS | step 10 "reject" | hash same:8 | hash 9002040843821636407 (step 8: 9002040843821636407)
+PASS | step 11 "@floor:0" | state does not show "floor=whole" | through its handler: eye=1836 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=Ground Floor (2 storeys) tags=0 [] reply="Requested:
+- r
+PASS | step 14 "@scrub:0" | time == 0.0 | time 0.0 of 12.5
+PASS | step 15 "@scrub:1" | time > 1.0 | time 12.5 of 12.5
+FAILED: other-brief-kept, 27 checks, 2 failed

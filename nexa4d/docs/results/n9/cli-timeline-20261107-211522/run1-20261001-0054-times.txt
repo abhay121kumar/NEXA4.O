@@ -1,0 +1,26 @@
+STAGE 0 | site | 0.00 s to 0.50 s | 0 pieces
+STAGE 1 | Foundation | 0.50 s to 2.50 s | 29 pieces
+STAGE 2 | Ground Floor structure | 2.50 s to 4.50 s | 102 pieces
+STAGE 3 | First Floor structure | 4.50 s to 6.50 s | 62 pieces
+STAGE 4 | Roof | 6.50 s to 8.50 s | 66 pieces
+STAGE 5 | Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) | 8.50 s to 10.50 s | 72 pieces
+STAGE 6 | openings and finish | 10.50 s to 12.50 s | 96 pieces
+AT 0.00 s | site | 0 of 427 pieces stand, 0 rising
+AT 0.00 s | site | 0 of 427 pieces stand, 0 rising
+AT 0.25 s | site | 0 of 427 pieces stand, 0 rising
+AT 0.50 s | Foundation | 0 of 427 pieces stand, 0 rising
+AT 1.50 s | Foundation | 0 of 427 pieces stand, 29 rising
+AT 2.50 s | Ground Floor structure | 29 of 427 pieces stand, 0 rising
+AT 3.50 s | Ground Floor structure | 29 of 427 pieces stand, 102 rising
+AT 4.50 s | First Floor structure | 131 of 427 pieces stand, 0 rising
+AT 5.50 s | First Floor structure | 131 of 427 pieces stand, 62 rising
+AT 6.50 s | Roof | 193 of 427 pieces stand, 0 rising
+AT 7.50 s | Roof | 193 of 427 pieces stand, 66 rising
+AT 8.50 s | Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) | 259 of 427 pieces stand, 0 rising
+AT 9.50 s | Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) | 259 of 427 pieces stand, 72 rising
+AT 10.50 s | openings and finish | 331 of 427 pieces stand, 0 rising
+AT 11.50 s | openings and finish | 331 of 427 pieces stand, 96 rising
+AT 12.50 s | openings and finish | 427 of 427 pieces stand, 0 rising
+AT 0.00 s | site | 0 of 427 pieces stand, 0 rising
+Hash 18387032109875895933 before and after reading every time: the same
+RECORD {"at":[{"rising":0,"stage":"site","standing":0,"t":0.0},{"rising":0,"stage":"site","standing":0,"t":0.0},{"rising":0,"stage":"site","standing":0,"t":0.25},{"rising":0,"stage":"Foundation","standing":0,"t":0.5},{"rising":29,"stage":"Foundation","standing":0,"t":1.5},{"rising":0,"stage":"Ground Floor structure","standing":29,"t":2.5},{"rising":102,"stage":"Ground Floor structure","standing":29,"t":3.5},{"rising":0,"stage":"First Floor structure","standing":131,"t":4.5},{"rising":62,"stage":"First Floor structure","standing":131,"t":5.5},{"rising":0,"stage":"Roof","standing":193,"t":6.5},{"rising":66,"stage":"Roof","standing":193,"t":7.5},{"rising":0,"stage":"Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)","standing":259,"t":8.5},{"rising":72,"stage":"Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)","standing":259,"t":9.5},{"rising":0,"stage":"openings and finish","standing":331,"t":10.5},{"rising":96,"stage":"openings and finish","standing":331,"t":11.5},{"rising":0,"stage":"openings and finish","standing":427,"t":12.5},{"rising":0,"stage":"site","standing":0,"t":0.0}],"duration_s":12.5,"hash":"18387032109875895933","pieces":427,"stages":[{"end_s":0.5,"index":0,"name":"site","pieces":0,"start_s":0.0},{"end_s":2.5,"index":1,"name":"Foundation","pieces":29,"start_s":0.5},{"end_s":4.5,"index":2,"name":"Ground Floor structure","pieces":102,"start_s":2.5},{"end_s":6.5,"index":3,"name":"First Floor structure","pieces":62,"start_s":4.5},{"end_s":8.5,"index":4,"name":"Roof","pieces":66,"start_s":6.5},{"end_s":10.5,"index":5,"name":"Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)","pieces":72,"start_s":8.5},{"end_s":12.5,"index":6,"name":"openings and finish","pieces":96,"start_s":10.5}],"understanding":"D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"}

@@ -1,0 +1,253 @@
+{
+ "turns": [
+  {
+   "applied": true,
+   "assumed": [
+    "staircase, added: 1. people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way. To change it, say: remove the staircase.",
+    "Foundation, size: 0.5 m tall. nobody gave it; it is the model's estimate. To change it, say: make the Foundation taller.",
+    "Walls, size: 10 m long, 8 m wide. nobody gave it; it is the model's estimate. To change it, say: make the Walls longer.",
+    "Ground Floor, size: 3 m tall. nobody gave it; it is the model's estimate. To change it, say: make the Ground Floor taller.",
+    "First Floor, size: 3 m tall. nobody gave it; it is the model's estimate. To change it, say: make the First Floor taller.",
+    "Roof, shape: flat, 0.15 m thick, because NEXA's default is the owner's reference. nobody said the roof's shape, and the modern style builds a flat roof. (NEXA cannot change this by a sentence yet.)",
+    "Walls, thickness: 0.25 m. nobody said how thick the walls are; NEXA's usual wall when none is said. To change it, say: make the Walls 0.3 m thick.",
+    "door, size: 0.9 m wide and 2.1 m tall. nobody said how big; NEXA's usual door size when none is said. To change it, say: make the door 1.5 m wide.",
+    "door, number and place: 1, at the front of the Ground Floor. nobody said how many or where; at the front of the Ground Floor is NEXA's convention. To change it, say: add a door on the First Floor at the back.",
+    "window, size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor. nobody said how big; NEXA's usual window size when none is said. To change it, say: make the window 1.5 m wide.",
+    "window, number and place: 8, one on each side of each floor. nobody said how many or where; one on each side of each floor is NEXA's convention. To change it, say: add a window on the First Floor at the back.",
+    "Two-Storey Family Home, front-left corner: reference 3's corner section: a 2.4 m stacked-stone bay through both floors with the tall window above and the door below, 22 vertical wood boards on the upper wall, a 0.38 m dark band between the floors, and 3 glass panels in two rows on the ground floor, all with dark frames. NEXA's default is the owner's reference, and the owner chose this corner of reference 3 to be built as it is; every size is read off the picture by eye. (NEXA cannot change this by a sentence yet.)",
+    "staircase, size: 1 m wide, running 3.75 m along the floor. nobody said how big; NEXA's usual stair when none is said: as long as its steps need, risers of at most 190 mm and treads of at least 250 mm (NBC 2016's limits for a residence). To change it, say: make the staircase 1.2 m wide.",
+    "Two-Storey Family Home, rooms: the usual four below, two bedrooms and a bathroom per floor above, each sized by what it is for. nobody said what rooms it has; each takes its floor in proportion to the least area India's National Building Code 2016 (Part 4, clause 5.4) asks of its use - a room to live in 9.5 m2, another habitable room 7.5 m2, a kitchen 5.0 m2, a bath with a WC 2.8 m2, a WC 1.1 m2 - as weights, never as sizes it must have (NEXA-3's validation table, to be checked against the BIS text). To change it, say: add a kitchen.",
+    "Two-Storey Family Home, inside: water from the mains at the front to 6 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 5 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass. routed by NEXA from the rooms; a place people live in has these; the sizes are drawn, not calculated. (NEXA cannot change this by a sentence yet.)"
+   ],
+   "hash": "12019124051737710727",
+   "outcome": {
+    "added_pieces": 0,
+    "assumed": [
+     {
+      "change": "remove the staircase",
+      "level": "visible",
+      "what": "added staircase",
+      "why": "people use the upper floor, so it must be reachable from the floor they enter on; a staircase is the usual way"
+     },
+     {
+      "change": "make the Foundation taller",
+      "level": "visible",
+      "what": "Foundation size: 0.5 m tall",
+      "why": "nobody gave it; it is the model's estimate"
+     },
+     {
+      "change": "make the Walls longer",
+      "level": "visible",
+      "what": "Walls size: 10 m long, 8 m wide",
+      "why": "nobody gave it; it is the model's estimate"
+     },
+     {
+      "change": "make the Ground Floor taller",
+      "level": "visible",
+      "what": "Ground Floor size: 3 m tall",
+      "why": "nobody gave it; it is the model's estimate"
+     },
+     {
+      "change": "make the First Floor taller",
+      "level": "visible",
+      "what": "First Floor size: 3 m tall",
+      "why": "nobody gave it; it is the model's estimate"
+     },
+     {
+      "change": "",
+      "level": "visible",
+      "what": "Roof shape: flat, 0.15 m thick, because NEXA's default is the owner's reference",
+      "why": "nobody said the roof's shape, and the modern style builds a flat roof"
+     },
+     {
+      "change": "make the Walls 0.3 m thick",
+      "level": "safe default",
+      "what": "Walls thickness: 0.25 m",
+      "why": "nobody said how thick the walls are; NEXA's usual wall when none is said"
+     },
+     {
+      "change": "make the door 1.5 m wide",
+      "level": "safe default",
+      "what": "door size: 0.9 m wide and 2.1 m tall",
+      "why": "nobody said how big; NEXA's usual door size when none is said"
+     },
+     {
+      "change": "add a door on the First Floor at the back",
+      "level": "visible",
+      "what": "door number and place: 1, at the front of the Ground Floor",
+      "why": "nobody said how many or where; at the front of the Ground Floor is NEXA's convention"
+     },
+     {
+      "change": "make the window 1.5 m wide",
+      "level": "safe default",
+      "what": "window size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor",
+      "why": "nobody said how big; NEXA's usual window size when none is said"
+     },
+     {
+      "change": "add a window on the First Floor at the back",
+      "level": "visible",
+      "what": "window number and place: 8, one on each side of each floor",
+      "why": "nobody said how many or where; one on each side of each floor is NEXA's convention"
+     },
+     {
+      "change": "",
+      "level": "visible",
+      "what": "Two-Storey Family Home front-left corner: reference 3's corner section: a 2.4 m stacked-stone bay through both floors with the tall window above and the door below, 22 vertical wood boards on the upper wall, a 0.38 m dark band between the floors, and 3 glass panels in two rows on the ground floor, all with dark frames",
+      "why": "NEXA's default is the owner's reference, and the owner chose this corner of reference 3 to be built as it is; every size is read off the picture by eye"
+     },
+     {
+      "change": "make the staircase 1.2 m wide",
+      "level": "safe default",
+      "what": "staircase size: 1 m wide, running 3.75 m along the floor",
+      "why": "nobody said how big; NEXA's usual stair when none is said: as long as its steps need, risers of at most 190 mm and treads of at least 250 mm (NBC 2016's limits for a residence)"
+     },
+     {
+      "change": "add a kitchen",
+      "level": "visible",
+      "what": "Two-Storey Family Home rooms: the usual four below, two bedrooms and a bathroom per floor above, each sized by what it is for",
+      "why": "nobody said what rooms it has; each takes its floor in proportion to the least area India's National Building Code 2016 (Part 4, clause 5.4) asks of its use - a room to live in 9.5 m2, another habitable room 7.5 m2, a kitchen 5.0 m2, a bath with a WC 2.8 m2, a WC 1.1 m2 - as weights, never as sizes it must have (NEXA-3's validation table, to be checked against the BIS text)"
+     },
+     {
+      "change": "",
+      "level": "visible",
+      "what": "Two-Storey Family Home inside: water from the mains at the front to 6 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 5 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass",
+      "why": "routed by NEXA from the rooms; a place people live in has these; the sizes are drawn, not calculated"
+     }
+    ],
+    "attempted": "the first build",
+    "changed": "495 pieces built",
+    "changed_pieces": 0,
+    "cost": [
+     "estimated INR 2,897,094 (28.97 lakh), the base work alone, by the plinth area of 172.41 m2 - a partial estimate, not the whole price",
+     "Ground Floor: 86.31 m2 of plinth area x INR 18,045 a m2 (row \"Single storey with double storeyed foundation (GF)\") = INR 1,557,464 (15.57 lakh)",
+     "First Floor: 86.1 m2 of plinth area x INR 15,559 a m2 (row \"First Floor\") = INR 1,339,630 (13.40 lakh)",
+     "incomplete: not priced - services (electrical installation (E.I.), water supply and sanitary installation (P.H.)), equipment, tax (GST), fees (centages (a department's own charges on government works)), contingency",
+     "local price unresolved: you did not say where it is built, and these are the only official rates NEXA has - Odisha's - used as a draft",
+     "rates: Government of Odisha, Works Department, 2024-01-30 (Odisha, India); rates of that date, not brought to today's prices"
+    ],
+    "design_version": 1,
+    "failed": "",
+    "hash_after": "12019124051737710727",
+    "hash_before": "0",
+    "intent_verified": true,
+    "moved_with_parent_pieces": 0,
+    "now": "Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions",
+    "open_questions": [],
+    "overreached_pieces": 0,
+    "pieces_after": 495,
+    "pieces_before": 0,
+    "preservation_checked": false,
+    "preserved_all": false,
+    "preserved_pieces": 0,
+    "proposal_id": 0,
+    "proposal_status": "",
+    "read_as": "",
+    "removed_pieces": 0,
+    "reply": "Requested:\n- small two-storey family home\n- with ground floor\n- with first floor\n- 2 floors\nAssumed:\n- assumed, check it: added staircase; Foundation size: 0.5 m tall; Walls size: 10 m long, 8 m wide; Ground Floor size: 3 m tall; First Floor size: 3 m tall; Roof shape: flat, 0.15 m thick, because NEXA's default is the owner's reference; door number and place: 1, at the front of the Ground Floor; window number and place: 8, one on each side of each floor; and 3 more\n- NEXA's usual rule, safe to change: Walls thickness: 0.25 m; door size: 0.9 m wide and 2.1 m tall; window size: 1.2 m wide and 1.2 m tall, 0.9 m above the floor; staircase size: 1 m wide, running 3.75 m along the floor\nVerified:\n- every part you named is in it, and the parts it needs are there (storeyed dwelling envelope); this checks what parts there are and what rests on what, not their strength\n- 495 of 495 planned pieces stand, counted in the built world; it reaches 10.4 m by 14.08 m by 7.65 m on its pieces\n- fits: every hard rule of the arrangement holds (8 checked)\n- the parts, how they nest and connect, and their sizes are consistent (5 checks)\n- flagged: 2 sizes held against the documents NEXA read (Roof shape flat, 0.15 m thick, because NEXA's default is the owner's reference (nobody said the roof's shape, and the modern style builds a flat roof) and 1 more); a check, not an approval\n- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built\nCost:\n- estimated INR 2,897,094 (28.97 lakh), the base work alone, by the plinth area of 172.41 m2 - a partial estimate, not the whole price\n- Ground Floor: 86.31 m2 of plinth area x INR 18,045 a m2 (row \"Single storey with double storeyed foundation (GF)\") = INR 1,557,464 (15.57 lakh)\n- First Floor: 86.1 m2 of plinth area x INR 15,559 a m2 (row \"First Floor\") = INR 1,339,630 (13.40 lakh)\n- incomplete: not priced - services (electrical installation (E.I.), water supply and sanitary installation (P.H.)), equipment, tax (GST), fees (centages (a department's own charges on government works)), contingency\n- local price unresolved: you did not say where it is built, and these are the only official rates NEXA has - Odisha's - used as a draft\n- rates: Government of Odisha, Works Department, 2024-01-30 (Odisha, India); rates of that date, not brought to today's prices\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)",
+    "requested": [
+     "small two-storey family home",
+     "with ground floor",
+     "with first floor",
+     "2 floors"
+    ],
+    "restored": "",
+    "result": "built",
+    "said": "Create a small two-storey family home with a ground floor and a first floor.",
+    "seconds": 727.8987169,
+    "stamp": "20261108-144706",
+    "untouched_pieces": 0,
+    "verified": [
+     {
+      "kind": "intent",
+      "status": "passed",
+      "what": "every part you named is in it, and the parts it needs are there (storeyed dwelling envelope); this checks what parts there are and what rests on what, not their strength"
+     },
+     {
+      "kind": "geometric",
+      "status": "passed",
+      "what": "495 of 495 planned pieces stand, counted in the built world; it reaches 10.4 m by 14.08 m by 7.65 m on its pieces"
+     },
+     {
+      "kind": "constraint",
+      "status": "passed",
+      "what": "fits: every hard rule of the arrangement holds (8 checked)"
+     },
+     {
+      "kind": "constraint",
+      "status": "passed",
+      "what": "the parts, how they nest and connect, and their sizes are consistent (5 checks)"
+     },
+     {
+      "kind": "regulatory",
+      "status": "flagged",
+      "what": "2 sizes held against the documents NEXA read (Roof shape flat, 0.15 m thick, because NEXA's default is the owner's reference (nobody said the roof's shape, and the modern style builds a flat roof) and 1 more); a check, not an approval"
+     },
+     {
+      "kind": "construction",
+      "status": "needs a professional",
+      "what": "not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built"
+     }
+    ]
+   },
+   "pieces": 495,
+   "reply": "924 bags of cement - Rs 2.63 lakh (IndiaMART)\n111.63 tonnes of sand - Rs 1.84 lakh (IndiaMART)\n123.74 tonnes of stone aggregate - Rs 43,681 (TradeIndia, no well-rated offer)\nsteel bars - not priced (how much steel depends on a structural design, which NEXA does not make)\nroof waterproofing - not priced (the official norm gives the coating in kg a m2 and the stores sell it by the litre)\n31 thousand bricks - Rs 2.17 lakh (IndiaMART)\n647 kg of wall putty - Rs 11,808 (IndiaMART)\n48 litres of primer - Rs 3,120 (HomeRun, no well-rated offer)\n38 litres of inside paint - Rs 4,370 (HomeRun, no well-rated offer)\n31 litres of outside paint - Rs 7,128 (Moglix, no well-rated offer)\n297 sq ft of anti-skid floor tiles - Rs 7,425 (IndiaMART - Shree Hari Export House (Morbi))\n999 sq ft of oak flooring - Rs 3.5 lakh (IndiaMART - Discern Designs (Chennai))\n191 sq ft of glazed aluminium windows - Rs 76,400 (IndiaMART - RSD Global (Mumbai))\n8 flush doors - Rs 11,228 (IndiaMART - Paan Door And Company (Rajkot))\n8 door frames - Rs 21,140 (IndiaMART - SNG Eco India (Ahmedabad))\n8 door lock and hinges sets - Rs 13,068 (Amazon.in)\n107 sq ft of stone cladding - Rs 8,025 (IndiaMART - Bagayat Enterprises (Jaipur))\n78 sq ft of wood cladding - Rs 14,820 (IndiaMART - S. S. Enterprises (New Delhi))\n46 metres of water pipe - Rs 1,297 (IndiaMART - Sagar Polytechnik Ltd. (Rajkot))\n57 metres of drain pipe - Rs 9,690 (IndiaMART - Pipe Centre (Mumbai))\n4 coils of wire (90 m) - Rs 11,836 (Amazon.in)\n114 metres of conduit - Rs 1,520 (IndiaMART - Prins Polytech Pvt. Ltd. (Jodhpur))\n1 sofa - Rs 16,990 (IKEA India)\n3 queen beds - Rs 38,970 (IKEA India)\n3 mattresses - Rs 16,032 (Flipkart)\n1 dining set - Rs 8,390 (IKEA India)\n4 ceiling fans - Rs 5,700 (Flipkart)\n7 LED bulbs - Rs 284 (Amazon.in)\n7 switches - Rs 224 (Flipkart)\n7 sockets - Rs 917 (Amazon.in)\n1 kitchen sink - Rs 2,699 (Amazon.in)\n3 taps - Rs 2,967 (Amazon.in)\n2 wash basins - Rs 3,298 (Amazon.in)\n2 WCs - Rs 8,168 (Flipkart)\n1 shower set - Rs 2,739 (Moglix, no well-rated offer)\n1 distribution board with MCBs - Rs 2,767 (Amazon.in)\nLabour (helper 730 days, mason 154 days, painter 53 days, water carrier 164 days) - Rs 5.55 lakh\nTotal of what is priced - Rs 19.26 lakh",
+   "say": "(built)",
+   "turn": 0,
+   "version": 1
+  },
+  {
+   "applied": false,
+   "hash": "12019124051737710727",
+   "outcome": {
+    "added_pieces": 0,
+    "assumed": [],
+    "attempted": "\"take that back\"",
+    "changed": "",
+    "changed_pieces": 0,
+    "cost": [],
+    "design_version": 1,
+    "failed": "There is nothing to take back",
+    "hash_after": "12019124051737710727",
+    "hash_before": "12019124051737710727",
+    "intent_verified": false,
+    "moved_with_parent_pieces": 0,
+    "now": "Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions",
+    "open_questions": [],
+    "overreached_pieces": 0,
+    "pieces_after": 495,
+    "pieces_before": 495,
+    "preservation_checked": false,
+    "preserved_all": false,
+    "preserved_pieces": 0,
+    "proposal_id": 0,
+    "proposal_status": "",
+    "read_as": "",
+    "removed_pieces": 0,
+    "reply": "Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)",
+    "requested": [
+     "take that back",
+     "not done: There is nothing to take back."
+    ],
+    "restored": "nothing to restore: nothing was changed",
+    "result": "refused",
+    "said": "take that back",
+    "seconds": 0.057998,
+    "stamp": "20261108-144706",
+    "untouched_pieces": 0,
+    "verified": [
+     {
+      "kind": "geometric",
+      "status": "passed",
+      "what": "nothing changed: the thing has the same content it had (checked)"
+     }
+    ]
+   },
+   "pieces": 495,
+   "reply": "Requested:\n- take that back\n- not done: There is nothing to take back.\nAssumed: nothing.\nVerified:\n- nothing changed: the thing has the same content it had (checked)\nNow: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 495 pieces; 2 things not done yet; 15 assumptions (say \"explain\" for every detail)",
+   "say": "take that back",
+   "turn": 1,
+   "version": 1
+  }
+ ],
+ "understanding": "D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run1-20261001-0054.json"
+}

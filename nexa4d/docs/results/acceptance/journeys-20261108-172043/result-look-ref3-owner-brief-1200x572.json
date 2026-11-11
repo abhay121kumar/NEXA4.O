@@ -1,0 +1,40 @@
+{
+ "journey": "look-ref3-owner-brief",
+ "log": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\logs\\app\\accept-look-ref3-owner-brief-1200x572-20261108-172044.log",
+ "pictures": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\pictures\\live-verify\\accept-look-ref3-owner-brief-1200x572-20261108-172044",
+ "passed": true,
+ "checks": 5,
+ "failed": 0,
+ "rows": [
+  {
+   "where": "request",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "request",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "request",
+   "what": "draft_pieces >0",
+   "pass": true,
+   "detail": "draft_pieces 1088"
+  },
+  {
+   "where": "request",
+   "what": "something is drawn in the 3D view",
+   "pass": true,
+   "detail": "spread 50.0"
+  },
+  {
+   "where": "step 1 \"@realview\"",
+   "what": "state shows \"inside=off\"",
+   "pass": true,
+   "detail": "clicked at (797, 504): eye=1328 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"863 bags of cement -"
+  }
+ ]
+}

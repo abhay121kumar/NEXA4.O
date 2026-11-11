@@ -1,0 +1,502 @@
+{
+ "journey": "owner-brief-live",
+ "log": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\logs\\app\\accept-owner-brief-live-1200x572-20261107-200128.log",
+ "pictures": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\pictures\\live-verify\\accept-owner-brief-live-1200x572-20261107-200128",
+ "passed": false,
+ "checks": 82,
+ "failed": 5,
+ "rows": [
+  {
+   "where": "request",
+   "what": "the whole request stands in the conversation as typed",
+   "pass": false,
+   "detail": "why is it taking long?"
+  },
+  {
+   "where": "request",
+   "what": "says \"3 bedrooms\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"30 by 40 feet\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"for 5 people\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"facing east\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"2 storeys\"",
+   "pass": false,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"m2 of plinth area x\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"a partial estimate\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"remaining unknown\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "says \"incomplete: not priced\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "does not say \"under it\"",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": 3 min 19 s so far; now 3 bhk duplex hou"
+  },
+  {
+   "where": "request",
+   "what": "once the sketch was a house it stays a house",
+   "pass": true,
+   "detail": "stayed a house"
+  },
+  {
+   "where": "request",
+   "what": "a question while NEXA works is answered",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\":"
+  },
+  {
+   "where": "request",
+   "what": "while NEXA works the timeline says ['NEXA is thinking', 'step'] and never ['0.00s', '0.0s']",
+   "pass": true,
+   "detail": "10 waiting pictures, e.g. 3:18 | NEXA is thinking - step 2 of 7: Listing the parts. The build to play comes with the design. | thinking"
+  },
+  {
+   "where": "request",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "request",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "request",
+   "what": "draft_pieces >0",
+   "pass": true,
+   "detail": "draft_pieces 459"
+  },
+  {
+   "where": "request",
+   "what": "something is drawn in the 3D view",
+   "pass": true,
+   "detail": "spread 46.6"
+  },
+  {
+   "where": "step 1 \"@state\"",
+   "what": "tags >0",
+   "pass": false,
+   "detail": "tags 0"
+  },
+  {
+   "where": "step 2 \"@inside\"",
+   "what": "state shows \"inside=on\"",
+   "pass": true,
+   "detail": "clicked at (918, 504): eye=1488 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- 3 bhk "
+  },
+  {
+   "where": "step 3 \"@floor:0\"",
+   "what": "state does not show \"floor=whole\"",
+   "pass": true,
+   "detail": "through its handler: eye=1488 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=Ground Floor (2 storeys) tags=3 [Kitchen 11'×15', Bedroo"
+  },
+  {
+   "where": "step 4 \"@floor:whole\"",
+   "what": "state shows \"floor=whole\"",
+   "pass": true,
+   "detail": "through its handler: eye=1488 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=2 [Living Room 11'×33', Kitchen 1"
+  },
+  {
+   "where": "step 5 \"@realview\"",
+   "what": "state shows \"inside=off\"",
+   "pass": true,
+   "detail": "clicked at (797, 504): eye=1488 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=3 [Kitchen 11'×15', Bedroom 2 11"
+  },
+  {
+   "where": "step 6 \"@orbit:90,0\"",
+   "what": "the view is different from step 5's",
+   "pass": true,
+   "detail": "mean difference 23.0 of 255"
+  },
+  {
+   "where": "step 9 \"@orbit:90,0\"",
+   "what": "the view is the same as step 5's",
+   "pass": true,
+   "detail": "mean difference 0.3 of 255"
+  },
+  {
+   "where": "step 10 \"@orbit:0,50\"",
+   "what": "state does not show \"kept above the ground\"",
+   "pass": true,
+   "detail": "through its handler: eye=-783 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- 3 bhk dup"
+  },
+  {
+   "where": "step 11 \"@orbit:0,50\"",
+   "what": "eye below 0 cm",
+   "pass": true,
+   "detail": "eye -2243 cm"
+  },
+  {
+   "where": "step 12 \"@orbit:0,-100\"",
+   "what": "eye above 0 cm",
+   "pass": true,
+   "detail": "eye 1488 cm"
+  },
+  {
+   "where": "step 13 \"@timeline\"",
+   "what": "state shows \"mode=timeline\"",
+   "pass": true,
+   "detail": "clicked at (1036, 504): eye=1488 cm (a building on the ground) mode=timeline inside=off time=0.00/12.50 playing=yes look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- 3 "
+  },
+  {
+   "where": "step 14 \"@scrub:0\"",
+   "what": "time == 0.0",
+   "pass": true,
+   "detail": "time 0.0 of 12.5"
+  },
+  {
+   "where": "step 15 \"@scrub:0.5\"",
+   "what": "time > 0.1",
+   "pass": true,
+   "detail": "time 6.25 of 12.5"
+  },
+  {
+   "where": "step 15 \"@scrub:0.5\"",
+   "what": "the view is different from step 14's",
+   "pass": true,
+   "detail": "mean difference 9.6 of 255"
+  },
+  {
+   "where": "step 16 \"@scrub:1\"",
+   "what": "time > 1.0",
+   "pass": true,
+   "detail": "time 12.5 of 12.5"
+  },
+  {
+   "where": "step 17 \"@play\"",
+   "what": "state shows \"playing=yes\"",
+   "pass": true,
+   "detail": "through its handler: eye=1488 cm (a building on the ground) mode=timeline inside=off time=0.00/12.50 playing=yes look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- 3 bhk"
+  },
+  {
+   "where": "step 18 \"@pause\"",
+   "what": "state shows \"playing=no\"",
+   "pass": true,
+   "detail": "through its handler: eye=1488 cm (a building on the ground) mode=timeline inside=off time=4.48/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"Requested:\n- 3 bhk "
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "says \"flat\"",
+   "pass": true,
+   "detail": "Requested: / - make roof flat / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - The Roofing is now flat. / - proposed, not built: This would build the house (46"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "says \"this change to the draft\"",
+   "pass": true,
+   "detail": "Requested: / - make roof flat / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - The Roofing is now flat. / - proposed, not built: This would build the house (46"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "says \"not priced\"",
+   "pass": true,
+   "detail": "Requested: / - make roof flat / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - The Roofing is now flat. / - proposed, not built: This would build the house (46"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "does not say \"INR 0 \"",
+   "pass": true,
+   "detail": "Requested: / - make roof flat / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - The Roofing is now flat. / - proposed, not built: This would build the house (46"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "does not say \"under it\"",
+   "pass": true,
+   "detail": "Requested: / - make roof flat / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - The Roofing is now flat. / - proposed, not built: This would build the house (46"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "step 20 \"make roof flat\"",
+   "what": "the view is different from step 19's",
+   "pass": true,
+   "detail": "mean difference 7.2 of 255"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"make roof flat\". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: estimated INR 3,137,606 (31.38 lakh) (preliminary: 5 kinds o"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "proposal whole",
+   "pass": true,
+   "detail": "proposal whole"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "the view is the same as step 19's",
+   "pass": false,
+   "detail": "mean difference 9.1 of 255"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "the view is different from step 20's",
+   "pass": true,
+   "detail": "mean difference 3.3 of 255"
+  },
+  {
+   "where": "step 22 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - Put back: \"make roof flat\". The draft is as it was with it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh; make roof flat: estimated INR 3,137,606 (31.38 lakh) (preliminar"
+  },
+  {
+   "where": "step 22 \"put back\"",
+   "what": "the view is the same as step 20's",
+   "pass": true,
+   "detail": "mean difference 0.2 of 255"
+  },
+  {
+   "where": "step 23 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"make roof flat\". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: estimated INR 3,137,606 (31.38 lakh) (preliminary: 5 kinds o"
+  },
+  {
+   "where": "step 23 \"take back\"",
+   "what": "the view is the same as step 19's",
+   "pass": false,
+   "detail": "mean difference 8.9 of 255"
+  },
+  {
+   "where": "step 24 \"remove 1st fllor\"",
+   "what": "says \"First Floor\"",
+   "pass": true,
+   "detail": "Requested: / - remove 1st fllor / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - Took away the First Floor, and the Stairs and 4 windows that stood on it. Th"
+  },
+  {
+   "where": "step 24 \"remove 1st fllor\"",
+   "what": "does not say \"no part called\"",
+   "pass": true,
+   "detail": "Requested: / - remove 1st fllor / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - Took away the First Floor, and the Stairs and 4 windows that stood on it. Th"
+  },
+  {
+   "where": "step 25 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"remove 1st fllor\". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: estimated INR 3,137,606 (31.38 lakh) (preliminary: 5 kinds"
+  },
+  {
+   "where": "step 26 \"remove the first floor\"",
+   "what": "says \"First Floor\"",
+   "pass": true,
+   "detail": "Requested: / - remove the first floor / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - Took away the First Floor, and the Stairs and 4 windows that stood on "
+  },
+  {
+   "where": "step 26 \"remove the first floor\"",
+   "what": "does not say \"Took away the Floor,\"",
+   "pass": true,
+   "detail": "Requested: / - remove the first floor / - changes the open proposal \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\" / - Took away the First Floor, and the Stairs and 4 windows that stood on "
+  },
+  {
+   "where": "step 27 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"remove the first floor\". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: estimated INR 3,137,606 (31.38 lakh) (preliminary: 5"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "refused False",
+   "pass": true,
+   "detail": "refused False"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "version 1",
+   "pass": true,
+   "detail": "version 1"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "entities >0",
+   "pass": true,
+   "detail": "entities 530"
+  },
+  {
+   "where": "step 29 \"add a bedroom on the ground floor\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 29 \"add a bedroom on the ground floor\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 4378313766105043545 (step 28: 4378313766105043545)"
+  },
+  {
+   "where": "step 30 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 30 \"reject\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 4378313766105043545 (step 28: 4378313766105043545)"
+  },
+  {
+   "where": "step 31 \"make roof flat\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 31 \"make roof flat\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 4378313766105043545 (step 28: 4378313766105043545)"
+  },
+  {
+   "where": "step 32 \"approve\"",
+   "what": "version 2",
+   "pass": true,
+   "detail": "version 2"
+  },
+  {
+   "where": "step 32 \"approve\"",
+   "what": "hash changed:28",
+   "pass": true,
+   "detail": "hash 8363241609551494133 (step 28: 4378313766105043545)"
+  },
+  {
+   "where": "step 33 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": true,
+   "detail": "Requested: / - Taken back: \"make roof flat\". The home is as it was. / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: 3 BHK Duplex House: 2 floors, 8 rooms, 9 openings; Foundat"
+  },
+  {
+   "where": "step 33 \"take back\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 4378313766105043545 (step 28: 4378313766105043545)"
+  },
+  {
+   "where": "step 34 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - Put back: \"make roof flat\". / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: 3 BHK Duplex House: 2 floors, 8 rooms, 9 openings; Foundation, Structural Frame, Ro"
+  },
+  {
+   "where": "step 34 \"put back\"",
+   "what": "hash same:32",
+   "pass": true,
+   "detail": "hash 8363241609551494133 (step 32: 8363241609551494133)"
+  },
+  {
+   "where": "step 35 \"yes\"",
+   "what": "refused True",
+   "pass": true,
+   "detail": "refused True"
+  },
+  {
+   "where": "step 35 \"yes\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8363241609551494133 (step 34: 8363241609551494133)"
+  },
+  {
+   "where": "step 36 \"why?\"",
+   "what": "says \"Because\"",
+   "pass": true,
+   "detail": "Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: 3 BHK Duplex House: 2 floors, 8 rooms, 9"
+  },
+  {
+   "where": "step 37 \"explain\"",
+   "what": "says \"The whole of it\"",
+   "pass": true,
+   "detail": "The whole of it, for \"why?\": / Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified, by kind: / - nothing to check: nothing was changed / Record:"
+  },
+  {
+   "where": "step 38 \"@inside\"",
+   "what": "state shows \"inside=on\"",
+   "pass": true,
+   "detail": "clicked at (918, 504): eye=1572 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply=\"The whole of it, fo"
+  },
+  {
+   "where": "step 39 \"@realview\"",
+   "what": "state shows \"inside=off\"",
+   "pass": true,
+   "detail": "clicked at (797, 504): eye=1309 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=3 [Kitchen 11'×15', Bedroom 2 11"
+  },
+  {
+   "where": "step 40 \"add one more floor\"",
+   "what": "proposal change",
+   "pass": true,
+   "detail": "proposal change"
+  },
+  {
+   "where": "step 40 \"add one more floor\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8363241609551494133 (step 34: 8363241609551494133)"
+  },
+  {
+   "where": "step 41 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 41 \"reject\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8363241609551494133 (step 34: 8363241609551494133)"
+  }
+ ]
+}

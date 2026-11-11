@@ -1,0 +1,9 @@
+STAGE 0 | site | 0.00 s to 0.50 s | 0 pieces
+STAGE 1 | Foundation | 0.50 s to 2.50 s | 29 pieces
+STAGE 2 | Ground Floor structure | 2.50 s to 4.50 s | 102 pieces
+STAGE 3 | First Floor structure | 4.50 s to 6.50 s | 62 pieces
+STAGE 4 | Roof | 6.50 s to 8.50 s | 64 pieces
+STAGE 5 | Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed) | 8.50 s to 10.50 s | 66 pieces
+STAGE 6 | openings and finish | 10.50 s to 12.50 s | 89 pieces
+Hash 5388049919963513304 before and after reading every time: the same
+RECORD {"at":[],"duration_s":12.5,"hash":"5388049919963513304","pieces":412,"stages":[{"end_s":0.5,"index":0,"name":"site","pieces":0,"start_s":0.0},{"end_s":2.5,"index":1,"name":"Foundation","pieces":29,"start_s":0.5},{"end_s":4.5,"index":2,"name":"Ground Floor structure","pieces":102,"start_s":2.5},{"end_s":6.5,"index":3,"name":"First Floor structure","pieces":62,"start_s":4.5},{"end_s":8.5,"index":4,"name":"Roof","pieces":64,"start_s":6.5},{"end_s":10.5,"index":5,"name":"Drainage (assumed), Water supply (assumed), inspection chamber (assumed) and Electricity (assumed)","pieces":66,"start_s":8.5},{"end_s":12.5,"index":6,"name":"openings and finish","pieces":89,"start_s":10.5}],"understanding":"D:\\personal project\\NEXA-4\\nexa4d\\qa\\tests\\fixtures\\baseline-v4-20261001\\run3-20261001-0134.json"}

@@ -1,0 +1,64 @@
+TURN 0 applied | hash 4135453651857604401 | 452 pieces | Requested:
+- small two-storey family home
+- with ground floor
+- with first floor
+- 2 floors
+Assumed:
+- assumed, check it: added staircase; Foundation size: 0.5 m tall; Ground Floor size: 2.5 m tall; First Floor size: 2.5 m tall; door number and place: 1, at the front of the Ground Floor; window number and place: 8, one on each side of each floor; Two-Storey Family Home rooms: the usual four below, two bedrooms and a bathroom per floor above; Two-Storey Family Home inside: water from the mains at the front to 5 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 1 piece of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass
+- NEXA's usual rule, safe to change: Roof shape: pitched at 30 degrees, reaching 0.3 m past the walls; Two-Storey Family Home floor plan: 8 m by 6 m; Walls thickness: 0.25 m; door size: 0.9 m wide and 2.1 m tall; and 2 more
+Verified:
+- every part you named is in it, and the parts it needs are there (storeyed dwelling envelope); this checks what parts there are and what rests on what, not their strength
+- 452 of 452 planned pieces stand, counted in the built world; it reaches 8.7 m by 12.08 m by 8.77 m on its pieces
+- fits: every hard rule of the arrangement holds (8 checked)
+- the parts, how they nest and connect, and their sizes are consistent (5 checks)
+- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules
+- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built
+Cost:
+- estimated INR 1,732,622 (17.33 lakh), the base work alone, by the plinth area of 103.12 m2
+- incomplete: not priced - services (electrical installation (E.I.), water supply and sanitary installation (P.H.)), equipment, tax (GST), fees (centages (a department's own charges on government works)), contingency
+- local price unresolved: you did not say where it is built, and these are the only official rates NEXA has - Odisha's - used as a draft
+- rates: Government of Odisha, Works Department, 2024-01-30 (Odisha, India); rates of that date, not brought to today's prices
+Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 452 pieces; 2 things not done yet; 14 assumptions (say "explain" for every detail)
+TURN 1 applied | hash 3268651715676918169 | 493 pieces | Requested:
+- add four windows in the walls
+- Added 4 windows in the Walls. There are now 12 windows.
+Assumed:
+- assumed, check it: Two-Storey Family Home inside: water from the mains at the front to 5 taps (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 7 lights, 4 fans, the switches and sockets; 2 pieces of furniture and 1 person by what each room is for; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass
+Verified:
+- the window: 12 stand in the built world, 12 understood
+- This changed the door on the Ground Floor (1 piece), rebuilt the Walls on the Ground Floor (41 pieces become 73) and the window on the Ground Floor (4 pieces become 8), and added the Ground Floor (5 pieces). Nothing else. Checked piece by piece: 46 changed, 41 added, 0 removed, 406 untouched pieces identical
+- fits: every hard rule of the arrangement holds (8 checked)
+- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules
+- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built
+Now: Two-Storey Family Home: 2 floors, 7 rooms, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 493 pieces; 2 things not done yet; 13 assumptions (say "explain" for every detail)
+TURN 2 applied | hash 6617076373834888302 | 494 pieces | Requested:
+- put a chimney on the roof
+- Added a chimney on the Roof.
+Assumed:
+- NEXA's usual rule, safe to change: chimney size: 0.6 m by 0.6 m, 1.5 m tall
+Verified:
+- the chimney: 1 stand in the built world, 1 understood
+- This added the chimney (1 piece). Nothing else. Checked piece by piece: 0 changed, 1 added, 0 removed, 493 untouched pieces identical
+- fits: every hard rule of the arrangement holds (8 checked)
+- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules
+- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built
+Now: Two-Storey Family Home: 2 floors, 7 rooms, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 494 pieces; 2 things not done yet; 14 assumptions (say "explain" for every detail)
+TURN 3 applied | hash 17542803545819102372 | 306 pieces | Requested:
+- add a kitchen on the ground floor
+- Added a kitchen on the Ground Floor.
+Assumed:
+- assumed, check it: Two-Storey Family Home inside: water from the mains at the front to 1 tap (20 and 15 mm pipes); drains from every tap to a stack, a chamber and a sewer at the back (40 and 100 mm pipes); wiring from a board at the front to 2 lights, 1 fan, the switches and sockets; floors of oak where people live, sleep or work, ceramic tile where they cook or wash, stone where they pass
+Verified:
+- the kitchen: 1 stand in the built world, 1 understood
+- This rebuilt the Ground Floor (134 pieces become 28) and the First Floor (110 pieces become 19), and added the kitchen on the Ground Floor (9 pieces). Nothing else. Checked piece by piece: 23 changed, 33 added, 221 removed, 250 untouched pieces identical
+- fits: every hard rule of the arrangement holds (8 checked)
+- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules
+- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built
+Now: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 306 pieces; 2 things not done yet; 13 assumptions (say "explain" for every detail)
+TURN 4 not applied | hash 17542803545819102372 | 306 pieces | Requested:
+- make the first floor 50 metres taller
+- not done: The First Floor cannot be 52.5 m tall: that is too tall. NEXA builds it between 2 m and 6 m tall. Nothing was changed. Say: make the First Floor 6 m tall.
+Assumed: nothing.
+Verified:
+- nothing changed: the thing has the same content it had (checked)
+Now: Two-Storey Family Home: 2 floors, 1 room, 13 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase and 1 more; 306 pieces; 2 things not done yet; 13 assumptions (say "explain" for every detail)

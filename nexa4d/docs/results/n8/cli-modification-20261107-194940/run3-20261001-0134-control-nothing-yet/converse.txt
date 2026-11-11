@@ -1,0 +1,30 @@
+TURN 0 applied | hash 5610069382371051813 | 467 pieces | Requested:
+- small two-storey family home
+- with ground floor
+- with first floor
+- 2 floors
+Assumed:
+- assumed, check it: added staircase; Foundation size: 0.5 m tall; Ground Floor size: 3 m tall; First Floor size: 3 m tall; door number and place: 1, at the front of the Ground Floor; window number and place: 8, one on each side of each floor; Two-Storey Family Home rooms: the usual four below, two bedrooms and a bathroom per floor above; Two-Storey Family Home room sizes: 6 kinds of room nobody sized share their floor by what each is for; and 1 more
+- NEXA's usual rule, safe to change: Roof shape: pitched at 30 degrees, reaching 0.3 m past the walls; Two-Storey Family Home floor plan: 8 m by 6 m; Walls thickness: 0.25 m; door size: 0.9 m wide and 2.1 m tall; and 2 more
+Verified:
+- every part you named is in it, and the parts it needs are there (storeyed dwelling envelope); this checks what parts there are and what rests on what, not their strength
+- 467 of 467 planned pieces stand, counted in the built world; it reaches 8.7 m by 12.08 m by 9.77 m on its pieces
+- fits: every hard rule of the arrangement holds (8 checked)
+- the parts, how they nest and connect, and their sizes are consistent (5 checks)
+- not checked: no building rule was checked: you did not say where it is built, and NEXA holds a design against a document's rules only where they are the rules
+- needs a professional: not checked for building: sizes are conventions and estimates; an architect or engineer must check before anything is built
+Cost:
+- estimated INR 1,732,622 (17.33 lakh), the base work alone, by the plinth area of 103.12 m2 - a partial estimate, not the whole price
+- Ground Floor: 51.56 m2 of plinth area x INR 18,045 a m2 (row "Single storey with double storeyed foundation (GF)") = INR 930,400 (9.30 lakh)
+- First Floor: 51.56 m2 of plinth area x INR 15,559 a m2 (row "First Floor") = INR 802,222 (8.02 lakh)
+- incomplete: not priced - services (electrical installation (E.I.), water supply and sanitary installation (P.H.)), equipment, tax (GST), fees (centages (a department's own charges on government works)), contingency
+- local price unresolved: you did not say where it is built, and these are the only official rates NEXA has - Odisha's - used as a draft
+- rates: Government of Odisha, Works Department, 2024-01-30 (Odisha, India); rates of that date, not brought to today's prices
+Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 15 assumptions (say "explain" for every detail)
+TURN 1 not applied | hash 5610069382371051813 | 467 pieces | Requested:
+- take that back
+- not done: There is nothing to take back.
+Assumed: nothing.
+Verified:
+- nothing changed: the thing has the same content it had (checked)
+Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 openings; Foundation, Structural Frame, Roof, Walls, Floors, staircase; 467 pieces; 3 things not done yet; 15 assumptions (say "explain" for every detail)
