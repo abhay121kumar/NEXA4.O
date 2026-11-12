@@ -87,7 +87,7 @@ public:
 			{ std::filesystem::path(ProjectDir), std::filesystem::path(ExecutableDir), std::filesystem::current_path(Ec) });
 	}
 	explicit FNexaComposition(const std::string& ExecutableDir, const std::string& ProjectDir = {})
-		: Config(nexa::models::LlamaCppConfig::resolve(ExecutableDir))
+		: Config(nexa::models::LlamaCppConfig::resolve(ExecutableDir, ProjectDir))   // the project folder finds machine-learning/toolchain
 		, Compiler(Interpreter)
 	{
 		// the registry: templates for the historical path, the shipped construction and behaviour providers for the

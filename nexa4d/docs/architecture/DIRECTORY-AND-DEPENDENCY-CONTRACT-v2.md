@@ -20,6 +20,7 @@ nexa4d/
 │   └── tools/               knowledge-pack probes (source qualification, coverage) — build steps, not a data pipeline
 ├── machine-learning/        the local model and its protocol
 │   ├── models/              llama.cpp adapter (process, client, config, identity), its smoke test
+│   ├── toolchain/           llama.cpp/ (llama-server and its DLLs) · models/ (the .gguf weights): machine-local, git-ignored (2026-11-11)
 │   └── tools/               local-model bench, grammar probe, pass timing, prompt-leakage scan
 ├── frontend/                the Unreal desktop application
 │   ├── studio/              NexaStudio project (panel, game mode, player controller, world surface, automation tests)

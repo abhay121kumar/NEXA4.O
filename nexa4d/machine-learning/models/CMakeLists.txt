@@ -10,7 +10,7 @@ endif()
 
 # The smoke test starts the real runtime if this machine has it, and says so plainly if it does not. It is not part of
 # the default test set: it takes half a minute to load the weights and a few minutes to answer, and it needs files
-# that live outside the repository. Run it by name: ctest -R models_smoke
+# that are machine-local and kept out of git (machine-learning/toolchain). Run it by name: ctest -R models_smoke
 add_executable(models_smoke tests/models_smoke.cpp)
 target_link_libraries(models_smoke PRIVATE nexa_models nexa_knowledge)
 add_test(NAME models_smoke COMMAND models_smoke ${CMAKE_BINARY_DIR}/results/models-smoke.json)

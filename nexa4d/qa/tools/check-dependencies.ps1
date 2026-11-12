@@ -42,7 +42,11 @@ $concreteProviderHeaders = @('nexa/creation/procedural/', 'nexa/creation/primiti
 $externalForbiddenInLibs = @('Engine/', 'CoreMinimal', 'UObject/', 'Slate', 'Unreal', 'openai', 'anthropic', 'llama', 'pxr/', 'PhysX', 'Jolt', 'bullet')
 
 $violations = @(); $scanned = 0
-$files = Get-ChildItem -LiteralPath (Join-Path $Root 'backend/libs') -Recurse -File -Include *.hpp,*.h,*.cpp -ErrorAction SilentlyContinue
+# Windows PowerShell 5.1 ignores -Include with -LiteralPath, so the source types are kept by their extension here. Until
+# 2026-11-11 every file was listed and read whole; once the local model's files (6.8 GB) moved into
+# machine-learning/toolchain, reading them exhausted the memory and the check never ended.
+$sourceExt = @('.hpp', '.h', '.cpp')
+$files = Get-ChildItem -LiteralPath (Join-Path $Root 'backend/libs') -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $sourceExt -contains $_.Extension }
 foreach ($f in $files) {
   $rel = $f.FullName.Substring($Root.Length + 1) -replace '\\','/'
   if ($rel -notmatch '^backend/libs/([^/]+)/') { continue }
@@ -65,7 +69,7 @@ foreach ($f in $files) {
 # apps (backend/cli, frontend/studio) and adapters (machine-learning/models, frontend/rendering) may include libs;
 # adapters may not include other adapters or apps
 $generated = '\\(Intermediate|Binaries|Saved|DerivedDataCache|builds|\.vs)\\'
-$files2 = Get-ChildItem -LiteralPath (Join-Path $Root 'backend/cli'), (Join-Path $Root 'machine-learning'), (Join-Path $Root 'frontend') -Recurse -File -Include *.hpp,*.h,*.cpp -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch $generated }
+$files2 = Get-ChildItem -LiteralPath (Join-Path $Root 'backend/cli'), (Join-Path $Root 'machine-learning'), (Join-Path $Root 'frontend') -Recurse -File -ErrorAction SilentlyContinue | Where-Object { ($sourceExt -contains $_.Extension) -and ($_.FullName -notmatch $generated) }
 foreach ($f in $files2) {
   $rel = $f.FullName.Substring($Root.Length + 1) -replace '\\','/'; $scanned++
   $lines = Get-Content -LiteralPath $f.FullName

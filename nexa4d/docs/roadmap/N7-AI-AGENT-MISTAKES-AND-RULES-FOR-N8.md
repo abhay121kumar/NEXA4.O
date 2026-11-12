@@ -2528,7 +2528,83 @@ file. Mistake 161 again.
 **Rule.** As 161: every command is bounded (`timeout`) and sized first; untracked folders are sized with `du` on the
 folder, never by listing each file.
 
-**The count, made by reading every entry.** 223 numbered mistakes since 2026-10-22, and 46 listed before the numbering
+**224. Asked to "select which system design suits" (2026-11-11), I named `nexa4d\builds\picture-library` as the home of
+the picture library without reading the directory contract.** Contract v2 (`docs/architecture/DIRECTORY-AND-DEPENDENCY-
+CONTRACT-v2.md`) and the owner's rule of 2026-09-27 make `builds/` compiled output only. I found it in the structure
+review the owner asked for next, and took the choice back.
+
+**Rule.** Before naming where anything new lives, the directory contract (v2) and the owner's layout rules are read and
+the place is checked against them; a place that breaks a rule is never proposed.
+
+**225. In the same structure review I proposed five changes (a resources folder with the PDFs moved into it, the price
+scripts moved, the material files replaced, SQLite, the contract updated) before checking their dependencies.** Checked
+when the owner asked "are we checked all the dependency before saying this word?": 13 files name the PDFs' folder and
+nothing deletes `builds/`, so moving them gains nothing; the old price scripts are read by nothing and the new shopping
+needs new ones; `plinth-area-rates-v1.json` is the cost of a whole storey per m2, not a material, and `styles-v1`/`look-v1`
+are not material files, so "one material split over 5 files" was wrong; SQLite answered no measured need. Three of the
+five were withdrawn.
+
+**Rule.** A structure change is proposed only after every file that names the thing has been found and read, the harm
+it causes today is shown with evidence, and what the change would break is listed; a proposal without all three is not
+sent.
+
+**226. Asked "what is the first step we need to deep dive" (2026-11-11), I answered with five structure changes and a
+stage after them, none of which the owner asked for.** The owner: "you have given 5 point which i don't ask only thing we
+are going to work only at a time with valid reason ... make sure don't deviate from the checkpoint". The checkpoint
+(`docs/roadmap/NEXA-RESOURCE-FIRST-CHECKPOINT-2026-11-11.md`) already names the first step, Stage 0. Mistakes 218, 220
+and 225 again: my list in place of the owner's one next step.
+
+**Rule.** Work goes one thing at a time, and that thing is the next unfinished item of the owner's checkpoint, named with
+its reason; anything else I notice is not raised unless the owner asks. Before any suggestion, this whole file is read
+again.
+
+### Found by the owner's review of Stage 0 (2026-11-11, 14:31)
+
+**227. I wrote "3D model" and "3D-type file" in the Stage 0 report and list, a week after mistake 153.** The owner: "first
+of all i am not making 3d model, i making 4d model". Rule 153 says NEXA and everything it makes are 4D, in every answer and
+record; I let the file formats' usual name stand in a report about what NEXA builds with.
+
+**Rule.** As 153, with no exception for file formats: a file that holds the shape of a thing is a "model file" (with its
+extension); the word "3D" is not written in anything about NEXA.
+
+**228. My Stage 0 report gave findings without first saying what problem the stage solves, and the owner could not follow
+it.** The owner: "your explanation is very bad, you need to write the problem statement after then whatever you have
+finding with the evidence". The report also wrote "the language model sits in NEXA-3's folder" without saying what that
+means (a dependency on another project) or why it is so, and the owner had to ask.
+
+**Rule.** Every explanation in the chat starts with the problem statement in one or two plain sentences; then each finding
+with its evidence (file and line, log line, count); a finding that matters (a dependency, a gap) says what it means.
+
+**229. In the Stage 0 list I counted NEXA-3's textures, skies and plant among what Stage 1e "has", and wrote that NEXA-4
+"uses none of them" as if they were NEXA-4's to use.** Rule 157 says NEXA-3 is read only when the owner names it; the
+owner, now: "NEXA-4 is my product and everything we are doing not other folder like NEXA-3 ... only NEXA-4 is project".
+
+**Rule.** Only what is inside `D:\personal project\NEXA-4` is NEXA's resource. Anything in another project is listed, if at
+all, as not NEXA-4's, and never offered as a source. Only Unreal's installation and its logs may be outside the folder (the
+owner, 2026-11-11); anything else found outside is reported as against that rule.
+
+**230. In my question to the owner about NEXA-3 (2026-11-11, about 14:55) I said "13 probe scripts in dev\probe" use the
+model's folder; there are 10.** I counted the matching lines of a search, not the files: the lines also held a resource
+sampler that only names the process, a docstring and notes. Found when writing the note for NEXA-3's users, by listing
+the files (`grep -l`); corrected in the status file and memory.
+
+**Rule.** A count of files is made with a files-only listing (`grep -l`, then counted), never from the lines of a search.
+
+**231. I moved 6.8 GB of model files into `machine-learning/` after reading the dependency check's file listing and
+calling it safe, and that check then read the model files whole and slowed the owner's PC until they restarted it
+(2026-11-11, 15:41 to about 17:00).** Before the move I read `qa/tools/check-dependencies.ps1` line 68 and wrote that it
+"filters by *.hpp,*.h,*.cpp". It uses `Get-ChildItem -LiteralPath ... -Include`, and my own memory note (since 2026-10)
+says Windows PowerShell ignores `-Include` with `-LiteralPath`: every file was listed and read line by line, so after the
+move the two model files (4.7 GB and 2.1 GB) were read into memory. The chain's step started at 15:41:42 and never ended;
+the owner restarted the PC and the run died. Shown after the restart: the same listing returns both `.gguf` files. Fixed in
+the check (the type is kept by extension); it now reads the 158 source files in 1 s, 0 violations (the 310 of before were
+every file in those folders, the model folder aside, all without an include line).
+
+**Rule.** Before putting large files into a folder, run every script that walks that folder in the way it lists files
+(the listing only, never the reading) and look at what comes back; a filter is believed only from its output, and a
+script's listing is held against the memory notes on the shell it runs in.
+
+**The count, made by reading every entry.** 231 numbered mistakes since 2026-10-22, and 46 listed before the numbering
 began (25 in N7's seven kinds, 5 of 3 Oct, 6 of 14 Oct, 4 of 19 Oct, 3 of the owner's 22 Oct and 3 I found that day):
-269 in all. 20 of them on 2026-10-29 (60 to 79), 34 on 2026-10-30 (80 to 113) and 23 on 2026-10-31 (114 to 136), 7 found in the RCA of 2026-11-04 (137 to 143), 8 that night (144 to 151), 2 that evening (152, 153), 3 in the look work that night (154 to 156) 4 in the visual-quality work of 2026-11-05 (157 to 160) and 2 while preparing its commit lines (161, 162) and 9 in the five-views design of 2026-11-05 (163 to 171) and 6 while placing and running its experiments (172 to 177) and 1 while running the modern house's first checkpoint (178 to 182) and 5 in the reference-3 section (183 to 187) and 5 in the one-brain move (188 to 192) and 2 while fixing the owner's Codex panel in VS Code (193, 194) and 3 found by the owner's run of 2026-11-07 17:15 (195 to 197) and 19 while fixing what it found (198 to 216) and 1 while marking reference 3's parts (217) and 4 found by the owner's review of 2026-11-09 (218 to 221) and 2 on 2026-11-11 (222, 223); 146 since (78 to 223; the line said 111 from mistake 187 on without being recounted)
+277 in all. 20 of them on 2026-10-29 (60 to 79), 34 on 2026-10-30 (80 to 113) and 23 on 2026-10-31 (114 to 136), 7 found in the RCA of 2026-11-04 (137 to 143), 8 that night (144 to 151), 2 that evening (152, 153), 3 in the look work that night (154 to 156) 4 in the visual-quality work of 2026-11-05 (157 to 160) and 2 while preparing its commit lines (161, 162) and 9 in the five-views design of 2026-11-05 (163 to 171) and 6 while placing and running its experiments (172 to 177) and 1 while running the modern house's first checkpoint (178 to 182) and 5 in the reference-3 section (183 to 187) and 5 in the one-brain move (188 to 192) and 2 while fixing the owner's Codex panel in VS Code (193, 194) and 3 found by the owner's run of 2026-11-07 17:15 (195 to 197) and 19 while fixing what it found (198 to 216) and 1 while marking reference 3's parts (217) and 4 found by the owner's review of 2026-11-09 (218 to 221) and 5 on 2026-11-11 (222 to 226) and 3 found by the owner's review of Stage 0 (227 to 229) and 2 while moving the model (230, 231); 154 since (78 to 231; the line said 111 from mistake 187 on without being recounted)
 the review of 22:35.

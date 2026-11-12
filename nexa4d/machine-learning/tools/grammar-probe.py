@@ -13,7 +13,7 @@ import argparse, hashlib, json, subprocess, sys, time, urllib.error, urllib.requ
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLCHAIN = Path(r"D:\personal project\NEXA-3\.toolchain")
+TOOLCHAIN = ROOT / "machine-learning" / "toolchain"   # the local runtime and weights, inside the project (2026-11-11)
 SERVER = TOOLCHAIN / "llama.cpp" / "llama-server.exe"
 MODELS = {"3b": TOOLCHAIN / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf", "7b": TOOLCHAIN / "models" / "qwen2.5-7b-instruct-q4_k_m.gguf"}
 

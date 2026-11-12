@@ -3,7 +3,7 @@
 // Resolution order, first hit wins:
 //   1. environment       NEXA_LLAMA_SERVER, NEXA_MODEL_GGUF, NEXA_MODEL_PORT
 //   2. a file            nexa-model.json beside the executable  {"server": "...", "model": "..."}
-//   3. the machine's own toolchain, at the path it has lived at since NEXA-3
+//   3. the project's own toolchain: <repo>/machine-learning/toolchain (llama.cpp/ and models/; machine-local, git-ignored)
 //
 // Nothing here downloads anything. If the runtime or the weights are not where these say, the answer is an error a
 // person can read, and the search that found them is written into that error so it can be fixed.
@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <string>
 
 #include "nexa/foundation/log_paths.hpp"
@@ -46,7 +47,9 @@ struct LlamaCppConfig {
   std::filesystem::path log_dir;    // where the server's own output goes; empty means <repo>/logs/model (log_paths.hpp)
   std::string how_resolved;         // for the error message and the diagnostic record
 
-  static LlamaCppConfig resolve(const std::filesystem::path& executable_dir = {}) {
+  // project_dir: the Studio's project folder. An editor run's executable lives in the engine's folder on another drive,
+  // so the repository is looked for from the project folder first, as the Studio finds its knowledge pack.
+  static LlamaCppConfig resolve(const std::filesystem::path& executable_dir = {}, const std::filesystem::path& project_dir = {}) {
     LlamaCppConfig c;
     if (const char* s = std::getenv("NEXA_LLAMA_SERVER")) { c.server_exe = s; c.how_resolved = "environment"; }
     if (const char* m = std::getenv("NEXA_MODEL_GGUF")) { c.model_gguf = m; c.how_resolved = "environment"; }
@@ -69,9 +72,18 @@ struct LlamaCppConfig {
       }
     }
 
-    // The runtime and weights this machine already had before NEXA-4 existed. Machine-specific, and named as such.
-    if (c.server_exe.empty()) { c.server_exe = R"(D:\personal project\NEXA-3\.toolchain\llama.cpp\llama-server.exe)"; c.how_resolved += (c.how_resolved.empty() ? "" : " + ") + std::string("NEXA-3 toolchain default"); }
-    if (c.model_gguf.empty()) { c.model_gguf = R"(D:\personal project\NEXA-3\.toolchain\models\qwen2.5-7b-instruct-q4_k_m.gguf)"; }
+    // The runtime and weights live inside the project (owner, 2026-11-11: moved from NEXA-3's folder into
+    // machine-learning/toolchain). The repository is found from the project folder, then the executable's folder, then
+    // the working folder; an installed copy outside the repository looks beside its executable.
+    if (c.server_exe.empty() || c.model_gguf.empty()) {
+      std::optional<std::filesystem::path> repo;
+      if (!project_dir.empty()) repo = nexa::foundation::repoRootFrom(project_dir);
+      if (!repo && !executable_dir.empty()) repo = nexa::foundation::repoRootFrom(executable_dir);
+      if (!repo) repo = nexa::foundation::repoRootFrom({});
+      const std::filesystem::path toolchain = (repo ? *repo : executable_dir) / "machine-learning" / "toolchain";
+      if (c.server_exe.empty()) { c.server_exe = toolchain / "llama.cpp" / "llama-server.exe"; c.how_resolved += (c.how_resolved.empty() ? "" : " + ") + std::string("project toolchain ") + toolchain.string(); }
+      if (c.model_gguf.empty()) { c.model_gguf = toolchain / "models" / "qwen2.5-7b-instruct-q4_k_m.gguf"; }
+    }
     // owner rule 2026-09-27: every log under one folder; the executable's folder is the hint that finds the repository
     // named here, created by the process that starts the runtime: naming must not make folders, or an editor run
     // whose executable lives on another drive leaves an empty logs\model there before the real path is chosen

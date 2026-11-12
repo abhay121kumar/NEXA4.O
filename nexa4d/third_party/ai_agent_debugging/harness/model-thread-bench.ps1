@@ -3,8 +3,8 @@
 # PC must be otherwise idle while it runs (the numbers are the point).
 $ErrorActionPreference = 'Continue'
 $N4 = 'D:\personal project\NEXA-4\nexa4d'
-$Bench = 'D:\personal project\NEXA-3\.toolchain\llama.cpp\llama-bench.exe'
-$Model = 'D:\personal project\NEXA-3\.toolchain\models\qwen2.5-7b-instruct-q4_k_m.gguf'
+$Bench = Join-Path $N4 'machine-learning\toolchain\llama.cpp\llama-bench.exe'
+$Model = Join-Path $N4 'machine-learning\toolchain\models\qwen2.5-7b-instruct-q4_k_m.gguf'
 $Dir = Join-Path $N4 'third_party\ai_agent_debugging\evidence\n10'
 New-Item -ItemType Directory -Force -Path $Dir | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'

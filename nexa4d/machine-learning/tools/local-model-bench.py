@@ -6,7 +6,7 @@ runs the CLI's `understand` (the same NexaApplication, contracts, validator and 
 llama-server it starts itself, saves the understanding, and scores it with the frozen outcome evaluator. The
 expectations are never shown to the model.
 
-Uses the llama.cpp runtime and weights already under D:\\personal project\\NEXA-3\\.toolchain. Nothing is downloaded.
+Uses the llama.cpp runtime and weights in the project's machine-learning/toolchain folder. Nothing is downloaded.
 The 3B's licence is Qwen Research (non-commercial): internal research only, never shipped.
 
     python machine-learning/tools/local-model-bench.py [--models 3b,7b] [--cases four-stroke-engine,knee] [--port 8099]
@@ -16,7 +16,7 @@ import argparse, json, os, socket, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLCHAIN = Path(r"D:\personal project\NEXA-3\.toolchain")
+TOOLCHAIN = ROOT / "machine-learning" / "toolchain"   # the local runtime and weights, inside the project (2026-11-11)
 SERVER = TOOLCHAIN / "llama.cpp" / "llama-server.exe"
 MODELS = {
     "3b": (TOOLCHAIN / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf", "Qwen Research (non-commercial)"),

@@ -71,6 +71,8 @@ stool/.run-tmp/
 # ---- nexa4d (generic 4D creation app) build output and compiler temporaries ----
 nexa4d/builds/
 nexa4d/logs/
+# the local model's runtime (llama.cpp) and weights (.gguf): machine-local, gigabytes, never committed (owner, 2026-11-11)
+nexa4d/machine-learning/toolchain/
 # the AI agent's own testing output (pictures, harness logs, scratch, evidence); only its README and harness scripts are kept
 nexa4d/third_party/ai_agent_debugging/*
 !nexa4d/third_party/ai_agent_debugging/README.md

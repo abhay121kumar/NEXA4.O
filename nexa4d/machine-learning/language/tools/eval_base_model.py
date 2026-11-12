@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "machine-learning" / "language" / "data"
-TOOLCHAIN = Path(r"D:\personal project\NEXA-3\.toolchain")
+TOOLCHAIN = ROOT / "machine-learning" / "toolchain"   # the local runtime and weights, inside the project (2026-11-11)
 MODELS = {"7b": TOOLCHAIN / "models" / "qwen2.5-7b-instruct-q4_k_m.gguf", "3b": TOOLCHAIN / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf"}
 SERVER = TOOLCHAIN / "llama.cpp" / "llama-server.exe"
 INTENTS = ["add", "remove", "resize", "reshape", "undo", "redo", "question", "view", "teach", "new_thing", "none"]
