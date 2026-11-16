@@ -40,6 +40,10 @@ nexa4d/
 ├── third_party/             vendored header-only code, manifests, licences (shared by every team)
 │   └── ai_agent_debugging/  the AI agent's own testing output - harness scripts, pictures, harness logs, scratch, evidence
 │                            bundles (owner rule 2026-09-27: never under builds/ or logs/; the product never reads it)
+├── resources/               PRODUCTION resources obtained from outside: documents/ · prices/ · pictures/ and their one
+│                            record sources.json (owner rules 2026-11-12 and 2026-11-13, docs/architecture/RESOURCES-FOLDER-RULES.md).
+│                            Every downloaded or made data file or picture gets its place from those rules first;
+│                            nothing is stored anywhere else. PDFs and pictures are not committed
 ├── docs/                    product · architecture · decisions · specifications · roadmap · baseline · results
 ├── logs/                    GENERATED, git-ignored: EVERY log NEXA writes (owner rule 2026-09-27; backend/libs/foundation/log_paths.hpp)
 │   ├── app/                 the running application (Unreal -abslog), one file per launch

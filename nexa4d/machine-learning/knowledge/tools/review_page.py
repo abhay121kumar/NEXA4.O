@@ -19,7 +19,7 @@ READ = ROOT / "builds" / "knowledge" / "requirements"
 REVIEW = ROOT / "machine-learning" / "knowledge" / "review"
 PAGE = REVIEW / "requirements-review-v1.md"
 MARKS = REVIEW / "requirements-marks-v1.json"
-PASSAGES = ROOT / "builds" / "knowledge-sources" / "passages.jsonl"
+PASSAGES = ROOT / "builds" / "knowledge" / "document-text" / "passages.jsonl"
 MANIFEST = ROOT / "machine-learning" / "knowledge" / "sources-manifest.json"
 BOX = re.compile(r"^- \[(?P<right>[ xX])\] right\s+\[(?P<wrong>[ xX])\] wrong\s+`(?P<id>[^`]+)`")
 

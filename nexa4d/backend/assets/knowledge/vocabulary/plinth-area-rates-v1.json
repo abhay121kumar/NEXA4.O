@@ -1,7 +1,7 @@
 {
   "schema": "nexa.plinth-area-rates.v1",
   "purpose": "Rates NEXA prices a design with, each from an official, dated document of a named place, read page by page from its own pages (2026-10-30, the owner's costing checkpoint). A rough cost estimate by plinth area: the area of each storey, measured on the design, times the rate for that storey's place in the building. Nothing here is a universal price; what a source does not price is said as not priced.",
-  "read": "2026-10-30, by the AI agent, from page images drawn from each file (scanned pages); every number below was checked against the image; the files and their pictures are kept under builds/knowledge/costs on D:",
+  "read": "2026-10-30, by the AI agent, from page images drawn from each file (scanned pages); every number below was checked against the image; the files are kept under resources/prices/official-rates (odisha/ and cpwd/) and the pictures of their pages under builds/knowledge/costs, on D:",
   "sources": [
     {
       "id": "odisha-works-par-2024",

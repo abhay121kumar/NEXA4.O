@@ -631,14 +631,17 @@ void ANexaStudioGameMode::LoadLook(UNexaProjectionSubsystem* P)
 		Look.Ground = NexaLookColour(G, "colour", Look.Ground);
 		Look.GroundBelowM = NexaLookNumber(G, "below_m", Look.GroundBelowM);
 		Look.GroundReachM = NexaLookNumber(G, "reach_m", Look.GroundReachM);
+		Look.GroundOf = UTF8_TO_TCHAR(G.value("covered_with", std::string()).c_str());
 		const Json Pl = J.value("plot", Json::object());
 		Look.Plot = NexaLookColour(Pl, "colour", Look.Plot);
 		Look.PlotBelowM = NexaLookNumber(Pl, "below_m", Look.PlotBelowM);
 		Look.PlotThicknessM = NexaLookNumber(Pl, "thickness_m", Look.PlotThicknessM);
 		Look.NoPlotMarginM = NexaLookNumber(Pl, "no_plot_margin_m", Look.NoPlotMarginM);
+		Look.PlotOf = UTF8_TO_TCHAR(Pl.value("covered_with", std::string()).c_str());
 		const Json R = J.value("road", Json::object());
 		Look.Road = NexaLookColour(R, "colour", Look.Road);
 		Look.Curb = NexaLookColour(R, "curb_colour", Look.Curb);
+		Look.RoadOf = UTF8_TO_TCHAR(R.value("covered_with", std::string()).c_str());
 		Look.RoadWidthM = NexaLookNumber(R, "width_m", Look.RoadWidthM);
 		Look.RoadGapM = NexaLookNumber(R, "gap_m", Look.RoadGapM);
 		Look.RoadTopBelowM = NexaLookNumber(R, "top_below_m", Look.RoadTopBelowM);
@@ -794,6 +797,18 @@ AStaticMeshActor* ANexaStudioGameMode::OutdoorPiece(UStaticMesh* Mesh, const FLi
 	return A;
 }
 
+// An outdoor piece's surface picture (2026-11-15, the owner: "nexa need to use for real photo frame generation and used in
+// 4d"): the one the texture list gives for its kind ("ground", "plot", "road": the list's "drawn_from" names each kind's
+// picture folder) and what the look file says it is covered with, drawn by the same function as a wall's or a floor's
+// (ANexaEntityActor::SurfaceFor) once the piece is placed. The piece keeps the look's own colour and takes the photo's
+// light and dark; with no such picture it stays in its flat colour.
+void ANexaStudioGameMode::ShowOutdoorSurface(AStaticMeshActor* Piece, const TCHAR* KindWord, const FString& CoveredWith, const FLinearColor& Colour)
+{
+	if (!Piece || CoveredWith.IsEmpty()) return;
+	if (UMaterialInstanceDynamic* Surface = ANexaEntityActor::SurfaceFor(Piece, KindWord, CoveredWith, Piece->GetActorTransform(), &Colour))
+		Piece->GetStaticMeshComponent()->SetMaterial(0, Surface);
+}
+
 // Where the outdoor pieces stand, from what is drawn: the ground under everything, the plot the brief gave (else the lawn the
 // building stands on), the road the brief said, NEXA-3's three trees beside the plot and its distant ring of trees.
 void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
@@ -829,9 +844,13 @@ void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
 	UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	// the engine's basic shapes are 100 cm across about their middle (the plane 100 cm square at its own height): a scale of
 	// one is a metre
-	auto Box = [this, Cube](const FVector& MinCm, const FVector& MaxCm, const FLinearColor& Colour, bool bShadow)
+	auto Box = [this, Cube](const FVector& MinCm, const FVector& MaxCm, const FLinearColor& Colour, bool bShadow, const TCHAR* KindWord = nullptr, const FString& CoveredWith = FString())
 	{
-		if (AStaticMeshActor* A = OutdoorPiece(Cube, Colour, bShadow)) { A->SetActorLocation((MinCm + MaxCm) * 0.5f); A->SetActorScale3D((MaxCm - MinCm) / 100.f); }
+		if (AStaticMeshActor* A = OutdoorPiece(Cube, Colour, bShadow))
+		{
+			A->SetActorLocation((MinCm + MaxCm) * 0.5f); A->SetActorScale3D((MaxCm - MinCm) / 100.f);
+			if (KindWord) ShowOutdoorSurface(A, KindWord, CoveredWith, Colour);
+		}
 	};
 	const FVector Centre = Foot.IsValid ? Foot.GetCenter() : FVector::ZeroVector;
 	const float Cm = 100.f;
@@ -841,6 +860,7 @@ void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
 	{
 		A->SetActorLocation(FVector(Centre.X, Centre.Y, GroundTop));
 		A->SetActorScale3D(FVector(Look.GroundReachM * 2.f, Look.GroundReachM * 2.f, 1.f));
+		ShowOutdoorSurface(A, TEXT("ground"), Look.GroundOf, Look.Ground);
 	}
 	if (!Foot.IsValid) { NEXA_UE_LOG(Display, TEXT("NexaLook: the ground alone - nothing stands yet")); return; }
 	// the plot: the brief's, long side along the building's long side, centred on it; else the building's footprint and the
@@ -855,7 +875,7 @@ void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
 	}
 	const float LawnTop = GroundZ - Look.PlotBelowM * Cm;
 	Box(FVector(Centre.X - Half.X, Centre.Y - Half.Y, LawnTop - FMath::Max(Look.PlotThicknessM * Cm, LawnTop - GroundTop)),
-	    FVector(Centre.X + Half.X, Centre.Y + Half.Y, LawnTop), bPlot ? Look.Plot : Look.Ground, false);
+	    FVector(Centre.X + Half.X, Centre.Y + Half.Y, LawnTop), bPlot ? Look.Plot : Look.Ground, false, bPlot ? TEXT("plot") : TEXT("ground"), bPlot ? Look.PlotOf : Look.GroundOf);
 	// the road on the side the brief says (front, back, left, right, or a compass point), else along the front, where the door
 	// is (the planner's rule: the front is the south side)
 	FString RoadSide = bRoad ? FString(UTF8_TO_TCHAR(nexa::planning::sideOfWord(std::string(TCHAR_TO_UTF8(*RoadWord.ToLower()))).c_str())) : FString();
@@ -865,14 +885,14 @@ void ANexaStudioGameMode::PlaceOutdoors(UNexaProjectionSubsystem* P)
 		const FVector2D Out = RoadSide == TEXT("north") ? FVector2D(0.f, 1.f) : RoadSide == TEXT("east") ? FVector2D(1.f, 0.f) : RoadSide == TEXT("west") ? FVector2D(-1.f, 0.f) : FVector2D(0.f, -1.f);
 		const FVector2D Along(FMath::Abs(Out.Y), FMath::Abs(Out.X));
 		const float Edge = static_cast<float>(FMath::Abs(Out.X) > 0.5f ? Half.X : Half.Y);
-		auto Strip = [&](float From, float To, float Bottom, float Top, const FLinearColor& Colour)
+		auto Strip = [&](float From, float To, float Bottom, float Top, const FLinearColor& Colour, const TCHAR* KindWord = nullptr, const FString& CoveredWith = FString())
 		{
 			const FVector2D A = FVector2D(Centre.X, Centre.Y) + Out * (Edge + From) - Along * Look.RoadReachM * Cm;
 			const FVector2D B = FVector2D(Centre.X, Centre.Y) + Out * (Edge + To) + Along * Look.RoadReachM * Cm;
-			Box(FVector(FMath::Min(A.X, B.X), FMath::Min(A.Y, B.Y), Bottom), FVector(FMath::Max(A.X, B.X), FMath::Max(A.Y, B.Y), Top), Colour, false);
+			Box(FVector(FMath::Min(A.X, B.X), FMath::Min(A.Y, B.Y), Bottom), FVector(FMath::Max(A.X, B.X), FMath::Max(A.Y, B.Y), Top), Colour, false, KindWord, CoveredWith);
 		};
 		const float RoadTop = GroundZ - Look.RoadTopBelowM * Cm;
-		Strip(Look.RoadGapM * Cm, (Look.RoadGapM + Look.RoadWidthM) * Cm, FMath::Min(RoadTop - Look.RoadThicknessM * Cm, GroundTop), RoadTop, Look.Road);
+		Strip(Look.RoadGapM * Cm, (Look.RoadGapM + Look.RoadWidthM) * Cm, FMath::Min(RoadTop - Look.RoadThicknessM * Cm, GroundTop), RoadTop, Look.Road, TEXT("road"), Look.RoadOf);
 		Strip(Look.CurbGapM * Cm, (Look.CurbGapM + Look.CurbWidthM) * Cm, FMath::Min(GroundZ - Look.CurbBottomBelowM * Cm, GroundTop), GroundZ + Look.CurbTopM * Cm, Look.Curb);
 	}
 	// NEXA-3's tree: a trunk and leaf clusters in four greens, placed by its own hash so it is the same tree every time

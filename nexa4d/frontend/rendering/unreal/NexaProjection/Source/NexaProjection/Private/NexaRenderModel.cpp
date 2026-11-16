@@ -7,6 +7,7 @@
 
 #include "nexa/creation/templates.hpp"   // the finish catalogue (2026-10-31): the surface a piece shows by what it is for
 #include "nexa/foundation/serialization.hpp"   // the texture sets (2026-11-05): read from textures-v1.json
+#include "nexa/planning/vocabulary.hpp"        // how a word answers to another, plurals either way (the surface pictures, 2026-11-15)
 
 namespace
 {
@@ -14,11 +15,19 @@ namespace
 	// says it is built of (this duplex's walls were "metal"), an inner wall painted, a pitched roof covered - unless the
 	// material is its own finish, or the person painted the piece (colour_name). The material's name stays what it is; the
 	// colour shown is the finish's, and the account says both.
-	void ApplyLayerFinish(NexaRender::FRenderItem& Item, bool bPainted)
+	// The surface picture (2026-11-15): the piece shows the picture of its finish, else of what it is built of; a finish's
+	// shade and a person's paint are colours laid over the material, so such a piece keeps its own colour and the picture
+	// gives its light and dark. `BuiltOf` is the material's own name, before a paint took its place in MadeOf.
+	void ApplyLayerFinish(NexaRender::FRenderItem& Item, const FString& BuiltOf, bool bPainted)
 	{
-		if (bPainted || Item.Layer.IsEmpty()) return;
-		const nexa::creation::LayerFinish* F = nexa::creation::layerFinishOf(std::string(TCHAR_TO_UTF8(*Item.Layer)), std::string(TCHAR_TO_UTF8(*Item.MadeOf.ToLower())));
+		Item.PictureWord = BuiltOf;
+		Item.bKeepsItsShade = bPainted;
+		if (Item.Layer.IsEmpty()) return;
+		const nexa::creation::LayerFinish* F = nexa::creation::layerFinishOf(std::string(TCHAR_TO_UTF8(*Item.Layer)), std::string(TCHAR_TO_UTF8(*BuiltOf.ToLower())));
 		if (!F || F->colour.size() != 3) return;
+		Item.PictureWord = UTF8_TO_TCHAR(F->finish.c_str());
+		Item.bKeepsItsShade = true;
+		if (bPainted) return;   // the person's paint keeps its colour and behaves like paint, over the finish's picture
 		Item.Color = FLinearColor(static_cast<float>(F->colour[0]), static_cast<float>(F->colour[1]), static_cast<float>(F->colour[2]), 1.0f);
 		Item.MadeOf = UTF8_TO_TCHAR(F->finish.c_str());   // "painted plaster", "clay roofing tile": how the surface behaves
 	}
@@ -75,11 +84,13 @@ namespace NexaRender
 		else if (Prim == TEXT("plane")) { Item.Primitive = EPrimitive::Plane; Item.Scale = FVector(Dim(G.props, "x", 1.0), Dim(G.props, "y", 1.0), 1.0); }
 		else { Item.Primitive = EPrimitive::Proxy; Item.Scale = FVector(0.1); }
 		auto Mats = World.componentsOf(Entity, "material");
+		FString BuiltOf;   // what the piece is made of, whatever it is painted with (the surface picture's word, 2026-11-15)
 		if (!Mats.empty())
 		{
 			const nexa::world::Component& M = World.component(Mats[0]);
 			if (const auto* C = M.props.get<nexa::foundation::Vec3>("color")) Item.Color = FLinearColor(static_cast<float>(C->x), static_cast<float>(C->y), static_cast<float>(C->z), 1.0f);
 			if (const auto* N = M.props.get<std::string>("name")) Item.MadeOf = UTF8_TO_TCHAR(N->c_str());
+			BuiltOf = Item.MadeOf;
 			// a painted surface behaves like paint, whatever it is made of underneath
 			if (const auto* Painted = M.props.get<std::string>("colour_name")) Item.MadeOf = TEXT("paint");
 		}
@@ -97,7 +108,7 @@ namespace NexaRender
 			if (const auto* O = D.props.get<nexa::foundation::Vec3>("outward")) Item.Outward = FVector(O->x, O->y, O->z);   // a direction: no unit change
 			Item.bSeeThrough = Dim(D.props, "see_through", 0.0) > 0.5;   // the facade section's glass (2026-11-05)
 		}
-		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
+		ApplyLayerFinish(Item, BuiltOf, Item.MadeOf == TEXT("paint"));
 		return Item;
 	}
 
@@ -191,12 +202,14 @@ namespace NexaRender
 		// the piece's own material and its place in the view (2026-10-31, the owner's run of 09:15: a draft drawn from the plan
 		// had no colour, no layer and no outward side, so it could only ever be glass, and Inside had nothing to lift away) -
 		// read as BaseItem reads them off a built entity, so a draft looks as the house it would become
+		FString BuiltOf;   // what the piece is made of, whatever it is painted with (the surface picture's word, 2026-11-15)
 		if (E.components.contains("material") && E.components.at("material").is_object())
 		{
 			const nexa::foundation::Json& M = E.components.at("material");
 			if (M.contains("color") && M.at("color").is_array() && M.at("color").size() == 3)
 				Item.Color = FLinearColor(M.at("color")[0].get<float>(), M.at("color")[1].get<float>(), M.at("color")[2].get<float>(), 1.0f);
 			if (M.contains("name") && M.at("name").is_string()) Item.MadeOf = UTF8_TO_TCHAR(M.at("name").get<std::string>().c_str());
+			BuiltOf = Item.MadeOf;
 			if (M.contains("colour_name")) Item.MadeOf = TEXT("paint");
 		}
 		if (E.components.contains("detail") && E.components.at("detail").is_object())
@@ -211,7 +224,7 @@ namespace NexaRender
 				Item.Outward = FVector(D.at("outward")[0].get<float>(), D.at("outward")[1].get<float>(), D.at("outward")[2].get<float>());
 			Item.bSeeThrough = D.value("see_through", 0.0) > 0.5;   // the facade section's glass (2026-11-05)
 		}
-		ApplyLayerFinish(Item, Item.MadeOf == TEXT("paint"));
+		ApplyLayerFinish(Item, BuiltOf, Item.MadeOf == TEXT("paint"));
 		return Item;
 	}
 
@@ -220,10 +233,13 @@ namespace NexaRender
 	//      material word falls back to its flat finish colour and nothing is silently grey
 	static TArray<FTextureSet> GTextureSets;
 	static bool GTextureCatalogueLoaded = false;
+	// which picture folder each layer's surface is drawn from (2026-11-15; the file's "drawn_from": wall -> parts/walls ...)
+	static TMap<FString, FString> GDrawnFrom;
 
 	FString LoadTextureCatalogue(const FString& JsonPath)
 	{
 		GTextureSets.Reset();
+		GDrawnFrom.Reset();
 		GTextureCatalogueLoaded = true;
 		const std::filesystem::path File(TCHAR_TO_UTF8(*JsonPath));
 		std::ifstream In(File);
@@ -232,6 +248,9 @@ namespace NexaRender
 		try { Doc = nexa::foundation::Json::parse(In); } catch (const std::exception& E) { return FString::Printf(TEXT("the texture file could not be read: %s"), UTF8_TO_TCHAR(E.what())); }
 		if (!Doc.is_object() || !Doc.contains("sets") || !Doc.at("sets").is_array()) return TEXT("the texture file has no 'sets' list");
 		const std::filesystem::path Root = (File.parent_path() / Doc.value("folder", std::string("."))).lexically_normal();
+		if (Doc.contains("drawn_from") && Doc.at("drawn_from").is_object())
+			for (const auto& [LayerWord, PartFolder] : Doc.at("drawn_from").items())
+				if (PartFolder.is_string()) GDrawnFrom.Add(UTF8_TO_TCHAR(LayerWord.c_str()), UTF8_TO_TCHAR(PartFolder.get<std::string>().c_str()));
 		FString Missing;
 		for (const auto& S : Doc.at("sets"))
 		{
@@ -239,6 +258,10 @@ namespace NexaRender
 			FTextureSet T;
 			T.Material = UTF8_TO_TCHAR(S.value("material", std::string()).c_str());
 			T.SetId = UTF8_TO_TCHAR(S.value("set", std::string()).c_str());
+			T.Part = UTF8_TO_TCHAR(S.value("part", std::string()).c_str());
+			T.Style = UTF8_TO_TCHAR(S.value("style", std::string()).c_str());
+			T.Named = UTF8_TO_TCHAR(S.value("named", std::string()).c_str());
+			T.MeanGrey = static_cast<float>(S.value("mean_grey", 0.0));
 			const std::filesystem::path Folder = Root / S.value("folder", std::string());
 			auto PathOf = [&](const char* Key) { const std::string Name = S.value(Key, std::string()); return Name.empty() ? FString() : FString(UTF8_TO_TCHAR((Folder / Name).string().c_str())); };
 			T.ColorPath = PathOf("color"); T.NormalPath = PathOf("normal"); T.RoughnessPath = PathOf("roughness");
@@ -255,12 +278,34 @@ namespace NexaRender
 		return Missing.IsEmpty() ? FString() : FString::Printf(TEXT("texture sets named but not on this machine, drawn in their flat colour instead: %s"), *Missing);
 	}
 
-	const FTextureSet* TextureSetFor(const FString& MaterialName)
+	const FTextureSet* TextureSetFor(const FString& Layer, const FString& Word)
 	{
-		if (!GTextureCatalogueLoaded) return nullptr;
-		const FString Lower = MaterialName.ToLower();
-		for (const FTextureSet& T : GTextureSets) if (T.Material.ToLower() == Lower) return &T;
-		return nullptr;
+		if (!GTextureCatalogueLoaded || Word.IsEmpty()) return nullptr;
+		namespace voc = nexa::planning::vocabulary;
+		const FString* DrawnPart = GDrawnFrom.Find(Layer);
+		const std::string Asked(TCHAR_TO_UTF8(*Word));
+		const std::size_t AskedCount = voc::wordsOf(Asked).size();
+		const FTextureSet* Best = nullptr;
+		std::size_t BestApart = 0;
+		constexpr std::size_t kByNameApart = 1000;   // further apart than any two materials' words can be
+		for (const FTextureSet& T : GTextureSets)
+		{
+			// a set made for a part is for the layers drawn from that part; a set with no part is for any layer
+			if (!T.Part.IsEmpty() && (!DrawnPart || T.Part != *DrawnPart)) continue;
+			const std::string Shown(TCHAR_TO_UTF8(*T.Material));
+			const bool bAskedHoldsShown = voc::holdsAll(Asked, Shown), bShownHoldsAsked = voc::holdsAll(Shown, Asked);
+			const bool bSameWords = bAskedHoldsShown && bShownHoldsAsked;
+			// the photo's own name is asked last: a set filed under a kind that is not a material (a "flat" roof) is found
+			// by what its photo is named, and always after a set whose material agrees
+			const std::string NamedAs(TCHAR_TO_UTF8(*T.Named));
+			const bool bByMaterial = bAskedHoldsShown || bShownHoldsAsked;
+			const bool bByName = !bByMaterial && !T.Part.IsEmpty() && voc::holdsAll(NamedAs, Asked);
+			if (T.Part.IsEmpty() ? !bSameWords : !(bByMaterial || bByName)) continue;
+			const std::size_t ShownCount = bByName ? voc::wordsOf(NamedAs).size() : voc::wordsOf(Shown).size();
+			const std::size_t Apart = bSameWords ? 0 : (bByName ? kByNameApart : 0) + (ShownCount > AskedCount ? ShownCount - AskedCount : AskedCount - ShownCount);
+			if (!Best || Apart < BestApart) { Best = &T; BestApart = Apart; }
+		}
+		return Best;
 	}
 
 	int32 TextureSetCount() { return GTextureSets.Num(); }

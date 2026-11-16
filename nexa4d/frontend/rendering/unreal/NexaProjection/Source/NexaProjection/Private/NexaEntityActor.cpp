@@ -145,46 +145,104 @@ static UTexture2D* TextureFromDisk(const FString& Path, bool bColour)
 	return T;
 }
 
-// The textured surface for this piece's material word, tiled by the piece's size: the engine cube maps 0..1 across each face,
-// so the repeat is the face's extent over the set's size; the largest horizontal extent and the height stand in for every face
-// (the thin edges of a board or a wall stretch a little, which is not seen). Made once per piece; nothing when no set matches.
-void ANexaEntityActor::ApplyTexture()
+// A one-pixel picture of one value, made once and kept for the run (2026-11-15): a surface picture cut from a camera photo
+// comes with no bumps and no shine picture, and the textured material would otherwise read the engine's default picture as
+// its bumps. Plain numbers (no sRGB), as the bumps and shine pictures read from disk are.
+static UTexture2D* FlatTexture(const FColor& Value)
 {
-	if (bCoarse || !Mesh) return;
-	const NexaRender::FTextureSet* Set = NexaRender::TextureSetFor(MaterialName);
-	if (!Set) { Textured = nullptr; return; }
+	static TMap<uint32, TWeakObjectPtr<UTexture2D>> Cache;
+	const uint32 Packed = Value.ToPackedARGB();
+	if (TWeakObjectPtr<UTexture2D>* Found = Cache.Find(Packed)) if (Found->IsValid()) return Found->Get();
+	UTexture2D* T = UTexture2D::CreateTransient(1, 1, PF_B8G8R8A8);
+	if (!T || !T->GetPlatformData() || T->GetPlatformData()->Mips.Num() == 0) return nullptr;
+	T->SRGB = false;
+	FTexture2DMipMap& Mip = T->GetPlatformData()->Mips[0];
+	FMemory::Memcpy(Mip.BulkData.Lock(LOCK_READ_WRITE), &Value, sizeof(FColor));
+	Mip.BulkData.Unlock();
+	T->UpdateResource();
+	T->AddToRoot();
+	Cache.Add(Packed, T);
+	return T;
+}
+
+// The textured surface for a layer and a word (NexaRender::TextureSetFor), repeated at its real size: the engine cube maps
+// 0..1 across each face, so the repeat is the face's extent over the set's size. An upright piece (a wall, a board) takes
+// its largest horizontal extent and its height; a piece lying flat (a floor finish, a roof deck, a lawn: its height is its
+// smallest extent) takes its two horizontal extents, so its top shows the picture at its real size (2026-11-15: until then
+// a floor would have shown one sliver of the picture stretched along it). The thin edges stretch a little, which is not
+// seen. Nothing when no set agrees.
+UMaterialInstanceDynamic* ANexaEntityActor::SurfaceFor(UObject* Outer, const FString& LayerWord, const FString& Word, const FTransform& Placement, const FLinearColor* OwnColour, UMaterialInstanceDynamic* Reuse, const FVector& FacesOut)
+{
+	const NexaRender::FTextureSet* Set = NexaRender::TextureSetFor(LayerWord, Word);
+	// which picture each kind of piece shows is said once in the log, and so is a kind that keeps its flat colour (2026-11-15)
+	static TSet<FString> Told;
+	const FString Kind = LayerWord + TEXT("|") + Word.ToLower();
+	if (!Told.Contains(Kind))
+	{
+		Told.Add(Kind);
+		if (Set) NEXA_UE_LOG(Display, TEXT("NexaTexture: a piece of the layer '%s' made of '%s' shows the surface picture '%s' of %s (%s), one repeat %.0f cm%s"), *LayerWord, *Word, *Set->Material, *Set->Part, *Set->SetId, Set->SizeCm, OwnColour ? TEXT(", in the piece's own colour") : TEXT(", in the photo's own colour"));
+		else NEXA_UE_LOG(Display, TEXT("NexaTexture: a piece of the layer '%s' made of '%s' has no surface picture and keeps its flat colour"), *LayerWord, *Word);
+	}
+	if (!Set) return nullptr;
 	UMaterialInterface* Base = TexturedMaterial();
-	if (!Base) return;
+	if (!Base) return nullptr;
 	UTexture2D* C = TextureFromDisk(Set->ColorPath, true);
-	if (!C) return;
+	if (!C) return nullptr;
 	UTexture2D* N = TextureFromDisk(Set->NormalPath, false);
 	UTexture2D* R = TextureFromDisk(Set->RoughnessPath, false);
-	if (!Textured) Textured = UMaterialInstanceDynamic::Create(Base, this);
-	if (!Textured) return;
-	Textured->SetTextureParameterValue(TEXT("ColorMap"), C);
-	if (N) Textured->SetTextureParameterValue(TEXT("NormalMap"), N);
-	if (R) Textured->SetTextureParameterValue(TEXT("RoughnessMap"), R);
-	const FVector S = BaseTransform.GetScale3D() * 100.0;   // the piece's size in centimetres (the unit mesh is 100 cm)
+	if (!N) N = FlatTexture(FColor(128, 128, 255, 255));   // no bumps: straight out of the surface
+	if (!R) R = FlatTexture(FColor(255, 255, 255, 255));   // no shine picture: the one roughness below, everywhere
+	UMaterialInstanceDynamic* Made = Reuse ? Reuse : UMaterialInstanceDynamic::Create(Base, Outer);
+	if (!Made) return nullptr;
+	Made->SetTextureParameterValue(TEXT("ColorMap"), C);
+	if (N) Made->SetTextureParameterValue(TEXT("NormalMap"), N);
+	if (R) Made->SetTextureParameterValue(TEXT("RoughnessMap"), R);
+	const FVector S = Placement.GetScale3D() * 100.0;   // the piece's size in centimetres (the unit mesh is 100 cm)
 	const float Size = FMath::Max(Set->SizeCm, 1.f);
-	const float U = static_cast<float>(FMath::Max(S.X, S.Y)) / Size, V = static_cast<float>(S.Z) / Size;
-	Textured->SetVectorParameterValue(TEXT("Tiling"), FLinearColor(FMath::Max(U, 0.01f), FMath::Max(V, 0.01f), 0.f, 0.f));
-	Textured->SetScalarParameterValue(TEXT("SwapUV"), Set->bTurnQuarter ? 1.f : 0.f);
-	// pieces side by side continue one picture: the offset, in repeats, is where this piece's left edge and its foot stand
-	// along its own right and up axes, so a board shows the strip of the picture that falls on it (2026-11-06)
+	const bool bLiesFlat = S.Z < S.X && S.Z < S.Y;
+	const float U = static_cast<float>(bLiesFlat ? S.X : FMath::Max(S.X, S.Y)) / Size, V = static_cast<float>(bLiesFlat ? S.Y : S.Z) / Size;
+	Made->SetVectorParameterValue(TEXT("Tiling"), FLinearColor(FMath::Max(U, 0.01f), FMath::Max(V, 0.01f), 0.f, 0.f));
+	Made->SetScalarParameterValue(TEXT("SwapUV"), Set->bTurnQuarter ? 1.f : 0.f);
+	// pieces side by side continue one picture: the offset, in repeats, puts the picture where the piece stands, so a
+	// board shows the strip of the picture that falls on it (2026-11-06). On the engine cube's upright faces the picture
+	// is upright: it runs DOWN from the piece's top, and along the piece's x on the face that looks along its own -y
+	// (the outside face of a wall's pieces: the boards of 2026-11-06 met with the start at their left end), so against
+	// the piece's x on the face that looks along +y. So an upright piece's picture starts at its top (until 2026-11-15
+	// at its foot: panels of different heights round a window showed planks that did not meet), and, when the face
+	// seen from outside is the +y one, at the piece's far end. For a piece lying flat: where its left and its back
+	// edges stand along its own two horizontal axes
 	FLinearColor Offset(0.f, 0.f, 0.f, 0.f);
 	if (Set->bContinuous)
 	{
-		const FVector Right = BaseTransform.GetRotation().RotateVector(FVector::ForwardVector);   // the cube's x, along the run
-		const FVector Left = BaseTransform.GetTranslation() - Right * static_cast<float>(S.X) * 0.5f;
-		const float AlongCm = static_cast<float>(FVector::DotProduct(Left, Right)), FootCm = static_cast<float>(BaseTransform.GetTranslation().Z - S.Z * 0.5);
+		const FVector Right = Placement.GetRotation().RotateVector(FVector::ForwardVector);   // the cube's x, along the run
+		const FVector Left = Placement.GetTranslation() - Right * static_cast<float>(S.X) * 0.5f;
+		const FVector Across = Placement.GetRotation().RotateVector(FVector::RightVector);     // the cube's y
+		const bool bSeenFromBehind = !bLiesFlat && FVector::DotProduct(FacesOut, Across) > 0.5;   // the face looking along +y is the one seen
+		const float AlongCm = bSeenFromBehind ? -static_cast<float>(FVector::DotProduct(Left, Right) + S.X) : static_cast<float>(FVector::DotProduct(Left, Right));
+		const float FootCm = bLiesFlat ? static_cast<float>(FVector::DotProduct(Placement.GetTranslation(), Across) - S.Y * 0.5)
+		                               : -static_cast<float>(Placement.GetTranslation().Z + S.Z * 0.5);
 		const float OffU = FMath::Fmod(AlongCm / Size, 1.f), OffV = FMath::Fmod(FootCm / Size, 1.f);
 		Offset = Set->bTurnQuarter ? FLinearColor(OffV, OffU, 0.f, 0.f) : FLinearColor(OffU, OffV, 0.f, 0.f);
 	}
-	Textured->SetVectorParameterValue(TEXT("Offset"), Offset);
-	Textured->SetVectorParameterValue(TEXT("Color"), Set->Tint);
-	Textured->SetScalarParameterValue(TEXT("Desaturate"), Set->Desaturate);
-	Textured->SetScalarParameterValue(TEXT("Roughness"), R ? 1.f : 0.85f);
-	Textured->SetScalarParameterValue(TEXT("Specular"), 0.1f);
+	Made->SetVectorParameterValue(TEXT("Offset"), Offset);
+	// a piece that keeps its own colour (a finish's shade, a person's paint, the look's lawn) takes the picture's light and
+	// dark only: the picture greyed, times the colour over the picture's own mean brightness, so the piece is as bright as
+	// its colour says
+	const bool bOwnColour = OwnColour && Set->MeanGrey > 0.001f;
+	const float Grey = FMath::Max(Set->MeanGrey, 0.001f);
+	const FLinearColor Shade = bOwnColour ? FLinearColor(OwnColour->R / Grey, OwnColour->G / Grey, OwnColour->B / Grey, 1.f) : Set->Tint;
+	Made->SetVectorParameterValue(TEXT("Color"), Shade);
+	Made->SetScalarParameterValue(TEXT("Desaturate"), bOwnColour ? 1.f : Set->Desaturate);
+	Made->SetScalarParameterValue(TEXT("Roughness"), Set->RoughnessPath.IsEmpty() ? 0.85f : 1.f);
+	Made->SetScalarParameterValue(TEXT("Specular"), 0.1f);
+	return Made;
+}
+
+// The surface picture of this piece, made once per piece: of its layer and its word, in its own colour when it keeps its shade.
+void ANexaEntityActor::ApplyTexture()
+{
+	if (bCoarse || !Mesh) return;
+	Textured = SurfaceFor(this, Layer, PictureWord, BaseTransform, bKeepsItsShade ? &BaseColor : nullptr, Textured, Outward);
 }
 
 void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCoarse)
@@ -192,6 +250,7 @@ void ANexaEntityActor::Configure(const NexaRender::FRenderItem& Item, bool bAsCo
 	EntityId = Item.Entity; EntityName = Item.Name; bCoarse = bAsCoarse; BaseColor = Item.Color; MaterialName = Item.MadeOf;
 	Layer = bAsCoarse ? FString() : Item.Layer; System = Item.System; FlowStepM = Item.FlowStepM; FlowLengthM = Item.FlowLengthM;
 	bSeeThrough = !bAsCoarse && Item.bSeeThrough;   // the facade section's glass (2026-11-05)
+	PictureWord = Item.PictureWord; bKeepsItsShade = Item.bKeepsItsShade;   // the surface picture (2026-11-15)
 	SpinDegPerS = bAsCoarse ? 0.0 : Item.SpinDegPerS; SpinPivotCm = Item.SpinPivotCm; Outward = Item.Outward;
 	const TCHAR* ShapeName = TEXT("Cube");
 	bool bTorus = false;

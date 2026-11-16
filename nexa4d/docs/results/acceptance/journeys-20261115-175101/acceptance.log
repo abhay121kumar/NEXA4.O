@@ -1,0 +1,20 @@
+﻿[17:51:01] spec: D:\personal project\NEXA-4\nexa4d\qa\tests\prompts\ACCEPTANCE-JOURNEYS-v1.json; journeys: owner-brief-live, two-storey-kept, other-brief-kept; sizes: 1200x572, 1920x1080
+[17:51:01] accept-owner-brief-live-1200x572 : starting (LIVE model, answer cache off), watchdog 3600 s
+[18:15:25] accept-owner-brief-live-1200x572 : ended; pictures drawn at 1120x560; 0 from memory, 0 from disk, 7 asked of the model; 282 answers on disk, 1121 KB; folder D:\personal project\NEXA-4\nexa4d\builds\cache\answers
+[18:15:32] accept-owner-brief-live-1200x572 : PASSED: owner-brief-live, 91 checks, 0 failed
+[18:15:32] accept-owner-brief-live-1920x1080 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[18:19:43] accept-owner-brief-live-1920x1080 : ended; pictures drawn at 1840x980; 0 from memory, 6 from disk, 0 asked of the model; 282 answers on disk, 1121 KB; folder D:\personal project\NEXA-4\nexa4d\builds\cache\answers
+[18:20:11] accept-owner-brief-live-1920x1080 : PASSED: owner-brief-live, 88 checks, 0 failed
+[18:20:11] accept-two-storey-kept-1200x572 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[18:23:06] accept-two-storey-kept-1200x572 : ended; pictures drawn at 1120x560; 0 from memory, 9 from disk, 0 asked of the model; 282 answers on disk, 1121 KB; folder D:\personal project\NEXA-4\nexa4d\builds\cache\answers
+[18:23:07] accept-two-storey-kept-1200x572 : PASSED: two-storey-kept, 52 checks, 0 failed
+[18:23:07] accept-two-storey-kept-1920x1080 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[18:26:02] accept-two-storey-kept-1920x1080 : ended; pictures drawn at 1840x980; 0 from memory, 9 from disk, 0 asked of the model; 282 answers on disk, 1121 KB; folder D:\personal project\NEXA-4\nexa4d\builds\cache\answers
+[18:26:04] accept-two-storey-kept-1920x1080 : PASSED: two-storey-kept, 52 checks, 0 failed
+[18:26:04] accept-other-brief-kept-1200x572 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[18:28:19] accept-other-brief-kept-1200x572 : ended; pictures drawn at 1120x560; no cache summary
+[18:28:22] accept-other-brief-kept-1200x572 : PASSED: other-brief-kept, 29 checks, 0 failed
+[18:28:22] accept-other-brief-kept-1920x1080 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[18:30:37] accept-other-brief-kept-1920x1080 : ended; pictures drawn at 1840x980; no cache summary
+[18:30:51] accept-other-brief-kept-1920x1080 : PASSED: other-brief-kept, 29 checks, 0 failed
+[18:30:51] done: PASSED | D:\personal project\NEXA-4\nexa4d\docs\results\acceptance\journeys-20261115-175101 | 2026-11-15 18:30:51

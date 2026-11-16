@@ -73,6 +73,15 @@ public:
 	static bool GlassMaterialAvailable();   // the plugin's own translucent material is there (a package missing it cannot see inside)
 	static bool TexturedMaterialAvailable();   // the plugin's textured material is there (2026-11-05): a material word with a set on disk shows its picture
 	bool UsingTexture() const { return Textured != nullptr; }
+	/** The surface picture a box-shaped piece shows, as a material ready to put on it (2026-11-15): the set the texture
+	 *  list gives for the layer and the word (NexaRender::TextureSetFor), repeated at its real size over a box placed so
+	 *  (its scale times 100 cm is its size). `OwnColour`: the piece keeps this colour and takes only the picture's light
+	 *  and dark; null: the photo's own colour. `Reuse`: the piece's material from before, set again rather than made anew.
+	 *  Null when no set agrees or the textured material is missing. One function for a piece of a built thing and for
+	 *  what stands outdoors (the lawn, the road), so both are drawn the same way. `FacesOut`: which way the piece looks
+	 *  out of the thing it belongs to (zero when it has no outside): the face seen from there is the one whose picture
+	 *  must run on from the piece beside it. */
+	static UMaterialInstanceDynamic* SurfaceFor(UObject* Outer, const FString& LayerWord, const FString& Word, const FTransform& Placement, const FLinearColor* OwnColour, UMaterialInstanceDynamic* Reuse = nullptr, const FVector& FacesOut = FVector::ZeroVector);
 	bool SeeThrough() const { return bSeeThrough; }   // the facade section's glass: seen through in every view (2026-11-05)
 	// The look of a building (2026-11-04, the owner's request, copied from NEXA-3's web viewer), all view only:
 	//   a floor at a time  while on, the piece is drawn solid; a wall of the shown storey is cut at the plane above its floor
@@ -121,7 +130,11 @@ private:
 	// roughness, made when the material word has a set on this machine; the flat surface stays for highlighting and as the fallback
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Textured;
 	bool bSeeThrough = false;
-	void ApplyTexture();                      // the picture for this piece's material word, if any, tiled by the piece's size
+	// the surface picture (2026-11-15): the word whose picture this piece shows, and whether it keeps its own colour over
+	// the picture (NexaRender::FRenderItem says how each is decided)
+	FString PictureWord;
+	bool bKeepsItsShade = false;
+	void ApplyTexture();                      // the picture for this piece's layer and word, if any, repeated at its real size
 	float LastGlow = -1.f;
 	void ApplyMaterialChoice();               // the surface or the glass, by the view, the layer and the viewpoint
 	// the second pass (2026-10-28)

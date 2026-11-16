@@ -1,0 +1,8 @@
+﻿[01:49:23] spec: D:\personal project\NEXA-4\nexa4d\qa\tests\prompts\LOOK-REF3-v1.json; journeys: look-ref3-owner-brief; sizes: 1200x572, 1920x1080
+[01:49:24] accept-look-ref3-owner-brief-1200x572 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[01:50:59] accept-look-ref3-owner-brief-1200x572 : ended; pictures drawn at 1120x560; no cache summary
+[01:50:59] accept-look-ref3-owner-brief-1200x572 : PASSED: look-ref3-owner-brief, 5 checks, 0 failed
+[01:50:59] accept-look-ref3-owner-brief-1920x1080 : starting (kept answers / saved understanding, no model), watchdog 900 s
+[01:52:34] accept-look-ref3-owner-brief-1920x1080 : ended; pictures drawn at 1840x980; no cache summary
+[01:52:36] accept-look-ref3-owner-brief-1920x1080 : PASSED: look-ref3-owner-brief, 5 checks, 0 failed
+[01:52:36] done: PASSED | D:\personal project\NEXA-4\nexa4d\docs\results\acceptance\journeys-20261113-014923 | 2026-11-13 01:52:36

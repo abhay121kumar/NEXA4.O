@@ -26,7 +26,7 @@ from pathlib import Path
 from sklearn.metrics.pairwise import linear_kernel
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "builds" / "knowledge-sources"
+SRC = ROOT / "builds" / "knowledge" / "document-text"   # the passages and their index, made from resources/documents/ (2026-11-13)
 OUT = ROOT / "builds" / "knowledge" / "requirements"
 TOOLCHAIN = ROOT / "machine-learning" / "toolchain"   # the local runtime and weights, inside the project (2026-11-11)
 MODELS = {"7b": TOOLCHAIN / "models" / "qwen2.5-7b-instruct-q4_k_m.gguf", "3b": TOOLCHAIN / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf"}

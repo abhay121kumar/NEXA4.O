@@ -1,21 +1,31 @@
 # e3-fetch.ps1 - the material catalogue's downloads (E3), approved by the owner on 2026-11-05 ("Allow the 12 free
 # material downloads, with the 2 GB limit"): each chosen ambientCG asset's 2K JPG set is fetched once with curl.exe,
 # its size and sha256 recorded, unpacked beside the zip, and the licence page named. The total stops at the cap.
-#   powershell -File e3-fetch.ps1 -List <file: one "<name> <assetId>" per line> [-CapMB 2048]
-# Everything lands under third_party/ai_agent_debugging/scratch/five-views/materials/<assetId>/ (git-ignored).
+#   powershell -File e3-fetch.ps1 -List <file: one "<name> <assetId> <family>/<kind>" per line> [-CapMB 2048]
+# Since 2026-11-13 (the owner: every download follows the resources structure, nothing is stored blindly anywhere else;
+# docs/architecture/RESOURCES-FOLDER-RULES.md) a set lands in its own place, resources/pictures/materials/<family>/<kind>/
+# (git-ignored), named by the third word of its line; a line without it is not fetched. The record of the downloads,
+# downloads.json, is kept beside the sets until the resources tool writes resources/sources.json. This script's own log
+# stays in the agent's folder (third_party/ai_agent_debugging/scratch/five-views/materials/fetch.log).
 param([Parameter(Mandatory = $true)][string]$List, [int]$CapMB = 2048)
 $ErrorActionPreference = 'Continue'
 $Root = 'D:\personal project\NEXA-4\nexa4d'
-$M = "$Root\third_party\ai_agent_debugging\scratch\five-views\materials"
-$log = "$M\fetch.log"
+$M = "$Root\resources\pictures\materials"
+$logDir = "$Root\third_party\ai_agent_debugging\scratch\five-views\materials"
+$log = "$logDir\fetch.log"
 New-Item -ItemType Directory -Force -Path $M | Out-Null
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 function Log([string]$m) { $line = "[$(Get-Date -Format 'HH:mm:ss')] $m"; Write-Host $line; Add-Content -LiteralPath $log -Value $line -Encoding utf8 }
 $total = 0
 $records = @()
 foreach ($line in (Get-Content -LiteralPath $List | Where-Object { $_.Trim() -ne '' -and -not $_.Trim().StartsWith('#') })) {
   $parts = $line.Trim() -split '\s+'
   $name = $parts[0]; $id = $parts[1]
-  $dir = "$M\$id"
+  $place = if ($parts.Count -ge 3) { $parts[2] } else { '' }
+  if ($place -notmatch '^[a-z0-9-]+/[a-z0-9-]+$') { Log "NOT fetched: $id has no <family>/<kind> folder on its line (lowercase words joined by '-'): nothing is stored blindly"; continue }
+  $dir = Join-Path $M ($place -replace '/', '\')
+  $otherSet = @(Get-ChildItem -LiteralPath $dir -Filter *.zip -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "$id`_2K-JPG.zip" })
+  if ($otherSet.Count -gt 0) { Log "NOT fetched: $place already holds another set ($($otherSet[0].Name)); one set to a kind folder"; continue }
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
   $zip = "$dir\$id`_2K-JPG.zip"
   $url = "https://ambientcg.com/get?file=$id`_2K-JPG.zip"

@@ -1,0 +1,6 @@
+﻿PASS | request | version 0 | version 0
+PASS | request | proposal whole | proposal whole
+PASS | request | draft_pieces >0 | draft_pieces 490
+PASS | request | something is drawn in the 3D view | spread 51.4
+PASS | step 1 "@realview" | state shows "inside=off" | clicked at (1517, 924): eye=1326 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="863 bags of cement 
+PASSED: look-ref3-owner-brief, 5 checks, 0 failed

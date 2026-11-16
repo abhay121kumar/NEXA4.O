@@ -63,6 +63,9 @@ private:
 		FLinearColor FillSky = FLinearColor::White, FillGround = FLinearColor::Gray; float LuxPerStrength = 26.f, FillTopScale = 1.f, FillSideScale = 1.f, FillSideGroundShare = 0.5f, ExposureBias = -4.5f, ShadowDistanceFactor = 4.f, ShadowMinM = 100.f;
 		float HazeStartM = 55.f, HazeFullM = 260.f, HazeDensity = 0.02f, HazeBrightness = 25.f;
 		FLinearColor Ground = FLinearColor::Green; float GroundBelowM = 0.2f, GroundReachM = 600.f;
+		// what the ground, the plot's lawn and the road are covered with (2026-11-15, the look file's "covered_with"): the
+		// word whose surface picture each shows, by the same texture list as a wall or a floor; empty: its flat colour
+		FString GroundOf, PlotOf, RoadOf;
 		FLinearColor Plot = FLinearColor::Green; float PlotBelowM = 0.02f, PlotThicknessM = 0.04f, NoPlotMarginM = 3.f;
 		FLinearColor Road = FLinearColor::Gray, Curb = FLinearColor::Gray; float RoadWidthM = 4.8f, RoadGapM = 0.45f, RoadTopBelowM = 0.06f, RoadThicknessM = 0.06f, CurbGapM = 0.3f, CurbWidthM = 0.22f, CurbTopM = 0.04f, CurbBottomBelowM = 0.06f, RoadReachM = 260.f;
 		FLinearColor Trunk = FLinearColor::Gray; TArray<FLinearColor> Greens; float TrunkHeightM = 2.7f, TrunkRadiusM = 0.14f, SpreadM = 2.4f, DepthM = 2.f, BaseM = 2.6f, RiseM = 1.8f, RadiusM = 0.55f, RadiusExtraM = 0.65f;
@@ -78,6 +81,7 @@ private:
 	void ApplyLight(const FLightState& S, class UNexaProjectionSubsystem* P);
 	FLightState LightOf(const FString& TimeId) const;
 	class AStaticMeshActor* OutdoorPiece(class UStaticMesh* Mesh, const FLinearColor& Colour, bool bCastShadow);
+	void ShowOutdoorSurface(class AStaticMeshActor* Piece, const TCHAR* KindWord, const FString& CoveredWith, const FLinearColor& Colour);
 	void SetExposureBias(float Bias);
 	bool bOutdoors = false, bLookDecided = false;
 	float NotABuildingFor = 0.f;   // how long what is drawn has not been a building (seconds)

@@ -1,0 +1,89 @@
+{
+ "what_this_is": "Data for extract_tables.py (correction stage 4, 2026-11-16): how a table is found, checked against its page, normalized and joined across pages. Nothing here names a document or a building part. Thresholds are the agent's choices of 2026-11-16, from the pages read for the ground truth (Delhi bye-laws pages 54, 55, 67; Odisha rules page 40; the national space standard page 5; BMTPC digest 1 page 7; Pahal page 23); each can be changed here without touching code.",
+ "rules": [
+  "The raw table keeps every cell as printed: its words from the page, its box, its row and column, its span, blank or not; nothing is corrected or filled.",
+  "The normalized table is separate; every header, label, value, unit, condition, footnote and join points back to raw cells.",
+  "A table found by the PDF library is a candidate: its cells are checked against the page's own words before they are used.",
+  "A suspected printing or recognition error is kept as printed; a proposed correction is recorded beside it, never applied.",
+  "Doubt is given to the cell or the relation it touches, not to the whole table."
+ ],
+ "finding": {
+  "least_rows": 2,
+  "least_columns": 2,
+  "caption": "^\\W*(?:Table|TABLE)\\s*(?:No\\.?\\s*)?([0-9]+[0-9A-Za-z.\\-]*)\\s*(?:\\((?:contd|cont|continued)\\.?\\)\\s*)?[:.\\-–—]?",
+  "continued_caption": "\\((?:contd|cont'?d|continued)\\.?\\)|\\bcontinued\\b|\\bcontd\\b",
+  "caption_above_within_points": 70,
+  "title_above_within_points": 24,
+  "ruled_mode": "lines_strict",
+  "ruled_region_margin_points": 12,
+  "why": "the PDF library's ruled-line finder is tried on every page, counting only drawn lines and thin boxes as rules (\"lines_strict\"): counting the sides of shaded boxes too made ten columns of the six of the national space standard's Table 1 and a table of the shaded margin of a Pahal page; where a stage-1 table-like run has no ruled table, the finder is tried again there with shaded boxes counted, then its text-alignment finder; a box of one row or one column is no table (England's law boxes, frames round text); the page's drawings are given to the finder turned into the page as shown, each upright four-sided shape as a box, so a hairline is one rule"
+ },
+ "checks": {
+  "word_inside_share": 0.7,
+  "overprint_share": 0.5,
+  "overprint_same_line_share": 0.25,
+  "edge_letters": 3,
+  "unreadable_share": 0.4,
+  "texts_why": "the library's own text of a cell (letters by their middles) is held against the page's words in it (words by their middles) after ligatures are spelt out and control characters dropped; up to edge_letters letters lost or gained at one edge are a word running over the cell's line, no doubt (the run over the collection at 20:08 on 2026-11-16 gave 1,202 such doubts on Pahal alone, nearly all ligatures, control characters and edge letters); a cell whose letters are mostly of the Latin Extended and Greek blocks is drawn in a font with no character map and cannot be read (Pahal pages 164, 184)",
+  "drawn_twice_within_points": 1.0,
+  "text_grid_least_run_share": 0.5,
+  "text_grid_most_cut_share": 0.10,
+  "text_grid_why": "set from pages looked at on 2026-11-16 after the first run over the collection: real tables found by text alignment had 95% and 59% of their words inside the stage-1 run and 3% and 8% of them cut by the found columns (Approved Document B Table B2, Pahal page 49); false ones had 3% to 20% inside the run (NCERT prose and figure captions, Approved Document M's diagram page, Approved Document B's index) or 13% to 63% cut (NCERT numbered list, Pahal floor plans pages 175 and 208); a ruled table is never refused this way",
+  "why": "a word belongs to the cell its centre stands in; a word with less than this share of its box inside that cell crosses a ruled line: the cells it touches are doubtful; two different words of one cell on one line (their middles within a quarter of a word's height) with more than the overprint share of the smaller one's box under the other are drawn over each other, and the page shows only one: a doubt; the same word drawn twice in one place (each side within a point) shows once: it is read once and the second drawing is recorded in the cell"
+ },
+ "header": {
+  "serial": "^\\(?(?:\\d{1,3}|[ivxlc]{1,6}|[a-z])[.)]?\\)?$",
+  "letter_row": "^\\(?[a-z0-9]{1,3}\\)$",
+  "label_words": ["S.No", "S.No.", "Sl. no", "Sl.No", "Sl. No.", "No.", "Item", "Items"],
+  "why": "the header rows are the top rows before the first row that holds a value in a column after the label columns; a row of (a), (b), (c) under the header is a header row too; a first row that is one cell across the whole table and opens with \"Table\" is the caption inside the table"
+ },
+ "values": {
+  "number": "(?<![\\w.])(\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",
+  "units": ["sq\\.\\s?mt", "sq\\.\\s?m", "sq\\s?m", "sqm", "Sq\\.\\s?m", "sq\\.\\s?ft", "sq\\s?ft", "cu\\.?\\s?m", "cum", "m2", "m²", "m3", "m³", "mtrs", "mtr", "mt", "mm", "cm", "km", "m", "sft", "cft", "R\\.ft", "Rft", "rft", "ft", "kg", "Kg", "%", "inch", "inches", "\"", "tonnes", "litres", "ltr", "persons", "ECS"],
+  "amount_mark": "\\s*/-",
+  "amount_mark_why": "\"137,472/-\" marks a whole amount of money; it is kept as printed and is no unit, so the column's \"Cost (INR)\" gives the unit",
+  "unit_words_in_headers": "\\(?\\s*(?:in\\s+)?(?<![A-Za-z])(meters|metres|metre|meter|m|mm|cm|sq\\.?\\s?m|sq\\.?\\s?mt|m2|m²|%age of [^)]*|%|INR|Rs\\.?|kg|persons|ECS)\\s*\\)?\\s*$",
+  "unit_in_caption": "\\((m2|m²|sq\\.?\\s?m|m|mm|INR|Rs\\.?|%)\\)\\s*$",
+  "bounds": {"at least": ["min\\.", "minimum", "not less than", "at least", "no less than"], "at most": ["max\\.", "maximum", "not more than", "not exceeding", "up to", "upto", "no more than"],
+             "below": ["less than", "below"], "above": ["more than", "above", "exceeding"]},
+  "bounds_why": "a bound belongs to the number its words stand just before (within a few words: \"minimum height of 2.2 m\"), or to the number it follows in brackets (\"2.4m depth (max.)\"); the longer phrase is read first (\"not less than\" before \"less than\")",
+  "words_in_a_text_cell": 12,
+  "dash": "^[\\s\\-—–_.]+$",
+  "label_before_a_number": "^([A-Za-z][A-Za-z ./()'-]{0,30}?)\\s+(?=\\d)",
+  "alternative_in_brackets": "^(\\d+(?:\\.\\d+)?)\\s*\\((\\d+(?:\\.\\d+)?)\\)",
+  "marks": "(\\*{1,3}|†|‡)"
+ },
+ "ranges": [
+  {"words": "(?:up\\s*to|upto|not\\s+more\\s+than|not\\s+exceeding|maximum)\\s*(N)", "upper": true, "inclusive": true},
+  {"words": "(?:above|more\\s+than|exceeding|over|beyond)\\s*(N)", "lower": true, "inclusive": false},
+  {"words": "(?:below|less\\s+than|under)\\s*(N)", "upper": true, "inclusive": false},
+  {"words": "(N)\\s*(?:and|&)\\s*(?:above|more)", "lower": true, "inclusive": true},
+  {"words": "(?<![\\w.])(N)\\s*(?:and|&|to|-|–)\\s*(?=(?:up\\s*to|upto)\\s*\\d)", "lower": true, "inclusive": null}
+ ],
+ "ranges_why": "a range is read only from the words that bound it: \"up to\" includes its number, \"above\", \"more than\", \"below\" and \"less than\" do not; a bare first number (\"15 and upto 18\") is a lower end whose inclusion the words do not state",
+ "corrections": [
+  {"printed": "\\bUpton\\b", "proposed": "Up to", "kind": "printed error", "why": "\"Upton\" is no word of a range; \"Up to\" is (Delhi page 67, Table 7.4)"},
+  {"printed": "\\bdeduciton\\b", "proposed": "deduction", "kind": "printed error", "why": "a transposed spelling"},
+  {"printed": "(?<![\\w.])[Il|](\\d+(?:\\.\\d+)?%?)(?!\\w)", "proposed": "1\\1", "kind": "recognition", "why": "a letter I or l read where a digit 1 stands in a number"},
+  {"printed": "(?<=\\d)\\s?rn\\b", "proposed": " m", "kind": "recognition", "why": "\"rn\" read for the unit m"},
+  {"printed": "(?<=cm)’", "proposed": "²", "kind": "recognition", "why": "an apostrophe read for a superscript 2 after cm"},
+  {"printed": "Ɵ(?: (?=[a-z]))?", "proposed": "ti", "kind": "font ligature", "why": "the PDF's font gives the ligature ti as the letter Ɵ and a space (\"Cost EsƟ mate\" for \"Cost Estimate\", Pahal; 1,494 times in that document)"},
+  {"printed": "ƞ(?: (?=[a-z]))?", "proposed": "tf", "kind": "font ligature", "why": "the ligature tf given as ƞ and a space (\"Open plaƞ orm\" for \"Open platform\", Pahal page 23)"},
+  {"printed": "Ō(?: (?=[a-z]))?", "proposed": "ft", "kind": "font ligature", "why": "the ligature ft given as Ō and a space (\"raŌ ers\" for \"rafters\", \"409 sŌ\" for \"409 sft\", Pahal)"},
+  {"printed": "Ʃ(?: (?=[a-z]))?", "proposed": "tt", "kind": "font ligature", "why": "the ligature tt given as Ʃ and a space (\"shuƩ er\" for \"shutter\", Pahal)"},
+  {"printed": "ﬁ(?: (?=[a-z]))?", "proposed": "fi", "kind": "font ligature", "why": "the ligature fi as one character, at times with a space after it (\"speciﬁ caƟ ons\", Pahal)"},
+  {"printed": "ﬂ(?: (?=[a-z]))?", "proposed": "fl", "kind": "font ligature", "why": "the ligature fl as one character, at times with a space after it (\"ﬂ ood\", \"ﬂ oor\", Pahal)"}
+ ],
+ "continuation": {
+  "foot_share": 0.18,
+  "head_share": 0.22,
+  "column_tolerance_points": 6,
+  "least_content_signals": 2,
+  "why": "a table runs on to the next page only when it reaches the foot of its page, the next page opens with a table, and at least two signals of content agree: the same columns at the same places, the serial numbers go on, the first row is no header or repeats the header, a caption \"(contd.)\"; a new caption without \"contd\" stops it; anything less leaves the join uncertain"
+ },
+ "recognition": {
+  "least_confidence": 80,
+  "least_gap_share": 0.04,
+  "why": "on a scanned page a word read with less confidence leaves its cell uncertain; a gap between words wider than this share of the page width separates two cells of a row"
+ }
+}

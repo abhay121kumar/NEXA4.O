@@ -13,9 +13,9 @@ Every step is generic. No part is named in the code; the parts come from the und
 
 | step | tool | what it writes |
 |---|---|---|
-| 1. fetch | `tools/fetch_sources.py` | the documents in `sources-manifest.json` under `builds/knowledge-sources/`, with their hashes (`fetched.json`) |
-| 2. extract | `tools/extract_text.py` | each document's text by page |
-| 3. passages | `tools/build_passages.py` | passages of about 900 characters and a TF-IDF index |
+| 1. fetch | `tools/fetch_sources.py` | the documents in `sources-manifest.json`, each into its own folder under `resources/documents/` (`building-rules/england/`, `building-rules/india/`, `books/`), each recorded with its hash by the resources tool in `resources/sources.json` (`devops/tools/resources-tool.ps1`) |
+| 2. extract | `tools/extract_text.py` | each document's text by page (`builds/knowledge/document-text/`) |
+| 3. passages | `tools/build_passages.py` | passages of about 900 characters and a TF-IDF index (the same folder) |
 | 4. read | `tools/read_requirements.py --understanding <file>` | for every part, what the passages say, from NEXA's local model in closed JSON forms: what it is, what it is for, what it needs, its relations, its sizes, its placement (`builds/knowledge/requirements/<part>.json`) |
 | 5. review | `tools/review_page.py write` / `read` | `review/requirements-review-v1.md`: every statement with NEXA's own verdict, for the owner to mark right or wrong (optional) |
 | 6. pack | `tools/build_pack.py` | `builds/knowledge/packs/requirements-from-documents-v1.json`: a `nexa.knowledge-pack.v1` pack, loaded by NEXA's own claim store |

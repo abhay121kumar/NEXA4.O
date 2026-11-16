@@ -2,8 +2,8 @@
 # it is (source:page:n), and a word index to find the passages about a part.
 #
 # A passage is a paragraph or a numbered clause of a page, joined up to ~900 characters. The index is TF-IDF over words
-# and word pairs (scikit-learn, already installed with C:\Python313). Writes builds/knowledge-sources/passages.jsonl and
-# passages.index.pkl. Usage: python build_passages.py
+# and word pairs (scikit-learn, already installed with C:\Python313). Reads the pages from, and writes passages.jsonl and
+# passages.index.pkl into, builds/knowledge/document-text/. Usage: python build_passages.py
 import json
 import pickle
 import re
@@ -12,7 +12,7 @@ from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "builds" / "knowledge-sources"
+SRC = ROOT / "builds" / "knowledge" / "document-text"
 
 
 def split_page(text):

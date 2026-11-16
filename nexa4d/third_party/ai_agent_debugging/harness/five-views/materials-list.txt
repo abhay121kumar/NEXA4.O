@@ -1,14 +1,17 @@
 # The material catalogue's downloads (E3), chosen on 2026-11-05 from ambientCG's API answers and preview sheets
 # (scratch/five-views/materials/candidates-sheet.png, candidates-sheet-2.png). One 2K JPG set each, CC0.
 # glass is a property entry (roughness, opacity, tint), not a texture: nothing to download for it.
-brick            Bricks104
-concrete         Concrete034
-cement-plaster   Plaster001
-interior-paint   PaintedPlaster017
-floor-tile       Tiles143
-wood             WoodFloor051
-metal            Metal049A
-roof-tile        RoofingTiles012A
-soil             Ground109
-grass            Grass005
-stone            PavingStones128
+# One "<name> <assetId> <family>/<kind>" per line. The third word (added 2026-11-13) is the set's own folder under
+# resources/pictures/materials/ (docs/architecture/RESOURCES-FOLDER-RULES.md): the family and kind are taken from
+# ambientCG's own category and tags for the set.
+brick            Bricks104           brick/red-brick
+concrete         Concrete034         concrete/smooth
+cement-plaster   Plaster001          plaster/cement-plaster
+interior-paint   PaintedPlaster017   paint/painted-plaster
+floor-tile       Tiles143            tiles/floor
+wood             WoodFloor051        wood/floor
+metal            Metal049A           metal/smooth-silver
+roof-tile        RoofingTiles012A    roofing/clay-tiles
+soil             Ground109           ground/dirt
+grass            Grass005            grass/lawn
+stone            PavingStones128     stone/paving

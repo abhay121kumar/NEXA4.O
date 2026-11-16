@@ -1,11 +1,11 @@
 {
   "_what": "Pictures of the owner's own brief in the app, to hold beside reference 3 part by part (the owner, 2026-11-08: \"the whole house not only part ... each and every part same and exact matching\"). Run by qa/tools/acceptance-journeys.ps1 -Spec; judged only for being drawn and changing as pressed.",
-  "_how": "The understanding is the live model's answer to the owner's brief of 2026-11-08 16:20, kept as the run saved it.",
+  "_how": "The understanding is the live model's answer to the owner's brief of 2026-11-08 16:20 (\"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\"). The file the run saved was deleted with the live-verify folder on 2026-11-13; on 2026-11-15 the same answer was read again from the run's own kept exchanges (logs/runs/20261108-162028/transcripts, by nexa cache-from-transcripts and nexa understand: 6 answers from the cache, 0 from the model) and kept as a fixture.",
   "journeys": [
     {
       "id": "look-ref3-owner-brief",
       "what": "The owner's 3 BHK brief in the reference look: the whole house at evening, closer, at night, and from the other front corner.",
-      "understanding": "third_party/ai_agent_debugging/pictures/live-verify/accept-owner-brief-live-1200x572-20261108-162007/understanding-0.json",
+      "understanding": "qa/tests/fixtures/owner-briefs-20261108/owner-brief-46-lakh-live-answer-20261108-1620.json",
       "model": "kept",
       "watchdog_seconds": 900,
       "request": {"proposal": "whole", "version": 0, "draft_pieces": ">0"},

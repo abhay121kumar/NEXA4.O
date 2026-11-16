@@ -73,6 +73,11 @@ nexa4d/builds/
 nexa4d/logs/
 # the local model's runtime (llama.cpp) and weights (.gguf): machine-local, gigabytes, never committed (owner, 2026-11-11)
 nexa4d/machine-learning/toolchain/
+# NEXA's production resources (owner rules 2026-11-12 and 2026-11-13, nexa4d/docs/architecture/RESOURCES-FOLDER-RULES.md):
+# the PDFs, pictures and saved pages stay out of git; the folder's README and its one record are kept
+nexa4d/resources/*
+!nexa4d/resources/README.md
+!nexa4d/resources/sources.json
 # the AI agent's own testing output (pictures, harness logs, scratch, evidence); only its README and harness scripts are kept
 nexa4d/third_party/ai_agent_debugging/*
 !nexa4d/third_party/ai_agent_debugging/README.md

@@ -544,6 +544,7 @@ void UNexaProjectionSubsystem::Reconfigure(uint64 Entity)
 	if (!Found || !*Found) { Spawn(Entity); return; }
 	NexaRender::FRenderItem Item = NexaRender::BuildItem(Kernel->view(), Entity);
 	if (!Item.bHasGeometry) { Remove(Entity); return; }
+	if (bWorldIsPreview) Item.PictureWord.Reset();   // a sketch keeps its flat colours (see RefineSome)
 	(*Found)->Configure(Item, false);
 	(*Found)->SetHighlighted(Entity == SelectedId);
 }
@@ -635,6 +636,11 @@ int32 UNexaProjectionSubsystem::RefineSome(int32 MaxCount, double BudgetMs)
 		if (Found && *Found && Kernel && Kernel->view().hasEntity(Entity))
 		{
 			NexaRender::FRenderItem Item = NexaRender::BuildItem(Kernel->view(), Entity);
+			// a rough sketch of an answer still coming (the preview world) keeps its flat colours (2026-11-15): it is redrawn
+			// after every step of the model, and a surface picture on each of its pieces made that drawing long enough for the
+			// next step to land before it was over - the sizes milestone was then not built (the Friday chain's P10_32). The
+			// home that is built, and the draft a person is shown, have their pictures.
+			if (bWorldIsPreview) Item.PictureWord.Reset();
 			(*Found)->Configure(Item, false);
 			(*Found)->SetHighlighted(Entity == SelectedId);
 		}
@@ -2004,6 +2010,11 @@ void UNexaProjectionSubsystem::PollUnderstanding()
 			}
 			return;
 		}
+		// the sizes milestone landed and is not built for real: said once, with which of its conditions kept it a sketch
+		// (2026-11-15: a test that waits for this build failed, and the log did not say why the build was not tried)
+		if (Preview.IsValid() && bMilestone)
+			NEXA_UE_LOG(Display, TEXT("NexaMilestone: the sizes milestone is drawn as a sketch, not built (tried before %d, a creation under way %d, every proposal approved %d)"),
+				bMilestoneTried ? 1 : 0, Creation.IsValid() ? 1 : 0, bApproveEveryProposal ? 1 : 0);
 		if (Preview.IsValid())
 		{
 			// a milestone after the home was built for real would redraw it as a preview: it is not (the final refines it)

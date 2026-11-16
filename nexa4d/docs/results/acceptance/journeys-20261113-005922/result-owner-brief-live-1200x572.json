@@ -1,0 +1,556 @@
+{
+ "journey": "owner-brief-live",
+ "log": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\logs\\app\\accept-owner-brief-live-1200x572-20261113-005923.log",
+ "pictures": "D:\\personal project\\NEXA-4\\nexa4d\\third_party\\ai_agent_debugging\\pictures\\live-verify\\accept-owner-brief-live-1200x572-20261113-005923",
+ "passed": false,
+ "checks": 91,
+ "failed": 36,
+ "rows": [
+  {
+   "where": "request",
+   "what": "the whole request stands in the conversation as typed",
+   "pass": true,
+   "detail": "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh"
+  },
+  {
+   "where": "request",
+   "what": "says \"bags of cement - Rs\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "says \"steel bars - not priced (\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "says \"Labour (\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "says \"Total of what is priced - Rs\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "says \"Budget - Rs 46 lakh\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "says \"Left - not known until every line is priced\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "does not say \"under it\"",
+   "pass": true,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "does not say \"Rs 0 \"",
+   "pass": true,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "does not say \"Requested:\"",
+   "pass": false,
+   "detail": "Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site 30 by 40 feet (9.14 m by 12.19 m) / - for 5 people / - money to spend: INR 4,600,000 (currency not said, taken as INR) / - facing ea"
+  },
+  {
+   "where": "request",
+   "what": "once the sketch was a house it stays a house",
+   "pass": true,
+   "detail": "stayed a house"
+  },
+  {
+   "where": "request",
+   "what": "a question while NEXA works is answered",
+   "pass": true,
+   "detail": "Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\":"
+  },
+  {
+   "where": "request",
+   "what": "while NEXA works the timeline says ['NEXA is thinking', 'step'] and never ['0.00s', '0.0s']",
+   "pass": true,
+   "detail": "14 waiting pictures, e.g. 1:35 | NEXA is thinking - step 2 of 7: Listing the parts. The build to play comes with the design. | thinking"
+  },
+  {
+   "where": "request",
+   "what": "version 0",
+   "pass": true,
+   "detail": "version 0"
+  },
+  {
+   "where": "request",
+   "what": "proposal whole",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "request",
+   "what": "draft_pieces >0",
+   "pass": false,
+   "detail": "draft_pieces 0"
+  },
+  {
+   "where": "request",
+   "what": "something is drawn in the 3D view",
+   "pass": true,
+   "detail": "spread 42.3"
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"The whole of it\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"Requested:\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"3 bedrooms\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"a site 30 by 40 feet\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"for 5 people\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"facing east\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"2 floors\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 1 \"explain\"",
+   "what": "says \"Assumed:\"",
+   "pass": true,
+   "detail": "The whole of it, for \"I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh\": / Requested: / - 3 bhk duplex house facing east / - 2 floors (\"duplex\", as L&T Realty defines it) / - 3 bedrooms / - a site "
+  },
+  {
+   "where": "step 2 \"@inside\"",
+   "what": "state shows \"inside=on\"",
+   "pass": true,
+   "detail": "clicked at (918, 504): eye=1311 cm (a building on the ground) mode=inside inside=on time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for "
+  },
+  {
+   "where": "step 3 \"@floor:0\"",
+   "what": "state does not show \"floor=whole\"",
+   "pass": false,
+   "detail": "through its handler: eye=1311 cm (a building on the ground) mode=inside inside=on time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \"I"
+  },
+  {
+   "where": "step 3 \"@floor:0\"",
+   "what": "tags >0",
+   "pass": false,
+   "detail": "tags 0 as drawn in the picture"
+  },
+  {
+   "where": "step 4 \"@floor:whole\"",
+   "what": "state shows \"floor=whole\"",
+   "pass": true,
+   "detail": "through its handler: eye=1311 cm (a building on the ground) mode=inside inside=on time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \"I"
+  },
+  {
+   "where": "step 5 \"@realview\"",
+   "what": "state shows \"inside=off\"",
+   "pass": true,
+   "detail": "clicked at (797, 504): eye=1311 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \""
+  },
+  {
+   "where": "step 6 \"@orbit:90,0\"",
+   "what": "the view is different from step 5's",
+   "pass": true,
+   "detail": "mean difference 21.6 of 255"
+  },
+  {
+   "where": "step 9 \"@orbit:90,0\"",
+   "what": "the view is the same as step 5's",
+   "pass": true,
+   "detail": "mean difference 0.4 of 255"
+  },
+  {
+   "where": "step 10 \"@orbit:0,50\"",
+   "what": "state does not show \"kept above the ground\"",
+   "pass": true,
+   "detail": "through its handler: eye=-887 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \"I "
+  },
+  {
+   "where": "step 11 \"@orbit:0,50\"",
+   "what": "eye below 0 cm",
+   "pass": true,
+   "detail": "eye -2301 cm"
+  },
+  {
+   "where": "step 12 \"@orbit:0,-100\"",
+   "what": "eye above 0 cm",
+   "pass": true,
+   "detail": "eye 1311 cm"
+  },
+  {
+   "where": "step 13 \"@timeline\"",
+   "what": "state shows \"mode=timeline\"",
+   "pass": false,
+   "detail": "clicked at (1036, 504): eye=1311 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for "
+  },
+  {
+   "where": "step 14 \"@scrub:0\"",
+   "what": "time == 0.0",
+   "pass": true,
+   "detail": "time 0.0 of 0.0"
+  },
+  {
+   "where": "step 15 \"@scrub:0.5\"",
+   "what": "time > 0.1",
+   "pass": false,
+   "detail": "time 0.0 of 0.0"
+  },
+  {
+   "where": "step 15 \"@scrub:0.5\"",
+   "what": "the view is different from step 14's",
+   "pass": false,
+   "detail": "mean difference 0.3 of 255"
+  },
+  {
+   "where": "step 16 \"@play\"",
+   "what": "state shows \"playing=yes\"",
+   "pass": false,
+   "detail": "through its handler: eye=1311 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \"I "
+  },
+  {
+   "where": "step 17 \"@pause\"",
+   "what": "state shows \"playing=no\"",
+   "pass": true,
+   "detail": "through its handler: eye=1311 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \"I "
+  },
+  {
+   "where": "step 18 \"@scrub:1\"",
+   "what": "the clock stands at the end of the build",
+   "pass": false,
+   "detail": "time 0.0 of 0.0"
+  },
+  {
+   "where": "step 19 \"@realview\"",
+   "what": "the clock stands at the end of the build",
+   "pass": false,
+   "detail": "time 0.0 of 0.0"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "says \"Added 2 windows\"",
+   "pass": false,
+   "detail": "Requested: / - add 2 windows / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, Struc"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "says \"NEXA chose where\"",
+   "pass": false,
+   "detail": "Requested: / - add 2 windows / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, Struc"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "does not say \"Rs 0 \"",
+   "pass": true,
+   "detail": "Requested: / - add 2 windows / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, Struc"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "does not say \"under it\"",
+   "pass": true,
+   "detail": "Requested: / - add 2 windows / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, Struc"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "proposal whole",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 20 \"add 2 windows\"",
+   "what": "draft_pieces changed:19",
+   "pass": false,
+   "detail": "draft_pieces 0 (step 19: 0)"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": false,
+   "detail": "Requested: / - take back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (che"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "proposal whole",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "draft_pieces same:19",
+   "pass": true,
+   "detail": "draft_pieces 0 (step 19: 0)"
+  },
+  {
+   "where": "step 21 \"take back\"",
+   "what": "the view is the same as step 19's",
+   "pass": true,
+   "detail": "mean difference 0.3 of 255"
+  },
+  {
+   "where": "step 22 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - put back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (chec"
+  },
+  {
+   "where": "step 22 \"put back\"",
+   "what": "draft_pieces same:20",
+   "pass": true,
+   "detail": "draft_pieces 0 (step 20: 0)"
+  },
+  {
+   "where": "step 22 \"put back\"",
+   "what": "the view is the same as step 20's",
+   "pass": true,
+   "detail": "mean difference 0.3 of 255"
+  },
+  {
+   "where": "step 23 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": false,
+   "detail": "Requested: / - take back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (che"
+  },
+  {
+   "where": "step 23 \"take back\"",
+   "what": "draft_pieces same:19",
+   "pass": true,
+   "detail": "draft_pieces 0 (step 19: 0)"
+  },
+  {
+   "where": "step 23 \"take back\"",
+   "what": "the view is the same as step 19's",
+   "pass": true,
+   "detail": "mean difference 0.4 of 255"
+  },
+  {
+   "where": "step 24 \"remove 1st fllor\"",
+   "what": "says \"First Floor\"",
+   "pass": false,
+   "detail": "Requested: / - remove 1st fllor / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, St"
+  },
+  {
+   "where": "step 24 \"remove 1st fllor\"",
+   "what": "does not say \"no part called\"",
+   "pass": true,
+   "detail": "Requested: / - remove 1st fllor / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundation, St"
+  },
+  {
+   "where": "step 25 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": false,
+   "detail": "Requested: / - take back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (che"
+  },
+  {
+   "where": "step 26 \"remove the first floor\"",
+   "what": "says \"First Floor\"",
+   "pass": true,
+   "detail": "Requested: / - remove the first floor / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundati"
+  },
+  {
+   "where": "step 26 \"remove the first floor\"",
+   "what": "does not say \"Took away the Floor,\"",
+   "pass": true,
+   "detail": "Requested: / - remove the first floor / - not done: Nothing is built yet to change. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now: 3 BHK Duplex House: 2 floors, 12 rooms, 9 openings; Foundati"
+  },
+  {
+   "where": "step 27 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": false,
+   "detail": "Requested: / - take back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (che"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "refused False",
+   "pass": false,
+   "detail": "refused True"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "version 1",
+   "pass": false,
+   "detail": "version 0"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 28 \"approve\"",
+   "what": "entities >0",
+   "pass": false,
+   "detail": "entities None"
+  },
+  {
+   "where": "step 29 \"add a bedroom on the ground floor\"",
+   "what": "proposal change",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 29 \"add a bedroom on the ground floor\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 28: 8716573580807184884)"
+  },
+  {
+   "where": "step 30 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 30 \"reject\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 28: 8716573580807184884)"
+  },
+  {
+   "where": "step 31 \"add 2 windows\"",
+   "what": "proposal change",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 31 \"add 2 windows\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 28: 8716573580807184884)"
+  },
+  {
+   "where": "step 32 \"approve\"",
+   "what": "version 2",
+   "pass": false,
+   "detail": "version 0"
+  },
+  {
+   "where": "step 32 \"approve\"",
+   "what": "hash changed:28",
+   "pass": false,
+   "detail": "hash 8716573580807184884 (step 28: 8716573580807184884)"
+  },
+  {
+   "where": "step 33 \"take back\"",
+   "what": "says \"Taken back\"",
+   "pass": false,
+   "detail": "Requested: / - take back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (che"
+  },
+  {
+   "where": "step 33 \"take back\"",
+   "what": "hash same:28",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 28: 8716573580807184884)"
+  },
+  {
+   "where": "step 34 \"put back\"",
+   "what": "says \"Put back\"",
+   "pass": true,
+   "detail": "Requested: / - put back / - not done: NEXA could not read that as a change, and the home is not built yet: 4 questions are open above. Answer them first. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (chec"
+  },
+  {
+   "where": "step 34 \"put back\"",
+   "what": "hash same:32",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 32: 8716573580807184884)"
+  },
+  {
+   "where": "step 35 \"yes\"",
+   "what": "refused True",
+   "pass": true,
+   "detail": "refused True"
+  },
+  {
+   "where": "step 35 \"yes\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 34: 8716573580807184884)"
+  },
+  {
+   "where": "step 36 \"why?\"",
+   "what": "says \"Because\"",
+   "pass": true,
+   "detail": "Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: 3 BHK Duplex House: 2 floors, 12 rooms, "
+  },
+  {
+   "where": "step 37 \"explain\"",
+   "what": "says \"The whole of it\"",
+   "pass": true,
+   "detail": "The whole of it, for \"why?\": / Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified, by kind: / - nothing to check: nothing was changed / Open qu"
+  },
+  {
+   "where": "step 38 \"@inside\"",
+   "what": "state shows \"inside=on\"",
+   "pass": true,
+   "detail": "clicked at (918, 504): eye=1311 cm (a building on the ground) mode=inside inside=on time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for "
+  },
+  {
+   "where": "step 39 \"@realview\"",
+   "what": "state shows \"inside=off\"",
+   "pass": true,
+   "detail": "clicked at (797, 504): eye=1311 cm (a building on the ground) mode=real inside=off time=0.00/0.00 playing=no look=outdoors light=evening floor=whole (0 storeys) tags=0 [] reply=\"The whole of it, for \""
+  },
+  {
+   "where": "step 40 \"add one more floor\"",
+   "what": "proposal change",
+   "pass": false,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 40 \"add one more floor\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 34: 8716573580807184884)"
+  },
+  {
+   "where": "step 41 \"reject\"",
+   "what": "proposal none",
+   "pass": true,
+   "detail": "proposal none"
+  },
+  {
+   "where": "step 41 \"reject\"",
+   "what": "hash same:34",
+   "pass": true,
+   "detail": "hash 8716573580807184884 (step 34: 8716573580807184884)"
+  }
+ ]
+}

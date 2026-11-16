@@ -16,6 +16,7 @@
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformProcess.h"
+#include "ImageUtils.h"   // the surface-picture test writes its own small pictures (P10_44)
 #include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
 #include "NexaCameraPawn.h"
@@ -2146,6 +2147,78 @@ bool FNexaGroundAndTheCut::RunTest(const FString&)
 	int32 Restored = 0;
 	for (uint64 E : P->ProjectedEntities()) if (const ANexaEntityActor* A = P->ActorFor(E)) if (A->LayerName() == TEXT("structure") && !A->IsHidden() && A->GetComponentsBoundingBox(true).Max.Z > Cut + 2.0) ++Restored;
 	TestTrue(FString::Printf(TEXT("6. the whole house again: the stair stands whole (%d of its pieces above the cut)"), Restored), Restored > 0);
+	return true;
+}
+
+// The owner, 2026-11-15: "most priority is plain colour fix first ... nexa need to use for real photo frame generation and
+// used in 4d". A piece shows the surface picture made for its part when the texture list's "drawn_from" names its layer and
+// the piece's word and the set's material agree (plurals either way; the fewer words apart the better); a piece of a layer
+// drawn from no folder, or with no such set, keeps its flat colour. The list and its pictures are made here, so the check
+// does not depend on which surface pictures this machine has; the product's own list is read again however the test leaves.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNexaSurfacePictures, "NexaStudio.Experience.P10_44_APieceShowsTheSurfacePictureOfItsPartAndWord", NexaXFlags)
+bool FNexaSurfacePictures::RunTest(const FString&)
+{
+	struct FProductListAgain { ~FProductListAgain() { NexaRender::LoadTextureCatalogue(FString(TEXT(NEXA4D_ROOT)) / TEXT("backend/assets/knowledge/vocabulary/textures-v1.json")); } } ProductListAgain;
+	const FString PictureFolder = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("NexaTests/surface-pictures"));
+	IFileManager::Get().MakeDirectory(*PictureFolder, true);
+	auto WritePicture = [&PictureFolder](const TCHAR* FileName, const FColor& Colour)
+	{
+		TArray<FColor> Pixels; Pixels.Init(Colour, 16);
+		TArray64<uint8> Png;
+		FImageUtils::PNGCompressImageArray(4, 4, TArrayView64<const FColor>(Pixels.GetData(), Pixels.Num()), Png);
+		return FFileHelper::SaveArrayToFile(Png, *(PictureFolder / FileName));
+	};
+	if (!TestTrue(TEXT("the test's five pictures are written"), WritePicture(TEXT("plaster.png"), FColor(200, 200, 200)) && WritePicture(TEXT("brick.png"), FColor(160, 90, 70)) && WritePicture(TEXT("boards.png"), FColor(150, 110, 70))
+		&& WritePicture(TEXT("roof.png"), FColor(140, 140, 140)) && WritePicture(TEXT("grass.png"), FColor(90, 140, 60)))) return false;
+	const FString ListPath = PictureFolder / TEXT("textures-for-the-test.json");
+	const FString ListText = FString(TEXT("{ \"schema\": \"nexa.textures.v1\", \"folder\": \".\", \"drawn_from\": { \"wall\": \"parts/walls\", \"room\": \"parts/floors\", \"roof\": \"parts/roofs\", \"ground\": \"outside/lawn\", \"road\": \"outside/roads\" }, \"sets\": [ "))
+		+ TEXT("{ \"material\": \"painted plaster\", \"part\": \"parts/walls\", \"set\": \"test-plaster\", \"folder\": \"\", \"color\": \"plaster.png\", \"size_cm\": 200, \"mean_grey\": 0.58 }, ")
+		+ TEXT("{ \"material\": \"red brick\", \"part\": \"parts/walls\", \"set\": \"test-brick\", \"folder\": \"\", \"color\": \"brick.png\", \"size_cm\": 150, \"mean_grey\": 0.15 }, ")
+		+ TEXT("{ \"material\": \"wood boards\", \"part\": \"parts/floors\", \"set\": \"test-boards\", \"folder\": \"\", \"color\": \"boards.png\", \"size_cm\": 300, \"mean_grey\": 0.2 }, ")
+		+ TEXT("{ \"material\": \"flat\", \"named\": \"flat concrete roof terrace\", \"part\": \"parts/roofs\", \"set\": \"test-roof\", \"folder\": \"\", \"color\": \"roof.png\", \"size_cm\": 600, \"mean_grey\": 0.26 }, ")
+		+ TEXT("{ \"material\": \"grass\", \"named\": \"grass lawn\", \"part\": \"outside/lawn\", \"set\": \"test-grass\", \"folder\": \"\", \"color\": \"grass.png\", \"size_cm\": 400, \"mean_grey\": 0.22 } ] }");
+	if (!TestTrue(TEXT("the test's list is written"), FFileHelper::SaveStringToFile(ListText, *ListPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))) return false;
+	const FString Why = NexaRender::LoadTextureCatalogue(ListPath);
+	TestTrue(FString::Printf(TEXT("1. the list is read: %d sets (%s)"), NexaRender::TextureSetCount(), *Why), Why.IsEmpty() && NexaRender::TextureSetCount() == 5);
+	auto SetOf = [](const TCHAR* LayerWord, const TCHAR* MadeOfWord) { const NexaRender::FTextureSet* Found = NexaRender::TextureSetFor(LayerWord, MadeOfWord); return Found ? Found->SetId : FString(TEXT("none")); };
+	TestTrue(TEXT("2. a wall of painted plaster shows the plaster picture"), SetOf(TEXT("wall"), TEXT("painted plaster")) == TEXT("test-plaster"));
+	TestTrue(TEXT("   a wall of brick shows the red brick picture: the set's material holds the word"), SetOf(TEXT("wall"), TEXT("brick")) == TEXT("test-brick"));
+	TestTrue(TEXT("   and of bricks, said in the plural"), SetOf(TEXT("wall"), TEXT("bricks")) == TEXT("test-brick"));
+	TestTrue(TEXT("   a room's floor of wood shows the wood boards picture"), SetOf(TEXT("room"), TEXT("wood")) == TEXT("test-boards"));
+	TestTrue(TEXT("   a wall of wood has no picture here: the boards are a floor's"), SetOf(TEXT("wall"), TEXT("wood")) == TEXT("none"));
+	TestTrue(TEXT("   a fitting of wood has none: its layer is drawn from no folder"), SetOf(TEXT("fitting"), TEXT("wood")) == TEXT("none"));
+	TestTrue(TEXT("   glass in a wall has none"), SetOf(TEXT("wall"), TEXT("glass")) == TEXT("none"));
+	TestTrue(TEXT("   a roof of concrete shows the photo named a flat concrete roof terrace: its folder says the roof's kind, its name the material"), SetOf(TEXT("roof"), TEXT("concrete")) == TEXT("test-roof"));
+	TestTrue(TEXT("   a roof of steel has none"), SetOf(TEXT("roof"), TEXT("steel")) == TEXT("none"));
+	TestTrue(TEXT("   a wall of concrete has none: the roof's photo is not a wall's"), SetOf(TEXT("wall"), TEXT("concrete")) == TEXT("none"));
+	TestTrue(TEXT("   outdoors, the ground covered with grass shows the lawn's picture"), SetOf(TEXT("ground"), TEXT("grass")) == TEXT("test-grass"));
+	TestTrue(TEXT("   and a road of asphalt has none while no road photo gave a surface"), SetOf(TEXT("road"), TEXT("asphalt")) == TEXT("none"));
+	// the owner's brief, built: its plastered walls and its wooden floors show their pictures; glass, frames and furniture do not
+	FXWorld TW; UNexaProjectionSubsystem* P = TW.Projection();
+	if (!TestNotNull(TEXT("projection"), P)) return false;
+	NexaRender::LoadTextureCatalogue(ListPath);   // the world's own start read the product's list
+	P->SetApproveEveryProposal(false);
+	FString Reply;
+	auto Settle = [P]() { P->Tick(0.016f); SettleProjection(P); P->Tick(0.016f); };
+	P->LoadUnderstanding(FString(TEXT(NEXA4D_ROOT)) / TEXT("qa/tests/fixtures/owner-briefs-20261030/owner-brief-25-lakh-live-answer-20261104-0214.json"), Reply);
+	Settle();
+	P->Say(TEXT("approve"), Reply);
+	if (P->DesignVersion() == 0) P->Say(TEXT("approve over budget"), Reply);
+	Settle();
+	TestTrue(TEXT("3. the owner's brief is built"), P->DesignVersion() > 0);
+	int32 PlasterWalls = 0, PlasterShown = 0, WoodFloors = 0, WoodFloorsShown = 0, PlainPieces = 0, PlainShown = 0;
+	for (uint64 E : P->ProjectedEntities())
+		if (const ANexaEntityActor* A = P->ActorFor(E))
+		{
+			if (A->bCoarse) continue;
+			const FString Kind = A->LayerName();
+			if (Kind == TEXT("wall") && A->MadeOf() == TEXT("painted plaster")) { ++PlasterWalls; if (A->UsingTexture()) ++PlasterShown; }
+			else if (Kind == TEXT("room") && A->MadeOf() == TEXT("wood")) { ++WoodFloors; if (A->UsingTexture()) ++WoodFloorsShown; }
+			else if (Kind == TEXT("fitting") || Kind == TEXT("service") || (Kind == TEXT("wall") && (A->MadeOf() == TEXT("glass") || A->MadeOf() == TEXT("white")))) { ++PlainPieces; if (A->UsingTexture()) ++PlainShown; }
+		}
+	TestTrue(FString::Printf(TEXT("4. every plastered wall piece shows the plaster picture (%d of %d)"), PlasterShown, PlasterWalls), PlasterWalls > 0 && PlasterShown == PlasterWalls);
+	TestTrue(FString::Printf(TEXT("   every wooden floor shows the boards picture (%d of %d)"), WoodFloorsShown, WoodFloors), WoodFloors > 0 && WoodFloorsShown == WoodFloors);
+	TestTrue(FString::Printf(TEXT("   glass, frames, furniture and pipes keep their flat colour (%d of %d show a picture)"), PlainShown, PlainPieces), PlainPieces > 0 && PlainShown == 0);
 	return true;
 }
 

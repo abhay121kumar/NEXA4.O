@@ -1,0 +1,92 @@
+﻿PASS | request | the whole request stands in the conversation as typed | I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh
+PASS | request | says "bags of cement - Rs" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | says "steel bars - not priced (" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | says "Labour (" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | says "Total of what is priced - Rs" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | says "Budget - Rs 46 lakh" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | says "Left - not known until every line is priced" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | does not say "under it" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | does not say "Rs 0 " | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | does not say "Requested:" | 863 bags of cement - Rs 2.46 lakh (IndiaMART) / 106.33 tonnes of sand - Rs 1.75 lakh (IndiaMART) / 113.56 tonnes of stone aggregate - Rs 40,088 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | once the sketch was a house it stays a house | stayed a house
+PASS | request | a question while NEXA works is answered | Requested: / - why is it taking long? (a question) / Assumed: nothing. / Verified: / - Still working on "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh":
+PASS | request | while NEXA works the timeline says ['NEXA is thinking', 'step'] and never ['0.00s', '0.0s'] | 9 waiting pictures, e.g. 4:13 | NEXA is thinking - step 2 of 7: Listing the parts. The build to play comes with the design. | thinking
+PASS | request | version 0 | version 0
+PASS | request | proposal whole | proposal whole
+PASS | request | draft_pieces >0 | draft_pieces 490
+PASS | request | something is drawn in the 3D view | spread 49.8
+PASS | step 1 "explain" | says "The whole of it" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "Requested:" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "3 bedrooms" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "a site 30 by 40 feet" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "for 5 people" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "facing east" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "2 floors" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 1 "explain" | says "Assumed:" | The whole of it, for "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh": / Requested: / - 3 bhk duplex house facing east / - 2 floors ("duplex", as L&T Realty defines it) / - 3 bedrooms / - a site 
+PASS | step 2 "@inside" | state shows "inside=on" | clicked at (918, 504): eye=1328 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it, fo
+PASS | step 3 "@floor:0" | state does not show "floor=whole" | through its handler: eye=1328 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=Ground Floor (2 storeys) tags=4 [Living Room 11'×21', Ki
+PASS | step 3 "@floor:0" | tags >0 | tags 2 as drawn in the picture
+PASS | step 4 "@floor:whole" | state shows "floor=whole" | through its handler: eye=1328 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=2 [Living Room 11'×21', Kitchen 1
+PASS | step 5 "@realview" | state shows "inside=off" | clicked at (797, 504): eye=1328 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=4 [Living Room 11'×21', Kitchen 
+PASS | step 6 "@orbit:90,0" | the view is different from step 5's | mean difference 30.5 of 255
+PASS | step 9 "@orbit:90,0" | the view is the same as step 5's | mean difference 1.2 of 255
+PASS | step 10 "@orbit:0,50" | state does not show "kept above the ground" | through its handler: eye=-848 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it, for "
+PASS | step 11 "@orbit:0,50" | eye below 0 cm | eye -2248 cm
+PASS | step 12 "@orbit:0,-100" | eye above 0 cm | eye 1328 cm
+PASS | step 13 "@timeline" | state shows "mode=timeline" | clicked at (1036, 504): eye=1328 cm (a building on the ground) mode=timeline inside=off time=0.00/12.50 playing=yes look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it
+PASS | step 14 "@scrub:0" | time == 0.0 | time 0.0 of 12.5
+PASS | step 15 "@scrub:0.5" | time > 0.1 | time 6.25 of 12.5
+PASS | step 15 "@scrub:0.5" | the view is different from step 14's | mean difference 12.2 of 255
+PASS | step 16 "@play" | state shows "playing=yes" | through its handler: eye=1328 cm (a building on the ground) mode=timeline inside=off time=10.68/12.50 playing=yes look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it, 
+PASS | step 17 "@pause" | state shows "playing=no" | through its handler: eye=1328 cm (a building on the ground) mode=timeline inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it, f
+PASS | step 18 "@scrub:1" | the clock stands at the end of the build | time 12.5 of 12.5
+PASS | step 19 "@realview" | the clock stands at the end of the build | time 12.5 of 12.5
+PASS | step 20 "add 2 windows" | says "Added 2 windows" | Requested: / - add 2 windows / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Added 2 windows in the Exterior Wall. There are now 10 windows. / - They go on th
+PASS | step 20 "add 2 windows" | says "NEXA chose where" | Requested: / - add 2 windows / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Added 2 windows in the Exterior Wall. There are now 10 windows. / - They go on th
+PASS | step 20 "add 2 windows" | does not say "Rs 0 " | Requested: / - add 2 windows / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Added 2 windows in the Exterior Wall. There are now 10 windows. / - They go on th
+PASS | step 20 "add 2 windows" | does not say "under it" | Requested: / - add 2 windows / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Added 2 windows in the Exterior Wall. There are now 10 windows. / - They go on th
+PASS | step 20 "add 2 windows" | proposal whole | proposal whole
+PASS | step 20 "add 2 windows" | draft_pieces changed:19 | draft_pieces 508 (step 19: 490)
+PASS | step 21 "take back" | says "Taken back" | Requested: / - Taken back: "add 2 windows". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: total of what is priced Rs 19.78 lakh. Nothing is built. / Assu
+PASS | step 21 "take back" | proposal whole | proposal whole
+PASS | step 21 "take back" | draft_pieces same:19 | draft_pieces 490 (step 19: 490)
+PASS | step 21 "take back" | the view is the same as step 19's | mean difference 0.9 of 255
+PASS | step 22 "put back" | says "Put back" | Requested: / - Put back: "add 2 windows". The draft is as it was with it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh; add 2 windows: total of what is priced Rs 19.85 lakh. Nothing is 
+PASS | step 22 "put back" | draft_pieces same:20 | draft_pieces 508 (step 20: 508)
+PASS | step 22 "put back" | the view is the same as step 20's | mean difference 0.9 of 255
+PASS | step 23 "take back" | says "Taken back" | Requested: / - Taken back: "add 2 windows". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: total of what is priced Rs 19.78 lakh. Nothing is built. / Assu
+PASS | step 23 "take back" | draft_pieces same:19 | draft_pieces 490 (step 19: 490)
+PASS | step 23 "take back" | the view is the same as step 19's | mean difference 1.0 of 255
+PASS | step 24 "remove 1st fllor" | says "First Floor" | Requested: / - remove 1st fllor / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Took away the First Floor, and the Entryway and 4 windows that stood on it. 
+PASS | step 24 "remove 1st fllor" | does not say "no part called" | Requested: / - remove 1st fllor / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Took away the First Floor, and the Entryway and 4 windows that stood on it. 
+PASS | step 25 "take back" | says "Taken back" | Requested: / - Taken back: "remove 1st fllor". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: total of what is priced Rs 19.78 lakh. Nothing is built. / A
+PASS | step 26 "remove the first floor" | says "First Floor" | Requested: / - remove the first floor / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Took away the First Floor, and the Entryway and 4 windows that stood o
+PASS | step 26 "remove the first floor" | does not say "Took away the Floor," | Requested: / - remove the first floor / - changes the open proposal "I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh" / - Took away the First Floor, and the Entryway and 4 windows that stood o
+PASS | step 27 "take back" | says "Taken back" | Requested: / - Taken back: "remove the first floor". The draft is as it was before it: I want a 3 BHK duplex house facing east on a roadside 30 by 40 feet plot for 5 people, budget 46 lakh: total of what is priced Rs 19.78 lakh. Nothing is bu
+PASS | step 28 "approve" | refused False | refused False
+PASS | step 28 "approve" | version 1 | version 1
+PASS | step 28 "approve" | proposal none | proposal none
+PASS | step 28 "approve" | entities >0 | entities 563
+PASS | step 29 "add a bedroom on the ground floor" | proposal change | proposal change
+PASS | step 29 "add a bedroom on the ground floor" | hash same:28 | hash 9133649107172699223 (step 28: 9133649107172699223)
+PASS | step 30 "reject" | proposal none | proposal none
+PASS | step 30 "reject" | hash same:28 | hash 9133649107172699223 (step 28: 9133649107172699223)
+PASS | step 31 "add 2 windows" | proposal change | proposal change
+PASS | step 31 "add 2 windows" | hash same:28 | hash 9133649107172699223 (step 28: 9133649107172699223)
+PASS | step 32 "approve" | version 2 | version 2
+PASS | step 32 "approve" | hash changed:28 | hash 661829344493663920 (step 28: 9133649107172699223)
+PASS | step 33 "take back" | says "Taken back" | Requested: / - Taken back: "add 2 windows". The home is as it was. / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: 3 BHK Duplex House: 2 floors, 9 rooms, 9 openings; Foundati
+PASS | step 33 "take back" | hash same:28 | hash 9133649107172699223 (step 28: 9133649107172699223)
+PASS | step 34 "put back" | says "Put back" | Requested: / - Put back: "add 2 windows". / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: 3 BHK Duplex House: 2 floors, 9 rooms, 11 openings; Foundation, Structural Framework
+PASS | step 34 "put back" | hash same:32 | hash 661829344493663920 (step 32: 661829344493663920)
+PASS | step 35 "yes" | refused True | refused True
+PASS | step 35 "yes" | hash same:34 | hash 661829344493663920 (step 34: 661829344493663920)
+PASS | step 36 "why?" | says "Because" | Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: 3 BHK Duplex House: 2 floors, 9 rooms, 1
+PASS | step 37 "explain" | says "The whole of it" | The whole of it, for "why?": / Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified, by kind: / - nothing to check: nothing was changed / Record:
+PASS | step 38 "@inside" | state shows "inside=on" | clicked at (918, 504): eye=1671 cm (a building on the ground) mode=inside inside=on time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="The whole of it, fo
+PASS | step 39 "@realview" | state shows "inside=off" | clicked at (797, 504): eye=1328 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=4 [Living Room 11'×21', Kitchen 
+PASS | step 40 "add one more floor" | proposal change | proposal change
+PASS | step 40 "add one more floor" | hash same:34 | hash 661829344493663920 (step 34: 661829344493663920)
+PASS | step 41 "reject" | proposal none | proposal none
+PASS | step 41 "reject" | hash same:34 | hash 661829344493663920 (step 34: 661829344493663920)
+PASSED: owner-brief-live, 91 checks, 0 failed

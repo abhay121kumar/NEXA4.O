@@ -4,7 +4,7 @@
   "what_this_is": "The finish and colour NEXA draws each material with, and where the words behind each choice come from. A colour value here is NEXA's own rendering of the words a source uses ('terracotta', 'cream', 'white'); no source gives numbers, and none of these is a rule. The owner's ruling of 2026-10-30 (answers 9 and 15): a default is labelled as NEXA's suggestion, never as a choice the person made.",
   "sources": {
     "owner-2026-11-05-references": {
-      "title": "The owner's four reference pictures of 2026-11-05 (third_party/ai_agent_debugging/scratch/five-views/references/), reference 3 the wood and stone house at sunset; the corner section the owner chose at 23:05",
+      "title": "The owner's four reference pictures of 2026-11-05 (resources/pictures/buildings/villa/modern/), reference 3 the wood and stone house at sunset; the corner section the owner chose at 23:05",
       "publisher": "the owner",
       "kind": "the person's own ruling, from pictures: the colours are read off the picture by eye",
       "by": "person"

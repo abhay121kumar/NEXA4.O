@@ -1,0 +1,174 @@
+{
+ "schema": "nexa.drafting-conventions.v1",
+ "what_this_is": "How each source document says its own words are to be read: which of its parts are law and which guidance, where its definitions are, who settles a doubt about its interpretation, and whether it states what \"shall\", \"should\" and \"may\" mean in it. Every entry quotes the document's own words with their page. Written by the agent on 2026-11-16 (correction stage 2) after searching every page of every document for statements of conventions (conventions, green background, legal requirements, obligation to adopt, mandatory, informative, normative, explanation, illustrative, indicative only, interpretation, prevail); a field that is absent was searched for and not found. Read by machine-learning/knowledge/tools/classify_units.py. The owner, Requirement 13, decision 4: use document-specific drafting conventions and keep unresolved legal interpretations explicit.",
+ "forms_stated_by_no_document": "No document of the 54 states what \"shall\", \"should\", \"may\" or \"can\" mean in it (searched: the word as a defined term, \"the word shall\", \"shall means\", \"shall indicates\"). Every reading of these words is therefore the plain English reading of classification-policy.json, and each classified unit says so.",
+ "conventions": [
+  {
+   "documents": ["uk-adb", "uk-adf1", "uk-adl1", "uk-ado"],
+   "stated": [
+    {"words": "Each approved document contains legal requirements (which you must follow) and guidance (which you may or may not choose to follow). The text in a box with a green background at the beginning of each section of an approved document is taken from the Building Regulations. This text sets out the legal requirements. The explanation which follows the legal requirements is guidance (see Diagram i below).", "pages": {"uk-adb": 7, "uk-adf1": 5, "uk-adl1": 5, "uk-ado": 5}},
+    {"words": "The terms in green lettering in an approved document are key terms, listed and explained in the appendix to that approved document.", "pages": {"uk-adb": 7, "uk-adf1": 5, "uk-adl1": 5, "uk-ado": 5}}
+   ],
+   "default_part": {"status": "statutory guidance for England: one way to show that the law is met; \"guidance (which you may or may not choose to follow)\"", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "marked_parts": [
+    {"status": "law: an extract from the Building Regulations 2010 (England)", "kind": "binding", "basis": "the document's own words, quoted above: \"The text in a box with a green background ... sets out the legal requirements\"",
+     "found_by": {"filled_box": {"colour": "green", "light_at_least": 0.75, "dark_below": 0.6, "headed_by_words": ["Requirement", "Requirements", "Regulation", "Regulations"]}}}
+   ],
+   "definitions_part": {"headings": ["Key terms", "Appendix A"], "basis": "the document's own words, quoted above"},
+   "interpretation_by": null
+  },
+  {
+   "documents": ["uk-adk"],
+   "stated": [
+    {"words": "Each document uses the following conventions. a. Text against a green background is an extract from the Building Regulations 2010 or the Building (Approved Inspectors etc.) Regulations 2010 (both as amended). These extracts set out the legal requirements of the regulations. b. Key terms, printed in green, are defined in Appendix A.", "pages": {"uk-adk": 3}},
+    {"words": "there is no obligation to adopt any particular solution contained in an approved document", "pages": {"uk-adk": 3}}
+   ],
+   "default_part": {"status": "statutory guidance for England: \"there is no obligation to adopt any particular solution contained in an approved document\"", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "marked_parts": [
+    {"status": "law: an extract from the Building Regulations 2010 (England)", "kind": "binding", "basis": "the document's own words, quoted above: \"Text against a green background is an extract from the Building Regulations 2010\"",
+     "found_by": {"filled_box": {"colour": "green", "light_at_least": 0.75, "dark_below": 0.6, "headed_by_words": ["Requirement", "Requirements", "Regulation", "Regulations"]}}}
+   ],
+   "definitions_part": {"headings": ["Appendix A", "Key terms"], "basis": "the document's own words, quoted above"},
+   "interpretation_by": null
+  },
+  {
+   "documents": ["uk-adm1"],
+   "stated": [
+    {"words": "This document uses the following conventions. a. Text against a green background is an extract from the Building Regulations 2010 or the Building (Approved Inspectors etc.) Regulations 2010 (both as amended). These extracts set out the legal requirements of the regulations. b. Key terms, printed in green, are defined in Appendix A.", "pages": {"uk-adm1": 3}},
+    {"words": "there is no obligation to adopt any particular solution contained in an approved document", "pages": {"uk-adm1": 3}}
+   ],
+   "default_part": {"status": "statutory guidance for England: \"there is no obligation to adopt any particular solution contained in an approved document\"", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "marked_parts": [
+    {"status": "law: an extract from the Building Regulations 2010 (England)", "kind": "binding", "basis": "the document's own words, quoted above: \"Text against a green background is an extract from the Building Regulations 2010\"",
+     "found_by": {"filled_box": {"colour": "green", "light_at_least": 0.75, "dark_below": 0.6, "headed_by_words": ["Requirement", "Requirements", "Regulation", "Regulations"]}}}
+   ],
+   "definitions_part": {"headings": ["Appendix A", "Key terms"], "basis": "the document's own words, quoted above"},
+   "settled_by_the_document": [
+    {"about": "M4(1)", "words": "Regulation M4(1) is mandatory for all new dwellings unless one of the optional requirements M4(2) or M4(3) applies.", "page": 2, "note": "the law extract of M4(1) says \"Reasonable provision should be made\" (page 11); this sentence of the document settles that it binds. It is recorded here and not yet linked to the units by the classifier."}
+   ],
+   "interpretation_by": null
+  },
+  {
+   "documents": ["uk-adj"],
+   "stated": [
+    {"words": "In this document the following conventions have been adopted to assist understanding and interpretation: a. Text shown against a green background are extracts from the Building Regulations or Building (Approved Inspectors etc) Regulations, and set out the legal requirements that relate to compliance with the sanitation, hot water safety and water efficiency requirements of building regulations.", "pages": {"uk-adj": 5}},
+    {"words": "There is therefore no obligation to adopt any particular solution contained in this Approved Document if you would prefer to meet the relevant requirement in some other way.", "pages": {"uk-adj": 5}}
+   ],
+   "default_part": {"status": "statutory guidance for England: \"no obligation to adopt any particular solution contained in this Approved Document\"", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "marked_parts": [
+    {"status": "law: an extract from the Building Regulations (England)", "kind": "binding", "basis": "the document's own words, quoted above: \"Text shown against a green background are extracts from the Building Regulations\" (its own words name sanitation and hot water, the subjects of another approved document; recorded as printed)",
+     "found_by": {"filled_box": {"colour": "green", "light_at_least": 0.75, "dark_below": 0.6, "headed_by_words": ["Requirement", "Requirements", "Regulation", "Regulations"]}}}
+   ],
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["uk-ada"],
+   "stated": [
+    {"words": "Thus there is no obligation to adopt any particular solution contained in an Approved Document if you prefer to meet the relevant requirement in some other way.", "pages": {"uk-ada": 5}}
+   ],
+   "default_part": {"status": "statutory guidance for England: \"no obligation to adopt any particular solution contained in an Approved Document\"", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "marked_parts": [
+    {"status": "law: an extract from the Building Regulations (England)", "kind": "binding", "basis": "this document does not say what its green boxes are; the series says it (England K page 3, England J page 5), and its box headed \"Requirement\" on page 7 holds \"A1. (1) The building shall be constructed so that ...\". The series' convention is applied to this document by the agent.",
+     "found_by": {"filled_box": {"colour": "green", "light_at_least": 0.75, "dark_below": 0.6, "headed_by_words": ["Requirement", "Requirements", "Regulation", "Regulations"]}}}
+   ],
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["uk-ndss"],
+   "stated": [
+    {"words": "It sets out requirements for the Gross Internal (floor) Area of new dwellings at a defined level of occupancy as well as floor areas and dimensions for key parts of the home, notably bedrooms, storage and floor to ceiling height.", "pages": {"uk-ndss": 3}},
+    {"words": "The requirements of this standard for bedrooms, storage and internal areas are relevant only in determining compliance with this standard in new dwellings and have no other statutory meaning or use.", "pages": {"uk-ndss": 3}}
+   ],
+   "default_part": {"status": "a government standard for England: its requirements apply where compliance with it is to be shown", "kind": "standard", "basis": "the document's own words, quoted above"},
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["in-dl-ubbl-2016"],
+   "stated": [
+    {"words": "In exercise of the powers conferred under sub-section (1)Section 57, read with Section 13 of Delhi Development Act-1957, the Delhi Development Authority, with the previous approval of the Central Government hereby make the following regulations.", "pages": {"in-dl-ubbl-2016": 6}},
+    {"words": "1.3.1 In these bye-laws, unless the context otherwise requires the definition given below, under clause 1.4 shall have the meaning indicated against each term. 1.3.2 The words and expressions not defined in these bye-laws shall have the same meaning or sense as in Delhi Development Act, 1957 and Master Plan for Delhi.", "pages": {"in-dl-ubbl-2016": 7}}
+   ],
+   "default_part": {"status": "law in Delhi: building bye-laws made under the Delhi Development Act 1957", "kind": "binding", "basis": "the document's own words, quoted above"},
+   "definitions_part": {"clause": "1.4", "basis": "\"the definition given below, under clause 1.4 shall have the meaning indicated against each term\" (page 7)"},
+   "interpretation_by": {"who": "the Grievance Redressal Committee of clause 1.8, whose decision is final and binding", "words": "1.5.4 In case of any provision of these building bye-laws require further interpretation/clarification, the matter shall be referred to the Grievance Redressal Committee as constituted under clause 1.8. ... The decision of this committee shall be final and binding in all matters related to interpretation of these building bye-laws.", "pages": [16, 18]}
+  },
+  {
+   "documents": ["in-od-pbs-2020"],
+   "stated": [
+    {"words": "in exercise of the powers conferred by Section 123 of the said Act., the State Government do hereby make the following rules", "pages": {"in-od-pbs-2020": 1}},
+    {"words": "(2) Words and expressions used in these rules, but not defined, shall have the same meaning as respectively assigned to them in the Act and any other rules made thereunder or in the National Building Code of India, as amended from time to time.", "pages": {"in-od-pbs-2020": 15}}
+   ],
+   "default_part": {"status": "law in Odisha: rules made by the State Government under section 123 of the Odisha Development Authorities Act 1982", "kind": "binding", "basis": "the document's own words, quoted above"},
+   "definitions_part": {"headings": ["Definition"], "basis": "\"Definition.— (1) In these rules, unless the context otherwise requires,—\" (page 2)"},
+   "interpretation_by": {"who": "the State Government, whose decision is final", "words": "Decision of the Government to be final.— In case any doubt arises with respect to interpretation of these rules or in case of any dispute in interpretation of these rules, the decision of the State Government shall be final.", "pages": [87]}
+  },
+  {
+   "documents": ["in-mbbl"],
+   "stated": [
+    {"words": "TCPO has made an effort to prepare “Model Building Bye-Laws- 2016” for the guidance of the State Governments, Urban Local Bodies, Urban Development Authorities, etc", "pages": {"in-mbbl": 5}},
+    {"words": "1. DEFINITIONS 1.0 General In these Bye-Laws, unless the context otherwise requires the definition given shall have the meaning indicated against each term.", "pages": {"in-mbbl": 19}}
+   ],
+   "default_part": {"status": "a model for India's states and local bodies: law nowhere until adopted", "kind": "model", "basis": "the document's own words, quoted above"},
+   "definitions_part": {"headings": ["DEFINITIONS", "Definitions"], "basis": "the document's own words, quoted above (page 19)"},
+   "interpretation_by": {"who": "the Authority of the place that adopts the bye-laws", "words": "where these are silent on such issues or which require interpretation the norms as decided by the Authority, shall apply", "pages": [47]}
+  },
+  {
+   "documents": ["in-ndma-eq-guidelines"],
+   "stated": [
+    {"words": "This Simplified Guidelines is prepared with Earthquake hazard in mind, and is expected to guide current and potential home owners towards reducing losses in future", "pages": {"in-ndma-eq-guidelines": 9}},
+    {"words": "By itself, complying with the requirements of NBC 2016 is not mandatory in construction of new house.", "pages": {"in-ndma-eq-guidelines": 26}}
+   ],
+   "default_part": {"status": "government guidance for India (National Disaster Management Authority): it guides home owners; it does not bind by itself", "kind": "guidance", "basis": "the document's own words, quoted above"},
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["in-hbd-01", "in-hbd-02", "in-hbd-03", "in-hbd-04", "in-hbd-05", "in-hbd-06", "in-hbd-07", "in-hbd-08", "in-hbd-09", "in-hbd-10", "in-hbd-11", "in-hbd-12"],
+   "stated": [
+    {"words": "an attempt by BMTPC to provide useful but often ignored information about multifarious activities involved in house construction", "pages": {"in-hbd-01": 2}, "note": "as recorded in the manifest from page 2 of the digests that hold text"}
+   ],
+   "local_remarks": [
+    {"words": "The depth and width of the foundations, as above, are indicative only and both will be governed by the conditions at site.", "pages": {"in-hbd-04": 4}},
+    {"words": "These values are indicative only for the information of the common man.", "pages": {"in-hbd-05": 4}},
+    {"words": "The measures suggested above are indicative only and it isadvised to hire a professional for the purpose", "pages": {"in-hbd-09": 16}}
+   ],
+   "default_part": {"status": "government guidance for India (BMTPC house-building digests): information for house builders; it does not bind", "kind": "guidance", "basis": "the manifest's record of the digests' own words"},
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["in-eq-tips-2015", "in-compendium-bt-2021"],
+   "stated": [],
+   "default_part": {"status": "a technical publication for India (IIT Kanpur and BMTPC; CSIR-CBRI and BMTPC): teaching and description, not a code", "kind": "not a rule", "basis": "the manifest's record of each document's own words (in-eq-tips-2015 page 74; in-compendium-bt-2021 page 3)"},
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["in-pahal"],
+   "stated": [],
+   "default_part": {"status": "a compendium of rural house designs by zone (worked examples)", "kind": "not a rule", "basis": "the manifest's standing, written by the agent; not read from the document's own words"},
+   "definitions_part": null,
+   "interpretation_by": null
+  },
+  {
+   "documents": ["in-ncert-asst-mason-9", "in-ncert-asst-mason-10", "in-ncert-gen-mason-11", "in-ncert-gen-mason-12", "in-ncert-brick-mason-12", "in-ncert-plumber-9", "in-ncert-plumber-10", "in-ncert-plumber-11", "in-rsd-01", "in-rsd-02", "in-rsd-03", "in-rsd-04", "in-rsd-05", "in-rsd-06", "in-rsd-07", "in-rsd-08", "in-rsd-09", "in-rsd-10", "in-rsd-11", "in-rsd-12", "in-rsd-13", "in-rsd-14", "in-rsd-15", "in-rsd-16"],
+   "stated": [],
+   "default_part": {"status": "educational material for India (school textbooks; a university course): teaching, not a rule of any kind", "kind": "not a rule", "basis": "the manifest's record of each document's title page or copyright line"},
+   "definitions_part": {"headings": ["Glossary"], "basis": "the plain headings of a glossary; the documents state no convention"},
+   "interpretation_by": null
+  },
+  {
+   "documents": ["vitruvius", "downing"],
+   "stated": [],
+   "default_part": {"status": "a historical book: an author's account", "kind": "not a rule", "basis": "the manifest's standing"},
+   "definitions_part": null,
+   "role_markers": [
+    {"pattern": "^\\W*\\[Illustration:", "role": "caption", "basis": "the e-text of the translation marks each picture with \"[Illustration: ...]\" (seen by the agent in a sample of 2026-11-16, vitruvius page 18); there it names a picture, it is not an example"}
+   ],
+   "interpretation_by": null
+  }
+ ]
+}

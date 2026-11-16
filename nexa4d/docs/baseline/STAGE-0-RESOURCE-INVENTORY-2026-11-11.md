@@ -83,9 +83,13 @@ starts, its list here is its starting point, and it is closed one line at a time
 - 12 more texture sets, 3 of them photos (B6)
 - Your 4 reference pictures (B7) and the 39 part frames of reference 3 (B8)
 - Unreal's architecture template, with sun and sky (B10)
+- A picture-reading model, Qwen3-VL-8B-Instruct, on the machine since 2026-11-12: it writes what is inside a picture
+  and gives a box for each thing; nothing in NEXA reads it yet (B14)
 
 **Missing**
 - The folders thing → material → style, each with 6 angles by day and at night, and an information file per picture
+  (since 2026-11-12 the owner's rules fix the layout, `docs/architecture/RESOURCES-FOLDER-RULES.md`: one resources
+  folder and one central record in place of a file per picture; the folder is not made yet)
 - A photographed set for every material
 - Model files of furniture, fittings, plants and trees: NEXA-4 has none
 
@@ -211,6 +215,7 @@ owner's request).
 | B11 | Language-model track data | `machine-learning/language/data/` (111 files) | examples for a future NEXA language model | not read by the app (its README says so) |
 | B12 | Test fixtures | `qa/tests/fixtures/` (148 files) | saved model answers and worlds | read by the tests only |
 | B13 | Tools that read PDFs | `D:\personal project\NEXA-4\.tools\` (python-embed, pymupdf, pypdf, python-knowledge) | Python and the libraries that read PDFs and build the word-match index | used by the B1 pipeline |
+| B14 | The picture-reading model (added to this list on 2026-11-12, the day it arrived) | `machine-learning/toolchain/models/qwen3-vl-8b-instruct/` (2 files, 5.03 GB and 1.16 GB; kept out of git); run by `machine-learning/toolchain/llama.cpp/llama-mtmd-cli.exe` or `machine-learning/toolchain/llama.cpp/llama-server.exe` | Qwen3-VL-8B-Instruct, a free model that reads a picture and writes what is in it; downloaded with the owner's approval; both files match the published SHA-256 (`third_party/ai_agent_debugging/scratch/vision-model/download-result.json`) | read by nothing in NEXA yet (a search of every file in git finds no code that names it). Tried by the agent's scripts in `third_party/ai_agent_debugging/scratch/vision-model/`: about 6.5 min to describe one picture, about 15 s for each thing's box; the owner checked the house-3 frame on 2026-11-12: "good model is working fine" |
 
 **NEXA-4 has no model file of furniture, a fitting, a tree or a building part.** The only one on the whole machine is
 the potted plant in NEXA-3's folder, which is not NEXA-4's. Every other model-type file is Unreal's own sample or system

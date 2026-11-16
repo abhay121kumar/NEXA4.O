@@ -4,8 +4,9 @@
 #
 #   UnrealEditor-Cmd.exe <FiveViews.uproject> -run=pythonscript -script=catalogue_materials.py -unattended
 #
-#   NEXA_MATERIALS_LIST   harness/five-views/materials-list.txt ("<name> <assetId>" per line)
-#   NEXA_MATERIALS_DIR    scratch/five-views/materials (the zips unpacked under <assetId>/maps/)
+#   NEXA_MATERIALS_LIST   harness/five-views/materials-list.txt ("<name> <assetId> <family>/<kind>" per line)
+#   NEXA_MATERIALS_DIR    resources/pictures/materials (since 2026-11-13: each zip unpacked under <family>/<kind>/maps/,
+#                         the set's own place by docs/architecture/RESOURCES-FOLDER-RULES.md; downloads.json beside them)
 #   NEXA_MATERIALS_SIZES  harness/five-views/materials-sizes.json
 #   NEXA_CATALOGUE_OUT    where the catalogue JSON is written
 #
@@ -38,7 +39,7 @@ def read_list(path):
         if not s or s.startswith('#'):
             continue
         parts = s.split()
-        out.append((parts[0], parts[1]))
+        out.append((parts[0], parts[1], parts[2]))   # the third word is the set's folder; a line without it stops the run
     return out
 
 
@@ -236,8 +237,8 @@ def main():
     master = master_material()
     flat = flat_master_material()
     catalogue = {'schema': 'nexa.material-catalogue.experiment', 'written': '2026-11-05', 'entries': []}
-    for name, asset in entries:
-        asset_dir = os.path.join(DIR, asset)
+    for name, asset, place in entries:
+        asset_dir = os.path.join(DIR, *place.split('/'))
         dest = '{0}/{1}'.format(PKG, name.replace('-', '_'))
         textures = {}
         maps = {}

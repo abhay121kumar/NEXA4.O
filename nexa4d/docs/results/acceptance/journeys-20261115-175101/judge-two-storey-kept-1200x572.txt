@@ -1,0 +1,54 @@
+﻿PASS | request | the whole request stands in the conversation as typed | Create a small two-storey family home with a ground floor and a first floor.
+PASS | request | does not say "under it" | 899 bags of cement - Rs 2.56 lakh (IndiaMART) / 103.58 tonnes of sand - Rs 1.71 lakh (IndiaMART) / 123.74 tonnes of stone aggregate - Rs 43,681 (TradeIndia, no well-rated offer) / steel bars - not priced (how much steel depends on a structural de
+PASS | request | version 0 | version 0
+PASS | request | proposal whole | proposal whole
+PASS | request | draft_pieces >0 | draft_pieces 447
+PASS | request | something is drawn in the 3D view | spread 43.0
+PASS | step 1 "approve" | version 1 | version 1
+PASS | step 1 "approve" | proposal none | proposal none
+PASS | step 1 "approve" | entities >0 | entities 510
+PASS | step 2 "make the roop flat" | says "Read as" | Requested: / - Read as "make the Roof flat". / - make the roop flat / - not done: Nothing that is built would change: the home is already that way. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now
+PASS | step 2 "make the roop flat" | says "already that way" | Requested: / - Read as "make the Roof flat". / - make the roop flat / - not done: Nothing that is built would change: the home is already that way. / Assumed: nothing. / Verified: / - nothing changed: the thing has the same content it had (checked) / Now
+PASS | step 2 "make the roop flat" | proposal none | proposal none
+PASS | step 2 "make the roop flat" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 3 "reject" | proposal none | proposal none
+PASS | step 3 "reject" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 4 "i want to create one more floor" | does not say "do not know the word" | Requested: / - i want to create one more floor / - Added the Second Floor above the First Floor, with the Second Floor staircase from the floor below. There are now 3 floors: the Ground Floor, the First Floor and the Second Floor. / - The new flo
+PASS | step 4 "i want to create one more floor" | proposal change | proposal change
+PASS | step 4 "i want to create one more floor" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 5 "reject" | proposal none | proposal none
+PASS | step 6 "add 1floor more" | proposal change | proposal change
+PASS | step 6 "add 1floor more" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 7 "reject" | proposal none | proposal none
+PASS | step 8 "there are six windows?" | says "windows" | Requested: / - there are six windows? (a question) / Assumed: nothing. / Verified: / - No: there are 8 windows, in the Walls. To have six, say: there are six windows / - nothing changed (checked) / Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 open
+PASS | step 8 "there are six windows?" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 9 "what would change if I make the first floor 50 cm taller?" | says "Nothing has changed yet" | Requested: / - what would change if I make the first floor 50 cm taller? (a question) / Assumed: nothing. / Verified: / - If you say "make the first floor 50 cm taller": This would change the First Floor (45 pieces), the Walls on the First Floor (5
+PASS | step 9 "what would change if I make the first floor 50 cm taller?" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 10 "Bhubaneswar, Odisha" | says "Bhubaneswar" | Requested: / - where it is built: Odisha, India ("Bhubaneswar, Odisha") - the price and the building rules are now for that place / Assumed: nothing. / Verified: / - Where it is built: Odisha, India. Nothing in the design changes; it is priced agai
+PASS | step 10 "Bhubaneswar, Odisha" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 11 "good, thanks" | says "Thank you" | Requested: / - good, thanks (nothing to make or change) / - Thank you. Tell me what to change next, or click any part. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: Two-Storey Family Home: 2 floors, 7 rooms, 9 opening
+PASS | step 12 "add windows 2" | says "NEXA chose where" | Requested: / - add windows 2 / - Added 2 windows in the Walls. There are now 10 windows. / - proposed, not built: This would rebuild the Walls on the Ground Floor (9 pieces become 25) and the window on the Ground Floor (1 piece becomes 3). Nothin
+PASS | step 12 "add windows 2" | proposal change | proposal change
+PASS | step 13 "first floor, back" | says "First Floor, at the back" | Requested: / - first floor, back / - Added 2 windows in the Walls. There are now 10 windows. / - They go on the First Floor, at the back. / - proposed, not built: This would rebuild the Walls on the First Floor (13 pieces become 35) and the window 
+PASS | step 13 "first floor, back" | proposal change | proposal change
+PASS | step 14 "approve" | version 2 | version 2
+PASS | step 14 "approve" | hash changed:1 | hash 216175793529637207 (step 1: 9478944280283697698)
+PASS | step 15 "take back" | says "Taken back" | Requested: / - Taken back: "add windows 2 on the First Floor at the back". The home is as it was. / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: Two-Storey Family Home: 2 fl
+PASS | step 15 "take back" | hash same:1 | hash 9478944280283697698 (step 1: 9478944280283697698)
+PASS | step 16 "put back" | says "Put back" | Requested: / - Put back: "add windows 2 on the First Floor at the back". / Assumed: nothing. / Verified: / - the thing is exactly as it was then: the same content, piece for piece (checked) / Now: Two-Storey Family Home: 2 floors, 7 rooms, 11 opening
+PASS | step 16 "put back" | hash same:14 | hash 216175793529637207 (step 14: 216175793529637207)
+PASS | step 17 "remove rood" | says "Read as" | Requested: / - Read as "remove Roof". / - remove rood / - Took away the Roof. Say "take that back" to have it again. / - proposed, not built: This would remove the Roof (2 pieces). Nothing else. Then nothing in the home would be something over the 
+PASS | step 17 "remove rood" | proposal change | proposal change
+PASS | step 17 "remove rood" | hash same:14 | hash 216175793529637207 (step 14: 216175793529637207)
+PASS | step 18 "reject" | proposal none | proposal none
+PASS | step 18 "reject" | hash same:14 | hash 216175793529637207 (step 14: 216175793529637207)
+PASS | step 19 "show inside" | says "Looking inside" | Requested: / - show inside (a view, not a change) / Assumed: nothing. / Verified: / - the view changed; the thing did not (checked: the same content) / - Looking inside: the roof and the floors are lifted away (4 pieces), the walls nearest you are gl
+PASS | step 20 "real view" | says "real view" | Requested: / - real view (a view, not a change) / Assumed: nothing. / Verified: / - the view changed; the thing did not (checked: the same content) / - Back to the real view: the walls, floors and roof are solid again. / Now: Two-Storey Family Home: 2 
+PASS | step 21 "yes" | refused True | refused True
+PASS | step 21 "yes" | hash same:14 | hash 216175793529637207 (step 14: 216175793529637207)
+PASS | step 22 "why?" | says "Because" | Requested: / - why? (nothing to make or change) / - Because: There is nothing to say yes to right now. Say what to make or change. / Assumed: nothing. / Verified: / - nothing to check: nothing was changed / Now: Two-Storey Family Home: 2 floors, 7 room
+PASS | step 23 "@orbit:0,50" | state does not show "kept above the ground" | through its handler: eye=-1090 cm (a building on the ground) mode=real inside=off time=12.50/12.50 playing=no look=outdoors light=evening floor=whole (2 storeys) tags=0 [] reply="Requested:
+- why? (no
+PASS | step 24 "@orbit:0,50" | eye below 0 cm | eye -2765 cm
+PASS | step 25 "@orbit:0,-100" | eye above 0 cm | eye 1515 cm
+PASSED: two-storey-kept, 52 checks, 0 failed

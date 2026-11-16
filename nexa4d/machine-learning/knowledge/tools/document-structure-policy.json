@@ -1,0 +1,39 @@
+{
+ "what_this_is": "Data for document_structure.py (correction stage 1, 2026-11-16): the written forms by which documents mark their structure. Nothing here names a document or a building part. Every number is a threshold chosen by the agent on 2026-11-16 from the pages it read (Delhi bye-laws, model bye-laws, Odisha rules, England's approved documents, NDMA guidance, BMTPC digests, NCERT textbooks, a web course book); each can be changed here without touching code.",
+ "furniture": {
+  "top_lines": 4,
+  "bottom_lines": 3,
+  "least_pages": 3,
+  "most_words": 15,
+  "near_match": 0.85,
+  "near_match_window_pages": 3,
+  "why": "running headers, footers and page numbers repeat at the top or bottom of pages; a line is furniture when (nearly) the same line stands there on at least least_pages pages, or when it is only a page number"
+ },
+ "table_like": {
+  "most_line_length": 40,
+  "least_run": 5,
+  "least_share_with_digits": 0.5,
+  "least_value_lines": 3,
+  "why": "a run of short lines most of which read as table values (a few tokens holding a number, or mostly figures) is a table laid out one cell per line (Delhi p55, p67; Odisha p40); it is set aside as a table-like unit for the table stage and never read as sentences. A dotted number alone above a capitalised line is a clause number and does not count; a run needs at least least_value_lines real values"
+ },
+ "heading": {
+  "most_words": 8,
+  "why": "an unnumbered heading is a short line standing alone: the line before it ends a sentence (or the page or block starts) and it does not end in a comma or semicolon"
+ },
+ "clause_numbers": {
+  "most_jump": 3,
+  "lookahead": 3,
+  "why": "a dotted number at a line start is a clause only if it follows the last clause in sequence (next sibling at some level, with up to most_jump missing, or first child), or if one of the next lookahead clause numbers follows it"
+ },
+ "not_after_a_clause_number": ["m", "mm", "cm", "km", "m2", "m²", "m3", "sq", "sqm", "sq.m", "sq.ft", "ft", "kg", "%", "mt", "mtr", "mtrs", "rft", "cft", "sft", "inch", "inches", "metre", "metres", "meter", "meters", "x", "×", ")", "-", "–", "to", "and", "or"],
+ "abbreviations": ["no", "nos", "fig", "figs", "sq", "cu", "etc", "viz", "vs", "approx", "dr", "mr", "mrs", "ms", "sl", "cl", "para", "paras", "dia", "ht", "wt", "st", "rs", "i.e", "e.g", "ie", "eg", "cf", "ref", "vol", "ch", "art", "sec", "govt", "dept", "deptt", "u.s", "u.k", "max", "min", "approx", "esp", "incl", "excl", "nr", "sr", "jr", "co", "ltd", "pvt", "op", "pp", "p"],
+ "proviso_opener": "Provided(?:\\s+(?:further|also|however))?(?:\\s*,)?\\s+that\\b",
+ "note_opener": "\\bNotes?\\s*[:.\\-–]",
+ "footnote_marks": ["***", "**", "*", "†", "‡"],
+ "inline_heading": "(?:^|(?<=\\n)|(?<=[.;:])[ \\t]+)[ \\t]*([A-Z][^.;:\\n]{2,120}(?:\\n[^.;:\\n]{1,120})?)[.:][ \\t]*[—–][ \\t]*(?=\\(?(?:1|i|a|I|A)[.)])",
+ "inline_heading_why": "legislative drafting writes a rule's title and its first sub-rule on one line: 'Minimum setbacks for low risk buildings.— (1) The minimum ...'; a title ending in '.—' or ':—' just before a first list mark heads that list",
+ "caption_words": ["Diagram", "Figure", "Fig", "Table", "Plate", "Chart", "Drawing", "Sketch", "Photo", "Annexure", "Appendix"],
+ "caption_why": "a heading that begins with one of these words and a number names a figure, table or annex: it is kept as a caption, never as a group heading of the clauses after it",
+ "segment_cues": ["except", "unless", "but not", "and not", "so as to", "so as not to", "so that", "in order to", "such as", "whichever", "provided that", "provided further that", "however", "other than", "if", "where", "when", "in case of", "in case", "including", "excluding", "subject to", "notwithstanding", "except where", "except that"],
+ "segment_marks": [",", ";", "(", ")"]
+}

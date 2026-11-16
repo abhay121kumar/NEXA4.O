@@ -2,7 +2,7 @@
  "schema": "nexa.price-book.v1",
  "currency": "INR",
  "collected_on": "2026-11-08",
- "what_this_is": "The price book of a finished house's list (the owner, 2026-11-07/08: every item bought where the deal is best; 'Everything from stores'): Indian stores' offers per item, read on 2026-11-08 (most on the store's own page; B2B asking prices may leave out GST, freight and minimum orders), the official norms of materials and labour per unit of work (CPWD Delhi Analysis of Rates 2023, the edition in force), and Odisha's minimum wages from 2026-10-01. Built by third_party/ai_agent_debugging/scratch/prices/build-price-book.py from the research files beside it.",
+ "what_this_is": "The price book of a finished house's list (the owner, 2026-11-07/08: every item bought where the deal is best; 'Everything from stores'): Indian stores' offers per item, read on 2026-11-08 (most on the store's own page; B2B asking prices may leave out GST, freight and minimum orders), the official norms of materials and labour per unit of work (CPWD Delhi Analysis of Rates 2023, the edition in force), and Odisha's minimum wages from 2026-10-01. Built by backend/tools/build-price-book.py from the research files in resources/prices/shop-prices/2026-11-08/.",
  "place": "stores across India online; wages of Odisha (where the rates NEXA has are for)",
  "conventions": {
   "sand_tonnes_per_m3": 1.6,

@@ -37,6 +37,12 @@ namespace NexaRender
 		FVector Outward = FVector::ZeroVector;
 		// the facade section's glass (2026-11-05, reference 3): seen through in every view, so the lit room shows behind it
 		bool bSeeThrough = false;
+		// the surface picture (2026-11-15, the owner: "nexa need to use for real photo frame generation and used in 4d"): the
+		// word whose picture the piece shows - its finish, else what it is made of; under a person's paint, what was painted -
+		// and whether the piece keeps its own colour over the picture (a finish's shade or a paint: the picture then gives
+		// only its light and dark; a material that is its own finish shows the photo's own colour)
+		FString PictureWord;
+		bool bKeepsItsShade = false;
 	};
 
 	constexpr double kMetresToCm = 100.0;
@@ -54,10 +60,15 @@ namespace NexaRender
 
 	/** A texture set a material word is drawn with (2026-11-05, the owner's reference 3; textures-v1.json): the picture files
 	 *  on this machine, the size one repeat covers, a tint the colour is multiplied by, and whether the picture is turned a
-	 *  quarter so its grain runs up. A word with no set keeps its flat finish colour. */
+	 *  quarter so its grain runs up. A word with no set keeps its flat finish colour. Since 2026-11-15 a set is a surface
+	 *  picture made from a real camera photo of one part (Part, a folder of resources/pictures such as "parts/walls"), and
+	 *  the file's "drawn_from" says which layers are drawn from which part; a set with no part is for any layer. */
 	struct FTextureSet
 	{
 		FString Material, SetId, ColorPath, NormalPath, RoughnessPath;
+		FString Part, Style;      // the picture folder the set was made for, and its style folder (may be empty)
+		FString Named;            // what the photo's own file name says it shows ("flat concrete roof terrace"; may be empty)
+		float MeanGrey = 0.f;     // the picture's mean brightness, measured by the tool that made it; 0 when not given
 		float SizeCm = 100.f;
 		FLinearColor Tint = FLinearColor::White;
 		float Desaturate = 0.f;   // 0 the picture's own colour, 1 grey (a tan stone set standing in for a grey one)
@@ -65,6 +76,11 @@ namespace NexaRender
 		bool bContinuous = false;  // pieces side by side continue one picture (the boards of a clad wall), by where each stands
 	};
 	NEXAPROJECTION_API FString LoadTextureCatalogue(const FString& JsonPath);   // reads the file once; returns what is wrong or missing, or empty
-	NEXAPROJECTION_API const FTextureSet* TextureSetFor(const FString& MaterialName);
+	// The set a piece of this layer shows for this word: among the sets of the part the layer is drawn from, the one whose
+	// material and the word agree word for word (plurals either way), else the one that holds every word of the other with
+	// the fewest words apart ("brick" is shown by "red brick"); else the one whose photo's own name holds every word asked (a
+	// roof of "concrete" is shown by the photo named "flat concrete roof terrace", filed under the roof's kind, "flat"); none
+	// when no set agrees. A set with no part needs the same words.
+	NEXAPROJECTION_API const FTextureSet* TextureSetFor(const FString& Layer, const FString& Word);
 	NEXAPROJECTION_API int32 TextureSetCount();
 }

@@ -1,0 +1,154 @@
+{
+ "what_this_is": "Cell-level expected answers for the table stage (correction stage 4, 2026-11-16), written by the agent from pictures of the original pages (builds/tmp/table-pages/*.png, drawn from the PDFs and, for the scanned digest, from its page picture) BEFORE any table extraction of this stage ran on these pages. One exception is stated: Delhi Table 7.1 was probed once before the correction proposal (probe_tables.py, the afternoon of 2026-11-16); the cells below were written from its page pictures, not from that probe. Cell text is the printed text, words separated by single spaces, line breaks inside a cell written as spaces. A row is a list of logical columns: \"\" is a blank cell, null a position covered by a merged cell (the merged cell is written once, at its top-left position, as {\"text\", \"rows\", \"columns\"} with its span). Rows are data rows in printed order; headers are given apart.",
+ "tables": [
+  {
+   "id": "delhi-7.1", "source": "in-dl-ubbl-2016", "pages": [54, 55], "caption": "Table 7.1: Space requirement",
+   "cases": ["ruled", "multi-line cells", "merged cell", "continuation without a repeated header or caption", "footnote in the cell", "footnote below the table", "blank cell", "units in cells", "conditions in column headers", "bound in a cell"],
+   "written_from": ["in-dl-ubbl-2016-p54.png", "in-dl-ubbl-2016-p55-0-45.png", "in-dl-ubbl-2016-p55-43-80.png"],
+   "header_rows": [["S.No.", "Components of Building", "Min. Requirement for a dwelling unit up to 50 sq.m area", "Min. Requirement for a dwelling unit above 50 sq.m area"]],
+   "stub_columns": [0, 1],
+   "rows": [
+    {"page": 54, "cells": ["1.", "Habitable Rooms", "Area 7.5sq.m Width 2.1 m Height 2.75 m", "Area 9.5sq.m * *If there are two rooms the Second room shall be min. 7.5sqm. Width 2.4m Height 2.75m"]},
+    {"page": 54, "cells": ["2.", "Kitchen", "Area 3.3sq.m Width 1.5 m Height 2.75 m", "Area 4.5 sq.m Width 1.5 m Height 2.75m"]},
+    {"page": 54, "cells": ["3", "Pantry", "-------------", "Area 3.0 sq.m Width 1.4mt Height 2.2m"]},
+    {"page": 54, "cells": ["4.", "Bathroom", "Area 1.20sq.m Width 1.0m Height 2.2mt", "Area 1.8 sq.m Width 1.2 m Height 2.2m"]},
+    {"page": 54, "cells": ["5.", "W.C.", "Area 1.0sq.m Width 0.9m Height 2.20m", "Area 1.2 Sq.m Width 0.9 m Height 2.20m"]},
+    {"page": 54, "cells": ["6.", "Combined Bath and W.C.", "Area 1.80sq.m Width 1.0m Height 2.20m", "Area 2.80sq.m Width 1.20m Height 2.20m"]},
+    {"page": 54, "cells": ["7.", "Store room", "The area of the store has to be less than habitable room (less than 7.5 sq.m and minimum height of 2.2 m)", "The area of the store has to be less than habitable room (less than 9.5 sq. m and minimum height of 2.2 m)"]},
+    {"page": 54, "cells": ["8.", "Covered Projections (Sunshades/ Cupboards)", {"text": "Permitted within the plot boundary, up to 0.75 m width. No portions of any projection whatsoever shall project outside the plot boundary.", "rows": 1, "columns": 2}, null]},
+    {"page": 55, "cells": ["9.", "Garage", "Two-wheeler garage: 1 x 2 m", "Area 14.50sq.m Width 2.70 m Height 2.40m"]},
+    {"page": 55, "cells": ["10.", "Passage way/ Corridor for low rise", "Width 0.9 m", "Width 1.0* m"]},
+    {"page": 55, "cells": ["11.", "Door Ways (habitable rooms) (Kitchen, bath, W.C.)", "Width 0.90 m Height 2.1m Height 2.00m Width 0.75m", "Width 0.9 m Height 2.1 m Height 2.00m Width 0.75m"]},
+    {"page": 55, "cells": ["12.", "Staircases(low rise)", "Width 0.9m", "Width 1.0* m"]},
+    {"page": 55, "cells": ["13.", "Veranda", "2.4m depth (max.)", ""]}
+   ],
+   "values": [
+    {"row": 0, "column": 2, "label": "Area", "number": 7.5, "unit": "sq.m"}, {"row": 0, "column": 2, "label": "Width", "number": 2.1, "unit": "m"},
+    {"row": 0, "column": 2, "label": "Height", "number": 2.75, "unit": "m"}, {"row": 0, "column": 3, "label": "Area", "number": 9.5, "unit": "sq.m"},
+    {"row": 2, "column": 3, "label": "Width", "number": 1.4, "unit": "mt"}, {"row": 3, "column": 2, "label": "Height", "number": 2.2, "unit": "mt"},
+    {"row": 4, "column": 3, "label": "Area", "number": 1.2, "unit": "Sq.m"}, {"row": 9, "column": 3, "label": "Width", "number": 1.0, "unit": "m"},
+    {"row": 12, "column": 2, "label": "", "number": 2.4, "unit": "m", "bound": "max."}
+   ],
+   "conditions": [{"column": 2, "words": "up to 50 sq.m area"}, {"column": 3, "words": "above 50 sq.m area"}],
+   "footnotes": [
+    {"row": 0, "column": 3, "mark": "*", "note_begins": "If there are two rooms the Second room shall be min. 7.5sqm.", "where": "inside the same cell"},
+    {"row": 9, "column": 3, "mark": "*", "note_begins": "For high-rise buildings, the dimensions of Stairways and Corridors shall be as provided in clause 8.4.3", "where": "below the table's notes, page 55"},
+    {"row": 11, "column": 3, "mark": "*", "note_begins": "For high-rise buildings, the dimensions of Stairways and Corridors shall be as provided in clause 8.4.3", "where": "below the table's notes, page 55"}
+   ],
+   "uncertain_by_nature": [{"row": 10, "why": "two sub-labels ((habitable rooms), (Kitchen, bath, W.C.)) share four value lines; which value goes with which is shown only by the lines' height"}],
+   "continuation": {"from_page": 54, "to_page": 55, "is_continuation": true, "signals_on_the_page": ["the table reaches the foot of page 54", "page 55 opens with the table", "the same four columns at the same places", "the serial numbers go on (8. then 9.)", "no caption on page 55"]},
+   "corrections": []
+  },
+  {
+   "id": "delhi-7.4", "source": "in-dl-ubbl-2016", "pages": [67], "caption": "Table 7.4 Size of Ventilation Shaft",
+   "cases": ["ruled", "units in column headers", "ranges in row labels", "printed error"],
+   "written_from": ["in-dl-ubbl-2016-p67-36-62-x5-95.png"],
+   "header_rows": [["Height of Building in m", "Size of ventilation shaft in sq.m", "Minimum size of shaft in m"]],
+   "stub_columns": [0],
+   "rows": [
+    {"page": 67, "cells": ["Upton 9.0", "1.5", "1.0"]},
+    {"page": 67, "cells": ["Above 9.0 and below 15m", "3.0", "1.2"]}
+   ],
+   "units": [{"column": 0, "unit": "m", "from": "header"}, {"column": 1, "unit": "sq.m", "from": "header"}, {"column": 2, "unit": "m", "from": "header"}],
+   "ranges": [{"row": 0, "column": 0, "words": "Upton 9.0", "reading": "up to 9.0 if 'Upton' is the misprint of 'Up to': not settled by the words"}, {"row": 1, "column": 0, "words": "Above 9.0 and below 15m", "lower": 9.0, "lower_inclusive": false, "upper": 15, "upper_inclusive": false}],
+   "corrections": [{"row": 0, "column": 0, "printed": "Upton", "proposed": "Up to", "status": "proposed, not applied"}]
+  },
+  {
+   "id": "odisha-6", "source": "in-od-pbs-2020", "pages": [40], "caption": "Table No. 6: Minimum setbacks and maximum ground coverage for other than low-risk buildings",
+   "cases": ["ruled", "caption inside the table", "two header rows (names, then letters)", "units in column headers", "ranges in row labels", "dashes", "note row inside the table", "fragmented by the structure tree"],
+   "written_from": ["in-od-pbs-2020-p40-5-55.png"],
+   "header_rows": [["Sl. no", "Height of the building (in meters)", "Minimum Setbacks on all sides (in meters)", "Maximum permissible Ground Coverage (%age of total plot area)"], ["(a)", "(b)", "(c)", "(d)"]],
+   "stub_columns": [0, 1],
+   "rows": [
+    {"page": 40, "cells": ["1", "Upto 12", "2", "—"]},
+    {"page": 40, "cells": ["2", "More than 12 & less than 15", "3", "—"]},
+    {"page": 40, "cells": ["3", "15 and upto 18", "4.5", "50%"]},
+    {"page": 40, "cells": ["4", "More than 18 & upto 40", "6", "40%"]},
+    {"page": 40, "cells": ["5", "More than 40", "9", "40%"]}
+   ],
+   "inside_the_table": {"caption_row": "Table No. 6: Minimum setbacks and maximum ground coverage for other than low-risk buildings", "note_row": "Note: In case of high-rise buildings the exterior open space around a building for a width of 7.5 meters shall be kept unbuilt except where the open space requirement is less than 7.5 meters, the entire specified open space shall be kept unbuilt. It shall be constructed of hard surface capable of taking load of fire engine weighing up to 45 tonnes."},
+   "units": [{"column": 1, "unit": "meters", "from": "header"}, {"column": 2, "unit": "meters", "from": "header"}, {"column": 3, "unit": "%age of total plot area", "from": "header"}],
+   "ranges": [{"row": 0, "column": 1, "words": "Upto 12", "upper": 12, "upper_inclusive": true}, {"row": 1, "column": 1, "words": "More than 12 & less than 15", "lower": 12, "lower_inclusive": false, "upper": 15, "upper_inclusive": false},
+              {"row": 2, "column": 1, "words": "15 and upto 18", "lower": 15, "upper": 18, "upper_inclusive": true}, {"row": 3, "column": 1, "words": "More than 18 & upto 40", "lower": 18, "lower_inclusive": false, "upper": 40, "upper_inclusive": true},
+              {"row": 4, "column": 1, "words": "More than 40", "lower": 40, "lower_inclusive": false}],
+   "dashes": [{"row": 0, "column": 3}, {"row": 1, "column": 3}],
+   "corrections": []
+  },
+  {
+   "id": "ndss-1", "source": "uk-ndss", "pages": [5], "caption": "Table 1 - Minimum gross internal floor areas and storage (m2)",
+   "cases": ["ruled", "merged row-group cells", "merged value cells", "shaded blank cells", "unit in the caption", "footnote below the table", "a bracketed second value"],
+   "written_from": ["uk-ndss-p5-0-62.png", "uk-ndss-p5-60-100.png"],
+   "header_rows": [["Number of bedrooms(b)", "Number of bed spaces (persons)", "1 storey dwellings", "2 storey dwellings", "3 storey dwellings", "Built-in storage"]],
+   "stub_columns": [0, 1],
+   "rows": [
+    {"page": 5, "cells": [{"text": "1b", "rows": 2, "columns": 1}, "1p", "39 (37) *", "", "", "1.0"]},
+    {"page": 5, "cells": [null, "2p", "50", "58", "", "1.5"]},
+    {"page": 5, "cells": [{"text": "2b", "rows": 2, "columns": 1}, "3p", "61", "70", "", {"text": "2.0", "rows": 2, "columns": 1}]},
+    {"page": 5, "cells": [null, "4p", "70", "79", "", null]},
+    {"page": 5, "cells": [{"text": "3b", "rows": 3, "columns": 1}, "4p", "74", "84", "90", {"text": "2.5", "rows": 3, "columns": 1}]},
+    {"page": 5, "cells": [null, "5p", "86", "93", "99", null]},
+    {"page": 5, "cells": [null, "6p", "95", "102", "108", null]},
+    {"page": 5, "cells": [{"text": "4b", "rows": 4, "columns": 1}, "5p", "90", "97", "103", {"text": "3.0", "rows": 4, "columns": 1}]},
+    {"page": 5, "cells": [null, "6p", "99", "106", "112", null]},
+    {"page": 5, "cells": [null, "7p", "108", "115", "121", null]},
+    {"page": 5, "cells": [null, "8p", "117", "124", "130", null]},
+    {"page": 5, "cells": [{"text": "5b", "rows": 3, "columns": 1}, "6p", "103", "110", "116", {"text": "3.5", "rows": 3, "columns": 1}]},
+    {"page": 5, "cells": [null, "7p", "112", "119", "125", null]},
+    {"page": 5, "cells": [null, "8p", "121", "128", "134", null]},
+    {"page": 5, "cells": [{"text": "6b", "rows": 2, "columns": 1}, "7p", "116", "123", "129", {"text": "4.0", "rows": 2, "columns": 1}]},
+    {"page": 5, "cells": [null, "8p", "125", "132", "138", null]}
+   ],
+   "units": [{"column": 2, "unit": "m2", "from": "caption"}, {"column": 3, "unit": "m2", "from": "caption"}, {"column": 4, "unit": "m2", "from": "caption"}, {"column": 5, "unit": "m2", "from": "caption"}],
+   "footnotes": [{"row": 0, "column": 2, "mark": "*", "note_begins": "Notes (added 19 May 2016):", "where": "below the table"}],
+   "corrections": []
+  },
+  {
+   "id": "digest-1-p7", "source": "in-hbd-01", "pages": [7], "caption": "",
+   "cases": ["scanned (character recognition)", "no header row", "shaded bands, outer border only", "percent in cells", "unit's meaning in the sentence before the table"],
+   "written_from": ["in-hbd-01-p7.png", "in-hbd-01-p7-37-62-x15-80.png"],
+   "header_rows": [],
+   "stub_columns": [0],
+   "rows": [
+    {"page": 7, "cells": ["Foundation", "10%"]}, {"page": 7, "cells": ["Walls", "30%"]}, {"page": 7, "cells": ["Roofs", "25%"]},
+    {"page": 7, "cells": ["Doors and windows", "15%"]}, {"page": 7, "cells": ["Flooring", "10%"]}, {"page": 7, "cells": ["Finishing", "10%"]}
+   ],
+   "note": "the sentence before the table says what the percentages are of: \"the costs involved for labour and material as a percentage of cost of 'civil works' is as follows :-\"; a mark of the scan stands before the last 10%",
+   "corrections": []
+  },
+  {
+   "id": "pahal-cost-breakup", "source": "in-pahal", "pages": [23], "caption": "Cost breakup",
+   "cases": ["ruled", "unit in a column header", "amounts with /-"],
+   "written_from": ["in-pahal-p23.png"],
+   "header_rows": [["Item", "Cost (INR)"]],
+   "stub_columns": [0],
+   "rows": [{"page": 23, "cells": ["House", "137,472/-"]}, {"page": 23, "cells": ["Open platform", "4,168/-"]}, {"page": 23, "cells": ["Total", "142,090/-"]}],
+   "units": [{"column": 1, "unit": "INR", "from": "header"}],
+   "corrections": []
+  },
+  {
+   "id": "pahal-cost-estimate", "source": "in-pahal", "pages": [23], "caption": "Cost Estimate for ZONE-B Design 01",
+   "cases": ["ruled grid", "grouped two-row header", "group heading rows", "two lists side by side in one grid", "label rows of the right-hand list stand above their values", "blank cells", "only the first rows are written here"],
+   "written_from": ["in-pahal-p23.png", "in-pahal-p23-10-50-x16-59.png"],
+   "scope": "the first ten data rows (Excavation to Brickwork above plinth) and the right-hand total; the rest of the table is not written here",
+   "header_rows": [["", "", "Room", null, null, null, "Open platform", null, null, null], ["", "", "quantity", "unit", "rate", "amount", "quantity", "unit", "rate", "amount"]],
+   "header_spans": [{"row": 0, "column": 2, "columns": 4, "text": "Room"}, {"row": 0, "column": 6, "columns": 4, "text": "Open platform"}],
+   "stub_columns": [0, 1],
+   "rows": [
+    {"page": 23, "cells": ["1", "Excavation", "", "", "", "", "", "", "", ""]},
+    {"page": 23, "cells": ["", "RCC stub", "42.00", "cft", "3.08", "129.36", "49.00", "cft", "3.08", "150.92"]},
+    {"page": 23, "cells": ["", "RCC post", "168.00", "cft", "3.08", "517.44", "", "", "", ""]},
+    {"page": 23, "cells": ["2", "Brick Soling", "", "", "", "", "", "", "", ""]},
+    {"page": 23, "cells": ["", "RCC stub", "0.00", "sft", "35.00", "0.00", "", "cft", "139.21", "0.00"]},
+    {"page": 23, "cells": ["", "RCC post", "31.50", "sft", "35.00", "1102.50", "", "", "", ""]},
+    {"page": 23, "cells": ["3", "PCC 1:4:8", "", "", "", "", "", "", "", ""]},
+    {"page": 23, "cells": ["", "RCC stub", "3.91", "cft", "99.15", "387.32", "5.47", "cft", "110.17", "542.24"]},
+    {"page": 23, "cells": ["", "RCC post", "13.78", "cft", "99.15", "1366.45", {"text": "min 3\" dia bamboo posts", "rows": 1, "columns": 4}, null, null, null]},
+    {"page": 23, "cells": ["4", {"text": "Brickwork above plinth ( 1:4 )", "rows": 1, "columns": 2}, null, "", "", "", "40.00", "R.ft", "8.00", "320.00"]}
+   ],
+   "revised_after_extraction": [{"date": "2026-11-16", "row": 9, "was": ["4", "Brickwork above plinth ( 1:4 )", "", "", "", "", "40.00", "R.ft", "8.00", "320.00"],
+     "why": "written first with a blank Room quantity cell; the measure found the extracted label cell running over that column, and a closer picture of the page (in-pahal-p23-25-32-x16-42.png) shows no rule between the label and the quantity in this row: the label's cell spans both. Changed after the extraction was seen, and stated here."}],
+   "right_hand_list": {"why": "from the ninth row the Open platform columns hold a list of their own: a label row spanning the four columns, then the values on the row below; those values belong to that label, not to the Room item of their row", "label_of_row_9": "min 3\" dia bamboo posts", "total": ["Total", "4168.69"]},
+   "corrections": [{"row": null, "printed": "deduciton", "proposed": "deduction", "status": "proposed, not applied", "note": "in rows not written here (\"deduciton for openings\")"}]
+  }
+ ]
+}

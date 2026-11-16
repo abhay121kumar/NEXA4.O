@@ -26,11 +26,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checks  # noqa: E402  (this folder's own module)
+import document_records  # noqa: E402  (this folder's own module: what was obtained, from resources/sources.json)
 
 ROOT = Path(__file__).resolve().parents[3]
-PASSAGES = ROOT / "builds" / "knowledge-sources" / "passages.jsonl"
+PASSAGES = ROOT / "builds" / "knowledge" / "document-text" / "passages.jsonl"
 READ = ROOT / "builds" / "knowledge" / "requirements"
-FETCHED = ROOT / "builds" / "knowledge-sources" / "fetched.json"
 MARKS = ROOT / "machine-learning" / "knowledge" / "review" / "requirements-marks-v1.json"
 MANIFEST = ROOT / "machine-learning" / "knowledge" / "sources-manifest.json"
 OUT = ROOT / "builds" / "knowledge" / "packs" / "requirements-from-documents-v1.json"
@@ -50,7 +50,7 @@ def slug(s):
 
 def main():
     manifest = {s["id"]: s for s in json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]}
-    fetched = json.loads(FETCHED.read_text(encoding="utf-8"))["fetched"]
+    fetched = document_records.fetched_documents(ROOT)
     marks = json.loads(MARKS.read_text(encoding="utf-8"))["marks"] if MARKS.exists() else {}
     title_to_id = {s["title"]: sid for sid, s in manifest.items()}
     passages = {}
